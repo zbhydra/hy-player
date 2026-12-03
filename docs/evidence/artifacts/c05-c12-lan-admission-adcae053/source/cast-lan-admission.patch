@@ -1,0 +1,328 @@
+--- a/entry/src/main/ets/features/player/CastHttpConnection.ets
++++ b/entry/src/main/ets/features/player/CastHttpConnection.ets
+@@ -22,6 +22,12 @@
+   'X-Content-Type-Options', 'Connection'
+ ];
+ 
++export interface CastHttpPeerProof {
++  readonly matches: (remote: socket.SocketRemoteInfo) => boolean;
++  readonly verifyDestination: () => Promise<boolean>;
++  readonly settled: (closed: boolean) => void;
++}
++
+ class CastHttpFrame {
+   readonly error: number;
+   readonly version: string;
+@@ -167,6 +173,7 @@
+   private readonly connection: socket.TCPSocketConnection;
+   private readonly session: CastMediaHttpSession;
+   private readonly peerCurrent: () => boolean;
++  private readonly proof: CastHttpPeerProof;
+   private readonly reader: CastHttpHeadReader = new CastHttpHeadReader();
+   private startedReply: boolean = false;
+   private ended: boolean = false;
+@@ -177,7 +184,15 @@
+   private retirement: Promise<boolean> | undefined;
+ 
+   private readonly message = (info: socket.SocketMessageInfo): void => {
+-    this.receive(info.message);
++    try {
++      if (this.proof.matches(info.remoteInfo)) {
++        this.receive(info.message);
++      } else {
++        void this.close();
++      }
++    } catch (_error) {
++      void this.close();
++    }
+   };
+   private readonly peerClosed = (): void => {
+     void this.end(true);
+@@ -186,10 +201,12 @@
+     void this.close();
+   };
+ 
+-  constructor(connection: socket.TCPSocketConnection, session: CastMediaHttpSession, peerCurrent: () => boolean) {
++  constructor(connection: socket.TCPSocketConnection, session: CastMediaHttpSession, peerCurrent: () => boolean,
++    proof: CastHttpPeerProof) {
+     this.connection = connection;
+     this.session = session;
+     this.peerCurrent = peerCurrent;
++    this.proof = proof;
+     if (!this.current()) {
+       void this.close();
+       return;
+@@ -245,7 +262,7 @@
+ 
+   private async reply(frame: CastHttpFrame): Promise<void> {
+     try {
+-      if (!this.current()) {
++      if (!this.current() || !await this.proof.verifyDestination() || !this.current()) {
+         return;
+       }
+       if (frame.request === undefined) {
+@@ -315,7 +332,15 @@
+   private end(peerAlreadyClosed: boolean): Promise<boolean> {
+     if (this.retirement === undefined) {
+       this.ended = true;
+-      this.retirement = Promise.resolve().then((): Promise<boolean> => this.finish(peerAlreadyClosed));
++      this.retirement = Promise.resolve().then((): Promise<boolean> => this.finish(peerAlreadyClosed))
++        .then((closed: boolean): boolean => {
++          try {
++            this.proof.settled(closed);
++            return closed;
++          } catch (_error) {
++            return false;
++          }
++        });
+       this.reader.clear();
+       this.body?.close();
+       this.body = undefined;
+--- /dev/null
++++ b/entry/src/main/ets/features/player/CastLanAdmission.ets
+@@ -0,0 +1,245 @@
++import { connection } from '@kit.NetworkKit';
++import type { socket } from '@kit.NetworkKit';
++import { PrivacyConsentService } from '../privacy/PrivacyConsentService';
++import { CastHttpConnection } from './CastHttpConnection';
++import type { CastHttpPeerProof } from './CastHttpConnection';
++import type { CastMediaHttpSession } from './CastMediaHttpSession';
++
++const FIRST_DYNAMIC_PORT: number = 49152;
++const LAST_PORT: number = 65535;
++const MAX_TRACKED_SOCKETS: number = 16;
++const IPV4: number = 1;
++
++function canonicalPrivateIpv4(address: string): number | undefined {
++  if (typeof address !== 'string' || !/^(0|[1-9][0-9]{0,2})(\.(0|[1-9][0-9]{0,2})){3}$/.test(address)) {
++    return undefined;
++  }
++  const parts: number[] = address.split('.').map((part: string): number => Number(part));
++  if (parts.some((part: number): boolean => part > 255) || parts.join('.') !== address) {
++    return undefined;
++  }
++  const first: number = parts[0];
++  const second: number = parts[1];
++  if (first !== 10 && (first !== 172 || second < 16 || second > 31) && (first !== 192 || second !== 168)) {
++    return undefined;
++  }
++  return ((first * 256 + second) * 256 + parts[2]) * 256 + parts[3];
++}
++
++function subnetPeers(left: number, right: number, prefix: number): boolean {
++  if (!Number.isInteger(prefix) || prefix < 8 || prefix > 30 || left === right) {
++    return false;
++  }
++  const width: number = Math.pow(2, 32 - prefix);
++  const leftHost: number = left % width;
++  const rightHost: number = right % width;
++  return Math.floor(left / width) === Math.floor(right / width) && leftHost > 0 && leftHost < width - 1 &&
++    rightHost > 0 && rightHost < width - 1;
++}
++
++class CastLanNetwork {
++  readonly netId: number;
++  readonly nic: string;
++  readonly address: string;
++  readonly prefix: number;
++
++  constructor(netId: number, nic: string, address: string, prefix: number) {
++    this.netId = netId;
++    this.nic = nic;
++    this.address = address;
++    this.prefix = prefix;
++  }
++
++  same(other: CastLanNetwork): boolean {
++    return this.netId === other.netId && this.nic === other.nic &&
++      this.address === other.address && this.prefix === other.prefix;
++  }
++}
++
++async function selectLan(peer: number, active: () => boolean): Promise<CastLanNetwork | undefined> {
++  try {
++    if (!active()) {
++      return undefined;
++    }
++    const initial: connection.NetHandle = await connection.getDefaultNet();
++    if (!active() || initial === undefined || !Number.isSafeInteger(initial.netId) || initial.netId <= 0) {
++      return undefined;
++    }
++    const capabilities: connection.NetCapabilities = await connection.getNetCapabilities(initial);
++    if (!active() || capabilities.bearerTypes.length !== 1 ||
++      (capabilities.bearerTypes[0] !== connection.NetBearType.BEARER_WIFI &&
++        capabilities.bearerTypes[0] !== connection.NetBearType.BEARER_ETHERNET)) {
++      return undefined;
++    }
++    const properties: connection.ConnectionProperties = await connection.getConnectionProperties(initial);
++    if (!active() || typeof properties.interfaceName !== 'string' || properties.interfaceName.length === 0) {
++      return undefined;
++    }
++    let selected: CastLanNetwork | undefined;
++    for (const item of properties.linkAddresses) {
++      const ip: connection.NetAddress = item.address;
++      if (ip.family !== undefined && ip.family !== IPV4) {
++        continue;
++      }
++      const address: number | undefined = canonicalPrivateIpv4(ip.address);
++      if (address !== undefined && subnetPeers(address, peer, item.prefixLength)) {
++        const candidate: CastLanNetwork =
++          new CastLanNetwork(initial.netId, properties.interfaceName, ip.address, item.prefixLength);
++        if (selected !== undefined && !selected.same(candidate)) {
++          return undefined;
++        }
++        selected = candidate;
++      }
++    }
++    if (selected === undefined) {
++      return undefined;
++    }
++    const latest: connection.NetHandle = await connection.getDefaultNet();
++    return active() && latest?.netId === initial.netId ? selected : undefined;
++  } catch (_error) {
++    return undefined;
++  }
++}
++
++/** Admission for one application-selected receiver with an independently verified IPv4 address. */
++export class CastLanAdmission {
++  readonly listenAddress: string;
++  private readonly peerAddress: string;
++  private readonly peer: number;
++  private readonly expected: CastLanNetwork;
++  private readonly active: () => boolean;
++  private readonly sockets: Set<CastHttpConnection> = new Set<CastHttpConnection>();
++  private readonly removeConsentObserver: () => void;
++  private server: socket.TCPSocketServer | undefined;
++  private port: number = 0;
++  private verifying: boolean = false;
++  private ending: Promise<boolean> | undefined;
++
++  private constructor(address: string, peer: number, expected: CastLanNetwork, active: () => boolean,
++    consent: PrivacyConsentService) {
++    this.peerAddress = address;
++    this.peer = peer;
++    this.expected = expected;
++    this.listenAddress = expected.address;
++    this.active = active;
++    this.removeConsentObserver = consent.onRevoked((): void => { void this.close(); });
++  }
++
++  static async prepare(verifiedReceiverIpv4: string, ownerCurrent: () => boolean): Promise<CastLanAdmission | undefined> {
++    const peer: number | undefined = canonicalPrivateIpv4(verifiedReceiverIpv4);
++    if (peer === undefined) {
++      return undefined;
++    }
++    const consent: PrivacyConsentService = PrivacyConsentService.instance();
++    const epoch: number = consent.networkEpoch();
++    const active = (): boolean => {
++      try {
++        return consent.isCurrent(epoch) && ownerCurrent() === true && consent.isCurrent(epoch);
++      } catch (_error) {
++        return false;
++      }
++    };
++    const expected: CastLanNetwork | undefined = await selectLan(peer, active);
++    return expected !== undefined && active() ?
++      new CastLanAdmission(verifiedReceiverIpv4, peer, expected, active, consent) : undefined;
++  }
++
++  // The caller owns the listener and calls this only after bind completes.
++  async confirmBoundServer(server: socket.TCPSocketServer, port: number): Promise<boolean> {
++    if (!this.current() || this.server !== undefined || this.verifying || !Number.isInteger(port) ||
++      port < FIRST_DYNAMIC_PORT || port > LAST_PORT) {
++      return false;
++    }
++    this.verifying = true;
++    try {
++      const bound: socket.NetAddress = await server.getLocalAddress();
++      if (!this.current() || !this.matchesLocal(bound, port) || !await this.sameLan() || !this.current()) {
++        return false;
++      }
++      this.server = server;
++      this.port = port;
++      return true;
++    } catch (_error) {
++      return false;
++    } finally {
++      this.verifying = false;
++    }
++  }
++
++  // Transfers an accepted socket to the admission. The caller retains the server.
++  accept(server: socket.TCPSocketServer, accepted: socket.TCPSocketConnection,
++    media: CastMediaHttpSession): CastHttpConnection | undefined {
++    if (!this.current() || this.server !== server || this.sockets.size >= MAX_TRACKED_SOCKETS) {
++      void this.rejectSocket(accepted);
++      return undefined;
++    }
++    const port: number = this.port;
++    const current = (): boolean => this.current() && this.server === server && this.port === port;
++    let peerPort: number = 0;
++    let owned: CastHttpConnection | undefined;
++    const proof: CastHttpPeerProof = {
++      matches: (peer: socket.SocketRemoteInfo): boolean => {
++        if (peer?.family !== 'IPv4' || peer.address !== this.peerAddress ||
++          !Number.isInteger(peer.port) || peer.port <= 0 || peer.port > LAST_PORT ||
++          (peerPort !== 0 && peer.port !== peerPort)) {
++          return false;
++        }
++        peerPort = peer.port;
++        return true;
++      },
++      verifyDestination: async (): Promise<boolean> => {
++        const local: socket.NetAddress = await accepted.getLocalAddress();
++        return current() && this.matchesLocal(local, port) && await this.sameLan() && current();
++      },
++      settled: (closed: boolean): void => {
++        if (closed && owned !== undefined) {
++          this.sockets.delete(owned);
++        }
++      },
++    };
++    const transport: CastHttpConnection = new CastHttpConnection(accepted, media, current, proof);
++    owned = transport;
++    this.sockets.add(transport);
++    return transport;
++  }
++
++  // The future listener supplies netLost and link-change invalidation before rebinding.
++  close(): Promise<boolean> {
++    if (this.ending === undefined) {
++      this.ending = Promise.resolve().then(async (): Promise<boolean> => {
++        const results: boolean[] = await Promise.all(Array.from(this.sockets, (socket: CastHttpConnection):
++          Promise<boolean> => socket.close()));
++        return results.every((closed: boolean): boolean => closed);
++      });
++      this.server = undefined;
++      this.port = 0;
++      this.removeConsentObserver();
++    }
++    return this.ending;
++  }
++
++  private current(): boolean {
++    return this.ending === undefined && this.active() && this.ending === undefined;
++  }
++
++  private async sameLan(): Promise<boolean> {
++    const actual: CastLanNetwork | undefined = await selectLan(this.peer, (): boolean => this.current());
++    if (actual === undefined || !this.expected.same(actual) || !this.current()) {
++      void this.close();
++      return false;
++    }
++    return true;
++  }
++
++  private matchesLocal(local: socket.NetAddress, port: number): boolean {
++    return local !== undefined && local.family === IPV4 && local.address === this.listenAddress && local.port === port;
++  }
++
++  private async rejectSocket(accepted: socket.TCPSocketConnection): Promise<void> {
++    try {
++      await accepted.close();
++    } catch (_error) {
++      // The socket was never admitted to the application or registered as a source.
++    }
++  }
++}

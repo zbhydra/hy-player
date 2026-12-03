@@ -1,0 +1,34 @@
+{
+  "approvedCandidateManifestSha256": "3714c0a4e1c5f302677650d83e9b324931896856250d232c608336e5cd9177fe",
+  "patchSha256": "2caf0ce64bbce01c1b0ccdfe6b641a7474b3083ab7dc08a7decaa5c5ce976f69",
+  "applied": {
+    "entry/src/main/cpp/systemdemux/SurfaceVideoSession.cpp": {
+      "before": "4ac62a9166fc220907be8d20a884e5d55553654b080c70f206ffddca9a5034b5",
+      "after": "088a3e861f15ea3f26fc20cec6507b354048dc946500f9d82b72225b0a3328fd"
+    },
+    "entry/src/main/cpp/systemdemux/SurfaceVideoSession.h": {
+      "before": "1c82e5b5e9fc4b68cc63fda7281604485bf6f4b76bef17b8fa0120b251a8413a",
+      "after": "dc0bdabfdf924a9e644c44863890de7dc4bdb770858c6a5b1dfb7d95a750628e"
+    }
+  },
+  "protectedInputs": {
+    "entry/src/main/cpp/systemdemux/AacPcmDecoder.cpp": "fb757d675e1d2ffb17edb69e766d084c41364959c557e1139057011f9f56969a",
+    "entry/src/main/cpp/systemdemux/AacPcmDecoder.h": "e907c4fbef32601f002698df585d82ad722407fe8547605ec1deed8b1a66decf",
+    "entry/src/main/cpp/systemdemux/CMakeLists.txt": "c7b4e16ef70b31bbf912956cc3937deb2113b17b40d278f05d45222e4b9f1a82",
+    "entry/src/main/cpp/systemdemux/README.md": "8b1a1268e601345ad44794321b93824ba283d4e91c668216719f4bed2f9bde7e",
+    "entry/src/main/cpp/systemdemux/S04Probe.cpp": "440ad7f483beeba603d692af4a8c7601c0db4045ae0dc18cecb0218aeba01b7d",
+    "entry/src/main/cpp/systemdemux/SurfaceCodec.h": "cb326498c4fd8dba7b9366a146e69cc2aefd364cb8241c9e5b6a0b3657cc1301",
+    "entry/src/main/cpp/systemdemux/SurfaceFirstFrame.cpp": "95a085934855f58db46962e0bc9433ec84975633e63c2e4416f154df9d090351",
+    "entry/src/main/cpp/systemdemux/SurfaceFirstFrame.h": "5ff55f31c22fedfb43e3b76415046883a04bf18bc0d436640c1e1978c065bb86",
+    "entry/src/main/cpp/systemdemux/SystemDemuxer.cpp": "79448a204ab2b3664f7e03ef09437c1eb6d1c1538fe2591ef88e210618ea9669",
+    "entry/src/main/cpp/systemdemux/SystemDemuxer.h": "1d6ac3dada957b3517b5e402cb4abbfcb56d951f33d5a61be20f3af754c54688",
+    "entry/src/main/cpp/systemdemux/tests/AacPcmDecoderHostTest.cpp": "fbbde6f6160cbd5a0044911bdd8f018543b71e2b6b48581b4ad48b9f73feffa9",
+    "entry/src/main/cpp/systemdemux/tests/SurfaceVideoSessionHostTest.cpp": "6fefed0ae53cc45473e17882a3aa6df05c8b8b7af20d84325980b4f012111650",
+    "entry/src/main/cpp/systemdemux/tests/SystemDemuxerHostTest.cpp": "afc0836a578cde3cae972561e099a52b93a7b25dc7ec28577c3c8a0c3591614c",
+    "AppScope/app.json5": "849ee0a8e487312e81854d30286586a84b5b4718df8409be5a84d3366660d929",
+    "build-profile.json5": "cf90e19b1ab96fd568783c837c395a69ca95f448625bb07384f0c9c2a0d5c78f",
+    "entry/build-profile.json5": "980e29fb49753bcac3226712773b14ce57ffb616c1a918a9c37a8af57cb620f6",
+    "entry/src/main/module.json5": "654b6dc1ea6b2adc42d7c0a8b3ce7abcc8a75882eb864728b246d59d0730187a",
+    ".tmp/k15-engine-a-release-main-20261124/hyplayer-release-join-debug-signed.hap": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b"
+  }
+}

@@ -1,0 +1,22 @@
+--- a/entry/src/main/ets/features/library/ImportService.ets
++++ b/entry/src/main/ets/features/library/ImportService.ets
+@@ -651,8 +651,8 @@
+     this.state.skipped++;
+   }
+ 
+-  private async commitCopy(entry: MediaEntry, job: ImportJobState, playlistSource: boolean = false,
+-    isActive: () => boolean = (): boolean => !this.cancelRequested): Promise<boolean> {
++  private async commitCopy(entry: MediaEntry, job: ImportJobState, playlistSource: boolean,
++    isActive: () => boolean): Promise<boolean> {
+     const commit: ImportedEntryCommit = playlistSource ? await this.repo.commitPlaylistMediaEntry(entry, isActive) :
+       await this.repo.commitImportedEntry(entry, isActive);
+     const saved: MediaEntry | undefined = commit.entry;
+@@ -840,7 +840,7 @@
+       entry.fingerprint = await fingerprintFor(fileName, entry.size, entry.mtime, sourceTag);
+       entry.sourcePersisted = false;
+       entry.metadataState = 0;
+-      committed = await this.commitCopy(entry, job);
++      committed = await this.commitCopy(entry, job, false, (): boolean => !this.cancelRequested);
+       if (committed) {
+         hilog.info(DOMAIN, TAG, 'sample import done kind=%{public}s bytes=%{public}d', kind, entry.size);
+       }

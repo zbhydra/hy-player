@@ -1,0 +1,11 @@
+{
+  "removedGeneratedPaths": [
+    "probe/.hvigor",
+    "probe/oh_modules",
+    "probe/entry/build",
+    "probe/entry/oh_modules",
+    "probe/entry/oh-package-lock.json5",
+    "hvigor-user-probe"
+  ],
+  "sealedSourceFilesRemaining": 196
+}

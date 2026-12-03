@@ -1,0 +1,16 @@
+{
+  "hostAt": "2026-11-25T14:43:06.253+08:00",
+  "point": [
+    819,
+    916
+  ],
+  "node": {
+    "type": "Text",
+    "text": "HY-G24-1080p30-20261125",
+    "description": "",
+    "bounds": "[558,888][1080,944]",
+    "visible": "true",
+    "enabled": "true"
+  },
+  "ack": "No Error"
+}

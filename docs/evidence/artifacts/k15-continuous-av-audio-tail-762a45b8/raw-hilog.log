@@ -1,0 +1,21 @@
+11-25 12:15:53.023  4281  4281 I A00000/K15ContinuousAv: run=1 stage=asset_range error=ok native=0 errno=0 operation=
+11-25 12:15:53.023  4281  4370 I A00000/K15ContinuousAv: run=1 stage=begin pid=4281 begin_ns=233027303889
+11-25 12:15:53.024  4281  4370 I A00000/K15ContinuousAv: run=1 stage=fixture_copy error=ok native=0 errno=0 operation=
+11-25 12:15:53.024  4281  4370 I A00000/K15ContinuousAv: run=1 stage=receiver_options code=0
+11-25 12:15:53.024  4281  4370 I A00000/K15ContinuousAv: run=1 stage=receiver_size code=0
+11-25 12:15:53.024  4281  4370 I A00000/K15ContinuousAv: run=1 stage=receiver_capacity code=0
+11-25 12:15:53.025  4281  4370 I A00000/K15ContinuousAv: run=1 stage=receiver_create code=0
+11-25 12:15:53.025  4281  4370 I A00000/K15ContinuousAv: run=1 stage=receiver_surface_id code=0
+11-25 12:15:53.025  4281  4370 I A00000/K15ContinuousAv: run=1 stage=native_window code=0
+11-25 12:15:53.595  4281  4370 I A00000/K15ContinuousAv: run=1 stage=marker_unmap code=0
+11-25 12:15:53.599  4281  4370 I A00000/K15ContinuousAv: run=1 stage=marker_unmap code=0
+11-25 12:15:55.729  4281  4370 I A00000/K15ContinuousAv: run=1 stage=diagnostic_image marker=0 pts_us=0 generation=0 read_begin_ns=233597614005 read_end_ns=233597743537 submitted_frame=3552 submitted_stamp_ns=233590493251 lower_frame=3552 lower_stamp_ns=233590493251 lower_publish_ns=233590659751 lower_media_mapped=1 paired=0 candidate_frame=-1 candidate_stamp_ns=0 candidate_publish_ns=0 candidate_media_mapped=0 legacy_deadline_ns=233672744389 legacy_on_time=0
+11-25 12:15:55.729  4281  4370 I A00000/K15ContinuousAv: run=1 stage=diagnostic_image marker=1 pts_us=83333 generation=0 read_begin_ns=233602294999 read_end_ns=233602328731 submitted_frame=14112 submitted_stamp_ns=233599009011 lower_frame=14112 lower_stamp_ns=233599009011 lower_publish_ns=233599385622 lower_media_mapped=1 paired=0 candidate_frame=-1 candidate_stamp_ns=0 candidate_publish_ns=0 candidate_media_mapped=0 legacy_deadline_ns=233677329573 legacy_on_time=0
+11-25 12:15:55.730  4281  4370 I A00000/K15ContinuousAv: run=1 stage=audio_return error=ok native=0 errno=0 operation=
+11-25 12:15:55.730  4281  4370 E A00000/K15ContinuousAv: run=1 stage=video_return error=invalid_state native=0 errno=0 operation=audio clock ended before video drain
+11-25 12:15:55.730  4281  4370 I A00000/K15ContinuousAv: run=1 stage=video_stop error=ok native=0 errno=0 operation=
+11-25 12:15:55.730  4281  4370 E A00000/K15ContinuousAv: run=1 stage=run_return error=invalid_state native=0 errno=0 operation=audio clock ended before video drain
+11-25 12:15:55.730  4281  4370 I A00000/K15ContinuousAv: run=1 stage=evidence outcome=0 stop_origin=none stop_ns=0 stop_accepted=0 captured=0 submitted=2 lag_upper_max_us=0 video_eos_in=0 video_eos_out=0 audio_eos_in=1 audio_eos_out=1 video_cancelled=1 audio_cancelled=0 observed_video_stop_ok=1 observed_audio_cleanup_ok=1 start_au=12 total_au=95 decoded_frames=97280 delivered_frames=97280 peak_ring=12000 media_end_frame=105958 unknown_media=428 missing_clock=0
+11-25 12:15:55.730  4281  4370 I A00000/K15ContinuousAv: run=1 stage=clock_final raw_frame=109152 raw_stamp_ns=235384820290 origin_us=-21333 advances=33
+11-25 12:15:55.730  4281  4370 I A00000/K15ContinuousAv: run=1 stage=audio_buffers first_silence_frame=20480 last_media_end_frame=105958 silence_frames=23086 timestamp_query_max_ns=18952705
+11-25 12:15:55.730  4281  4370 I A00000/K15ContinuousAv: run=1 stage=diagnostic completion_code=0 images=2 clock_events=432 paired=0 legacy_on_time=0 late=0 lag_upper_max_us=0 late_max_ns=0 failed_lag_upper_us=0 reason="pairing not evaluated"

@@ -1,0 +1,3 @@
+3288404fd5d3c8f81455d525563cdf15c7b581345fe804e1146f7718d3942d0e  gt1-paced-flv-9817bfed-device-check.json
+df0a1e0c7f553b8940e3f8da1055f827e4f2fce9b014a967e81a7722802bd89f  gt1-paced-flv-9817bfed-known-surface.png
+383b0433f8560fd4d594be9abe4f22c57aade86797b28566ffca5111aaf7f664  gt1-paced-flv-9817bfed-omitted-surface.png

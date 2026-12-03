@@ -1,0 +1,5 @@
+Verified 6 bundled native libraries per ABI. Existing outputs match.
+SBOM-arm64-v8a.cdx.json passed CycloneDX 1.6 JSON schema and ELF dependency checks.
+SBOM-x86_64.cdx.json passed CycloneDX 1.6 JSON schema and ELF dependency checks.
+Wrong signedHap digest rejected before inventory output.
+Wrong sourceManifest digest rejected before inventory output.

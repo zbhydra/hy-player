@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-26",
+  "result": "PASS_INDEPENDENT_HOST_REPLAY_AND_OFFICIAL_SDK_COMPILE",
+  "sourceSeal": "1526cc1ed49a79a917e61ceef2c84e0913014a986e234016b12b5abb9736878c",
+  "sourceSha256": "95965835b212bd3b4d84656b988cca75d428d9778900734445d72a5eb627201c",
+  "sourceMembers": 13,
+  "currentReplayedHostChecks": {
+    "standard": 10,
+    "connection": 17
+  },
+  "cumulativeHostChecks": {
+    "request": 15,
+    "authority": 15,
+    "cast": 27,
+    "adapter": 6,
+    "observation": 5,
+    "connection": 17,
+    "lan": 10,
+    "standard": 10
+  },
+  "ownedSocketCap": 16,
+  "globalAuthorizedResponseCap": 4,
+  "receiverIdentityScope": "Unique active Cast+ output of the selected native AVSession",
+  "actualPlatformCastAndListenerPended": true,
+  "sameSessionRelayedTokenRecognizable": false,
+  "sdkSeal": "3cdd114860791cb2e31e648b3f048e7b3ada4f0a599fd5b30dd5bbcd3c5d0b03",
+  "verifiedSdkMembers": 35,
+  "exactUnsignedPackageSha256": {
+    "debug": "2f2e9166d353904ad590200dc012fd6683449a094a3ab8d2bd68416620fe9fe8",
+    "release": "fc1d7bdfaea475762a4d5236a7d5e42c198153074812276a4f58188dd8b13384"
+  },
+  "forcedImportCompiledAdmission": true,
+  "cleanedBytes": 371995553
+}

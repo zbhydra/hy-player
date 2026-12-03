@@ -1,0 +1,18 @@
+{
+  "pid": 3628,
+  "supported": true,
+  "reportedCount": 1,
+  "ownedSessions": [
+    {
+      "is active": "true",
+      "is the topsession": "true",
+      "pid": "3628",
+      "session type": "video",
+      "session tag": "hyplayer.video",
+      "bundle name": "com.hy.player",
+      "ability name": "EntryAbility"
+    }
+  ],
+  "samePid": true,
+  "hostAt": "2026-11-25T16:44:41.158+08:00"
+}

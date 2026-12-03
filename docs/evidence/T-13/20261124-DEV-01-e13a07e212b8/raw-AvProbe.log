@@ -1,0 +1,29 @@
+11-24 14:15:28.484 11797 11797 I A00000/AvProbe: open source kind=fd
+11-24 14:15:28.585 11797 11797 I A00000/AvProbe: stateChange initialized reason=USER
+11-24 14:15:29.614 11797 11797 I A00000/AvProbe: stateChange prepared reason=USER
+11-24 14:15:29.614 11797 11797 I A00000/AvProbe: prepared duration=6000ms video=352x198
+11-24 14:15:30.378 11797 11797 I A00000/AvProbe: startRenderFrame (first frame handed to display module)
+11-24 14:15:30.630 11797 11797 I A00000/AvProbe: stateChange playing reason=USER
+11-24 14:15:30.630 11797 11797 I A00000/AvProbe: PLAYER state ready -> playing
+11-24 14:15:33.637 11797 11797 I A00000/AvProbe: stateChange paused reason=USER
+11-24 14:15:33.637 11797 11797 I A00000/AvProbe: PLAYER state playing -> paused
+11-24 14:18:17.879 11797 11797 I A00000/AvProbe: PLAYER state seeking -> paused seek-done actual=1524ms
+11-24 14:18:17.881 11797 11797 I A00000/AvProbe: seekDone requested=1524ms actual=1524ms state=paused
+11-24 14:18:25.953 11797 11797 I A00000/AvProbe: release() requested; queued behind in-flight operations
+11-24 14:18:25.953 11797 11797 I A00000/AvProbe: release() call
+11-24 14:18:27.364 11797 11797 I A00000/AvProbe: release() resolved attempt=0
+11-24 14:18:27.364 11797 11797 I A00000/AvProbe: PLAYER state releasing -> released release
+11-24 14:18:36.771 11797 11797 I A00000/AvProbe: open source kind=fd
+11-24 14:18:36.791 11797 11797 I A00000/AvProbe: stateChange initialized reason=USER
+11-24 14:18:37.188 11797 11797 I A00000/AvProbe: stateChange prepared reason=USER
+11-24 14:18:37.188 11797 11797 I A00000/AvProbe: prepared duration=6000ms video=352x198
+11-24 14:18:37.621 11797 11797 I A00000/AvProbe: seekDone requested=1524ms actual=1524ms state=prepared
+11-24 14:18:37.667 11797 11797 I A00000/AvProbe: startRenderFrame (first frame handed to display module)
+11-24 14:18:37.810 11797 11797 I A00000/AvProbe: stateChange playing reason=USER
+11-24 14:18:37.811 11797 11797 I A00000/AvProbe: PLAYER state ready -> playing
+11-24 14:18:38.948 11797 11797 I A00000/AvProbe: stateChange paused reason=USER
+11-24 14:18:38.950 11797 11797 I A00000/AvProbe: PLAYER state playing -> paused
+11-24 14:18:47.551 11797 11797 I A00000/AvProbe: release() requested; queued behind in-flight operations
+11-24 14:18:47.551 11797 11797 I A00000/AvProbe: release() call
+11-24 14:18:49.089 11797 11797 I A00000/AvProbe: release() resolved attempt=0
+11-24 14:18:49.090 11797 11797 I A00000/AvProbe: PLAYER state releasing -> released release

@@ -1,0 +1,647 @@
+{
+  "scope": "One approved Gear 1 HTTPS preview on M0 API 26 x86_64 and SDK request promise observation",
+  "signedHapSha256": "902a1383552de4a7377cac939f8932424c34be391fd7720e68c0761520412479",
+  "device": {
+    "api": 26,
+    "abi": "x86_64",
+    "probeInitiallyAbsent": true,
+    "forwardings": "[Empty]",
+    "layoutInitiallyAbsent": "/data/local/tmp/gt1-apple-diag-902a1383-ui.json",
+    "surfaceInitiallyAbsent": "/data/local/tmp/gt1-apple-diag-902a1383-surface.png",
+    "signedHapInputSha256": "902a1383552de4a7377cac939f8932424c34be391fd7720e68c0761520412479",
+    "mainSignedAssociation": "f303a4c9309a998ecc4e5e6806e8dcbf5044e36160c8b3b81ebd70e7f8b38ea5",
+    "mainMetadataReadOnly": {
+      "bundleName": "com.hy.player",
+      "versionName": "1.0.0",
+      "versionCode": 1000000,
+      "debug": true
+    }
+  },
+  "pid": 3292,
+  "run": 1,
+  "rawHilogSha256": "799fecdee15553eec84a44f400ba4ef72e0818b0333740bf65bcab4ed9c10cc6",
+  "consentUiTouch": {
+    "label": "Allow network and start Apple preview",
+    "point": [
+      533,
+      1041
+    ],
+    "ack": "No Error",
+    "hostAt": "2026-11-24T13:18:13.774+08:00",
+    "hostDurationMs": 344
+  },
+  "stopUiTouch": {
+    "label": "Stop",
+    "point": [
+      154,
+      1197
+    ],
+    "ack": "No Error",
+    "hostAt": "2026-11-24T13:18:15.021+08:00",
+    "hostDurationMs": 335
+  },
+  "root": {
+    "dispatch": {
+      "run": 1,
+      "atMs": 37,
+      "event": "sdkDispatch",
+      "role": "playlist",
+      "index": "0",
+      "attempt": "0"
+    },
+    "completeResponse": {
+      "run": 1,
+      "atMs": 301,
+      "event": "sdkResponse",
+      "role": "playlist",
+      "index": "0",
+      "attempt": "0",
+      "status": "200",
+      "headerShape": "object",
+      "actualBytes": "6701",
+      "declaredBytes": "6701",
+      "declaredLength": "parsed",
+      "lengthMatches": "true",
+      "mime": "playlist",
+      "identity": "true",
+      "encodingSpecified": "false",
+      "transfer": "false",
+      "contentRange": "false"
+    },
+    "destroyAfterSettle": {
+      "run": 1,
+      "atMs": 302,
+      "event": "sdkDestroy",
+      "role": "playlist",
+      "index": "0",
+      "attempt": "0",
+      "wasPending": "false",
+      "result": "returned"
+    },
+    "bodyMatch": {
+      "run": 1,
+      "atMs": 302,
+      "event": "bodyMatched",
+      "role": "playlist",
+      "status": "200",
+      "bytes": "6701",
+      "sha256": "9c4ee30ac8316563e952ed62039bc55d0e3bc45a744a14f058e5ed58622cfe54"
+    },
+    "planPhases": [
+      {
+        "run": 1,
+        "atMs": 26,
+        "event": "planPhase",
+        "phase": "root-acquisition"
+      },
+      {
+        "run": 1,
+        "atMs": 353,
+        "event": "planPhase",
+        "phase": "plan-check"
+      },
+      {
+        "run": 1,
+        "atMs": 353,
+        "event": "planPhase",
+        "phase": "target-binding"
+      }
+    ],
+    "planReady": {
+      "run": 1,
+      "atMs": 353,
+      "event": "planReady",
+      "bytes": "4531",
+      "segmentIds": "181",
+      "approved": "8"
+    },
+    "attach": {
+      "run": 1,
+      "atMs": 363,
+      "event": "attachSynthetic",
+      "root": "https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/root.m3u8"
+    }
+  },
+  "completedLeaves": [
+    {
+      "dispatch": {
+        "run": 1,
+        "atMs": 459,
+        "event": "sdkDispatch",
+        "role": "segment",
+        "index": "1",
+        "attempt": "1"
+      },
+      "completeResponse": {
+        "run": 1,
+        "atMs": 643,
+        "event": "sdkResponse",
+        "role": "segment",
+        "index": "1",
+        "attempt": "1",
+        "status": "200",
+        "headerShape": "object",
+        "actualBytes": "291588",
+        "declaredBytes": "291588",
+        "declaredLength": "parsed",
+        "lengthMatches": "true",
+        "mime": "mpegts",
+        "identity": "true",
+        "encodingSpecified": "false",
+        "transfer": "false",
+        "contentRange": "false"
+      },
+      "destroyAfterSettle": {
+        "run": 1,
+        "atMs": 644,
+        "event": "sdkDestroy",
+        "role": "segment",
+        "index": "1",
+        "attempt": "1",
+        "wasPending": "false",
+        "result": "returned"
+      }
+    },
+    {
+      "dispatch": {
+        "run": 1,
+        "atMs": 675,
+        "event": "sdkDispatch",
+        "role": "segment",
+        "index": "2",
+        "attempt": "2"
+      },
+      "completeResponse": {
+        "run": 1,
+        "atMs": 890,
+        "event": "sdkResponse",
+        "role": "segment",
+        "index": "2",
+        "attempt": "2",
+        "status": "200",
+        "headerShape": "object",
+        "actualBytes": "288204",
+        "declaredBytes": "288204",
+        "declaredLength": "parsed",
+        "lengthMatches": "true",
+        "mime": "mpegts",
+        "identity": "true",
+        "encodingSpecified": "false",
+        "transfer": "false",
+        "contentRange": "false"
+      },
+      "destroyAfterSettle": {
+        "run": 1,
+        "atMs": 890,
+        "event": "sdkDestroy",
+        "role": "segment",
+        "index": "2",
+        "attempt": "2",
+        "wasPending": "false",
+        "result": "returned"
+      }
+    }
+  ],
+  "completedMediaSourceDeliveries": [
+    {
+      "sdkId": 1,
+      "resource": "root.m3u8",
+      "bytesAccepted": 4531,
+      "sequence": [
+        {
+          "run": 1,
+          "atMs": 412,
+          "event": "open",
+          "id": "1",
+          "role": "media-playlist",
+          "resource": "root.m3u8",
+          "url": "https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/root.m3u8"
+        },
+        {
+          "run": 1,
+          "atMs": 414,
+          "event": "read",
+          "id": "1",
+          "role": "media-playlist",
+          "resource": "root.m3u8",
+          "offset": "0",
+          "length": "-1"
+        },
+        {
+          "run": 1,
+          "atMs": 415,
+          "event": "header",
+          "id": "1",
+          "role": "media-playlist",
+          "resource": "root.m3u8",
+          "length": "4531",
+          "mime": "application/vnd.apple.mpegurl",
+          "range": "-"
+        },
+        {
+          "run": 1,
+          "atMs": 415,
+          "event": "offer",
+          "id": "1",
+          "role": "media-playlist",
+          "resource": "root.m3u8",
+          "offset": "0",
+          "bytes": "4531"
+        },
+        {
+          "run": 1,
+          "atMs": 416,
+          "event": "data",
+          "id": "1",
+          "role": "media-playlist",
+          "resource": "root.m3u8",
+          "offset": "0",
+          "result": "4531",
+          "acceptedTotal": "4531"
+        },
+        {
+          "run": 1,
+          "atMs": 441,
+          "event": "finish",
+          "id": "1",
+          "role": "media-playlist",
+          "resource": "root.m3u8",
+          "status": "0",
+          "acceptedTotal": "4531"
+        }
+      ],
+      "cleanup": {
+        "run": 1,
+        "atMs": 1236,
+        "event": "forceDispose",
+        "id": "1",
+        "role": "media-playlist",
+        "resource": "root.m3u8",
+        "reads": "1",
+        "acceptedTotal": "4531",
+        "finishStatus": "0",
+        "forced": "true"
+      }
+    },
+    {
+      "sdkId": 2,
+      "resource": "r1.ts",
+      "bytesAccepted": 291588,
+      "sequence": [
+        {
+          "run": 1,
+          "atMs": 455,
+          "event": "open",
+          "id": "2",
+          "role": "mpegts",
+          "resource": "r1.ts",
+          "url": "https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/r1.ts"
+        },
+        {
+          "run": 1,
+          "atMs": 457,
+          "event": "read",
+          "id": "2",
+          "role": "mpegts",
+          "resource": "r1.ts",
+          "offset": "0",
+          "length": "-1"
+        },
+        {
+          "run": 1,
+          "atMs": 645,
+          "event": "header",
+          "id": "2",
+          "role": "mpegts",
+          "resource": "r1.ts",
+          "length": "291588",
+          "mime": "video/mp2t",
+          "range": "-"
+        },
+        {
+          "run": 1,
+          "atMs": 645,
+          "event": "offer",
+          "id": "2",
+          "role": "mpegts",
+          "resource": "r1.ts",
+          "offset": "0",
+          "bytes": "291588"
+        },
+        {
+          "run": 1,
+          "atMs": 646,
+          "event": "data",
+          "id": "2",
+          "role": "mpegts",
+          "resource": "r1.ts",
+          "offset": "0",
+          "result": "291588",
+          "acceptedTotal": "291588"
+        },
+        {
+          "run": 1,
+          "atMs": 670,
+          "event": "finish",
+          "id": "2",
+          "role": "mpegts",
+          "resource": "r1.ts",
+          "status": "0",
+          "acceptedTotal": "291588"
+        }
+      ],
+      "cleanup": {
+        "run": 1,
+        "atMs": 671,
+        "event": "close",
+        "id": "2",
+        "role": "mpegts",
+        "resource": "r1.ts",
+        "reads": "1",
+        "acceptedTotal": "291588",
+        "finishStatus": "0",
+        "forced": "false"
+      }
+    },
+    {
+      "sdkId": 3,
+      "resource": "r2.ts",
+      "bytesAccepted": 288204,
+      "sequence": [
+        {
+          "run": 1,
+          "atMs": 672,
+          "event": "open",
+          "id": "3",
+          "role": "mpegts",
+          "resource": "r2.ts",
+          "url": "https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/r2.ts"
+        },
+        {
+          "run": 1,
+          "atMs": 673,
+          "event": "read",
+          "id": "3",
+          "role": "mpegts",
+          "resource": "r2.ts",
+          "offset": "0",
+          "length": "-1"
+        },
+        {
+          "run": 1,
+          "atMs": 891,
+          "event": "header",
+          "id": "3",
+          "role": "mpegts",
+          "resource": "r2.ts",
+          "length": "288204",
+          "mime": "video/mp2t",
+          "range": "-"
+        },
+        {
+          "run": 1,
+          "atMs": 891,
+          "event": "offer",
+          "id": "3",
+          "role": "mpegts",
+          "resource": "r2.ts",
+          "offset": "0",
+          "bytes": "288204"
+        },
+        {
+          "run": 1,
+          "atMs": 893,
+          "event": "data",
+          "id": "3",
+          "role": "mpegts",
+          "resource": "r2.ts",
+          "offset": "0",
+          "result": "288204",
+          "acceptedTotal": "288204"
+        },
+        {
+          "run": 1,
+          "atMs": 919,
+          "event": "finish",
+          "id": "3",
+          "role": "mpegts",
+          "resource": "r2.ts",
+          "status": "0",
+          "acceptedTotal": "288204"
+        }
+      ],
+      "cleanup": {
+        "run": 1,
+        "atMs": 920,
+        "event": "close",
+        "id": "3",
+        "role": "mpegts",
+        "resource": "r2.ts",
+        "reads": "1",
+        "acceptedTotal": "288204",
+        "finishStatus": "0",
+        "forced": "false"
+      }
+    }
+  ],
+  "canceledLeaf": {
+    "sdkMediaSourceId": 4,
+    "segmentIndexOneBased": 3,
+    "attempt": 3,
+    "nativeOpenRead": [
+      {
+        "run": 1,
+        "atMs": 920,
+        "event": "open",
+        "id": "4",
+        "role": "mpegts",
+        "resource": "r3.ts",
+        "url": "https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/r3.ts"
+      },
+      {
+        "run": 1,
+        "atMs": 921,
+        "event": "read",
+        "id": "4",
+        "role": "mpegts",
+        "resource": "r3.ts",
+        "offset": "0",
+        "length": "-1"
+      }
+    ],
+    "requestAdmitted": {
+      "run": 1,
+      "atMs": 922,
+      "event": "request",
+      "role": "segment",
+      "method": "GET",
+      "index": "3",
+      "attempt": "3"
+    },
+    "sdkDispatch": {
+      "run": 1,
+      "atMs": 923,
+      "event": "sdkDispatch",
+      "role": "segment",
+      "index": "3",
+      "attempt": "3"
+    },
+    "trigger": {
+      "event": {
+        "run": 1,
+        "atMs": 923,
+        "event": "sdkDispatch",
+        "role": "segment",
+        "index": "3",
+        "attempt": "3"
+      },
+      "rawLine": "11-24 13:18:14.898  3292  3292 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=923 event=sdkDispatch role=segment index=3 attempt=3",
+      "noticedAtHost": "2026-11-24T13:18:15.021+08:00",
+      "source": "live",
+      "hostReceiveToStopTouchMs": 0,
+      "stopTouchStartedAtHost": "2026-11-24T13:18:15.021+08:00",
+      "point": [
+        154,
+        1197
+      ],
+      "stopTouchReturnedAtHost": "2026-11-24T13:18:15.358+08:00"
+    },
+    "stop": {
+      "run": 1,
+      "atMs": 1235,
+      "event": "stop",
+      "reason": "button",
+      "firstFrame": "false"
+    },
+    "sdkDestroy": {
+      "run": 1,
+      "atMs": 1236,
+      "event": "sdkDestroy",
+      "role": "segment",
+      "index": "3",
+      "attempt": "3",
+      "wasPending": "true",
+      "result": "returned"
+    },
+    "sdkLateReject": {
+      "run": 1,
+      "atMs": 1865,
+      "event": "sdkLateReject",
+      "role": "segment",
+      "index": "3",
+      "attempt": "3"
+    },
+    "mediaSourceForceDispose": {
+      "run": 1,
+      "atMs": 1236,
+      "event": "forceDispose",
+      "id": "4",
+      "role": "mpegts",
+      "resource": "r3.ts",
+      "reads": "1",
+      "acceptedTotal": "0",
+      "finishStatus": "-1",
+      "forced": "true"
+    },
+    "mediaSourceLateClose": {
+      "run": 1,
+      "atMs": 1252,
+      "event": "close",
+      "id": "4",
+      "role": "mpegts",
+      "resource": "r3.ts",
+      "reads": "1",
+      "acceptedTotal": "0",
+      "finishStatus": "-1",
+      "forced": "true"
+    },
+    "lateReadDropped": {
+      "run": 1,
+      "atMs": 1279,
+      "event": "readDropped",
+      "id": "4"
+    },
+    "mediaSourceAcceptedBytes": 0,
+    "resourceReleased": {
+      "run": 1,
+      "atMs": 1236,
+      "event": "resourceReleased",
+      "bytes": "0",
+      "id": "https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/r3.ts"
+    },
+    "observedAfterDispatchHostMs": 32346
+  },
+  "teardown": [
+    {
+      "run": 1,
+      "atMs": 1245,
+      "event": "retired",
+      "networkAllowed": "false"
+    },
+    {
+      "run": 1,
+      "atMs": 1245,
+      "event": "playerStopPath",
+      "state": "initialized",
+      "action": "release"
+    },
+    {
+      "run": 1,
+      "atMs": 1247,
+      "event": "grantCleared",
+      "saved": "true"
+    },
+    {
+      "run": 1,
+      "atMs": 1260,
+      "event": "release"
+    },
+    {
+      "run": 1,
+      "atMs": 1260,
+      "event": "runClosed",
+      "playerCreated": "true"
+    }
+  ],
+  "httpsDispatches": 4,
+  "firstFrameObserved": false,
+  "cleanup": {
+    "probeAbsent": true,
+    "layoutAbsent": true,
+    "temporarySurfaceAbsent": true,
+    "retainedMainSignedAssociation": "f303a4c9309a998ecc4e5e6806e8dcbf5044e36160c8b3b81ebd70e7f8b38ea5",
+    "mainMetadataReadOnlyBeforeAfter": {
+      "bundleName": "com.hy.player",
+      "versionName": "1.0.0",
+      "versionCode": 1000000,
+      "debug": true
+    },
+    "mainMetadataReadOnlyMatches": true
+  },
+  "shutdown": {
+    "officialStop": {
+      "rc": 0,
+      "stdout": "Stop emulator M0_Phone_Land successfully",
+      "stderr": ""
+    },
+    "officialM0IsRunning": false,
+    "observedAfterStop": [
+      "true",
+      "true",
+      "true",
+      "false"
+    ],
+    "targets": {
+      "rc": 0,
+      "stdout": "[Empty]",
+      "stderr": ""
+    },
+    "forwardings": {
+      "rc": 0,
+      "stdout": "[Empty]",
+      "stderr": ""
+    },
+    "retainedMainSignedAssociation": "f303a4c9309a998ecc4e5e6806e8dcbf5044e36160c8b3b81ebd70e7f8b38ea5",
+    "checkedAt": "2026-11-24T13:19:56.717+08:00"
+  }
+}

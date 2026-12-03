@@ -1,0 +1,56 @@
+{
+  "apiType": "stageMode",
+  "buildOption": {
+    "resOptions": {
+      "copyCodeResource": {
+        "enable": false
+      }
+    },
+    "externalNativeOptions": {
+      "path": "./src/main/cpp/capability/CMakeLists.txt",
+      "arguments": "-DOHOS_STL=c++_static",
+      "cppFlags": "-std=c++17",
+      "abiFilters": [
+        "arm64-v8a",
+        "x86_64"
+      ]
+    }
+  },
+  "buildOptionSet": [
+    {
+      "name": "release",
+      "resOptions": {
+        "ignoreResourcePattern": [
+          "**/probe_local.mp4",
+          "**/sample_audio_90s.mp3",
+          "**/sample_video_75s.mp4",
+          "**/subtitle_big5.smi",
+          "**/subtitle_demo.ass",
+          "**/subtitle_demo.smi",
+          "**/subtitle_demo.srt",
+          "**/subtitle_demo.sub",
+          "**/subtitle_gbk.srt",
+          "**/subtitle_long.srt",
+          "**/subtitle_secondary.vtt",
+          "**/subtitle_utf16be.srt",
+          "**/subtitle_utf16le.vtt"
+        ]
+      },
+      "arkOptions": {
+        "obfuscation": {
+          "ruleOptions": {
+            "enable": false,
+            "files": [
+              "./obfuscation-rules.txt"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "targets": [
+    {
+      "name": "default"
+    }
+  ]
+}

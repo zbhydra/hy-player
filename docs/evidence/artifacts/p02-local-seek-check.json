@@ -1,0 +1,72 @@
+{
+  "sdk_api": 26,
+  "engine": "A",
+  "source": "local FD",
+  "former_build": {
+    "sha256": "4de089afb6778b8927725cd0ded9b89d83e08d3d7dfdef930623c6a62bfcc030",
+    "single_visible_tap_requests_ms": [
+      12292,
+      1208
+    ],
+    "sdk_callback_positions_ms": [
+      12292,
+      1208
+    ],
+    "later_frame": "T14 01.208 F0029"
+  },
+  "diagnostic_build": {
+    "sha256": "5a02fe7ef7acd41e8448c91ecefdefc8a6936098224dd3178210eb3531535bc0",
+    "hidden_controls": {
+      "osd_interactive": false,
+      "opacity": 0.0
+    },
+    "visible_tap": {
+      "begin_ms": 12292,
+      "click_ms": 12292,
+      "stale_end_ms": 1169,
+      "commits_ms": [
+        12292
+      ]
+    },
+    "visible_thumb_drag": {
+      "initial_ms": 12292,
+      "moving_callbacks": 42,
+      "commits_ms": [
+        21792
+      ],
+      "sdk_callback_ms": 21792
+    }
+  },
+  "normal_retest": {
+    "sha256": "4fe3fbfa0bef724640973219b7218ed7c5da5cce393b72cccaf9c87443da8855",
+    "build_duration_ms": 17481,
+    "only_changed_file": "PlayerPage.ets",
+    "file_sha256": "26e5d369c241707f65af83f16a872094bb04879aec154864b55edbf945e10872",
+    "visible_tap_sdk_requests_ms": [
+      12292
+    ],
+    "visible_tap_sdk_callbacks_ms": [
+      12292
+    ],
+    "paused_slider_ms": 12292,
+    "later_frame": "T14 12.291 F0295",
+    "first_presented_frame_pts_ms": null,
+    "first_presented_latency_ms": null
+  },
+  "earlier_input_classifications": {
+    "horizontal_swipe": "gesture-horizontal",
+    "right_key": "shortcut"
+  },
+  "reviewed_host_suites_passed": {
+    "targeted_slider": 9,
+    "p11_shared": 66
+  },
+  "cleanup": {
+    "only_local_confirmed": true,
+    "system_language_preserved": true,
+    "test_files_removed": true,
+    "normal_package_reinstalled_and_retained": true,
+    "target_and_forwarding_empty": true,
+    "emulator_stopped": true
+  }
+}

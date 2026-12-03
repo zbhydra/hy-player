@@ -1,0 +1,18 @@
+[
+  {
+    "mode": "drain",
+    "pid": 6623,
+    "run": 1,
+    "returncode": 2,
+    "stdout": "",
+    "stderr": "usage: check_device_log.py [-h] [--pid PID] [--run RUN]\n                           [--ui-receipt UI_RECEIPT]\n                           {drain,stop_wait} log\ncheck_device_log.py: error: Probe reported drain outcome=0."
+  },
+  {
+    "mode": "stop_wait",
+    "pid": 6623,
+    "run": 2,
+    "returncode": 2,
+    "stdout": "",
+    "stderr": "usage: check_device_log.py [-h] [--pid PID] [--run RUN]\n                           [--ui-receipt UI_RECEIPT]\n                           {drain,stop_wait} log\ncheck_device_log.py: error: Probe reported stop_wait outcome=0."
+  }
+]

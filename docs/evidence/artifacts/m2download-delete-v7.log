@@ -1,0 +1,26 @@
+L-19 delete evidence v7 (HAP acadd4a2, device 10020)
+2026-11-15
+
+Before deleting completed pause (v6 download, app data preserved by install -r):
+- downloads.json tasks (4): chapter_demo.mp4=completed, pause=completed, broken=failed(404), fast=failed(checksum)
+- library.json items (2): chapter_demo, pause
+- media/offline files (2): chapter_demo (dlmwhf3xw39zaj.mp4, 1,893,481 B), pause (dlmwhf4vig2qlv.mp4, 1,893,481 B)
+
+Action: Downloads page -> pause -> 删除 -> confirmation dialog -> 删除.
+
+After:
+- downloads.json tasks (3): chapter_demo.mp4=completed, broken=failed, fast=failed (pause removed)
+- library.json items (1): chapter_demo
+- media/offline files (1): dlmwhf3xw39zaj.mp4 (chapter_demo); pause removed
+
+Raw ls -l after delete:
+-rw-rw---- 1 20020063 20020063 1893481 2026-11-15 13:57 dlmwhf3xw39zaj.mp4
+
+Artifacts:
+- m2download-v7-delete-before-downloads.json
+- m2download-v7-delete-before-library.json
+- m2download-v7-delete-after-downloads.json
+- m2download-v7-delete-after-library.json
+- m2download-v7-downloads-final.json
+- m2download-v7-library-final.json
+- screenshots/M2/download/phone-download-deleted-v7.jpg

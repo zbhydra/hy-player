@@ -1,0 +1,20 @@
+M1Cv2p1 screenshot inventory (2026-11-13)
+Capture method: hdc shell snapshot_display -t png -f /data/local/tmp/shot.png + hdc file recv; no crop or stitching.
+
+file                                                 device                   size                bytes sha256
+M1Cv2p1-phone10020-more-sheet-en.png                 phone 10020              1320x2232          253219 c6a3cc79548a2bbdedb9942544a2504ecf421da80d885c403f5011bc81ae30d0
+M1Cv2p1-phone10020-playback-settings-top.png         phone 10020              1320x2232          197629 be24d9c5550ff82c22f9f614eb90b8ea8f9279348536d51868350dc88ca72448
+M1Cv2p1-phone10020-error-404.png                     phone 10020              1320x2232          102182 ad047f2c12e5bffef7fea2a9cfb72f88aa327bea36442c4abb18cb7652a0a465
+M1Cv2p1-phone10020-network-en.png                    phone 10020              1320x2232          329593 a5d6070839435ed9f27f6025bf2b5a91c2f96e1cf30278c7b75c092e6c8b0f76
+M1Cv2p1-phone10020-settings-subtitle-en.png          phone 10020              1320x2232          307318 05bbe80b7a83179c92acb8931c2dda399ffc8b5ff173aa6e70f1ebfc7adce92d
+M1Cv2p1-phone10020-media-info.png                    phone 10020              1320x2232          187576 17f023fea49904ea18bf1baf7b35c685910567defc26b933be87c82b1e83fcb7
+M1Cv2p1-tablet10055-network-zh.png                   tablet 10055             2880x1920          314453 1dd0793e8e8b9d6fc2ae4d0dbfee60dfa54b4c828c160bd4aba98c3465418f6c
+M1Cv2p1-tablet10055-settings-subtitle-zh.png         tablet 10055             2880x1920          357905 2705db752a9d352767bef7a4420646912c89f50ad9cb163313af12899c174d2f
+M1Cv2p1-foldable10057-subtitle-dual.png              foldable 10057 unfolded  2210x2416          784330 c37afa247035afe6ceca35c9b8665be213295675fa9bffdd793ddf260015ced9
+M1Cv2p1-foldable10057-network-zh.png                 foldable 10057 unfolded  2210x2416          434571 357bc90724c1c944a79e222990756da5dc56ea94a796c5ace62ac6584d4ff163
+
+Notes:
+- phone 10020: flow Library -> chapter_demo -> More; English set via Settings > Language > English.
+- playback settings screenshot taken after scrolling the sheet down, closing, reopening (scroll reset verified).
+- 404 screenshot taken 2s after selecting More > 404 source; text stayed 媒体资源不存在（404）.
+- tablet/foldable remained in Chinese; foldable dual subtitle screenshot uses the paused 3s cue with both texts visible.

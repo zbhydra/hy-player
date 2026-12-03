@@ -1,0 +1,18 @@
+M1Cv2 device inventory (2026-11-12)
+====================================
+127.0.0.1:5555  tablet    HarmonyOS 7.0.0.107  API 26  2880x1920  UDID 454D55057494E058383603F881AD57C914CADA85BC8E800C7733300000000000
+127.0.0.1:5557  foldable  HarmonyOS 7.0.0.107  API 26  unfolded 2210x2416 (cover 1080x2444)  UDID 454D55057494E05838360E8B9829757CF4F289B19AE93CD7A9D0500000000000
+127.0.0.1:5559  phone     HarmonyOS 7.0.0.107  API 26  1280x2832  UDID 454D55057494E05838360602A8A1C3A9C4383882D8D6C24E024F800000000000
+127.0.0.1:10001 phone     HarmonyOS 6.1.0.126  API 24  1280x2832  UDID 454D55057494E0583836040622BB08FD84DF3B9814A3EEF3C7FF400000000000
+
+Notes
+-----
+- 5555/5557/5559 were started from E:/Emulator without -hdcPort; the emulator
+  auto-assigned 5555/5557/5559. 5559 later became contended by
+  com.telegram.haos (another worker). Phone main flows moved to 10001 API24.
+- 5557 was unfolded with:
+  Emulator.exe -instance M0_Foldable -foldedState open
+  snapshot_display reports 2210x2416 after unfolding.
+- 5559 chapter/A-B/frame evidence was captured on the final HAP before the
+  Telegram contention; later 5559 screenshots were not used.
+- Final HAP b9fb36d3 installed on all four targets (install -r).

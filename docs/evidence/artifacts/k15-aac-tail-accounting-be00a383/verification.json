@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-26",
+  "result": "PASS_E_LOCAL_AAC_HANDOFF_STOP_AND_NATURAL_END",
+  "device": "M0_Phone_Land API 26 x86_64 emulator",
+  "signedDebugSha256": "be00a3833cf6a15aeaa3ee49dc12bdf51d9aafd0fbedf970b775738fd93b012f",
+  "sourceSeal": "50d718732ed222607c112d69b68fad3d636892b74eefd9608c6d23d16af879e1",
+  "sdkSeal": "1b1b81c78bb09bd8e7204ba739399ffa03775d77e9c40130fff15d1cfc548a01",
+  "deviceSeal": "0abe7ebd65523ba745065f9dee58d402c95185f237884d3281ecba8bb12d9047",
+  "sourceMembers": 10,
+  "sdkMembers": 25,
+  "deviceMembers": 37,
+  "strictSourceReplay": true,
+  "hostGroups": 24,
+  "pausedAndResumedPositionMs": [
+    500,
+    1500
+  ],
+  "nativeNaturalEndPositionMs": 2000,
+  "nativeTerminalMetadata": {
+    "packets": 88,
+    "decoded_frames": 90112,
+    "stale_pts_us": 1974000,
+    "same_pcm": 0
+  },
+  "originalAppFingerprintEqual": true,
+  "cleanedRegenerableBytes": 365748272
+}

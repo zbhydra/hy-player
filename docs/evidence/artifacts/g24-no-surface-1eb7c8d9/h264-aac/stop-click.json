@@ -1,0 +1,20 @@
+{
+  "startQpc100ns": 7571304452072,
+  "returnQpc100ns": 7571309307212,
+  "input": {
+    "hostAt": "2026-11-25T15:01:47.210+08:00",
+    "point": [
+      660,
+      710
+    ],
+    "node": {
+      "type": "Button",
+      "text": "Stop and release",
+      "description": "",
+      "bounds": "[48,638][1272,782]",
+      "visible": "true",
+      "enabled": "true"
+    },
+    "ack": "No Error"
+  }
+}

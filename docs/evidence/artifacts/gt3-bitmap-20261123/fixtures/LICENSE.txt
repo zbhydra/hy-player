@@ -1,0 +1,9 @@
+SPDX-License-Identifier: CC0-1.0
+
+The files tiles.sup, tiles.idx, and tiles.sub are original fixture data generated
+by ../make_fixtures.py. The drawings are two geometric patterns with three
+alpha levels. The fixtures use no video, fonts, images, or subtitle files from
+another work. The fixture data is dedicated to the public domain under CC0 1.0
+Universal and may be redistributed.
+
+https://creativecommons.org/publicdomain/zero/1.0/

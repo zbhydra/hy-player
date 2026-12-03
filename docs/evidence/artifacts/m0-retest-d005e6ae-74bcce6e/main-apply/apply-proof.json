@@ -1,0 +1,184 @@
+{
+  "completedUtc": "2026-11-24T15:10:54.267155+00:00",
+  "sourceInventory": {
+    "roots": [
+      "AppScope",
+      "entry/src/main"
+    ],
+    "configPathsFromManifest": true,
+    "beforeCount": 2062,
+    "before": {
+      "path": ".tmp/gt1-hls-main-checked-entry-20261124/baseline-source.sha256",
+      "sha256": "b5dcddb3b8352382cf35f213d44fc06f269038de176695a54eadef422ece98cd"
+    },
+    "afterCount": 2069,
+    "after": {
+      "path": ".tmp/gt1-hls-main-checked-entry-20261124/candidate-source.sha256",
+      "sha256": "048acdbc6f5f77f4722064ccf2d9e206cbbd45180d606c121a1f0e850b5c9846"
+    },
+    "postHostMatchesAfterManifest": true
+  },
+  "approval": {
+    "publishedPatch": {
+      "path": ".tmp/gt1-hls-main-checked-entry-20261124/checked-hls-main.patch",
+      "sha256": "3a5334907061cef5448e761d29f9a50eab7b1ef8a24426cf835a005d9e6e4989"
+    },
+    "seal": {
+      "path": ".tmp/gt1-hls-main-checked-entry-20261124/SHA256SUMS",
+      "sha256": "2718d852bdd76af3a5385366990b1c1088d217e170d2551a835851a75b25b756"
+    },
+    "sealEntriesVerified": 31,
+    "strictApplyCheck": true
+  },
+  "changes": {
+    "updated": {
+      "entry/src/main/ets/core/player/PlayerTypes.ets": "f7d95bca45eb78a0df9491fc84277085c7141061dd1666207bf9e1b93453994d",
+      "entry/src/main/ets/engine/AvPlayerEngine.ets": "1bbc9140efdce964a4992cf0e916f04a01f423368efb0f421967292bb86a6b1c",
+      "entry/src/main/ets/engine/MediaSourceResolver.ets": "aad5e1a73a25c59dbdbc5071b4de93218b5e6d07de1583b24744383a613b4532",
+      "entry/src/main/ets/engine/PlayerController.ets": "8bd3fc3f2cdce85d0ff591450779fc23147e806e2f540a9748b490e40d8d385c",
+      "entry/src/main/ets/features/library/PlaybackHandoff.ets": "5ce03ba25a37fb3bbf77c8d07e076ae0ace9c4e9c0706a2d5cccf4ea589ca853",
+      "entry/src/main/ets/features/share/ExternalOpenService.ets": "60b8e1dd480c8e337b7475a087a5d3b621a960db60676252a2a2c52253db2295",
+      "entry/src/main/ets/features/share/ExternalOpenTypes.ets": "a2622141ed0e018a383c0aaefc9850d74a05a0ebd8bd043938f8b55b5aaab7cb",
+      "entry/src/main/ets/pages/Index.ets": "98a4cbeb1a921ecd76033b0601f51c08f72d9525ebcdfb6a74c02061142b73a2",
+      "entry/src/main/ets/pages/PlayerPage.ets": "4786e7134dfc243803b850d9b96f2b5716fccca79e2afa74274f423a4468f629",
+      "entry/src/main/resources/base/element/string.json": "1e60784b68f1d78db9dc6d4890e246d9168ff76771bbbb866367b968d6c7c91a",
+      "entry/src/main/resources/en_US/element/string.json": "a5536ce2a03fce1a36a603e6a9f4d7fe5f68fca8e7f796b16beaa913fb528098",
+      "entry/src/main/resources/zh_Hant/element/string.json": "bbccaa695034c18dc5bf514fa6d1ae867b7b982dbc259c5c1568307c2e08fe0f"
+    },
+    "added": {
+      "entry/src/main/ets/engine/CheckedHlsSession.ets": "a23b1f1e7d1389100e6b28e69d0854fcf6d6f0cc0ecafa4062b9616c24128218",
+      "entry/src/main/ets/engine/CheckedHlsTransport.ets": "48797def512a1305fabaa3b7b7ddb234190048aa5e471682df7e290f6bc2f88d",
+      "entry/src/main/ets/engine/HlsPlanTargets.ets": "1176d82ea92d651c784d73f3bd52389b2d9b9cdbbcc68150dee8994f7eb9ff5e",
+      "entry/src/main/ets/engine/HlsPlaylistAcquisition.ets": "1696cee5fe73f65d42402f7d08b1752580c799bd6179fc5924f120e0a0b3c66d",
+      "entry/src/main/ets/engine/HlsVodResourcePlan.ets": "89e0ce2275539e0c5fd2d43c2d5c0e1324f24fe5b6ec0bb1c4619fdf619867d1",
+      "entry/src/main/ets/engine/LazyHlsMediaLoader.ets": "69298bb47b50cfadeb49c0956c842d20de50f2dff730ebe6e6f87c27d8ce644d",
+      "entry/src/main/ets/features/share/AuthorizedHlsSelection.ets": "11a269790752d3898b6ac985fc6b1906ac09b8c2cc95a0c967c64373f0c9e77f"
+    },
+    "updatedAndAdded": {
+      "entry/src/main/ets/core/player/PlayerTypes.ets": "50ac264dd42c7f468a05d55cfefabc3ededc013ea4fcd48883a1d63d7d9aa175",
+      "entry/src/main/ets/engine/AvPlayerEngine.ets": "149d41990861bf84ecc0d9931e818a7a231389dab435d218fe169a595ed7fb9f",
+      "entry/src/main/ets/engine/CheckedHlsSession.ets": "a23b1f1e7d1389100e6b28e69d0854fcf6d6f0cc0ecafa4062b9616c24128218",
+      "entry/src/main/ets/engine/CheckedHlsTransport.ets": "48797def512a1305fabaa3b7b7ddb234190048aa5e471682df7e290f6bc2f88d",
+      "entry/src/main/ets/engine/HlsPlanTargets.ets": "1176d82ea92d651c784d73f3bd52389b2d9b9cdbbcc68150dee8994f7eb9ff5e",
+      "entry/src/main/ets/engine/HlsPlaylistAcquisition.ets": "1696cee5fe73f65d42402f7d08b1752580c799bd6179fc5924f120e0a0b3c66d",
+      "entry/src/main/ets/engine/HlsVodResourcePlan.ets": "89e0ce2275539e0c5fd2d43c2d5c0e1324f24fe5b6ec0bb1c4619fdf619867d1",
+      "entry/src/main/ets/engine/LazyHlsMediaLoader.ets": "69298bb47b50cfadeb49c0956c842d20de50f2dff730ebe6e6f87c27d8ce644d",
+      "entry/src/main/ets/engine/MediaSourceResolver.ets": "b85494f1fb42ce3f1f1c3abb4f9d269d60d8a6de0406a582b4563b48c35ec14f",
+      "entry/src/main/ets/engine/PlayerController.ets": "a63ada367e8cb1faf8cb0ee807fa1290cf73bb284354d230d45842e6e30398a1",
+      "entry/src/main/ets/features/library/PlaybackHandoff.ets": "047606a15abdcb3c7bd53cfd23f4a4dec44a5e992503b671c5920493a6ddea21",
+      "entry/src/main/ets/features/share/AuthorizedHlsSelection.ets": "11a269790752d3898b6ac985fc6b1906ac09b8c2cc95a0c967c64373f0c9e77f",
+      "entry/src/main/ets/features/share/ExternalOpenService.ets": "dc90f401e0575d0783a01b262d527e4b91b26c2dbdcf529d9397ab95cb4291c9",
+      "entry/src/main/ets/features/share/ExternalOpenTypes.ets": "9ddc0dc194efab59b142ba8443a0072a22ef824a55a1db892231986bc736da48",
+      "entry/src/main/ets/pages/Index.ets": "61b79c4e22448ead12e42995f3ae9d44a59a3fe4b782744355391e8f2ffae206",
+      "entry/src/main/ets/pages/PlayerPage.ets": "ef882d1ad7906c5248cd809724a2111764ee34409fba3f34b25657211fbe4814",
+      "entry/src/main/resources/base/element/string.json": "a4454323c53327ec1812c3f0f7405d3cdc5edceb7aef8685bed01a6cac8e81c8",
+      "entry/src/main/resources/en_US/element/string.json": "2c2972a02b33896ea226caec0eae3202d394b3038b13ae5ef8cfadc8a9f105a2",
+      "entry/src/main/resources/zh_Hant/element/string.json": "a6ce5001d2cb3cb682653366cae750c4065bf4727ff53bc142f5a42a561fc577"
+    },
+    "protectedFilesMatchingBefore": {
+      "build-profile.json5": "cf90e19b1ab96fd568783c837c395a69ca95f448625bb07384f0c9c2a0d5c78f",
+      "entry/build-profile.json5": "980e29fb49753bcac3226712773b14ce57ffb616c1a918a9c37a8af57cb620f6",
+      "entry/src/main/cpp/systemdemux/SurfaceVideoSession.cpp": "088a3e861f15ea3f26fc20cec6507b354048dc946500f9d82b72225b0a3328fd",
+      "entry/src/main/cpp/systemdemux/SurfaceVideoSession.h": "dc0bdabfdf924a9e644c44863890de7dc4bdb770858c6a5b1dfb7d95a750628e",
+      "entry/src/main/module.json5": "654b6dc1ea6b2adc42d7c0a8b3ce7abcc8a75882eb864728b246d59d0730187a"
+    },
+    "docsAndDeviceWrites": 0
+  },
+  "rollback": {
+    "beforeCopies": {
+      "path": ".tmp/gt1-hls-main-closed-apply-20261124/before.sha256",
+      "sha256": "0748307b5ee5e5e4ace93dc8c7f4b0429c62ba6baf5817e1e970349a9f66e625"
+    },
+    "strictReverseCheck": true,
+    "reverseOnlyAgainstAnExactCandidateOrVerifiedUnchangedAffectedPaths": [
+      "core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol",
+      "apply",
+      "--reverse",
+      "--check",
+      "--whitespace=error-all",
+      ".tmp/gt1-hls-main-checked-entry-20261124/checked-hls-main.patch"
+    ]
+  },
+  "host": {
+    "passed": 4,
+    "failed": 0,
+    "closedGateValue": false,
+    "source": "Actual Main after apply",
+    "preapplyPass": 3,
+    "approvedBaselineLog": {
+      "path": ".tmp/gt1-hls-main-checked-entry-20261124/host-baseline.tap",
+      "sha256": "c43aba087a684a77808363dd4052ae8208b5b391467284bca269968b23464c5a"
+    },
+    "harness": {
+      "path": ".tmp/gt1-hls-main-checked-entry-20261124/host-main.cjs",
+      "sha256": "17772f9d7a3580280734d1bdd42643993a79a55c47c5cf9090954a50c23901c4"
+    },
+    "inMemoryPathReplacements": [
+      [
+        "path.join(stage, 'overlay', relative)",
+        "path.join(repo, relative)"
+      ],
+      [
+        "path.join(stage, 'baseline-source.sha256')",
+        "path.join(stage, 'candidate-source.sha256')"
+      ],
+      [
+        "path.join(stage, 'overlay/entry/src/main/ets/engine/CheckedHlsSession.ets')",
+        "path.join(repo, 'entry/src/main/ets/engine/CheckedHlsSession.ets')"
+      ],
+      [
+        "const overlay = path.join(__dirname, replayBaseline ? '../..' : 'overlay', moduleRoot);",
+        "const overlay = path.join(__dirname, '../..', moduleRoot);"
+      ]
+    ],
+    "results": {
+      "path": ".tmp/gt1-hls-main-closed-apply-20261124/host-closed-main.tap",
+      "sha256": "05a88077ee3068b000a27e08a585a8c20a7153a30ae4cff30d7ee060380b7d8f"
+    }
+  },
+  "priorSdk": {
+    "sourceMatchesAppliedAfterManifest": true,
+    "seal": {
+      "path": ".tmp/gt1-hls-main-closed-sdk-20261124/SHA256SUMS",
+      "sha256": "97319d706a3bbd12d47c629406ca06a07fc2aeeb587f1c2216dafcc63ff2cae0"
+    },
+    "packageProof": {
+      "path": ".tmp/gt1-hls-main-closed-sdk-20261124/package-proof.json",
+      "sha256": "865367208621ee50aad288d7316e1ad49ed7fa29e3fcb6cca794bc145cfb49b6"
+    },
+    "signingProof": {
+      "path": ".tmp/gt1-hls-main-closed-sdk-20261124/signed-debug-proof.json",
+      "sha256": "96e8810c27de601984bd8f33475ee95eca4319fc6476f8b452b1bf4f37aedc79"
+    },
+    "signedDebug": {
+      "path": ".tmp/gt1-hls-main-closed-sdk-20261124/hyplayer-hls-closed-debug-signed.hap",
+      "sha256": "d005e6ae911af2adefddf45c1faaf58e539affa5e9ae23fc756d3d94a7732c53"
+    },
+    "unsignedDebug": {
+      "path": ".tmp/gt1-hls-main-closed-sdk-20261124/hyplayer-hls-closed-debug-unsigned.hap",
+      "sha256": "5421cb02e28c04f3d1d465e41ca2c45e30a60714fefd0d74484b3727ec1c3dd0"
+    },
+    "unsignedRelease": {
+      "path": ".tmp/gt1-hls-main-closed-sdk-20261124/hyplayer-hls-closed-release-unsigned.hap",
+      "sha256": "20ad1650d1b3653d70c38b843894a62dc7de49d5a3ec44da0c0c26c09a3895bb"
+    }
+  },
+  "priorD005Device": {
+    "seal": {
+      "path": ".tmp/gt1-hls-main-closed-retest-20261124/device/device-artifacts.sha256",
+      "sha256": "a3b3ce88071640b3a0998e43f589e8ed652661381719019b2d3410dc18f4bfc5"
+    },
+    "sealEntriesVerified": 66,
+    "summary": {
+      "path": ".tmp/gt1-hls-main-closed-retest-20261124/device/device-evidence-summary.json",
+      "sha256": "91027217887570ce448ad5231add40f487fc115e4b3ee34896827fad1de4dbc0"
+    },
+    "pid": 4247,
+    "closedDialogHiddenAndOrdinaryCancel": true,
+    "normalLocalFdFirstFrameAndRelease": true
+  },
+  "gate": {
+    "G-T1": "OPEN",
+    "checkedHlsPlaybackEnabled": false
+  }
+}

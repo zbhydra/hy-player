@@ -1,0 +1,14 @@
+{
+  "L13-1124-A.mp4": {
+    "bytes": 291706,
+    "sha256": "b02f03c4699c5ba77802bd4e96f72bf91abae91271a5f6e48bbfadaf6f286b51"
+  },
+  "nested/L13-1124-B.mp4": {
+    "bytes": 42292,
+    "sha256": "bbed385cca95c8093c216c01d5e0a74d7300919a72a81db3ef03495f3b2fff22"
+  },
+  "HyL13-1124-BOM.m3u8": {
+    "bytes": 93,
+    "sha256": "37cd18eb6cc366edcf2b96d58556514f35e030687517bcb6efc89c59265e95e4"
+  }
+}

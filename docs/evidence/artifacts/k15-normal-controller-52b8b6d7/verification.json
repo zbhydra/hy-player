@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-26",
+  "result": "PASS_HOST_AND_ORDINARY_ENTRY_SDK_BUILD",
+  "sourceSha256": "e3ac5047d75d0f75cc122a895dab66588829af867a82b38278bde8022e585a6f",
+  "sourceSeal": "6d1129cbb532ba0353411264e360c50e5dfb5a5ba74b28768239c12f7615ed34",
+  "sdkSeal": "9755a957b85d8c8bdfaff9a631b8f215f10efe2a23e12e7d1e26b61ffe621469",
+  "members": {
+    "source": 17,
+    "sdk": 22
+  },
+  "hostChecks": 9,
+  "signedOrdinaryDebugSha256": "52b8b6d7fa303f12ea5a4a8d2324bd6e0b37f50ed048a5f6e30aca1bc332f56d",
+  "unsignedDefaultOffReleaseSha256": "6744f87c5ff4bd97a20ec24eb65ac2551da47c71f69af1bac9d0e95ef7f1f168",
+  "runtimeVerificationPending": true,
+  "cleanedBytes": 306707760,
+  "runtimeAttempt": {
+    "result": "INCOMPLETE_PICKER_FIXTURE_DISCOVERY",
+    "deviceSeal": "b82e1819fe8041f39e5775a39c6e9336713c3a25307ba982fb92563f6e62853e",
+    "deviceMembers": 29,
+    "appInstalledAndOpenedOrdinaryLibrary": true,
+    "syntheticSampleVisibleToDocumentPicker": false,
+    "nativeLibraryPlaybackExerciseReached": false,
+    "originalDeviceDataUnchanged": true,
+    "ownedSampleAndCloneCleaned": true
+  },
+  "documentSaveHelper": {
+    "signedSha256": "96bc85995ea5bb94b47b21c55ff9b38e8e4b3bfaaab41c575c65994f3e1edacd",
+    "seal": "d6521954470ee373036f7be28790bb3717fbfb7d5aa5e514ca43f8ef2ddc430f",
+    "sourceAndSdkMembers": 16,
+    "cleanedBytes": 255304044
+  },
+  "runtimeAttemptV2": {
+    "result": "INCOMPLETE_PICKER_FOLDER_NAVIGATION",
+    "deviceSeal": "baefe1979c90acef2c04b0c74146859db2686ef4a40b434cc1f50272115b2457",
+    "deviceMembers": 36,
+    "exactFixtureSavedBySystemProvider": true,
+    "sampleSha256": "7f184397840a4d31c786c4929ec89823af459bacb292c276274eaa380d104ebe",
+    "ownedFolderWasVisible": true,
+    "ownedFolderNavigationConfirmed": false,
+    "nativePlaybackReached": false,
+    "originalDeviceDataUnchanged": true
+  }
+}

@@ -1,0 +1,51 @@
+11-24 10:30:05.131  3407  3407 I A00000/S14AssProbe: alpha_transfer mode=buffered pixel=opaque source=203,71,19,255 actual=203,71,19,255
+11-24 10:30:05.131  3407  3407 I A00000/S14AssProbe: alpha_transfer mode=buffered pixel=straight_half_alpha source=180,96,44,128 actual=90,48,22,128
+11-24 10:30:05.131  3407  3407 I A00000/S14AssProbe: alpha_transfer mode=buffered pixel=premultiplied_half_alpha source=90,48,22,128 actual=45,24,11,128
+11-24 10:30:05.132  3407  3407 I A00000/S14AssProbe: alpha_transfer mode=raw_write pixel=opaque source=203,71,19,255 actual=203,71,19,255
+11-24 10:30:05.132  3407  3407 I A00000/S14AssProbe: alpha_transfer mode=raw_write pixel=straight_half_alpha source=180,96,44,128 actual=180,96,44,128
+11-24 10:30:05.132  3407  3407 I A00000/S14AssProbe: alpha_transfer mode=raw_write pixel=premultiplied_half_alpha source=90,48,22,128 actual=90,48,22,128
+11-24 10:30:05.542  3407  3600 I A00000/S14AssProbe: worker id=1 command=0 ok=1 closed=0
+11-24 10:30:05.552  3407  3600 I A00000/S14AssProbe: worker id=2 command=1 ok=1 closed=0
+11-24 10:30:05.556  3407  3407 I A00000/S14AssProbe: clear sample_ms=0
+11-24 10:30:05.601  3407  3600 I A00000/S14AssProbe: worker id=3 command=1 ok=1 closed=0
+11-24 10:30:06.065  3407  3407 I A00000/S14AssProbe: native_sample sample_ms=600 crc=7f786563 covered=1578 first=0,0,0,0
+11-24 10:30:06.088  3407  3407 I A00000/S14AssProbe: readback sample_ms=600 format=3 alpha=2 stride=432 bytes=18144
+11-24 10:30:06.248  3407  3407 I A00000/S14AssProbe: pixel_compare sample_ms=600 crc=7f786563 different_bytes=0 first_byte=-1 source=0,0,0,0 actual=0,0,0,0
+11-24 10:30:06.249  3407  3407 I A00000/S14AssProbe: pixels sample_ms=600 width=320 x=65 y=57 crop_width=108 crop_height=42 covered=1578 partial=549 crc=7f786563
+11-24 10:30:06.250  3407  3600 I A00000/S14AssProbe: worker id=4 command=1 ok=1 closed=0
+11-24 10:30:06.253  3407  3407 I A00000/S14AssProbe: readback sample_ms=1150 format=3 alpha=2 stride=436 bytes=17876
+11-24 10:30:06.494  3407  3407 I A00000/S14AssProbe: pixels sample_ms=1150 width=320 x=102 y=82 crop_width=109 crop_height=41 covered=1573 partial=547 crc=7c1e6246
+11-24 10:30:06.497  3407  3600 I A00000/S14AssProbe: worker id=5 command=1 ok=1 closed=0
+11-24 10:30:06.650  3407  3407 I A00000/S14AssProbe: native_sample sample_ms=600 crc=7f786563 covered=1578 first=0,0,0,0
+11-24 10:30:06.654  3407  3407 I A00000/S14AssProbe: readback sample_ms=600 format=3 alpha=2 stride=432 bytes=18144
+11-24 10:30:06.874  3407  3407 I A00000/S14AssProbe: pixel_compare sample_ms=600 crc=7f786563 different_bytes=0 first_byte=-1 source=0,0,0,0 actual=0,0,0,0
+11-24 10:30:06.874  3407  3407 I A00000/S14AssProbe: pixels sample_ms=600 width=320 x=65 y=57 crop_width=108 crop_height=42 covered=1578 partial=549 crc=7f786563
+11-24 10:30:06.875  3407  3600 I A00000/S14AssProbe: worker id=6 command=1 ok=1 closed=0
+11-24 10:30:06.875  3407  3407 I A00000/S14AssProbe: clear sample_ms=1950
+11-24 10:30:06.880  3407  3600 I A00000/S14AssProbe: worker id=7 command=1 ok=1 closed=0
+11-24 10:30:06.886  3407  3407 I A00000/S14AssProbe: readback sample_ms=600 format=3 alpha=2 stride=804 bytes=53868
+11-24 10:30:07.529  3407  3407 I A00000/S14AssProbe: pixels sample_ms=600 width=640 x=130 y=115 crop_width=201 crop_height=67 covered=5975 partial=1464 crc=2596ba65
+11-24 10:30:07.531  3407  3600 I A00000/S14AssProbe: worker id=8 command=1 ok=1 closed=0
+11-24 10:30:07.676  3407  3407 I A00000/S14AssProbe: native_sample sample_ms=600 crc=7f786563 covered=1578 first=0,0,0,0
+11-24 10:30:07.679  3407  3407 I A00000/S14AssProbe: readback sample_ms=600 format=3 alpha=2 stride=432 bytes=18144
+11-24 10:30:07.824  3407  3407 I A00000/S14AssProbe: pixel_compare sample_ms=600 crc=7f786563 different_bytes=0 first_byte=-1 source=0,0,0,0 actual=0,0,0,0
+11-24 10:30:07.825  3407  3407 I A00000/S14AssProbe: pixels sample_ms=600 width=320 x=65 y=57 crop_width=108 crop_height=42 covered=1578 partial=549 crc=7f786563
+11-24 10:30:07.826  3407  3600 I A00000/S14AssProbe: worker id=9 command=1 ok=1 closed=0
+11-24 10:30:07.828  3407  3407 I A00000/S14AssProbe: stale sample_ms=1150
+11-24 10:30:07.841  3407  3600 I A00000/S14AssProbe: worker id=10 command=0 ok=1 closed=1
+11-24 10:30:07.844  3407  3600 I A00000/S14AssProbe: worker id=11 command=1 ok=1 closed=0
+11-24 10:30:07.966  3407  3407 I A00000/S14AssProbe: native_sample sample_ms=600 crc=7f786563 covered=1578 first=0,0,0,0
+11-24 10:30:07.968  3407  3407 I A00000/S14AssProbe: readback sample_ms=600 format=3 alpha=2 stride=432 bytes=18144
+11-24 10:30:08.090  3407  3407 I A00000/S14AssProbe: pixel_compare sample_ms=600 crc=7f786563 different_bytes=0 first_byte=-1 source=0,0,0,0 actual=0,0,0,0
+11-24 10:30:08.090  3407  3407 I A00000/S14AssProbe: pixels sample_ms=600 width=320 x=65 y=57 crop_width=108 crop_height=42 covered=1578 partial=549 crc=7f786563
+11-24 10:30:08.091  3407  3600 I A00000/S14AssProbe: worker id=12 command=1 ok=1 closed=0
+11-24 10:30:08.092  3407  3407 I A00000/S14AssProbe: stale sample_ms=1150
+11-24 10:30:08.100  3407  3600 I A00000/S14AssProbe: worker id=13 command=2 ok=1 closed=1
+11-24 10:30:08.101  3407  3600 I A00000/S14AssProbe: worker id=14 command=2 ok=1 closed=0
+11-24 10:30:08.116  3407  3600 I A00000/S14AssProbe: worker id=15 command=0 ok=1 closed=0
+11-24 10:30:08.118  3407  3600 I A00000/S14AssProbe: worker id=16 command=1 ok=1 closed=0
+11-24 10:30:08.254  3407  3407 I A00000/S14AssProbe: native_sample sample_ms=600 crc=7f786563 covered=1578 first=0,0,0,0
+11-24 10:30:08.255  3407  3407 I A00000/S14AssProbe: readback sample_ms=600 format=3 alpha=2 stride=432 bytes=18144
+11-24 10:30:08.381  3407  3407 I A00000/S14AssProbe: pixel_compare sample_ms=600 crc=7f786563 different_bytes=0 first_byte=-1 source=0,0,0,0 actual=0,0,0,0
+11-24 10:30:08.382  3407  3407 I A00000/S14AssProbe: pixels sample_ms=600 width=320 x=65 y=57 crop_width=108 crop_height=42 covered=1578 partial=549 crc=7f786563
+11-24 10:30:08.382  3407  3407 I A00000/S14AssProbe: finish passed=8 expected=8

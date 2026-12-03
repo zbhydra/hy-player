@@ -1,0 +1,37 @@
+11-24 16:05:03.237  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=sourceSelected held=false replaceRun=0 switch=false approved=true
+11-24 16:05:03.254  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=fixtureRequest fixtureId=40 file=master.m3u8 delayMs=0
+11-24 16:05:03.257  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=fixtureReply fixtureId=40 file=master.m3u8 bytes=125
+11-24 16:05:03.257  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=fixtureDestroy fixtureId=40 file=master.m3u8 wasPending=false
+11-24 16:05:03.258  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=fixtureRequest fixtureId=41 file=rendition.m3u8 delayMs=0
+11-24 16:05:03.258  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=fixtureReply fixtureId=41 file=rendition.m3u8 bytes=397
+11-24 16:05:03.259  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=fixtureDestroy fixtureId=41 file=rendition.m3u8 wasPending=false
+11-24 16:05:03.263  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=openSettled current=true
+11-24 16:05:03.335  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=fixtureRequest fixtureId=42 file=segment-00.ts delayMs=0
+11-24 16:05:03.335  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=fixtureReply fixtureId=42 file=segment-00.ts bytes=46248
+11-24 16:05:03.336  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=fixtureDestroy fixtureId=42 file=segment-00.ts wasPending=false
+11-24 16:05:03.351  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=fixtureRequest fixtureId=43 file=segment-01.ts delayMs=0
+11-24 16:05:03.352  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=fixtureReply fixtureId=43 file=segment-01.ts bytes=46248
+11-24 16:05:03.352  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=fixtureDestroy fixtureId=43 file=segment-01.ts wasPending=false
+11-24 16:05:03.368  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=fixtureRequest fixtureId=44 file=segment-02.ts delayMs=0
+11-24 16:05:03.369  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=fixtureReply fixtureId=44 file=segment-02.ts bytes=50196
+11-24 16:05:03.369  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=fixtureDestroy fixtureId=44 file=segment-02.ts wasPending=false
+11-24 16:05:03.385  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=fixtureRequest fixtureId=45 file=segment-03.ts delayMs=0
+11-24 16:05:03.386  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=fixtureReply fixtureId=45 file=segment-03.ts bytes=53768
+11-24 16:05:03.386  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=fixtureDestroy fixtureId=45 file=segment-03.ts wasPending=false
+11-24 16:05:03.401  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=fixtureRequest fixtureId=46 file=segment-04.ts delayMs=0
+11-24 16:05:03.401  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=fixtureReply fixtureId=46 file=segment-04.ts bytes=49256
+11-24 16:05:03.402  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=fixtureDestroy fixtureId=46 file=segment-04.ts wasPending=false
+11-24 16:05:03.417  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=fixtureRequest fixtureId=47 file=segment-05.ts delayMs=0
+11-24 16:05:03.417  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=fixtureReply fixtureId=47 file=segment-05.ts bytes=48316
+11-24 16:05:03.417  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=fixtureDestroy fixtureId=47 file=segment-05.ts wasPending=false
+11-24 16:05:03.433  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=fixtureRequest fixtureId=48 file=segment-06.ts delayMs=0
+11-24 16:05:03.434  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=fixtureReply fixtureId=48 file=segment-06.ts bytes=53016
+11-24 16:05:03.434  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=fixtureDestroy fixtureId=48 file=segment-06.ts wasPending=false
+11-24 16:05:03.449  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=fixtureRequest fixtureId=49 file=segment-07.ts delayMs=0
+11-24 16:05:03.449  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=fixtureReply fixtureId=49 file=segment-07.ts bytes=53204
+11-24 16:05:03.450  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=fixtureDestroy fixtureId=49 file=segment-07.ts wasPending=false
+11-24 16:05:05.724  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=firstFrame width=320 height=180 positionMs=0
+11-24 16:05:05.817  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=playing positionMs=87
+11-24 16:05:07.318  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=releaseRequest reason=button joined=true
+11-24 16:05:07.504  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=releaseAck state=released
+11-24 16:05:07.504  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=fixtureGrantRetired

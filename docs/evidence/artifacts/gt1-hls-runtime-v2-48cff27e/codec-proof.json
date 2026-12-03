@@ -1,0 +1,78 @@
+{
+  "codecs": "avc1.42c00c,mp4a.40.2",
+  "segments": [
+    {
+      "name": "segment-00.ts",
+      "sha256": "a425427f5fadd33347676e023d1d877c7a3121f67717a704a395b3582c358f37",
+      "bytes": 46248,
+      "spsProfileCompatibilityLevel": "42c00c",
+      "adtsHeaderPrefix": "fff14c40",
+      "mpeg4AudioObjectType": 2,
+      "codecs": "avc1.42c00c,mp4a.40.2"
+    },
+    {
+      "name": "segment-01.ts",
+      "sha256": "00fc94a2a318b729c15e70adcb3939766fe2de03df90be848249e3b198ffa5b5",
+      "bytes": 46248,
+      "spsProfileCompatibilityLevel": "42c00c",
+      "adtsHeaderPrefix": "fff14c40",
+      "mpeg4AudioObjectType": 2,
+      "codecs": "avc1.42c00c,mp4a.40.2"
+    },
+    {
+      "name": "segment-02.ts",
+      "sha256": "c0a056843f5edfbf7ae3fa335d92d4aef446ec464b77b028a669ada32343c356",
+      "bytes": 50196,
+      "spsProfileCompatibilityLevel": "42c00c",
+      "adtsHeaderPrefix": "fff14c40",
+      "mpeg4AudioObjectType": 2,
+      "codecs": "avc1.42c00c,mp4a.40.2"
+    },
+    {
+      "name": "segment-03.ts",
+      "sha256": "30e60c610c38d21f17da8d0a64e9ac045c01352841e7d73f6dcdb838654735f5",
+      "bytes": 53768,
+      "spsProfileCompatibilityLevel": "42c00c",
+      "adtsHeaderPrefix": "fff14c40",
+      "mpeg4AudioObjectType": 2,
+      "codecs": "avc1.42c00c,mp4a.40.2"
+    },
+    {
+      "name": "segment-04.ts",
+      "sha256": "93030a919a877a562e757009256b65a8ecca24427a0f2305095046b00da898f7",
+      "bytes": 49256,
+      "spsProfileCompatibilityLevel": "42c00c",
+      "adtsHeaderPrefix": "fff14c40",
+      "mpeg4AudioObjectType": 2,
+      "codecs": "avc1.42c00c,mp4a.40.2"
+    },
+    {
+      "name": "segment-05.ts",
+      "sha256": "44f04931429b4d3eeaa8ebf291c8c5c5da3f89c2f9beb1f2e40bf72475b2b919",
+      "bytes": 48316,
+      "spsProfileCompatibilityLevel": "42c00c",
+      "adtsHeaderPrefix": "fff14c40",
+      "mpeg4AudioObjectType": 2,
+      "codecs": "avc1.42c00c,mp4a.40.2"
+    },
+    {
+      "name": "segment-06.ts",
+      "sha256": "ef04ff535ae040c2a8c5f20f63ba349023d36a6b3cb8d19fce0b79113e9091ff",
+      "bytes": 53016,
+      "spsProfileCompatibilityLevel": "42c00c",
+      "adtsHeaderPrefix": "fff14c40",
+      "mpeg4AudioObjectType": 2,
+      "codecs": "avc1.42c00c,mp4a.40.2"
+    },
+    {
+      "name": "segment-07.ts",
+      "sha256": "27926e80df1aec5b84449709a3f0fccc635c929d8b2c2547b6066adef8f8a83c",
+      "bytes": 53204,
+      "spsProfileCompatibilityLevel": "42c00c",
+      "adtsHeaderPrefix": "fff14c40",
+      "mpeg4AudioObjectType": 2,
+      "codecs": "avc1.42c00c,mp4a.40.2"
+    }
+  ],
+  "originalMasterSha256": "4392d27d5752e6ccd17a280f1928b10a3c090b71310a05cf4e2eb97c3cef64cc"
+}

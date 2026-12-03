@@ -1,0 +1,12 @@
+== install 127.0.0.1:5555 ==
+[Info]App install path:E:\work\project\hy-player\entry/build/m1cfinal/entry-default-signed.hap msg:install bundle successfully. 
+AppMod finish
+exit=0
+== install 127.0.0.1:5557 ==
+[Info]App install path:E:\work\project\hy-player\entry/build/m1cfinal/entry-default-signed.hap msg:install bundle successfully. 
+AppMod finish
+exit=0
+== install 127.0.0.1:5559 ==
+[Info]App install path:E:\work\project\hy-player\entry/build/m1cfinal/entry-default-signed.hap msg:install bundle successfully. 
+AppMod finish
+exit=0

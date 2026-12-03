@@ -1,0 +1,122 @@
+[
+  {
+    "label": "HyL13-1124-BOM",
+    "bounds": [
+      36,
+      247,
+      450,
+      303
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "匹配 2 项 · 不可用 0 项 · 网络 0 项 · 路径无效 0 项 · 重复 0 项",
+    "bounds": [
+      36,
+      327,
+      1284,
+      373
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "已选 2 项",
+    "bounds": [
+      36,
+      822,
+      971,
+      868
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "取消全选",
+    "bounds": [
+      995,
+      779,
+      1284,
+      911
+    ],
+    "type": "Button",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "true",
+    "id": ""
+  },
+  {
+    "label": "L13-1124-B",
+    "bounds": [
+      232,
+      974,
+      1248,
+      1030
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "L13-1124-A",
+    "bounds": [
+      232,
+      1154,
+      1248,
+      1210
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "取消",
+    "bounds": [
+      36,
+      1788,
+      648,
+      1920
+    ],
+    "type": "Button",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "true",
+    "id": ""
+  },
+  {
+    "label": "导入",
+    "bounds": [
+      672,
+      1788,
+      1284,
+      1920
+    ],
+    "type": "Button",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "true",
+    "id": ""
+  }
+]

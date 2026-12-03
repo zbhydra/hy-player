@@ -1,0 +1,45 @@
+{
+  "run": "gt1-https-1071ca755e99f700",
+  "sdkApi": "26",
+  "abi": "x86_64",
+  "signedHapSha256": "26368c6d28e32012e99af41cf579a58690632dd0bd1d5c00f0f1dc7a31e50b07",
+  "rawLogSha256": "b5a227c122ff4ff2a13541a176c54f05320a097a402599eecafd60b982e938e1",
+  "singlePlayAcknowledged": true,
+  "pid": 5198,
+  "baselineTagLines": 0,
+  "expectedVerifiedSampleSha256": "c2c446236e5756f5a2c96d6a360110bf8ccdac0b511a664031edb63dc30a0589",
+  "terminalLabels": [
+    "Completed",
+    "Verified bytes 1048576",
+    "Loader reads 17 · bytes 1048576",
+    "First frame rendered"
+  ],
+  "initialCollectorExitCode": 2,
+  "collectorCorrection": "The SDK prefixed the initialized line with trace metadata. The offline evaluator recognizes the same saved line.",
+  "native": {
+    "verifiedLogCount": 1,
+    "states": [
+      "initialized",
+      "prepared",
+      "playing",
+      "completed"
+    ],
+    "firstFrame": {
+      "readCalls": 17,
+      "bytes": 1048576
+    },
+    "completion": {
+      "firstFrame": true,
+      "readCalls": 17,
+      "bytes": 1048576
+    },
+    "sdkIssues": [],
+    "passed": true
+  },
+  "cleanup": {
+    "probeAbsent": true,
+    "rdbProbeAbsent": true,
+    "mainPresent": true,
+    "forwarding": "[Empty]"
+  }
+}

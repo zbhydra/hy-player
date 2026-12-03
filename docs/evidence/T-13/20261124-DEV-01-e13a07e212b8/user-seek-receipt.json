@@ -1,0 +1,18 @@
+{
+  "pid": 11797,
+  "hostTouchAt": "2026-11-24T14:18:14.462+08:00",
+  "tap": [
+    580,
+    1938
+  ],
+  "sliderBounds": "[438,1872][1218,2004]",
+  "gesture": "drag",
+  "sourceTouch": [
+    729,
+    1938
+  ],
+  "intendedSliderMs": 1000,
+  "sdkAck": "startX:729, startY:1938, endX:580, endY:1938\nfingerCount:1\nkeepTimeMs:0\nsmoothTimeMs:650\nIf the command does not work as expected, check whether the specified coordinates exceed the screen boundary",
+  "nativeRequestMetric": "11-24 14:18:17.469 11797 11797 I A00000/HYMETRIC: HYMETRIC event=seek_request gen=1 target_ms=1524 reason=verified",
+  "nativeOutcomeMetric": "11-24 14:18:17.880 11797 11797 I A00000/HYMETRIC: HYMETRIC event=seek_done gen=1 target_ms=1524 actual_ms=1524 latency_ms=412"
+}

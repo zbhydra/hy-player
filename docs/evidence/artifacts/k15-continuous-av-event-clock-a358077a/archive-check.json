@@ -1,0 +1,72 @@
+{
+  "sourceManifests": {
+    ".tmp/k15-continuous-av-event-clock-device-20261125/device-artifacts.sha256": {
+      "sha256": "5b57061f3b417b17ce8bf0f2b9dad4dcf25d02d45ff6b327be2c82a06e99178e",
+      "items": 27
+    },
+    ".tmp/k15-continuous-av-event-clock-sdk-20261125/SHA256SUMS": {
+      "sha256": "3b80b6fda0fbab98864f80fdd246027f497ff41d65c2934d38b5d0420fee769d",
+      "items": 25
+    },
+    ".tmp/k15-continuous-av-event-clock-device-audit-20261125/SHA256SUMS": {
+      "sha256": "0b62a2e20a3b8cf10ff7c2f849cb0db1b4b562426bfc41593a72d105291097fe",
+      "items": 2
+    }
+  },
+  "signedProbe": {
+    "path": ".tmp/k15-continuous-av-event-clock-sdk-20261125/k15-continuous-av-event-clock-signed.hap",
+    "sha256": "a358077a12fec6ebd85cd4738cbd53b2fd390f89444522951a1cf3e9e9c9861f",
+    "bytes": 1605069
+  },
+  "originalDeviceSummarySha256": "64599fc7d096b3c6cd367e471ad9b439435dce91ae092af36502a6ad80ca3777",
+  "probePid": 3044,
+  "fixtureSha256": "b2f90b819767a6e47cbf784aede47796c97e841085dd87af2393cafacdcab6b0",
+  "raw": {
+    "lines": 63,
+    "sha256": "eeb9483239d8354740def85b5d5a405f76ef2bc65128bdc34613a19fe1c97497",
+    "imageMarkers": [
+      0,
+      22
+    ],
+    "mappedLowerSamples": 23,
+    "pairedUpperSamples": 0,
+    "pairingEvaluated": false,
+    "terminalClockMappingUs": 2005333,
+    "pendingPresentationPtsObserved": false,
+    "explicitUserStop": false
+  },
+  "retainedMain": {
+    "signedAssociation": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+    "guestMetadataMatchesBeforeAfter": true
+  },
+  "copiedSourceFiles": {
+    "raw-hilog.log": {
+      "path": ".tmp/k15-continuous-av-event-clock-device-20261125/raw-hilog.log",
+      "sha256": "eeb9483239d8354740def85b5d5a405f76ef2bc65128bdc34613a19fe1c97497"
+    },
+    "natural-start-click.json": {
+      "path": ".tmp/k15-continuous-av-event-clock-device-20261125/natural-start-click.json",
+      "sha256": "1474d3a5311fb084047cae5bbca4457afaddb39efe951904e07dc21c016ce1c6"
+    },
+    "collector-finalization.json": {
+      "path": ".tmp/k15-continuous-av-event-clock-device-20261125/collector-finalization.json",
+      "sha256": "19f5c565fb5382c7e2d640049cda1cb2b4c1960c393c87425bedf96cd5973032"
+    },
+    "cleanup-before-stop.json": {
+      "path": ".tmp/k15-continuous-av-event-clock-device-20261125/cleanup-before-stop.json",
+      "sha256": "776384d35acf923dbe2ca5e31853443fe85eb2c8b9717ee4912769c696d50494"
+    },
+    "stop-and-hdc.json": {
+      "path": ".tmp/k15-continuous-av-event-clock-device-20261125/stop-and-hdc.json",
+      "sha256": "7545dffe561ae40bd172221e2a1bb57f3e9b97e7d650a6e8e8a55fd248ac6e11"
+    },
+    "package-proof.json": {
+      "path": ".tmp/k15-continuous-av-event-clock-sdk-20261125/package-proof.json",
+      "sha256": "783d48dc5116a3a62223c9631468e2d98fba7d36e7a3cfb3239ec53be6d38fdb"
+    },
+    "device-review.json": {
+      "path": ".tmp/k15-continuous-av-event-clock-device-audit-20261125/review.json",
+      "sha256": "6694769f49dee9de73542573a432bd57f20fbdc5de723be5df01be4b5044d4c9"
+    }
+  }
+}

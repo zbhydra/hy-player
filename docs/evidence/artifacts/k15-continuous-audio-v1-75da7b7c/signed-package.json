@@ -1,0 +1,106 @@
+{
+  "sha256": "75da7b7cc805fc7863380d219b1a756702b88aff893f244e8a01c6335c0858a4",
+  "bytes": 1543828,
+  "bundle": "com.hyplayer.k15continuity",
+  "permissions": [],
+  "minApi": 20,
+  "targetApi": 26,
+  "sdkVersion": "26.0.0.105",
+  "elf": {
+    "arm64-v8a": {
+      "sha256": "5d35ba2efbad5a508c3311d82186bd73422050c50915b41ad252af6a4fc1c407",
+      "needed": [
+        "libdeviceinfo_ndk.z.so",
+        "libnative_media_avsource.so",
+        "libnative_media_avdemuxer.so",
+        "libnative_media_core.so",
+        "libnative_media_codecbase.so",
+        "libnative_media_acodec.so",
+        "libohaudio.so",
+        "librawfile.z.so",
+        "libhilog_ndk.z.so",
+        "libace_napi.z.so",
+        "libc.so"
+      ],
+      "relro": {
+        "offset": 537424,
+        "start": 570192,
+        "fileSize": 19632,
+        "memorySize": 19632,
+        "flags": "R",
+        "alignment": 1
+      },
+      "filePageGaps": {
+        "4096": [],
+        "16384": []
+      },
+      "loadAlignment": 16384,
+      "nxStack": true,
+      "bindNow": true,
+      "writableExecutableLoads": 0
+    },
+    "x86_64": {
+      "sha256": "abf04a7a719e21c6573a70d166425e1f6e79a71b5bca1fbe993a8d857705a77e",
+      "needed": [
+        "libdeviceinfo_ndk.z.so",
+        "libnative_media_avsource.so",
+        "libnative_media_avdemuxer.so",
+        "libnative_media_core.so",
+        "libnative_media_codecbase.so",
+        "libnative_media_acodec.so",
+        "libohaudio.so",
+        "librawfile.z.so",
+        "libhilog_ndk.z.so",
+        "libace_napi.z.so",
+        "libc.so"
+      ],
+      "relro": {
+        "offset": 543264,
+        "start": 576032,
+        "fileSize": 30176,
+        "memorySize": 30176,
+        "flags": "R",
+        "alignment": 1
+      },
+      "filePageGaps": {
+        "4096": [],
+        "16384": []
+      },
+      "loadAlignment": 16384,
+      "nxStack": true,
+      "bindNow": true,
+      "writableExecutableLoads": 0
+    }
+  },
+  "sourceCount": 30,
+  "sourceManifestSha256": "42906609cdcf505bb952f6016e0f907423a188aa4695e5a03ecdaaed2aae4406",
+  "fixtureSha256": {
+    "resources/rawfile/tone.aac": "31e8448bb15c256d07ee71703fe3a1694bc69cf62274b2592d749b7b2104dcc2",
+    "resources/rawfile/tone-and-color.mp4": "0ca437f9730fdbc007274cd0944a1147195269a5d2e23091eae45bb81d0fa467"
+  },
+  "bytecodeSha256": "9742ff7395b8d3c7cc0abffb4f2479500883926ad8a818dda93c45e0e86b6bbf",
+  "archiveEntries": [
+    "module.json",
+    "resources.index",
+    "libs/arm64-v8a/libk15continuity.so",
+    "libs/x86_64/libk15continuity.so",
+    "resources/base/media/app_icon.png",
+    "resources/base/profile/main_pages.json",
+    "resources/rawfile/tone-and-color.mp4",
+    "resources/rawfile/tone.aac",
+    "ets/modules.abc",
+    "ets/sourceMaps.map",
+    "pack.info",
+    "pkgContextInfo.json"
+  ],
+  "unsignedSha256": "80bd4febaf59e4c80b8b66bc7a67fae731c05722858ce3a7bba7fd8884c97901",
+  "profileSourceSha256": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b",
+  "signedHap": "k15-continuous-audio-signed.hap",
+  "verifiedApp": true,
+  "verifiedProfile": true,
+  "sameAuthorizedDeviceCount": 1,
+  "sameDemoCertificateChain": true,
+  "sameSdkDemoProfilePermissions": true,
+  "signedEntriesMatchingUnsigned": 12,
+  "sdkExtraArchiveEntry": ".pages.info"
+}

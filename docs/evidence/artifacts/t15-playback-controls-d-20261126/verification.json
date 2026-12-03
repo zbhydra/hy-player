@@ -1,0 +1,35 @@
+{
+  "buildId": "12bc31ee27c69ad461bb9a14ef861e3ae2cfe9fe8552b0b44bb77ae918afe7cf",
+  "sealSha256": "a76f97e75ef9d51fc6a6581339f69920c47d85a5a2d7a58142b6fdaf848e3065",
+  "patchSha256": "c3c88148af32902ab3cd3a28d62ac61ff7c551097d35c6d88993cac2fce93136",
+  "beforeCases": 295,
+  "afterCases": 304,
+  "missingCases": {
+    "E": 0,
+    "D": 34,
+    "C": 0
+  },
+  "missingDevices": 6,
+  "missingPerformance": 8,
+  "knownCurrentBuildPassResults": 0,
+  "m1A": "BLOCKED",
+  "newScopes": [
+    "P-01",
+    "P-02",
+    "P-03",
+    "P-05",
+    "P-07",
+    "P-09",
+    "P-10",
+    "P-11",
+    "P-17"
+  ],
+  "sourceFilesBefore": {
+    "docs\\research\\94-test-matrix.md": "ad82accb1a49f42f967494b3995b7c151fe35d1d5eec948a3ae608637baf4329",
+    "docs\\claims.json": "5958c121d6a0575dbc7db2f40705ac1cb22b592ed6611fb1edd3e86ac1352737"
+  },
+  "sourceFilesAfter": {
+    "docs\\research\\94-test-matrix.md": "545b9cc13154251b30b36a980a75302079d43818bf45309be2ba10f56bf8ddfb",
+    "docs\\claims.json": "14c614ca7fe471f3c7d4e257b9d5ca65592c6e123c87a3e298696cd0fff78609"
+  }
+}

@@ -1,0 +1,91 @@
+install prefix            /e/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a
+source path               .
+C compiler                /e/work/project/hy-player/scripts/native/toolchain/ohos-clang-arm64.sh
+C library                 
+host C compiler           gcc
+host C library            newlib
+ARCH                      aarch64 (armv8-a)
+big-endian                no
+runtime cpu detection     yes
+NEON enabled              yes
+DOTPROD enabled           yes
+I8MM enabled              yes
+PMULL enabled             yes
+EOR3 enabled              yes
+SVE enabled               yes
+SVE2 enabled              yes
+SME enabled               yes
+SME-I16I64 enabled        no
+SME2 enabled              no
+debug symbols             no
+strip symbols             yes
+optimize for size         no
+optimizations             yes
+static                    no
+shared                    yes
+network support           no
+threading support         pthreads
+safe bitstream reader     yes
+texi2html enabled         no
+perl enabled              yes
+pod2man enabled           yes
+makeinfo enabled          no
+makeinfo supports HTML    no
+experimental features     yes
+xmllint enabled           no
+
+External libraries:
+iconv                   zlib
+
+External libraries providing hardware acceleration:
+
+Libraries:
+avcodec                 avutil                  swscale
+avformat                swresample
+
+Programs:
+
+Enabled decoders:
+aac                     hevc                    pcm_s16le
+ac3                     mp3                     pcm_s24le
+dca                     mpeg2video              pcm_s32le
+dvdsub                  mpeg4                   pgssub
+eac3                    opus                    rv40
+flac                    pcm_alaw                vc1
+h263                    pcm_f32le               vorbis
+h264                    pcm_mulaw               wmv3
+
+Enabled encoders:
+
+Enabled hwaccels:
+
+Enabled parsers:
+aac                     h264                    mpegvideo
+ac3                     hevc                    opus
+dca                     mpeg4video              vorbis
+flac                    mpegaudio
+
+Enabled demuxers:
+aac                     matroska                ogg
+asf                     mov                     sup
+avi                     mp3                     vobsub
+flac                    mpegps                  wav
+flv                     mpegts
+
+Enabled muxers:
+
+Enabled protocols:
+file                    pipe
+
+Enabled filters:
+
+Enabled bsfs:
+aac_adtstoasc           h264_mp4toannexb        hevc_mp4toannexb
+
+Enabled indevs:
+
+Enabled outdevs:
+
+License: LGPL version 2.1 or later
+
+WARNING: pkg-config not found, library detection may fail.

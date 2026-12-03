@@ -1,0 +1,19 @@
+{
+  "firstFrameAndSessionActivation": true,
+  "localOutcomeFromFirstSeal": [],
+  "pairedLocalEvidenceSealSha256": "d01d882072df8223eaa53008718452eb92e0a02cd11c04f97094ae590245c10a",
+  "permittedIdleOutcome": [],
+  "permittedForegroundOutcome": [
+    "cast capability=available local=1 remote=0 other=0"
+  ],
+  "sameCandidatePidThroughBackground": true,
+  "backgroundAdditionalEvents": 0,
+  "backgroundObservationMayAlsoBeDeduplicated": true,
+  "foregroundReturnEvents": [
+    "cast capability=available local=1 remote=0 other=0"
+  ],
+  "noExternalTargetSelected": true,
+  "signedHapSha256": "c427572844fda7f92d08957f7d57d2126162155770941381661ef9d2f797376d",
+  "sdkSeal": "3762852d1a7833bc952a9745e748ed1e4069d02a6404e4d439d9f1d66422e27e",
+  "permittedDeviceSeal": "9ef6c11e6a29f0252ecefc58002e56831a3e96dff5ba8bb228238d6f4237d151"
+}

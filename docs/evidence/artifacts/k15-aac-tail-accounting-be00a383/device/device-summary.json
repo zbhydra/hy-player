@@ -1,0 +1,20 @@
+{
+  "pid": 3197,
+  "launcherReachedProbePage": true,
+  "engineAFirstFrameBeforeHandoff": true,
+  "handoffAcknowledgedBeforeNativeReady": true,
+  "stablePausedPositionMs": 500,
+  "resumedPositionMs": 1500,
+  "nativeStopCleanupAcknowledged": true,
+  "engineAFirstFrameAfterNativeStop": true,
+  "naturalErrors": [],
+  "naturalPositionMs": 2000,
+  "nativeNaturalEos": true,
+  "nativeNaturalEndedLog": "11-26 19:49:42.590  3197  3197 I A00000/ProbePage: native local state=ended generation=2",
+  "verifiedTerminalMetadata": {
+    "packets": 88,
+    "decoded_frames": 90112,
+    "stale_pts_us": 1974000,
+    "same_pcm": 0
+  }
+}

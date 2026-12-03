@@ -1,0 +1,77 @@
+{
+  "buildId": "12bc31ee27c69ad461bb9a14ef861e3ae2cfe9fe8552b0b44bb77ae918afe7cf",
+  "stageSeal": "ab39b8786e0a38a390ab0792fb0679e6aa7a209dfbf6f1b72a8f07e56ceb5599",
+  "patchSha256": "46f1a9842e9d3047db44cdc3fa07e99e1b821172f1c64b58bab62ad98cbc1581",
+  "oldCases": 320,
+  "cases": 337,
+  "addedScopes": {
+    "N-01": [
+      "TC-N01-002D"
+    ],
+    "K-04": [
+      "TC-K04-002D"
+    ],
+    "T-12": [
+      "TC-T12-005D"
+    ],
+    "K-14": [
+      "TC-K14-002D"
+    ],
+    "S-09": [
+      "TC-S09-002D"
+    ],
+    "X-01": [
+      "TC-X01-002D"
+    ],
+    "K-01": [
+      "TC-K01-004D"
+    ],
+    "N-06": [
+      "TC-N06-002D"
+    ],
+    "K-03": [
+      "TC-K03-002D"
+    ],
+    "T-08": [
+      "TC-T08-002D"
+    ],
+    "K-26": [
+      "TC-K26-002D"
+    ],
+    "S-01": [
+      "TC-S01-002D"
+    ],
+    "X-07": [
+      "TC-X07-002D"
+    ],
+    "K-08": [
+      "TC-K08-002D"
+    ],
+    "K-10": [
+      "TC-K10-002D"
+    ],
+    "T-01": [
+      "TC-T01-002D"
+    ],
+    "L-05": [
+      "TC-L05-002D"
+    ]
+  },
+  "missingCaseDefinitions": {
+    "E": [],
+    "D": [],
+    "C": []
+  },
+  "missingDeviceProfiles": 6,
+  "missingPerformanceResults": 8,
+  "exactVerifiedResults": 0,
+  "m1A": "BLOCKED",
+  "before": [
+    "4f1753938ee109eaa6fbc3bfa348f23c74e9d56a6a85d7cafbfa20707636619f",
+    "eb6562c83da7e31c7ef784707ccdd84344791ac6eecf42582577d809858b1067"
+  ],
+  "after": [
+    "2321b6ee2b5f16c523d06fe0022f29480ca459ba2e7e1e1cab0a4bf2208fa34a",
+    "9eca1ac6a168dc31a3bead03fe45cb01cd4583ea4ba6de53cdd0a8efbca2a12c"
+  ]
+}

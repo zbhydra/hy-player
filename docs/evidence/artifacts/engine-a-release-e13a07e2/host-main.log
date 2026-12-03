@@ -1,0 +1,66 @@
+﻿TAP version 13
+# Retirement source hashes main
+# 82fddcee88d7d93a87ab3cf01081ea27bb37d42aabda0d1193ee7dbed75afc8d  core/metrics/PlaybackDiagnostics.ets
+# c2b2aec64330f88fcbe3213d94cd955b18faa5adeed8e690d21598273236d307  core/metrics/PlayerMetrics.ets
+# 1535fd40ce8b08b4dc603a524b972ad81e3487805804c7c1f90108c7d791a375  core/player/EmbeddedSubtitleState.ets
+# 46889877f2ed7dcd8ade835186a5c2eb0fd3fe43c07b973742d6341fa35ea53c  core/player/PlaybackEngine.ets
+# f7d95bca45eb78a0df9491fc84277085c7141061dd1666207bf9e1b93453994d  core/player/PlayerTypes.ets
+# c312416a644f6e844415a2fab23f441da1146a549a8275513c1c78f0a540f9a3  core/player/PlaylistShuffle.ets
+# 7e33186af77bdad9fd6037cc90aaa1cda312fcb094e250c3e88bc0ed82bea2b0  core/player/SeekableByteSource.ets
+# 1bbc9140efdce964a4992cf0e916f04a01f423368efb0f421967292bb86a6b1c  engine/AvPlayerEngine.ets
+# aad5e1a73a25c59dbdbc5071b4de93218b5e6d07de1583b24744383a613b4532  engine/MediaSourceResolver.ets
+# 8bd3fc3f2cdce85d0ff591450779fc23147e806e2f540a9748b490e40d8d385c  engine/PlayerController.ets
+# 2ffec2572239c72d3285cd832302c32572062e32324147c9ca1c7493a1aeb336  features/subtitles/SubtitleTextUtil.ets
+# b1a2132c330e43773f53a0a9a638b6b5b668edae12f8be213dbf14789a7fd28a  features/subtitles/SubtitleTypes.ets
+# 4786e7134dfc243803b850d9b96f2b5716fccca79e2afa74274f423a4468f629  pages/PlayerPage.ets
+# {"waitingForNative":["pending","pending","pending","pending"],"waitingForSource":["pending","pending","pending","pending"],"callbacksOffAtSdkRelease":true,"fdOwnedDuringNative":true,"trace":["create:1","borrow:owned.mp4","assigned:41","sdk-release:1","sdk-done:1","return:owned.mp4","returned:owned.mp4"]}
+# Subtest: reentrant and concurrent engine releases wait for SDK and resolver retirement
+ok 1 - reentrant and concurrent engine releases wait for SDK and resolver retirement
+  ---
+  duration_ms: 13.3612
+  type: 'test'
+  ...
+# {"beforeNativeAck":{"sdk":["create:1","assigned:51","page-unbind","sdk-release:1"],"states":["pending","pending"]},"afterNativeAck":["create:1","assigned:51","page-unbind","sdk-release:1","sdk-done:1","page-fd-closed","page-pool-disposed"]}
+# Subtest: page teardown and dispatched release share the current controller release
+ok 2 - page teardown and dispatched release share the current controller release
+  ---
+  duration_ms: 7.5312
+  type: 'test'
+  ...
+# {"waitingDuringRetry":["pending","pending"],"fdOwned":true,"trace":["create:1","assigned:51","sdk-release:1","sdk-release:1","sdk-done:1"]}
+# Subtest: first native error retries internally while controller still reports pending
+ok 3 - first native error retries internally while controller still reports pending
+  ---
+  duration_ms: 162.8022
+  type: 'test'
+  ...
+# {"failedRelease":["rejected","rejected"],"sameFailure":true,"retainedFdClosedAfterRetry":true,"sameOwnerCalls":3}
+# Subtest: two native failures reject both callers and a subsequent release can finish the same controller
+ok 4 - two native failures reject both callers and a subsequent release can finish the same controller
+  ---
+  duration_ms: 156.778
+  type: 'test'
+  ...
+# {"staleSurfaceRejected":true,"replacementSurfaceAccepted":true,"switchTrace":["create:1","assigned:51","sdk-release:1","sdk-done:1","create:2","assigned:52"]}
+# Subtest: active source switch and a replacement Surface retain their existing ordering
+ok 5 - active source switch and a replacement Surface retain their existing ordering
+  ---
+  duration_ms: 3.2187
+  type: 'test'
+  ...
+# {"waitingDuringRawOpen":["pending","pending"],"trace":["create:1","borrow:pending.mp4","return:pending.mp4","returned:pending.mp4","sdk-release:1","sdk-done:1"]}
+# Subtest: release joins ahead of the SDK call while an outstanding ordinary rawfile open is retiring
+ok 6 - release joins ahead of the SDK call while an outstanding ordinary rawfile open is retiring
+  ---
+  duration_ms: 2.5958
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1003.9351

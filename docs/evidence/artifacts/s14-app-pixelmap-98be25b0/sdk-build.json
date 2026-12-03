@@ -1,0 +1,23 @@
+{
+  "nativeSdkVersion": "26.0.0.105",
+  "receipts": [
+    {
+      "step": "ohpm",
+      "status": 0,
+      "seconds": 2.441,
+      "log": "sdk-ohpm.log"
+    },
+    {
+      "step": "clean",
+      "status": 0,
+      "seconds": 13.97,
+      "log": "sdk-clean.log"
+    },
+    {
+      "step": "debug",
+      "status": 0,
+      "seconds": 34.599,
+      "log": "sdk-debug.log"
+    }
+  ]
+}

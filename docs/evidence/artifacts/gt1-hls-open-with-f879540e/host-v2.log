@@ -1,0 +1,77 @@
+TAP version 13
+# Subtest: an explicit HLS on-demand choice traverses the real service, one-shot handoff and Engine A
+ok 1 - an explicit HLS on-demand choice traverses the real service, one-shot handoff and Engine A
+  ---
+  duration_ms: 50.3868
+  type: 'test'
+  ...
+# root, rendition and first leaf used checked transport; SDK received a synthetic root
+# Subtest: cancel closes the same dialog without dispatching or navigating
+ok 2 - cancel closes the same dialog without dispatching or navigating
+  ---
+  duration_ms: 1.3677
+  type: 'test'
+  ...
+# Subtest: the prior consent epoch cannot confirm after withdrawal and restoration
+ok 3 - the prior consent epoch cannot confirm after withdrawal and restoration
+  ---
+  duration_ms: 2.2134
+  type: 'test'
+  ...
+# Subtest: revocation before page consumption removes the pending authorization
+ok 4 - revocation before page consumption removes the pending authorization
+  ---
+  duration_ms: 1.2802
+  type: 'test'
+  ...
+# Subtest: backgrounding retires an in-flight leaf and foreground return cannot reactivate its grant
+ok 5 - backgrounding retires an in-flight leaf and foreground return cannot reactivate its grant
+  ---
+  duration_ms: 27.0554
+  type: 'test'
+  ...
+# Subtest: normal controller Stop retires the authorization while the root is in flight
+ok 6 - normal controller Stop retires the authorization while the root is in flight
+  ---
+  duration_ms: 11.2223
+  type: 'test'
+  ...
+# Subtest: same-turn Stop retires a claimed authorization before its controller queue dispatches
+ok 7 - same-turn Stop retires a claimed authorization before its controller queue dispatches
+  ---
+  duration_ms: 1.2001
+  type: 'test'
+  ...
+# Subtest: a valid ordinary live manifest in the chosen path does not hand its URL to native
+ok 8 - a valid ordinary live manifest in the chosen path does not hand its URL to native
+  ---
+  duration_ms: 14.2414
+  type: 'test'
+  ...
+# Subtest: ordinary Open keeps the original handoff and non-HLS sources offer no checked choice
+ok 9 - ordinary Open keeps the original handoff and non-HLS sources offer no checked choice
+  ---
+  duration_ms: 30.8548
+  type: 'test'
+  ...
+# Subtest: unsupported runtimes offer ordinary Open for an HTTPS HLS link
+ok 10 - unsupported runtimes offer ordinary Open for an HTTPS HLS link
+  ---
+  duration_ms: 1.0878
+  type: 'test'
+  ...
+# Subtest: confirmation rechecks playback support before creating a checked HLS route
+ok 11 - confirmation rechecks playback support before creating a checked HLS route
+  ---
+  duration_ms: 0.832
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 687.1449

@@ -1,0 +1,38 @@
+{
+  "hostProcessTreePid": 33536,
+  "sampleRate": 44100,
+  "toneHz": 880,
+  "windowMs": 100,
+  "baselineWindows": 56,
+  "toneThreshold": 0.225543135,
+  "rmsThreshold": 0.10632254400000002,
+  "actions": {
+    "playing-mini": {
+      "fromCaptureStartMs": {
+        "userActionStarted": 5703.7882,
+        "inputReturned": 6340.0329,
+        "newLayoutVisible": 8039.0943
+      },
+      "coveredWindows": 24,
+      "framesPerWindow": 4410,
+      "everyWindowPassed": true,
+      "minimumTone": 0.75015415,
+      "minimumRms": 0.53045648
+    },
+    "playing-expand": {
+      "fromCaptureStartMs": {
+        "userActionStarted": 11853.0835,
+        "inputReturned": 12488.9852,
+        "newLayoutVisible": 13986.9142
+      },
+      "coveredWindows": 22,
+      "framesPerWindow": 4410,
+      "everyWindowPassed": true,
+      "minimumTone": 0.7513503,
+      "minimumRms": 0.53128596
+    }
+  },
+  "subWindowDropoutsMeasured": false,
+  "timestampErrorFrames": 0,
+  "discontinuityPackets": 0
+}

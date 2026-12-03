@@ -1,0 +1,65 @@
+11-24 12:04:24.633  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=0 event=start responseSource=bundled
+11-24 12:04:24.664  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=30 event=fixtureGrant epoch=1
+11-24 12:04:24.665  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=32 event=fixtureRequest fixtureId=1 role=master input=hls/master.m3u8 method=GET status=200 delayMs=0
+11-24 12:04:24.666  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=32 event=fixtureReply fixtureId=1 role=master input=hls/master.m3u8 bytes=113 mime=application/vnd.apple.mpegurl
+11-24 12:04:24.666  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=32 event=fixtureClose fixtureId=1 role=master input=hls/master.m3u8 replied=true
+11-24 12:04:24.667  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=33 event=fixtureRequest fixtureId=2 role=variant input=hls/variant.m3u8 method=GET status=200 delayMs=0
+11-24 12:04:24.667  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=34 event=fixtureReply fixtureId=2 role=variant input=hls/variant.m3u8 bytes=346 mime=application/vnd.apple.mpegurl
+11-24 12:04:24.667  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=34 event=fixtureClose fixtureId=2 role=variant input=hls/variant.m3u8 replied=true
+11-24 12:04:24.670  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=36 event=planReady root=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000002/root.m3u8
+11-24 12:04:24.712  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=79 event=state state=initialized
+11-24 12:04:24.729  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=95 event=open id=1 role=master resource=root.m3u8 url=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000002/root.m3u8
+11-24 12:04:24.730  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=96 event=read id=1 role=master resource=root.m3u8 offset=0 length=-1
+11-24 12:04:24.731  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=97 event=header id=1 role=master resource=root.m3u8 length=108 mime=application/vnd.apple.mpegurl range=-
+11-24 12:04:24.731  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=97 event=offer id=1 role=master resource=root.m3u8 offset=0 bytes=108
+11-24 12:04:24.732  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=99 event=data id=1 role=master resource=root.m3u8 offset=0 result=108 acceptedTotal=108
+11-24 12:04:24.754  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=120 event=finish id=1 role=master resource=root.m3u8 status=0 acceptedTotal=108
+11-24 12:04:24.754  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=121 event=close id=1 role=master resource=root.m3u8 reads=1 acceptedTotal=108 finishStatus=0 forced=false
+11-24 12:04:24.755  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=121 event=resourceReleased bytes=108 id=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000002/root.m3u8
+11-24 12:04:24.755  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=121 event=open id=2 role=media-playlist resource=r1.m3u8 url=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000002/r1.m3u8
+11-24 12:04:24.755  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=122 event=read id=2 role=media-playlist resource=r1.m3u8 offset=0 length=-1
+11-24 12:04:24.759  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=126 event=header id=2 role=media-playlist resource=r1.m3u8 length=314 mime=application/vnd.apple.mpegurl range=-
+11-24 12:04:24.759  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=126 event=offer id=2 role=media-playlist resource=r1.m3u8 offset=0 bytes=314
+11-24 12:04:24.760  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=127 event=data id=2 role=media-playlist resource=r1.m3u8 offset=0 result=314 acceptedTotal=314
+11-24 12:04:24.786  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=152 event=finish id=2 role=media-playlist resource=r1.m3u8 status=0 acceptedTotal=314
+11-24 12:04:24.788  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=155 event=open id=3 role=aes128-key resource=r2.key url=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000002/r2.key
+11-24 12:04:24.789  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=156 event=read id=3 role=aes128-key resource=r2.key offset=0 length=-1
+11-24 12:04:24.789  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=156 event=fixtureRequest fixtureId=3 role=key input=hls/sample.key method=GET status=200 delayMs=0
+11-24 12:04:24.790  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=157 event=leafGet role=aes128-key id=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000002/r2.key
+11-24 12:04:24.790  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=157 event=fixtureReply fixtureId=3 role=key input=hls/sample.key bytes=16 mime=application/octet-stream
+11-24 12:04:24.791  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=157 event=fixtureClose fixtureId=3 role=key input=hls/sample.key replied=true
+11-24 12:04:24.791  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=157 event=leafReady bytes=16 id=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000002/r2.key
+11-24 12:04:24.792  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=159 event=header id=3 role=aes128-key resource=r2.key length=16 mime=application/octet-stream range=-
+11-24 12:04:24.792  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=159 event=offer id=3 role=aes128-key resource=r2.key offset=0 bytes=16
+11-24 12:04:24.793  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=159 event=data id=3 role=aes128-key resource=r2.key offset=0 result=16 acceptedTotal=16
+11-24 12:04:24.815  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=182 event=finish id=3 role=aes128-key resource=r2.key status=0 acceptedTotal=16
+11-24 12:04:24.816  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=182 event=open id=4 role=mpegts resource=r3.ts url=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000002/r3.ts
+11-24 12:04:24.817  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=183 event=read id=4 role=mpegts resource=r3.ts offset=0 length=-1
+11-24 12:04:24.817  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=184 event=fixtureRequest fixtureId=4 role=media input=hls/segment-0.ts method=GET status=200 delayMs=8000
+11-24 12:04:24.818  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=184 event=leafGet role=mpegts id=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000002/r3.ts
+11-24 12:04:26.209  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=1576 event=stop reason=button firstFrame=false
+11-24 12:04:26.212  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=1578 event=delegateStopped pendingClose=3
+11-24 12:04:26.212  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=1578 event=resourceReleased bytes=314 id=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000002/r1.m3u8
+11-24 12:04:26.212  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=1578 event=resourceReleased bytes=16 id=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000002/r2.key
+11-24 12:04:26.212  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=1579 event=fixtureClose fixtureId=4 role=media input=hls/segment-0.ts replied=false
+11-24 12:04:26.212  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=1579 event=resourceReleased bytes=0 id=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000002/r3.ts
+11-24 12:04:26.212  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=1579 event=forceDispose id=2 role=media-playlist resource=r1.m3u8 reads=1 acceptedTotal=314 finishStatus=0 forced=true
+11-24 12:04:26.212  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=1579 event=forceDispose id=3 role=aes128-key resource=r2.key reads=1 acceptedTotal=16 finishStatus=0 forced=true
+11-24 12:04:26.212  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=1579 event=forceDispose id=4 role=mpegts resource=r3.ts reads=1 acceptedTotal=0 finishStatus=-1 forced=true
+11-24 12:04:26.222  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=1588 event=retired networkAllowed=false
+11-24 12:04:26.222  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=1589 event=playerStopPath state=initialized action=release
+11-24 12:04:26.223  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=1589 event=grantCleared saved=true
+11-24 12:04:26.243  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=1610 event=close id=4 role=mpegts resource=r3.ts reads=1 acceptedTotal=0 finishStatus=-1 forced=true
+11-24 12:04:26.244  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=1610 event=lateOpenDropped
+11-24 12:04:26.244  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=1610 event=release
+11-24 12:04:26.244  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=1611 event=runClosed playerCreated=true
+11-24 12:04:26.247  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=1614 event=lateOpenDropped
+11-24 12:04:26.250  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=1616 event=lateOpenDropped
+11-24 12:04:26.251  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=1618 event=lateOpenDropped
+11-24 12:04:26.253  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=1620 event=lateOpenDropped
+11-24 12:04:26.254  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=1621 event=lateOpenDropped
+11-24 12:04:26.255  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=1622 event=lateOpenDropped
+11-24 12:04:26.256  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=1623 event=lateOpenDropped
+11-24 12:04:26.260  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=1627 event=lateOpenDropped
+11-24 12:04:26.261  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=1628 event=lateOpenDropped
+11-24 12:04:26.262  3101  3101 I A00000/Gt1HlsLazy: run=2 mode=hold-first atMs=1629 event=readDropped id=4

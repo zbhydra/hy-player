@@ -1,0 +1,6 @@
+11-23 20:47:19.832  3644  3644 I A00000/Gt1HlsLeaf: run=1 event=granted epoch=0
+11-23 20:47:19.838  3644  3644 I A00000/Gt1HlsLeaf: run=1 event=readStart role=mpegts expectedBytes=291588 method=GET
+11-23 20:47:20.129  3644  3644 I A00000/Gt1HlsLeaf: run=1 event=accepted gateStatus=200 mime=video/mp2t role=mpegts bytes=291588 sha256=8a19a92c6846d7aec855d386df4a9ee8a12acbe068eff59f7c5955cfc3058e39
+11-23 20:47:20.129  3644  3644 I A00000/Gt1HlsLeaf: run=1 event=retire reason=complete phase=reading
+11-23 20:47:20.137  3644  3644 I A00000/Gt1HlsLeaf: run=1 event=retired networkAllowed=false
+11-23 20:47:20.137  3644  3644 I A00000/Gt1HlsLeaf: run=1 event=grantCleared saved=true

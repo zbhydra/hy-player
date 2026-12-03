@@ -1,0 +1,102 @@
+{
+  "schema": "hyplayer-evidence/v1",
+  "caseId": "TC-T13-004",
+  "featureIds": [
+    "T-13"
+  ],
+  "level": "E",
+  "status": "PASS",
+  "buildId": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b",
+  "bundleVersion": "1.0.0 (1000000)",
+  "device": {
+    "source": "emulator",
+    "deviceType": "phone",
+    "productModel": "M0_Phone_Land",
+    "deviceId": "DEV-01",
+    "sdkApiVersion": 26,
+    "abi": "x86_64"
+  },
+  "asset": {
+    "id": "L13-1124-A.mp4",
+    "sha256": "b02f03c4699c5ba77802bd4e96f72bf91abae91271a5f6e48bbfadaf6f286b51",
+    "durationSec": 6
+  },
+  "networkProfile": "none",
+  "case": {
+    "name": "本地播放器冷启动与一次用户定位",
+    "expected": "原始记录可关联冷启动、同一 Engine A 本地 FD 片源的准备和首帧回调及本次定位的请求和回调，片源散列、定位目标和毫秒时序可复核",
+    "steps": [
+      "经系统选择器导入合成片",
+      "结束进程并从正常 Ability 启动",
+      "打开合成片并拖动进度条一次"
+    ]
+  },
+  "result": {
+    "assertions": [
+      {
+        "observed": "新进程 PID 11797 记录 Ability 创建与主页加载",
+        "passed": true
+      },
+      {
+        "observed": "同 PID 和来源代次的 Engine A FD 准备及首帧回调可复核",
+        "passed": true
+      },
+      {
+        "observed": "首次打开期间一次 SDK 定位请求与回调均为 1524 ms，记录耗时 412 ms",
+        "passed": true
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "type": "log",
+      "path": "main-install-r.log",
+      "sha256": "0b4d6270baaaddec54f167ac0ef7ef84dcebb87033d9ee811208eba2264255c4"
+    },
+    {
+      "type": "report",
+      "path": "cold-start-receipt.json",
+      "sha256": "bcc9a889f4d6feac115354075b59004d52df3a21edf45bb478e41da5d33e2830"
+    },
+    {
+      "type": "log",
+      "path": "raw-EntryAbility.log",
+      "sha256": "a0d2338f92b3f3536efe6c43cbf1e11886a107b6a1a788f6009241bb8a37c356"
+    },
+    {
+      "type": "log",
+      "path": "raw-HYMETRIC.log",
+      "sha256": "a97c45e24e699593c94372418bca01cf6b9844c7de170cbef2cfd3ee7ff3aa34"
+    },
+    {
+      "type": "log",
+      "path": "raw-AvProbe.log",
+      "sha256": "252cada69a4fab1ca9c714dcd5042ea616c8118936bb18ebd1156ba298c6777d"
+    },
+    {
+      "type": "log",
+      "path": "raw-PlayerController.log",
+      "sha256": "13f3fe083cb75d48c7fc8dfe841111ffb1077583ff354519245825b201bdc215"
+    },
+    {
+      "type": "report",
+      "path": "user-seek-receipt.json",
+      "sha256": "fa71806e6ec2ee12de18681cc2ccbd090b6de09e4228da46e7a05d4655bb6b34"
+    },
+    {
+      "type": "report",
+      "path": "save-l13-1124-a.json",
+      "sha256": "1e94e74a29ea79d632bf028e92a1b22db689ce3af83fb6a1c25603a655972df1"
+    },
+    {
+      "type": "report",
+      "path": "device-evidence-summary.json",
+      "sha256": "21152621c21b50e7aa1c7e109f254d99d8af8e723326c29a5a810d8069e1fc56"
+    }
+  ],
+  "executor": "platform_fix",
+  "reviewer": "integrated_audit",
+  "redactionVersion": "r1",
+  "date": "2026-11-24T14:24:14.456+08:00",
+  "notes": "本机采样覆盖应用入口、SDK 回调埋点和正常本地操作。"
+}

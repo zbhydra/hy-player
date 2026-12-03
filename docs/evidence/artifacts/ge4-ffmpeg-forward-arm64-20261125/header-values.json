@@ -1,0 +1,76 @@
+{
+  "sourceTar": {
+    "path": "entry/src/main/cpp/thirdparty/sources/ffmpeg-9.0.2.tar.xz",
+    "bytes": 12040788,
+    "sha256": "8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e"
+  },
+  "method": "Source header bytes and generated macro values were checked separately.",
+  "abis": {
+    "arm64-v8a": {
+      "ffmpegPublicHeaders": 137,
+      "sourceHeadersByteIdentical": 135,
+      "generatedHeaderValueChecks": {
+        "libavutil/avconfig.h": {
+          "values": {
+            "AV_HAVE_BIGENDIAN": 0,
+            "AV_HAVE_FAST_UNALIGNED": 1
+          },
+          "sourceConfig": {
+            "path": ".tmp/ge4-ffmpeg-forward-arm64-20261125/config/config.h",
+            "bytes": 25889,
+            "sha256": "53d995075d8eba24e57f4af36a42970cbb3172eb2e44cc0fac61db4d9c2e863a"
+          },
+          "comparisonHeader": {
+            "path": "entry/src/main/cpp/thirdparty/arm64-v8a/include/libavutil/avconfig.h",
+            "bytes": 180,
+            "sha256": "975611ad5eba15212d9e1d5fca9d4fdf0daec6d2269b2fcab8e29af8667164bc"
+          }
+        },
+        "libavutil/ffversion.h": {
+          "values": {
+            "FFMPEG_VERSION": "9.0.2"
+          },
+          "sourceTarEntry": "ffmpeg-9.0.2/RELEASE",
+          "comparisonHeader": {
+            "path": "entry/src/main/cpp/thirdparty/arm64-v8a/include/libavutil/ffversion.h",
+            "bytes": 184,
+            "sha256": "537cc2670bace94fe3a41fd008afdf00c2728e34ba4fd63160bafc29097af4c5"
+          }
+        }
+      }
+    },
+    "x86_64": {
+      "ffmpegPublicHeaders": 137,
+      "sourceHeadersByteIdentical": 135,
+      "generatedHeaderValueChecks": {
+        "libavutil/avconfig.h": {
+          "values": {
+            "AV_HAVE_BIGENDIAN": 0,
+            "AV_HAVE_FAST_UNALIGNED": 1
+          },
+          "sourceConfig": {
+            "path": ".tmp/ge4-ffmpeg-forward-x86-20261125/config/config.h",
+            "bytes": 25847,
+            "sha256": "bbc0836551eec868bf23fbf201d7921ed531ef2b54bed7d98412cbde9cfd2f34"
+          },
+          "comparisonHeader": {
+            "path": "entry/src/main/cpp/thirdparty/x86_64/include/libavutil/avconfig.h",
+            "bytes": 180,
+            "sha256": "975611ad5eba15212d9e1d5fca9d4fdf0daec6d2269b2fcab8e29af8667164bc"
+          }
+        },
+        "libavutil/ffversion.h": {
+          "values": {
+            "FFMPEG_VERSION": "9.0.2"
+          },
+          "sourceTarEntry": "ffmpeg-9.0.2/RELEASE",
+          "comparisonHeader": {
+            "path": "entry/src/main/cpp/thirdparty/x86_64/include/libavutil/ffversion.h",
+            "bytes": 184,
+            "sha256": "537cc2670bace94fe3a41fd008afdf00c2728e34ba4fd63160bafc29097af4c5"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "scope": "API26 on M0_Phone_Land; two separate top-level FILE selections followed by an attempted FOLDER confirmation.",
+  "review": "Independent review passed the recorded scope.",
+  "originalEvidenceManifest": {
+    "entriesChecked": 96,
+    "sha256": "d60a00486a16e44030f73dd5b1d07490edb3dc77ba743f0dc6ee0da906422fee",
+    "originalResultsSha256": "0a5e152987b419d98310739f03659d434c81966aeaa17860663b1711013bd793"
+  },
+  "mainSignedSha256": "f303a4c9309a998ecc4e5e6806e8dcbf5044e36160c8b3b81ebd70e7f8b38ea5",
+  "helper": {
+    "retainedSignedHap": ".tmp/l13-current-local-20261124/l13-fixture-export-signed.hap",
+    "sha256": "ce7f6a14a7f5a4aaae6f098bcc6fed394e0c94c58d88df0e68338f2fd212e46d",
+    "sourceFixtureManifest": "../l13-local-f303a4c9/fixture-manifest.json",
+    "linkedPlaylistBytes": "../l13-local-f303a4c9/fixtures/HyL13-1124-BOM.m3u8",
+    "saveReceipts": {
+      "HyL13-1124-BOM.m3u8": "saved/save-hyl13-1124-bom.json",
+      "L13-1124-A.mp4": "saved/save-l13-1124-a.json",
+      "nested/L13-1124-B.mp4": "saved/save-l13-1124-b.json"
+    }
+  },
+  "fileSelection": {
+    "matchingCounts": [
+      0,
+      1,
+      2
+    ],
+    "selectedByDefault": 0,
+    "clickedInOrder": [
+      "A",
+      "B"
+    ],
+    "savedInOrder": [
+      "B",
+      "A"
+    ],
+    "firstPlayed": "B",
+    "playerPid": 3226,
+    "savedOrderCrop": {
+      "sameBytesAs": "../l13-local-f303a4c9/bom-saved-order.png",
+      "sha256": "fc859706f17541ff203e6161ad96b92900003d125790d19b72cc1602540200df"
+    }
+  },
+  "folderAttempt": {
+    "pickerSelectedCount": 0,
+    "beforeSha256": "68ce46445669675b02a0de09a74a5fb96019b74ebc3d3e73772d4c3ee10ad2b9",
+    "afterSha256": "68ce46445669675b02a0de09a74a5fb96019b74ebc3d3e73772d4c3ee10ad2b9",
+    "sameBytes": true,
+    "directoryUriReturned": false,
+    "returnedToCurrentPreview": true
+  }
+}

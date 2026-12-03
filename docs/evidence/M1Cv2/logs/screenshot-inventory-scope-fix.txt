@@ -1,0 +1,15 @@
+M1Cv2 network-copy fix rerun screenshot inventory (2026-11-13)
+Directory: docs/evidence/screenshots/M1Cv2/fix/
+Format: name	WxH	bytes	sha256
+M1Cv2-phone10020-settings-scope-fix.png	1320x2232	298674	40e7301ed75edde9ff4fe392f1323ad68e33603bce7ba0cb5b6fc6f1fa866a69
+M1Cv2-phone10020-settings-en-scope-fix.png	1320x2232	302575	6bdbcacc00118cfa1041cea4b0930bc37131e30d4b889b5d6163bbc05df94198
+M1Cv2-tablet5557-settings-scope-fix.png	2880x1920	344177	ba3b4ec2585e8df92638e05a961ef05336cab4920d55737c48dc6bfefd3cf459
+M1Cv2-foldable5555-settings-scope-fix.png	2210x2416	364351	9806fd9cdda3d7fd2b7bcfcf220afe7fc0aa7d381b07f0c746790704014da30a
+M1Cv2-phone10020-more-sheet-scope-fix.png	1320x2232	251445	5417842e66ba7051a330c417aa38ce0f78352e659798ee935097c3d5d9b5b940
+M1Cv2-phone10020-settings-about-scope-fix.png	1320x2232	283455	2ab8760e6dec765e38aeefa4ed8facdad26777d00fd8e90e79ce651e1c9cfc73
+
+Capture method: hdc shell snapshot_display -t png + hdc file recv; no crop or stitching.
+Devices (AVD / hdc target / UDID prefix / render resolution):
+- phone: M0_Phone_Land / 127.0.0.1:10020 / 454D5505 (AVD uuid cb6b661d) / 1320x2232
+- tablet: M0_Tablet / 127.0.0.1:5557 (auto-assigned; 10055 was offline) / 454D5505 (AVD uuid 3f881ad5) / 2880x1920
+- foldable: M0_Foldable / 127.0.0.1:5555 (auto-assigned; 10057 was offline), unfolded / 454D5505 (AVD uuid e8b98297) / 2210x2416 (RenderService reports 2416x2210)

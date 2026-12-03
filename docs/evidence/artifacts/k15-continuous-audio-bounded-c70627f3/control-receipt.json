@@ -1,0 +1,97 @@
+{
+  "pid": 4728,
+  "signedHapSha256": "c70627f321a00b1d5570ed518ee32657361f80649cbb4ca4bc70f0ddbbb1798c",
+  "startedAt": "2026-11-24T17:24:17.830+08:00",
+  "drain": {
+    "terminal": "11-24 17:24:45.181  4728  6158 I A00000/K15Continuity: run=1 stage=evidence mode=drain outcome=1 finish=1 input_packets=1126 packets_before_start=7 decoded_frames=1153024 delivered_frames=1153024 peak_queued_frames=12000 last_media_frame=1162726 renderer_frame=1167072 stamp_ns=753563328354 clock_advances=428 valid_clock_reads=9 media_clock_unavailable_reads=6706 silence_frames=23888 interior_gap=1 input_eos=1 output_eos=1 sdk_terminal_metadata=1 stop_ns=0 retired=1 retirement_pending=0",
+    "layout": {
+      "at": "2026-11-24T17:24:49.098+08:00",
+      "pid": 4728,
+      "statuses": [
+        "Audio reached the end"
+      ],
+      "controls": {
+        "Play to end": {
+          "id": "play-end",
+          "bounds": "[487,1023][833,1143]",
+          "enabled": "true"
+        },
+        "Start stop test": {
+          "id": "start-stop-test",
+          "bounds": "[452,1191][868,1311]",
+          "enabled": "true"
+        },
+        "Stop playback": {
+          "id": "stop-playback",
+          "bounds": "[454,1359][866,1479]",
+          "enabled": "false"
+        }
+      }
+    }
+  },
+  "stop": {
+    "barrier": {
+      "line": "11-24 17:24:51.010  4728  6158 I A00000/K15Continuity: run=2 stage=stop_wait frame=1632 begin_ns=759867182688 budget_ms=10000",
+      "observedAt": "2026-11-24T17:24:50.862+08:00",
+      "run": "2",
+      "stage": "stop_wait",
+      "frame": "1632",
+      "begin_ns": "759867182688",
+      "budget_ms": "10000"
+    },
+    "before": {
+      "at": "2026-11-24T17:24:52.691+08:00",
+      "pid": 4728,
+      "statuses": [
+        "Choose Stop playback"
+      ],
+      "controls": {
+        "Play to end": {
+          "id": "play-end",
+          "bounds": "[487,1023][833,1143]",
+          "enabled": "false"
+        },
+        "Start stop test": {
+          "id": "start-stop-test",
+          "bounds": "[452,1191][868,1311]",
+          "enabled": "false"
+        },
+        "Stop playback": {
+          "id": "stop-playback",
+          "bounds": "[454,1359][866,1479]",
+          "enabled": "true"
+        }
+      }
+    },
+    "terminal": "11-24 17:24:53.535  4728  6158 E A00000/K15Continuity: run=2 stage=evidence mode=stop_wait outcome=0 finish=2 input_packets=9 packets_before_start=6 decoded_frames=9216 delivered_frames=9216 peak_queued_frames=6144 last_media_frame=10964 renderer_frame=1632 stamp_ns=759864399849 clock_advances=1 valid_clock_reads=4 media_clock_unavailable_reads=0 silence_frames=124524 interior_gap=1 input_eos=0 output_eos=0 sdk_terminal_metadata=0 stop_ns=762108802761 retired=1 retirement_pending=0",
+    "after": {
+      "at": "2026-11-24T17:24:54.388+08:00",
+      "pid": 4728,
+      "statuses": [
+        "Audio verification failed. See K15Continuity log."
+      ],
+      "controls": {
+        "Play to end": {
+          "id": "play-end",
+          "bounds": "[487,1023][833,1143]",
+          "enabled": "true"
+        },
+        "Start stop test": {
+          "id": "start-stop-test",
+          "bounds": "[452,1191][868,1311]",
+          "enabled": "true"
+        },
+        "Stop playback": {
+          "id": "stop-playback",
+          "bounds": "[454,1359][866,1479]",
+          "enabled": "false"
+        }
+      }
+    }
+  },
+  "rows": {
+    "live": 148,
+    "ring": 148,
+    "merged": 148
+  }
+}

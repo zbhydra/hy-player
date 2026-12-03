@@ -1,0 +1,36 @@
+{
+  "normalBottomLockAndVisibleUnlock": true,
+  "lockedGestureObservations": {
+    "singleTap": {
+      "time": "2026-11-23T14:03:20.445+08:00",
+      "lockCardStillVisible": true
+    },
+    "doubleTap": {
+      "time": "2026-11-23T14:03:22.273+08:00",
+      "lockCardStillVisible": true
+    },
+    "horizontalDrag": {
+      "time": "2026-11-23T14:03:25.586+08:00",
+      "lockCardStillVisible": true
+    }
+  },
+  "playedWithoutPauseDuringInputs": true,
+  "seekCountDuringInputs": 0,
+  "progressWhileLockedMs": [
+    31035,
+    32044,
+    33075,
+    34096,
+    35100,
+    36122,
+    37053,
+    38012
+  ],
+  "progressAfterUnlockMs": [
+    41081,
+    42145
+  ],
+  "samePlayingPid": "3276",
+  "signedHapSha256": "35B933EDA721989AED812058C375A2B8F0FB0689C5B2361C079484C2EB1A6B68",
+  "at": "2026-11-23T14:03:32.715+08:00"
+}

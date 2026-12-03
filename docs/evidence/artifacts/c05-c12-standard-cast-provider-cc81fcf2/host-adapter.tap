@@ -1,0 +1,49 @@
+TAP version 13
+# Subtest: only a unique known remote output is usable
+ok 1 - only a unique known remote output is usable
+  ---
+  type: 'test'
+  ...
+# Subtest: picker acknowledgement, connecting, and connected selection are distinct
+ok 2 - picker acknowledgement, connecting, and connected selection are distinct
+  ---
+  type: 'test'
+  ...
+# Subtest: one native state subscription feeds associated state and position and detaches exactly once
+ok 3 - one native state subscription feeds associated state and position and detaches exactly once
+  ---
+  type: 'test'
+  ...
+# Subtest: the authorized lease is used as the native queue item and stale sessions cannot dispatch
+ok 4 - the authorized lease is used as the native queue item and stale sessions cannot dispatch
+  ---
+  type: 'test'
+  ...
+# Subtest: a native controller returned after session replacement is released
+ok 5 - a native controller returned after session replacement is released
+  ---
+  type: 'test'
+  ...
+# Subtest: the runtime may return no cast controller despite a still-active session
+ok 6 - the runtime may return no cast controller despite a still-active session
+  ---
+  type: 'test'
+  ...
+# Subtest: native prepare requires both the exact prepared item and PREPARE state readback
+ok 7 - native prepare requires both the exact prepared item and PREPARE state readback
+  ---
+  type: 'test'
+  ...
+# Subtest: media grant receives the same connected target captured by the caller
+ok 8 - media grant receives the same connected target captured by the caller
+  ---
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

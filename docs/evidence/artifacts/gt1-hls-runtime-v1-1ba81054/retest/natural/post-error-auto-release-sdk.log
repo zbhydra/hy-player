@@ -1,0 +1,4 @@
+11-24 15:20:45.989  4155  4155 I A00000/AvProbe: release() requested; queued behind in-flight operations
+11-24 15:20:45.990  4155  4155 I A00000/AvProbe: release() call
+11-24 15:20:45.996  4155  4155 I A00000/AvProbe: release() resolved attempt=0
+11-24 15:20:45.996  4155  4155 I A00000/AvProbe: PLAYER state releasing -> released release

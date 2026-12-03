@@ -1,0 +1,59 @@
+{
+  "sourceBefore": "97212d75ee30027c99c0d4bae376b98140b2a87613294c2ffa6ff7431da3a5fa",
+  "sourceAfter": "b83c4308d73177c0ad29ce3152c50aa5ec0772fedd286067c9da2b58fa22041c",
+  "inputCount": 2077,
+  "changedPath": "entry/src/main/ets/features/player/PlayerView.ets",
+  "sourceSdk": {
+    "sdkVersion": "26.0.0.105",
+    "pinnedSdkInputs": {
+      "ets/oh-uni-package.json": "250b53f383be634ada496cfb4a1cbebd1e7ad6f14f44fd136ca55d2d9a35acab",
+      "native/oh-uni-package.json": "3dbc4a06ffd3b1be6b45c3c346a7900ca42f8a81a5b0454dc7f5cc1e5a9509a8",
+      "ets/api/@ohos.data.relationalStore.d.ts": "22ac0c2fba7c5ab6caa658399f14d5b26953757370aad3a2d30aebb9304047cc",
+      "ets/api/@ohos.security.asset.d.ts": "64bcd492d4c03e8507afd6da87c14b4cc0f88f4c8feacfeba04649244ed68d32"
+    },
+    "candidateSourceSha256": "b83c4308d73177c0ad29ce3152c50aa5ec0772fedd286067c9da2b58fa22041c",
+    "packages": {
+      "debug": {
+        "file": "hyplayer-v02-player-motion-haptics-debug-unsigned.hap",
+        "sha256": "9f706c30b58ca845374979a41f86eba19bf4fdd19a7cd3cf264deb771135842e",
+        "bytes": 25258246
+      },
+      "release": {
+        "file": "hyplayer-v02-player-motion-haptics-release-unsigned.hap",
+        "sha256": "31b68a4638dad6d963ce965b5ccf2626d0920438a717c59fdc7e220ab2a192c5",
+        "bytes": 16458151
+      }
+    }
+  },
+  "reviewedHostCases": {
+    "motion": 9,
+    "haptics": 4
+  },
+  "isolatedDeviceBundle": "com.dynoai.hyplayer.x04librarytest",
+  "isolatedDeviceBundleSha256": "2aff4ada2fb6db34089f1bd3224c5b0463819e5152e2c105ff08f7868d046612",
+  "normalizedCloneFunctions": 3837,
+  "isolatedDeviceRawSeal": "4dbffb2eb1f7da650160c0ce4418d226db333d31c2217dd9f0ffe298eb7d7a35",
+  "isolatedDeviceChecks": {
+    "checks": {
+      "defaultDisabled": true,
+      "app-offNativeControls": true,
+      "enabledThroughSettings": true,
+      "enabledAfterColdLaunch": true,
+      "cold-app-onNativeControls": true,
+      "disabledAgain": true
+    },
+    "pids": [
+      3257,
+      3922
+    ]
+  },
+  "originalAppMetadataMatched": true,
+  "networkStateMatched": true,
+  "cleanupBytes": 650394772,
+  "pending": [
+    "OS reduced motion preference off path",
+    "motion duration and sheet transitions",
+    "motor and physical device checks",
+    "signed production bundle acceptance"
+  ]
+}

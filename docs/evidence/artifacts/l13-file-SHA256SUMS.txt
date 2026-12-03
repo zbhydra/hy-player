@@ -1,0 +1,4 @@
+6fa383cc08ef0d98562425e53e2b0fd54dad3aad9b05dfb96a6a003cf9d7ef7d *l13-file-6fa383cc-unsigned.hap
+04bc71f6e6bbc5de023ee3fb81d8b6373ac846791e0fe98f66411aea72f3ce1a *l13-file-04bc71f6-signed.hap
+2a7d558fbfd26297333ebdff4c995eeeb64038215fe329c41464233dd6d679f5 *l13-file-device-excerpt.txt
+# source_ets_resources_134_sha256=40a21520722cafae65c8ccdc7b4a94ff00fc85a92e0ca3e65c958bc5dfca92d3

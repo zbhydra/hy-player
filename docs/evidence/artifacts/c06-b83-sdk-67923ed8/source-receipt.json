@@ -1,0 +1,23 @@
+{
+  "reference": "89738c9415eb9e2ba8c60ba5166b23aa162ff615623302eb71bd0d697ca3df4f",
+  "source": "7359a3778de31133a4b77d9311d799b25656dff4da67c718ef9d83ba9c9797dd",
+  "main": "b83c4308d73177c0ad29ce3152c50aa5ec0772fedd286067c9da2b58fa22041c",
+  "candidate": "3dbcdd38877fe8d8c74368e74f7845c0c97be1077eff5762cb98c11fbf8b5693",
+  "patch": "459fa79da34b6a000375105edaebb9d51851e68f8d32e303084aa8f5b21b318b",
+  "mainFiles": 2077,
+  "candidateFiles": 2079,
+  "scope": [
+    "entry/src/main/ets/core/session/PlaybackSessionService.ets",
+    "entry/src/main/ets/engine/AvPlayerEngine.ets",
+    "entry/src/main/ets/engine/PlayerController.ets",
+    "entry/src/main/ets/features/player/CastRecovery.ets",
+    "entry/src/main/ets/features/player/NativeCastPort.ets",
+    "entry/src/main/ets/features/player/PlayerView.ets",
+    "entry/src/main/ets/features/player/WindowPlaybackAdmission.ets"
+  ],
+  "pinnedSdkInputs": {
+    "native/oh-uni-package.json": "3dbc4a06ffd3b1be6b45c3c346a7900ca42f8a81a5b0454dc7f5cc1e5a9509a8",
+    "ets/oh-uni-package.json": "250b53f383be634ada496cfb4a1cbebd1e7ad6f14f44fd136ca55d2d9a35acab",
+    "ets/api/@ohos.multimedia.avsession.d.ts": "521bc17dbce61a038c4b5789059eaa6a65a7ab7e81542edc837a9429106c030c"
+  }
+}

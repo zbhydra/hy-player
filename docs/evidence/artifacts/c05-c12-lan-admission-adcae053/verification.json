@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-26",
+  "result": "PASS_INDEPENDENT_HOST_REPLAY_AND_OFFICIAL_SDK_COMPILE",
+  "candidateSourceSha256": "adcae053787be48403665c6d8707216639402fec52f9c0dbddc172328902ac0c",
+  "sourceSeal": "d088efc4ef0207349c782f84123c30bd36a209715bba33a3d7ec6d14cf79115d",
+  "sdkSeal": "b80218e5370a85fc44febba560c263d5a6f3eaafd8366fbd20f84a701d8a84d5",
+  "members": {
+    "source": 11,
+    "sdk": 37
+  },
+  "hostChecks": {
+    "request": 15,
+    "authority": 15,
+    "cast": 27,
+    "adapter": 6,
+    "observation": 5,
+    "connection": 17,
+    "lan": 10
+  },
+  "additionalScheduledCastChecks": 27,
+  "exactUnsignedPackageSha256": {
+    "debug": "332aac0d4e2a934833a688a87056a358aa4d219709d0a6b616832f41dde8a8ee",
+    "release": "a006d3b845ff251b83d3c393811de61081013db8a6fe318acb35d9bfb432d251"
+  },
+  "scope": "LAN binding and accepted socket admission when the app can independently establish the receiver address.",
+  "publicCastSelectedReceiverIpv4Available": false,
+  "productListenerEnabled": false,
+  "realNetworkReceiverValidationPending": true,
+  "cleanedBytes": 371791985
+}

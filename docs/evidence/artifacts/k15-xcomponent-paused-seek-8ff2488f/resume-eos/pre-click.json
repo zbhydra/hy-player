@@ -1,0 +1,12 @@
+{
+  "status": "Paused at 1083333 us",
+  "canvasBounds": [
+    48,
+    476,
+    1272,
+    1165
+  ],
+  "label": "Resume",
+  "buttonBounds": "[767,1788][1039,1908]",
+  "buttonEnabled": "true"
+}

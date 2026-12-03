@@ -1,0 +1,62 @@
+[
+  {
+    "label": "Download",
+    "bounds": [
+      294,
+      533,
+      564,
+      589
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "true",
+    "id": ""
+  },
+  {
+    "label": "HyL13-1124",
+    "bounds": [
+      593,
+      533,
+      917,
+      589
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "true",
+    "id": ""
+  },
+  {
+    "label": "nested",
+    "bounds": [
+      946,
+      533,
+      1144,
+      589
+    ],
+    "type": "Text",
+    "enabled": "false",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "L13-1124-B.mp4",
+    "bounds": [
+      48,
+      1044,
+      342,
+      1101
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  }
+]

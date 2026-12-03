@@ -1,0 +1,18 @@
+{
+  "signedHapSha256": "8da62b272cbc312c1d7059294c2f0ff80012f1c555f9635f2c5b6cb1fa7d0894",
+  "deviceSealSha256": "cacc20ba3f3ce83650a46880312c968fa240b3e840a1970ad165d323acb7e269",
+  "lifecycle": {
+    "passed": {
+      "pristineOrdinaryJson": true,
+      "cancelColdLeavesJsonExact": true,
+      "explicitConsentMigrationsAndControls": true,
+      "enabledColdReadsSameListAndControls": true
+    },
+    "pids": [
+      3120,
+      3622,
+      3968
+    ],
+    "complete": true
+  }
+}

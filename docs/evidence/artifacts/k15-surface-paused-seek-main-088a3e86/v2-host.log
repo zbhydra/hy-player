@@ -1,0 +1,28 @@
+Patch applies strictly to the pinned originals and reproduces both candidate files.
+The v1-to-v2 delta reproduces the same candidate.
+Baseline witness (4ac62a9166fc220907be8d20a884e5d55553654b080c70f206ffddca9a5034b5)
+8 paused polls: 0 frames. Play renders generation 1 at 420000 us after 3 discards.
+Candidate witness (088a3e861f15ea3f26fc20cec6507b354048dc946500f9d82b72225b0a3328fd)
+Paused seek renders exactly one generation 1 frame at 420000 us after 3 discards.
+V1 ownership witness (f6f37ca51327377db40b32d5c93cb9c7ab08bc210ee4e7f99f0217b87ac68dab)
+Consumed render failure: extra Free calls=1, confirmed frames=0.
+V2 ownership witness
+Consumed render failure: extra Free calls=0, confirmed frames=0.
+Exact original test source against the candidate
+K-15 Surface host checks passed
+Extended session cases
+K-15 Surface host checks passed
+Paused seek renders exactly one generation 1 frame at 420000 us after 3 discards.
+Resume paces the successor from the actual render and later Play.
+Early Play keeps one seek frame and paces its successor.
+A second Seek discards the previous pending sample and confirms generation 2 only.
+Replacement window receives only the new source's 550000 us seek frame.
+Stop and Cancel retire a pending seek without a frame.
+EOS before an eligible target frame fails the seek and retires the decoder.
+Seek deadline expires on schedule while paused or after early Play.
+A frame acquired after the seek deadline is freed before any render.
+Consumed render failure: extra Free calls=0, confirmed frames=0.
+Replacement flush failure retires the decoder without confirming a seek.
+Play/Pause preserves a paused seek and a playing seek still requires Play.
+Seek from Drained waits for explicit Play before rendering.
+External timing still waits for Play and a sufficient caller clock.

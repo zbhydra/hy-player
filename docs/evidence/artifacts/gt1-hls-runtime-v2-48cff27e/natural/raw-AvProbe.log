@@ -1,0 +1,62 @@
+11-24 16:01:43.303  3623  3623 I A00000/AvProbe: SURFACE attach idLen=13 lease=runtime-probe epoch=1 fence=1 same=false
+11-24 16:01:43.385  3623  3623 I A00000/AvProbe: createAVPlayer ok state=idle surfaces=true
+11-24 16:01:43.385  3623  3623 I A00000/AvProbe: SURFACE apply deferred: state=idle epoch=1 lease=runtime-probe
+11-24 16:01:43.385  3623  3623 I A00000/AvProbe: RENDER clear reason=source-switch
+11-24 16:01:43.421  3623  3623 I A00000/AvProbe: PLAYER state idle -> preparing open hls
+11-24 16:01:43.421  3623  3623 I A00000/AvProbe: open source kind=hls
+11-24 16:01:43.422  3623  3623 I A00000/AvProbe: setMediaSource kind=hls
+11-24 16:01:43.432  3623  3623 I A00000/AvProbe: setMediaSource resolved state=idle
+11-24 16:01:43.442  3623  3623 I A00000/AvProbe: stateChange initialized reason=USER
+11-24 16:01:43.442  3623  3623 I A00000/AvProbe: audioRendererInfo usage=MOVIE rendererFlags=0
+11-24 16:01:43.442  3623  3623 I A00000/AvProbe: surfaceId bound state=initialized epoch=1 lease=runtime-probe
+11-24 16:01:43.442  3623  3623 I A00000/AvProbe: prepare() call
+11-24 16:01:45.444  3623  3623 I A00000/AvProbe: prepare() promise resolved state=initialized
+11-24 16:01:45.633  3623  3623 I A00000/AvProbe: bufferingUpdate START value=0
+11-24 16:01:45.707  3623  3623 I A00000/AvProbe: bufferingUpdate START value=1
+11-24 16:01:45.707  3623  3623 I A00000/AvProbe: bufferingUpdate END value=1
+11-24 16:01:45.707  3623  3623 I A00000/AvProbe: bufferingUpdate START value=1
+11-24 16:01:45.708  3623  3623 I A00000/AvProbe: bufferingUpdate END value=1
+11-24 16:01:45.709  3623  3623 I A00000/AvProbe: bufferingUpdate START value=1
+11-24 16:01:45.709  3623  3623 I A00000/AvProbe: bufferingUpdate END value=1
+11-24 16:01:45.710  3623  3623 I A00000/AvProbe: bufferingUpdate START value=1
+11-24 16:01:45.711  3623  3623 I A00000/AvProbe: bufferingUpdate END value=1
+11-24 16:01:45.712  3623  3623 I A00000/AvProbe: bufferingUpdate START value=1
+11-24 16:01:45.713  3623  3623 I A00000/AvProbe: bufferingUpdate END value=1
+11-24 16:01:45.713  3623  3623 I A00000/AvProbe: bufferingUpdate START value=1
+11-24 16:01:45.713  3623  3623 I A00000/AvProbe: bufferingUpdate END value=1
+11-24 16:01:45.836  3623  3623 I A00000/AvProbe: bufferingUpdate END value=0
+11-24 16:01:45.836  3623  3623 I A00000/AvProbe: videoSizeChange 320x180
+11-24 16:01:45.837  3623  3623 I A00000/AvProbe: timeUpdate position=0ms duration=8000ms
+11-24 16:01:45.837  3623  3623 I A00000/AvProbe: stateChange prepared reason=USER
+11-24 16:01:45.837  3623  3623 I A00000/AvProbe: prepared duration=8000ms video=320x180
+11-24 16:01:45.837  3623  3623 I A00000/AvProbe: audioInterruptMode SHARE_MODE
+11-24 16:01:45.837  3623  3623 I A00000/AvProbe: videoScaleType=2
+11-24 16:01:45.837  3623  3623 I A00000/AvProbe: setPlaybackRate(1.0) reset for new source
+11-24 16:01:45.837  3623  3623 I A00000/AvProbe: PLAYER state preparing -> ready
+11-24 16:01:45.838  3623  3623 I A00000/AvProbe: play() call state=prepared reason=user
+11-24 16:01:45.839  3623  3623 I A00000/AvProbe: playbackRateDone rate=1
+11-24 16:01:45.899  3623  3623 I A00000/AvProbe: startRenderFrame (first frame handed to display module)
+11-24 16:01:45.928  3623  3623 I A00000/AvProbe: stateChange playing reason=USER
+11-24 16:01:45.928  3623  3623 I A00000/AvProbe: PLAYER state ready -> playing
+11-24 16:01:45.928  3623  3623 I A00000/AvProbe: play() promise resolved state=playing
+11-24 16:01:45.968  3623  3623 I A00000/AvProbe: getTrackDescription count=2
+11-24 16:01:46.568  3623  3623 I A00000/AvProbe: timeUpdate position=1019ms duration=8000ms
+11-24 16:01:47.586  3623  3623 I A00000/AvProbe: timeUpdate position=2072ms duration=8000ms
+11-24 16:01:48.089  3623  3623 I A00000/AvProbe: bufferingUpdate CACHED_DURATION value=5083
+11-24 16:01:48.601  3623  3623 I A00000/AvProbe: timeUpdate position=3057ms duration=8000ms
+11-24 16:01:49.510  3623  3623 I A00000/AvProbe: timeUpdate position=4028ms duration=8000ms
+11-24 16:01:50.021  3623  3623 I A00000/AvProbe: bufferingUpdate PERCENT value=61
+11-24 16:01:50.524  3623  3623 I A00000/AvProbe: timeUpdate position=5032ms duration=8000ms
+11-24 16:01:51.540  3623  3623 I A00000/AvProbe: timeUpdate position=6020ms duration=8000ms
+11-24 16:01:52.071  3623  3623 I A00000/AvProbe: bufferingUpdate PERCENT value=20
+11-24 16:01:52.552  3623  3623 I A00000/AvProbe: timeUpdate position=7064ms duration=8000ms
+11-24 16:01:53.486  3623  3623 I A00000/AvProbe: timeUpdate position=8000ms duration=8000ms
+11-24 16:01:53.560  3623  3623 I A00000/AvProbe: stateChange completed reason=USER
+11-24 16:01:53.560  3623  3623 I A00000/AvProbe: completed position=7879ms
+11-24 16:01:53.560  3623  3623 I A00000/AvProbe: PLAYER state playing -> ended
+11-24 16:01:54.901  3623  3623 I A00000/AvProbe: PLAYER state ended -> releasing release-requested
+11-24 16:01:54.901  3623  3623 I A00000/AvProbe: release() requested; queued behind in-flight operations
+11-24 16:01:54.902  3623  3623 I A00000/AvProbe: release() call
+11-24 16:01:54.902  3623  3623 I A00000/AvProbe: RENDER clear reason=release
+11-24 16:01:55.052  3623  3623 I A00000/AvProbe: release() resolved attempt=0
+11-24 16:01:55.052  3623  3623 I A00000/AvProbe: PLAYER state releasing -> released release

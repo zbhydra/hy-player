@@ -1,0 +1,20 @@
+{
+  "event": {
+    "run": 1,
+    "atMs": 923,
+    "event": "sdkDispatch",
+    "role": "segment",
+    "index": "3",
+    "attempt": "3"
+  },
+  "rawLine": "11-24 13:18:14.898  3292  3292 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=923 event=sdkDispatch role=segment index=3 attempt=3",
+  "noticedAtHost": "2026-11-24T13:18:15.021+08:00",
+  "source": "live",
+  "hostReceiveToStopTouchMs": 0,
+  "stopTouchStartedAtHost": "2026-11-24T13:18:15.021+08:00",
+  "point": [
+    154,
+    1197
+  ],
+  "stopTouchReturnedAtHost": "2026-11-24T13:18:15.358+08:00"
+}

@@ -1,0 +1,48 @@
+d005 sample call
+182291 .function any &entry.src.main.ets.features.library.ImportService&.#~@3>#importRawfileSample(any a0, any a1, any a2, any a3) <static> {
+182997 	callthis2 0x52, v25, v26, v27
+
+New sample call
+182276 .function any &entry.src.main.ets.features.library.ImportService&.#~@3>#importRawfileSample(any a0, any a1, any a2, any a3) <static> {
+182977 	ldobjbyname 0xe6, "commitCopy"
+182978 	sta v24
+182979 	lda v20
+182980 	sta v26
+182981 	lda v9
+182982 	sta v27
+182983 	ldfalse
+182984 	sta v28
+182985 	definefunc 0xe8, &entry.src.main.ets.features.library.ImportService&.#~@3>@7*#:(any,any,any), 0x0
+182986 	sta v29
+182987 	lda v24
+182988 	callthisrange 0x52, 0x4, v25
+182989 	asyncfunctionawaituncaught v14
+
+Captured import instance used inside cancellation callback
+182276 .function any &entry.src.main.ets.features.library.ImportService&.#~@3>#importRawfileSample(any a0, any a1, any a2, any a3) <static> {
+182277 	newlexenvwithname 0x1, { 3 [ i32:1, string:"this", i32:0, ]}
+182278 	mov v0, a0
+182279 	mov v1, a1
+182280 	lda a2
+182281 	stlexvar 0x0, 0x0
+182282 	mov v3, a3
+182283 	asyncfunctionenter
+182284 	sta v14
+185015 .function any &entry.src.main.ets.features.library.ImportService&.#~@3>@7*#(any a0, any a1, any a2) <static> {
+185016 	mov v0, a0
+185017 	mov v1, a1
+185018 	mov v2, a2
+185019 	ldlexvar 0x0, 0x0
+185020 	sta v4
+185021 	lda v4
+185022 	ldobjbyname 0x0, "cancelRequested"
+
+Unchanged write-queue callback
+ 57627 .function any &entry.src.main.ets.data.LibraryRepository&.#~@e>@19*#(any a0, any a1, any a2) <static> {
+ 57665 	ldlexvar 0x1, 0x0
+ 57666 	sta v8
+ 57667 	lda v8
+ 57668 	callarg0 0xd
+ 57669 	callruntime.istrue 0xf
+ 57670 	jnez jump_label_4
+ 57671 	ldtrue

@@ -1,0 +1,23 @@
+{
+  "pid": "3489",
+  "completionMode": "STOP",
+  "skipControl": {
+    "text": "跳过片尾",
+    "type": "Text",
+    "id": "",
+    "bounds": "[984,523][1141,569]",
+    "enabled": "true"
+  },
+  "undoAcknowledged": true,
+  "undoControl": {
+    "text": "撤销",
+    "type": "Text",
+    "id": "",
+    "bounds": "[1109,480][1260,612]",
+    "enabled": "true"
+  },
+  "elapsedToUndoStartSeconds": 2.372653100057505,
+  "elapsedToUndoAckSeconds": 2.7297611000249162,
+  "sameOwnedSourceAfterDeadline": true,
+  "postDeadlineElapsedSeconds": 7.880250000045635
+}

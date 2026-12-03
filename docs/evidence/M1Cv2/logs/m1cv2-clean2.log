@@ -1,0 +1,7 @@
+== clean2 2026-11-12T16:58:16+08:00 ==
+> hvigor [32mFinished :entry:clean... after 1 s 242 ms [39m
+> hvigor [32mFinished ::clean... after 2 ms [39m
+> hvigor [32mBUILD SUCCESSFUL in 9 s 504 ms [39m
+
+2 tasks in total: 2 executed, 0 up-to-date
+EXIT=0

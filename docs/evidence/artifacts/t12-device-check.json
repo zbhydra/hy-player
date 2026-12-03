@@ -1,0 +1,37 @@
+{
+  "sdk_api": 26,
+  "package_sha256": "a0c8b0a979ac50d12ee77f1e1f7e6609f71e0e09f2d3f2de1ffd58d6c1f587c0",
+  "build": {
+    "initial_compiler_error": 10605008,
+    "type_fix_file_sha256": "9d6abea6dccd02bede8157d1d75e3816db3efa19bc50ea26c774a2365455d4df",
+    "rebuild_duration_ms": 16609
+  },
+  "device": {
+    "default_tier": "medium",
+    "default_explanation": "减少海报动效和缩略图预取",
+    "restore_feedback": "已恢复缩略图预取，30 分钟后继续自动调整",
+    "manual_restore_minutes_displayed": 30,
+    "restart_auto_available": true,
+    "auto_restored_tier": "medium",
+    "synthetic_video_selected_with_system_picker": true,
+    "synthetic_video_length_ms": 6000,
+    "thumbnail_size_px": [
+      336,
+      192
+    ],
+    "thumbnail_observed_color_buckets": 12,
+    "avplayer_timestamps": {
+      "opened": "04:27:34.346",
+      "first_frame": "04:27:34.602",
+      "playing": "04:27:34.628"
+    },
+    "test_library_item_and_download_removed": true,
+    "local_only_verified_after_cleanup": true
+  },
+  "main_host": {
+    "passed": 14,
+    "minimum_change_interval_minutes": 5,
+    "restore_deadline_minutes": 30,
+    "automatic_change_cap_per_session": 6
+  }
+}

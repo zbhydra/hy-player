@@ -1,0 +1,15 @@
+{
+  "clonePid": 3515,
+  "ordinaryAppLifecycleAndCastLog": [
+    "11-26 18:25:21.166  3515  3515 I A00000/PlaybackSession: cast capability=available local=1 remote=0 other=0",
+    "11-26 18:25:24.478  3515  3515 I A00000/PlaybackSession: app background"
+  ],
+  "castEvents": [
+    "cast capability=available local=1 remote=0 other=0"
+  ],
+  "native": {
+    "firstFrame": true,
+    "playing": true,
+    "sessionActivated": true
+  }
+}

@@ -1,0 +1,9 @@
+11-24 15:20:10.985  4155  4155 I A00000/PlayerController: surface attach accepted=true epoch=1 lease=runtime-probe
+11-24 15:20:10.987  4155  4155 I A00000/PlayerController: wantsPlay=true reason=open-item
+11-24 15:20:10.987  4155  4155 I A00000/PlayerController: open item start=0ms source=hls
+11-24 15:20:11.015  4155  4155 I A00000/PlayerController: engine state=idle reason=CREATED source=none
+11-24 15:20:11.015  4155  4155 I A00000/PlayerController: render clear reason=source-switch
+11-24 15:20:11.026  4155  4155 I A00000/PlayerController: wantsPlay=false reason=event-error
+11-24 15:20:11.027  4155  4155 I A00000/PlayerController: render clear reason=error
+11-24 15:20:11.027  4155  4155 I A00000/PlayerController: render clear reason=error
+11-24 15:20:11.028  4155  4155 I A00000/PlayerController: open failed code=801

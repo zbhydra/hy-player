@@ -1,0 +1,9 @@
+11-24 12:38:43.708  3091  3091 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=0 event=start
+11-24 12:38:43.729  3091  3091 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=21 event=granted epoch=0
+11-24 12:38:43.733  3091  3091 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=26 event=request role=playlist method=GET
+11-24 12:38:43.864  3091  3091 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=157 event=bodyMatched role=playlist status=200 bytes=6701 sha256=9c4ee30ac8316563e952ed62039bc55d0e3bc45a744a14f058e5ed58622cfe54
+11-24 12:38:43.865  3091  3091 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=157 event=error phase=apple-plan code=-1
+11-24 12:38:43.865  3091  3091 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=157 event=stop reason=apple-plan firstFrame=false
+11-24 12:38:43.876  3091  3091 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=168 event=retired networkAllowed=false
+11-24 12:38:43.876  3091  3091 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=168 event=runClosed playerCreated=false
+11-24 12:38:43.877  3091  3091 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=169 event=grantCleared saved=true

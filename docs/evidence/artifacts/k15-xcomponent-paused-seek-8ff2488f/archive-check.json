@@ -1,0 +1,78 @@
+{
+  "signedPackage": {
+    "source": ".tmp/k15-xcomponent-paused-seek-sdk-20261124/k15-paused-seek-signed.hap",
+    "sha256": "8ff2488fc7f8417f4fcf5987f109c5ef14ec6a328277225f3ccdf69d202cb254"
+  },
+  "originalBuildManifest": {
+    "source": ".tmp/k15-xcomponent-paused-seek-sdk-20261124/SHA256SUMS",
+    "memberBase": ".tmp/k15-xcomponent-paused-seek-sdk-20261124",
+    "sha256": "d4f7de999e0e80180cc79d823515a72b6144554c63fd1a19b3d54599c09cdde0",
+    "entries": 65
+  },
+  "originalSourceManifest": {
+    "source": ".tmp/k15-xcomponent-paused-seek-sdk-20261124/source.sha256",
+    "memberBase": ".tmp/k15-xcomponent-paused-seek-sdk-20261124/app",
+    "sha256": "544272eb5285a48976637489bb25e0f156343d6a82b1128191f445f1598e7098",
+    "entries": 35
+  },
+  "originalDeviceManifest": {
+    "source": ".tmp/k15-xcomponent-paused-seek-sdk-20261124/device/device-artifacts.sha256",
+    "memberBase": ".tmp/k15-xcomponent-paused-seek-sdk-20261124/device",
+    "sha256": "0dc87797437ed0a037071647628d0cfe7914d5762fb2e7cf007f0f3c1dc4ed9c",
+    "entries": 45
+  },
+  "earlierC83DeviceManifest": {
+    "source": ".tmp/k15-xcomponent-surface-probe-20261124/device/device-artifacts.sha256",
+    "memberBase": ".tmp/k15-xcomponent-surface-probe-20261124/device",
+    "sha256": "47e3f44fa446ea2c5c7cab925b61ef242932458b0d11fc2f446e46334cd252f5",
+    "entries": 47
+  },
+  "priorC83Hap": {
+    "source": ".tmp/k15-xcomponent-surface-probe-20261124/k15-surface-probe-signed.hap",
+    "sha256": "c83db18b814da1b2fb89e7d1c3032906532dcbb2e6f499743cab6d0d1dee0fe3"
+  },
+  "mainSourceCorrespondence": {
+    "entry/src/main/cpp/systemdemux/SurfaceVideoSession.cpp": "088a3e861f15ea3f26fc20cec6507b354048dc946500f9d82b72225b0a3328fd",
+    "entry/src/main/cpp/systemdemux/SurfaceVideoSession.h": "dc0bdabfdf924a9e644c44863890de7dc4bdb770858c6a5b1dfb7d95a750628e"
+  },
+  "fixture": {
+    "zipMember": "resources/rawfile/baseline.mp4",
+    "sha256": "b2f90b819767a6e47cbf784aede47796c97e841085dd87af2393cafacdcab6b0",
+    "bytes": 74990,
+    "stored": true
+  },
+  "sdkGeneratedPageMetadata": {
+    "candidate": "91bc8a6a261debf0e302e64fd1ef1496a9cb47649bb7b26870eb3a51b5fdfd2d",
+    "priorC83": "1c8b0fbca95461bf5513b28d51fb660421d32e03921d8d45e051b22bda12a9b6"
+  },
+  "surfaceObservations": [
+    {
+      "originalDeviceFile": "first-paused/surface.png",
+      "archivedAs": "first-paused/surface.png",
+      "sha256": "5f367d2a527cdb5b1399ecc0775061e19ec081b6dcec4115e8695ebc05b736ce",
+      "marker": 0,
+      "observationReceipt": "first-paused/frame-oracle.json"
+    },
+    {
+      "originalDeviceFile": "seek-first/surface.png",
+      "archivedAs": "seek-first/surface.png",
+      "sha256": "94ae32fea71b4947a0324c4809c8e7229ccdb67a1c91c94a7b43649c67139fb7",
+      "marker": 13,
+      "observationReceipt": "seek-first/frame-oracle.json"
+    },
+    {
+      "originalDeviceFile": "seek-held/surface.png",
+      "archivedAs": "seek-first/surface.png",
+      "sha256": "94ae32fea71b4947a0324c4809c8e7229ccdb67a1c91c94a7b43649c67139fb7",
+      "marker": 13,
+      "observationReceipt": "seek-held/frame-oracle.json"
+    },
+    {
+      "originalDeviceFile": "resume-eos/surface.png",
+      "archivedAs": "../k15-xcomponent-c83db18b/first-eos/surface.png",
+      "sha256": "315d67a51e978ec9f71159d4035d6facb896f58a07e37bd095e2b3ac8677b4c6",
+      "marker": 23,
+      "observationReceipt": "resume-eos/frame-oracle.json"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "originalIntegrationManifest": {
+    "source": ".tmp/k15-surface-paused-seek-main-20261124/SHA256SUMS",
+    "sha256": "56719265aef51a8a4d5a2efc81fedd7d280d624e6f2fd2da42d19b4843a3f7ab",
+    "entries": 17
+  },
+  "approvedV2Manifest": {
+    "source": ".tmp/k15-surface-paused-seek-v2-20261124/SHA256SUMS",
+    "sha256": "3714c0a4e1c5f302677650d83e9b324931896856250d232c608336e5cd9177fe",
+    "entries": 9
+  },
+  "originalV1Manifest": {
+    "source": ".tmp/k15-surface-paused-seek-20261124/SHA256SUMS",
+    "sha256": "700aa7f912d76ba68705a234510c356c3df0e3f73064fe2fc55a73acd7556088",
+    "entries": 8
+  },
+  "sameHistoricalGe4Receipts": {
+    "archivedAs": "ge4-before.log",
+    "originalBefore": ".tmp/k15-surface-paused-seek-main-20261124/ge4-before.log",
+    "originalAfter": ".tmp/k15-surface-paused-seek-main-20261124/ge4-after.log",
+    "sha256": "814e1d44b1af1f66999e6bee82ef1ddf9a7bb94bd9c71fcb2e57ef1e079b3c6f"
+  },
+  "historicalE13Hap": {
+    "source": ".tmp/k15-engine-a-release-main-20261124/hyplayer-release-join-debug-signed.hap",
+    "sha256": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b"
+  }
+}

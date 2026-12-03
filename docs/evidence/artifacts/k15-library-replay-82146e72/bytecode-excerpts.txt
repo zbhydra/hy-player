@@ -1,0 +1,69 @@
+74bc rawfile call
+172423 .function any &entry.src.main.ets.features.library.ImportService&.#~@3>#importRawfileSample(any a0, any a1, any a2, any a3) <static> {
+173250 	ldobjbyname 0x108, "commitCopy"
+173251 	sta v27
+173252 	lda v23
+173253 	sta v29
+173254 	lda v9
+173255 	sta v30
+173256 	lda v27
+173257 	callthis2 0x60, v28, v29, v30
+173258 	asyncfunctionawaituncaught v17
+
+commit rawfile call
+172407 .function any &entry.src.main.ets.features.library.ImportService&.#~@3>#importRawfileSample(any a0, any a1, any a2, any a3) <static> {
+173235 	ldobjbyname 0x108, "commitCopy"
+173236 	sta v27
+173237 	lda v23
+173238 	sta v29
+173239 	lda v9
+173240 	sta v30
+173241 	ldfalse
+173242 	sta v31
+173243 	definefunc 0x10a, &entry.src.main.ets.features.library.ImportService&.#~@3>@7*#:(any,any,any), 0x0
+173244 	sta v32
+173245 	lda v27
+173246 	callthisrange 0x60, 0x4, v28
+173247 	asyncfunctionawaituncaught v17
+
+Old default receiver access
+175326 .function any &entry.src.main.ets.features.library.ImportService&.#~@3>@6*#isActive(any a0, any a1, any a2) <static> {
+175327 	mov v0, a0
+175328 	mov v1, a1
+175329 	mov v2, a2
+175330 	lda v2
+175331 	sta v4
+175332 	lda v4
+175333 	ldobjbyname 0x0, "cancelRequested"
+
+Rebuilt lexical receiver setup and callback
+172407 .function any &entry.src.main.ets.features.library.ImportService&.#~@3>#importRawfileSample(any a0, any a1, any a2, any a3) <static> {
+172408 	newlexenvwithname 0x3, { 7 [ i32:3, string:"expectedBytes", i32:0, string:"writtenBytes", i32:1, string:"this", i32:2, ]}
+172409 	mov v0, a0
+172410 	mov v1, a1
+172411 	lda a2
+172412 	stlexvar 0x0, 0x2
+172413 	mov v3, a3
+172414 	asyncfunctionenter
+172415 	sta v17
+172416 try_begin_label_5:
+172417 	lda v3
+175337 .function any &entry.src.main.ets.features.library.ImportService&.#~@3>@7*#(any a0, any a1, any a2) <static> {
+175338 	mov v0, a0
+175339 	mov v1, a1
+175340 	mov v2, a2
+175341 	ldlexvar 0x0, 0x2
+175342 	sta v4
+175343 	lda v4
+175344 	ldobjbyname 0x0, "cancelRequested"
+
+Identical queued cancellation check before writeData
+ 57504 .function any &entry.src.main.ets.data.LibraryRepository&.#~@e>@19*#(any a0, any a1, any a2) <static> {
+ 57542 	ldlexvar 0x1, 0x0
+ 57543 	sta v8
+ 57544 	lda v8
+ 57545 	callarg0 0xd
+ 57546 	callruntime.istrue 0xf
+ 57547 	jnez jump_label_4
+ 57548 	ldtrue
+ 57549 	jmp jump_label_5

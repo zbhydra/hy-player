@@ -1,0 +1,397 @@
+{
+  "scope": "One API 26 x86_64 M0 preview of the approved Apple Gear 1 root and requested fixed leaf resources",
+  "signedHapSha256": "ee93c3f386a39834b2dd7476fc76a7900a1a110f2a5dc076b89df38d6392ecfc",
+  "readiness": {
+    "api": 26,
+    "abi": "x86_64",
+    "probeInitiallyAbsent": true,
+    "forwardings": "[Empty]",
+    "layoutInitiallyAbsent": "/data/local/tmp/gt1-hls-apple-lazy-ee93c3f3-ui.json",
+    "surfaceInitiallyAbsent": "/data/local/tmp/gt1-hls-apple-lazy-ee93c3f3-surface.png",
+    "signedHapInputSha256": "ee93c3f386a39834b2dd7476fc76a7900a1a110f2a5dc076b89df38d6392ecfc",
+    "mainSignedAssociation": "f303a4c9309a998ecc4e5e6806e8dcbf5044e36160c8b3b81ebd70e7f8b38ea5",
+    "mainMetadataReadOnly": {
+      "bundleName": "com.hy.player",
+      "versionName": "1.0.0",
+      "versionCode": 1000000,
+      "debug": true
+    }
+  },
+  "trial": {
+    "pid": 3252,
+    "run": 1,
+    "rawHilogSha256": "da134f387360cf510dd179c5f9abbfed08097daf978969ccab5c583329a1a3d4",
+    "granted": {
+      "run": 1,
+      "atMs": 25,
+      "event": "granted",
+      "epoch": "0"
+    },
+    "rootGet": {
+      "run": 1,
+      "atMs": 29,
+      "event": "request",
+      "role": "playlist",
+      "method": "GET"
+    },
+    "rootBodyMatch": {
+      "run": 1,
+      "atMs": 325,
+      "event": "bodyMatched",
+      "role": "playlist",
+      "status": "200",
+      "bytes": "6701",
+      "sha256": "9c4ee30ac8316563e952ed62039bc55d0e3bc45a744a14f058e5ed58622cfe54"
+    },
+    "plan": {
+      "run": 1,
+      "atMs": 383,
+      "event": "planReady",
+      "bytes": "4531",
+      "segmentIds": "181",
+      "approved": "8"
+    },
+    "attachment": {
+      "run": 1,
+      "atMs": 393,
+      "event": "attachSynthetic",
+      "root": "https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/root.m3u8"
+    },
+    "segmentGetsAndCompleteBodies": [
+      {
+        "indexOneBased": 1,
+        "publicUrl": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear1/fileSequence0.ts",
+        "sdkId": 2,
+        "getMs": 484,
+        "httpResponse": {
+          "run": 1,
+          "atMs": 677,
+          "event": "bodyMatched",
+          "role": "segment",
+          "index": "1",
+          "status": "200",
+          "bytes": "291588",
+          "sha256": "8a19a92c6846d7aec855d386df4a9ee8a12acbe068eff59f7c5955cfc3058e39"
+        },
+        "leafReadyMs": 677
+      },
+      {
+        "indexOneBased": 2,
+        "publicUrl": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear1/fileSequence1.ts",
+        "sdkId": 3,
+        "getMs": 701,
+        "httpResponse": {
+          "run": 1,
+          "atMs": 1012,
+          "event": "segmentResponse",
+          "index": "2",
+          "status": "200",
+          "bytes": "288204"
+        },
+        "leafReadyMs": 1012
+      },
+      {
+        "indexOneBased": 3,
+        "publicUrl": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear1/fileSequence2.ts",
+        "sdkId": 4,
+        "getMs": 1036,
+        "httpResponse": {
+          "run": 1,
+          "atMs": 2185,
+          "event": "segmentResponse",
+          "index": "3",
+          "status": "200",
+          "bytes": "293280"
+        },
+        "leafReadyMs": 2190
+      }
+    ],
+    "sdkResources": [
+      {
+        "sdkId": 1,
+        "resource": "root.m3u8",
+        "role": "media-playlist",
+        "mime": "application/vnd.apple.mpegurl",
+        "headerBytes": 4531,
+        "readOffset": 0,
+        "readLength": -1,
+        "acceptedIntervals": [
+          [
+            0,
+            4531
+          ]
+        ],
+        "acceptedBytes": 4531,
+        "finishStatus": 0,
+        "callbackMs": {
+          "open": 454,
+          "read": 455,
+          "header": 456,
+          "offer": 456,
+          "data": 457,
+          "finish": 468
+        },
+        "nativeCloses": [],
+        "forceDisposals": [
+          {
+            "run": 1,
+            "atMs": 18121,
+            "event": "forceDispose",
+            "id": "1",
+            "role": "media-playlist",
+            "resource": "root.m3u8",
+            "reads": "1",
+            "acceptedTotal": "4531",
+            "finishStatus": "0",
+            "forced": "true"
+          }
+        ]
+      },
+      {
+        "sdkId": 2,
+        "resource": "r1.ts",
+        "role": "mpegts",
+        "mime": "video/mp2t",
+        "headerBytes": 291588,
+        "readOffset": 0,
+        "readLength": -1,
+        "acceptedIntervals": [
+          [
+            0,
+            291588
+          ]
+        ],
+        "acceptedBytes": 291588,
+        "finishStatus": 0,
+        "callbackMs": {
+          "open": 482,
+          "read": 483,
+          "header": 678,
+          "offer": 678,
+          "data": 680,
+          "finish": 698
+        },
+        "nativeCloses": [
+          {
+            "run": 1,
+            "atMs": 699,
+            "event": "close",
+            "id": "2",
+            "role": "mpegts",
+            "resource": "r1.ts",
+            "reads": "1",
+            "acceptedTotal": "291588",
+            "finishStatus": "0",
+            "forced": "false"
+          }
+        ],
+        "forceDisposals": []
+      },
+      {
+        "sdkId": 3,
+        "resource": "r2.ts",
+        "role": "mpegts",
+        "mime": "video/mp2t",
+        "headerBytes": 288204,
+        "readOffset": 0,
+        "readLength": -1,
+        "acceptedIntervals": [
+          [
+            0,
+            288204
+          ]
+        ],
+        "acceptedBytes": 288204,
+        "finishStatus": 0,
+        "callbackMs": {
+          "open": 700,
+          "read": 701,
+          "header": 1013,
+          "offer": 1014,
+          "data": 1015,
+          "finish": 1035
+        },
+        "nativeCloses": [
+          {
+            "run": 1,
+            "atMs": 1036,
+            "event": "close",
+            "id": "3",
+            "role": "mpegts",
+            "resource": "r2.ts",
+            "reads": "1",
+            "acceptedTotal": "288204",
+            "finishStatus": "0",
+            "forced": "false"
+          }
+        ],
+        "forceDisposals": []
+      },
+      {
+        "sdkId": 4,
+        "resource": "r3.ts",
+        "role": "mpegts",
+        "mime": "video/mp2t",
+        "headerBytes": 293280,
+        "readOffset": 0,
+        "readLength": -1,
+        "acceptedIntervals": [
+          [
+            0,
+            293280
+          ]
+        ],
+        "acceptedBytes": 293280,
+        "finishStatus": 0,
+        "callbackMs": {
+          "open": 1036,
+          "read": 1036,
+          "header": 2191,
+          "offer": 2191,
+          "data": 2192,
+          "finish": 2216
+        },
+        "nativeCloses": [],
+        "forceDisposals": [
+          {
+            "run": 1,
+            "atMs": 18121,
+            "event": "forceDispose",
+            "id": "4",
+            "role": "mpegts",
+            "resource": "r3.ts",
+            "reads": "1",
+            "acceptedTotal": "293280",
+            "finishStatus": "0",
+            "forced": "true"
+          }
+        ]
+      }
+    ],
+    "sdkMediaBytes": 873072,
+    "sdkAllBytes": 877603,
+    "acceptedHttpBodyBytes": 879773,
+    "playerSequence": [
+      {
+        "run": 1,
+        "atMs": 15338,
+        "event": "prepared",
+        "durationMs": "1800000",
+        "video": "400x300"
+      },
+      {
+        "run": 1,
+        "atMs": 15366,
+        "event": "firstFrame",
+        "video": "400x300"
+      },
+      {
+        "run": 1,
+        "atMs": 15411,
+        "event": "state",
+        "state": "playing"
+      },
+      {
+        "run": 1,
+        "atMs": 18120,
+        "event": "stop",
+        "reason": "button",
+        "firstFrame": "true"
+      },
+      {
+        "run": 1,
+        "atMs": 18121,
+        "event": "delegateStopped",
+        "pendingClose": "2"
+      },
+      {
+        "run": 1,
+        "atMs": 18134,
+        "event": "retired",
+        "networkAllowed": "false"
+      },
+      {
+        "run": 1,
+        "atMs": 18134,
+        "event": "grantCleared",
+        "saved": "true"
+      },
+      {
+        "run": 1,
+        "atMs": 18359,
+        "event": "playerStop",
+        "state": "playing"
+      },
+      {
+        "run": 1,
+        "atMs": 18370,
+        "event": "release"
+      },
+      {
+        "run": 1,
+        "atMs": 18370,
+        "event": "runClosed",
+        "playerCreated": "true"
+      }
+    ],
+    "surface": {
+      "file": "surface.png",
+      "bounds": [
+        54,
+        171,
+        1266,
+        853
+      ],
+      "brightSaturatedPixelsAt64x36": 38,
+      "sha256": "f22f72e127c43d04ab1e4e1bc22d4aaa7543574a7c8e88635ec76e8e573d5d8b",
+      "visualCheck": "Gear 1 test pattern, color bars and frame counter 000024 visible"
+    },
+    "observedOutstandingHttpGetsAtUserStop": 0,
+    "inflightHttpCancellationObserved": false,
+    "observedAdditionalNativeCloseAfterStop": false,
+    "scopeBoundaryReached": false,
+    "stopAction": {
+      "trigger": "first-frame-and-playing",
+      "hostOffsetAfterConsentCommandMs": 18085
+    }
+  },
+  "cleanup": {
+    "probeAbsent": true,
+    "layoutAbsent": true,
+    "temporarySurfaceAbsent": true,
+    "retainedMainSignedAssociation": "f303a4c9309a998ecc4e5e6806e8dcbf5044e36160c8b3b81ebd70e7f8b38ea5",
+    "mainMetadataReadOnlyBeforeAfter": {
+      "bundleName": "com.hy.player",
+      "versionName": "1.0.0",
+      "versionCode": 1000000,
+      "debug": true
+    },
+    "mainMetadataReadOnlyMatches": true
+  },
+  "shutdown": {
+    "officialStop": {
+      "rc": 0,
+      "stdout": "Stop emulator M0_Phone_Land successfully",
+      "stderr": ""
+    },
+    "officialM0IsRunning": false,
+    "observedAfterStop": [
+      "true",
+      "true",
+      "true",
+      "false"
+    ],
+    "targets": {
+      "rc": 0,
+      "stdout": "[Empty]",
+      "stderr": ""
+    },
+    "forwardings": {
+      "rc": 0,
+      "stdout": "[Empty]",
+      "stderr": ""
+    },
+    "retainedMainSignedAssociation": "f303a4c9309a998ecc4e5e6806e8dcbf5044e36160c8b3b81ebd70e7f8b38ea5",
+    "checkedAt": "2026-11-24T12:30:46.946+08:00"
+  }
+}

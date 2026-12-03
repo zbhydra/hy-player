@@ -1,0 +1,14 @@
+11-12 03:50:25.966 21662 21662 I A00000/PlaybackSession: heartbeat state=playing pos=10029ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 03:50:31.025 21662 21662 I A00000/PlaybackSession: heartbeat state=playing pos=15083ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 03:50:36.038 21662 21662 I A00000/PlaybackSession: heartbeat state=playing pos=20064ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 03:50:41.122 21662 21662 I A00000/PlaybackSession: heartbeat state=playing pos=25118ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 03:50:46.215 21662 21662 I A00000/PlaybackSession: heartbeat state=playing pos=30206ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 03:50:51.274 21662 21662 I A00000/PlaybackSession: heartbeat state=playing pos=35274ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 03:50:56.353 21662 21662 I A00000/PlaybackSession: heartbeat state=playing pos=40337ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 03:51:01.427 21662 21662 I A00000/PlaybackSession: heartbeat state=playing pos=45413ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 03:51:06.505 21662 21662 I A00000/PlaybackSession: heartbeat state=playing pos=50471ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 03:51:11.567 21662 21662 I A00000/PlaybackSession: heartbeat state=playing pos=55533ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 03:51:16.645 21662 21662 I A00000/PlaybackSession: heartbeat state=playing pos=60635ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 03:51:21.709 21662 21662 I A00000/PlaybackSession: heartbeat state=playing pos=65696ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 03:51:26.792 21662 21662 I A00000/PlaybackSession: heartbeat state=playing pos=70789ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 03:51:28.094 21662 21662 I A00000/BackgroundTask: continuous task stopped reason=state:ended

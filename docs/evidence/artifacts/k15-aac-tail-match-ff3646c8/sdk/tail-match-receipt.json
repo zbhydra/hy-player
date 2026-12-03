@@ -1,0 +1,12 @@
+{
+  "sourceSeal": "ae814d922452310a9fcd94dab3d74412128b9094c22f31cf73ad6cfa917c3e80",
+  "traceSdkSeal": "f0f2d273127db617a05a7a1770742582d37629fcb18ad0f58be872165a83d26e",
+  "matchPatch": "bf3500ebd0e42dc0b388075560b0a48a81b4c4f871341a96cbac04355453761b",
+  "files": [
+    "entry/src/main/cpp/systemdemux/AacPcmDecoder.cpp",
+    "entry/src/main/cpp/systemdemux/AacPcmDecoder.h",
+    "entry/src/main/cpp/systemdemux/ContinuousAudio.cpp"
+  ],
+  "boundedRecentBlocks": 2,
+  "exactPcmAndPtsRequired": true
+}

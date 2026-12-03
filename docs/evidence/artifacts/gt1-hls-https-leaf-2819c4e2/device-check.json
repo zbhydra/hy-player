@@ -1,0 +1,69 @@
+{
+  "date": "2026-11-23",
+  "device": {
+    "name": "M0_Phone_Land",
+    "api": 26,
+    "abi": "x86_64",
+    "probePid": 3644
+  },
+  "probe": {
+    "bundle": "com.dynoai.hyplayer.hlsleafprobe",
+    "signedSha256": "2819c4e202f5439e7662a5799e2aa41572e73689fd099fb93b0d6f4d5368e594",
+    "unsignedSha256": "e2d0feb3209c862054998c6c4e71e5b0d31dbf13c63a82366ac94fda53606277",
+    "permissions": [
+      "ohos.permission.INTERNET"
+    ],
+    "packagedMediaFiles": 0
+  },
+  "provenance": {
+    "verifySdkSignature": true,
+    "sourceManifestSha256": "5be9c6a00c6b93ab2f07646fe76541eb86558a76062579ca3919596abe7478bd",
+    "sourceEntriesVerified": 34,
+    "hostManifestSha256": "4b54d64d9c94ee9d971b9ce9c0a19f027097f7b129af22c7390681f20f538896",
+    "hostEntriesVerified": 46,
+    "deviceManifestSha256": "0988f094c18ef1dc74cdffa56c5dc1d57e9b907fe25ead8e7191513bbd5f52d2",
+    "deviceEntriesVerified": 14,
+    "deviceSummarySha256": "3c3be0779ea7e58a393e3fae282f85f8be4dc7d3cd81cab30c69b08d50c8eb38"
+  },
+  "asset": {
+    "name": "Apple Bip Bop 4:3 Gear 1, first MPEG-TS resource",
+    "publisherExamples": "https://developer.apple.com/streaming/examples/",
+    "url": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear1/fileSequence0.ts"
+  },
+  "hostSelection": {
+    "method": "HEAD",
+    "httpStatus": 200,
+    "contentLength": 291588,
+    "mediaBodyRead": false,
+    "selectionReceiptSha256": "a1e21f94538e2f0a5d69662471dba6cbc491f95e4406cf84a4195d7d09673cce"
+  },
+  "deviceRead": {
+    "run": 1,
+    "consentEpoch": 0,
+    "normalUiClicks": 1,
+    "sdkReadStarts": 1,
+    "method": "GET",
+    "httpStatusVerifiedByAdapter": 200,
+    "contentType": "video/mp2t",
+    "bodyBytes": 291588,
+    "bodySha256": "8a19a92c6846d7aec855d386df4a9ee8a12acbe068eff59f7c5955cfc3058e39",
+    "receipt": "sdk-read.log",
+    "receiptSha256": "b24b32173fa8e09e5c140ff9dd2f416a71c04bc48be5762bc127ad325b3e2dd4"
+  },
+  "retirement": {
+    "reason": "complete",
+    "phase": "reading",
+    "networkAllowed": false,
+    "clearedSelectionPersisted": true
+  },
+  "cleanup": {
+    "ownedProbeAbsent": true,
+    "ownedLayoutAbsent": true,
+    "mainPreviousSignedAssociation": "b28ab6685e0efc31d9f8b939472a3a8a7b893cfb4fa6637a97ab40ee0d3587f7",
+    "mainMetadataMatchesPreflightReadOnly": true,
+    "savedMediaBody": false,
+    "namedM0Stopped": true,
+    "hdcTargetsEmpty": true,
+    "hdcForwardingsEmpty": true
+  }
+}

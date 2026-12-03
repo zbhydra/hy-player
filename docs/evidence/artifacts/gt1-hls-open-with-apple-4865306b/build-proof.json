@@ -1,0 +1,30 @@
+{
+  "declaredBuildProfile": "Debug SDK 26.0.0.105 x86_64",
+  "approvedV2SourceManifestSha256": "547212fd10a86d8d4dbb07f0721aef72274d51d0eef987f27510972bb1b9e9bb",
+  "compiledSourceManifestSha256": "fcc879d29b189b96c0759317fe4985fe83f3a80e31c6712e85d981287250bd27",
+  "compatibilityPatchSha256": "2648c0cf4476b6a7a45fefc896da4c98c59bc043bba479ac8547ed314a5971f8",
+  "strictSealSourceFiles": 186,
+  "firstCompilerAttempt": {
+    "log": "sdk-debug.log",
+    "diagnostic": "arkts-limited-throw in the two staged modules"
+  },
+  "successfulCompilerAttempt": {
+    "log": "sdk-debug-20261124-200808-085272.log",
+    "offlineFlag": true,
+    "noDaemonFlag": true
+  },
+  "localOhpmPackages": [
+    "libcapability.so",
+    "libsubtitlepgs.so"
+  ],
+  "unsignedMembers": 30,
+  "signedMembers": 31,
+  "signingAddedMember": ".pages.info",
+  "unsignedBytes": 18276229,
+  "signedBytes": 18462499,
+  "signedMinusUnsignedBytes": 186270,
+  "sdkVerifyAppPassed": true,
+  "sdkVerifyProfilePassed": true,
+  "previouslyAuthorizedEmulatorCount": 1,
+  "deviceTrial": "Pending"
+}

@@ -1,0 +1,27 @@
+{
+  "pid": 3663,
+  "run": 1,
+  "stopRequestNs": 202707185518,
+  "logSha256": "eeebcb050b8f51d477ff781a0ad503870826ef689de14b8a7001bd89124975ec",
+  "before": {
+    "status": "Choose Stop playback",
+    "buttonId": "stop-playback",
+    "buttonEnabled": "true",
+    "buttonBounds": "[454,1359][866,1479]",
+    "observedAtHost": "2026-11-24T18:59:22.836+08:00"
+  },
+  "click": {
+    "label": "Stop playback",
+    "point": [
+      660,
+      1419
+    ],
+    "ack": "No Error",
+    "hostAt": "2026-11-24T18:59:22.838+08:00",
+    "hostDurationMs": 339
+  },
+  "after": {
+    "status": "Audio stopped and released",
+    "observedAtHost": "2026-11-24T18:59:24.270+08:00"
+  }
+}

@@ -1,0 +1,444 @@
+--- a/entry/src/main/ets/features/player/CastMediaAuthority.ets
++++ b/entry/src/main/ets/features/player/CastMediaAuthority.ets
+@@ -4,8 +4,10 @@
+ 
+ const IDLE_MS: number = 90_000;
+ const ABSOLUTE_MS: number = 7_200_000;
+-const MAX_READ_BYTES: number = 8 * 1024 * 1024;
+-const ASSET_ID: RegExp = /^[A-Za-z0-9_-]{22,64}$/;
++export const CAST_MEDIA_MAX_RANGE_BYTES: number = 8 * 1024 * 1024;
++export function isCastMediaAssetId(value: string): boolean {
++  return typeof value === 'string' && value.length >= 22 && value.length <= 64 && !/[^A-Za-z0-9_-]/.test(value);
++}
+ 
+ export interface LocalCastMediaGrant {
+   readonly approved: boolean;
+@@ -25,6 +27,7 @@
+ 
+ export interface LocalCastMediaLease extends CastMediaLifetime {
+   readonly size: number;
++  claimRequestBinding(owner: Object, epoch: number, assetId: string): boolean;
+   read(assetId: string, offset: number, length: number): Promise<ArrayBuffer | undefined>;
+   retire(): Promise<boolean>;
+ }
+@@ -46,7 +49,7 @@
+     const epoch: number = request.epoch;
+     const assetId: string = request.assetId;
+     if (request.approved !== true || owner === null || owner === undefined || !Number.isSafeInteger(epoch) ||
+-      epoch <= this.lastEpoch || this.lease !== undefined || typeof assetId !== 'string' || !ASSET_ID.test(assetId)) {
++      epoch <= this.lastEpoch || this.lease !== undefined || !isCastMediaAssetId(assetId)) {
+       return undefined;
+     }
+     const current: (owner: Object, epoch: number, assetId: string) => boolean = request.current;
+@@ -116,6 +119,7 @@
+   private lastSample: number;
+   private lastActivity: number;
+   private timer: number = -1;
++  private requestBindingClaimed: boolean = false;
+   private reading: Promise<ArrayBuffer | undefined> | undefined;
+   private retirement: Promise<boolean> | undefined;
+ 
+@@ -140,6 +144,14 @@
+     return this.owner === owner && this.epoch === epoch;
+   }
+ 
++  claimRequestBinding(owner: Object, epoch: number, assetId: string): boolean {
++    if (!this.owns(owner, epoch) || this.assetId !== assetId || !this.isActive() || this.requestBindingClaimed) {
++      return false;
++    }
++    this.requestBindingClaimed = true;
++    return true;
++  }
++
+   private deadline(): number {
+     return this.lastActivity + Math.min(IDLE_MS, this.absoluteDeadline - this.lastActivity);
+   }
+@@ -187,7 +199,7 @@
+   async read(assetId: string, offset: number, length: number): Promise<ArrayBuffer | undefined> {
+     if (!this.isActive() || assetId !== this.assetId || this.reading !== undefined ||
+       !Number.isSafeInteger(offset) || !Number.isSafeInteger(length) || offset < 0 || length <= 0 ||
+-      length > MAX_READ_BYTES || length > this.size - offset) {
++      length > CAST_MEDIA_MAX_RANGE_BYTES || length > this.size - offset) {
+       return undefined;
+     }
+     const operation: Promise<ArrayBuffer | undefined> =
+--- /dev/null
++++ b/entry/src/main/ets/features/player/CastMediaHttpSession.ets
+@@ -0,0 +1,377 @@
++import { util } from '@kit.ArkTS';
++import { cryptoFramework } from '@kit.CryptoArchitectureKit';
++import { parseHttpLength } from '../network/WebDavHttp';
++import { CAST_MEDIA_MAX_RANGE_BYTES, isCastMediaAssetId } from './CastMediaAuthority';
++import type { LocalCastMediaLease } from './CastMediaAuthority';
++
++const TOKEN_BYTES: number = 16;
++const TOKEN_LENGTH: number = 22;
++const MAX_TARGET_LENGTH: number = 2048;
++const MAX_HTTP_INTEGER: string = '9223372036854775807';
++const WRITE_BYTES: number = 256 * 1024;
++const MAX_BODIES: number = 4;
++
++export interface CastHttpBinding {
++  readonly owner: Object;
++  readonly epoch: number;
++  readonly receiver: Object;
++  readonly assetId: string;
++  readonly kind: CastLocalVideo;
++  // The selected receiver is an application identity, never a request header.
++  readonly current: (owner: Object, epoch: number, receiver: Object) => boolean;
++}
++
++export enum CastLocalVideo {
++  MP4 = 'video/mp4',
++  TRANSPORT_STREAM = 'video/mp2t',
++  MATROSKA = 'video/x-matroska',
++}
++
++// Fields come from a bounded request parser that preserves duplicate Range values.
++export interface CastHttpRequest {
++  readonly method: string;
++  readonly target: string;
++  readonly ranges: string[];
++  readonly ifRange: string | undefined;
++  readonly hasBody: boolean;
++}
++
++export interface CastHttpBody {
++  writeTo(write: (chunk: ArrayBuffer) => Promise<void>): Promise<boolean>;
++  close(): void;
++}
++
++export class CastHttpResponse {
++  readonly status: number;
++  readonly headers: Map<string, string>;
++  readonly canSend: () => boolean;
++  readonly body: CastHttpBody | undefined;
++
++  constructor(status: number, headers: Map<string, string>, canSend: () => boolean, body?: CastHttpBody) {
++    this.status = status;
++    this.headers = headers;
++    this.canSend = canSend;
++    this.body = body;
++  }
++}
++
++class CastByteRange {
++  readonly start: number;
++  readonly end: number;
++
++  constructor(start: number, end: number) {
++    this.start = start;
++    this.end = end;
++  }
++}
++
++function boundedOffset(digits: string, limit: number): number {
++  if (!/^[0-9]{1,19}$/.test(digits) ||
++    (digits.length === MAX_HTTP_INTEGER.length && digits > MAX_HTTP_INTEGER)) {
++    return -1;
++  }
++  const value: number = parseHttpLength(digits);
++  return value < 0 ? limit : Math.min(value, limit);
++}
++
++function parseRange(value: string, size: number): CastByteRange | undefined {
++  if (value.length > 45) {
++    return undefined;
++  }
++  const match: RegExpMatchArray | null = value.match(/^bytes=([0-9]{0,19})-([0-9]{0,19})$/i);
++  if (match === null || match[0] !== value) {
++    return undefined;
++  }
++  if (match[1].length === 0) {
++    const suffix: number = boundedOffset(match[2], size);
++    return suffix > 0 && suffix <= CAST_MEDIA_MAX_RANGE_BYTES ? new CastByteRange(size - suffix, size - 1) : undefined;
++  }
++  const start: number = boundedOffset(match[1], size);
++  const end: number = match[2].length > 0 ? boundedOffset(match[2], size - 1) : size - 1;
++  if (start < 0 || start >= size || end < start || end - start >= CAST_MEDIA_MAX_RANGE_BYTES) {
++    return undefined;
++  }
++  return new CastByteRange(start, end);
++}
++
++function equalToken(left: string, right: string): boolean {
++  if (left.length !== TOKEN_LENGTH || right.length !== TOKEN_LENGTH) {
++    return false;
++  }
++  let difference: number = 0;
++  for (let i = 0; i < TOKEN_LENGTH; i++) {
++    difference |= left.charCodeAt(i) ^ right.charCodeAt(i);
++  }
++  return difference === 0;
++}
++
++function mintToken(): string {
++  const raw: Uint8Array = cryptoFramework.createRandom().generateRandomSync(TOKEN_BYTES).data;
++  try {
++    if (raw.length !== TOKEN_BYTES) {
++      return '';
++    }
++    return new util.Base64Helper().encodeToStringSync(raw).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
++  } finally {
++    raw.fill(0);
++  }
++}
++
++function baseHeaders(): Map<string, string> {
++  const headers: Map<string, string> = new Map<string, string>();
++  headers.set('Cache-Control', 'no-store');
++  headers.set('X-Content-Type-Options', 'nosniff');
++  headers.set('Connection', 'close');
++  headers.set('Content-Length', '0');
++  return headers;
++}
++
++export class CastMediaHttpSession {
++  private readonly lease: LocalCastMediaLease;
++  private readonly owner: Object;
++  private readonly epoch: number;
++  private readonly receiver: Object;
++  private readonly assetId: string;
++  private readonly kind: CastLocalVideo;
++  private readonly name: string;
++  private readonly size: number;
++  private readonly current: () => boolean;
++  private token: string;
++  private activeBodies: number = 0;
++  private retirement: Promise<boolean> | undefined;
++  private reading: Promise<void> = Promise.resolve();
++
++  private constructor(lease: LocalCastMediaLease, owner: Object, epoch: number, receiver: Object,
++    assetId: string, kind: CastLocalVideo, name: string, token: string, current: () => boolean) {
++    this.lease = lease;
++    this.owner = owner;
++    this.epoch = epoch;
++    this.receiver = receiver;
++    this.assetId = assetId;
++    this.kind = kind;
++    this.name = name;
++    this.size = lease.size;
++    this.current = current;
++    this.token = token;
++  }
++
++  static open(binding: CastHttpBinding, lease: LocalCastMediaLease): CastMediaHttpSession | undefined {
++    const owner: Object = binding.owner;
++    const epoch: number = binding.epoch;
++    const receiver: Object = binding.receiver;
++    const assetId: string = binding.assetId;
++    const kind: CastLocalVideo = binding.kind;
++    const selected: (owner: Object, epoch: number, receiver: Object) => boolean = binding.current;
++    const current = (): boolean => {
++      try {
++        return selected(owner, epoch, receiver) === true;
++      } catch (_error) {
++        return false;
++      }
++    };
++    if (owner === undefined || owner === null || receiver === undefined || receiver === null ||
++      !Number.isSafeInteger(epoch) || epoch < 0 || !isCastMediaAssetId(assetId) ||
++      !Number.isSafeInteger(lease.size) || lease.size <= 0 ||
++      !current() || !lease.isActive()) {
++      return undefined;
++    }
++    let name: string;
++    switch (kind) {
++      case CastLocalVideo.MP4:
++        name = 'media.mp4';
++        break;
++      case CastLocalVideo.TRANSPORT_STREAM:
++        name = 'media.ts';
++        break;
++      case CastLocalVideo.MATROSKA:
++        name = 'media.mkv';
++        break;
++      default:
++        return undefined;
++    }
++    try {
++      const token: string = mintToken();
++      if (token.length !== TOKEN_LENGTH || /[^A-Za-z0-9_-]/.test(token) || token === assetId || !current() ||
++        !lease.claimRequestBinding(owner, epoch, assetId)) {
++        return undefined;
++      }
++      return new CastMediaHttpSession(lease, owner, epoch, receiver, assetId, kind, name, token, current);
++    } catch (_error) {
++      return undefined;
++    }
++  }
++
++  /** The app passes this to the selected receiver only after the listener is ready. */
++  requestTarget(owner: Object, epoch: number, receiver: Object): string | undefined {
++    return this.owns(owner, epoch, receiver) && this.isActive() ?
++      '/s/' + this.token + '/' + this.assetId + '/' + this.name : undefined;
++  }
++
++  retire(owner: Object, epoch: number, receiver: Object): Promise<boolean> {
++    return this.owns(owner, epoch, receiver) ? this.end() : Promise.resolve(false);
++  }
++
++  private owns(owner: Object, epoch: number, receiver: Object): boolean {
++    return owner === this.owner && epoch === this.epoch && receiver === this.receiver;
++  }
++
++  private end(): Promise<boolean> {
++    if (this.retirement === undefined) {
++      this.token = '';
++      this.retirement = Promise.resolve().then((): Promise<boolean> => this.lease.retire()).catch((): boolean => false);
++    }
++    return this.retirement;
++  }
++
++  private isActive(): boolean {
++    if (this.token.length === 0) {
++      return false;
++    }
++    if (!this.current() || !this.lease.isActive()) {
++      void this.end();
++      return false;
++    }
++    return this.retirement === undefined;
++  }
++
++  handle(request: CastHttpRequest): CastHttpResponse {
++    const headers: Map<string, string> = baseHeaders();
++    const error = (status: number): CastHttpResponse => new CastHttpResponse(status, headers, (): boolean => true);
++    const target: string = request.target;
++    if (target.length > MAX_TARGET_LENGTH || !target.startsWith('/') || /[^!-~]/.test(target)) {
++      return error(400);
++    }
++    const tokenEnd: number = target.indexOf('/', 3);
++    const offered: string = target.startsWith('/s/') ?
++      target.substring(3, tokenEnd >= 0 ? tokenEnd : target.length) : '';
++    if (!this.isActive() || !equalToken(this.token, offered)) {
++      return error(401);
++    }
++    const route: string[] = tokenEnd >= 0 ? target.substring(tokenEnd + 1).split('/') : [];
++    if (route.length !== 2 || !isCastMediaAssetId(route[0]) ||
++      !/^[A-Za-z0-9._%-]{1,255}$/.test(route[1])) {
++      return error(400);
++    }
++    let name: string;
++    try {
++      name = decodeURIComponent(route[1]);
++    } catch (_error) {
++      return error(400);
++    }
++    if (name === '.' || name === '..' || name.length === 0 || /[^A-Za-z0-9._-]/.test(name)) {
++      return error(400);
++    }
++    if (route[0] !== this.assetId || name !== this.name) {
++      return error(404);
++    }
++    if (request.hasBody) {
++      return error(413);
++    }
++    if (request.method !== 'GET' && request.method !== 'HEAD') {
++      return error(405);
++    }
++    const head: boolean = request.method === 'HEAD';
++    const size: number = this.size;
++    let range: CastByteRange | undefined;
++    if (!head && request.ranges.length > 0) {
++      const parsed: CastByteRange | undefined =
++        request.ranges.length === 1 ? parseRange(request.ranges[0], size) : undefined;
++      if (parsed === undefined) {
++        headers.set('Content-Range', 'bytes */' + size);
++        return error(416);
++      }
++      // This lease advertises no validators. If-Range therefore falls back to a full response.
++      if (request.ifRange === undefined) {
++        range = parsed;
++      }
++    }
++    if (!head && this.activeBodies >= MAX_BODIES) {
++      return error(429);
++    }
++    const start: number = range?.start ?? 0;
++    const length: number = range !== undefined ? range.end - start + 1 : size;
++    headers.set('Content-Type', this.kind);
++    headers.set('Accept-Ranges', 'bytes');
++    headers.set('Content-Length', length.toString());
++    if (range !== undefined) {
++      headers.set('Content-Range', 'bytes ' + start + '-' + range.end + '/' + size);
++    }
++    const active = (): boolean => this.isActive();
++    let body: CastHttpBody | undefined;
++    if (!head) {
++      this.activeBodies++;
++      body = new CastResponseBody(start, length, active,
++        (offset: number, amount: number, live: () => boolean): Promise<ArrayBuffer | undefined> =>
++          this.readChunk(offset, amount, live),
++        (): void => { this.activeBodies--; });
++    }
++    return new CastHttpResponse(range === undefined ? 200 : 206, headers, active, body);
++  }
++
++  private readChunk(offset: number, length: number, live: () => boolean): Promise<ArrayBuffer | undefined> {
++    const job: Promise<ArrayBuffer | undefined> = this.reading.then((): Promise<ArrayBuffer | undefined> =>
++      live() ? this.lease.read(this.assetId, offset, length) : Promise.resolve(undefined));
++    this.reading = job.then((): void => {}, (): void => {});
++    return job;
++  }
++}
++
++class CastResponseBody implements CastHttpBody {
++  private offset: number;
++  private remaining: number;
++  private readonly active: () => boolean;
++  private readonly read: (offset: number, length: number, live: () => boolean) => Promise<ArrayBuffer | undefined>;
++  private readonly release: () => void;
++  private started: boolean = false;
++  private closed: boolean = false;
++  private writing: boolean = false;
++
++  constructor(offset: number, length: number, active: () => boolean,
++    read: (offset: number, length: number, live: () => boolean) => Promise<ArrayBuffer | undefined>, release: () => void) {
++    this.offset = offset;
++    this.remaining = length;
++    this.active = active;
++    this.read = read;
++    this.release = release;
++  }
++
++  close(): void {
++    if (!this.closed) {
++      this.closed = true;
++      if (!this.writing) {
++        this.release();
++      }
++    }
++  }
++
++  async writeTo(write: (chunk: ArrayBuffer) => Promise<void>): Promise<boolean> {
++    if (this.started || this.closed) {
++      return false;
++    }
++    this.started = true;
++    this.writing = true;
++    const live = (): boolean => !this.closed && this.active();
++    try {
++      while (this.remaining > 0 && live()) {
++        const length: number = Math.min(this.remaining, WRITE_BYTES);
++        const data: ArrayBuffer | undefined = await this.read(this.offset, length, live);
++        if (data === undefined || data.byteLength !== length || !live()) {
++          return false;
++        }
++        await write(data);
++        this.offset += length;
++        this.remaining -= length;
++      }
++      return this.remaining === 0 && live();
++    } catch (_error) {
++      return false;
++    } finally {
++      this.writing = false;
++      if (this.closed) {
++        this.release();
++      } else {
++        this.close();
++      }
++    }
++  }
++}

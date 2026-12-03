@@ -1,0 +1,3 @@
+53237b9d32db0adbe1c7abf8bb715b33ce942e2300a7f7a70ed53970b2c19756 *docs/evidence/artifacts/x13-53237b9d-signed.hap
+53c8891b5b66789edbc441577b8de7442ccbc57be74fe33e3c994d6b0d3327df *docs/evidence/artifacts/x13-53237b9d-unsigned.hap
+99cf8292dcf97fec75dc6c75dd67ffdf579a1ab6a4f4c8de97f5bcf1f95721b6 *docs/evidence/artifacts/x13-install.log

@@ -1,0 +1,234 @@
+{
+  "schema": "hyplayer-evidence/v1",
+  "caseId": "TC-P15-001",
+  "featureIds": [
+    "P-15"
+  ],
+  "level": "E",
+  "status": "PASS",
+  "buildId": "b28ab6685e0efc31d9f8b939472a3a8a7b893cfb4fa6637a97ab40ee0d3587f7",
+  "bundleVersion": "1.0.0",
+  "bundleVersionCode": 1000000,
+  "buildInputsSha256": "546e47722cd7bf491184b3bef72d62a1829b53a34c684ee7c3a6d06ff49b0198",
+  "deviceId": "DEV-01",
+  "device": {
+    "source": "emulator",
+    "productModel": "DevEco Emulator M0_Phone_Land",
+    "deviceType": "phone",
+    "sdkApiVersion": 26,
+    "chipset": "x86_64"
+  },
+  "asset": {
+    "id": "HyPlayer-S13-S06-Clock.mp4",
+    "sha256": "0aaca2b62892ed10c4fa399fd551b263ca35a9d05321f0c0a92416ce03143ea3",
+    "bytes": 10303009,
+    "durationSec": 48,
+    "width": 640,
+    "height": 360,
+    "videoCodec": "H.264",
+    "renamedOutputName": "P15-M0-owned-clock-20261123.mp4"
+  },
+  "networkProfile": "none",
+  "case": {
+    "name": "书签增删/列表/导出",
+    "steps": [
+      "通过系统保存选择器取得合成片。原文件名未在主应用的系统选择器中出现。在系统文件管理器中重命名并核对散列，再通过正常文件选择器导入。",
+      "在播放器停于 11,933 ms 时建立书签并保存备注。在同一视频的另一处离开播放器以保存续播位置。",
+      "强制停止应用，再从「继续观看」打开同一视频。打开书签列表并点击之前的书签。",
+      "使用系统保存选择器导出该条目的 JSON，再确认删除书签。"
+    ],
+    "expected": "时间点/备注正确；与续播区分"
+  },
+  "result": {
+    "assertions": [
+      {
+        "name": "书签列表显示 0:11 和备注 P15-owned-note-20261123。添加时 SDK 实际位置为 11,933 ms。",
+        "passed": true
+      },
+      {
+        "name": "强制停止前 SDK 实际位置为 34,125 ms。从新进程的「继续观看」打开同一视频后，SDK 实际续播到 34,067 ms。该书签保留原备注和 0:11，点按后 SDK 单独跳转到 11,933 ms。",
+        "passed": true
+      },
+      {
+        "name": "系统保存选择器导出的 JSON 为 152 字节，设备比对收录一条 11,933 ms 的自有书签，备注与列表相同。",
+        "passed": true
+      },
+      {
+        "name": "确认删除该书签后列表为空，导出按钮禁用。",
+        "passed": true
+      }
+    ],
+    "notes": "验证使用 DEV-01 上保留安装的同一签名包和一份专用合成片。宿主核对已签包散列、成功安装回执和设备 bundle 元数据。设备实测导出的字节数与散列记录在自有文件回执中。"
+  },
+  "artifacts": [
+    {
+      "type": "report",
+      "path": "artifacts/evidence-summary.json",
+      "sha256": "857f829ffa7c867ad97c68cbb89e09d8d86e219b03863eef11af54cf3cdb3a33"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/main-baseline.json",
+      "sha256": "a3f9e3f632aa30eddc3d7ed9ebf11220b53745455a8a72e93247d5fd0cd29595"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/save-3-root-move-receipt.json",
+      "sha256": "dd15319fdc0402f8c8b114cfa2595b1f95bf7c23d743f1423d05fb38a9db907e"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/owned-rename-result.json",
+      "sha256": "174584cf7f9eec0850e2ae916880bd2f2e903e3fa2217a41780a6019305bb092"
+    },
+    {
+      "type": "layout",
+      "path": "artifacts/p15-renamed-media-picker-root.json",
+      "sha256": "1ecb481700b4e75f5dd10898d08f70dcf346d3c2e95f7b5e5a7e223b68b80bad"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/initial-local-play.json",
+      "sha256": "fb3b1a5b3288b7c6c96776b4dda3a909bef96bb4f6f6a4163172aa58d2ca8f51"
+    },
+    {
+      "type": "log",
+      "path": "artifacts/initial-local-player.log",
+      "sha256": "dc4d42c95ec847deb6723a71b9c43ce3c032e6c286df96f84f820b5fe9015a3f"
+    },
+    {
+      "type": "layout",
+      "path": "artifacts/bookmark-added.json",
+      "sha256": "febdf145199e5ceb0dd1b0aec0731acfdbccc6d29d17eae7235e0d99c79d37d4"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/resume-before-cold.json",
+      "sha256": "7227477ab0d4a0b8b0f4e128090e8e419718446c8b06e669860214d54e2bbed6"
+    },
+    {
+      "type": "layout",
+      "path": "artifacts/continue-click.json",
+      "sha256": "bdbaa4815c2282dac72884e21daacd27ffd69963d572e7e17364e64d657fe29e"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/resume-after-cold.json",
+      "sha256": "94e7a54adde7d7f2857c608b771ba44f6fed39c3ec4f4ddf683bfb64def53b1a"
+    },
+    {
+      "type": "log",
+      "path": "artifacts/continue-native.log",
+      "sha256": "0d9356c8a6ddb20517f3b5e0cc6330593c10ed7aacbcaba8816cf156095bacf8"
+    },
+    {
+      "type": "screenshot",
+      "path": "artifacts/bookmark-cold-owned.png",
+      "sha256": "09ada233818ba468d34198d6c4d0e161194ea781954dafef291966dca407f2c5"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/bookmark-jump.json",
+      "sha256": "02350f07c242bd07f6893ab9e44de2234651dd9a529aa1033c87feb1e06ef37d"
+    },
+    {
+      "type": "log",
+      "path": "artifacts/bookmark-jump-av.log",
+      "sha256": "715adc950111ebfd7638dde5e560ca49a15192d5a7ebc1dc9242bad896d8cded"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/export-owned-save-attempt.json",
+      "sha256": "37004ca268e9662a280108f9e49bbc4125d340a93c09b5991867854cfd72e011"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/export-owned-json-check.json",
+      "sha256": "95478ec21b566c601e5521fafbac17a671658f44fdcd639cb0859364c6d7c495"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/bookmark-deleted.json",
+      "sha256": "e2f87550eef90a47c8952f8eb45e5e787b72219e5ac7cf43580010e500dd37b8"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/library-restored.json",
+      "sha256": "0e3346c02a4d15578588c8ab799719810e367a33679f84e2e58bdb09a3d2c5a8"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/delete-owned-mp4-receipt.json",
+      "sha256": "4a3b2ba71d41c21b652d5761933eb57b87c1b830f7be868e77ad7a2fc0b00175"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/delete-owned-json-receipt.json",
+      "sha256": "629df88748a00688248a2f67bbee00555c2f05f2c3968ad21c02517048de4846"
+    },
+    {
+      "type": "log",
+      "path": "artifacts/helper-uninstall.log",
+      "sha256": "016717810ef9e43200977c799b79daad95bbd8d9c10f46e3d1027b51c85b71d6"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/cleanup-scope.json",
+      "sha256": "1eb7b94d7c3e4f811778be0d88f3a49217e73f9cdd1cbcf9fe17b98f41977b40"
+    },
+    {
+      "type": "log",
+      "path": "artifacts/emulator-stop.log",
+      "sha256": "cb5a937410a232dce698c8f84ca48cf66a6ea02019e57274b32b00ed660c9f7e"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/raw-evidence.sha256",
+      "sha256": "b70328ccca922b0fe7f6a5d0fdde984da0a1b6d689398083b26bef5cd727eb9f"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/retained-build/source-after-build.sha256",
+      "sha256": "546e47722cd7bf491184b3bef72d62a1829b53a34c684ee7c3a6d06ff49b0198"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/retained-build/merged-source-proof.json",
+      "sha256": "12f93f4386ba55335c37f4a7a4e829c760de6832431af35f64fdee89eb62373e"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/retained-build/sign-result.log",
+      "sha256": "609ba3f397bfb1d51f01f902f9525f6e93e094eb7f891a8375c2f350a4d86fa0"
+    },
+    {
+      "type": "log",
+      "path": "artifacts/retained-build/main-install.log",
+      "sha256": "20486aef8329243a938eb331ec2310b18a10cd7768780c626c307293e23bc65c"
+    },
+    {
+      "type": "log",
+      "path": "artifacts/helper-install.log",
+      "sha256": "424c4d59c09cc106428bb01163f929c87f507d022e871803dd68139762bc99e2"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/picker-recovery.json",
+      "sha256": "1618568a66ff3ddcbc73202ba382adf2527673b38df081f9e41a3f935c5890c8"
+    },
+    {
+      "type": "layout",
+      "path": "artifacts/own-bookmark-row-first.json",
+      "sha256": "e48823859eb13c496fbcabe59891261b96faaea9669e0f579abdbe69cc9925e4"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/verified-inputs.json",
+      "sha256": "a1e5c88178daf21f0ba5aee70443f268623f556c6a64e1e8b74625378f2e7b02"
+    }
+  ],
+  "executor": "M0 integration device runner (device.py)",
+  "date": "2026-11-23T18:17:12.154+08:00",
+  "reviewer": "integrated_audit (independent evidence review)",
+  "redactionVersion": "r1"
+}

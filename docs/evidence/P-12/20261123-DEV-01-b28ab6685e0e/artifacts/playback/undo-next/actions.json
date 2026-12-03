@@ -1,0 +1,62 @@
+{
+  "kind": "outro",
+  "expectedCompletionMode": "NEXT",
+  "entrySeek": {
+    "requestedMs": 18400,
+    "actualMs": 18400,
+    "line": "11-23 17:38:43.306  3173  3173 I A00000/AvProbe: seekDone requested=18400ms actual=18400ms state=paused"
+  },
+  "skipControl": {
+    "text": "跳过片尾",
+    "type": "Text",
+    "id": "",
+    "bounds": "[984,523][1141,569]",
+    "enabled": "true"
+  },
+  "skipClick": {
+    "node": {
+      "text": "跳过片尾",
+      "type": "Text",
+      "id": "",
+      "bounds": "[984,523][1141,569]",
+      "enabled": "true"
+    },
+    "point": [
+      1062,
+      546
+    ],
+    "dispatchedAt": "2026-11-23T17:38:45.855+08:00",
+    "ackAt": "2026-11-23T17:38:46.197+08:00",
+    "startTick": 593750.268006,
+    "ackTick": 593750.6092607,
+    "acknowledged": true
+  },
+  "undoControl": {
+    "text": "撤销",
+    "type": "Text",
+    "id": "",
+    "bounds": "[1109,480][1260,612]",
+    "enabled": "true"
+  },
+  "undoClick": {
+    "node": {
+      "text": "撤销",
+      "type": "Text",
+      "id": "",
+      "bounds": "[1109,480][1260,612]",
+      "enabled": "true"
+    },
+    "point": [
+      1184,
+      546
+    ],
+    "dispatchedAt": "2026-11-23T17:38:47.856+08:00",
+    "ackAt": "2026-11-23T17:38:48.168+08:00",
+    "startTick": 593752.2687491,
+    "ackTick": 593752.580493,
+    "acknowledged": true
+  },
+  "undoAcknowledged": true,
+  "elapsedToUndoStartSeconds": 2.001,
+  "elapsedToUndoAckSeconds": 2.312
+}

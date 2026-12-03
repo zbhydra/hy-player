@@ -1,0 +1,119 @@
+{
+  "baseManifestSha256": "3b6ae9cd93783d4e931deb3c08030a9a3f669a4fbcf3ad14b8a548a9e2b34486",
+  "candidateManifest": {
+    "path": ".tmp/x04-playlist-lock-scoped-operations-20261126/combined-source.sha256",
+    "sha256": "5618894d96631b45d637cdc82bf2698bba8bc8d84ffd263ded7814bafcd6ebd9",
+    "files": 2073
+  },
+  "sourceSeal": {
+    "path": ".tmp/x04-playlist-lock-scoped-operations-20261126/SHA256SUMS",
+    "sha256": "fdebd7876f99a2b7f162ccfe555d949653a750574526d3adf9ef208970718800",
+    "verifiedMembers": 17
+  },
+  "sourceReceipt": {
+    "path": ".tmp/x04-playlist-lock-scoped-operations-20261126/source-receipt.json",
+    "sha256": "4707e79288824a5c685189ba77677fbaf8430217fbf6a6c722235208740b5adb"
+  },
+  "sourceReplayExitCode": 0,
+  "candidateFiles": {
+    "entry/src/main/ets/data/LibraryRepository.ets": "803901885dd288866bff8a311afc85ceb743f2a9286d1d55fa4f7951a7faa99f",
+    "entry/src/main/ets/features/privacy/PlaylistLockRepository.ets": "7a2562620732c38a3fcf45c9ea754414e5cb665cdf500944a3953874c5a6f6c7",
+    "entry/src/main/ets/features/privacy/PlaylistVerifierStore.ets": "9ca5eefad4459749a33b4445f0fdb48e1361e7f68dbdef95cdb14dea62fac604",
+    "entry/src/main/ets/features/privacy/PrivacyLockService.ets": "fca5a1833a817311e128281972c7a469e1f03ac51393026aa9b1667bda1ffd03"
+  },
+  "hostTests": {
+    "retry": {
+      "path": ".tmp/x04-playlist-lock-scoped-operations-20261126/host-retry.log",
+      "sha256": "54e49da4fa34fc38c8b43d40ada6ea4a6c31d97b6ebff71fd4de32644dff7bf9",
+      "passed": 22,
+      "failed": 0,
+      "independentRerunExitCode": 0
+    },
+    "compat": {
+      "path": ".tmp/x04-playlist-lock-scoped-operations-20261126/host-compat.log",
+      "sha256": "84be75517c5669a4fdb596263aa1e1d495166d5843297914b941dcbd4994d332",
+      "passed": 19,
+      "failed": 0,
+      "independentRerunExitCode": 0
+    },
+    "edit": {
+      "path": ".tmp/x04-playlist-lock-scoped-operations-20261126/host-edit.log",
+      "sha256": "1ef1adcceb12945a6d805843ff2f2b3afb96f41f20611e677da83c62a7920a50",
+      "passed": 12,
+      "failed": 0,
+      "independentRerunExitCode": 0
+    },
+    "read": {
+      "path": ".tmp/x04-playlist-lock-scoped-operations-20261126/host-read.log",
+      "sha256": "b4ae9766819e61b9262535dc56404c62818c3b9b17d7333ab48d4219b1c3f9a9",
+      "passed": 13,
+      "failed": 0,
+      "independentRerunExitCode": 0
+    },
+    "smoke": {
+      "path": ".tmp/x04-playlist-lock-scoped-operations-20261126/host-smoke.log",
+      "sha256": "af55122a1933b58e026139d8a56c53f9dd6506118e2455a655b67934de3aa3ca",
+      "passed": 1,
+      "failed": 0,
+      "independentRerunExitCode": 0
+    }
+  },
+  "hostDependencies": "SQLite, Node PBKDF2, and synthetic platform doubles",
+  "sdkSeal": {
+    "path": ".tmp/x04-playlist-lock-scoped-operations-sdk-20261126/SHA256SUMS",
+    "sha256": "05272127c38e0dc786c342fec0d4a7b381b3934964864e485f3e11be458c1c79",
+    "verifiedMembers": 25
+  },
+  "sdkVersion": "26.0.0.105",
+  "buildReceipt": {
+    "path": ".tmp/x04-playlist-lock-scoped-operations-sdk-20261126/build-receipt.json",
+    "sha256": "0ea818a838ae1e7d4e0414249853d70d2ef37516ee7a09bfa6e042f038eb3d9f"
+  },
+  "compilerProof": {
+    "path": ".tmp/x04-playlist-lock-scoped-operations-sdk-20261126/package-proof.json",
+    "sha256": "0ffe741bd93f0be526371b64d505601c1db67d251ff2f7c6f61829e4c2b4f5dc"
+  },
+  "unsignedPackages": {
+    "debug": {
+      "path": ".tmp/x04-playlist-lock-scoped-operations-sdk-20261126/hyplayer-x04-playlist-lock-scoped-operations-debug-unsigned.hap",
+      "sha256": "fe92d4d05de70c79ea7b1877e8089d8ef589b59bb0fd322def9d4b1bc27dd390",
+      "bytes": 24832373,
+      "abcSha256": "672da884486c8442468d25062b96299e5975202b3787149e3a5c09c26f8d1722",
+      "scopedOperationInstructionGroupsChecked": 48,
+      "ordinaryMethodLoads": {
+        "verifyPlaylistReadPin": 0,
+        "readProtectedPlaylist": 0,
+        "replaceProtectedPlaylist": 0
+      },
+      "normalUiRoutesAdded": 0,
+      "migrationOptInByDefault": false,
+      "deviceExecution": false
+    },
+    "release": {
+      "path": ".tmp/x04-playlist-lock-scoped-operations-sdk-20261126/hyplayer-x04-playlist-lock-scoped-operations-release-unsigned.hap",
+      "sha256": "82e4e1002bdbc98755bf9becbc7d81f03a0ef7b6e1ee88aed3fbf724c860f02b",
+      "bytes": 16294803,
+      "abcSha256": "b5b123a7251d118eed097bc7a6350ce1d3d52d499204fcfe503a12804d653138",
+      "scopedOperationInstructionGroupsChecked": 48,
+      "ordinaryMethodLoads": {
+        "verifyPlaylistReadPin": 0,
+        "readProtectedPlaylist": 0,
+        "replaceProtectedPlaylist": 0
+      },
+      "normalUiRoutesAdded": 0,
+      "migrationOptInByDefault": false,
+      "deviceExecution": false
+    }
+  },
+  "separateNativeReadProbe": {
+    "path": "docs/evidence/artifacts/x04-native-protected-read-e7d07c0b/verification.json",
+    "sha256": "3e7fdbe99c7d70fb204c66c178fee31a382a4542a624cd567e336bc4b19e4974"
+  },
+  "sdkCleanup": {
+    "path": ".tmp/x04-playlist-lock-scoped-operations-sdk-20261126/cleanup-proof.json",
+    "sha256": "849c98ff88e1c62bd08278d60ab4c8f0281d4ba65acbb1329d526155f6477f04",
+    "regenerableBytesRemoved": 311253252,
+    "filesRemoved": 3825,
+    "detachedJunctions": 6
+  }
+}

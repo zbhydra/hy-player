@@ -1,0 +1,162 @@
+{
+  "ffmpeg_version": "9.0.2",
+  "source_archive": "entry/src/main/cpp/thirdparty/sources/ffmpeg-9.0.2.tar.xz",
+  "source_sha256": "8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e",
+  "s1_verify_summary_sha256": "204daf4c504aa00226c66692150d63d5560340ab4ce646bd5b5ebd7e2e266084",
+  "abi": {
+    "arm64-v8a": {
+      "license": "LGPL-2.1-or-later (--disable-gpl --disable-nonfree)",
+      "machine": "AArch64",
+      "config": {
+        "CONFIG_GPL": 0,
+        "CONFIG_NONFREE": 0,
+        "CONFIG_VERSION3": 0,
+        "CONFIG_NETWORK": 0,
+        "CONFIG_MPEGPS_DEMUXER": 1,
+        "CONFIG_SUP_DEMUXER": 1,
+        "CONFIG_VOBSUB_DEMUXER": 1,
+        "CONFIG_PGSSUB_DECODER": 1,
+        "CONFIG_DVDSUB_DECODER": 1,
+        "CONFIG_FILE_PROTOCOL": 1,
+        "CONFIG_PIPE_PROTOCOL": 1
+      },
+      "linked_allowlist": {
+        "demuxers": [
+          "mov",
+          "matroska",
+          "avi",
+          "asf",
+          "flv",
+          "mpegps",
+          "mpegts",
+          "sup",
+          "vobsub",
+          "ogg",
+          "wav",
+          "flac",
+          "mp3",
+          "aac"
+        ],
+        "decoders": [
+          "h264",
+          "hevc",
+          "mpeg4",
+          "mpeg2video",
+          "vc1",
+          "wmv3",
+          "rv40",
+          "aac",
+          "ac3",
+          "eac3",
+          "dca",
+          "flac",
+          "opus",
+          "vorbis",
+          "mp3",
+          "pcm_s16le",
+          "pcm_s24le",
+          "pcm_s32le",
+          "pcm_f32le",
+          "pcm_alaw",
+          "pcm_mulaw",
+          "pgssub",
+          "dvdsub"
+        ],
+        "protocols": [
+          "file",
+          "pipe"
+        ]
+      },
+      "library_sha256": {
+        "libavformat.so.63": "d901737c3c3175729ca239b8fec33594313856cc82a34291116727dc9a6588a1",
+        "libavcodec.so.63": "a815889f964b6b9fe44a039cd08bd00b4015b7a949000bbe578f3c5370e45820",
+        "libavutil.so.61": "3321f76b7e97ddd60ea61a8139d8a4226794d766692b866525eec02540401208",
+        "libswresample.so.7": "6e82b13f93c4c54c32d39e483cb1afc8bbe2fad30ebe63558447d2f4d38e3356"
+      },
+      "receipt_sha256": {
+        "ffmpeg.txt": "9901a76fce39a84180d18406534c58aedb98cf61458c5c7e78b2e65adee7fcd5",
+        "ARTIFACTS.sha256": "fe9d27f85518de0682d2723801e2ff4a906142501c38e749ae87c7152f0ced0c",
+        "config.h": "4305943de6b5961e7ac197388fa710ace9d81db822e32bae4f280b87d1d8ee34",
+        "config_components.h": "07053ead50e3bb058f2b3c8bde19a7187a808f61f297a127a4655680185d5e38",
+        "ffmpeg-arm64-v8a-needed.txt": "f3ccf6012a561827245564e53a89cbf02ba62be78871c25f20ec38465fbc3d72"
+      }
+    },
+    "x86_64": {
+      "license": "LGPL-2.1-or-later (--disable-gpl --disable-nonfree)",
+      "machine": "Advanced Micro Devices X86-64",
+      "config": {
+        "CONFIG_GPL": 0,
+        "CONFIG_NONFREE": 0,
+        "CONFIG_VERSION3": 0,
+        "CONFIG_NETWORK": 0,
+        "CONFIG_MPEGPS_DEMUXER": 1,
+        "CONFIG_SUP_DEMUXER": 1,
+        "CONFIG_VOBSUB_DEMUXER": 1,
+        "CONFIG_PGSSUB_DECODER": 1,
+        "CONFIG_DVDSUB_DECODER": 1,
+        "CONFIG_FILE_PROTOCOL": 1,
+        "CONFIG_PIPE_PROTOCOL": 1
+      },
+      "linked_allowlist": {
+        "demuxers": [
+          "mov",
+          "matroska",
+          "avi",
+          "asf",
+          "flv",
+          "mpegps",
+          "mpegts",
+          "sup",
+          "vobsub",
+          "ogg",
+          "wav",
+          "flac",
+          "mp3",
+          "aac"
+        ],
+        "decoders": [
+          "h264",
+          "hevc",
+          "mpeg4",
+          "mpeg2video",
+          "vc1",
+          "wmv3",
+          "rv40",
+          "aac",
+          "ac3",
+          "eac3",
+          "dca",
+          "flac",
+          "opus",
+          "vorbis",
+          "mp3",
+          "pcm_s16le",
+          "pcm_s24le",
+          "pcm_s32le",
+          "pcm_f32le",
+          "pcm_alaw",
+          "pcm_mulaw",
+          "pgssub",
+          "dvdsub"
+        ],
+        "protocols": [
+          "file",
+          "pipe"
+        ]
+      },
+      "library_sha256": {
+        "libavformat.so.63": "8e91ebfd0cb172466c8b2917afffce78266852834a2b6866a2fbd7599e20203b",
+        "libavcodec.so.63": "47d51b6d540d664954da5de3e63dea5d47a0a2c580260646571d6bf1aa26ee61",
+        "libavutil.so.61": "0172b5e23e54625f803af9ae151a0769f18be0dcd193d667157920155bb97001",
+        "libswresample.so.7": "1e970938a61b34dacb83864c1adb24f1b39267238cb5f6ff0923c1cd0d166902"
+      },
+      "receipt_sha256": {
+        "ffmpeg.txt": "67bfc6c2002563a46543e3790258bfc78ab746762c5cd94e0a2772e927857977",
+        "ARTIFACTS.sha256": "c3de97094d9c9b6b2cfcb40d6fa85f991d1306555cc11209d0bf1e60cbd2d3d3",
+        "config.h": "e831c9dad6b11ac0be0254b0010d5283215c6fbb379aa90e04daadeb1e6d4a19",
+        "config_components.h": "07053ead50e3bb058f2b3c8bde19a7187a808f61f297a127a4655680185d5e38",
+        "ffmpeg-x86_64-needed.txt": "f3ccf6012a561827245564e53a89cbf02ba62be78871c25f20ec38465fbc3d72"
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-26",
+  "result": "PASS_INDEPENDENT_HOST_REPLAY",
+  "candidateSourceSha256": "373d4cbee4240cd526336440bcad031f88865f9cc32e4638a276a8f3596b9dbc",
+  "initialSourceSeal": "2b166295a35e5109708488e0232e6b99d17a330259d86522b4aa45f4392eee3c",
+  "sealedReplaySource": "aa96f6b90555c304be07e716308d4d32c41e4b77a3b7dcee0158aeff907addcb",
+  "verifiedInitialMembers": 13,
+  "verifiedFollowUpMembers": 14,
+  "hostChecks": {
+    "request": 15,
+    "authority": 15,
+    "cast": 27,
+    "adapter": 6,
+    "observation": 5
+  },
+  "controlledScheduleCastChecks": 27,
+  "openEndedRangeLimitBytes": 8388608,
+  "scope": "Selected local cast asset, exact request token, HEAD/GET/Range, bounded body streaming and revocation.",
+  "sdkAndActualReceiverPending": true
+}

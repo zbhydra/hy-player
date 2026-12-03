@@ -1,0 +1,47 @@
+{
+  "signedBuild": {
+    "path": ".tmp/p12-v3-main-device-20261123/p12-v3-main-debug-signed.hap",
+    "bytes": 24595230,
+    "sha256": "b28ab6685e0efc31d9f8b939472a3a8a7b893cfb4fa6637a97ab40ee0d3587f7",
+    "sourceManifestSha256": "546e47722cd7bf491184b3bef72d62a1829b53a34c684ee7c3a6d06ff49b0198",
+    "sourceCount": 2062,
+    "installedBundle": {
+      "bundleName": "com.hy.player",
+      "versionCode": 1000000,
+      "versionName": "1.0.0",
+      "debug": true
+    },
+    "installedArchiveSha256": null
+  },
+  "fixtureExporter": {
+    "bundle": "com.dynoai.hyplayer.ownedfixtureexport",
+    "signedSha256": "160468911284053b68dcc169ee190cd96ef5fd562ee86f00f6116d930f442b96",
+    "sourceManifestSha256": "3434e6e9661bea39e92562b395e108a1ae9ca32962b521e078bd34da1fecb2eb",
+    "authorizedRoute": "System DocumentViewPicker.save to Download root, then Main FILE Picker"
+  },
+  "verifiedAssetsInPlaylistOrder": [
+    {
+      "id": "HyPlayer-S13-S06-Clock.mp4",
+      "outputName": "M0Fixture-9f73f4c8-S13-Clock.mp4",
+      "originalOwnedFixture": "HyPlayer-S13-20261123/HyPlayer-S13-S06-Clock.mp4",
+      "sha256": "0aaca2b62892ed10c4fa399fd551b263ca35a9d05321f0c0a92416ce03143ea3",
+      "bytes": 10303009,
+      "durationSec": 48,
+      "width": 640,
+      "height": 360,
+      "videoCodec": "H.264"
+    },
+    {
+      "id": "HyPlayer-S12-Control.mp4",
+      "outputName": "M0Fixture-9f73f4c8-S12-Control.mp4",
+      "originalOwnedFixture": "HyPlayer-S12-20261123/HyPlayer-S12-Control.mp4",
+      "sha256": "55fbee10723b3079df8c41a1c203ad0d0e12dd037dadfea470a3d00967083c8b",
+      "bytes": 11236,
+      "durationSec": 6,
+      "width": 1280,
+      "height": 720,
+      "videoCodec": "H.264"
+    }
+  ],
+  "reviewScope": "The original files, signed exporter bytes, system Save receipts, normal FILE rows and in-player FD observations match."
+}

@@ -1,0 +1,12 @@
+{
+  "baseline": "b83c4308d73177c0ad29ce3152c50aa5ec0772fedd286067c9da2b58fa22041c",
+  "candidateSha256": "e3ac5047d75d0f75cc122a895dab66588829af867a82b38278bde8022e585a6f",
+  "patchSha256": "03c1c9c11057d07e4c3edbdd1ee619dce765af864ebd14117ff6ca76a85ee744",
+  "sourceSeal": "6d1129cbb532ba0353411264e360c50e5dfb5a5ba74b28768239c12f7615ed34",
+  "files": 2088,
+  "nativeDonor": "c352be2585869c0df4a6ebdefe37e1b7abd53773cf68b3d83ff155a00f1d828e",
+  "pinnedToolInputs": {
+    "native/oh-uni-package.json": "3dbc4a06ffd3b1be6b45c3c346a7900ca42f8a81a5b0454dc7f5cc1e5a9509a8",
+    "ets/oh-uni-package.json": "250b53f383be634ada496cfb4a1cbebd1e7ad6f14f44fd136ca55d2d9a35acab"
+  }
+}

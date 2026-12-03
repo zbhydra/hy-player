@@ -1,0 +1,173 @@
+{
+  "scope": "Isolated implementation and M0 application preference and OSD partial observations",
+  "candidateSourceSha256": "f307d5a553ff884f6ad52dd7ac7d62a9abca620972387540ccb6f19122e5c10a",
+  "hostPassingCases": 9,
+  "signedCloneSha256": "d2322b1867c1421d1b65198808172ceb7504167149f87152c830f17eae4a024d",
+  "signedCloneBundle": "com.dynoai.hyplayer.x04librarytest",
+  "artifactChecks": {
+    "candidateSource": {
+      "stage": ".tmp/v02-player-motion-policy-20261126",
+      "lock": "SHA256SUMS",
+      "sealSha256": "5f604b057401885daf79d1c303f0bca4a7fc855a12aa95f30edfa9982f24d23b",
+      "verifiedMembers": 8
+    },
+    "candidateSdk": {
+      "stage": ".tmp/v02-player-motion-sdk-20261126",
+      "lock": "SHA256SUMS",
+      "sealSha256": "1512448dd4a852b47a31f3a16f4c5b7e15059fed471e1c4bb7f4ee9a8b747f93",
+      "verifiedMembers": 20
+    },
+    "cloneSdk": {
+      "stage": ".tmp/v02-player-motion-clone-sdk-20261126",
+      "lock": "SHA256SUMS",
+      "sealSha256": "1ffc85a392cd580d5c8f9a4ad579ce15852cd1d2004fef4524cb46d32d433921",
+      "verifiedMembers": 16
+    },
+    "m0App": {
+      "stage": ".tmp/v02-player-motion-device-v4-20261126",
+      "lock": "device-artifacts.sha256",
+      "sealSha256": "6b17d7817349222e4fa130b79089bd13777ed62171c80a518a3f297cabb0699c",
+      "verifiedMembers": 44
+    },
+    "m0System": {
+      "stage": ".tmp/v02-player-motion-device-system-20261126",
+      "lock": "device-artifacts.sha256",
+      "sealSha256": "45c3c4c3e4877fa7dda863bbfb71071cf1aeb85f482c0fb2ce76e380ff1d3ff2",
+      "verifiedMembers": 29
+    }
+  },
+  "preferenceLifecycle": {
+    "initialOff": true,
+    "applicationOn": true,
+    "coldOn": true,
+    "applicationOffAgain": true
+  },
+  "isolatedApplicationPids": [
+    3214,
+    4272
+  ],
+  "nativeOsdEvents": {
+    "ordinary-off": {
+      "hide": "11-26 15:47:41.175  3214  3214 I A00000/PlayerPage: OSD hide by single-tap",
+      "show": "11-26 15:47:45.390  3214  3214 I A00000/PlayerPage: OSD show by single-tap"
+    },
+    "cold-on": {
+      "hide": "11-26 15:48:34.149  4272  4272 I A00000/PlayerPage: OSD hide by single-tap",
+      "show": "11-26 15:48:38.026  4272  4272 I A00000/PlayerPage: OSD show by single-tap"
+    }
+  },
+  "stableCaptureEndpoints": {
+    "ordinary-off": {
+      "dimensions": [
+        1320,
+        2232
+      ],
+      "frames": 10,
+      "inputAcknowledged": true,
+      "distanceToFirst": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        4.7,
+        4.7,
+        4.7,
+        4.7,
+        4.7,
+        4.7
+      ],
+      "distanceToLast": [
+        4.7,
+        4.7,
+        4.7,
+        4.7,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "stableEndpoints": true,
+      "capturedIntermediateFrames": [],
+      "individualCaptureDurationMs": [
+        298.41,
+        447.07,
+        402.03,
+        371.77,
+        408.01,
+        368.81,
+        358.33,
+        337.6,
+        296.22,
+        318.99
+      ]
+    },
+    "cold-on": {
+      "dimensions": [
+        1320,
+        2232
+      ],
+      "frames": 10,
+      "inputAcknowledged": true,
+      "distanceToFirst": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        4.73,
+        4.73,
+        4.73,
+        4.73,
+        4.73,
+        4.73
+      ],
+      "distanceToLast": [
+        4.73,
+        4.73,
+        4.73,
+        4.73,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "stableEndpoints": true,
+      "capturedIntermediateFrames": [],
+      "individualCaptureDurationMs": [
+        318.94,
+        345.56,
+        304.23,
+        313.24,
+        384.21,
+        352.75,
+        287.87,
+        259.78,
+        283.32,
+        285.64
+      ]
+    }
+  },
+  "observedCaptureDurationRangeMs": [
+    259.78,
+    447.07
+  ],
+  "systemRoute": [
+    "关怀和无障碍",
+    "高级视觉辅助",
+    "过渡动画"
+  ],
+  "systemTransitionStateObserved": "已开启",
+  "systemSettingChanged": false,
+  "mainMetadataMatchedBeforeAfter": true,
+  "cloneDeinstalled": true,
+  "pending": [
+    "motion duration",
+    "ordinary sheet close",
+    "system-off fallback",
+    "physical-device acceptance"
+  ],
+  "cleanedBuildBytes": 650254184
+}

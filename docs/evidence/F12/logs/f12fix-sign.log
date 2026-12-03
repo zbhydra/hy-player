@@ -1,0 +1,65 @@
+Signing profile for bundle=com.hy.player devices=2
+11-12 15:34:14.094  INFO - Start sign-profile
+11-12 15:34:14.197  INFO - E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/toolchains/lib/OpenHarmony.p12 is exist. Try to load it with given passwd
+11-12 15:34:15.236  INFO - sign-profile success
+11-12 15:34:16.515  INFO - Start verify-profile
+11-12 15:34:17.042  INFO - verify-profile success
+Signing HAP: entry/build/f12fix/f12fix-unsigned.hap
+11-12 15:34:18.932  INFO - Start sign-app
+11-12 15:34:19.444  INFO - certificate in profile: OpenHarmony Application Release
+11-12 15:34:19.554  INFO - Start to sign code.
+11-12 15:34:19.563  INFO - profile type is: debug
+11-12 15:34:19.689  INFO - E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/toolchains/lib/OpenHarmony.p12 is exist. Try to load it with given passwd
+11-12 15:34:20.411  INFO - Create a sign info successfully.
+11-12 15:34:20.446  INFO - Create a sign info successfully.
+11-12 15:34:20.484  INFO - Create a sign info successfully.
+11-12 15:34:20.488  INFO - Create a sign info successfully.
+11-12 15:34:20.510  INFO - Sign successfully.
+11-12 15:34:20.511  INFO - Start permission signing.
+11-12 15:34:20.614  INFO - Add sign data in sign info list success.
+11-12 15:34:20.626  INFO - Generate signing block success, begin write it to output file
+11-12 15:34:20.628  INFO - Sign Hap success!
+11-12 15:34:20.628  INFO - sign-app success
+11-12 15:34:22.187  INFO - Start verify-app
+11-12 15:34:22.245  WARN - Missing parameter: outproof
+11-12 15:34:22.251  INFO - Find Hap Signing Block success, version: 3, block count: 3
+11-12 15:34:22.259  INFO - trying verify codesign block
+11-12 15:34:22.485  INFO - profile type is: debug
+11-12 15:34:22.629  INFO - verify lib: libs/arm64-v8a/libcapability.so
+11-12 15:34:22.642  INFO - verify lib: libs/x86_64/libcapability.so
+11-12 15:34:22.653  INFO - verify codesign success
+11-12 15:34:22.671  INFO - +++++++++++++++++++++++++++certificate #0 +++++++++++++++++++++++++++++++
+11-12 15:34:22.675  INFO - Subject: CN=OpenHarmony Application Release, OU=OpenHarmony Team, O=OpenHarmony, C=CN
+11-12 15:34:22.675  INFO - Issuer: CN=OpenHarmony Application CA, OU=OpenHarmony Team, O=OpenHarmony, C=CN
+11-12 15:34:22.675  INFO - SerialNumber: 68e0bfcc
+11-12 15:34:22.675  INFO - Validity: 2021-02-02 20:19:31 ~ 2049-12-31 20:19:31
+11-12 15:34:22.676  INFO - SHA256: 8E:93:86:3F:C3:2E:E2:38:06:0B:F6:9A:9B:37:E2:60:8F:FF:B2:1F:93:C8:62:DD:51:1C:BA:C9:F3:00:24:B5
+11-12 15:34:22.676  INFO - Signature Algorithm: SHA384withECDSA
+11-12 15:34:22.676  INFO - Key: EC, key length: 256 bits
+11-12 15:34:22.677  INFO - Cert Version: V3
+11-12 15:34:22.677  INFO - +++++++++++++++++++++++++++certificate #1 +++++++++++++++++++++++++++++++
+11-12 15:34:22.677  INFO - Subject: CN=OpenHarmony Application Root CA, OU=OpenHarmony Team, O=OpenHarmony, C=CN
+11-12 15:34:22.677  INFO - Issuer: CN=OpenHarmony Application Root CA, OU=OpenHarmony Team, O=OpenHarmony, C=CN
+11-12 15:34:22.677  INFO - SerialNumber: fe1388b
+11-12 15:34:22.677  INFO - Validity: 2021-02-02 20:14:18 ~ 2049-12-31 20:14:18
+11-12 15:34:22.677  INFO - SHA256: 9A:ED:2A:79:92:5E:CA:05:0C:D2:BB:9D:2A:7F:69:4E:49:E5:E1:35:D2:8E:BD:CE:53:83:6D:E7:6B:50:80:ED
+11-12 15:34:22.677  INFO - Signature Algorithm: SHA384withECDSA
+11-12 15:34:22.677  INFO - Key: EC, key length: 384 bits
+11-12 15:34:22.677  INFO - Cert Version: V3
+11-12 15:34:22.677  INFO - +++++++++++++++++++++++++++certificate #2 +++++++++++++++++++++++++++++++
+11-12 15:34:22.678  INFO - Subject: CN=OpenHarmony Application CA, OU=OpenHarmony Team, O=OpenHarmony, C=CN
+11-12 15:34:22.678  INFO - Issuer: CN=OpenHarmony Application Root CA, OU=OpenHarmony Team, O=OpenHarmony, C=CN
+11-12 15:34:22.678  INFO - SerialNumber: 1e65c03d
+11-12 15:34:22.678  INFO - Validity: 2021-02-02 20:15:32 ~ 2049-12-31 20:15:32
+11-12 15:34:22.678  INFO - SHA256: EE:B0:0E:63:40:1C:85:85:3F:67:7A:73:C6:F1:2C:CB:7C:53:69:2D:44:CA:F4:59:99:4B:B2:CE:5A:47:A9:4D
+11-12 15:34:22.678  INFO - Signature Algorithm: SHA384withECDSA
+11-12 15:34:22.678  INFO - Key: EC, key length: 384 bits
+11-12 15:34:22.678  INFO - Cert Version: V3
+11-12 15:34:22.679  INFO - version is: 2, number of block is: 1
+11-12 15:34:22.735  INFO - Digest verify result: true, DigestAlgorithm: SHA-256
+11-12 15:34:22.916  INFO - verify permission sign success.
+11-12 15:34:22.929  INFO - Write certificate chain success!
+11-12 15:34:22.933  INFO - verify: Verify success
+11-12 15:34:22.934  INFO - verify-app success
+Signed HAP: entry/build/f12fix/f12fix-signed.hap
+714cc538bd8add95a7549b241381d0f5b277a463f02551252568f70af6aa38e9 *entry/build/f12fix/f12fix-signed.hap

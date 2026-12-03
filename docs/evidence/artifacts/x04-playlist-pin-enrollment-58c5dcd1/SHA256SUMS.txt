@@ -1,0 +1,3 @@
+061b29886b045a4b5cf264f0619fed649f20639d4d2760b9921f899c029bc889  host-combined.tap
+cfcfd81ad9fdee1feab9a3dc574819afa8d6aad50a637c5b3fa5eff2466e6734  host-repeat-confirmation.tap
+4b01ee02247ec8c10f641ddf236334979297fe62ca0bff81841222f56f56e03e  verification.json

@@ -1,0 +1,113 @@
+{
+  "date": "2026-11-23",
+  "device": {
+    "name": "M0_Phone_Land",
+    "api": 26,
+    "abi": "x86_64",
+    "scope": "isolated app with the ordinary backup UI"
+  },
+  "source": {
+    "inputCount": 2062,
+    "mainInputsSha256": "546e47722cd7bf491184b3bef72d62a1829b53a34c684ee7c3a6d06ff49b0198",
+    "isolatedInputsSha256": "e90951d4d61eea6e84dd0f06431d5b4c939fb8e54ef99385584cd6c4a128e505",
+    "isolatedBundleChange": "AppScope/app.json5 app.bundleName"
+  },
+  "packages": {
+    "testedIsolatedSha256": "0791a6d6e8a248f1b5b05c8d66fb8943dd50295147997b627af0a6b43e8f20f8",
+    "isolatedBundle": "com.dynoai.hyplayer.l20backup",
+    "previouslyVerifiedMainSha256": "b28ab6685e0efc31d9f8b939472a3a8a7b893cfb4fa6637a97ab40ee0d3587f7",
+    "fixtureHelperSha256": "160468911284053b68dcc169ee190cd96ef5fd562ee86f00f6116d930f442b96"
+  },
+  "provenance": {
+    "deviceSummarySha256": "b5bc23dca601484a8631dce1618cf605f9a2017ccd9956636a03122b8f9b3ea0",
+    "deviceManifestSha256": "26581c723e67c11717784f2277c78e8728655ebdc738594069b5ffeca312a01a",
+    "deviceRawReceiptsVerified": 36,
+    "isolatedBuildReceiptSha256": "5ef4ed77c3a89d56660edded402615e6c7becd84294005ebc319b776e519fe34",
+    "hostSummarySha256": "46d5efb467a9af5f1902959959cdb535aadafc68eebfd948f48c5dfe62cd7583",
+    "hostManifestSha256": "169645c4e1192a3e44add0656aee6d106f56d051354ff743644996fc8b5f6aab",
+    "hostInputsAndReceiptsVerified": 10
+  },
+  "deviceRestore": {
+    "exportedFileSha256": "de54f2509366ee624ba5cd68f2858cc2457eb0ef716480c33dda356636576b63",
+    "exportedBytes": 1136,
+    "redactedReceiptBytes": 943,
+    "redactedReceiptSha256": "0a17fe345775c8456fbc0624e838368de5b0898c4998711e37814de3ed2beaa5",
+    "deviceBackup": {
+      "sha256": "de54f2509366ee624ba5cd68f2858cc2457eb0ef716480c33dda356636576b63",
+      "bytes": 1136,
+      "portableSchema": 1,
+      "ownedItemCount": 2,
+      "playlist": [
+        "A",
+        "B"
+      ],
+      "positionMsForA": 34067,
+      "favoriteAOnly": true,
+      "defaultSpeed": 1.5,
+      "enabledSyntheticAssetMarkerExcluded": true,
+      "credentialAndPathFieldsAbsent": true
+    },
+    "assets": [
+      {
+        "name": "L20Fixture-B-Control-20261123.mp4",
+        "sha256": "55fbee10723b3079df8c41a1c203ad0d0e12dd037dadfea470a3d00967083c8b"
+      },
+      {
+        "name": "L20Fixture-A-Clock-20261123.mp4",
+        "sha256": "0aaca2b62892ed10c4fa399fd551b263ca35a9d05321f0c0a92416ce03143ea3"
+      }
+    ],
+    "offlineSyntheticAssetEnabledBeforeExport": true,
+    "assetRemovedThroughSettingsAfterRestore": true,
+    "onlyIsolatedLibraryCleared": true,
+    "sourceMediaBytesPreserved": true,
+    "missing": {
+      "matched": 0,
+      "skipped": 2,
+      "libraryCount": 0,
+      "playlistMemberCount": 0,
+      "defaultSpeed": 1.5
+    },
+    "relinked": {
+      "matched": 2,
+      "skipped": 0,
+      "coldLibraryCount": 2,
+      "coldFavoriteAOnly": true,
+      "coldPlaylist": [
+        "A",
+        "B"
+      ],
+      "coldDefaultSpeed": 1.5,
+      "nativeResumeRequestedMs": 34067,
+      "nativeResumeActualMs": 34172
+    },
+    "sdkFirstFrameObservedAfterColdRestore": true,
+    "rawContinuationLogSha256": "36380dc2d9295d211d38fbfb0a40cb47321500aeac59698a675bf62da91b0bae",
+    "continuationExcerpt": "cold-continuation-excerpt.log"
+  },
+  "hostRollback": {
+    "mainInputsSha256": "546e47722cd7bf491184b3bef72d62a1829b53a34c684ee7c3a6d06ff49b0198",
+    "sameTestBytesSha256": "225f9f73a8b67953c403cc17fa757b4762aff59a5f88c889fa6244d15d293248",
+    "legacyScopedPassed": 3,
+    "b28ScopedPassed": 3,
+    "b28ExistingCancellationPassed": 1,
+    "unmodifiedCurrentRunnerBootstrap": "obsolete playlist retry() extraction anchor",
+    "scopedChange": "omit the unrelated playlist test registration",
+    "threeCases": [
+      "language and playback preference round trip",
+      "restore-time SDK language refusal",
+      "atomic library.json replace failure"
+    ],
+    "deviceFaultInjectionPending": true
+  },
+  "cleanup": {
+    "credentialRemovedThroughSettings": true,
+    "scratchFilesAndBundlesAbsent": true,
+    "mainReadOnlyIdentityPrePostEqual": true,
+    "mainLastVerifiedSha256": "b28ab6685e0efc31d9f8b939472a3a8a7b893cfb4fa6637a97ab40ee0d3587f7",
+    "mainCurrentLibraryQueried": false,
+    "avdStopped": true,
+    "targets": "[Empty]",
+    "forwards": "[Empty]"
+  }
+}

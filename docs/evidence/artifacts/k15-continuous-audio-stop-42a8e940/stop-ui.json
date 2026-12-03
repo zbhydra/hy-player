@@ -1,0 +1,27 @@
+{
+  "pid": 6623,
+  "run": 2,
+  "stopRequestNs": 1083338357095,
+  "logSha256": "6bd689108de149541efde19837c4ac3703a96b3f487e30de059c1df0bf63f6fd",
+  "before": {
+    "status": "Choose Stop playback",
+    "buttonId": "stop-playback",
+    "buttonEnabled": "true",
+    "buttonBounds": "[454,1359][866,1479]",
+    "observedAtHost": "2026-11-24T18:14:34.140+08:00"
+  },
+  "click": {
+    "label": "Stop playback",
+    "point": [
+      660,
+      1419
+    ],
+    "ack": "No Error",
+    "hostAt": "2026-11-24T18:14:34.143+08:00",
+    "hostDurationMs": 940
+  },
+  "after": {
+    "status": "Audio verification failed. See K15Continuity log.",
+    "observedAtHost": "2026-11-24T18:14:36.628+08:00"
+  }
+}

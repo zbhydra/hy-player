@@ -1,0 +1,96 @@
+{
+  "evidenceScope": "Isolated protected playlist read candidate. Host test and unsigned package verification.",
+  "candidateManifest": {
+    "path": ".tmp/x04-playlist-scope-read-grant-20261126/combined-source.sha256",
+    "sha256": "d7458e307e0dc6717b4300892bf1ac50d0c412b593679c757d3f884ba846ddcb",
+    "inputs": 2073
+  },
+  "sourceSeal": {
+    "path": ".tmp/x04-playlist-scope-read-grant-20261126/SHA256SUMS",
+    "sha256": "1e0cfe950b92df21af554653478af6775e39b88ea505dffc96831e3a52c498dc",
+    "verifiedMembers": 15
+  },
+  "sourceReplayExitCode": 0,
+  "sourceReceipt": {
+    "path": ".tmp/x04-playlist-scope-read-grant-20261126/source-receipt.json",
+    "sha256": "645ee6e7cf107dba2db6023801dea2734f2880254108a2a7e47ae5adc836610d"
+  },
+  "sourceFiles": {
+    "entry/src/main/ets/data/LibraryRepository.ets": "803901885dd288866bff8a311afc85ceb743f2a9286d1d55fa4f7951a7faa99f",
+    "entry/src/main/ets/features/privacy/PlaylistLockRepository.ets": "87c57832caf309ff7390c26836d8dc2f9e29ded69e226cb6c5b052f26b4c3249",
+    "entry/src/main/ets/features/privacy/PlaylistVerifierStore.ets": "5d2f448ccedee06b50aba4fc1a9d009806c57ba35b3bd1eb6622fb8b87846a0a",
+    "entry/src/main/ets/features/privacy/PrivacyLockService.ets": "3af042404caf422ea7524efc91eafaa79bf2ff666ad63c19eb1fd5d22fe0408e"
+  },
+  "hostResults": {
+    "protected-read-host.tap": {
+      "path": ".tmp/x04-playlist-scope-read-grant-20261126/host.log",
+      "sha256": "4b96d7125d610a65c016dd417a39984e0f781305936c5e4703cd7eb5b5d6d01b",
+      "passed": 13,
+      "failed": 0,
+      "independentRerunExitCode": 0
+    },
+    "compatibility-host.tap": {
+      "path": ".tmp/x04-playlist-scope-read-grant-20261126/host-compat.log",
+      "sha256": "6cf2d4dee3e3c3ada1d10d6e6bd670e6e1c70247766dc55314af9b9333187777",
+      "passed": 19,
+      "failed": 0,
+      "independentRerunExitCode": 0
+    }
+  },
+  "hostDependencies": "SQLite and Node PBKDF2 with platform doubles and synthetic records",
+  "sdkVersion": "26.0.0.105",
+  "sdkSeal": {
+    "path": ".tmp/x04-playlist-scope-read-grant-sdk-20261126/SHA256SUMS",
+    "sha256": "4aeffc2e87c9e2dd01d33e6bce843f236ceb186c02e03d8bc4ab4c0487608f8b",
+    "verifiedMembers": 25
+  },
+  "buildReceipt": {
+    "path": ".tmp/x04-playlist-scope-read-grant-sdk-20261126/build-receipt.json",
+    "sha256": "1ecd961b5f0c8b3992b4ba53bc00f33ea1a9a0faa52fdfc8bffa257ed0bf5561"
+  },
+  "compilerProof": {
+    "path": ".tmp/x04-playlist-scope-read-grant-sdk-20261126/package-proof.json",
+    "sha256": "ffe8fafcd53184d51bcddd69887ea33de0568432fc61d441a5aa7dc01843f88e"
+  },
+  "unsignedPackages": {
+    "debug": {
+      "path": ".tmp/x04-playlist-scope-read-grant-sdk-20261126/hyplayer-x04-playlist-scope-read-grant-debug-unsigned.hap",
+      "sha256": "434211c0cc33bf9d78dc318d23f89d338a3f1c67271c5972ccd03b2c65f2579a",
+      "bytes": 24809687,
+      "abcSha256": "e47de848d2b53429b30eb5266eb8d51617e21a7f61c11e70d33466c1cf8af315",
+      "checkedReadGrantInstructionGroups": 28,
+      "normalAppMethodLoads": {
+        "verifyPlaylistReadPin": 0,
+        "readProtectedPlaylist": 0
+      },
+      "normalUiRoutesAdded": 0,
+      "migrationEnabledByDefault": false,
+      "deviceExecution": false
+    },
+    "release": {
+      "path": ".tmp/x04-playlist-scope-read-grant-sdk-20261126/hyplayer-x04-playlist-scope-read-grant-release-unsigned.hap",
+      "sha256": "ef3765c53c40b777ab2ab9a5a7203830d9338964ed1b8d7b176e54659372f874",
+      "bytes": 16287183,
+      "abcSha256": "ab7654fcda0a21477f67fecb75a3dd029c37c34328984a464440824a80fb4d34",
+      "checkedReadGrantInstructionGroups": 28,
+      "normalAppMethodLoads": {
+        "verifyPlaylistReadPin": 0,
+        "readProtectedPlaylist": 0
+      },
+      "normalUiRoutesAdded": 0,
+      "migrationEnabledByDefault": false,
+      "deviceExecution": false
+    }
+  },
+  "priorDeviceAliasRemovalOnly": {
+    "path": "docs/evidence/artifacts/x04-playlist-lock-probe-v4-de60104f/verification.json",
+    "sha256": "56989026cc5233b8a8e3f1dec1f32a508f624d701bd696bfa8a5835dd60a7c4c"
+  },
+  "buildCleanup": {
+    "path": ".tmp/x04-playlist-scope-read-grant-sdk-20261126/cleanup-proof.json",
+    "sha256": "65ca2021a855314d224fa08e695ab4bbdc184fd119118c98be0dc1f2bbaf5ebc",
+    "regenerableBytesRemoved": 311085986,
+    "filesRemoved": 3825,
+    "detachedJunctions": 6
+  }
+}

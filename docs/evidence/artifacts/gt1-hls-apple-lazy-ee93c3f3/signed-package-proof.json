@@ -1,0 +1,56 @@
+{
+  "bundle": "com.dynoai.hyplayer.hlsapplelazyprobe",
+  "ability": "ProbeAbility",
+  "logTag": "Gt1HlsAppleLazy",
+  "minApi": 20,
+  "targetApi": 26,
+  "compileSdkVersion": "26.0.0.105",
+  "permissions": [
+    "ohos.permission.INTERNET"
+  ],
+  "nativeLibraries": [],
+  "root": {
+    "url": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear1/prog_index.m3u8",
+    "bytes": 6701,
+    "sha256": "9c4ee30ac8316563e952ed62039bc55d0e3bc45a744a14f058e5ed58622cfe54",
+    "segmentCount": 181,
+    "rewrittenBytes": 4531
+  },
+  "approvedSegmentUrls": [
+    "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear1/fileSequence0.ts",
+    "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear1/fileSequence1.ts",
+    "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear1/fileSequence2.ts",
+    "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear1/fileSequence3.ts",
+    "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear1/fileSequence4.ts",
+    "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear1/fileSequence5.ts",
+    "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear1/fileSequence6.ts",
+    "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear1/fileSequence7.ts"
+  ],
+  "pinnedSegment": {
+    "index": 1,
+    "url": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear1/fileSequence0.ts",
+    "bytes": 291588,
+    "sha256": "8a19a92c6846d7aec855d386df4a9ee8a12acbe068eff59f7c5955cfc3058e39"
+  },
+  "segmentLimits": {
+    "bytesPerRead": 2097152,
+    "maxAttempts": 8,
+    "maxConcurrent": 2,
+    "maxAttemptBytes": 16777216
+  },
+  "packagedMediaFiles": 0,
+  "addedBySigning": [
+    ".pages.info"
+  ],
+  "lazyLoaderSha256": "373d4d811d285dc881d35a1edd6940ec359c64560190c870794073b4546640b8",
+  "rootProbeSourceManifestSha256": "f4ff018a0afe9bbdee3ca11ff9985d4ed82f60f166e9caef5e68880cb287a6bb",
+  "localLazyProbeSourceManifestSha256": "588363057fefa4ab687b9556127177c83451996f64fea2e05507caca4cec3c3a",
+  "sourceManifestSha256": "8d527ce2e57b92216a72dad51657ca1b8afaef143d20fac40b571b31af5277e5",
+  "arktsBytecodeSha256": "a606cd10a8be906de6355e07af50cdc6ac39661994edcf7205b4381aba4829e8",
+  "bytes": 375040,
+  "sha256": "ee93c3f386a39834b2dd7476fc76a7900a1a110f2a5dc076b89df38d6392ecfc",
+  "unsignedSha256": "d47dd5a4a6a103e289a4b6f82e1a4c4a739af9f6e9061150c0195ddd0e9089d2",
+  "sdkVerifyApp": true,
+  "sdkVerifyDebugProfile": true,
+  "profileScope": "one previously authorized M0 emulator"
+}

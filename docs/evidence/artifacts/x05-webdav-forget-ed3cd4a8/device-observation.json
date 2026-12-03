@@ -1,0 +1,81 @@
+{
+  "rootRequests": [
+    {
+      "sequence": 1,
+      "pid": 3427,
+      "httpStatus": 207,
+      "credentialClass": "已保存",
+      "fixtureAt": "2026-11-25T19:37:02.770+08:00",
+      "responseWritten": true,
+      "rootListingVisible": true
+    },
+    {
+      "sequence": 2,
+      "pid": 4119,
+      "httpStatus": 207,
+      "credentialClass": "已保存",
+      "fixtureAt": "2026-11-25T19:37:08.126+08:00",
+      "responseWritten": true,
+      "rootListingVisible": true
+    },
+    {
+      "sequence": 3,
+      "pid": 4489,
+      "httpStatus": 207,
+      "credentialClass": "临时重输",
+      "fixtureAt": "2026-11-25T19:37:42.252+08:00",
+      "responseWritten": true,
+      "rootListingVisible": true
+    }
+  ],
+  "rememberControls": {
+    "initialSavedAdd": {
+      "initiallyChecked": false,
+      "checkedOnSubmit": true
+    },
+    "temporaryReentry": {
+      "initiallyChecked": false,
+      "checkedOnSubmit": false
+    }
+  },
+  "forgetConfirmation": {
+    "pid": 4119,
+    "matchedOwnCard": true,
+    "recordStillVisible": true,
+    "clearedToastSeen": true,
+    "requestCount": 0
+  },
+  "browseAfterForget": [
+    {
+      "pid": 4119,
+      "requestCount": 0,
+      "reenterPasswordVisible": true,
+      "folderVisible": false
+    },
+    {
+      "pid": 4489,
+      "requestCount": 0,
+      "reenterPasswordVisible": true,
+      "folderVisible": false
+    }
+  ],
+  "relaunches": [
+    {
+      "beforePid": 3427,
+      "afterPid": 4119,
+      "oldPidAbsent": true,
+      "requestsThroughNetworkTab": 0
+    },
+    {
+      "beforePid": 4119,
+      "afterPid": 4489,
+      "oldPidAbsent": true,
+      "requestsThroughNetworkTab": 0
+    }
+  ],
+  "tabs": {
+    "filesTabForgetActionCount": 0,
+    "filesTabOwnRecordVisible": false,
+    "ownRecordAvailableOnNetworkReturn": true
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-23",
+  "environment": "API 26 x86_64 M0_Phone_Land emulator",
+  "build": {
+    "signed_hap_sha256": "35b933eda721989aed812058c375a2b8f0fb0689c5b2361c079484c2eb1a6b68",
+    "unsigned_hap_sha256": "d5c13bad04ec95a3dd5246cde083ef65a35d2f140722332980854ea38ab76a75",
+    "source_inputs": 2052,
+    "source_manifest_sha256": "3096c6dce5f0441c1c89eade91bb5a4d3cd6a77ba2f690114fdbdb031672c45b",
+    "included_fix_path": "entry/src/main/ets/features/library/FilesView.ets",
+    "included_fix_sha256": "8ce27823e92cd27f85aea3df5aafe2e9eea9d872a2a0c75ba86c9164a7053784",
+    "dev_eco_seconds": 14.744
+  },
+  "host": {
+    "audio_picker_error_code": 201,
+    "fresh_page_error_card_observed": true,
+    "passed": 6,
+    "pre_fix_failures": 2,
+    "host_log_sha256": "35060b6e3fbaa7615b59ae79fd2804787d0f0c5f1ebb970df59cb86d0095c6de"
+  },
+  "device": {
+    "ordinary_document_file_picker_visible": true,
+    "user_back_cancel": true,
+    "visible_import_errors": 0,
+    "library_total_before": 4,
+    "library_total_after": 4,
+    "test_emulator_stopped": true,
+    "hdc_targets_and_forwarding_empty": true
+  },
+  "scope": "Exact host picker-error checks and emulator FILE cancellation. Device PhotoViewPicker, AudioViewPicker, permission refusal and large batches remain pending."
+}

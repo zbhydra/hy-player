@@ -1,0 +1,122 @@
+[
+  {
+    "label": "正在检查文件夹…",
+    "bounds": [
+      36,
+      467,
+      517,
+      599
+    ],
+    "type": "Button",
+    "enabled": "false",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "已选 2 项",
+    "bounds": [
+      36,
+      822,
+      971,
+      868
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "取消",
+    "bounds": [
+      36,
+      1788,
+      648,
+      1920
+    ],
+    "type": "Button",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "true",
+    "id": ""
+  },
+  {
+    "label": "最近",
+    "bounds": [
+      440,
+      225,
+      525,
+      274
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "浏览",
+    "bounds": [
+      796,
+      225,
+      881,
+      274
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "没有文件",
+    "bounds": [
+      576,
+      1267,
+      745,
+      1316
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "已选 (0)",
+    "bounds": [
+      48,
+      1952,
+      220,
+      2015
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "完成",
+    "bounds": [
+      1092,
+      1959,
+      1236,
+      2007
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "startQpc100ns": 7571066563771,
+  "returnQpc100ns": 7571071728277,
+  "input": {
+    "hostAt": "2026-11-25T15:01:23.421+08:00",
+    "point": [
+      660,
+      350
+    ],
+    "node": {
+      "type": "Button",
+      "text": "Play AAC only",
+      "description": "",
+      "bounds": "[48,278][1272,422]",
+      "visible": "true",
+      "enabled": "true"
+    },
+    "ack": "No Error"
+  }
+}

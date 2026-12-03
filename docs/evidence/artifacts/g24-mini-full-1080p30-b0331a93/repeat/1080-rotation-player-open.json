@@ -1,0 +1,20 @@
+{
+  "pid": 3711,
+  "exactTitle": "HY-G24-1080p30-20261125",
+  "filename": "HY-G24-1080p30-20261125.mp4",
+  "point": [
+    768,
+    928
+  ],
+  "uiClick": "No Error",
+  "hostClickAt": "2026-11-25T14:52:51.325+08:00",
+  "durationMs": 75000,
+  "videoSize": [
+    1920,
+    1080
+  ],
+  "fixtureSha256": "8233b6c95af4490689fc857200c59cdce5303248a82a88cc6ed71f1fd9c2ac5f",
+  "firstRenderCallback": "11-25 14:52:52.927  3711  3711 I A00000/AvProbe: startRenderFrame (first frame handed to display module)",
+  "prepared": "11-25 14:52:52.790  3711  3711 I A00000/AvProbe: prepared duration=75000ms video=1920x1080",
+  "pausedAfterFirstFrame": false
+}

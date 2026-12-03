@@ -1,0 +1,20 @@
+{
+  "pid": 5132,
+  "exactTitle": "示例视频（非 Picker）",
+  "filename": "sample_video_75s.mp4",
+  "point": [
+    768,
+    928
+  ],
+  "uiClick": "No Error",
+  "hostClickAt": "2026-11-25T09:55:38.998+08:00",
+  "durationMs": 75000,
+  "videoSize": [
+    320,
+    180
+  ],
+  "fixtureSha256": "ea0262cbe938822c0b248c5c407b5edf95b578d6c5f144bd046b06c9cf3bb202",
+  "firstRenderCallback": "11-25 09:55:39.695  5132  5132 I A00000/AvProbe: startRenderFrame (first frame handed to display module)",
+  "prepared": "11-25 09:55:39.660  5132  5132 I A00000/AvProbe: prepared duration=75000ms video=320x180",
+  "pausedAfterFirstFrame": false
+}

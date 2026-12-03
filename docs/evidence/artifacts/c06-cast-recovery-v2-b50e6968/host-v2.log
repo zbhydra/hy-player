@@ -1,0 +1,28 @@
+✔ picker cancellation preserves playing and cleans an owned connection even before Start (968.6979ms)
+✔ start waits for true pause and rollback waits for true playing on the same FD and lease (580.2404ms)
+✔ unavailable controller and rejected Start preserve the expected local intent (541.1008ms)
+✔ already submitted local Play drains before a fresh pause can allow cast Start (282.0115ms)
+✔ remote disconnect and consent withdrawal both recover a still-authorized original FD (485.4443ms)
+✔ an early disconnect cannot outrun Start or give a new Window owner automatic audio (475.3271ms)
+✔ a different current target and a stale 6600109 cannot discharge the old attempt (247.8007ms)
+✔ cast hold guards both Engine A play paths and Surface error recovery (295.7341ms)
+✔ rollback waits for a same-lease Surface rebound before it seeks (292.8562ms)
+✔ the ordinary AVSession STOP cancels a pending rollback seek and calls native local Stop (249.0211ms)
+✔ ordinary STOP is the last native action when a rollback Play is already pending (296.4736ms)
+{"scenario":"remote-start-deadline","verdict":"deferred","mediaClosed":1,"controllerReleased":1,"remoteStopped":0,"nativePlays":1,"localState":"paused","blocksLocalPlay":true}
+✔ audit: an unanswered remote Start reaches its own deadline with no other user action (420.1188ms)
+{"scenario":"stop-after-rollback-timeout","verdict":"deferred","stoppedBeforeLocalPlaySettled":0,"localState":"stopped","localStops":1,"localPlays":2,"remoteStopped":1}
+✔ audit: ordinary Stop remains last after recovery times out with submitted local Play (482.1871ms)
+{"scenario":"close-while-stop-waits","closed":true,"sdkReleases":1,"nativeState":"released","fdsClosed":1,"remainingRoutes":0,"remoteStopped":1}
+✔ audit: Close releases the original FD even while ordinary Stop awaits an unresolved rollback Play (300.0845ms)
+✔ V2: the Start deadline stays sealed until late Start settles and its own target stops (294.4417ms)
+✔ V2: Close after a timed-out rollback leaves a replacement owner outside the old Stop (528.8028ms)
+✔ V2: a delayed Stop expires when Surface recovery replaces the native source (496.6007ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7326.1866

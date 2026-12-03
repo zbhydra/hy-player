@@ -1,0 +1,101 @@
+{
+  "installedSignedAssociation": "d005e6ae911af2adefddf45c1faaf58e539affa5e9ae23fc756d3d94a7732c53",
+  "mainPid": 5053,
+  "normalIndexObserved": true,
+  "downloadQueueScope": {
+    "at": "2026-11-24T21:51:14.473+08:00",
+    "visibleStates": {
+      "queued": 0,
+      "running": 0,
+      "paused": 0,
+      "completed": 3,
+      "failed": 2
+    },
+    "visibleActions": {
+      "pause": 0,
+      "resume": 0,
+      "retry": 2,
+      "cancel": 0,
+      "play": 3,
+      "remove": 5
+    },
+    "scrollableList": false,
+    "explicitEmpty": false
+  },
+  "loopbackWant": {
+    "directedAndQueued": true,
+    "lifecycleReceiptSha256": "862475e90a65d604aea99a6166405401624d9ffd6e0b91a49312f3e854524d2e",
+    "dialogButtonsVerified": false,
+    "explicitCancelVerified": false,
+    "reason": "The configured multi-tag collector missed the new Want event and skipped the layout and Cancel capture. A later same-PID single-purpose query recovered the queue event.",
+    "openControlInvoked": false
+  },
+  "builtInLocalSample": {
+    "clicked": true,
+    "observedToolOutput": "11-24 21:45:54.369  5053  5053 E A00000/ImportService: sample import failed code=",
+    "engineAStartObserved": false
+  },
+  "rollback": {
+    "retainedSignedPackageAssociation": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b",
+    "method": "hdc install -r"
+  },
+  "rollbackNetworkState": {
+    "pid": 25418,
+    "localOnly": true,
+    "networkStatus": [
+      {
+        "text": "网络未启用，可在设置中开启",
+        "bounds": "[48,496][673,552]",
+        "type": "Text",
+        "id": "",
+        "enabled": "true"
+      }
+    ],
+    "mainMetadata": {
+      "bundleName": "com.hy.player",
+      "versionName": "1.0.0",
+      "versionCode": 1000000,
+      "debug": true
+    }
+  },
+  "scopeCleanup": {
+    "removedOnly": [
+      "/data/local/tmp/gt1-main-d005e6ae-ui.json",
+      "/data/local/tmp/gt1-main-d005e6ae-surface.png"
+    ],
+    "bothAbsent": true,
+    "mainMetadataReadOnly": {
+      "bundleName": "com.hy.player",
+      "versionName": "1.0.0",
+      "versionCode": 1000000,
+      "debug": true
+    },
+    "retainedSignedPackageAssociation": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b"
+  },
+  "stop": {
+    "officialStop": {
+      "rc": 0,
+      "stdout": "Stop emulator M0_Phone_Land successfully",
+      "stderr": ""
+    },
+    "officialM0IsRunning": false,
+    "observedAfterStop": [
+      "true",
+      "true",
+      "true",
+      "false"
+    ],
+    "targets": {
+      "rc": 0,
+      "stdout": "[Empty]",
+      "stderr": ""
+    },
+    "forwardings": {
+      "rc": 0,
+      "stdout": "[Empty]",
+      "stderr": ""
+    },
+    "retainedMainSignedAssociation": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b",
+    "checkedAt": "2026-11-24T22:15:44.779+08:00"
+  }
+}

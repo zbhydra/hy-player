@@ -1,0 +1,7 @@
+T-09 phase 2 API 26 English simulator observations, 2026-11-22
+Sleep timer: 15 min, 14:59 remaining, Sleep timer cancelled.
+Keep screen on: selected true -> false -> true.
+20:52:49.258 want=true enabled=true
+20:53:33.527 want=false enabled=true
+Media info: synthetic MP4, 0:44, 320 x 180, H.264, AAC at 44.1 kHz (1 ch), local path hidden.
+Skip intro/outro: Intro unset, Outro unset. You can undo a skip within 5 seconds.

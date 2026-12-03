@@ -1,0 +1,14 @@
+prefix=/e/work/project/hy-player/entry/src/main/cpp/thirdparty/x86_64
+exec_prefix=${prefix}
+libdir=/e/work/project/hy-player/entry/src/main/cpp/thirdparty/x86_64/lib
+includedir=/e/work/project/hy-player/entry/src/main/cpp/thirdparty/x86_64/include
+
+Name: libswresample
+Description: FFmpeg audio resampling library
+Version: 7.1.102
+Requires: 
+Requires.private: libavutil >= 61.1.102
+Conflicts:
+Libs: -L${libdir}  -lswresample 
+Libs.private: -lm
+Cflags: -I${includedir}

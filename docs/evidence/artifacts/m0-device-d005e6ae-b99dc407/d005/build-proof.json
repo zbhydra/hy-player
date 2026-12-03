@@ -1,0 +1,20 @@
+{
+  "approvedSourceManifestSha256": "048acdbc6f5f77f4722064ccf2d9e206cbbd45180d606c121a1f0e850b5c9846",
+  "approvedCandidateUnmodified": true,
+  "sourceFiles": 2069,
+  "preservedCurrentK15Sources": {
+    "entry/src/main/cpp/systemdemux/SurfaceVideoSession.cpp": "088a3e861f15ea3f26fc20cec6507b354048dc946500f9d82b72225b0a3328fd",
+    "entry/src/main/cpp/systemdemux/SurfaceVideoSession.h": "dc0bdabfdf924a9e644c44863890de7dc4bdb770858c6a5b1dfb7d95a750628e"
+  },
+  "debugAndReleaseModeArtifactsVerified": true,
+  "realAbcGateDefaultInBothModes": false,
+  "releaseDiagnosticRoutesAbsent": true,
+  "releaseSourceMapAbsent": true,
+  "releaseUnsigned": true,
+  "debugSigningAddsOnly": ".pages.info",
+  "debugSigningExtraBytes": 279015,
+  "signedDebugKnownM0Count": 1,
+  "packageProofSha256": "865367208621ee50aad288d7316e1ad49ed7fa29e3fcb6cca794bc145cfb49b6",
+  "privateCleanupLogicalBytes": 309020075,
+  "deviceAcceptance": "Pending"
+}

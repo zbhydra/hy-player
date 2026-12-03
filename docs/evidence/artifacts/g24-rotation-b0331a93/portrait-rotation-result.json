@@ -1,0 +1,64 @@
+{
+  "pid": 3537,
+  "direction": "PORTRAIT",
+  "clickedLocalizedOuterRow": {
+    "id": "",
+    "type": "Row",
+    "text": "旋转屏幕, 当前横屏 · 点击切回竖屏, 切换",
+    "description": "当前横屏",
+    "bounds": "[207,947][2025,1103]",
+    "visible": "true",
+    "enabled": "true",
+    "hostWindowId": "28",
+    "accessibilityId": "1444",
+    "className": null,
+    "selected": "false"
+  },
+  "nativeAcknowledgment": "11-25 15:49:38.063  3537  3537 I A00000/PlayerPage: ORIENTATION applied=PORTRAIT",
+  "before": {
+    "id": "",
+    "type": "XComponent",
+    "text": "",
+    "description": "",
+    "bounds": "[0,0][2232,1320]",
+    "visible": "true",
+    "enabled": "true",
+    "hostWindowId": "28",
+    "accessibilityId": "956",
+    "className": null,
+    "selected": "false"
+  },
+  "after": {
+    "id": "",
+    "type": "XComponent",
+    "text": "",
+    "description": "",
+    "bounds": "[0,0][1320,2232]",
+    "visible": "true",
+    "enabled": "true",
+    "hostWindowId": "28",
+    "accessibilityId": "956",
+    "className": null,
+    "selected": "false"
+  },
+  "beforeSize": [
+    2232,
+    1320
+  ],
+  "afterSize": [
+    1320,
+    2232
+  ],
+  "sameWindowId": true,
+  "lastNativeTimeBefore": [
+    4026,
+    "11-25 15:49:13.547  3537  3537 I A00000/AvProbe: timeUpdate position=4026ms duration=75000ms"
+  ],
+  "newPageEvents": [
+    "11-25 15:49:37.586  3537  3537 I A00000/PlayerPage: SHEET close kind=more",
+    "11-25 15:49:38.056  3537  3537 I A00000/PlayerPage: ACTION orientation=PORTRAIT",
+    "11-25 15:49:38.063  3537  3537 I A00000/PlayerPage: ORIENTATION applied=PORTRAIT",
+    "11-25 15:49:38.379  3537  3537 I A00000/PlayerPage: WINDOW size=440x744 portrait",
+    "11-25 15:49:38.436  3537  3537 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2232"
+  ]
+}

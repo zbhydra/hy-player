@@ -1,0 +1,10 @@
+{
+  "pid": 3197,
+  "fields": {
+    "packets": 88,
+    "decoded_frames": 90112,
+    "stale_pts_us": 1974000,
+    "same_pcm": 0
+  },
+  "line": "11-26 19:49:41.876  3197  3812 I A00000/NativeLocalAudio: AAC terminal metadata after complete output accounting packets=88 decoded_frames=90112 stale_pts_us=1974000 same_pcm=0"
+}

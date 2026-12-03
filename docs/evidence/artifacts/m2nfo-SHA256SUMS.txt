@@ -1,0 +1,27 @@
+# M2.2b L-17 artifacts (build9, 2026-11-14)
+# HAP 333f992cb2840dffc6707f4cd89434f019e9598bd0c3848b85e92e5065c694c6
+333f992cb2840dffc6707f4cd89434f019e9598bd0c3848b85e92e5065c694c6 *docs/evidence/artifacts/m2nfo-333f992c-signed.hap
+fa2e15f5b48cd220977ff133067b8db3a5a232bfdb3f02dc0e653db967c238f3 *docs/evidence/artifacts/m2nfo-build.log
+5d29a15588f20f26057453af5f642049b69e4e1c04832f2abf358dd04d58bce1 *docs/evidence/artifacts/m2nfo-sign.log
+16e65be6e5d44661fbf13e6a9dd984ed01cd5924038d6d03a9df41097b592e60 *docs/evidence/artifacts/m2nfo-install.log
+2401ee765b74c9bed24fa4958af1a29a866ed60a687985aa3d1c0ceae9c6afcf *docs/evidence/artifacts/m2nfo-library-v3.json
+5e1b795a44089b428d6f8440e54f937a50fd4c6dada1776a6ee0ea5a81c91e48 *docs/evidence/artifacts/m2nfo-library-priority.json
+7d564100e9b18479324cf08039d836420cd6ff25a0a9ad72ce653d8b18e9b5d8 *docs/evidence/artifacts/m2nfo-hilog.txt
+812db78652c35d16618b8a99de88bc79b2cdfd93656111ecba08329e17fd1ba7 *docs/evidence/artifacts/m2nfo-restart.log
+2b98868ca68e7134693a3d239e299e0fe5adbb3ea847c778f213e00a5f817560 *docs/evidence/artifacts/m2nfo-covers.txt
+156577f7533c1205406cf04d693b8101e8a15190593a8e155a45341905ae935e *docs/evidence/screenshots/M2/nfo/phone-cover-applied.jpg
+b582f7d9b0cd03707739773d39cca0091cd1577cf6d52c7f83f5f8d17dd13ccd *docs/evidence/screenshots/M2/nfo/phone-cover-gallery-empty.jpg
+de431b8ce2280f6b23117a1d1d66c0e1e99f714723ac6bc6fe7f800227a5168b *docs/evidence/screenshots/M2/nfo/phone-cover-replaced.jpg
+ffafbb7e5f6426f8d0bb5e51b65f9dcc6bca502071a37fa11ecd47b8c02c078c *docs/evidence/screenshots/M2/nfo/phone-cover-source.jpg
+cb8ad19a6becacfe37b56229a28d53ae4b9105ebdcf2821b5ba1d3bb48ada464 *docs/evidence/screenshots/M2/nfo/phone-list-3lang-plot.jpg
+35bed95fa6c7a092a98bf4e2bbfcab713efbaf0050204b5167506057662ae162 *docs/evidence/screenshots/M2/nfo/phone-list-long-title.jpg
+57a9531f7c27aca43b952cc0e710796364d0e1fc9eef7fb5233893a077989431 *docs/evidence/screenshots/M2/nfo/phone-nfo-error-encoding.jpg
+6dac0c43cc2c8ab523feb5108d1b52b075e535bf3a665f9a68ce3be1fa77f878 *docs/evidence/screenshots/M2/nfo/phone-nfo-error-parse.jpg
+422170225baf1c677ead9ed903742fc9beb93208863c42a6c4901276e19e472b *docs/evidence/screenshots/M2/nfo/phone-nfo-error-size.jpg
+a4ad8478361b1852334212802c73a02e672532dab740f2aafe60a20ac918921d *docs/evidence/screenshots/M2/nfo/phone-nfo-error-unsafe.jpg
+35d1789e87862608cff3386d33e2cf1fe56cca1269c140ab6fb66b21db49e802 *docs/evidence/screenshots/M2/nfo/phone-nfo-imported.jpg
+5ea559a66a5fb91f36660fa87bf3757a694fb993ea4d427d840f90864fc28827 *docs/evidence/screenshots/M2/nfo/phone-nfo-long-title.jpg
+18f103f986c9790c2cc94f34b7e84f75b92749210301adb4feeebd57c85123c9 *docs/evidence/screenshots/M2/nfo/phone-poster-3lang.jpg
+ff915fa5cda62096f24895b81e59189a543a2abd1299a8dac0cd61b9b4595b46 *docs/evidence/screenshots/M2/nfo/phone-poster-metadata.jpg
+c55d6b10bbe15230bee607fdad5b5b3975d3e20a3597d456ad81542bd3b4e8b4 *docs/evidence/screenshots/M2/nfo/phone-selection-2-items.jpg
+03eb0eaba23d3d930f5b6e24ed1eb4ce626af18012cd8d6eec90aec6aeb56045 *docs/evidence/screenshots/M2/nfo/phone-selection-actions.jpg

@@ -1,0 +1,33 @@
+{
+  "sourceStageSealSha256": "6cf56112d8d7c102b58cbb78c7427055fab2325a271e36260acdf52391a7141f",
+  "sdkStageSealSha256": "e6142b0f2e81f331286233d0b305cefa2ee32c6c0659e109fb31698ac75fece3",
+  "candidateSourceSha256": "58c5dcd140a2b83cebb808a728b87708950ef198950a351dd7b131452f383442",
+  "buildInputs": 2073,
+  "sdkVersion": "26.0.0.105",
+  "checkedBytecodeGroupsPerMode": 60,
+  "unsignedPackages": [
+    {
+      "mode": "debug",
+      "sha256": "7fbf8ddf41212a66b892ecaa82d8b6d62dac9b040699659376cbcf555150c0d2",
+      "bytes": 24846875
+    },
+    {
+      "mode": "release",
+      "sha256": "ec3f5319647e32bd08127f02c4db55eb611dedf1b834cf2fd347d41280e70e62",
+      "bytes": 16299403
+    }
+  ],
+  "proofSha256": {
+    "package-proof.json": "f40dbf6d1d86fb167e463f0cadfb002566192fc3eb8157e1da2f75521bfad59b",
+    "build-receipt.json": "880b7218f8a51dc3d7e7a744017ebb1e86aa848af3f17f71248cc9d3fc25d038",
+    "cleanup-proof.json": "aabd8be6806d0a188c4c25ad62de3df20096408523c02bf1da729351e517d906",
+    "owned.sha256": "2b9c6b8c72f9445071477657753b32f9af9291f2486dc78c3abaa8c69695bc74",
+    "pin-enrollment-from-main.patch": "ba7f3940b54ca587a5e75de9264bb8a4d793710e301ed46b806a5d510dbeba0a",
+    "pin-enrollment-on-scoped-operations.patch": "9682c43db8a8eb54070461237f09d95e6961a4b8b7e217e97928bb2c7d7fe17b"
+  },
+  "hostPasses": {
+    "host-combined.tap": 12,
+    "host-repeat-confirmation.tap": 2
+  },
+  "removedRegenerableBytes": 311418170
+}

@@ -1,0 +1,72 @@
+{
+  "bundle": "com.dynoai.hyplayer.hlslazyprobe",
+  "ability": "ProbeAbility",
+  "logTag": "Gt1HlsLazy",
+  "minApi": 20,
+  "targetApi": 26,
+  "compileSdkVersion": "26.0.0.105",
+  "permissions": [],
+  "nativeLibraries": [],
+  "fixtureFiles": [
+    {
+      "resource": "hls/master.m3u8",
+      "bytes": 113,
+      "mime": "application/vnd.apple.mpegurl",
+      "sha256": "b98a12d413725e71b6f3f67b6c7b10d668b427d52168d8343a8919e7a14549f1"
+    },
+    {
+      "resource": "hls/variant.m3u8",
+      "bytes": 346,
+      "mime": "application/vnd.apple.mpegurl",
+      "sha256": "8e08ca826ce733d5280ac46e4005360785260da13462d0bd1c11dc5368f5c4b1"
+    },
+    {
+      "resource": "hls/sample.key",
+      "bytes": 16,
+      "mime": "application/octet-stream",
+      "sha256": "be45cb2605bf36bebde684841a28f0fd43c69850a3dce5fedba69928ee3a8991"
+    },
+    {
+      "resource": "hls/segment-0.ts",
+      "bytes": 28960,
+      "mime": "video/mp2t",
+      "sha256": "fb0293b4890a9d018af80060fa443d18b7b0ad2916055709f24936ce06f47e60"
+    },
+    {
+      "resource": "hls/segment-1.ts",
+      "bytes": 29344,
+      "mime": "video/mp2t",
+      "sha256": "3d3268c5436db9b3322248effe6df5da88df06ada180f121b8e63057d81b4353"
+    },
+    {
+      "resource": "hls/segment-2.ts",
+      "bytes": 32912,
+      "mime": "video/mp2t",
+      "sha256": "c11eb715294be029db443ce42c69dd50db3a5dd79763d44956b82ed14ad4c588"
+    },
+    {
+      "resource": "hls/segment-3.ts",
+      "bytes": 34032,
+      "mime": "video/mp2t",
+      "sha256": "1c1fb799d4ad58f9f7a4cf190e2b4c402c7a05158a235141c1596c9843ad79fd"
+    }
+  ],
+  "fixtureBytes": 125723,
+  "responseSource": "SDK ResourceManager through local response adapter",
+  "networkClient": false,
+  "baseSourceManifestSha256": "4faf5a7dc43847d12622c29101a9782ef025559485d62ba6168b246c68998f1c",
+  "lazyLoaderSha256": "373d4d811d285dc881d35a1edd6940ec359c64560190c870794073b4546640b8",
+  "reviewedHostManifestSha256": "921ace5327ade9269cb2ed194b184f6d3188dde425cc45acbeb5924c25506c6d",
+  "sourceManifestSha256": "588363057fefa4ab687b9556127177c83451996f64fea2e05507caca4cec3c3a",
+  "archiveFiles": 16,
+  "addedBySigning": [
+    ".pages.info"
+  ],
+  "arktsBytecodeSha256": "80fae334c29ecd2205a94a4e7c6eefd890ca5e8e97c893b571938e408c637695",
+  "bytes": 507032,
+  "sha256": "b9e9fe0800c67c81ea885149e13649e916c8508229ee31c485fcc67a5cdc9cba",
+  "unsignedSha256": "a0d34847fe290d61a226a10997ae493d6d432d87e92cc4fb952aee5fef051aea",
+  "sdkVerifyApp": true,
+  "sdkVerifyDebugProfile": true,
+  "profileScope": "one previously authorized M0 emulator"
+}

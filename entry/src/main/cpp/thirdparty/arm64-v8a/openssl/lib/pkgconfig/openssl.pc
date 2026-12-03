@@ -1,0 +1,10 @@
+# 
+prefix=/e/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/openssl
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include 
+
+Name: OpenSSL
+Description: Secure Sockets Layer and cryptography libraries and tools
+Version: 3.5.9
+Requires: libssl libcrypto

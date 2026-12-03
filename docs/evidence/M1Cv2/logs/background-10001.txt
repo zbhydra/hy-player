@@ -1,0 +1,10 @@
+11-12 17:41:05.408 19235 19235 I A00000/PlaybackSession: heartbeat state=seeking pos=0ms dur=75000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=false task=stopped
+11-12 17:41:05.567   269  2929 I C01706/ueaServer-IntelliSenseServer: [a92abf89b188411] [ReportContinuousTask]:19235 continuous task start
+11-12 17:41:05.567   183   191 I C02b87/AudioBackgroundTaskListener: [a92abf89b188411] [GetSizeOfContinuousTaskIdSet]Background task get size of continuous task Id set pid:19235
+11-12 17:41:05.580 19235 19235 I A00000/BackgroundTask: continuous task started reason=state:playing detail=正在后台播放音频
+11-12 17:41:06.531 19235 19235 I A00000/EntryAbility: Ability onBackground
+11-12 17:41:06.531 19235 19235 I A00000/PlaybackSession: app background
+11-12 17:41:06.882  2304  2304 I C02500/Qemud: Guest heartbeat success.
+11-12 17:41:07.755   825  3030 I C01311/AppMS: [AMSI2881]app backgrounded: com.hy.player, pState: 2
+11-12 17:41:09.884  2304  2304 I C02500/Qemud: Guest heartbeat success.
+11-12 17:41:10.444 19235 19235 I A00000/PlaybackSession: heartbeat state=playing pos=4904ms dur=75000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running

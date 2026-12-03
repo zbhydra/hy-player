@@ -1,0 +1,157 @@
+{
+  "signedHapSha256": "053c1889a6ad0bcd8ee1da5795e6b4f0d079adce9378a0bed4c86faa6aa7b5e8",
+  "device": {
+    "api": 26,
+    "abi": "x86_64",
+    "ownedHostPid": 33548,
+    "probeInitiallyAbsent": true,
+    "layoutInitiallyAbsent": "/data/local/tmp/k15-audio-053c1889-ui.json",
+    "surfaceInitiallyAbsent": "/data/local/tmp/k15-audio-053c1889-unused-surface.png",
+    "signedHapInputSha256": "053c1889a6ad0bcd8ee1da5795e6b4f0d079adce9378a0bed4c86faa6aa7b5e8",
+    "mainMetadataReadOnly": {
+      "bundleName": "com.hy.player",
+      "versionName": "1.0.0",
+      "versionCode": 1000000,
+      "debug": true
+    },
+    "mainSignedAssociation": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b"
+  },
+  "attemptCount": 1,
+  "boot": {
+    "result": "official-target-and-guest-boot-ready",
+    "ownedHostPid": 33548,
+    "guestBootWindowSeconds": 900,
+    "postBootRegistrationWindowSeconds": 220,
+    "finalSecondsAfterStart": 84.4,
+    "lastState": {
+      "hDcTargets": "127.0.0.1:5555",
+      "bootCompleted": "true",
+      "launcherGuestBootComplete": true
+    },
+    "launcherBootComplete": {
+      "source": "Emulator.log",
+      "time": "2026-11-24T18:57:13.317+08:00",
+      "secondsAfterStart": 76.899,
+      "event": "guest-boot-complete"
+    }
+  },
+  "scope": "Long-wait Stop from positive native presentation",
+  "naturalPlaybackAttempted": false,
+  "startTap": {
+    "label": "Start stop test",
+    "point": [
+      660,
+      1251
+    ],
+    "ack": "No Error",
+    "hostAt": "2026-11-24T18:59:17.485+08:00",
+    "hostDurationMs": 759
+  },
+  "stopUi": {
+    "pid": 3663,
+    "run": 1,
+    "stopRequestNs": 202707185518,
+    "logSha256": "eeebcb050b8f51d477ff781a0ad503870826ef689de14b8a7001bd89124975ec",
+    "before": {
+      "status": "Choose Stop playback",
+      "buttonId": "stop-playback",
+      "buttonEnabled": "true",
+      "buttonBounds": "[454,1359][866,1479]",
+      "observedAtHost": "2026-11-24T18:59:22.836+08:00"
+    },
+    "click": {
+      "label": "Stop playback",
+      "point": [
+        660,
+        1419
+      ],
+      "ack": "No Error",
+      "hostAt": "2026-11-24T18:59:22.838+08:00",
+      "hostDurationMs": 339
+    },
+    "after": {
+      "status": "Audio stopped and released",
+      "observedAtHost": "2026-11-24T18:59:24.270+08:00"
+    }
+  },
+  "barrier": "11-24 18:59:18.773  3663  4369 I A00000/K15Continuity: run=1 stage=stop_wait frame=672 begin_ns=198367129812 budget_ms=10000 stamp_ns=198365865205 media_pts_us=14000",
+  "actualWaitStartToUserStopNs": 4340055706,
+  "actualWaitStartToWakeNs": 4340073608,
+  "actualStopToReleaseNs": 257866964,
+  "userStop": "11-24 18:59:23.113  3663  3663 I A00000/K15Continuity: run=1 stage=user_stop at_ns=202707185518 waiting=1",
+  "waitSignalled": "11-24 18:59:23.113  3663  4369 I A00000/K15Continuity: run=1 stage=stop_wait_return signalled=1 end_ns=202707203420",
+  "sdkStop": "11-24 18:59:23.367  3663  4369 I A00000/K15Continuity: run=1 stage=renderer_stop code=0 at_ns=202960849611",
+  "sdkRelease": "11-24 18:59:23.371  3663  4369 I A00000/K15Continuity: run=1 stage=renderer_release attempt=1 code=0 at_ns=202965052482",
+  "continuousResult": "11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=continuous_result error=ok native=0 errno=0 operation=",
+  "terminal": {
+    "line": "11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=evidence mode=stop_wait outcome=2 finish=2 input_packets=12 packets_before_start=6 decoded_frames=12288 delivered_frames=12288 peak_queued_frames=6144 last_media_frame=15060 renderer_frame=672 stamp_ns=198365865205 clock_advances=1 valid_clock_reads=7 media_clock_unavailable_reads=0 silence_frames=228444 interior_gap=1 input_eos=0 output_eos=0 sdk_terminal_metadata=0 stop_ns=202707185518 retired=1 retirement_pending=0",
+    "tid": 4369,
+    "run": "1",
+    "stage": "evidence",
+    "mode": "stop_wait",
+    "outcome": "2",
+    "finish": "2",
+    "input_packets": "12",
+    "packets_before_start": "6",
+    "decoded_frames": "12288",
+    "delivered_frames": "12288",
+    "peak_queued_frames": "6144",
+    "last_media_frame": "15060",
+    "renderer_frame": "672",
+    "stamp_ns": "198365865205",
+    "clock_advances": "1",
+    "valid_clock_reads": "7",
+    "media_clock_unavailable_reads": "0",
+    "silence_frames": "228444",
+    "interior_gap": "1",
+    "input_eos": "0",
+    "output_eos": "0",
+    "sdk_terminal_metadata": "0",
+    "stop_ns": "202707185518",
+    "retired": "1",
+    "retirement_pending": "0"
+  },
+  "observedSilenceFrames": 228444,
+  "observedInteriorGapFlag": 1,
+  "codecTrace": "11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_trace variant=bounded total_calls=66 fatal=0",
+  "v2CheckerExit": 0,
+  "originalDeviceManifestSha256": "e94f4ef0e30656edbd90e9f960ac2aa86cdf51d00a13881d14f0b04b7b5a922a",
+  "cleanup": {
+    "probeAbsent": true,
+    "layoutAbsent": true,
+    "temporarySurfaceAbsent": true,
+    "retainedMainSignedAssociation": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b",
+    "mainMetadataReadOnlyBeforeAfter": {
+      "bundleName": "com.hy.player",
+      "versionName": "1.0.0",
+      "versionCode": 1000000,
+      "debug": true
+    },
+    "mainMetadataReadOnlyMatches": true
+  },
+  "officialStop": {
+    "officialStop": {
+      "rc": 0,
+      "stdout": "Stop emulator M0_Phone_Land successfully",
+      "stderr": ""
+    },
+    "officialM0IsRunning": false,
+    "observedAfterStop": [
+      "true",
+      "true",
+      "false"
+    ],
+    "targets": {
+      "rc": 0,
+      "stdout": "[Empty]",
+      "stderr": ""
+    },
+    "forwardings": {
+      "rc": 0,
+      "stdout": "[Empty]",
+      "stderr": ""
+    },
+    "retainedMainSignedAssociation": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b",
+    "checkedAt": "2026-11-24T19:00:02.951+08:00"
+  }
+}

@@ -1,0 +1,20 @@
+2026-11-23 G-E4 evidence excerpt
+
+arm64-v8a host relink and signature validation
+baseline signed HAP (7819979 bytes): f87a3b432efe211209020f2d84d2d34e30754fada286a46df3500887afb7d180
+replacement signed HAP (7819770 bytes): f87e355580937266f64ae1d8666682a1eb5afd2e3555f343c6f1802261933857
+SDK verify-app, code signing, and permission signing succeeded for both packages.
+ZIP entries: 9. Changed: libs/arm64-v8a/libavformat.so.63.
+libavformat baseline / replacement: d901737c3c3175729ca239b8fec33594313856cc82a34291116727dc9a6588a1 / a3c28ad843ed032f6761e18b745c969f6644084edc553788964b74ec9487f5f1
+.pages.info SHA-256 in both packages: fa2a4a6ebb300f24057e8c1a8893fff2e985190bd1da0f7930dd603a7c20d417
+
+x86_64 API 26 SDK emulator library loading
+baseline signed HAP (6778475 bytes): cc8fef7a07c7ac6fe3ce8bdd86fe5f6b372ae3518e186e5b49b352aad9e32f3e
+replacement signed HAP (6778268 bytes): abe7c1753754593adf31e241b7c5f21c1b2fbfb2cc1ac53aa72b6e4f8e03f567
+SDK verify-app, code signing, and permission signing succeeded for both packages.
+ZIP entries: 14. Changed: libs/x86_64/libavformat.so.63.
+libavformat baseline / replacement: 8e91ebfd0cb172466c8b2917afffce78266852834a2b6866a2fbd7599e20203b / 9be02fe28c38913e119e71ba5271cf2ac87b90a79915d5d48d735df353088741
+.pages.info SHA-256 in both packages: 9e7f744832c7084c734355e00d2a3d98e2048086773a68ee3bb27ec0890074e6
+01:33:51.437 RelinkProbe relink-marker=base
+01:33:53.844 RelinkProbe relink-marker=rebuild
+Two SDK install/start cycles for the same test bundle. Replacement ran in a new process. Test bundle was uninstalled.

@@ -1,0 +1,5 @@
+11-23 18:15:07.561 11857 11857 I A00000/AvProbe: PLAYER state paused -> seeking seek target=11933 reason=verified
+11-23 18:15:07.563 11857 11857 I A00000/AvProbe: seek(11933, SEEK_CLOSEST) from=35064ms duration=48000ms reason=verified
+11-23 18:15:07.655 11857 11857 I A00000/AvProbe: timeUpdate position=11933ms duration=48000ms
+11-23 18:15:07.655 11857 11857 I A00000/AvProbe: PLAYER state seeking -> paused seek-done actual=11933ms
+11-23 18:15:07.657 11857 11857 I A00000/AvProbe: seekDone requested=11933ms actual=11933ms state=paused

@@ -1,0 +1,6 @@
+SDK verification passed, SHA256 f303a4c9309a998ecc4e5e6806e8dcbf5044e36160c8b3b81ebd70e7f8b38ea5
+Derived from the archived SDK verify-app result and exact frozen HAP digest.
+Reviewed the original build and signing receipts offline.
+79378b67a7ddcafe5868998db8f1e5fb9b44ced85d8dfb90680f0fd884625c92  .tmp/s12-pixelmap-main-20261123/sign-result.log
+78ff245a1f84c947486fa20ef0f799178d46e29b17f9519576e0e416422a7823  .tmp/s12-pixelmap-main-20261123/sdk-signing.log
+0aadd8b96e6d32329d28fde855177206a417e8c2ce2b7e1c3006e78d8e4ca1af  .tmp/s12-pixelmap-main-20261123/build-evidence.json

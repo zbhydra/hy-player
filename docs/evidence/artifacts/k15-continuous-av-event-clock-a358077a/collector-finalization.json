@@ -1,0 +1,6 @@
+{
+  "postRunError": "The offline reporting module was not yet on disk when the device collector finished.",
+  "deviceCaptureAndCleanupCompleted": true,
+  "resolvedWith": "run_v5.py record-review",
+  "repeatDeviceInteraction": false
+}

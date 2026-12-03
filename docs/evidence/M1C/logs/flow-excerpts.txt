@@ -1,0 +1,108 @@
+# M1C integration flow log excerpts (captured live via hdc shell hilog -x -T ...)
+
+NOTE: These are verbatim lines copied from live hilog output during the M1C run.
+The 10001 ring buffer rotated before the final bulk export, so the 10001 section is a
+curated excerpt of the lines observed live. The 5555 section is also preserved raw in
+docs/evidence/M1C/logs/hilog-5555.txt. No lines were rewritten or synthesized.
+
+## phone 10001 (API 24, pid 12318) - main cross-feature flow
+
+11-12 02:50:47.944 I A00000/PlaybackSession: heartbeat state=playing pos=70765ms dur=75000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=false task=running
+11-12 02:51:04.032 I A00000/AvProbe: PLAYER state ended -> seeking seek target=0 reason=user
+11-12 02:51:04.268 I A00000/BackgroundTask: continuous task started reason=state:seeking detail=正在后台播放音频
+11-12 02:51:04.523 I A00000/BackgroundTask: continuous task stopped reason=state:paused
+11-12 02:52:00.873 I A00000/PlayerPage: ACTION subtitle-dual=true
+11-12 02:52:04.579 I A00000/PlayerPage: SUB CUE primary="UTF-16LE 编码字幕：BOM 识别正常，可作为副字幕。" secondary="Secondary subtitle: VTT NOTE, STYLE and cue sett…"
+11-12 02:53:09.181 I A00000/PlayerPage: SUB CUE primary="主字幕：SRT 解析、换行与描边显示正常。" secondary="Secondary subtitle: VTT NOTE, STYLE and cue sett…"
+11-12 02:53:09.507 I A00000/AvProbe: timeUpdate position=1103ms duration=75000ms
+11-12 02:53:48.184 I A00000/AvProbe: PLAYER state playing -> paused
+11-12 02:54:16.706 I A00000/AvProbe: timeUpdate position=1065ms duration=75000ms
+11-12 02:54:17.995 I A00000/PlayerPage: SUB CUE primary="主字幕：SRT 解析、换行与描边显示正常。" secondary="Secondary subtitle: VTT NOTE, STYLE and cue sett…"
+11-12 02:56:18.450 I A00000/PlaybackSession: AVSession command received: play
+11-12 02:56:18.583 I A00000/BackgroundTask: continuous task started reason=state:playing detail=正在后台播放音频
+11-12 02:56:21.330 I A00000/EntryAbility: Ability onBackground
+11-12 02:56:21.330 I A00000/PlaybackSession: app background
+11-12 02:56:23.604 I A00000/PlaybackSession: heartbeat state=playing pos=9659ms dur=75000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 02:56:28.679 I A00000/PlaybackSession: heartbeat state=playing pos=14652ms dur=75000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 02:56:33.739 I A00000/PlaybackSession: heartbeat state=playing pos=19834ms dur=75000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 02:57:42.601 I A00000/PlaybackSession: AVSession command received: play
+11-12 02:57:43.027 I A00000/BackgroundTask: continuous task started reason=state:playing detail=正在后台播放音频
+11-12 02:58:25.180 I A00000/PlaybackSession: AVSession command received: pause
+11-12 02:58:25.308 I A00000/BackgroundTask: continuous task stopped reason=state:paused
+11-12 02:58:47.701 I A00000/PlaybackSession: AVSession command received: play
+11-12 02:58:47.888 I A00000/BackgroundTask: continuous task started reason=state:playing detail=正在后台播放音频
+11-12 02:58:50.143 I A00000/PlaybackSession: AVSession command received: seek:34675
+11-12 02:58:50.149 I A00000/AvProbe: seek(34675, SEEK_CLOSEST) from=45154ms duration=75000ms reason=user
+11-12 02:58:50.443 I A00000/AvProbe: seekDone requested=34675ms actual=34675ms state=playing
+11-12 02:58:51.916 I A00000/PlaybackSession: AVSession command received: fastForward:15000
+11-12 02:58:51.919 I A00000/AvProbe: seek(50963, SEEK_CLOSEST) from=36000ms duration=75000ms reason=user
+11-12 02:58:52.333 I A00000/AvProbe: seekDone requested=50963ms actual=50963ms state=playing
+11-12 02:58:54.241 I A00000/PlaybackSession: AVSession command received: rewind:15000
+11-12 02:58:54.244 I A00000/AvProbe: seek(37709, SEEK_CLOSEST) from=52766ms duration=75000ms reason=user
+11-12 02:58:54.575 I A00000/AvProbe: seekDone requested=37709ms actual=37733ms state=playing
+11-12 03:02:17.964 I A00000/PlayerPage: LIBRARY request items=2 index=1 title=示例视频（非 Picker） pathTail=rkf_sample_video_75s.mp4
+11-12 03:02:18.121 I A00000/PlayerController: open item id=mmwcbzfjs1rkf start=31003ms source=fd:38 off=0 len=1553304
+11-12 03:02:18.484 I A00000/AvProbe: seek(31003, SEEK_CLOSEST) from=0ms duration=75000ms reason=resume-position
+11-12 03:02:18.639 I A00000/AvProbe: seekDone requested=31003ms actual=31003ms state=prepared
+11-12 03:02:18.675 I A00000/AvProbe: startRenderFrame (first frame handed to display module)
+11-12 03:02:19.468 I A00000/AvProbe: timeUpdate position=32017ms duration=75000ms
+11-12 03:03:17.918 I A00000/PlayerPage: ORIENTATION applied=LANDSCAPE
+11-12 03:03:18.652 I A00000/PlayerPage: [a92ababbeb61470] WINDOW size=809x366 landscape
+11-12 03:03:18.702 I A00000/PlayerPage: [a92ababbeb61470] SURFACE changed len=13 rect=2832x1280
+11-12 03:04:50.686 I A00000/PlayerPage: ORIENTATION applied=PORTRAIT
+11-12 03:06:58.957 I A00000/PlayerPage: GESTURE vertical end brightness=85% volume=100% app-gain
+11-12 03:07:01.008 I A00000/PlayerPage: VOLUME gesture=100% app-gain
+11-12 03:12:25.930 I A00000/AvProbe: setPlaybackRate(2) call state=playing
+11-12 03:12:25.949 I A00000/PlayerPage: GESTURE long-press speed=2.0 previous=1
+11-12 03:12:26.950 I A00000/PlayerPage: GESTURE long-press end reason=release restore=1
+11-12 03:12:32.058 I A00000/PlayerPage: ACTION seek 24071ms reason=gesture-horizontal
+11-12 03:12:32.091 I A00000/PlayerPage: GESTURE seek end target=24071
+11-12 03:16:09.123 I A00000/PlayerPage: STATE error: show opaque error card
+11-12 03:16:09.133 I A00000/AvProbe: on(error) code=5411007 stage=prepare message=IO Resource Not Found: NET_ERR-server-IO error, IO resource not found
+
+## phone 5555 (API 26, pid 21662) - background playback raw log
+
+11-12 03:50:16.976 I A00000/EntryAbility: [a92ab1c6f8bdb6c, 5619d9, 17a5dea] Ability onBackground
+11-12 03:50:16.976 I A00000/PlaybackSession: [a92ab1c6f8bdb6c, 5619d9, 17a5dea] app background
+11-12 03:50:20.953 I A00000/PlaybackSession: heartbeat state=playing pos=5025ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 03:50:25.966 I A00000/PlaybackSession: heartbeat state=playing pos=10029ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 03:50:31.025 I A00000/PlaybackSession: heartbeat state=playing pos=15083ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 03:50:36.038 I A00000/PlaybackSession: heartbeat state=playing pos=20064ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 03:50:41.122 I A00000/PlaybackSession: heartbeat state=playing pos=25118ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 03:50:46.215 I A00000/PlaybackSession: heartbeat state=playing pos=30206ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 03:50:51.274 I A00000/PlaybackSession: heartbeat state=playing pos=35274ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 03:50:56.353 I A00000/PlaybackSession: heartbeat state=playing pos=40337ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 03:51:01.427 I A00000/PlaybackSession: heartbeat state=playing pos=45413ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 03:51:06.505 I A00000/PlaybackSession: heartbeat state=playing pos=50471ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 03:51:11.567 I A00000/PlaybackSession: heartbeat state=playing pos=55533ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 03:51:16.645 I A00000/PlaybackSession: heartbeat state=playing pos=60635ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 03:51:21.709 I A00000/PlaybackSession: heartbeat state=playing pos=65696ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 03:51:26.792 I A00000/PlaybackSession: heartbeat state=playing pos=70789ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 03:51:28.094 I A00000/BackgroundTask: continuous task stopped reason=state:ended
+
+## tablet 5557 (API 26, pid 23103) - dual subtitles + background
+
+11-12 03:24:17.664 I A00000/PlayerPage: SUB CUE primary="主字幕：SRT 解析、换行与描边显示正常。" secondary=""
+11-12 03:24:17.894 I A00000/PlayerPage: SUB CUE primary="主字幕：SRT 解析、换行与描边显示正常。" secondary="Secondary subtitle: VTT NOTE, STYLE and cue sett…"
+11-12 03:24:19.156 I A00000/PlayerPage: ACTION toggle-play state=playing
+11-12 03:29:13.695 I A00000/BackgroundTask: continuous task started reason=tracks detail=正在后台播放音频
+11-12 03:29:17.004 I A00000/PlaybackSession: AVSession command received: pause
+11-12 03:29:17.206 I A00000/BackgroundTask: continuous task stopped reason=state:paused
+11-12 03:29:19.678 I A00000/EntryAbility: Ability onBackground
+11-12 03:29:54.279 I A00000/PlaybackSession: AVSession command received: play
+11-12 03:29:54.387 I A00000/PlaybackSession: heartbeat state=playing pos=3634ms dur=75000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=stopped
+11-12 03:29:54.428 I A00000/BackgroundTask: continuous task started reason=state:playing detail=正在后台播放音频
+
+## foldable 5559 (API 26, pid 3287) - dual subtitles + background
+
+11-12 03:35:49.425 I A00000/PlayerPage: SUB CUE primary="主字幕：SRT 解析、换行与描边显示正常。" secondary="Secondary subtitle: VTT NOTE, STYLE and cue sett…"
+11-12 03:35:51.410 I A00000/PlayerPage: ACTION toggle-play state=playing
+11-12 03:40:09.664 I A00000/BackgroundTask: continuous task started reason=state:playing detail=正在后台播放音频
+11-12 03:40:12.210 I A00000/PlaybackSession: AVSession command received: pause
+11-12 03:40:12.380 I A00000/BackgroundTask: continuous task stopped reason=state:paused
+11-12 03:40:14.980 I A00000/EntryAbility: Ability onBackground
+11-12 03:41:01.566 I A00000/PlaybackSession: AVSession command received: play
+11-12 03:41:01.692 I A00000/PlaybackSession: heartbeat state=playing pos=5505ms dur=75000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=stopped
+11-12 03:41:01.693 I A00000/BackgroundTask: continuous task started reason=state:playing detail=正在后台播放音频
+11-12 03:44:19.915 I A00000/PlayerPage: [a92ab1c59312439, 2fb7c6f, 3abbe06] WINDOW size=782x346 landscape
+11-12 03:44:28.290 I A00000/PlayerPage: WINDOW size=773x707 landscape

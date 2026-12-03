@@ -1,0 +1,17 @@
+11-12 00:43:13.066  4638  4638 I A00000/PlayerPage: LIBRARY request items=1 index=0 title=示例视频（非 Picker） pathTail=ib8_sample_video_75s.mp4
+11-12 00:43:13.260  4638  4638 I A00000/PlayerController: open item id=mmwcc1in51ib8 start=55972ms source=fd:41 off=0 len=1553304
+11-12 00:43:13.289  4638  4638 I A00000/AvProbe: createAVPlayer ok state=idle surfaces=true
+11-12 00:43:13.290  4638  4638 I A00000/AvProbe: PLAYER state idle -> preparing open 示例视频（非 Picker）
+11-12 00:43:13.949  4638  4638 I A00000/AvProbe: seek(55972, SEEK_CLOSEST) from=0ms duration=75000ms reason=resume-position
+11-12 00:43:13.949  4638  4638 I A00000/HYMETRIC: HYMETRIC event=seek_request gen=1 target_ms=55972 reason=resume-position
+11-12 00:43:14.400  4638  4638 I A00000/AvProbe: timeUpdate position=55972ms duration=75000ms
+11-12 00:43:14.401  4638  4638 I A00000/AvProbe: PLAYER state preparing -> ready seek-done actual=55972ms
+11-12 00:43:14.484  4638  4638 I A00000/AvProbe: seekDone requested=55972ms actual=55972ms state=prepared
+11-12 00:43:14.484  4638  4638 I A00000/PlayerController: seekDone requested=55972ms
+11-12 00:43:14.499  4638  4638 I A00000/AvProbe: startRenderFrame (first frame handed to display module)
+11-12 00:43:14.531  4638  4638 I A00000/AvProbe: timeUpdate position=56166ms duration=75000ms
+11-12 00:43:14.536  4638  4638 I A00000/AvProbe: PLAYER state ready -> playing
+11-12 00:43:15.168  4638  4638 I A00000/AvProbe: timeUpdate position=57006ms duration=75000ms
+11-12 00:43:16.285  4638  4638 I A00000/AvProbe: timeUpdate position=58020ms duration=75000ms
+11-12 00:43:17.200  4638  4638 I A00000/AvProbe: timeUpdate position=59007ms duration=75000ms
+11-12 00:43:33.735  4638  4638 I A00000/AvProbe: PLAYER state playing -> ended

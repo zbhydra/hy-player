@@ -1,0 +1,23 @@
+{
+  "isolatedBundle": "com.dynoai.hyplayer.x04librarytest",
+  "isolatedPackageSha256": "e4da0616952bb9c3465be6f8e33f21f4977fa180957e7d2e2c7ea926d4752feb",
+  "coldReadback": true,
+  "introUndo": true,
+  "nextAudioProgress": false,
+  "errors": {
+    "exercise": "AssertionError: The drag did not yield one matching progress-slider SDK seek."
+  },
+  "testSeal": "f8edc9158d21c0d618c7ce3147e15f0e9172b36f532de7b1186d436f042363a1",
+  "actualPublishedRange": {
+    "introStartMs": 4520,
+    "introEndMs": 9167,
+    "outroStartMs": 19197,
+    "outroEndMs": 25000
+  },
+  "coldReplayPid": 6334,
+  "firstUndoSeekMs": 9200,
+  "restoredUndoPositionMs": 6474,
+  "remainedOnASeconds": 7.0029529999010265,
+  "originalDataHashesMatched": true,
+  "cloneRemoved": true
+}

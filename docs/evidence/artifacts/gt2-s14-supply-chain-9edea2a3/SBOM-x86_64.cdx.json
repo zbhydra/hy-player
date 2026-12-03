@@ -1,0 +1,453 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "bom-ref": "s14-hap",
+      "name": "com.hyplayer.s14assprobe",
+      "version": "1.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9edea2a3f94b7af98dadc2b8d94cd0419c9f479318a7e92f272cab18888d36d4"
+        }
+      ],
+      "description": "Standalone signed S-14 v2 debug probe",
+      "properties": [
+        {
+          "name": "hyplayer:abi",
+          "value": "x86_64"
+        },
+        {
+          "name": "hyplayer:scope",
+          "value": "standalone-debug-probe"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "libass",
+      "name": "libass",
+      "version": "0.17.5",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hyplayer:source-archive-sha256",
+          "value": "2dca25c0e0c837ddf00b52011b3f82cac1e4ddd3ad018227806b0c2288864acc"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/libass/libass/releases/download/0.17.5/libass-0.17.5.tar.xz"
+        }
+      ],
+      "components": [
+        {
+          "type": "file",
+          "bom-ref": "libs/x86_64/libass.so.9",
+          "name": "libass.so.9",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "5b83427e0cce734c1470711f008c1c6321302aec69ad4a3f2441b18cb2340cf7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "freetype",
+      "name": "FreeType",
+      "version": "2.13.3",
+      "licenses": [
+        {
+          "expression": "FTL AND LicenseRef-FreeType-BDF-PCF"
+        }
+      ],
+      "properties": [
+        {
+          "name": "hyplayer:source-archive-sha256",
+          "value": "bc5c898e4756d373e0d991bab053036c5eb2aa7c0d5c67e8662ddc6da40c4103"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://codeload.github.com/freetype/freetype/tar.gz/refs/tags/VER-2-13-3"
+        }
+      ],
+      "components": [
+        {
+          "type": "file",
+          "bom-ref": "libs/x86_64/libfreetype.so.6",
+          "name": "libfreetype.so.6",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "1774a74c851f6f29f5f689928428b6932e4464cbd40d7c845efcaaf615595b2a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "harfbuzz",
+      "name": "HarfBuzz",
+      "version": "10.4.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "HarfBuzz Old MIT and bundled Microsoft USE terms"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hyplayer:source-archive-sha256",
+          "value": "480b6d25014169300669aa1fc39fb356c142d5028324ea52b3a27648b9beaad8"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/harfbuzz/harfbuzz/releases/download/10.4.0/harfbuzz-10.4.0.tar.xz"
+        }
+      ],
+      "components": [
+        {
+          "type": "file",
+          "bom-ref": "libs/x86_64/libharfbuzz.so.0",
+          "name": "libharfbuzz.so.0",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "9c4e54a3c61a9ce12188f08403e2fb8434dd422519ba6bcdd9b37b205661dbdc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "fribidi",
+      "name": "FriBidi",
+      "version": "1.0.18",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-2.1-or-later"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hyplayer:source-archive-sha256",
+          "value": "1de5e8073d035388b71d0b2d452b1da1f8caeea8a7702997b401fe1b6250727f"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/fribidi/fribidi/releases/download/v1.0.18/fribidi-1.0.18.tar.xz"
+        }
+      ],
+      "components": [
+        {
+          "type": "file",
+          "bom-ref": "libs/x86_64/libfribidi.so.0",
+          "name": "libfribidi.so.0",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "e98b51f6a8304023bc18539f18637c0907db1a8c98f37bba0b9a6bede109ecf9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "dejavu",
+      "name": "DejaVu Sans",
+      "version": "2.37",
+      "licenses": [
+        {
+          "expression": "Bitstream-Vera AND LicenseRef-DejaVu-Arev"
+        }
+      ],
+      "properties": [
+        {
+          "name": "hyplayer:source-archive-sha256",
+          "value": "fa9ca4d13871dd122f61258a80d01751d603b4d3ee14095d65453b4e846e17d7"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.tar.bz2"
+        }
+      ],
+      "components": [
+        {
+          "type": "file",
+          "bom-ref": "resources/rawfile/DejaVuSans.ttf",
+          "name": "DejaVuSans.ttf",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "unicode:16.0.0",
+      "name": "Unicode Character Database tables",
+      "version": "16.0.0",
+      "description": "Generated tables compiled into the associated library",
+      "licenses": [
+        {
+          "license": {
+            "id": "Unicode-3.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "unicode:18.0.0",
+      "name": "Unicode Character Database tables",
+      "version": "18.0.0",
+      "description": "Generated tables compiled into the associated library",
+      "licenses": [
+        {
+          "license": {
+            "id": "Unicode-3.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "libs/x86_64/libsubtitleass.so",
+      "name": "libsubtitleass.so",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dea7d98e65e3231904b59c768dede3f9a7434d05fda57f73eab4ebbd7e611b51"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "ets/modules.abc",
+      "name": "modules.abc",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c0581e6deff17ceb405c589c913ba29c7a24ab1e62cce48d139dc4c4ecd5a8e5"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "resources/rawfile/moving.ass",
+      "name": "moving.ass",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "811450a192287455c0e607d3c99c2fa779df8dca80bec7aef17dc543efca2cec"
+        }
+      ]
+    },
+    {
+      "type": "platform",
+      "bom-ref": "sdk:arkts",
+      "name": "HarmonyOS system kits",
+      "description": "External AbilityKit, ArkTS, ImageKit and PerformanceAnalysisKit APIs"
+    },
+    {
+      "type": "library",
+      "bom-ref": "sdk:llvm-static",
+      "name": "OpenHarmony SDK LLVM C++ runtime",
+      "version": "15.0.4",
+      "description": "libc++ and unwind symbols in the NAPI wrapper. Verify exact archive member origins before release.",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 WITH LLVM-exception"
+        }
+      ],
+      "properties": [
+        {
+          "name": "hyplayer:native-sdk-version",
+          "value": "26.0.0.105"
+        },
+        {
+          "name": "hyplayer:linkage",
+          "value": "static"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "sdk:libace_napi.z.so",
+      "name": "libace_napi.z.so",
+      "description": "Operating system dependency. Device binary version undetermined.",
+      "properties": [
+        {
+          "name": "hyplayer:build-sdk-version",
+          "value": "26.0.0.105"
+        },
+        {
+          "name": "hyplayer:distribution",
+          "value": "external"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "sdk:libc.so",
+      "name": "libc.so",
+      "description": "Operating system dependency. Device binary version undetermined.",
+      "properties": [
+        {
+          "name": "hyplayer:build-sdk-version",
+          "value": "26.0.0.105"
+        },
+        {
+          "name": "hyplayer:distribution",
+          "value": "external"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "sdk:libdeviceinfo_ndk.z.so",
+      "name": "libdeviceinfo_ndk.z.so",
+      "description": "Operating system dependency. Device binary version undetermined.",
+      "properties": [
+        {
+          "name": "hyplayer:build-sdk-version",
+          "value": "26.0.0.105"
+        },
+        {
+          "name": "hyplayer:distribution",
+          "value": "external"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "libass",
+      "dependsOn": [
+        "libs/x86_64/libass.so.9"
+      ]
+    },
+    {
+      "ref": "freetype",
+      "dependsOn": [
+        "libs/x86_64/libfreetype.so.6"
+      ]
+    },
+    {
+      "ref": "harfbuzz",
+      "dependsOn": [
+        "libs/x86_64/libharfbuzz.so.0",
+        "unicode:16.0.0"
+      ]
+    },
+    {
+      "ref": "fribidi",
+      "dependsOn": [
+        "libs/x86_64/libfribidi.so.0",
+        "unicode:18.0.0"
+      ]
+    },
+    {
+      "ref": "dejavu",
+      "dependsOn": [
+        "resources/rawfile/DejaVuSans.ttf"
+      ]
+    },
+    {
+      "ref": "s14-hap",
+      "dependsOn": [
+        "libass",
+        "freetype",
+        "harfbuzz",
+        "fribidi",
+        "dejavu",
+        "libs/x86_64/libsubtitleass.so",
+        "ets/modules.abc",
+        "resources/rawfile/moving.ass"
+      ]
+    },
+    {
+      "ref": "ets/modules.abc",
+      "dependsOn": [
+        "libs/x86_64/libsubtitleass.so",
+        "dejavu",
+        "resources/rawfile/moving.ass",
+        "sdk:arkts"
+      ]
+    },
+    {
+      "ref": "libs/x86_64/libass.so.9",
+      "dependsOn": [
+        "libs/x86_64/libfreetype.so.6",
+        "libs/x86_64/libfribidi.so.0",
+        "libs/x86_64/libharfbuzz.so.0",
+        "sdk:libc.so"
+      ]
+    },
+    {
+      "ref": "libs/x86_64/libfreetype.so.6",
+      "dependsOn": [
+        "sdk:libc.so"
+      ]
+    },
+    {
+      "ref": "libs/x86_64/libfribidi.so.0",
+      "dependsOn": [
+        "sdk:libc.so"
+      ]
+    },
+    {
+      "ref": "libs/x86_64/libharfbuzz.so.0",
+      "dependsOn": [
+        "libs/x86_64/libfreetype.so.6",
+        "sdk:libc.so"
+      ]
+    },
+    {
+      "ref": "libs/x86_64/libsubtitleass.so",
+      "dependsOn": [
+        "sdk:libdeviceinfo_ndk.z.so",
+        "libs/x86_64/libass.so.9",
+        "libs/x86_64/libfreetype.so.6",
+        "libs/x86_64/libharfbuzz.so.0",
+        "libs/x86_64/libfribidi.so.0",
+        "sdk:libace_napi.z.so",
+        "sdk:libc.so",
+        "sdk:llvm-static"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "signedProbe": {
+    "path": ".tmp/k15-continuous-av-refill-sdk-20261125/k15-continuous-av-refill-signed.hap",
+    "bytes": 1605204,
+    "sha256": "8b87a5a748ba2dde1c236f4de34a79920fc238f8133233dba38236953b7b64d3"
+  },
+  "hostMainSignatureAnchor": {
+    "path": ".tmp/main-sample-import-commit-sdk-20261125/hyplayer-sample-import-commit-debug-signed.hap",
+    "bytes": 24765386,
+    "sha256": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340"
+  },
+  "sourceManifest": {
+    "path": ".tmp/k15-continuous-av-refill-sdk-20261125/APP-REFILL.sha256",
+    "bytes": 4369,
+    "sha256": "75aef3d7fc6f34a2d1c81b8e07561fd83c5bd618989c0bd73ce7a17c9d9c7ce2",
+    "sourceCount": 42
+  },
+  "originalManifestSets": {
+    "sdkBuild": {
+      "path": ".tmp/k15-continuous-av-refill-sdk-20261125/SHA256SUMS",
+      "bytes": 2154,
+      "sha256": "7e59c902521eef84570624292b0a4610bad89b5878d437e2ac8d662ef2fef328",
+      "membersRehashed": 25
+    },
+    "sdkIndependentReview": {
+      "path": ".tmp/k15-continuous-av-refill-sdk-audit-20261125/SHA256SUMS",
+      "bytes": 436,
+      "sha256": "97d6d0352e56ebbc5dd034346fa93185775ad4e478050d5ad27ed1b1d11d5c3e",
+      "membersRehashed": 5
+    },
+    "firstBoot": {
+      "path": ".tmp/k15-continuous-av-refill-device-20261125/device-artifacts.sha256",
+      "bytes": 1743,
+      "sha256": "32df305f2a437a7bde2ab11657e05fd6e4cf977c99cae49b637974fcb0692dda",
+      "membersRehashed": 20
+    },
+    "secondBoot": {
+      "path": ".tmp/k15-continuous-av-refill-device-retry-20261125/device-artifacts.sha256",
+      "bytes": 2293,
+      "sha256": "eb06e32500c6c5e0c591143ae8e835cd48670a114ed8737dab9792efd33b00a9",
+      "membersRehashed": 26
+    },
+    "deviceIndependentReview": {
+      "path": ".tmp/k15-continuous-av-refill-device-audit-20261125/SHA256SUMS",
+      "bytes": 161,
+      "sha256": "2624c76b713472ec4761872f17a0bcb4d8959c7939684cb40cdc6fbc8b99cfb4",
+      "membersRehashed": 2
+    }
+  },
+  "firstBoot": {
+    "launchCode": 10106102,
+    "probePid": null,
+    "cleanupVerified": true
+  },
+  "secondBoot": {
+    "probePid": 3122,
+    "logLines": 39,
+    "uiStarts": 2,
+    "userStopClicked": false,
+    "clockArithmeticNs": {
+      "run1": {
+        "submitted": 1,
+        "confirmed": 0,
+        "waitDeadlineMinusReadEndNs": 75001176,
+        "publishMinusReadEndNs": 75480268,
+        "publishMinusDeadlineNs": 479092,
+        "rawTimestampMinusReadEndNs": -4136366,
+        "lastRawState": "published_after_wait",
+        "rawQueryNs": 682116,
+        "maximumTimestampQueryNs": 6502364,
+        "firstSilenceFrame": null,
+        "interiorSilenceFrames": 0
+      },
+      "run2": {
+        "submitted": 2,
+        "confirmed": 1,
+        "waitDeadlineMinusReadEndNs": 75000880,
+        "publishMinusReadEndNs": 73618279,
+        "publishMinusDeadlineNs": -1382601,
+        "rawTimestampMinusReadEndNs": 58224956,
+        "lastRawState": "media_unmapped",
+        "rawQueryNs": 756284,
+        "maximumTimestampQueryNs": 4487977,
+        "firstSilenceFrame": 6144,
+        "interiorSilenceFrames": 2772,
+        "verifiedFrame": {
+          "marker": 0,
+          "pts_us": 0,
+          "width": 320,
+          "height": 180,
+          "lag_lower_us": 12667,
+          "lag_upper_us": 32667
+        }
+      }
+    },
+    "cleanupVerified": true
+  },
+  "terminalControlCrops": [
+    {
+      "path": ".tmp/k15-continuous-av-refill-device-retry-20261125/natural-status/surface.png",
+      "bytes": 41539,
+      "sha256": "edb8d1e4722b295e305e31dc48ee02734996f18a2034342322585cb12cd7e115"
+    },
+    {
+      "path": ".tmp/k15-continuous-av-refill-device-retry-20261125/stop-status/surface.png",
+      "bytes": 41539,
+      "sha256": "edb8d1e4722b295e305e31dc48ee02734996f18a2034342322585cb12cd7e115"
+    }
+  ],
+  "copiedFrom": {
+    "APP-REFILL.sha256": {
+      "path": ".tmp/k15-continuous-av-refill-sdk-20261125/APP-REFILL.sha256",
+      "bytes": 4369,
+      "sha256": "75aef3d7fc6f34a2d1c81b8e07561fd83c5bd618989c0bd73ce7a17c9d9c7ce2"
+    },
+    "package-proof.json": {
+      "path": ".tmp/k15-continuous-av-refill-sdk-20261125/package-proof.json",
+      "bytes": 1061,
+      "sha256": "da5a775c9b874a38f75f18d734f855546fea929775d2985e1b9c9d9ab7842d14"
+    },
+    "sdk-artifacts.sha256": {
+      "path": ".tmp/k15-continuous-av-refill-sdk-20261125/SHA256SUMS",
+      "bytes": 2154,
+      "sha256": "7e59c902521eef84570624292b0a4610bad89b5878d437e2ac8d662ef2fef328"
+    },
+    "sdk-review.sha256": {
+      "path": ".tmp/k15-continuous-av-refill-sdk-audit-20261125/SHA256SUMS",
+      "bytes": 436,
+      "sha256": "97d6d0352e56ebbc5dd034346fa93185775ad4e478050d5ad27ed1b1d11d5c3e"
+    },
+    "sdk-archive-review.json": {
+      "path": ".tmp/k15-continuous-av-refill-sdk-audit-20261125/archive-review.json",
+      "bytes": 1063,
+      "sha256": "d05b8bf34fdc20dd54a8469d486093d03cdeac54c4d20c6f2b00e9340fd74805"
+    },
+    "official-signature-review.json": {
+      "path": ".tmp/k15-continuous-av-refill-sdk-audit-20261125/official-signature-review.json",
+      "bytes": 1888,
+      "sha256": "273c080436571a745f3f0d6ca18bc1449f06f4e50aefbbe2dfce1bc073ab046e"
+    },
+    "initial-launch.log": {
+      "path": ".tmp/k15-continuous-av-refill-device-20261125/probe-launch.log",
+      "bytes": 374,
+      "sha256": "eeeb3726a8e17d1ebaf153565142147b39abe0d395bc4e846b2711d94206741c"
+    },
+    "initial-device.sha256": {
+      "path": ".tmp/k15-continuous-av-refill-device-20261125/device-artifacts.sha256",
+      "bytes": 1743,
+      "sha256": "32df305f2a437a7bde2ab11657e05fd6e4cf977c99cae49b637974fcb0692dda"
+    },
+    "initial-stop-and-hdc.json": {
+      "path": ".tmp/k15-continuous-av-refill-device-20261125/stop-and-hdc.json",
+      "bytes": 557,
+      "sha256": "4103050f946fdbe033fcfe92ba9b8f58d913fd45621b7e12b123724ef4d7c480"
+    },
+    "retry-device.sha256": {
+      "path": ".tmp/k15-continuous-av-refill-device-retry-20261125/device-artifacts.sha256",
+      "bytes": 2293,
+      "sha256": "eb06e32500c6c5e0c591143ae8e835cd48670a114ed8737dab9792efd33b00a9"
+    },
+    "raw-hilog.log": {
+      "path": ".tmp/k15-continuous-av-refill-device-retry-20261125/raw-hilog.log",
+      "bytes": 6188,
+      "sha256": "bbc62e795618951535223e5e469fafea7a548ba7fbd3983722b898e6cecc63f5"
+    },
+    "natural-start-click.json": {
+      "path": ".tmp/k15-continuous-av-refill-device-retry-20261125/natural-start-click.json",
+      "bytes": 169,
+      "sha256": "d030f1df693e6d5137a203e06aba5d7359a6f6e2812a253b2c9f89ca09b1665f"
+    },
+    "second-start-for-stop-click.json": {
+      "path": ".tmp/k15-continuous-av-refill-device-retry-20261125/second-start-for-stop-click.json",
+      "bytes": 169,
+      "sha256": "9b685293c3fadf12170c7cc1e099c05239b93d5b20ee098f74c467510fb06cb5"
+    },
+    "cleanup-before-stop.json": {
+      "path": ".tmp/k15-continuous-av-refill-device-retry-20261125/cleanup-before-stop.json",
+      "bytes": 392,
+      "sha256": "776384d35acf923dbe2ca5e31853443fe85eb2c8b9717ee4912769c696d50494"
+    },
+    "main-readonly-after.json": {
+      "path": ".tmp/k15-continuous-av-refill-device-retry-20261125/main-readonly-after.json",
+      "bytes": 412,
+      "sha256": "f013e403ccbc5e48cb645d1fafb72f37c2c9bc1a520c5de2778f53823c49f58f"
+    },
+    "stop-and-hdc.json": {
+      "path": ".tmp/k15-continuous-av-refill-device-retry-20261125/stop-and-hdc.json",
+      "bytes": 544,
+      "sha256": "841ca5603c25f3f4213311fa388c703620995c53abead197a10590cd76751450"
+    },
+    "device-review.sha256": {
+      "path": ".tmp/k15-continuous-av-refill-device-audit-20261125/SHA256SUMS",
+      "bytes": 161,
+      "sha256": "2624c76b713472ec4761872f17a0bcb4d8959c7939684cb40cdc6fbc8b99cfb4"
+    },
+    "independent-device-review.json": {
+      "path": ".tmp/k15-continuous-av-refill-device-audit-20261125/review.json",
+      "bytes": 8597,
+      "sha256": "e7f1f52fa18400f7fc51522253db6c5b49dba87b31376cfecde7c637f6afa012"
+    }
+  }
+}

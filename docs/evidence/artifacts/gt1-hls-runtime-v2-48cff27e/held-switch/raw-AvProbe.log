@@ -1,0 +1,66 @@
+11-24 16:04:34.177  3623  3623 I A00000/AvProbe: recreate AVPlayer for new source
+11-24 16:04:34.177  3623  3623 I A00000/AvProbe: RENDER clear reason=abandoned-seek
+11-24 16:04:34.310  3623  3623 I A00000/AvProbe: createAVPlayer ok state=idle surfaces=true
+11-24 16:04:34.310  3623  3623 I A00000/AvProbe: SURFACE apply deferred: state=idle epoch=3 lease=runtime-probe
+11-24 16:04:34.336  3623  3623 I A00000/AvProbe: PLAYER state idle -> preparing open hls
+11-24 16:04:34.337  3623  3623 I A00000/AvProbe: open source kind=hls
+11-24 16:04:34.339  3623  3623 I A00000/AvProbe: setMediaSource kind=hls
+11-24 16:04:34.341  3623  3623 I A00000/AvProbe: setMediaSource resolved state=idle
+11-24 16:04:34.365  3623  3623 I A00000/AvProbe: stateChange initialized reason=USER
+11-24 16:04:34.366  3623  3623 I A00000/AvProbe: audioRendererInfo usage=MOVIE rendererFlags=0
+11-24 16:04:34.366  3623  3623 I A00000/AvProbe: surfaceId bound state=initialized epoch=3 lease=runtime-probe
+11-24 16:04:34.366  3623  3623 I A00000/AvProbe: prepare() call
+11-24 16:04:36.341  3623  3623 I A00000/AvProbe: PLAYER state preparing -> idle source-transition
+11-24 16:04:36.343  3623  3623 I A00000/AvProbe: recreate AVPlayer for new source
+11-24 16:04:36.343  3623  3623 I A00000/AvProbe: RENDER clear reason=abandoned-seek
+11-24 16:04:36.395  3623  3623 I A00000/AvProbe: createAVPlayer ok state=idle surfaces=true
+11-24 16:04:36.395  3623  3623 I A00000/AvProbe: SURFACE apply deferred: state=idle epoch=3 lease=runtime-probe
+11-24 16:04:36.404  3623  3623 I A00000/AvProbe: PLAYER state idle -> preparing open hls
+11-24 16:04:36.404  3623  3623 I A00000/AvProbe: open source kind=hls
+11-24 16:04:36.404  3623  3623 I A00000/AvProbe: setMediaSource kind=hls
+11-24 16:04:36.410  3623  3623 I A00000/AvProbe: setMediaSource resolved state=idle
+11-24 16:04:36.439  3623  3623 I A00000/AvProbe: stateChange initialized reason=USER
+11-24 16:04:36.439  3623  3623 I A00000/AvProbe: audioRendererInfo usage=MOVIE rendererFlags=0
+11-24 16:04:36.440  3623  3623 I A00000/AvProbe: surfaceId bound state=initialized epoch=3 lease=runtime-probe
+11-24 16:04:36.440  3623  3623 I A00000/AvProbe: prepare() call
+11-24 16:04:38.448  3623  3623 I A00000/AvProbe: prepare() promise resolved state=initialized
+11-24 16:04:51.574  3623  3623 I A00000/AvProbe: bufferingUpdate START value=0
+11-24 16:04:52.319  3623  3623 I A00000/AvProbe: bufferingUpdate START value=1
+11-24 16:04:52.333  3623  3623 I A00000/AvProbe: bufferingUpdate END value=1
+11-24 16:04:52.333  3623  3623 I A00000/AvProbe: bufferingUpdate START value=1
+11-24 16:04:52.333  3623  3623 I A00000/AvProbe: bufferingUpdate END value=1
+11-24 16:04:52.333  3623  3623 I A00000/AvProbe: bufferingUpdate START value=1
+11-24 16:04:52.333  3623  3623 I A00000/AvProbe: bufferingUpdate END value=1
+11-24 16:04:52.333  3623  3623 I A00000/AvProbe: bufferingUpdate START value=1
+11-24 16:04:52.333  3623  3623 I A00000/AvProbe: bufferingUpdate END value=1
+11-24 16:04:52.333  3623  3623 I A00000/AvProbe: bufferingUpdate START value=1
+11-24 16:04:52.334  3623  3623 I A00000/AvProbe: bufferingUpdate END value=1
+11-24 16:04:53.041  3623  3623 I A00000/AvProbe: bufferingUpdate END value=0
+11-24 16:04:53.041  3623  3623 I A00000/AvProbe: videoSizeChange 320x180
+11-24 16:04:53.042  3623  3623 I A00000/AvProbe: timeUpdate position=0ms duration=8000ms
+11-24 16:04:53.042  3623  3623 I A00000/AvProbe: stateChange prepared reason=USER
+11-24 16:04:53.042  3623  3623 I A00000/AvProbe: prepared duration=8000ms video=320x180
+11-24 16:04:53.043  3623  3623 I A00000/AvProbe: audioInterruptMode SHARE_MODE
+11-24 16:04:53.043  3623  3623 I A00000/AvProbe: videoScaleType=2
+11-24 16:04:53.043  3623  3623 I A00000/AvProbe: setPlaybackRate(1.0) reset for new source
+11-24 16:04:53.044  3623  3623 I A00000/AvProbe: PLAYER state preparing -> ready
+11-24 16:04:53.047  3623  3623 I A00000/AvProbe: play() call state=prepared reason=user
+11-24 16:04:53.048  3623  3623 I A00000/AvProbe: playbackRateDone rate=1
+11-24 16:04:53.055  3623  3623 I A00000/AvProbe: startRenderFrame (first frame handed to display module)
+11-24 16:04:53.489  3623  3623 I A00000/AvProbe: stateChange playing reason=USER
+11-24 16:04:53.489  3623  3623 I A00000/AvProbe: PLAYER state ready -> playing
+11-24 16:04:53.569  3623  3623 I A00000/AvProbe: play() promise resolved state=playing
+11-24 16:04:53.766  3623  3623 I A00000/AvProbe: getTrackDescription count=2
+11-24 16:04:54.481  3623  3623 I A00000/AvProbe: timeUpdate position=1050ms duration=8000ms
+11-24 16:04:55.506  3623  3623 I A00000/AvProbe: timeUpdate position=2000ms duration=8000ms
+11-24 16:04:56.061  3623  3623 I A00000/AvProbe: bufferingUpdate CACHED_DURATION value=5125
+11-24 16:04:56.575  3623  3623 I A00000/AvProbe: timeUpdate position=3100ms duration=8000ms
+11-24 16:04:57.526  3623  3623 I A00000/AvProbe: timeUpdate position=4012ms duration=8000ms
+11-24 16:04:58.040  3623  3623 I A00000/AvProbe: bufferingUpdate PERCENT value=62
+11-24 16:04:58.566  3623  3623 I A00000/AvProbe: timeUpdate position=5108ms duration=8000ms
+11-24 16:04:58.825  3623  3623 I A00000/AvProbe: PLAYER state playing -> releasing release-requested
+11-24 16:04:58.825  3623  3623 I A00000/AvProbe: release() requested; queued behind in-flight operations
+11-24 16:04:58.826  3623  3623 I A00000/AvProbe: release() call
+11-24 16:04:58.826  3623  3623 I A00000/AvProbe: RENDER clear reason=release
+11-24 16:04:59.371  3623  3623 I A00000/AvProbe: release() resolved attempt=0
+11-24 16:04:59.371  3623  3623 I A00000/AvProbe: PLAYER state releasing -> released release

@@ -1,0 +1,168 @@
+{
+  "review": "integrated device evidence independently approved in the recorded scope",
+  "originalBuildArchive": {
+    "entriesChecked": 78,
+    "sha256": "101c6ed1021850f5b80e5f44a7b08d4e4fca4d991d0e19445698aa5ad5032f60"
+  },
+  "originalDeviceArchive": {
+    "entriesChecked": 38,
+    "sha256": "93d17d984601cc758f0488cb1684cebd168fcd475e2786a36fdeec280591f62c",
+    "summarySha256": "95965f403af26712026e194207d96cc710e577e7deff634f10c204958bc07d00"
+  },
+  "originalFreeTypeArchive": {
+    "entriesChecked": 29,
+    "sha256": "ef2a06e532fa5c1a530d49ed30e3ad9cb98b879c37959c4b4d0f3802ea66ba12",
+    "distroComparisonSha256": "54027b0ad805c90a391493ad40afc32df99b269d6bbb8ec1b94585faa88262a7"
+  },
+  "frozenPackagesAndInputs": {
+    "signedProbe": ".tmp/s14-ass-bitmap-app-v3-20261124/s14-ass-probe-signed.hap",
+    "unsignedProbe": ".tmp/s14-ass-bitmap-app-v3-20261124/s14-ass-probe-unsigned.hap",
+    "previousSignedProbe": ".tmp/s14-ass-bitmap-app-v2-20261123/s14-ass-probe-signed.hap",
+    "retainedMainHostPackage": ".tmp/s12-pixelmap-main-20261123/s12-pixelmap-main-debug-signed.hap",
+    "sdkNativeBuildInputs": ".tmp/s14-ass-bitmap-app-v3-20261124/app/entry/.cxx",
+    "patchedELFAndToolchainReceipts": ".tmp/gt2-freetype-pinned-fixes-20261124",
+    "originalFreeTypeInputs": {
+      ".tmp/s14-libass-20261123/downloads/freetype-VER-2-13-3.tar.gz": "bc5c898e4756d373e0d991bab053036c5eb2aa7c0d5c67e8662ddc6da40c4103",
+      ".tmp/s14-libass-20261123/downloads/meson-1.7.2-py3-none-any.whl": "82c6818dc81743c96de3a458f06175776ebfde4081195ea31ea6971838f25e38",
+      ".tmp/s14-libass-20261123/build-probe.py": "34169d7442a6f535ed7b747237410365255c55ea5cf1e5f7ec15e35dfd426b02",
+      ".tmp/gt2-freetype-pinned-fixes-20261124/patches/CVE-2026-23865-fc85a255.patch": "338e582061fb5cd62cc6e9227df2be0461d9e9fef4eb10f859032ae543d88ca8",
+      ".tmp/gt2-freetype-pinned-fixes-20261124/patches/CVE-2026-23865-follow-up-31db10d9.patch": "cb70d60d701a120ae0353684c4491e7dba824d6abb122980d8e1825e8e98000e",
+      ".tmp/gt2-freetype-pinned-fixes-20261124/patches/CVE-2026-95512-f3ca71c9.patch": "ae619a0bec3e80bc279b50e8b56d580942d9446b8636a6b01342c3b108aee134"
+    }
+  },
+  "payload": {
+    "commonSignedMembers": 31,
+    "identicalToV2Unsigned": 27,
+    "changedFromV2": [
+      "libs/arm64-v8a/libfreetype.so.6",
+      "libs/arm64-v8a/libsubtitleass.so",
+      "libs/x86_64/libfreetype.so.6",
+      "libs/x86_64/libsubtitleass.so"
+    ],
+    "signatureExtra": ".pages.info",
+    "bridgeComparisonReceiptSha256": "f6e4ea8d6c18dcc9f94493fe2275168c3df2130d83865eb9e0c134564078e737"
+  },
+  "abis": {
+    "arm64-v8a": {
+      "nativeReceiptSha256": "14f3a052f5fa14edd1ab549120efa3c81b9fb28cf5150ffbd7d2273c7c197c80",
+      "packagedFreeTypeSha256": "f6f078dafe39f4e0832eb44b424a51d03790a7b7d32f4f90ddc84a0b6e92a88f",
+      "freeTypeDynamicExports": 221,
+      "libassAnchorsLinked": 50,
+      "verifiedElf": {
+        "class": "ELF64",
+        "type": "DYN",
+        "machine": "AArch64",
+        "soname": [
+          "libfreetype.so.6"
+        ],
+        "needed": [
+          "libc.so"
+        ],
+        "runpath": [],
+        "loadAlignments": [
+          16384,
+          16384,
+          16384,
+          16384
+        ],
+        "relro": true,
+        "bindNow": true,
+        "nonExecutableStack": true
+      },
+      "bridgeCompilerMetadata": {
+        "beforeSha256": "9bf28dc791de2e154d72bbe5a45a5aa05e88f7bd57976a4ccc929c5cb7bddcb6",
+        "afterSha256": "5f681afc24488d7b3111f722d1f32b512e17a92128fb00dbc54cf05d93af83e7",
+        "changedElfSections": [
+          ".note.gnu.build-id",
+          ".debug_line",
+          ".debug_line_str",
+          ".debug_str_offsets",
+          ".debug_str",
+          ".symtab"
+        ],
+        "programHeadersEqual": true,
+        "allocatedSectionsEqualExceptBuildId": true,
+        "comparisonWithoutDebugAndBuildIdSha256": "e8037622c6c3233c47856777f2833159186cae9e99e0d9da0b07a924251b4bd2"
+      }
+    },
+    "x86_64": {
+      "nativeReceiptSha256": "e6b3fb693d8e34317d38dc5b187315dbc2b1e936954ff4170d2435ec197dfcdb",
+      "packagedFreeTypeSha256": "9848633b12aeca8d2a7ef0c4528a9eaf6bdf5617a75a8c46a4bd14a64e9be3f7",
+      "freeTypeDynamicExports": 221,
+      "libassAnchorsLinked": 50,
+      "verifiedElf": {
+        "class": "ELF64",
+        "type": "DYN",
+        "machine": "Advanced Micro Devices X86-64",
+        "soname": [
+          "libfreetype.so.6"
+        ],
+        "needed": [
+          "libc.so"
+        ],
+        "runpath": [],
+        "loadAlignments": [
+          16384,
+          16384,
+          16384,
+          16384
+        ],
+        "relro": true,
+        "bindNow": true,
+        "nonExecutableStack": true
+      },
+      "bridgeCompilerMetadata": {
+        "beforeSha256": "dea7d98e65e3231904b59c768dede3f9a7434d05fda57f73eab4ebbd7e611b51",
+        "afterSha256": "dcc2a4db68719562aed167c54e5a8a5c8e0eb548a2ab69a46f462e0916cd2c02",
+        "changedElfSections": [
+          ".note.gnu.build-id",
+          ".debug_line",
+          ".debug_line_str",
+          ".debug_str_offsets",
+          ".debug_str"
+        ],
+        "programHeadersEqual": true,
+        "allocatedSectionsEqualExceptBuildId": true,
+        "comparisonWithoutDebugAndBuildIdSha256": "1e7fd5912e3f22a7e77e8951b68154fd40b4f4e1913bb0d1a12324bce90e0553"
+      }
+    }
+  },
+  "matchingCanvasFiles": [
+    {
+      "id": "suite-600",
+      "actualButton": null,
+      "sha256": "5e7c2eb6ec969fb46ca3faeee53e1db60d3d2c9c8c1f46dabc1af4689cd3f804",
+      "stableExistingCrop": "../s14-app-pixelmap-9edea2a3/canvas-600.png"
+    },
+    {
+      "id": "tap-1150",
+      "actualButton": "1150 ms",
+      "sha256": "885ebf5048fab9e4fe8e4b39c96c728c9bd83ba418c128949ca0477f7a3f75cb",
+      "stableExistingCrop": "../s14-app-pixelmap-9edea2a3/canvas-1150.png"
+    },
+    {
+      "id": "back-to-600",
+      "actualButton": "600 ms",
+      "sha256": "5e7c2eb6ec969fb46ca3faeee53e1db60d3d2c9c8c1f46dabc1af4689cd3f804",
+      "stableExistingCrop": "../s14-app-pixelmap-9edea2a3/canvas-600.png"
+    },
+    {
+      "id": "tap-gap",
+      "actualButton": "Gap",
+      "sha256": "bc6ae380e31604c3ae651386215acafa19a2b8060c9956cf5547f62d11215287",
+      "stableExistingCrop": "../s14-app-pixelmap-9edea2a3/canvas-clear.png"
+    },
+    {
+      "id": "tap-resize",
+      "actualButton": "Resize",
+      "sha256": "276ccddaabf3b82fda8b2708d3bccd489d8dec8112d63f2f08d11aaaffe435de",
+      "stableExistingCrop": "../s14-app-pixelmap-9edea2a3/canvas-resized.png"
+    },
+    {
+      "id": "tap-stop",
+      "actualButton": "Stop",
+      "sha256": "bc6ae380e31604c3ae651386215acafa19a2b8060c9956cf5547f62d11215287",
+      "stableExistingCrop": "../s14-app-pixelmap-9edea2a3/canvas-clear.png"
+    }
+  ]
+}

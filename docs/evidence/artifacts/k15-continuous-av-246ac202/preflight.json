@@ -1,0 +1,14 @@
+{
+  "signedHapSha256": "246ac20263dbd16be6a80167d424fcfc1ff61696cf28fc9748b4cfbca42cfeed",
+  "fixtureSha256": "b2f90b819767a6e47cbf784aede47796c97e841085dd87af2393cafacdcab6b0",
+  "fixtureBytes": 74990,
+  "sourceManifestSha256": "08a7e05430b227ff64785925bb8f103c938a6f415ba36a6a2e79bb657e4151bb",
+  "sourceFiles": 42,
+  "sourceMembersRehashed": true,
+  "nativeLibraries": {
+    "libs/x86_64/libs04probe.so": "2e0cb335bf46639729eefd0b4976b8fb2f77be628326a64e7b7ddbd6d8cec802",
+    "libs/arm64-v8a/libs04probe.so": "12868d111eef54b409696fbd478f756baf8e9a820cf773c983ce3c4bbd790b0c"
+  },
+  "previousAuthorizedProbe": "9a2b4f3edd1f2c32ccaff9765560ca9a4a2deaaf507b93363c1ce0d5292c7ed2",
+  "mainAssociation": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340"
+}

@@ -1,0 +1,9 @@
+{
+  "previousPid": 6411,
+  "forceStopReceipt": "force stop process successfully.",
+  "pidAbsentBeforeNormalLaunch": true,
+  "normalLaunchHostAt": "2026-11-24T14:13:54.041+08:00",
+  "launchReceipt": "start ability successfully.",
+  "newPid": 11797,
+  "signedHapSha256": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b"
+}

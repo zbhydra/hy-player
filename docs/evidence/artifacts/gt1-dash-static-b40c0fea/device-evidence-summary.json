@@ -1,0 +1,211 @@
+{
+  "result": "local-two-cases-verified",
+  "deviceReadiness": {
+    "api": 26,
+    "abi": "x86_64",
+    "ownedHostPid": 3928,
+    "probeInitiallyAbsent": true,
+    "layoutInitiallyAbsent": "/data/local/tmp/gt1-dash-static-b40c0fea-ui.json",
+    "surfaceInitiallyAbsent": "/data/local/tmp/gt1-dash-static-b40c0fea-surface.png",
+    "signedHapInputSha256": "b40c0feacf820622d8b681605cb74bb6f2bcaa1a8f7d755f181eba13c730398b",
+    "mainMetadataReadOnly": {
+      "bundleName": "com.hy.player",
+      "versionName": "1.0.0",
+      "versionCode": 1000000,
+      "debug": true
+    },
+    "mainSignedAssociation": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b",
+    "audioIndependentlyCleaned": true
+  },
+  "pid": 8113,
+  "rawLogSha256": "6534778708d9035e0b05e062be81a0815e8c436d4990b9a81bd6695b15c1264b",
+  "natural": {
+    "button": {
+      "label": "Play rewritten DASH",
+      "point": [
+        328,
+        1041
+      ],
+      "ack": "No Error",
+      "hostAt": "2026-11-24T17:29:38.346+08:00",
+      "hostDurationMs": 335
+    },
+    "plan": "11-24 17:29:38.810  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=7 event=planReady mpdBytes=1079 root=https://127.0.0.1:1/gt1-dash-vod/145055c4a4b843bc9942ea4173c0a439/manifest.mpd",
+    "delivered": [
+      {
+        "id": 1,
+        "resource": "manifest.mpd",
+        "actualSyntheticUri": "https://127.0.0.1:1/gt1-dash-vod/145055c4a4b843bc9942ea4173c0a439/manifest.mpd",
+        "originalBytes": 1075,
+        "accepted": 1079,
+        "readOffset": 0,
+        "readLength": -1,
+        "nativeFinish": "11-24 17:29:38.997  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=195 event=nativeFinish id=1 status=0 bytes=1079",
+        "nativeSdkClose": "11-24 17:29:43.389  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=4587 event=nativeClose id=1 retired=true known=true reads=1 accepted=1079 finish=0"
+      },
+      {
+        "id": 2,
+        "resource": "r-init-0.m4s",
+        "actualSyntheticUri": "https://127.0.0.1:1/gt1-dash-vod/145055c4a4b843bc9942ea4173c0a439/r-init-0.m4s",
+        "originalBytes": 806,
+        "accepted": 806,
+        "readOffset": 0,
+        "readLength": -1,
+        "nativeFinish": "11-24 17:29:39.081  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=279 event=nativeFinish id=2 status=0 bytes=806",
+        "nativeSdkClose": "11-24 17:29:39.082  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=279 event=nativeClose id=2 retired=false known=true reads=1 accepted=806 finish=0"
+      },
+      {
+        "id": 3,
+        "resource": "r-segment-0-01.m4s",
+        "actualSyntheticUri": "https://127.0.0.1:1/gt1-dash-vod/145055c4a4b843bc9942ea4173c0a439/r-segment-0-01.m4s",
+        "originalBytes": 24534,
+        "accepted": 24534,
+        "readOffset": 0,
+        "readLength": -1,
+        "nativeFinish": "11-24 17:29:39.097  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=294 event=nativeFinish id=3 status=0 bytes=24534",
+        "nativeSdkClose": "11-24 17:29:39.097  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=294 event=nativeClose id=3 retired=false known=true reads=1 accepted=24534 finish=0"
+      },
+      {
+        "id": 4,
+        "resource": "r-segment-0-02.m4s",
+        "actualSyntheticUri": "https://127.0.0.1:1/gt1-dash-vod/145055c4a4b843bc9942ea4173c0a439/r-segment-0-02.m4s",
+        "originalBytes": 25451,
+        "accepted": 25451,
+        "readOffset": 0,
+        "readLength": -1,
+        "nativeFinish": "11-24 17:29:39.117  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=314 event=nativeFinish id=4 status=0 bytes=25451",
+        "nativeSdkClose": "11-24 17:29:39.117  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=314 event=nativeClose id=4 retired=false known=true reads=1 accepted=25451 finish=0"
+      },
+      {
+        "id": 5,
+        "resource": "r-segment-0-03.m4s",
+        "actualSyntheticUri": "https://127.0.0.1:1/gt1-dash-vod/145055c4a4b843bc9942ea4173c0a439/r-segment-0-03.m4s",
+        "originalBytes": 28899,
+        "accepted": 28899,
+        "readOffset": 0,
+        "readLength": -1,
+        "nativeFinish": "11-24 17:29:39.133  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=331 event=nativeFinish id=5 status=0 bytes=28899",
+        "nativeSdkClose": "11-24 17:29:39.134  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=332 event=nativeClose id=5 retired=false known=true reads=1 accepted=28899 finish=0"
+      },
+      {
+        "id": 6,
+        "resource": "r-segment-0-04.m4s",
+        "actualSyntheticUri": "https://127.0.0.1:1/gt1-dash-vod/145055c4a4b843bc9942ea4173c0a439/r-segment-0-04.m4s",
+        "originalBytes": 30183,
+        "accepted": 30183,
+        "readOffset": 0,
+        "readLength": -1,
+        "nativeFinish": "11-24 17:29:39.152  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=350 event=nativeFinish id=6 status=0 bytes=30183",
+        "nativeSdkClose": "11-24 17:29:43.389  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=4586 event=nativeClose id=6 retired=true known=true reads=1 accepted=30183 finish=0"
+      }
+    ],
+    "firstFrame": "11-24 17:29:39.362  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=559 event=firstFrame video=320x180",
+    "completed": "11-24 17:29:43.281  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=4479 event=nativeState state=completed retired=false",
+    "delegateRetired": "11-24 17:29:43.282  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=4479 event=delegateRetired awaitingNativeClose=2",
+    "nativeRelease": "11-24 17:29:43.381  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=4579 event=nativeRelease state=released",
+    "surface": {
+      "hostRequestAt": "2026-11-24T17:29:39.219+08:00",
+      "file": "surface.png",
+      "bounds": [
+        54,
+        171,
+        1266,
+        853
+      ],
+      "brightSaturatedPixelsAt64x36": 2168,
+      "sha256": "95f887dd81686760fc3f853d51bd322633f1a6602e7d9efff0b98d1177af7d7d",
+      "fixtureVisualTimecodeMs": 375,
+      "fixtureVisualFrameNumber": 9
+    }
+  },
+  "pendingStop": {
+    "startButton": {
+      "label": "Hold first DASH segment",
+      "point": [
+        380,
+        1197
+      ],
+      "ack": "No Error",
+      "hostAt": "2026-11-24T17:29:44.163+08:00",
+      "hostDurationMs": 363
+    },
+    "stopButton": {
+      "label": "Stop",
+      "point": [
+        154,
+        1353
+      ],
+      "ack": "No Error",
+      "hostAt": "2026-11-24T17:29:45.524+08:00",
+      "hostDurationMs": 365
+    },
+    "timeline": [
+      "11-24 17:29:44.760  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=109 event=nativeOpen id=3 expected=24534 url=https://127.0.0.1:1/gt1-dash-vod/9c3596cd7cf8449099734c1015b386fd/r-segment-0-01.m4s",
+      "11-24 17:29:44.761  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=110 event=nativeRead id=3 offset=0 length=-1 retired=false",
+      "11-24 17:29:44.766  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=115 event=nativeHeader id=3 length=24534 range=-",
+      "11-24 17:29:44.767  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=115 event=fixtureRead file=segment-0-01.m4s delayMs=8000",
+      "11-24 17:29:46.023  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1372 event=retireRequest reason=button firstFrame=false state=initialized",
+      "11-24 17:29:46.023  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1372 event=fixtureCancel file=segment-0-01.m4s wasPending=true",
+      "11-24 17:29:46.023  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1372 event=delegateRetired awaitingNativeClose=2",
+      "11-24 17:29:46.024  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1372 event=nativeStopByRelease state=initialized",
+      "11-24 17:29:46.026  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1375 event=nativeClose id=3 retired=true known=true reads=1 accepted=0 finish=-1",
+      "11-24 17:29:46.035  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1384 event=nativeRelease state=released"
+    ],
+    "firstSegmentAcceptedBytes": 0,
+    "pendingToStopMs": 1257,
+    "retiredOpenRejects": [
+      "11-24 17:29:46.027  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1375 event=nativeOpen rejected retired=true url=https://127.0.0.1:1/gt1-dash-vod/9c3596cd7cf8449099734c1015b386fd/r-segment-0-02.m4s",
+      "11-24 17:29:46.029  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1376 event=nativeOpen rejected retired=true url=https://127.0.0.1:1/gt1-dash-vod/9c3596cd7cf8449099734c1015b386fd/r-segment-0-02.m4s",
+      "11-24 17:29:46.034  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1383 event=nativeOpen rejected retired=true url=https://127.0.0.1:1/gt1-dash-vod/9c3596cd7cf8449099734c1015b386fd/r-segment-0-02.m4s",
+      "11-24 17:29:46.035  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1384 event=nativeOpen rejected retired=true url=https://127.0.0.1:1/gt1-dash-vod/9c3596cd7cf8449099734c1015b386fd/r-segment-0-02.m4s",
+      "11-24 17:29:46.037  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1386 event=nativeOpen rejected retired=true url=https://127.0.0.1:1/gt1-dash-vod/9c3596cd7cf8449099734c1015b386fd/r-segment-0-02.m4s",
+      "11-24 17:29:46.038  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1386 event=nativeOpen rejected retired=true url=https://127.0.0.1:1/gt1-dash-vod/9c3596cd7cf8449099734c1015b386fd/r-segment-0-02.m4s",
+      "11-24 17:29:46.038  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1387 event=nativeOpen rejected retired=true url=https://127.0.0.1:1/gt1-dash-vod/9c3596cd7cf8449099734c1015b386fd/r-segment-0-02.m4s",
+      "11-24 17:29:46.039  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1388 event=nativeOpen rejected retired=true url=https://127.0.0.1:1/gt1-dash-vod/9c3596cd7cf8449099734c1015b386fd/r-segment-0-02.m4s",
+      "11-24 17:29:46.040  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1389 event=nativeOpen rejected retired=true url=https://127.0.0.1:1/gt1-dash-vod/9c3596cd7cf8449099734c1015b386fd/r-segment-0-02.m4s",
+      "11-24 17:29:46.040  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1389 event=nativeOpen rejected retired=true url=https://127.0.0.1:1/gt1-dash-vod/9c3596cd7cf8449099734c1015b386fd/r-segment-0-02.m4s"
+    ],
+    "nativeCloseNotObservedIds": [
+      "1"
+    ]
+  },
+  "mainAndProbeCleanup": {
+    "probeAbsent": true,
+    "layoutAbsent": true,
+    "temporarySurfaceAbsent": true,
+    "retainedMainSignedAssociation": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b",
+    "mainMetadataReadOnlyBeforeAfter": {
+      "bundleName": "com.hy.player",
+      "versionName": "1.0.0",
+      "versionCode": 1000000,
+      "debug": true
+    },
+    "mainMetadataReadOnlyMatches": true
+  },
+  "officialStop": {
+    "officialStop": {
+      "rc": 0,
+      "stdout": "Stop emulator M0_Phone_Land successfully",
+      "stderr": ""
+    },
+    "officialM0IsRunning": false,
+    "observedAfterStop": [
+      "true",
+      "true",
+      "true",
+      "false"
+    ],
+    "targets": {
+      "rc": 0,
+      "stdout": "[Empty]",
+      "stderr": ""
+    },
+    "forwardings": {
+      "rc": 0,
+      "stdout": "[Empty]",
+      "stderr": ""
+    },
+    "retainedMainSignedAssociation": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b",
+    "checkedAt": "2026-11-24T17:31:03.344+08:00"
+  }
+}

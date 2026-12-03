@@ -1,0 +1,13 @@
+{
+  "at": "2026-11-23T17:54:05.930+08:00",
+  "signedArtifactSha256": "b28ab6685e0efc31d9f8b939472a3a8a7b893cfb4fa6637a97ab40ee0d3587f7",
+  "installedArchiveSha256": null,
+  "identity": {
+    "bundleName": "com.hy.player",
+    "versionCode": 1000000,
+    "versionName": "1.0.0",
+    "debug": true
+  },
+  "libraryCount": 4,
+  "localOnly": true
+}

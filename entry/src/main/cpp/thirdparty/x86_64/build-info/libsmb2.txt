@@ -1,0 +1,18 @@
+component=libsmb2
+version=7.0.0
+source_sha256=b5a55dd1597f1de81f927015cf4cb865fe58ea48d80a0a6006f74c94eb915e29
+license=LGPL-2.1-or-later
+abi=x86_64
+built_at_utc=2026-11-22T07:52:03Z
+sdk_native=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native
+sdk_metadata=26.0.0.105
+clang=OHOS (dev) clang version 15.0.4 (llvm-project 00dcd9ccdb860908f60ff11b32239084b0908a08)
+host_cc=gcc (GCC) 16.2.0
+configure_or_cmake=CMake + OHOS toolchain; -DBUILD_SHARED_LIBS=ON -DENABLE_EXAMPLES=OFF -DENABLE_UTILS=OFF -DENABLE_LIBKRB5=OFF -DENABLE_GSSAPI=OFF -DENABLE_LIBDCERPC=OFF -DENABLE_OPENSSL=OFF; shared linker flags='-fuse-ld=lld --rtlib=compiler-rt -Wl,--gc-sections -Wl,-z,relro,-z,now -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384 -Wl,--enable-new-dtags -Wl,--exclude-libs,ALL'
+upstream_release=7.0.0
+upstream_tag=libsmb2-7.0.0
+source_commit=62a861a043fadb69ee375464efb17e94099f8f76
+source_url=https://github.com/sahlberg/libsmb2/archive/62a861a043fadb69ee375464efb17e94099f8f76.tar.gz
+cmake_project_version=7.0.0
+soname=libsmb2.so.7
+soname_sha256=7d15ad1aa5f7c54479ce2bdfddec683d938d3617c65735dbf8d6b8863cf3be55

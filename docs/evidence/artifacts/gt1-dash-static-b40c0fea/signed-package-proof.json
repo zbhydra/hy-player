@@ -1,0 +1,37 @@
+{
+  "bundle": "com.dynoai.hyplayer.dashstaticprobe",
+  "ability": "ProbeAbility",
+  "compileSdk": "26.0.0.105",
+  "minApi": 20,
+  "targetApi": 26,
+  "permissions": [],
+  "nativeLibraries": [],
+  "exactOriginalFixtureMembers": {
+    "resources/rawfile/dash/init-0.m4s": "4dde41051bfb81392e15b8e3df2cd39ee02e89d6b83f4091f84acfa4666834f3",
+    "resources/rawfile/dash/manifest.mpd": "07ff4f15b6ecd098b5126901460e45b4f1582768083e5d504b7a8727cd7ff5b4",
+    "resources/rawfile/dash/segment-0-01.m4s": "4191256057964dd33b564e509c210f2ee4c18566a82215a1c09a626d132ecbc6",
+    "resources/rawfile/dash/segment-0-02.m4s": "05e15ac13dd6f941dd2ff1afd24eb52af6225ec7a6e0ba362bf4cf978d1bb667",
+    "resources/rawfile/dash/segment-0-03.m4s": "a73b964c1b5b79476ee51da962adfb4b771f83cad5c3ef082f4a1834f0387f8e",
+    "resources/rawfile/dash/segment-0-04.m4s": "cc4452e0a5123df5ba1f8540ef6e5744a97d88e34dca8c922cd43146bc225e73"
+  },
+  "archivedPlanSha256": "970a90688ca9d8a6d31120f0ba0039bc99d895ebe0beee8d199f9e2402d8772c",
+  "fixtureTransport": "app-bundled bytes only",
+  "expectedSyntheticManifestBytes": 1079,
+  "bytecodeSha256": "32db168a494ca5bf27b2a04b57550504ca360468203fc3daba3bae98e6ed4a18",
+  "sourceManifestSha256": "9fbefb3ea4f974229407555145ea6044581dc94eab50fd126ebbc9d0080ea6b7",
+  "bytes": 371140,
+  "sha256": "b40c0feacf820622d8b681605cb74bb6f2bcaa1a8f7d755f181eba13c730398b",
+  "profile": {
+    "type": "debug",
+    "onePreviouslyAuthorizedM0": true,
+    "embeddedSha256": "ef1606945fc8b21ebc8fdeb194c85e587ba188e9b23b16565e4b6aa04a695d31",
+    "sameAclAndGrants": true,
+    "sdkDebugCertificateSha256": "8e93863fc32ee238060bf69a9b37e2608fffb21f93c862dd511cbac9f30024b5",
+    "profileCertificateMatchesVerifiedAppChain": true
+  },
+  "unsignedSha256": "d3973fb547a3b7db6a3bad8c9654ba907f686863776e7d118bd421fe2c4755b5",
+  "sdkOfflineVerification": true,
+  "compileSourceManifestSha256": "4c890b7a43e1978941c18c643b0b4615f6e11c62489c48f3b78e5c59891cfd91",
+  "hostPlanPasses": 7,
+  "hostGluePasses": 2
+}

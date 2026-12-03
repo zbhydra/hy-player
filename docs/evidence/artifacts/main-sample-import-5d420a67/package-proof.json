@@ -1,0 +1,323 @@
+{
+  "sourceManifestSha256": "877fcbe00beb03429d42aa7365f1ae998a0d4970419366bce74deff78bbf0016",
+  "sourceCount": 2069,
+  "d005PackageProofSha256": "865367208621ee50aad288d7316e1ad49ed7fa29e3fcb6cca794bc145cfb49b6",
+  "packages": {
+    "debug": {
+      "file": "hyplayer-sample-import-commit-debug-unsigned.hap",
+      "sha256": "4c3df8760b90ce750779fd2bffd11cfd3767d50accfd6bd53c073621e8168a6d",
+      "bytes": 24486259,
+      "d005Sha256": "5421cb02e28c04f3d1d465e41ca2c45e30a60714fefd0d74484b3727ec1c3dd0",
+      "permissions": [
+        "ohos.permission.INTERNET",
+        "ohos.permission.GET_NETWORK_INFO",
+        "ohos.permission.FILE_ACCESS_PERSIST",
+        "ohos.permission.KEEP_BACKGROUND_RUNNING",
+        "ohos.permission.PRIVACY_WINDOW",
+        "ohos.permission.VIBRATE"
+      ],
+      "abis": [
+        "arm64-v8a",
+        "x86_64"
+      ],
+      "members": 36,
+      "changedEntriesComparedWithD005": [
+        "ets/modules.abc",
+        "ets/sourceMaps.map",
+        "libs/arm64-v8a/libcapability.so",
+        "libs/arm64-v8a/libsubtitlepgs.so",
+        "libs/x86_64/libcapability.so",
+        "libs/x86_64/libsubtitlepgs.so"
+      ],
+      "gate": {
+        "abcSha256": "d461773cd99249305a54bb743566af0ea869d92fb4dee91505ae2c80afce7360",
+        "initializer": [
+          "ldfalse",
+          "sta",
+          "v4",
+          "lda",
+          "v4",
+          "stlexvar",
+          "0x0,",
+          "0x0"
+        ],
+        "branchInstructions": [
+          "ldlexvar 0x0, 0x0",
+          "throw.undefinedifholewithname \"CHECKED_HLS_PLAYBACK_ENABLED\"",
+          "sta v5",
+          "callruntime.isfalse 0x0",
+          "jnez jump_label_0"
+        ],
+        "falseBranchLoadsSavedValue": "lda v5"
+      },
+      "native": {
+        "libs/arm64-v8a/libavcodec.so.63": {
+          "sha256": "a815889f964b6b9fe44a039cd08bd00b4015b7a949000bbe578f3c5370e45820",
+          "d005Sha256": "a815889f964b6b9fe44a039cd08bd00b4015b7a949000bbe578f3c5370e45820",
+          "bytes": 3760304,
+          "elfMachine": 183,
+          "identicalToD005": true,
+          "matchesPinnedGe4VendorBytes": true
+        },
+        "libs/arm64-v8a/libavformat.so.63": {
+          "sha256": "d901737c3c3175729ca239b8fec33594313856cc82a34291116727dc9a6588a1",
+          "d005Sha256": "d901737c3c3175729ca239b8fec33594313856cc82a34291116727dc9a6588a1",
+          "bytes": 600288,
+          "elfMachine": 183,
+          "identicalToD005": true,
+          "matchesPinnedGe4VendorBytes": true
+        },
+        "libs/arm64-v8a/libavutil.so.61": {
+          "sha256": "3321f76b7e97ddd60ea61a8139d8a4226794d766692b866525eec02540401208",
+          "d005Sha256": "3321f76b7e97ddd60ea61a8139d8a4226794d766692b866525eec02540401208",
+          "bytes": 685176,
+          "elfMachine": 183,
+          "identicalToD005": true,
+          "matchesPinnedGe4VendorBytes": true
+        },
+        "libs/arm64-v8a/libcapability.so": {
+          "sha256": "65700e775bfc4e7ae284095bd0d3fc52fb2dd212b1a013cdf99e09880e5a0304",
+          "d005Sha256": "4403c415fa06854883695d1b2b4f3ed2d9eb9d5e18c2541e92d8dae1a6d83995",
+          "bytes": 518320,
+          "elfMachine": 183,
+          "identicalToD005": false,
+          "changedOnlyIn20ByteGnuBuildId": true
+        },
+        "libs/arm64-v8a/libsubtitlepgs.so": {
+          "sha256": "4dca4c38fadab6edd440882f13703b218a5fb7175e4efdd6a65ec99aa0ab2ccf",
+          "d005Sha256": "9b3959d6dcb9e17698fde1c54e81bba3b9aaaea5fe595a780ace2eeb778aa90f",
+          "bytes": 575928,
+          "elfMachine": 183,
+          "identicalToD005": false,
+          "changedOnlyIn20ByteGnuBuildId": true
+        },
+        "libs/arm64-v8a/libswresample.so.7": {
+          "sha256": "6e82b13f93c4c54c32d39e483cb1afc8bbe2fad30ebe63558447d2f4d38e3356",
+          "d005Sha256": "6e82b13f93c4c54c32d39e483cb1afc8bbe2fad30ebe63558447d2f4d38e3356",
+          "bytes": 92056,
+          "elfMachine": 183,
+          "identicalToD005": true,
+          "matchesPinnedGe4VendorBytes": true
+        },
+        "libs/x86_64/libavcodec.so.63": {
+          "sha256": "47d51b6d540d664954da5de3e63dea5d47a0a2c580260646571d6bf1aa26ee61",
+          "d005Sha256": "47d51b6d540d664954da5de3e63dea5d47a0a2c580260646571d6bf1aa26ee61",
+          "bytes": 5003368,
+          "elfMachine": 62,
+          "identicalToD005": true,
+          "matchesPinnedGe4VendorBytes": true
+        },
+        "libs/x86_64/libavformat.so.63": {
+          "sha256": "8e91ebfd0cb172466c8b2917afffce78266852834a2b6866a2fbd7599e20203b",
+          "d005Sha256": "8e91ebfd0cb172466c8b2917afffce78266852834a2b6866a2fbd7599e20203b",
+          "bytes": 630024,
+          "elfMachine": 62,
+          "identicalToD005": true,
+          "matchesPinnedGe4VendorBytes": true
+        },
+        "libs/x86_64/libavutil.so.61": {
+          "sha256": "0172b5e23e54625f803af9ae151a0769f18be0dcd193d667157920155bb97001",
+          "d005Sha256": "0172b5e23e54625f803af9ae151a0769f18be0dcd193d667157920155bb97001",
+          "bytes": 836992,
+          "elfMachine": 62,
+          "identicalToD005": true,
+          "matchesPinnedGe4VendorBytes": true
+        },
+        "libs/x86_64/libcapability.so": {
+          "sha256": "57f40a1eaace4a0d93505e335023e011341343b2ac59d1259af21e24107d4de4",
+          "d005Sha256": "8d2db69b0221e8463cb2a36424c78779f6794398201dc1da42eb629758906f77",
+          "bytes": 524424,
+          "elfMachine": 62,
+          "identicalToD005": false,
+          "changedOnlyIn20ByteGnuBuildId": true
+        },
+        "libs/x86_64/libsubtitlepgs.so": {
+          "sha256": "1f145957bf13e7a2b281d6d1e276ded175f5e4da7d074102e442675312a3f63e",
+          "d005Sha256": "7f15d918572d94ec09872f68f8a4a1a435bf89ca0791e924532ba434b09dcad2",
+          "bytes": 592320,
+          "elfMachine": 62,
+          "identicalToD005": false,
+          "changedOnlyIn20ByteGnuBuildId": true
+        },
+        "libs/x86_64/libswresample.so.7": {
+          "sha256": "1e970938a61b34dacb83864c1adb24f1b39267238cb5f6ff0923c1cd0d166902",
+          "d005Sha256": "1e970938a61b34dacb83864c1adb24f1b39267238cb5f6ff0923c1cd0d166902",
+          "bytes": 135656,
+          "elfMachine": 62,
+          "identicalToD005": true,
+          "matchesPinnedGe4VendorBytes": true
+        }
+      },
+      "sampleRawfilesPresent": true
+    },
+    "release": {
+      "file": "hyplayer-sample-import-commit-release-unsigned.hap",
+      "sha256": "52a03ef730acf27d294afeba193e5e5b7741a100789252d677a3c4686249244f",
+      "bytes": 16165574,
+      "d005Sha256": "20ad1650d1b3653d70c38b843894a62dc7de49d5a3ec44da0c0c26c09a3895bb",
+      "permissions": [
+        "ohos.permission.INTERNET",
+        "ohos.permission.GET_NETWORK_INFO",
+        "ohos.permission.FILE_ACCESS_PERSIST",
+        "ohos.permission.KEEP_BACKGROUND_RUNNING",
+        "ohos.permission.PRIVACY_WINDOW",
+        "ohos.permission.VIBRATE"
+      ],
+      "abis": [
+        "arm64-v8a",
+        "x86_64"
+      ],
+      "members": 22,
+      "changedEntriesComparedWithD005": [
+        "ets/modules.abc"
+      ],
+      "gate": {
+        "abcSha256": "f82fd61ae0eb9ef4a6890169a5fcd065f94d428944fde3e05b89334958925e59",
+        "initializer": [
+          "ldfalse",
+          "stlexvar",
+          "0x0,",
+          "0x0"
+        ],
+        "branchInstructions": [
+          "ldlexvar 0x0, 0x0",
+          "sta v0",
+          "throw.undefinedifholewithname \"CHECKED_HLS_PLAYBACK_ENABLED\"",
+          "lda v0",
+          "callruntime.isfalse 0x0",
+          "jnez jump_label_0"
+        ],
+        "falseBranchLoadsSavedValue": "lda v0"
+      },
+      "native": {
+        "libs/arm64-v8a/libavcodec.so.63": {
+          "sha256": "a815889f964b6b9fe44a039cd08bd00b4015b7a949000bbe578f3c5370e45820",
+          "d005Sha256": "a815889f964b6b9fe44a039cd08bd00b4015b7a949000bbe578f3c5370e45820",
+          "bytes": 3760304,
+          "elfMachine": 183,
+          "identicalToD005": true,
+          "matchesPinnedGe4VendorBytes": true
+        },
+        "libs/arm64-v8a/libavformat.so.63": {
+          "sha256": "d901737c3c3175729ca239b8fec33594313856cc82a34291116727dc9a6588a1",
+          "d005Sha256": "d901737c3c3175729ca239b8fec33594313856cc82a34291116727dc9a6588a1",
+          "bytes": 600288,
+          "elfMachine": 183,
+          "identicalToD005": true,
+          "matchesPinnedGe4VendorBytes": true
+        },
+        "libs/arm64-v8a/libavutil.so.61": {
+          "sha256": "3321f76b7e97ddd60ea61a8139d8a4226794d766692b866525eec02540401208",
+          "d005Sha256": "3321f76b7e97ddd60ea61a8139d8a4226794d766692b866525eec02540401208",
+          "bytes": 685176,
+          "elfMachine": 183,
+          "identicalToD005": true,
+          "matchesPinnedGe4VendorBytes": true
+        },
+        "libs/arm64-v8a/libcapability.so": {
+          "sha256": "ead800f6ae9bedebed1c5a5d134fb2f9a76b76e657fa2c8b950e358cb1e2b4b1",
+          "d005Sha256": "ead800f6ae9bedebed1c5a5d134fb2f9a76b76e657fa2c8b950e358cb1e2b4b1",
+          "bytes": 396136,
+          "elfMachine": 183,
+          "identicalToD005": true
+        },
+        "libs/arm64-v8a/libsubtitlepgs.so": {
+          "sha256": "0fcc2a5c0546f68888c6b74708e2254be99bbbc979d5dd31864e69e92d314adb",
+          "d005Sha256": "0fcc2a5c0546f68888c6b74708e2254be99bbbc979d5dd31864e69e92d314adb",
+          "bytes": 461240,
+          "elfMachine": 183,
+          "identicalToD005": true
+        },
+        "libs/arm64-v8a/libswresample.so.7": {
+          "sha256": "6e82b13f93c4c54c32d39e483cb1afc8bbe2fad30ebe63558447d2f4d38e3356",
+          "d005Sha256": "6e82b13f93c4c54c32d39e483cb1afc8bbe2fad30ebe63558447d2f4d38e3356",
+          "bytes": 92056,
+          "elfMachine": 183,
+          "identicalToD005": true,
+          "matchesPinnedGe4VendorBytes": true
+        },
+        "libs/x86_64/libavcodec.so.63": {
+          "sha256": "47d51b6d540d664954da5de3e63dea5d47a0a2c580260646571d6bf1aa26ee61",
+          "d005Sha256": "47d51b6d540d664954da5de3e63dea5d47a0a2c580260646571d6bf1aa26ee61",
+          "bytes": 5003368,
+          "elfMachine": 62,
+          "identicalToD005": true,
+          "matchesPinnedGe4VendorBytes": true
+        },
+        "libs/x86_64/libavformat.so.63": {
+          "sha256": "8e91ebfd0cb172466c8b2917afffce78266852834a2b6866a2fbd7599e20203b",
+          "d005Sha256": "8e91ebfd0cb172466c8b2917afffce78266852834a2b6866a2fbd7599e20203b",
+          "bytes": 630024,
+          "elfMachine": 62,
+          "identicalToD005": true,
+          "matchesPinnedGe4VendorBytes": true
+        },
+        "libs/x86_64/libavutil.so.61": {
+          "sha256": "0172b5e23e54625f803af9ae151a0769f18be0dcd193d667157920155bb97001",
+          "d005Sha256": "0172b5e23e54625f803af9ae151a0769f18be0dcd193d667157920155bb97001",
+          "bytes": 836992,
+          "elfMachine": 62,
+          "identicalToD005": true,
+          "matchesPinnedGe4VendorBytes": true
+        },
+        "libs/x86_64/libcapability.so": {
+          "sha256": "50f13a3057cd863badaed65851e827d751075337fdc9487527ae6a89d4a79587",
+          "d005Sha256": "50f13a3057cd863badaed65851e827d751075337fdc9487527ae6a89d4a79587",
+          "bytes": 406672,
+          "elfMachine": 62,
+          "identicalToD005": true
+        },
+        "libs/x86_64/libsubtitlepgs.so": {
+          "sha256": "8504400a279c364233697bf97e718218672e013ee6440d7234a0ebe589a96824",
+          "d005Sha256": "8504400a279c364233697bf97e718218672e013ee6440d7234a0ebe589a96824",
+          "bytes": 461248,
+          "elfMachine": 62,
+          "identicalToD005": true
+        },
+        "libs/x86_64/libswresample.so.7": {
+          "sha256": "1e970938a61b34dacb83864c1adb24f1b39267238cb5f6ff0923c1cd0d166902",
+          "d005Sha256": "1e970938a61b34dacb83864c1adb24f1b39267238cb5f6ff0923c1cd0d166902",
+          "bytes": 135656,
+          "elfMachine": 62,
+          "identicalToD005": true,
+          "matchesPinnedGe4VendorBytes": true
+        }
+      },
+      "sampleRawfilesPresent": false
+    }
+  },
+  "signedDebug": {
+    "signedSha256": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+    "unsignedSha256": "4c3df8760b90ce750779fd2bffd11cfd3767d50accfd6bd53c073621e8168a6d",
+    "d005SignedSha256": "d005e6ae911af2adefddf45c1faaf58e539affa5e9ae23fc756d3d94a7732c53",
+    "e13SignedSha256": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b",
+    "bytes": 24765386,
+    "bundleName": "com.hy.player",
+    "versionCode": 1000000,
+    "sameOfficialCertificateSha256": "c8786c2f7995832244532be868b61abf3911dc3072e928e82530f6b4f713ce4d",
+    "sameEmbeddedProfileSha256": "3eea99d1b2a1836db3558c1b04730d027aa73eb954f437b4f58033a7a128a25f",
+    "sameEmbeddedProfile": true,
+    "singlePreviouslyAuthorizedM0": true,
+    "verifyAppPassed": true,
+    "verifyProfilePassed": true,
+    "originalEntriesAllIdentical": 36,
+    "sdkAddedEntry": ".pages.info"
+  },
+  "signedChangesComparedWithD005": [
+    "ets/modules.abc",
+    "ets/sourceMaps.map",
+    "libs/arm64-v8a/libcapability.so",
+    "libs/arm64-v8a/libsubtitlepgs.so",
+    "libs/x86_64/libcapability.so",
+    "libs/x86_64/libsubtitlepgs.so"
+  ],
+  "releaseUnsigned": true,
+  "releaseSampleRawfilesAbsent": true,
+  "checkedHlsGateDefault": false,
+  "debugBytecodeCapture": {
+    "oldCallArgumentCount": 2,
+    "newCallArgumentCount": 4,
+    "capturesImportServiceInstance": true,
+    "repoQueueCallbackByteIdentical": true
+  }
+}

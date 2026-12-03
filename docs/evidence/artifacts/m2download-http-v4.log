@@ -1,0 +1,17 @@
+L-19 final-build fixture log (HAP 93b06ec2, install 11:21:30)
+2026-11-15T11:22:46 "PROPFIND /dav/ HTTP/1.1" 207 -
+2026-11-15T11:24:37 "GET /dav/chapter_demo.mp4 HTTP/1.1" 200 -
+2026-11-15T11:24:56 "GET /dav/fast.mp4 HTTP/1.1" 200 -
+2026-11-15T11:27:24 "GET /dav/chapter_demo.mp4 HTTP/1.1" 200 -
+2026-11-15T11:27:25 "GET /dav/fast.mp4 HTTP/1.1" 200 -
+2026-11-15T11:28:30 fixture restart delay=0.5 all files (fast.mp4 still 0)
+2026-11-15T11:29:36 "GET /dav/big.mp4 HTTP/1.1" 200 -
+2026-11-15T11:29:36 "GET /dav/chapter_demo.mp4 HTTP/1.1" 200 -
+2026-11-15T11:31:19 "GET /dav/chapter_demo.mp4 HTTP/1.1" 200 -
+2026-11-15T11:32:32 code 404, message Not Found
+2026-11-15T11:32:32 "GET /dav/broken.mp4 HTTP/1.1" 404 -
+2026-11-15T11:33:20 code 404, message Not Found
+2026-11-15T11:33:20 "GET /dav/broken.mp4 HTTP/1.1" 404 -
+2026-11-15T11:34:19 "GET /dav/fast.mp4?ck=1 HTTP/1.1" 200 -
+2026-11-15T11:34:19 "GET /dav/fast.mp4?ck=1 HTTP/1.1" 200 -
+2026-11-15T11:36:31 "GET /dav/big.mp4 HTTP/1.1" 200 -

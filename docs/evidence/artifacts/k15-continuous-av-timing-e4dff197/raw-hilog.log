@@ -1,0 +1,39 @@
+11-25 10:08:22.112  2978  2978 I A00000/K15ContinuousAv: run=1 stage=asset_range error=ok native=0 errno=0 operation=
+11-25 10:08:22.112  2978  3147 I A00000/K15ContinuousAv: run=1 stage=begin pid=2978 begin_ns=77274043595
+11-25 10:08:22.114  2978  3147 I A00000/K15ContinuousAv: run=1 stage=fixture_copy error=ok native=0 errno=0 operation=
+11-25 10:08:22.114  2978  3147 I A00000/K15ContinuousAv: run=1 stage=receiver_options code=0
+11-25 10:08:22.114  2978  3147 I A00000/K15ContinuousAv: run=1 stage=receiver_size code=0
+11-25 10:08:22.114  2978  3147 I A00000/K15ContinuousAv: run=1 stage=receiver_capacity code=0
+11-25 10:08:22.115  2978  3147 I A00000/K15ContinuousAv: run=1 stage=receiver_create code=0
+11-25 10:08:22.115  2978  3147 I A00000/K15ContinuousAv: run=1 stage=receiver_surface_id code=0
+11-25 10:08:22.115  2978  3147 I A00000/K15ContinuousAv: run=1 stage=native_window code=0
+11-25 10:08:23.220  2978  3147 E A00000/K15ContinuousAv: run=1 stage=capture_clock read_begin_ns=78303020837 read_end_ns=78303086467 wait_deadline_ns=78378087773 before_raw_seq=40 last_raw_state=stamp_before_read_end raw_seq=60 raw_frame=8352 raw_stamp_ns=78280529905 raw_published_ns=78377517438 raw_query_ns=405287 raw_media_valid=1 upper_valid=0 upper_frame=-1 upper_stamp_ns=0
+11-25 10:08:23.220  2978  3147 E A00000/K15ContinuousAv: run=1 stage=capture_failure error=timeout native=0 errno=0 operation=audio sample after image unavailable
+11-25 10:08:23.422  2978  3147 I A00000/K15ContinuousAv: run=1 stage=audio_return error=ok native=0 errno=0 operation=
+11-25 10:08:23.422  2978  3147 I A00000/K15ContinuousAv: run=1 stage=video_return error=ok native=0 errno=0 operation=
+11-25 10:08:23.422  2978  3147 I A00000/K15ContinuousAv: run=1 stage=video_stop error=ok native=0 errno=0 operation=
+11-25 10:08:23.422  2978  3147 E A00000/K15ContinuousAv: run=1 stage=run_return error=timeout native=0 errno=0 operation=audio sample after image unavailable
+11-25 10:08:23.422  2978  3147 E A00000/K15ContinuousAv: run=1 stage=evidence outcome=0 stop_origin=capture stop_ns=78382322186 stop_accepted=1 captured=0 submitted=1 lag_upper_max_us=0 video_eos_in=0 video_eos_out=0 audio_eos_in=0 audio_eos_out=0 video_cancelled=1 audio_cancelled=1 observed_video_stop_ok=1 observed_audio_cleanup_ok=1 start_au=12 total_au=30 decoded_frames=30720 delivered_frames=17832 peak_ring=12000 media_end_frame=17832 unknown_media=0 missing_clock=0
+11-25 10:08:23.422  2978  3147 I A00000/K15ContinuousAv: run=1 stage=clock_final raw_frame=8352 raw_stamp_ns=78280529905 origin_us=-21333 advances=2
+11-25 10:08:23.422  2978  3147 E A00000/K15ContinuousAv: run=1 stage=audio_buffers first_silence_frame=-1 last_media_end_frame=17832 silence_frames=0 timestamp_query_max_ns=14568375
+11-25 10:08:25.582  2978  2978 I A00000/K15ContinuousAv: run=2 stage=asset_range error=ok native=0 errno=0 operation=
+11-25 10:08:25.582  2978  3034 I A00000/K15ContinuousAv: run=2 stage=begin pid=2978 begin_ns=80744308204
+11-25 10:08:25.582  2978  3034 I A00000/K15ContinuousAv: run=2 stage=fixture_copy error=ok native=0 errno=0 operation=
+11-25 10:08:25.582  2978  3034 I A00000/K15ContinuousAv: run=2 stage=receiver_options code=0
+11-25 10:08:25.582  2978  3034 I A00000/K15ContinuousAv: run=2 stage=receiver_size code=0
+11-25 10:08:25.582  2978  3034 I A00000/K15ContinuousAv: run=2 stage=receiver_capacity code=0
+11-25 10:08:25.583  2978  3034 I A00000/K15ContinuousAv: run=2 stage=receiver_create code=0
+11-25 10:08:25.583  2978  3034 I A00000/K15ContinuousAv: run=2 stage=receiver_surface_id code=0
+11-25 10:08:25.583  2978  3034 I A00000/K15ContinuousAv: run=2 stage=native_window code=0
+11-25 10:08:26.023  2978  3034 I A00000/K15ContinuousAv: run=2 stage=marker_unmap code=0
+11-25 10:08:26.023  2978  3034 I A00000/K15ContinuousAv: run=2 stage=frame marker=0 pts_us=0 generation=0 width=320 height=180 image_stamp_raw=0 read_start_ns=81180106093 read_end_ns=81180126831 submitted_frame=5472 submitted_stamp_ns=81178838188 submitted_media_us=92667 audio_before_frame=5472 audio_before_stamp_ns=81178838188 audio_after_frame=7392 audio_after_stamp_ns=81183961681 audio_origin_us=-21333 lag_lower_us=92667 lag_upper_us=132667
+11-25 10:08:26.023  2978  3034 I A00000/K15ContinuousAv: run=2 stage=ready ready_ns=81185809935
+11-25 10:08:26.101  2978  3034 E A00000/K15ContinuousAv: run=2 stage=capture_clock read_begin_ns=81186814226 read_end_ns=81186841210 wait_deadline_ns=81261842068 before_raw_seq=35 last_raw_state=stamp_before_read_end raw_seq=56 raw_frame=7392 raw_stamp_ns=81183961681 raw_published_ns=81261195742 raw_query_ns=719690 raw_media_valid=1 upper_valid=0 upper_frame=-1 upper_stamp_ns=0
+11-25 10:08:26.101  2978  3034 E A00000/K15ContinuousAv: run=2 stage=capture_failure error=timeout native=0 errno=0 operation=audio sample after image unavailable
+11-25 10:08:26.304  2978  3034 I A00000/K15ContinuousAv: run=2 stage=audio_return error=ok native=0 errno=0 operation=
+11-25 10:08:26.304  2978  3034 I A00000/K15ContinuousAv: run=2 stage=video_return error=ok native=0 errno=0 operation=
+11-25 10:08:26.304  2978  3034 I A00000/K15ContinuousAv: run=2 stage=video_stop error=ok native=0 errno=0 operation=
+11-25 10:08:26.304  2978  3034 E A00000/K15ContinuousAv: run=2 stage=run_return error=timeout native=0 errno=0 operation=audio sample after image unavailable
+11-25 10:08:26.304  2978  3034 E A00000/K15ContinuousAv: run=2 stage=evidence outcome=0 stop_origin=capture stop_ns=81263604790 stop_accepted=1 captured=1 submitted=2 lag_upper_max_us=132667 video_eos_in=0 video_eos_out=0 audio_eos_in=0 audio_eos_out=0 video_cancelled=1 audio_cancelled=1 observed_video_stop_ok=1 observed_audio_cleanup_ok=1 start_au=12 total_au=30 decoded_frames=30720 delivered_frames=17832 peak_ring=12000 media_end_frame=17832 unknown_media=1 missing_clock=0
+11-25 10:08:26.304  2978  3034 I A00000/K15ContinuousAv: run=2 stage=clock_final raw_frame=7392 raw_stamp_ns=81183961681 origin_us=-21333 advances=3
+11-25 10:08:26.304  2978  3034 E A00000/K15ContinuousAv: run=2 stage=audio_buffers first_silence_frame=-1 last_media_end_frame=17832 silence_frames=0 timestamp_query_max_ns=1418212

@@ -1,0 +1,46 @@
+{
+  "installedSignedAssociation": "b99dc40716b6e687b1d697ab8db72624544028072d567d68fc4fddc0fd9aa6b3",
+  "pid": 22519,
+  "fixtureSha256": "647ead711d9384ef31cdcedd57faf6f1a2ef3eeb201e1683c83151feda942f28",
+  "localChoiceClick": {
+    "label": "仅本地使用",
+    "point": [
+      216,
+      485
+    ],
+    "ack": "No Error",
+    "hostAt": "2026-11-24T22:10:58.735+08:00",
+    "hostDurationMs": 1237
+  },
+  "bundleSampleClick": {
+    "label": "用 Engine B 播放内置样片",
+    "point": [
+      551,
+      739
+    ],
+    "ack": "No Error",
+    "hostAt": "2026-11-24T22:11:03.114+08:00",
+    "hostDurationMs": 407
+  },
+  "actualOutcome": "The ordinary library route stayed on Index and reported sample import failure with an empty code.",
+  "scopedImportLogSha256": "39d344db60d2473193f53c091b83287ac073e88caef151fd170f0a1deb6dd86d",
+  "playerOpened": false,
+  "workerOpenObserved": false,
+  "surfaceFrameObserved": false,
+  "releaseOrReplayExercised": false,
+  "ordinaryAPlaybackExercised": false,
+  "scopeCleanup": {
+    "probeAbsent": true,
+    "layoutAbsent": true,
+    "temporarySurfaceAbsent": true,
+    "retainedMainSignedAssociation": "d005e6ae911af2adefddf45c1faaf58e539affa5e9ae23fc756d3d94a7732c53",
+    "mainMetadataReadOnlyBeforeAfter": {
+      "bundleName": "com.hy.player",
+      "versionName": "1.0.0",
+      "versionCode": 1000000,
+      "debug": true
+    },
+    "mainMetadataReadOnlyMatches": true
+  },
+  "sharedLaneFinalStopSha256": "9795168719043d6f3781a93aac87fa8c049be70861a50c1e833c66f218a41301"
+}

@@ -1,0 +1,75 @@
+{
+  "date": "2026-11-23",
+  "environment": "API 26 x86_64 M0_Phone_Land emulator",
+  "provenance": {
+    "signed_hap_sha256": "9817bfed2e4bd5e33884b89d6f876ae5037cefaac38c53b42b9a9fa9f5d2f514",
+    "unsigned_hap_sha256": "3b1c336507e2da0aa15ac2b4344a6d4cccffa814e0e6867d60c6b1b86eeaaa46",
+    "device_manifest_sha256": "55521bcdefc6eddacb12d7e8114c5e27d941fd79ac014ac9b27ee3fb921c0f1c",
+    "verified_manifest_entries": 32
+  },
+  "fixture": {
+    "bytes": 153446,
+    "sha256": "ce3a9b6a64709e1f805723ddd3fa4914eb3b64c77cb0c59d0c8300a8b475e3ab",
+    "chunk_bytes": [
+      65536,
+      65536,
+      22374
+    ],
+    "packaged_permissions": 0
+  },
+  "known_length": {
+    "probe_clock": {
+      "first_read_accepted_ms": 394,
+      "final_publication_ms": 5197,
+      "first_frame_ms": 5470,
+      "loader_eof_ms": [
+        5211,
+        5224,
+        5281
+      ],
+      "sdk_completed_ms": 9110
+    },
+    "surface": {
+      "sha256": "df0a1e0c7f553b8940e3f8da1055f827e4f2fce9b014a967e81a7722802bd89f",
+      "burned_frame": 7,
+      "burned_time_ms": 292,
+      "snapshot_return_after_final_publication_ms": 867
+    },
+    "raw_log_sha256": "f1e178398bfcd9c161cad38c54ebee7d13838ef40df421840ee4578b738a6b86"
+  },
+  "omitted_length": {
+    "probe_clock": {
+      "first_frame_ms": 590,
+      "sdk_completed_ms": 755,
+      "published_bytes": 65536,
+      "final_release_field_ms": -1,
+      "chunk_two_published": false,
+      "loader_eof_events": 0,
+      "errors": 0
+    },
+    "surface": {
+      "sha256": "383b0433f8560fd4d594be9abe4f22c57aade86797b28566ffca5111aaf7f664",
+      "burned_frame": 3,
+      "burned_time_ms": 125,
+      "captured_after_completed": true
+    },
+    "raw_log_sha256": "4fe479b96d42d5fb48d1232a45c2061a899db50db1cefe46398b077b580e7e19"
+  },
+  "stop_known": {
+    "observation_window_seconds_from_trial_start": 6,
+    "stopped_visible": true,
+    "play_enabled_again": true,
+    "late_events_after_stop": [],
+    "final_publication": null,
+    "completed": false,
+    "raw_log_sha256": "aa0924187b67dd76c9d28fb339eeb7ef267deb6199e9f842f21e8a01e4a76868"
+  },
+  "cleanup": {
+    "probe_uninstalled": true,
+    "main_present": true,
+    "test_outputs_removed": true,
+    "test_emulator_stopped": true,
+    "hdc_targets_and_forwarding_empty": true
+  },
+  "scope": "Finite bundled synthetic FLV. Sustained omitted-length playback, true live, network admission and HLS/DASH segment protection remain pending."
+}

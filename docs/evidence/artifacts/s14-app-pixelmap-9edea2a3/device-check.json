@@ -1,0 +1,307 @@
+{
+  "date": "2026-11-23",
+  "device": {
+    "name": "M0_Phone_Land",
+    "api": 26,
+    "abi": "x86_64"
+  },
+  "sharedSyntheticAssets": {
+    "moving.ass": {
+      "bytes": 621,
+      "sha256": "811450a192287455c0e607d3c99c2fa779df8dca80bec7aef17dc543efca2cec"
+    },
+    "DejaVuSans.ttf": {
+      "bytes": 757076,
+      "sha256": "7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954"
+    }
+  },
+  "v1": {
+    "signedSha256": "b5537a6f114ec4b8ec2b2249687b89d66f08df204f93966dcde8fccda3d2b960",
+    "permissions": [],
+    "deviceManifestSha256": "4ec44277911a6c938319c187f6a9f018c63665dcf33b11bb633077542c2a8070",
+    "verifiedEntries": 17,
+    "failureLog": "v1-readback-failure.log",
+    "failureLogSha256": "8df8c09cc3f8ad68372aa34d7d953ddaa47ed34806540562e9b60717aa813f75",
+    "sampleMs": 600,
+    "bitmap": [
+      108,
+      42
+    ],
+    "pixelFormat": "RGBA_8888",
+    "alphaType": "PREMUL",
+    "rowBytes": 432,
+    "byteLength": 18144,
+    "passedChecksBeforeFailure": 1,
+    "expectedChecks": 8,
+    "observedReadbackCrc32": null
+  },
+  "v2": {
+    "signedSha256": "9edea2a3f94b7af98dadc2b8d94cd0419c9f479318a7e92f272cab18888d36d4",
+    "permissions": [],
+    "sourceManifestSha256": "c44bce70d543030ad017ecbbdcf3fba5fb0dfd6e002a07a316cb2dd11a59f9a0",
+    "hostManifestSha256": "3c13a5d3ef8693c8f8781d4bc150a04095d08300806212e00b12eb58225fd64f",
+    "deviceManifestSha256": "bf156ca622229ad0035732a456adfad539fc2c20f0bec069604e82032a6a162b",
+    "deviceEvidenceSha256": "30f44531e1854113dce1087ff95a06e2a5e174e0d50338cfb7ce4542d8cb6135",
+    "verifiedDeviceEntries": 35,
+    "pid": 4580,
+    "uiTid": 4580,
+    "nativeWorkerTid": 4793,
+    "suite": {
+      "passed": 8,
+      "expected": 8,
+      "prerollClearMs": 0,
+      "gapClearMs": 1950,
+      "readback600Ms": {
+        "nativeCrcHex": "7f786563",
+        "readbackCrcHex": "7f786563",
+        "differentBytes": 0,
+        "format": 3,
+        "alphaType": 2,
+        "stride": 432,
+        "byteCount": 18144
+      },
+      "render1150Ms": {
+        "readbackCrcHex": "7c1e6246",
+        "coveredPixels": 1573
+      },
+      "resized600Ms": {
+        "readbackCrcHex": "2596ba65",
+        "coveredPixels": 5975,
+        "canvas": [
+          640,
+          360
+        ]
+      },
+      "stale1150MsResultsDiscarded": 2,
+      "replaceClosedOldSession": true,
+      "stopClosedActiveSession": true,
+      "secondCloseHadNoActiveSession": true
+    },
+    "alphaTransferOriginalLines": [
+      "11-23 21:58:04.281  4580  4580 I A00000/S14AssProbe: alpha_transfer mode=buffered pixel=opaque source=203,71,19,255 actual=203,71,19,255",
+      "11-23 21:58:04.281  4580  4580 I A00000/S14AssProbe: alpha_transfer mode=buffered pixel=straight_half_alpha source=180,96,44,128 actual=90,48,22,128",
+      "11-23 21:58:04.281  4580  4580 I A00000/S14AssProbe: alpha_transfer mode=buffered pixel=premultiplied_half_alpha source=90,48,22,128 actual=45,24,11,128",
+      "11-23 21:58:04.287  4580  4580 I A00000/S14AssProbe: alpha_transfer mode=raw_write pixel=opaque source=203,71,19,255 actual=203,71,19,255",
+      "11-23 21:58:04.287  4580  4580 I A00000/S14AssProbe: alpha_transfer mode=raw_write pixel=straight_half_alpha source=180,96,44,128 actual=180,96,44,128",
+      "11-23 21:58:04.287  4580  4580 I A00000/S14AssProbe: alpha_transfer mode=raw_write pixel=premultiplied_half_alpha source=90,48,22,128 actual=90,48,22,128"
+    ],
+    "uiObservationsSha256": "06172e12ddb4f924aff3bbaed68339914c0f9153e3ee081ae59b960e990f1342",
+    "controlsAndCrops": [
+      {
+        "id": "suite-600",
+        "actualButton": null,
+        "sampleLabel": "600 ms \u00b7 320 \u00d7 180",
+        "status": "8 checks passed",
+        "imageBounds": [
+          297,
+          809,
+          710,
+          970
+        ],
+        "canvasBounds": [
+          48,
+          591,
+          1272,
+          1280
+        ],
+        "canvasSize": [
+          1224,
+          689
+        ],
+        "pixelsDifferentFromBackground": 24916,
+        "pixelExtentInCanvas": [
+          249,
+          218,
+          622,
+          327
+        ],
+        "pngSha256": "5e7c2eb6ec969fb46ca3faeee53e1db60d3d2c9c8c1f46dabc1af4689cd3f804",
+        "captureCompletedHostMonotonicMsAfterTap": null,
+        "measuredClearCanvasRgb": [
+          24,
+          35,
+          46
+        ],
+        "file": "canvas-600.png"
+      },
+      {
+        "id": "tap-1150",
+        "actualButton": "1150 ms",
+        "sampleLabel": "1150 ms \u00b7 320 \u00d7 180",
+        "status": "8 checks passed",
+        "imageBounds": [
+          438,
+          905,
+          855,
+          1062
+        ],
+        "canvasBounds": [
+          48,
+          591,
+          1272,
+          1280
+        ],
+        "canvasSize": [
+          1224,
+          689
+        ],
+        "pixelsDifferentFromBackground": 24673,
+        "pixelExtentInCanvas": [
+          390,
+          314,
+          763,
+          419
+        ],
+        "pngSha256": "885ebf5048fab9e4fe8e4b39c96c728c9bd83ba418c128949ca0477f7a3f75cb",
+        "captureCompletedHostMonotonicMsAfterTap": 2284,
+        "measuredClearCanvasRgb": [
+          24,
+          35,
+          46
+        ],
+        "file": "canvas-1150.png"
+      },
+      {
+        "id": "back-to-600",
+        "actualButton": "600 ms",
+        "sampleLabel": "600 ms \u00b7 320 \u00d7 180",
+        "status": "8 checks passed",
+        "imageBounds": [
+          297,
+          809,
+          710,
+          970
+        ],
+        "canvasBounds": [
+          48,
+          591,
+          1272,
+          1280
+        ],
+        "canvasSize": [
+          1224,
+          689
+        ],
+        "pixelsDifferentFromBackground": 24916,
+        "pixelExtentInCanvas": [
+          249,
+          218,
+          622,
+          327
+        ],
+        "pngSha256": "5e7c2eb6ec969fb46ca3faeee53e1db60d3d2c9c8c1f46dabc1af4689cd3f804",
+        "captureCompletedHostMonotonicMsAfterTap": 2244,
+        "measuredClearCanvasRgb": [
+          24,
+          35,
+          46
+        ],
+        "file": "canvas-600.png"
+      },
+      {
+        "id": "tap-gap",
+        "actualButton": "Gap",
+        "sampleLabel": "1950 ms \u00b7 clear",
+        "status": "8 checks passed",
+        "imageBounds": null,
+        "canvasBounds": [
+          48,
+          591,
+          1272,
+          1280
+        ],
+        "canvasSize": [
+          1224,
+          689
+        ],
+        "pngSha256": "bc6ae380e31604c3ae651386215acafa19a2b8060c9956cf5547f62d11215287",
+        "captureCompletedHostMonotonicMsAfterTap": null,
+        "measuredClearCanvasRgb": [
+          24,
+          35,
+          46
+        ],
+        "pixelsDifferentFromBackground": 0,
+        "pixelExtentInCanvas": null,
+        "file": "canvas-clear.png"
+      },
+      {
+        "id": "tap-resize",
+        "actualButton": "Resize",
+        "sampleLabel": "600 ms \u00b7 640 \u00d7 360",
+        "status": "8 checks passed",
+        "imageBounds": [
+          297,
+          811,
+          681,
+          939
+        ],
+        "canvasBounds": [
+          48,
+          591,
+          1272,
+          1280
+        ],
+        "canvasSize": [
+          1224,
+          689
+        ],
+        "measuredClearCanvasRgb": [
+          24,
+          35,
+          46
+        ],
+        "pixelsDifferentFromBackground": 22821,
+        "pixelExtentInCanvas": [
+          249,
+          220,
+          619,
+          324
+        ],
+        "pngSha256": "276ccddaabf3b82fda8b2708d3bccd489d8dec8112d63f2f08d11aaaffe435de",
+        "captureCompletedHostMonotonicMsAfterTap": 2300,
+        "file": "canvas-resized.png"
+      },
+      {
+        "id": "tap-stop",
+        "actualButton": "Stop",
+        "sampleLabel": "",
+        "status": "Stopped",
+        "stopEnabled": false,
+        "imageBounds": null,
+        "canvasBounds": [
+          48,
+          617,
+          1272,
+          1306
+        ],
+        "canvasSize": [
+          1224,
+          689
+        ],
+        "measuredClearCanvasRgb": [
+          24,
+          35,
+          46
+        ],
+        "pixelsDifferentFromBackground": 0,
+        "pixelExtentInCanvas": null,
+        "pngSha256": "bc6ae380e31604c3ae651386215acafa19a2b8060c9956cf5547f62d11215287",
+        "captureCompletedHostMonotonicMsAfterTap": null,
+        "file": "canvas-clear.png"
+      }
+    ],
+    "rawSuiteLogSha256": "5e7d8fdfc3831dce4ad465259faffaaa14b124b64a91ab262fafcf54c7c13eca",
+    "manualStopLogSha256": "65eaa6d438b8aa738dc7a36b0617807520c2f2d224a17e49d5b5786bc247624a"
+  },
+  "cleanup": {
+    "probeAbsent": true,
+    "layoutAndOwnSampleAbsent": true,
+    "mainMetadataReadOnlyMatches": true,
+    "mainPreviousSignedAssociation": "b28ab6685e0efc31d9f8b939472a3a8a7b893cfb4fa6637a97ab40ee0d3587f7",
+    "sdkStoppedM0": true,
+    "hdcTargetsEmpty": true,
+    "hdcForwardingsEmpty": true,
+    "stopReceiptSha256": "df37e33acd066d4337ab2eed9302e9176595c9e22e1c758b0f3296f25f7e08f4"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "signedPackage": {
+    "source": ".tmp/gt1-hls-openwith-apple-sdk-20261124/apple-hls-preview-signed.hap",
+    "sha256": "4865306b82e0c1a212dc8d7b7356a3cc1c8d4679d7540804e67d5ea1545f54c7",
+    "bytes": 18462499
+  },
+  "retainedMainSignedPackage": {
+    "source": ".tmp/k15-engine-a-release-main-20261124/hyplayer-release-join-debug-signed.hap",
+    "sha256": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b"
+  },
+  "originalBuildManifest": {
+    "source": ".tmp/gt1-hls-openwith-apple-sdk-20261124/SHA256SUMS",
+    "sha256": "b2460f9a52954ff3b5a6a262872fba5895ef207f82c577df442bd6d2ffb96564",
+    "memberBase": ".tmp/gt1-hls-openwith-apple-sdk-20261124",
+    "entries": 23
+  },
+  "approvedSourceManifest": {
+    "source": ".tmp/gt1-hls-openwith-apple-sdk-20261124/approved-source.sha256",
+    "sha256": "547212fd10a86d8d4dbb07f0721aef72274d51d0eef987f27510972bb1b9e9bb",
+    "entries": 186,
+    "comparison": "Approved V2 differs from actual compiled source only at the two paths in sdk-compat.patch."
+  },
+  "actualCompiledSourceManifest": {
+    "source": ".tmp/gt1-hls-openwith-apple-sdk-20261124/source.sha256",
+    "sha256": "fcc879d29b189b96c0759317fe4985fe83f3a80e31c6712e85d981287250bd27",
+    "memberBase": ".tmp/gt1-hls-openwith-apple-sdk-20261124/probe",
+    "entries": 186
+  },
+  "originalDeviceManifest": {
+    "source": ".tmp/gt1-hls-openwith-apple-sdk-20261124/device/device-artifacts.sha256",
+    "sha256": "576b1d0080d6c229168225bd7b7c0b8016416d00b454e4975db18dae6360abb3",
+    "memberBase": ".tmp/gt1-hls-openwith-apple-sdk-20261124/device",
+    "entries": 56
+  },
+  "buildDiagnosticsExcerpt": {
+    "archivedAs": "sdk-build-diagnostics.log",
+    "originalInputs": [
+      {
+        "source": ".tmp/gt1-hls-openwith-apple-sdk-20261124/sdk-debug.log",
+        "sha256": "c8fd4767af3ee1532c0174f188a6cb184b1c6322f9b4994c014555525790686a",
+        "lines": [
+          1283,
+          1287,
+          1310
+        ]
+      },
+      {
+        "source": ".tmp/gt1-hls-openwith-apple-sdk-20261124/sdk-debug-20261124-200808-085272.log",
+        "sha256": "20629df8e49e799021bb93843aa329df45331157f544ac902d75c596d2ab7d44",
+        "lines": [
+          1284
+        ]
+      }
+    ]
+  },
+  "identicalDeviceRecords": [
+    {
+      "archivedAs": "docs/evidence/artifacts/gt1-hls-open-with-f879540e/consent/privacy-page/surface.png",
+      "devicePaths": [
+        "consent/privacy-page/surface.png"
+      ],
+      "sha256": "59b2785e13c3f30c943c690ecc005f3bd3ee3bc742b82fa87974a6b71518c228"
+    },
+    {
+      "archivedAs": "preview/dialog/surface.png",
+      "devicePaths": [
+        "cancel/dialog/surface.png",
+        "preview/dialog/surface.png"
+      ],
+      "sha256": "d6ff4bb036406327fa27c3b341f546592e22dfc6a025f4f7ceee5de6df079ce3"
+    },
+    {
+      "archivedAs": "consent/before-privacy-scoped.log",
+      "devicePaths": [
+        "consent/before-privacy-scoped.log",
+        "consent/raw-hilog.log"
+      ],
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    }
+  ]
+}

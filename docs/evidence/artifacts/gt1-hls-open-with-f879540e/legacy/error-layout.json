@@ -1,0 +1,20 @@
+{
+  "pid": 4415,
+  "hostObservedAt": "2026-11-24T18:05:39.933+08:00",
+  "nodes": [
+    {
+      "text": "网络连接异常",
+      "type": "Text",
+      "bounds": "[525,920][796,973]",
+      "enabled": "true",
+      "id": ""
+    },
+    {
+      "text": "重试",
+      "type": "Button",
+      "bounds": "[318,1102][642,1246]",
+      "enabled": "true",
+      "id": ""
+    }
+  ]
+}

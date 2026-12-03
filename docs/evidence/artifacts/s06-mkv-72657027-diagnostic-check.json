@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-23",
+  "environment": "API 26 x86_64 phone emulator",
+  "build": {
+    "diagnostic_debug_same_bundle": true,
+    "signed_diagnostic_hap_sha256": "7265702778785149f98546e617e58660a3f2ce7c85e9a06f2277c6b8b58921cd",
+    "unsigned_diagnostic_hap_sha256": "9f1b6bf56d62f665d4d44cdcabaf05a1c3049177e02b4aa256babe5a29423f91",
+    "base_input_count": 2051,
+    "base_input_manifest_sha256": "8323cafa7bd13e7798f39b74ac4f30d48bba4c4fe3f87a2b736dac5be634385e",
+    "diagnostic_input_count": 2052,
+    "diagnostic_input_manifest_sha256": "41699511116073032890d4d29c7ff55684aa351b3e3e2bcea9f8855ba8dfd81e",
+    "diagnostic_owned_sources": {
+      "entry/src/main/ets/core/player/S06LocalTrace.ets": "0a6f208a51802a5b717b028d4c09118664a91e8cca4441c900d7ce5c6c90f4db",
+      "entry/src/main/ets/engine/AvPlayerEngine.ets": "ddc605adb87ef60e73907e44cd8b95813d624419ccf1b30619649df544e76e61",
+      "entry/src/main/ets/pages/PlayerPage.ets": "2e035b81b8d4939d8dfd62a6823c589b666cc16df70df2d77b5cf36f48058db4"
+    },
+    "normal_hap_restored_sha256": "7806e4aa377b9e600ec7141d77308c1679186aae85b04c87ca3f5558ecdb9191"
+  },
+  "fixture": {
+    "bytes": 1912374,
+    "sha256": "29944fdc140db76e4161c1969d09289bf70f72e0cf7a8c76e552e4ef84469d97"
+  },
+  "same_native_process": true,
+  "native_pid": 4411,
+  "native_seek_commands": 0,
+  "track_2_english": {
+    "burnedClockMs": 6333,
+    "burnedFrame": 152,
+    "visible": "S06 EN 3",
+    "selectionConfirmed": true
+  },
+  "track_3_chinese": {
+    "burnedClockMs": 9833,
+    "burnedFrame": 236,
+    "visible": "S06 中文 4",
+    "selectedRowConfirmedBeforeOff": true
+  },
+  "off": {
+    "sameBurnedVideoFrame": 236,
+    "captionDisappearedInCapturedFrame": true,
+    "nativeSelectionResult": "rejected",
+    "resultCode": 1,
+    "nativeErrorField": -1,
+    "recoverySelectedTrack": 3,
+    "recoveryConfirmed": true,
+    "postActionTrackRowsVisible": false
+  },
+  "paused_comparison": {
+    "caption_region": {
+      "beforeSha256": "ca088d62132be1197bbf00b9001b033922f260c561b10c97fb60d50a44cc17cd",
+      "afterSha256": "3bc6bc0f01cf1e70f881ad3ae64f5fd81ce58fa8879bafcc682765e310bead5f",
+      "beforeAfterPixelsEqual": false
+    },
+    "video_region": {
+      "beforeSha256": "130d0c6b5c8c65e209fec20b4e57089281227943199e8715943d1c8c42eb904b",
+      "afterSha256": "130d0c6b5c8c65e209fec20b4e57089281227943199e8715943d1c8c42eb904b",
+      "beforeAfterPixelsEqual": true
+    }
+  },
+  "cue_crop_sha256": "e40a40602e4637dc27f926910324327814f53e30147dcc9949cccc2368d46490",
+  "cleanup": {
+    "restored_normal_sdk_verified": true,
+    "test_media_and_library_row_removed": true,
+    "local_only": true,
+    "follow_system": true,
+    "keep_queue": false,
+    "test_emulator_stopped": true,
+    "hdc_targets_and_forwarding_empty": true
+  },
+  "scope": "Visible MKV English and Chinese one at a time on the diagnostic build. Native track deselection rejected and recovered track 3. Durable Off and ordinary signed product confirmation remain pending."
+}

@@ -1,0 +1,115 @@
+{
+  "debug": {
+    "unsignedSha256": "afcf6e4731726225ded78c6fd0cc8e6742042243daaca596ffc39303e6febe0c",
+    "sourceSha256": "38e5587515f58a620d7c0c58b566df77c2e0e32d0dc9ae9d1cec6091364ab031",
+    "bundle": "com.hyplayer.k15avsync",
+    "abiArtifacts": {
+      "arm64-v8a": {
+        "sha256": "7aac4dccd45f8a1fa1b032538310d8ceffd1f4128c1575e54eab8709950c965a",
+        "bytes": 864216,
+        "align": 16384,
+        "nativeNamesPresent": true,
+        "needed": [
+          "libace_napi.z.so",
+          "libc.so",
+          "libdeviceinfo_ndk.z.so",
+          "libhilog_ndk.z.so",
+          "libnative_media_acodec.so",
+          "libnative_media_avdemuxer.so",
+          "libnative_media_avsource.so",
+          "libnative_media_codecbase.so",
+          "libnative_media_core.so",
+          "libohaudio.so",
+          "libuv.so"
+        ]
+      },
+      "x86_64": {
+        "sha256": "a43ba19f51025789c86a8f32d41f98904d0f1761ccd7649a33e934b06d404319",
+        "bytes": 872472,
+        "align": 16384,
+        "nativeNamesPresent": true,
+        "needed": [
+          "libace_napi.z.so",
+          "libc.so",
+          "libdeviceinfo_ndk.z.so",
+          "libhilog_ndk.z.so",
+          "libnative_media_acodec.so",
+          "libnative_media_avdemuxer.so",
+          "libnative_media_avsource.so",
+          "libnative_media_codecbase.so",
+          "libnative_media_core.so",
+          "libohaudio.so",
+          "libuv.so"
+        ]
+      }
+    },
+    "rawStereoFixturePresent": false,
+    "permissions": [
+      "ohos.permission.FILE_ACCESS_PERSIST",
+      "ohos.permission.GET_NETWORK_INFO",
+      "ohos.permission.INTERNET",
+      "ohos.permission.KEEP_BACKGROUND_RUNNING",
+      "ohos.permission.PRIVACY_WINDOW",
+      "ohos.permission.VIBRATE"
+    ],
+    "abc": {
+      "sha256": "abe802613e1930a6454f776fd520a68d596f79bce59e60baba3f7cdd31e019c6",
+      "ordinaryLibraryControlNames": [
+        "openLocalAudio",
+        "playLocalAudio",
+        "pauseLocalAudio",
+        "closeLocalAudio",
+        "snapshotLocalAudio",
+        "Engine B \u00b7 AAC",
+        "NativeLocalAudioPlayback",
+        "NativeLocalAudioSession",
+        "readMatroskaAacClock",
+        "playSelectedNativeAac"
+      ]
+    }
+  },
+  "release": {
+    "unsignedSha256": "6744f87c5ff4bd97a20ec24eb65ac2551da47c71f69af1bac9d0e95ef7f1f168",
+    "sourceSha256": "e3ac5047d75d0f75cc122a895dab66588829af867a82b38278bde8022e585a6f",
+    "bundle": "com.hy.player",
+    "abiArtifacts": {
+      "arm64-v8a": {
+        "sha256": "ead800f6ae9bedebed1c5a5d134fb2f9a76b76e657fa2c8b950e358cb1e2b4b1",
+        "bytes": 396136,
+        "align": 16384,
+        "nativeNamesPresent": false,
+        "needed": [
+          "libace_napi.z.so",
+          "libc.so",
+          "libdeviceinfo_ndk.z.so",
+          "libhilog_ndk.z.so",
+          "libnative_media_codecbase.so",
+          "libnative_media_core.so"
+        ]
+      },
+      "x86_64": {
+        "sha256": "50f13a3057cd863badaed65851e827d751075337fdc9487527ae6a89d4a79587",
+        "bytes": 406672,
+        "align": 16384,
+        "nativeNamesPresent": false,
+        "needed": [
+          "libace_napi.z.so",
+          "libc.so",
+          "libdeviceinfo_ndk.z.so",
+          "libhilog_ndk.z.so",
+          "libnative_media_codecbase.so",
+          "libnative_media_core.so"
+        ]
+      }
+    },
+    "rawStereoFixturePresent": false,
+    "permissions": [
+      "ohos.permission.FILE_ACCESS_PERSIST",
+      "ohos.permission.GET_NETWORK_INFO",
+      "ohos.permission.INTERNET",
+      "ohos.permission.KEEP_BACKGROUND_RUNNING",
+      "ohos.permission.PRIVACY_WINDOW",
+      "ohos.permission.VIBRATE"
+    ]
+  }
+}

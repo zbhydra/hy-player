@@ -1,0 +1,14 @@
+prefix=/e/work/project/hy-player/entry/src/main/cpp/thirdparty/x86_64
+exec_prefix=${prefix}
+libdir=/e/work/project/hy-player/entry/src/main/cpp/thirdparty/x86_64/lib
+includedir=/e/work/project/hy-player/entry/src/main/cpp/thirdparty/x86_64/include
+
+Name: libavformat
+Description: FFmpeg container format library
+Version: 63.1.102
+Requires: 
+Requires.private: libavcodec >= 63.1.102, libswresample >= 7.1.102, libavutil >= 61.1.102
+Conflicts:
+Libs: -L${libdir}  -lavformat 
+Libs.private: -lm -lz
+Cflags: -I${includedir}

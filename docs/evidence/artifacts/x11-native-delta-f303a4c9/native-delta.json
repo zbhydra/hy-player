@@ -1,0 +1,700 @@
+{
+  "reviewDate": "2026-11-24",
+  "scope": "Exact HAP native inventory and prior advisory applicability by byte identity",
+  "reviewMethod": "SHA-256 of frozen inputs, duplicate-safe ZIP reads, byte equality, ELF program-header and DT_NEEDED reads in memory, source and vendor pin verification",
+  "baselineAndCandidate": {
+    "b28-debug-signed": {
+      "path": ".tmp/p12-v3-main-device-20261123/p12-v3-main-debug-signed.hap",
+      "sha256": "b28ab6685e0efc31d9f8b939472a3a8a7b893cfb4fa6637a97ab40ee0d3587f7",
+      "zipFileCount": 37,
+      "hapBytes": 24595230,
+      "requestPermissions": [
+        "ohos.permission.FILE_ACCESS_PERSIST",
+        "ohos.permission.GET_NETWORK_INFO",
+        "ohos.permission.INTERNET",
+        "ohos.permission.KEEP_BACKGROUND_RUNNING",
+        "ohos.permission.PRIVACY_WINDOW",
+        "ohos.permission.VIBRATE"
+      ],
+      "licenseNamedZipMembers": [],
+      "rawAssets": [
+        "resources/rawfile/player_confirm.wav",
+        "resources/rawfile/probe_local.mp4",
+        "resources/rawfile/sample_audio_90s.mp3",
+        "resources/rawfile/sample_video_75s.mp4",
+        "resources/rawfile/subtitle_big5.smi",
+        "resources/rawfile/subtitle_demo.ass",
+        "resources/rawfile/subtitle_demo.smi",
+        "resources/rawfile/subtitle_demo.srt",
+        "resources/rawfile/subtitle_demo.sub",
+        "resources/rawfile/subtitle_gbk.srt",
+        "resources/rawfile/subtitle_long.srt",
+        "resources/rawfile/subtitle_secondary.vtt",
+        "resources/rawfile/subtitle_utf16be.srt",
+        "resources/rawfile/subtitle_utf16le.vtt"
+      ]
+    },
+    "b28-release-unsigned": {
+      "path": ".tmp/p12-v3-main-device-20261123/p12-v3-main-release-unsigned.hap",
+      "sha256": "e5d9f03ee1a541c6da77208f188b4f8490b19db7921fb2409887ef9981f1420c",
+      "zipFileCount": 22,
+      "hapBytes": 16111740,
+      "requestPermissions": [
+        "ohos.permission.FILE_ACCESS_PERSIST",
+        "ohos.permission.GET_NETWORK_INFO",
+        "ohos.permission.INTERNET",
+        "ohos.permission.KEEP_BACKGROUND_RUNNING",
+        "ohos.permission.PRIVACY_WINDOW",
+        "ohos.permission.VIBRATE"
+      ],
+      "licenseNamedZipMembers": [],
+      "rawAssets": [
+        "resources/rawfile/player_confirm.wav"
+      ]
+    },
+    "f303-debug-unsigned": {
+      "path": ".tmp/s12-pixelmap-main-20261123/s12-pixelmap-main-debug-unsigned.hap",
+      "sha256": "5c0b6466d1b995ec57f5379299a25eb9d44781e4ae53002071d32e321103f3f1",
+      "zipFileCount": 36,
+      "hapBytes": 24321457,
+      "requestPermissions": [
+        "ohos.permission.FILE_ACCESS_PERSIST",
+        "ohos.permission.GET_NETWORK_INFO",
+        "ohos.permission.INTERNET",
+        "ohos.permission.KEEP_BACKGROUND_RUNNING",
+        "ohos.permission.PRIVACY_WINDOW",
+        "ohos.permission.VIBRATE"
+      ],
+      "licenseNamedZipMembers": [],
+      "rawAssets": [
+        "resources/rawfile/player_confirm.wav",
+        "resources/rawfile/probe_local.mp4",
+        "resources/rawfile/sample_audio_90s.mp3",
+        "resources/rawfile/sample_video_75s.mp4",
+        "resources/rawfile/subtitle_big5.smi",
+        "resources/rawfile/subtitle_demo.ass",
+        "resources/rawfile/subtitle_demo.smi",
+        "resources/rawfile/subtitle_demo.srt",
+        "resources/rawfile/subtitle_demo.sub",
+        "resources/rawfile/subtitle_gbk.srt",
+        "resources/rawfile/subtitle_long.srt",
+        "resources/rawfile/subtitle_secondary.vtt",
+        "resources/rawfile/subtitle_utf16be.srt",
+        "resources/rawfile/subtitle_utf16le.vtt"
+      ]
+    },
+    "f303-debug-signed": {
+      "path": ".tmp/s12-pixelmap-main-20261123/s12-pixelmap-main-debug-signed.hap",
+      "sha256": "f303a4c9309a998ecc4e5e6806e8dcbf5044e36160c8b3b81ebd70e7f8b38ea5",
+      "zipFileCount": 37,
+      "hapBytes": 24595098,
+      "requestPermissions": [
+        "ohos.permission.FILE_ACCESS_PERSIST",
+        "ohos.permission.GET_NETWORK_INFO",
+        "ohos.permission.INTERNET",
+        "ohos.permission.KEEP_BACKGROUND_RUNNING",
+        "ohos.permission.PRIVACY_WINDOW",
+        "ohos.permission.VIBRATE"
+      ],
+      "licenseNamedZipMembers": [],
+      "rawAssets": [
+        "resources/rawfile/player_confirm.wav",
+        "resources/rawfile/probe_local.mp4",
+        "resources/rawfile/sample_audio_90s.mp3",
+        "resources/rawfile/sample_video_75s.mp4",
+        "resources/rawfile/subtitle_big5.smi",
+        "resources/rawfile/subtitle_demo.ass",
+        "resources/rawfile/subtitle_demo.smi",
+        "resources/rawfile/subtitle_demo.srt",
+        "resources/rawfile/subtitle_demo.sub",
+        "resources/rawfile/subtitle_gbk.srt",
+        "resources/rawfile/subtitle_long.srt",
+        "resources/rawfile/subtitle_secondary.vtt",
+        "resources/rawfile/subtitle_utf16be.srt",
+        "resources/rawfile/subtitle_utf16le.vtt"
+      ]
+    },
+    "f303-release-unsigned": {
+      "path": ".tmp/s12-pixelmap-main-20261123/s12-pixelmap-main-release-unsigned.hap",
+      "sha256": "2e3b9c664f20490275c1ccf4719fe3cd10223fceb9c8992e4b92956158b18105",
+      "zipFileCount": 22,
+      "hapBytes": 16112044,
+      "requestPermissions": [
+        "ohos.permission.FILE_ACCESS_PERSIST",
+        "ohos.permission.GET_NETWORK_INFO",
+        "ohos.permission.INTERNET",
+        "ohos.permission.KEEP_BACKGROUND_RUNNING",
+        "ohos.permission.PRIVACY_WINDOW",
+        "ohos.permission.VIBRATE"
+      ],
+      "licenseNamedZipMembers": [],
+      "rawAssets": [
+        "resources/rawfile/player_confirm.wav"
+      ]
+    }
+  },
+  "debugSignedCommonEntriesIdenticalCount": 36,
+  "debugSignedAddedEntries": [
+    ".pages.info"
+  ],
+  "debugSignedPagesInfoMatchesB28": true,
+  "f303SourceManifest": {
+    "entries": 2062,
+    "sha256": "b220bb80724883ee9084747702d953318b533b6b12dfb8d81d93dce4fceb49e4",
+    "changedPathsFromB28": [
+      "entry/src/main/ets/features/subtitles/SubtitlePgs.ets"
+    ]
+  },
+  "baselineArtifacts": [
+    {
+      "path": "docs/evidence/artifacts/x11-native-sbom-b28ab668/SHA256SUMS",
+      "sha256": "37bf270f862432f6314de2b283c64b9e9c064f146325ef5b37aa387badb7fd2d"
+    },
+    {
+      "path": "docs/evidence/artifacts/x11-native-sbom-b28ab668/native-provenance.json",
+      "sha256": "288aba8a68b710a56156ffaf8e5a10853cc5fc131f01f5cfe4612db5876eeea5"
+    },
+    {
+      "path": "docs/evidence/artifacts/x11-native-sbom-b28ab668/SBOM-arm64-v8a.cdx.json",
+      "sha256": "e692014d9cdd3e27eec2644f3437d72a504c4a327357d106c6206bdaba2175eb"
+    },
+    {
+      "path": "docs/evidence/artifacts/x11-native-sbom-b28ab668/SBOM-x86_64.cdx.json",
+      "sha256": "b24d7434ad5ffca444247cfa137767cfc055d7f3a44cd785fb4ba68457d3d718"
+    },
+    {
+      "path": "docs/evidence/artifacts/x11-advisory-applicability-b28ab668/SHA256SUMS",
+      "sha256": "3e012d516e6d650cc996a1c354ce53a936ee52f3cbc8c7ccb7287117e28c8ab1"
+    },
+    {
+      "path": "docs/evidence/artifacts/x11-advisory-applicability-b28ab668/b28-configuration.json",
+      "sha256": "7a29ba398933bb781c86a5022cdfa3bbf9aa8cf267eaefea886abc37c504ae53"
+    },
+    {
+      "path": ".tmp/p12-v3-main-device-20261123/package-release-proof.json",
+      "sha256": "daf081261ce9d563536aada589b65a1eca4fcd73dfa93d8159f3822fd59ae7c1"
+    },
+    {
+      "path": ".tmp/s12-pixelmap-main-20261123/package-release-proof.json",
+      "sha256": "7cab98dc8c4a1a0f582abc38393ceada30340ac00b582f09744c03c4f2e8a4d1"
+    }
+  ],
+  "verification": {
+    "existingDebugVerifier": {
+      "path": "docs/evidence/artifacts/x11-native-sbom-b28ab668/native_sbom.py",
+      "sha256": "e6fba6b7ca423b5a34250508f3bc51d3a6b58deeca37babc7f145e2f93e3d964"
+    },
+    "existingDebugVerifierInputs": {
+      "path": ".tmp/x11-f303-native-review-20261124/inputs.json",
+      "sha256": "09ad463c2dc25c8293b047475a8030fcec812e7bc01c2d1c628cc61f58f0c528"
+    },
+    "sdkVerifierExecutedInThisReview": false,
+    "newDeviceEvidence": false,
+    "sourceOfDebugSignatureEvidence": "Archived SDK verify-app transactions and original exact build evidence"
+  },
+  "abis": {
+    "arm64-v8a": {
+      "debugNative": {
+        "libavcodec.so.63": {
+          "sha256": "a815889f964b6b9fe44a039cd08bd00b4015b7a949000bbe578f3c5370e45820",
+          "bytes": 3760304,
+          "soname": "libavcodec.so.63",
+          "needed": [
+            "libswresample.so.7",
+            "libavutil.so.61",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        },
+        "libavformat.so.63": {
+          "sha256": "d901737c3c3175729ca239b8fec33594313856cc82a34291116727dc9a6588a1",
+          "bytes": 600288,
+          "soname": "libavformat.so.63",
+          "needed": [
+            "libavcodec.so.63",
+            "libavutil.so.61",
+            "libz.so",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        },
+        "libavutil.so.61": {
+          "sha256": "3321f76b7e97ddd60ea61a8139d8a4226794d766692b866525eec02540401208",
+          "bytes": 685176,
+          "soname": "libavutil.so.61",
+          "needed": [
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        },
+        "libcapability.so": {
+          "sha256": "e766cc7850e6897659d0be1a59810d662aa6e2cfb94ad116c887e675df62b238",
+          "bytes": 518320,
+          "soname": "libcapability.so",
+          "needed": [
+            "libace_napi.z.so",
+            "libhilog_ndk.z.so",
+            "libdeviceinfo_ndk.z.so",
+            "libnative_media_codecbase.so",
+            "libnative_media_core.so",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": []
+        },
+        "libsubtitlepgs.so": {
+          "sha256": "af9855f9de9a0d580d22efe523e36bc7eff9d19f83cc8c5a3467436c53ecafb2",
+          "bytes": 575928,
+          "soname": "libsubtitlepgs.so",
+          "needed": [
+            "libavformat.so.63",
+            "libavcodec.so.63",
+            "libavutil.so.61",
+            "libswresample.so.7",
+            "libace_napi.z.so",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        },
+        "libswresample.so.7": {
+          "sha256": "6e82b13f93c4c54c32d39e483cb1afc8bbe2fad30ebe63558447d2f4d38e3356",
+          "bytes": 92056,
+          "soname": "libswresample.so.7",
+          "needed": [
+            "libavutil.so.61",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        }
+      },
+      "releaseNative": {
+        "libavcodec.so.63": {
+          "sha256": "a815889f964b6b9fe44a039cd08bd00b4015b7a949000bbe578f3c5370e45820",
+          "bytes": 3760304,
+          "soname": "libavcodec.so.63",
+          "needed": [
+            "libswresample.so.7",
+            "libavutil.so.61",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        },
+        "libavformat.so.63": {
+          "sha256": "d901737c3c3175729ca239b8fec33594313856cc82a34291116727dc9a6588a1",
+          "bytes": 600288,
+          "soname": "libavformat.so.63",
+          "needed": [
+            "libavcodec.so.63",
+            "libavutil.so.61",
+            "libz.so",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        },
+        "libavutil.so.61": {
+          "sha256": "3321f76b7e97ddd60ea61a8139d8a4226794d766692b866525eec02540401208",
+          "bytes": 685176,
+          "soname": "libavutil.so.61",
+          "needed": [
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        },
+        "libcapability.so": {
+          "sha256": "ead800f6ae9bedebed1c5a5d134fb2f9a76b76e657fa2c8b950e358cb1e2b4b1",
+          "bytes": 396136,
+          "soname": "libcapability.so",
+          "needed": [
+            "libace_napi.z.so",
+            "libhilog_ndk.z.so",
+            "libdeviceinfo_ndk.z.so",
+            "libnative_media_codecbase.so",
+            "libnative_media_core.so",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": []
+        },
+        "libsubtitlepgs.so": {
+          "sha256": "0fcc2a5c0546f68888c6b74708e2254be99bbbc979d5dd31864e69e92d314adb",
+          "bytes": 461240,
+          "soname": "libsubtitlepgs.so",
+          "needed": [
+            "libavformat.so.63",
+            "libavcodec.so.63",
+            "libavutil.so.61",
+            "libswresample.so.7",
+            "libace_napi.z.so",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        },
+        "libswresample.so.7": {
+          "sha256": "6e82b13f93c4c54c32d39e483cb1afc8bbe2fad30ebe63558447d2f4d38e3356",
+          "bytes": 92056,
+          "soname": "libswresample.so.7",
+          "needed": [
+            "libavutil.so.61",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        }
+      },
+      "debugMatchesB28Debug": true,
+      "releaseMatchesB28Release": true,
+      "debugReleaseByteDifferences": [
+        "libcapability.so",
+        "libsubtitlepgs.so"
+      ],
+      "sdkExternalNeeded": [
+        "libace_napi.z.so",
+        "libc.so",
+        "libdeviceinfo_ndk.z.so",
+        "libhilog_ndk.z.so",
+        "libnative_media_codecbase.so",
+        "libnative_media_core.so",
+        "libz.so"
+      ],
+      "ffmpeg": {
+        "version": "9.0.2",
+        "sourceArchive": {
+          "path": "entry/src/main/cpp/thirdparty/sources/ffmpeg-9.0.2.tar.xz",
+          "sha256": "8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e"
+        },
+        "artifactManifest": {
+          "path": "entry/src/main/cpp/thirdparty/arm64-v8a/ARTIFACTS.sha256",
+          "sha256": "fe9d27f85518de0682d2723801e2ff4a906142501c38e749ae87c7152f0ced0c"
+        },
+        "configPins": {
+          "entry/src/main/cpp/thirdparty/arm64-v8a/build-info/ffmpeg.txt": "9901a76fce39a84180d18406534c58aedb98cf61458c5c7e78b2e65adee7fcd5",
+          "entry/src/main/cpp/thirdparty/arm64-v8a/build-info/ffmpeg/config.h": "4305943de6b5961e7ac197388fa710ace9d81db822e32bae4f280b87d1d8ee34",
+          "entry/src/main/cpp/thirdparty/arm64-v8a/build-info/ffmpeg/config_components.h": "07053ead50e3bb058f2b3c8bde19a7187a808f61f297a127a4655680185d5e38",
+          "entry/src/main/cpp/thirdparty/arm64-v8a/build-info/ffmpeg/config.mak": "d0efbc564fe03b33b7b3ceb595b6ddefec3ee5a071bb74357c8530a866312fec",
+          "entry/src/main/cpp/thirdparty/arm64-v8a/build-info/ffmpeg/config.log": "e61aa6e856debdb246b3cfcd9fe76b17976fe124d7f9fce18f3cc86d25c4b7cb"
+        },
+        "enabledProtocols": [
+          "file",
+          "pipe"
+        ],
+        "macros": {
+          "NETWORK": 0,
+          "MBEDTLS": 0,
+          "OPENSSL": 0,
+          "GNUTLS": 0,
+          "HLS_DEMUXER": 0,
+          "HLS_MUXER": 0,
+          "RTSP_DEMUXER": 0,
+          "RTSP_MUXER": 0,
+          "TLS_PROTOCOL": 0,
+          "HTTP_PROTOCOL": 0,
+          "HTTPS_PROTOCOL": 0,
+          "RTMP_PROTOCOL": 0,
+          "RTP_PROTOCOL": 0,
+          "TCP_PROTOCOL": 0,
+          "UDP_PROTOCOL": 0,
+          "FILE_PROTOCOL": 1,
+          "PIPE_PROTOCOL": 1
+        },
+        "license": "LGPL-2.1-or-later",
+        "embeddedElfLicenseLabel": "LGPL version 2.1 or later",
+        "companionSourceLicenseFiles": {
+          "entry/src/main/cpp/thirdparty/licenses/ffmpeg/COPYING.LGPLv2.1": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30",
+          "entry/src/main/cpp/thirdparty/licenses/ffmpeg/COPYING.LGPLv3": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
+          "entry/src/main/cpp/thirdparty/licenses/ffmpeg/LICENSE.md": "2e1d16c72fd74e12063776371da757322f8b77589386532f4fd8634bde7de1af"
+        }
+      },
+      "s14LibraryNamePresentInElfOrDynamicNeeded": false
+    },
+    "x86_64": {
+      "debugNative": {
+        "libavcodec.so.63": {
+          "sha256": "47d51b6d540d664954da5de3e63dea5d47a0a2c580260646571d6bf1aa26ee61",
+          "bytes": 5003368,
+          "soname": "libavcodec.so.63",
+          "needed": [
+            "libswresample.so.7",
+            "libavutil.so.61",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        },
+        "libavformat.so.63": {
+          "sha256": "8e91ebfd0cb172466c8b2917afffce78266852834a2b6866a2fbd7599e20203b",
+          "bytes": 630024,
+          "soname": "libavformat.so.63",
+          "needed": [
+            "libavcodec.so.63",
+            "libavutil.so.61",
+            "libz.so",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        },
+        "libavutil.so.61": {
+          "sha256": "0172b5e23e54625f803af9ae151a0769f18be0dcd193d667157920155bb97001",
+          "bytes": 836992,
+          "soname": "libavutil.so.61",
+          "needed": [
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        },
+        "libcapability.so": {
+          "sha256": "260d3435fe4784e5840dc01013d6338467e470d27cd75dd252952cc1185d756c",
+          "bytes": 524424,
+          "soname": "libcapability.so",
+          "needed": [
+            "libace_napi.z.so",
+            "libhilog_ndk.z.so",
+            "libdeviceinfo_ndk.z.so",
+            "libnative_media_codecbase.so",
+            "libnative_media_core.so",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": []
+        },
+        "libsubtitlepgs.so": {
+          "sha256": "7e0c723feb0d099ffab539aa1293aec61a0e2a7931e092ce0c390c5ce0ebb5c0",
+          "bytes": 592320,
+          "soname": "libsubtitlepgs.so",
+          "needed": [
+            "libavformat.so.63",
+            "libavcodec.so.63",
+            "libavutil.so.61",
+            "libswresample.so.7",
+            "libace_napi.z.so",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        },
+        "libswresample.so.7": {
+          "sha256": "1e970938a61b34dacb83864c1adb24f1b39267238cb5f6ff0923c1cd0d166902",
+          "bytes": 135656,
+          "soname": "libswresample.so.7",
+          "needed": [
+            "libavutil.so.61",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        }
+      },
+      "releaseNative": {
+        "libavcodec.so.63": {
+          "sha256": "47d51b6d540d664954da5de3e63dea5d47a0a2c580260646571d6bf1aa26ee61",
+          "bytes": 5003368,
+          "soname": "libavcodec.so.63",
+          "needed": [
+            "libswresample.so.7",
+            "libavutil.so.61",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        },
+        "libavformat.so.63": {
+          "sha256": "8e91ebfd0cb172466c8b2917afffce78266852834a2b6866a2fbd7599e20203b",
+          "bytes": 630024,
+          "soname": "libavformat.so.63",
+          "needed": [
+            "libavcodec.so.63",
+            "libavutil.so.61",
+            "libz.so",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        },
+        "libavutil.so.61": {
+          "sha256": "0172b5e23e54625f803af9ae151a0769f18be0dcd193d667157920155bb97001",
+          "bytes": 836992,
+          "soname": "libavutil.so.61",
+          "needed": [
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        },
+        "libcapability.so": {
+          "sha256": "50f13a3057cd863badaed65851e827d751075337fdc9487527ae6a89d4a79587",
+          "bytes": 406672,
+          "soname": "libcapability.so",
+          "needed": [
+            "libace_napi.z.so",
+            "libhilog_ndk.z.so",
+            "libdeviceinfo_ndk.z.so",
+            "libnative_media_codecbase.so",
+            "libnative_media_core.so",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": []
+        },
+        "libsubtitlepgs.so": {
+          "sha256": "8504400a279c364233697bf97e718218672e013ee6440d7234a0ebe589a96824",
+          "bytes": 461248,
+          "soname": "libsubtitlepgs.so",
+          "needed": [
+            "libavformat.so.63",
+            "libavcodec.so.63",
+            "libavutil.so.61",
+            "libswresample.so.7",
+            "libace_napi.z.so",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        },
+        "libswresample.so.7": {
+          "sha256": "1e970938a61b34dacb83864c1adb24f1b39267238cb5f6ff0923c1cd0d166902",
+          "bytes": 135656,
+          "soname": "libswresample.so.7",
+          "needed": [
+            "libavutil.so.61",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        }
+      },
+      "debugMatchesB28Debug": true,
+      "releaseMatchesB28Release": true,
+      "debugReleaseByteDifferences": [
+        "libcapability.so",
+        "libsubtitlepgs.so"
+      ],
+      "sdkExternalNeeded": [
+        "libace_napi.z.so",
+        "libc.so",
+        "libdeviceinfo_ndk.z.so",
+        "libhilog_ndk.z.so",
+        "libnative_media_codecbase.so",
+        "libnative_media_core.so",
+        "libz.so"
+      ],
+      "ffmpeg": {
+        "version": "9.0.2",
+        "sourceArchive": {
+          "path": "entry/src/main/cpp/thirdparty/sources/ffmpeg-9.0.2.tar.xz",
+          "sha256": "8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e"
+        },
+        "artifactManifest": {
+          "path": "entry/src/main/cpp/thirdparty/x86_64/ARTIFACTS.sha256",
+          "sha256": "c3de97094d9c9b6b2cfcb40d6fa85f991d1306555cc11209d0bf1e60cbd2d3d3"
+        },
+        "configPins": {
+          "entry/src/main/cpp/thirdparty/x86_64/build-info/ffmpeg.txt": "67bfc6c2002563a46543e3790258bfc78ab746762c5cd94e0a2772e927857977",
+          "entry/src/main/cpp/thirdparty/x86_64/build-info/ffmpeg/config.h": "e831c9dad6b11ac0be0254b0010d5283215c6fbb379aa90e04daadeb1e6d4a19",
+          "entry/src/main/cpp/thirdparty/x86_64/build-info/ffmpeg/config_components.h": "07053ead50e3bb058f2b3c8bde19a7187a808f61f297a127a4655680185d5e38",
+          "entry/src/main/cpp/thirdparty/x86_64/build-info/ffmpeg/config.mak": "3d90cfaf78112d2f0ff1b2aaceabd7953180755c84af2da09754bb3b24a0882d",
+          "entry/src/main/cpp/thirdparty/x86_64/build-info/ffmpeg/config.log": "e2513305dda58c94127fc3250c55391de2f8d038f3b2c3f04c87a3a8afa55a11"
+        },
+        "enabledProtocols": [
+          "file",
+          "pipe"
+        ],
+        "macros": {
+          "NETWORK": 0,
+          "MBEDTLS": 0,
+          "OPENSSL": 0,
+          "GNUTLS": 0,
+          "HLS_DEMUXER": 0,
+          "HLS_MUXER": 0,
+          "RTSP_DEMUXER": 0,
+          "RTSP_MUXER": 0,
+          "TLS_PROTOCOL": 0,
+          "HTTP_PROTOCOL": 0,
+          "HTTPS_PROTOCOL": 0,
+          "RTMP_PROTOCOL": 0,
+          "RTP_PROTOCOL": 0,
+          "TCP_PROTOCOL": 0,
+          "UDP_PROTOCOL": 0,
+          "FILE_PROTOCOL": 1,
+          "PIPE_PROTOCOL": 1
+        },
+        "license": "LGPL-2.1-or-later",
+        "embeddedElfLicenseLabel": "LGPL version 2.1 or later",
+        "companionSourceLicenseFiles": {
+          "entry/src/main/cpp/thirdparty/licenses/ffmpeg/COPYING.LGPLv2.1": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30",
+          "entry/src/main/cpp/thirdparty/licenses/ffmpeg/COPYING.LGPLv3": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
+          "entry/src/main/cpp/thirdparty/licenses/ffmpeg/LICENSE.md": "2e1d16c72fd74e12063776371da757322f8b77589386532f4fd8634bde7de1af"
+        }
+      },
+      "s14LibraryNamePresentInElfOrDynamicNeeded": false
+    }
+  },
+  "advisoryCarryForward": {
+    "CVE-2026-107660": "Previously recorded 9.0.2 is outside published ranges and mbedTLS/TLS are disabled",
+    "CVE-2026-107695": "Previously recorded 9.0.2 is outside published range and HLS demux/mux are disabled",
+    "CVE-2026-107696": "Previously recorded version range includes 9.0.2. Both exact FFmpeg ABIs disable network and RTSP demux/mux"
+  },
+  "gateReferences": {
+    "G-E3": {
+      "state": "OPEN",
+      "reference": "docs/GATES.md:27"
+    },
+    "G-E4": {
+      "state": "OPEN",
+      "reference": "docs/GATES.md:28"
+    },
+    "G-T2": {
+      "state": "OPEN",
+      "reference": "docs/GATES.md:40"
+    }
+  }
+}

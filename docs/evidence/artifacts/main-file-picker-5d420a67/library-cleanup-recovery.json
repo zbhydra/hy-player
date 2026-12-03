@@ -1,0 +1,6 @@
+{
+  "previousStorageReceipt": "storage-and-helper-cleanup-before-library.json",
+  "collectorIssue": "The borrowed deletion helper searched for the packaged sample label after opening multi-select.",
+  "recoveredUsingFilename": "L13-1124-A.mp4",
+  "previousDeleteConfirmationPressed": false
+}

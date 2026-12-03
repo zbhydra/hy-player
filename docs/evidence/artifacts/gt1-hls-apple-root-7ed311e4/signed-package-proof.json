@@ -1,0 +1,44 @@
+{
+  "bundle": "com.dynoai.hyplayer.hlsapplerootprobe",
+  "ability": "ProbeAbility",
+  "logTag": "Gt1HlsAppleRoot",
+  "minApi": 20,
+  "targetApi": 26,
+  "compileSdkVersion": "26.0.0.105",
+  "permissions": [
+    "ohos.permission.INTERNET"
+  ],
+  "approvedResponses": [
+    {
+      "role": "playlist",
+      "url": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear1/prog_index.m3u8",
+      "bytes": 6701,
+      "sha256": "9c4ee30ac8316563e952ed62039bc55d0e3bc45a744a14f058e5ed58622cfe54"
+    },
+    {
+      "role": "first-segment",
+      "url": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear1/fileSequence0.ts",
+      "bytes": 291588,
+      "sha256": "8a19a92c6846d7aec855d386df4a9ee8a12acbe068eff59f7c5955cfc3058e39"
+    }
+  ],
+  "rewrittenRootBytes": 4531,
+  "plannedNames": 181,
+  "servedNames": [
+    "root.m3u8",
+    "r1.ts"
+  ],
+  "packagedMediaFiles": 0,
+  "addedBySigning": [
+    ".pages.info"
+  ],
+  "acquisitionManifestSha256": "f2c1fcb5f7bb338cb55d2511adb0c43110a957e894ddaf2fed6325b9fd54f2c4",
+  "sourceManifestSha256": "f4ff018a0afe9bbdee3ca11ff9985d4ed82f60f166e9caef5e68880cb287a6bb",
+  "arktsBytecodeSha256": "a6cc9cf6cbc3cc0bf1e85ce5d2f11567d1b48ce61d357ef3afa08fd92a31b40d",
+  "bytes": 337402,
+  "sha256": "7ed311e448291aeaed3eebce5b007664a8e39950b393b9ea195b00bb9d8e99d3",
+  "unsignedSha256": "22f5024b04a98f8fbffe3e9f73f83dd0a514438431dc69d05bb40dd7b1a73480",
+  "sdkVerifyApp": true,
+  "sdkVerifyDebugProfile": true,
+  "profileScope": "one previously authorized M0 emulator"
+}

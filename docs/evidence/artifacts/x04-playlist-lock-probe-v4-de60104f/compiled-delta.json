@@ -1,0 +1,60 @@
+{
+  "sdkVersion": "26.0.0.105",
+  "v3SignedSha256": "8593c7cc55384c7fe95159235b0bc400f1eba1c6955f84d93412abe5ed36a956",
+  "v4SignedSha256": "de60104f39997838e9af58627275dc4da6dd40f1bdd9bb43f03d551cb3044289",
+  "v4SignedBytes": 189352,
+  "changedSourcePath": "entry/src/main/ets/features/privacy/PlaylistVerifierStore.ets",
+  "changedSourcePathCount": 1,
+  "v3SourceFileSha256": "2bc48b04e24779636185c62c241d5d83d38ef784a6ee8648929f3d070974d622",
+  "v4SourceFileSha256": "5bc4d3db2af16ebe14e28f9c76186e967020872d90e5ac296ec594e1df8ff26d",
+  "nativeRemoveCallsInSource": 1,
+  "ownershipAttributesCheckPrecedesRemoval": true,
+  "v4DeleteUsesVerifiedAlias": true,
+  "sameM0DebugProfileVerifiedInOriginalReceipt": true,
+  "debugSignedPayloadEqualToUnsignedWithPagesInfo": true,
+  "abcComparisons": {
+    "debug": {
+      "v3AbcSha256": "b323048741b550ac7c101d0a38a2a504c70447a3b6127370fd18c2f70cce8652",
+      "v4AbcSha256": "da23b77811bb3422d04dbbbf184888cda1ed4a3c556eb60e6a8551ec525a615b",
+      "changedAbcBodyBytes": 1,
+      "validBothAbcChecksums": true,
+      "changedZipMembers": [
+        "ets/modules.abc",
+        "ets/sourceMaps.map"
+      ],
+      "functionsComparedByOriginalDisassembly": 154,
+      "changedInstructionInRemove": {
+        "previous": "ldtrue",
+        "current": "ldfalse"
+      },
+      "v4UnsignedPackageSha256": "fee9c2f92ea93c6667fa4624ec1855e24b7b84295c94a7a3034bac832ab8a68d"
+    },
+    "release": {
+      "v3AbcSha256": "e0b4f9fab5803dd778bc6745290e19a74515aa44916e3d907fa78ea26d409b20",
+      "v4AbcSha256": "4ef8490b5bc1304c430c558dd5367d9b82206f3c79009e680a60f84f66417f3e",
+      "changedAbcBodyBytes": 1,
+      "validBothAbcChecksums": true,
+      "changedZipMembers": [
+        "ets/modules.abc"
+      ],
+      "functionsComparedByOriginalDisassembly": 154,
+      "changedInstructionInRemove": {
+        "previous": "ldtrue",
+        "current": "ldfalse"
+      },
+      "v4UnsignedPackageSha256": "adad023057eab565e9241b275cce29e091d948ba982b33e635d866383e387dd8"
+    }
+  },
+  "stageCleanup": {
+    "v3Sdk": {
+      "files": 1182,
+      "bytes": 19908830,
+      "privateJunctions": 2
+    },
+    "v4Sdk": {
+      "files": 1182,
+      "bytes": 19909030,
+      "privateJunctions": 2
+    }
+  }
+}

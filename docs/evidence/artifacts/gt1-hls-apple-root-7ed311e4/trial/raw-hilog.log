@@ -1,0 +1,49 @@
+11-24 11:24:13.964  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=0 event=start
+11-24 11:24:13.986  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=22 event=granted epoch=0
+11-24 11:24:13.991  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=27 event=request role=playlist method=GET
+11-24 11:24:14.242  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=278 event=bodyMatched role=playlist status=200 bytes=6701 sha256=9c4ee30ac8316563e952ed62039bc55d0e3bc45a744a14f058e5ed58622cfe54
+11-24 11:24:14.294  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=330 event=planReady bytes=4531 segmentIds=181
+11-24 11:24:14.294  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=331 event=request role=first-segment method=GET
+11-24 11:24:14.461  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=497 event=bodyMatched role=first-segment status=200 bytes=291588 sha256=8a19a92c6846d7aec855d386df4a9ee8a12acbe068eff59f7c5955cfc3058e39
+11-24 11:24:14.461  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=497 event=firstSegmentReady bytes=291588
+11-24 11:24:14.475  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=512 event=attachSynthetic root=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/root.m3u8
+11-24 11:24:14.496  3559  3559 I A00000/Gt1HlsAppleRoot: [a92ab1035e70e51, 0, 0] run=1 mode=apple-first-segment atMs=532 event=state state=initialized
+11-24 11:24:14.531  3559  3559 I A00000/Gt1HlsAppleRoot: [a92ab1035e70e51, 0, 0] run=1 mode=apple-first-segment atMs=567 event=open id=1 role=media-playlist resource=root.m3u8 url=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/root.m3u8 size=4531 form=exact
+11-24 11:24:14.531  3559  3559 I A00000/Gt1HlsAppleRoot: [a92ab1035e70e51, 0, 0] run=1 mode=apple-first-segment atMs=568 event=read id=1 role=media-playlist resource=root.m3u8 offset=0 length=-1
+11-24 11:24:14.532  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=568 event=header id=1 role=media-playlist resource=root.m3u8 length=4531 mime=application/vnd.apple.mpegurl
+11-24 11:24:14.533  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=569 event=offer id=1 role=media-playlist resource=root.m3u8 offset=0 bytes=4531
+11-24 11:24:14.533  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=570 event=data id=1 role=media-playlist resource=root.m3u8 offset=0 result=4531 acceptedTotal=4531
+11-24 11:24:14.560  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=596 event=finish id=1 role=media-playlist resource=root.m3u8 status=0 acceptedTotal=4531
+11-24 11:24:14.572  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=608 event=open id=2 role=mpegts resource=r1.ts url=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/r1.ts size=291588 form=exact
+11-24 11:24:14.572  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=608 event=read id=2 role=mpegts resource=r1.ts offset=0 length=-1
+11-24 11:24:14.573  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=609 event=header id=2 role=mpegts resource=r1.ts length=291588 mime=video/mp2t
+11-24 11:24:14.575  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=611 event=offer id=2 role=mpegts resource=r1.ts offset=0 bytes=291588
+11-24 11:24:14.577  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=613 event=data id=2 role=mpegts resource=r1.ts offset=0 result=291588 acceptedTotal=291588
+11-24 11:24:14.590  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=626 event=finish id=2 role=mpegts resource=r1.ts status=0 acceptedTotal=291588
+11-24 11:24:14.593  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=629 event=close id=2 role=mpegts resource=r1.ts reads=1 acceptedTotal=291588 finishStatus=0 active=true
+11-24 11:24:14.593  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=630 event=scopeRefused role=later-segment
+11-24 11:24:14.594  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=630 event=openUnmapped
+11-24 11:24:14.595  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=631 event=scopeRefused role=later-segment
+11-24 11:24:14.595  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=631 event=openUnmapped
+11-24 11:24:14.596  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=632 event=scopeRefused role=later-segment
+11-24 11:24:14.596  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=632 event=openUnmapped
+11-24 11:24:14.597  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=633 event=scopeRefused role=later-segment
+11-24 11:24:14.597  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=633 event=openUnmapped
+11-24 11:24:14.600  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=636 event=scopeRefused role=later-segment
+11-24 11:24:14.600  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=636 event=openUnmapped
+11-24 11:24:14.601  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=637 event=scopeRefused role=later-segment
+11-24 11:24:14.601  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=637 event=openUnmapped
+11-24 11:24:14.602  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=638 event=scopeRefused role=later-segment
+11-24 11:24:14.602  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=638 event=openUnmapped
+11-24 11:24:14.603  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=639 event=scopeRefused role=later-segment
+11-24 11:24:14.603  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=639 event=openUnmapped
+11-24 11:24:14.603  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=640 event=scopeRefused role=later-segment
+11-24 11:24:14.603  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=640 event=openUnmapped
+11-24 11:24:14.604  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=640 event=scopeRefused role=later-segment
+11-24 11:24:14.604  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=640 event=openUnmapped
+11-24 11:24:14.606  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=642 event=readDropped id=2 active=true
+11-24 11:24:15.869  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=1905 event=stop reason=button firstFrame=false
+11-24 11:24:15.869  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=1906 event=delegateStopped opens=2 pendingClose=1
+11-24 11:24:15.877  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=1913 event=retired networkAllowed=false
+11-24 11:24:15.878  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=1914 event=grantCleared saved=true
+11-24 11:24:15.889  3559  3559 I A00000/Gt1HlsAppleRoot: run=1 mode=apple-first-segment atMs=1925 event=release

@@ -1,0 +1,69 @@
+{
+  "scope": "DocumentViewPicker FILE from the normal Main Files screen and one exact local MP4",
+  "status": "PICKER_OPENED_OWNED_ROW_UNCONFIRMED",
+  "hostSignedMain": {
+    "sha256": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+    "path": ".tmp/main-sample-import-commit-sdk-20261125/hyplayer-sample-import-commit-debug-signed.hap"
+  },
+  "installedMainAssociation": "Prior retaining-data install receipt and read-only guest package identity and times matched",
+  "guestPackageArchiveHash": null,
+  "boot": {
+    "emulator": "M0_Phone_Land",
+    "api": 26,
+    "abi": "x86_64",
+    "hostPid": 6068,
+    "hostStart": "2026-11-25T10:42:12.139+08:00",
+    "mainPid": 4009,
+    "officialReadyReceipt": "boot-observation-result.json"
+  },
+  "ownedFixture": {
+    "filename": "HyPlayer-K15-FilePicker-20261125.mp4",
+    "guestDestination": "/storage/media/100/local/files/Docs/Download/HyPlayer-K15-FilePicker-20261125.mp4",
+    "guestInitiallyAbsentOnBothPasses": true,
+    "bytes": 291706,
+    "sha256": "b02f03c4699c5ba77802bd4e96f72bf91abae91271a5f6e48bbfadaf6f286b51",
+    "hostInspection": "fixture-source.json"
+  },
+  "pickerPasses": [
+    {
+      "evidence": "first-observation/picker-navigation.json",
+      "path": [
+        "浏览",
+        "我的手机",
+        "Download"
+      ],
+      "exactOwnedVisibleRows": 0,
+      "completeFileLabelReadback": "text only, final directory sampled once"
+    },
+    {
+      "evidence": "picker-navigation.json",
+      "path": [
+        "浏览",
+        "我的手机",
+        "Download"
+      ],
+      "exactOwnedVisibleRows": 0,
+      "completeFileLabelReadback": "bounded repeat layouts; text, originalText, description"
+    }
+  ],
+  "collectorReentry": "An old EntryAbility startup line was unavailable in the same active PID. The adjusted run resumed that PID after rechecking package metadata. No picker interaction was issued during the initial reentry check.",
+  "noExactFileSelection": true,
+  "testOutcome": {
+    "import": "unobserved",
+    "engineAFdFirstFrame": "unobserved",
+    "naturalEos": "unobserved",
+    "playerRelease": "unobserved"
+  },
+  "pickerClosedByOrdinaryBack": true,
+  "libraryAndSettingAfter": {
+    "mediaCount": 4,
+    "playlistCount": 7,
+    "onlyLocal": true,
+    "ownedRowRemoved": false,
+    "ownedTitleAbsent": true,
+    "observedAt": "2026-11-25T10:52:52.021+08:00"
+  },
+  "cleanupReceipt": "cleanup.json",
+  "stopReceipt": "stop-and-hdc.json",
+  "earliestBlocker": "The controlled fixture could not be uniquely matched in the picker accessibility layout after opening Downloads, despite matching bytes at the owned device path. The cause was not established."
+}

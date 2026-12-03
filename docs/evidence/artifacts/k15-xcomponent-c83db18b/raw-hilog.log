@@ -1,0 +1,73 @@
+11-24 13:08:18.114  3728  3728 I A00000/K15SurfaceProbe: lease_attached lease=lease-1 epoch=1 generation=1
+11-24 13:08:19.342  3728  5208 I A00000/K15SurfaceProbe: worker_command generation=2 epoch=1 command=0 ok=1
+11-24 13:08:19.343  3728  3728 I A00000/K15SurfaceProbe: raw_closed generation=2 epoch=1
+11-24 13:08:19.343  3728  5208 I A00000/K15SurfaceProbe: worker_command generation=2 epoch=1 command=1 ok=1
+11-24 13:08:19.748  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=2 epoch=1 phase=2 frames=1 pts_us=0 input_eos=0
+11-24 13:08:19.825  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=2 epoch=1 phase=2 frames=2 pts_us=83333 input_eos=0
+11-24 13:08:19.902  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=2 epoch=1 phase=2 frames=3 pts_us=166666 input_eos=0
+11-24 13:08:19.996  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=2 epoch=1 phase=2 frames=4 pts_us=250000 input_eos=0
+11-24 13:08:20.074  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=2 epoch=1 phase=2 frames=5 pts_us=333333 input_eos=0
+11-24 13:08:20.151  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=2 epoch=1 phase=2 frames=6 pts_us=416666 input_eos=0
+11-24 13:08:20.242  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=2 epoch=1 phase=2 frames=7 pts_us=500000 input_eos=0
+11-24 13:08:20.318  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=2 epoch=1 phase=2 frames=8 pts_us=583333 input_eos=0
+11-24 13:08:20.406  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=2 epoch=1 phase=2 frames=9 pts_us=666666 input_eos=0
+11-24 13:08:20.490  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=2 epoch=1 phase=2 frames=10 pts_us=750000 input_eos=0
+11-24 13:08:20.570  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=2 epoch=1 phase=2 frames=11 pts_us=833333 input_eos=0
+11-24 13:08:20.661  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=2 epoch=1 phase=2 frames=12 pts_us=916666 input_eos=0
+11-24 13:08:20.742  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=2 epoch=1 phase=2 frames=13 pts_us=1000000 input_eos=0
+11-24 13:08:20.819  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=2 epoch=1 phase=2 frames=14 pts_us=1083333 input_eos=0
+11-24 13:08:20.907  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=2 epoch=1 phase=2 frames=15 pts_us=1166666 input_eos=0
+11-24 13:08:20.985  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=2 epoch=1 phase=2 frames=16 pts_us=1250000 input_eos=0
+11-24 13:08:21.080  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=2 epoch=1 phase=2 frames=17 pts_us=1333333 input_eos=0
+11-24 13:08:21.159  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=2 epoch=1 phase=2 frames=18 pts_us=1416666 input_eos=0
+11-24 13:08:21.237  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=2 epoch=1 phase=2 frames=19 pts_us=1500000 input_eos=0
+11-24 13:08:21.327  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=2 epoch=1 phase=2 frames=20 pts_us=1583333 input_eos=0
+11-24 13:08:21.409  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=2 epoch=1 phase=2 frames=21 pts_us=1666666 input_eos=0
+11-24 13:08:21.488  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=2 epoch=1 phase=2 frames=22 pts_us=1750000 input_eos=0
+11-24 13:08:21.574  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=2 epoch=1 phase=2 frames=23 pts_us=1833333 input_eos=0
+11-24 13:08:21.713  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=2 epoch=1 phase=2 frames=24 pts_us=1916666 input_eos=1
+11-24 13:08:21.728  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=2 epoch=1 phase=3 frames=24 pts_us=-1 input_eos=1
+11-24 13:08:25.105  3728  5208 I A00000/K15SurfaceProbe: native_closed generation=2 epoch=1 held=0 cancel=1
+11-24 13:08:25.105  3728  5208 I A00000/K15SurfaceProbe: worker_command generation=2 epoch=1 command=2 ok=1
+11-24 13:08:25.241  3728  5208 I A00000/K15SurfaceProbe: worker_command generation=3 epoch=1 command=0 ok=1
+11-24 13:08:25.254  3728  3728 I A00000/K15SurfaceProbe: raw_closed generation=3 epoch=1
+11-24 13:08:25.256  3728  5208 I A00000/K15SurfaceProbe: worker_command generation=3 epoch=1 command=1 ok=1
+11-24 13:08:25.310  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=3 epoch=1 phase=1 frames=0 pts_us=0 input_eos=0
+11-24 13:08:27.257  3728  5208 I A00000/K15SurfaceProbe: native_closed generation=3 epoch=1 held=1 cancel=0
+11-24 13:08:27.257  3728  5208 I A00000/K15SurfaceProbe: worker_command generation=3 epoch=1 command=2 ok=1
+11-24 13:09:49.322  3728  5208 I A00000/K15SurfaceProbe: worker_command generation=5 epoch=1 command=0 ok=1
+11-24 13:09:49.323  3728  3728 I A00000/K15SurfaceProbe: raw_closed generation=5 epoch=1
+11-24 13:09:49.323  3728  5208 I A00000/K15SurfaceProbe: worker_command generation=5 epoch=1 command=1 ok=1
+11-24 13:09:49.402  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=5 epoch=1 phase=1 frames=0 pts_us=0 input_eos=0
+11-24 13:09:51.443  3728  5208 I A00000/K15SurfaceProbe: native_closed generation=5 epoch=1 held=1 cancel=1
+11-24 13:09:51.443  3728  5208 I A00000/K15SurfaceProbe: worker_command generation=5 epoch=1 command=2 ok=1
+11-24 13:09:51.457  3728  3728 I A00000/K15SurfaceProbe: lease_lost epoch=2 generation=7
+11-24 13:09:51.509  3728  3728 I A00000/K15SurfaceProbe: lease_attached lease=lease-1 epoch=3 generation=8
+11-24 13:09:54.625  3728  5208 I A00000/K15SurfaceProbe: worker_command generation=9 epoch=3 command=0 ok=1
+11-24 13:09:54.626  3728  3728 I A00000/K15SurfaceProbe: raw_closed generation=9 epoch=3
+11-24 13:09:54.626  3728  5208 I A00000/K15SurfaceProbe: worker_command generation=9 epoch=3 command=1 ok=1
+11-24 13:09:54.715  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=9 epoch=3 phase=2 frames=1 pts_us=0 input_eos=0
+11-24 13:09:54.792  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=9 epoch=3 phase=2 frames=2 pts_us=83333 input_eos=0
+11-24 13:09:54.871  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=9 epoch=3 phase=2 frames=3 pts_us=166666 input_eos=0
+11-24 13:09:54.963  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=9 epoch=3 phase=2 frames=4 pts_us=250000 input_eos=0
+11-24 13:09:55.042  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=9 epoch=3 phase=2 frames=5 pts_us=333333 input_eos=0
+11-24 13:09:55.122  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=9 epoch=3 phase=2 frames=6 pts_us=416666 input_eos=0
+11-24 13:09:55.201  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=9 epoch=3 phase=2 frames=7 pts_us=500000 input_eos=0
+11-24 13:09:55.294  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=9 epoch=3 phase=2 frames=8 pts_us=583333 input_eos=0
+11-24 13:09:55.372  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=9 epoch=3 phase=2 frames=9 pts_us=666666 input_eos=0
+11-24 13:09:55.472  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=9 epoch=3 phase=2 frames=10 pts_us=750000 input_eos=0
+11-24 13:09:55.539  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=9 epoch=3 phase=2 frames=11 pts_us=833333 input_eos=0
+11-24 13:09:55.619  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=9 epoch=3 phase=2 frames=12 pts_us=916666 input_eos=0
+11-24 13:09:55.713  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=9 epoch=3 phase=2 frames=13 pts_us=1000000 input_eos=0
+11-24 13:09:55.791  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=9 epoch=3 phase=2 frames=14 pts_us=1083333 input_eos=0
+11-24 13:09:55.870  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=9 epoch=3 phase=2 frames=15 pts_us=1166666 input_eos=0
+11-24 13:09:55.960  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=9 epoch=3 phase=2 frames=16 pts_us=1250000 input_eos=0
+11-24 13:09:56.040  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=9 epoch=3 phase=2 frames=17 pts_us=1333333 input_eos=0
+11-24 13:09:56.119  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=9 epoch=3 phase=2 frames=18 pts_us=1416666 input_eos=0
+11-24 13:09:56.211  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=9 epoch=3 phase=2 frames=19 pts_us=1500000 input_eos=0
+11-24 13:09:56.291  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=9 epoch=3 phase=2 frames=20 pts_us=1583333 input_eos=0
+11-24 13:09:56.370  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=9 epoch=3 phase=2 frames=21 pts_us=1666666 input_eos=0
+11-24 13:09:56.463  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=9 epoch=3 phase=2 frames=22 pts_us=1750000 input_eos=0
+11-24 13:09:56.540  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=9 epoch=3 phase=2 frames=23 pts_us=1833333 input_eos=0
+11-24 13:09:56.710  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=9 epoch=3 phase=2 frames=24 pts_us=1916666 input_eos=1
+11-24 13:09:56.726  3728  5208 I A00000/K15SurfaceProbe: native_phase generation=9 epoch=3 phase=3 frames=24 pts_us=-1 input_eos=1

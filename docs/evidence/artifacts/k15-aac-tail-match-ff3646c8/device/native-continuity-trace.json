@@ -1,0 +1,22 @@
+{
+  "pid": 3050,
+  "fields": {
+    "packets": 88,
+    "input_flags": 10,
+    "decoded_frames": 90112,
+    "input_eos": 1,
+    "output_eos": 1,
+    "output_flags": 1,
+    "output_frames": 1024,
+    "input_first_us": -23000,
+    "input_last_us": 1997000,
+    "output_first_us": -23000,
+    "output_last_us": 1997000,
+    "output_pts_us": 1974000,
+    "tolerance_us": 1000,
+    "input_ledger": 1,
+    "previous_pcm_recorded": 1,
+    "same_pcm": 0
+  },
+  "line": "11-26 19:30:06.500  3050  3641 E A00000/NativeLocalAudio: PCM discontinuity packets=88 input_flags=10 decoded_frames=90112 input_eos=1 output_eos=1 output_flags=1 output_frames=1024 input_first_us=-23000 input_last_us=1997000 output_first_us=-23000 output_last_us=1997000 output_pts_us=1974000 tolerance_us=1000 input_ledger=1 previous_pcm_recorded=1 same_pcm=0"
+}

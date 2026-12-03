@@ -1,0 +1,44 @@
+{
+  "pid": 3628,
+  "samePidAtReturn": true,
+  "matchingWindowAndXComponent": true,
+  "surfaceCreates": [
+    "11-25 16:44:33.123  3628  3628 I A00000/PlayerPage: SURFACE created len=13 lease=lease-1 epoch=1"
+  ],
+  "leaseEvents": [
+    "11-25 16:44:33.123  3628  3628 I A00000/PlayerPage: LEASE acquired acquire len=13 epoch=1",
+    "11-25 16:44:56.457  3628  3628 I A00000/PlayerPage: LEASE released release reason=pool-dispose epoch=1"
+  ],
+  "engineAOpenEvents": [
+    "11-25 16:44:33.260  3628  3628 I A00000/HYMETRIC: HYMETRIC event=open_request gen=1 engine=A src=fd"
+  ],
+  "fdOpens": [
+    "11-25 16:44:33.283  3628  3628 I A00000/AvProbe: open source kind=fd"
+  ],
+  "prepareCalls": [
+    "11-25 16:44:33.304  3628  3628 I A00000/AvProbe: prepare() call"
+  ],
+  "firstFrames": [
+    "11-25 16:44:33.692  3628  3628 I A00000/AvProbe: startRenderFrame (first frame handed to display module)"
+  ],
+  "systemAfterClose": {
+    "pid": 3628,
+    "supported": true,
+    "reportedCount": 1,
+    "ownedSessions": [
+      {
+        "is active": "false",
+        "is the topsession": "false",
+        "pid": "3628",
+        "session type": "video",
+        "session tag": "hyplayer.video",
+        "bundle name": "com.hy.player",
+        "ability name": "EntryAbility"
+      }
+    ],
+    "samePid": true
+  },
+  "ownedTitleVisibleInObservedSystemView": false,
+  "playableAfterCloseSeen": false,
+  "currentSurfaceAfterClose": null
+}

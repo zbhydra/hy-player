@@ -1,0 +1,185 @@
+{
+  "sourceManifests": {
+    ".tmp/g24-avplayer-no-surface-device-20261125/device-artifacts.sha256": {
+      "sha256": "9c35c07385cd71b4281139c8d003ca2a8c27e690dbd6550f422f2bd383c4c993",
+      "items": 50
+    },
+    ".tmp/g24-avplayer-no-surface-sdk-20261125/SHA256SUMS": {
+      "sha256": "4af3979f693b4b3badffa395a08097635b5f19ebbbc08aa430a20a85fdbff515",
+      "items": 22
+    },
+    ".tmp/g24-avplayer-no-surface-audit-20261125/SHA256SUMS": {
+      "sha256": "24b9ba8fe1e7152e66e34708ec6be103279d2b8ddf255e339208583d0f282121",
+      "items": 1
+    }
+  },
+  "signedProbe": {
+    "path": ".tmp/g24-avplayer-no-surface-sdk-20261125/g24-avplayer-no-surface-debug-signed.hap",
+    "sha256": "1eb7c8d9b515e16c13559e9379b5724ab194f3c91a1fb80d109bbd127d880494",
+    "bytes": 889584,
+    "permissionCount": 0
+  },
+  "fixture": {
+    "parent": "HY-G24-1080p30-20261125.mp4",
+    "parentSha256": "8233b6c95af4490689fc857200c59cdce5303248a82a88cc6ed71f1fd9c2ac5f",
+    "toneHz": 880,
+    "aacAdtsSha256": "385081d3d17d44d5ce6c8b4701c6a5559b5166cadae738b0151d538a6848c5db",
+    "assets": {
+      "G24-AAC-880Hz.m4a": {
+        "sha256": "e2c5c8fb60f86a64f85e01ee9b591ae9c9cf79f965dc85f99efb2bf36718fe11",
+        "bytes": 66723,
+        "durationSeconds": 8.0,
+        "streams": [
+          {
+            "codec_name": "aac",
+            "profile": "LC",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 1,
+            "r_frame_rate": "0/0"
+          }
+        ]
+      },
+      "G24-H264-AAC-880Hz.mp4": {
+        "sha256": "da5053758e5d4735aa96e06f00f5aac78e2f5e66b15737116ff028ba1f7a146f",
+        "bytes": 726716,
+        "durationSeconds": 8.0,
+        "streams": [
+          {
+            "codec_name": "h264",
+            "profile": "Constrained Baseline",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "30/1"
+          },
+          {
+            "codec_name": "aac",
+            "profile": "LC",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 1,
+            "r_frame_rate": "0/0"
+          }
+        ]
+      }
+    }
+  },
+  "probeSurfaceAssigned": false,
+  "deviceRuns": {
+    "aac-only": {
+      "run": 1,
+      "states": [
+        "initialized",
+        "prepared",
+        "playing",
+        "released"
+      ],
+      "clockSamples": 67,
+      "lastClockMs": 6927
+    },
+    "h264-aac": {
+      "run": 2,
+      "states": [
+        "initialized",
+        "prepared",
+        "playing",
+        "released"
+      ],
+      "clockSamples": 65,
+      "lastClockMs": 6771
+    }
+  },
+  "stopThenReleaseThenCloseElapsedMs": {
+    "aac-only": {
+      "stop_requested": 7053,
+      "release_resolved": 7205,
+      "fd_closed": 7208
+    },
+    "h264-aac": {
+      "stop_requested": 6780,
+      "release_resolved": 6864,
+      "fd_closed": 6865
+    }
+  },
+  "audioReviewSha256": "b4c5abcd66747d7382aca0fd0c1935f6628e1278ed584cfec3745ee369dff796",
+  "retainedMain": {
+    "sha256": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+    "currentGuestPid": 3352,
+    "guestUpdateTime": 1795589685010,
+    "guestHapSha256": null,
+    "library": {
+      "mediaCount": 4,
+      "playlistCount": 7,
+      "onlyLocal": true
+    }
+  },
+  "officialStopAt": "2026-11-25T15:02:25.548+08:00",
+  "protectedDocs": {
+    "docs/GATES.md": "2f36e9df4e1f885eca4a10e5b3b38a159796d95ff2d1ad06c7c2861b2cf4108b",
+    "docs/ROADMAP.md": "18318d391b708c58db4aec6f99649fc17438d0bbadb20ae84dede8c8402b89c0",
+    "docs/EXECUTION_STATE.md": "6546f3bddd360244c56b40feafec00397d7845b95ee16da651ceef6fab02b964"
+  },
+  "copiedSourceFiles": {
+    "audio-comparison.json": {
+      "path": ".tmp/g24-avplayer-no-surface-device-20261125/audio-comparison.json",
+      "sha256": "134fb2daa47e59822f0132197e86ad2540d57413f45a5af947b7911645701530"
+    },
+    "main-readonly-after.json": {
+      "path": ".tmp/g24-avplayer-no-surface-device-20261125/main-readonly-after.json",
+      "sha256": "eb6e0be06bc3827bc0a20831166cddabdc02848d5258244eaaf66ba0fb367a8e"
+    },
+    "probe-uninstall.json": {
+      "path": ".tmp/g24-avplayer-no-surface-device-20261125/probe-uninstall.json",
+      "sha256": "21f6e81bf635a755a10e79fd6bcb6d9a15193f921fe4b7c60225e0caf986a6a1"
+    },
+    "stop-and-hdc.json": {
+      "path": ".tmp/g24-avplayer-no-surface-device-20261125/stop-and-hdc.json",
+      "sha256": "4b8fb1f915b822f8d703e02e7999ad23dcdee78141a4634c19fb46e5a44ad9e5"
+    },
+    "aac-only/raw-G24NoSurface.log": {
+      "path": ".tmp/g24-avplayer-no-surface-device-20261125/aac-only/raw-G24NoSurface.log",
+      "sha256": "96b3fa90318840b8ce29b11ef8411aa3a8a3cb8d8c412f791135bde790421be3"
+    },
+    "aac-only/run-result.json": {
+      "path": ".tmp/g24-avplayer-no-surface-device-20261125/aac-only/run-result.json",
+      "sha256": "62d40b84f50b39e666df7e39ee742a507ebddd3b6ac69772a99785b52a62f697"
+    },
+    "aac-only/play-click.json": {
+      "path": ".tmp/g24-avplayer-no-surface-device-20261125/aac-only/play-click.json",
+      "sha256": "02d0ac6b4d7a2cdafb2d862ef4c05b64aea041c742357e5ad73ea848f4af4229"
+    },
+    "aac-only/stop-click.json": {
+      "path": ".tmp/g24-avplayer-no-surface-device-20261125/aac-only/stop-click.json",
+      "sha256": "80c26a02bfe4da08924cc6f10ecdaeb9cc08edccdd4a37613093b0de89f40fcb"
+    },
+    "aac-only/process-audio.json": {
+      "path": ".tmp/g24-avplayer-no-surface-device-20261125/aac-only/process-audio.json",
+      "sha256": "0017e20ae6508e137f148308b7910fb2b53297941eb9b92892eab3c47d08fd85"
+    },
+    "h264-aac/raw-G24NoSurface.log": {
+      "path": ".tmp/g24-avplayer-no-surface-device-20261125/h264-aac/raw-G24NoSurface.log",
+      "sha256": "885970a67c4986ac7b64bc7d24bb1c9d67d7bcea16d9a357c12169cd5ed86120"
+    },
+    "h264-aac/run-result.json": {
+      "path": ".tmp/g24-avplayer-no-surface-device-20261125/h264-aac/run-result.json",
+      "sha256": "97c0bbd6f7c905d67029ebe928e89577bc1817c5012e496d63f75c908de7d989"
+    },
+    "h264-aac/play-click.json": {
+      "path": ".tmp/g24-avplayer-no-surface-device-20261125/h264-aac/play-click.json",
+      "sha256": "1d2ff76aaab7a2b339b180770acbd650bfd298052b201aeae7452bbccf8aa55c"
+    },
+    "h264-aac/stop-click.json": {
+      "path": ".tmp/g24-avplayer-no-surface-device-20261125/h264-aac/stop-click.json",
+      "sha256": "b3290d45c51dc0aa15d226c4fbd883123c0d1b25428fd81c137c9d1e06fa1090"
+    },
+    "h264-aac/process-audio.json": {
+      "path": ".tmp/g24-avplayer-no-surface-device-20261125/h264-aac/process-audio.json",
+      "sha256": "1a3413660ba93dbb2ad51dfcb992cebe199c6002e4eefcace20161acef10c4b4"
+    },
+    "sdk-review.json": {
+      "path": ".tmp/g24-avplayer-no-surface-audit-20261125/review.json",
+      "sha256": "0122bff3784e2f3d7106645afd7fcc29f935b21b0ffc4b4d10741fde361eb181"
+    }
+  }
+}

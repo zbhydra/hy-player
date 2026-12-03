@@ -1,0 +1,4 @@
+11-24 18:04:51.075  4415  4415 I A00000/EntryAbility: [a92ab16142d9634, dc2af0, c8508b] Ability onNewWant
+11-24 18:04:51.080  4415  4415 I A00000/ExternalOpen: [a92ab16142d9634, dc2af0, c8508b] external open queued kind=network
+11-24 18:04:51.160  4415  4415 I A00000/HlsOpenProbe: [a92ab16142d9634, a80847, 32e3a65] event=dialog offer=1
+11-24 18:04:56.305  4415  4415 I A00000/HlsOpenProbe: event=decision choice=cancel

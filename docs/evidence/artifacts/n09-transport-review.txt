@@ -1,0 +1,19 @@
+N-09 optional SMB bridge review excerpts, 2026-11-22
+
+Optional policy and bridge ELF hashes from the ABI review
+arm64-v8a unchanged baseline and policy export names.
+arm64-v8a 0903ba7826df41ef117cac52c3634ea6edebd255795916c42f10857ecbe05f6f libsmb2.so.7
+arm64-v8a 79833b86c2a79611394657c7439fbafa6bb0da74b2450d4065afe97f61924646 libhyplayer_smb.so
+x86_64 unchanged baseline and policy export names.
+x86_64 4dbbc98cc65b5d2cd7393a40747ed41b1dcc05f2b861906ddd6b74ba79e7b483 libsmb2.so.7
+x86_64 0b51c19701f2aab6c3800049d7e66b8a7c31f5ef520b3b62a800e31d264971fb libhyplayer_smb.so
+
+Optional unsigned HAP entries, checked against the ELF hashes above
+libs/arm64-v8a/libhyplayer_smb.so
+libs/arm64-v8a/libsmb2.so.7
+libs/x86_64/libhyplayer_smb.so
+libs/x86_64/libsmb2.so.7
+
+Incremental CMake, existing build directories
+arm64-v8a: cmake reran on stale inputs and rejected them. Restoring inputs reran cmake successfully.
+x86_64: cmake reran on stale inputs and rejected them. Restoring inputs reran cmake successfully.

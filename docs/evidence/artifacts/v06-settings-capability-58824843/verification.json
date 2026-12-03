@@ -1,0 +1,178 @@
+{
+  "sourceAndBuildSeals": {
+    "sdk": {
+      "manifestPath": ".tmp/v06-settings-capability-sdk-v2-20261125/SHA256SUMS",
+      "count": 30,
+      "sha256": "0013031b747f98a1fd1b3e1ba2af8e3ba9fdb144c7063552a59ed9f4a1b77089"
+    },
+    "primary": {
+      "manifestPath": ".tmp/v06-settings-capability-device-20261125/device-artifacts.sha256",
+      "count": 43,
+      "sha256": "98f6daa202cf383d4715dbf0b24b9c95de1a3087e9b6bf31682347593a09ae7b"
+    },
+    "compatibility": {
+      "manifestPath": ".tmp/v06-settings-capability-device-compat-20261125/device-artifacts.sha256",
+      "count": 41,
+      "sha256": "e23eb9c2e3baf0491cd3ccfbbf61f8a4a0e31d9496ee40f637835395f43563f7"
+    },
+    "source": {
+      "manifestPath": ".tmp/v06-settings-capability-on-x05-v2-20261125/SHA256SUMS",
+      "count": 28,
+      "sha256": "33961ebef0315aa80a218407a3fb39def5cb439213c85dccb742e7f66dd61d95"
+    },
+    "red": {
+      "manifestPath": ".tmp/v06-settings-capability-sdk-20261125/SHA256SUMS",
+      "count": 15,
+      "sha256": "f640fd30b158b3ded0a3e745834d47ca7a4704c99d9a68998cdc5603d4bca0d1"
+    }
+  },
+  "reviewedDelta": {
+    "baselineSha256": "f880c8914b7db0a1e9d5a3c603e7a602d7c8d31501440c91d0b0eb09a0c2c5d5",
+    "candidateSha256": "2848d87b153e2a10145a4845b7444262997329b2859cfdeba299c78adf2c4da0",
+    "sourceFiles": 2071,
+    "changedPaths": 5,
+    "patchPath": ".tmp/v06-settings-capability-on-x05-v2-20261125/v06-on-x05.patch",
+    "patchSha256": "ac1984095ff36464581c83263ca419e38b9baca74c10cd72cfdbadfee740ef07",
+    "exactPatchRebuilt": true,
+    "strictGitApplyCheckExit": 0,
+    "recommendation": "GO"
+  },
+  "signedDebug": {
+    "sha256": "58824843faab89ab19f9b1500be20f89e9e2ae61d17a6daa857529f92cd7f1af",
+    "bytes": 24981210,
+    "sameAuthorizedM0Profile": true,
+    "verifyAppAndProfileOriginalReceipt": true,
+    "matchedUnsignedMembers": 36,
+    "sdkAddedMember": ".pages.info",
+    "guestBinaryHashRead": false
+  },
+  "unsignedPackages": {
+    "debug": {
+      "sha256": "a3898cdb61e48b60eb50e52f7888de325251942a6fa3de4f60ad716241393724",
+      "bytes": 24704503,
+      "members": 36,
+      "nativeFilesBothAbis": 12,
+      "metadataResourceIds": {
+        "descriptionId": {
+          "previous": 16777607,
+          "generated": 16777608,
+          "resource": "$string:module_desc"
+        },
+        "startWindowIconId": {
+          "previous": 16778452,
+          "generated": 16778453,
+          "resource": "$media:startIcon"
+        },
+        "startWindowBackgroundId": {
+          "previous": 16778422,
+          "generated": 16778423,
+          "resource": "$color:start_window_background"
+        }
+      }
+    },
+    "release": {
+      "sha256": "1dd9df65b9e1259abffacffdce9478e5674486d78910a43cf9702c881fcddbd6",
+      "bytes": 16250623,
+      "members": 22,
+      "nativeFilesBothAbis": 12,
+      "metadataResourceIds": {
+        "descriptionId": {
+          "previous": 16777607,
+          "generated": 16777608,
+          "resource": "$string:module_desc"
+        },
+        "startWindowIconId": {
+          "previous": 16778452,
+          "generated": 16778453,
+          "resource": "$media:startIcon"
+        },
+        "startWindowBackgroundId": {
+          "previous": 16778422,
+          "generated": 16778423,
+          "resource": "$color:start_window_background"
+        }
+      }
+    }
+  },
+  "compilerRepair": {
+    "failedDebugDiagnostic": "10605008 arkts-no-any-unknown",
+    "source": "SettingsPage.ets:1954:60",
+    "originalLogSha256": "7ae16a1df7d02036d7f3d2a1f44ef9457725518519547e6665856c4ae8c39f4e",
+    "originalDebugExit": 4294967295,
+    "releaseAttemptedInFailedRun": false,
+    "signedInFailedRun": false,
+    "correctedUnusedBuilderParameter": true,
+    "correctedConstructorCallbackVisibility": 4,
+    "correctionPatchSha256": "c78def416db388eba9a5cb6d12ddaff6e194e678850988452479d38d56d2e2b7"
+  },
+  "frozenHostResults": {
+    "host-v06.log": {
+      "passed": 19,
+      "sha256": "75d82f0d493212db8d78c92f8830502680b2363047e76ca39165035944cb45c5"
+    },
+    "host-x05-previous.log": {
+      "passed": 27,
+      "sha256": "023d91634c7db67332a665e9f71fa0342ebdf76d435c346143c78162f158b962"
+    },
+    "host-x05.log": {
+      "passed": 41,
+      "sha256": "2a172f78d1751d8511afd6684122df982907f28ae13a0eb6d58b3fb4b6397abd"
+    },
+    "host-combined.log": {
+      "passed": 5,
+      "sha256": "8976952df1d5e3c0a491f679dc429ce9b59e41859d73c6c42792dd06d53841ec"
+    }
+  },
+  "checkedSourceHashes": {
+    "primary": {
+      "navigation-checks.json": "4257d7c6046c1dccb185c9fd24a7428e00adfe183be024806723e332bb5884a0",
+      "navigation-inputs.json": "84f0c159fc39b77548e21ab2326606e5e9634b247864d05ec388695048a41cb5",
+      "candidate-installed.json": "5d8d3e7ced8d292bf4898ffdab51112e210b228b87659be8abd4238f8da65711",
+      "package-preflight.json": "e9fee33562f00dcb65bd99f8fe961252088e1b158326aa12a2c4049f59392b78",
+      "settings-before-title-back.json": "716a01f3c8faf06fba89a2b2f7f0b78f1f3abe1848c20a99badc18afad69b2bb",
+      "settings-before-device-back.json": "716a01f3c8faf06fba89a2b2f7f0b78f1f3abe1848c20a99badc18afad69b2bb",
+      "open-capability-for-title-back.json": "0bfa56e30fa76ffe7b25eb49fbccc705573e025bfaddb7bbbb7cad558c7a1b79",
+      "open-capability-for-device-back.json": "b17f8b9e34d9a477f3c82f0577e5c7f40196e62ec74d3b2fae114c0391a612a4",
+      "title-back-settings.json": "c9b1aa4a1a5fbe556dea4627d0bfe7b6b88f44de38a0ba755594a6e868c09f29",
+      "device-back-settings.json": "c9b1aa4a1a5fbe556dea4627d0bfe7b6b88f44de38a0ba755594a6e868c09f29",
+      "network-initial.json": "3669a373a29aa7f90fdaf6ea4719ac025c53ac576c804f0b1dc4de00096bc10e",
+      "network-return.json": "3669a373a29aa7f90fdaf6ea4719ac025c53ac576c804f0b1dc4de00096bc10e",
+      "reduce-motion.json": "6d27f89c7632ecdbcf19c30c43c3f5b28c23c1662b0ace538303feb21f349e39",
+      "restored-main.json": "a2be86975955dd9a2ba242668254ac2e9ae95dd5caad98b7ccf366af5e69746d",
+      "stop-and-hdc.json": "6536c5cb34d49f78e8ee2428bbdfe37ec95d7548f61b7b7bb784381bc3fabb0b",
+      "owned-paths-clean.json": "f1878900c479475eee086dd9ca756490e11edceb5d78ee97b679727e0bcf5ca6"
+    },
+    "compatibility": {
+      "navigation-checks.json": "aa17c985781a62ef0e92325e007680a08caa515f193917221cc89830b96266a1",
+      "navigation-inputs.json": "b06b2a2781da6834edd1d88e268a2fcea16eced904bfc2a68808050dcf72c280",
+      "candidate-installed.json": "97f87da4e3c3879d40af8234a5ba1fc466084506c63787b0ab6bc1626577284b",
+      "package-preflight.json": "56951ff4ddb3dfc2b0d4b7b2da9f49cc90e1b0e69c125d3fa1f5dbc4c154e4ed",
+      "me-before-capability.json": "9df472c8d77accc3a8a97b9b0ecdf644e0c1b082af5d917b94fb7da5d4754703",
+      "open-capability-from-me.json": "55f336dfbf0421d6bc45c76feef063e99c5b257e182ef398fdc93c3407467c72",
+      "me-router-return.json": "4ab0a1667c0ca1bcd7e2cb0ccb886339c2d75d6f5e32b00a78355175a92cdca7",
+      "local-only-entry.json": "3669a373a29aa7f90fdaf6ea4719ac025c53ac576c804f0b1dc4de00096bc10e",
+      "reduce-motion-initial.json": "25a8413d28be99a16e138c6f1d282e2823e6c3c46567f25d919bac16ec79af40",
+      "reduce-motion-active.json": "979a111bc00310165f507b70d391a2eeb9c047e601c567cc16d3d84bfab4fff6",
+      "open-capability-with-reduce-motion.json": "935330256da1304e4ab14bde85bc15ccdf01d968c7577f7db278ce6fd016e5fb",
+      "reduced-motion-title-back-settings.json": "0322e921e9b59654afab3064a3a485046e6913a455bf3f13ef1186e9d4f604ec",
+      "reduce-motion-restored.json": "67b77a5df3654b24250b0d2369e4523b64162d91877df13915c90afaa7443028",
+      "playback-diagnostics.json": "7aaebec3829dc62b9becc0160be531e54b6295d182714e595412b44cac9dc858",
+      "run_compat.py": "226355cdab083016634e953d4bcec6829647e79809eaa476b8888c66045d4d8d",
+      "restored-main.json": "045eb581e6232fd13a11dc9bfc6b4daaff8b84d0ae6342bd4a69d4847ddbbe9b",
+      "stop-and-hdc.json": "aa5617fa1871bbacd358e7ef5c3bf7a69ecbd3750713a0fd24cdd4f8f7cd3713",
+      "owned-paths-clean.json": "6ed99f9681ffe0134df3558c0131e0849af8dc936cde297327e85260c98313a8"
+    },
+    "sdk": {
+      "signed-debug-proof.json": "96db59401bd00f7c3359c0b184e14c51bc0e552290977aacc217ef90f829d927",
+      "source-receipt.json": "3123311b4b9d1baccc1e7f4f464de128a6d06265247fc26e1251c36bf20d2fa9",
+      "build-receipt.json": "625e492a7f85506218964edd2fca8da60b69fed6a50d36134bd8e3253d7cbac1",
+      "package-proof.json": "aa0f0ed9c1e3bb2c923bea237e64c35fab0cdaf27825f79a09436440362b03c7",
+      "cleanup-proof.json": "41448fd153157c14917aff008cde0122d95fe8456c787dd3f7b237f87b72387b"
+    },
+    "red": {
+      "failed-build-receipt.json": "ba5323159200dbc366446e363f0d9e558f79757af8ed2d57afd44dca1327ec43",
+      "assembleHap-debug.log": "7ae16a1df7d02036d7f3d2a1f44ef9457725518519547e6665856c4ae8c39f4e",
+      "cleanup-proof.json": "270dfb7089d0403b0db35a2a6504fb857f512db8c7ba43f751718a4ff411d125"
+    }
+  }
+}

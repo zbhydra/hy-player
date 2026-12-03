@@ -1,0 +1,299 @@
+{
+  "bundle": "com.hyplayer.k15avsync",
+  "visibleControls": [
+    {
+      "type": "Row",
+      "text": "",
+      "description": "",
+      "bounds": "[0,117][1320,255]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "AVPlayer 能力探测",
+      "description": "",
+      "bounds": "[48,161][1097,224]",
+      "enabled": "true"
+    },
+    {
+      "type": "Button",
+      "text": "返回",
+      "description": "",
+      "bounds": "[1097,141][1272,243]",
+      "enabled": "true"
+    },
+    {
+      "type": "Row",
+      "text": "",
+      "description": "",
+      "bounds": "[36,873][1284,915]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "状态",
+      "description": "",
+      "bounds": "[36,873][168,915]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "playing / USER",
+      "description": "",
+      "bounds": "[192,873][1284,915]",
+      "enabled": "true"
+    },
+    {
+      "type": "Row",
+      "text": "",
+      "description": "",
+      "bounds": "[36,921][1284,963]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "源",
+      "description": "",
+      "bounds": "[36,921][168,963]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "fd",
+      "description": "",
+      "bounds": "[192,921][1284,963]",
+      "enabled": "true"
+    },
+    {
+      "type": "Row",
+      "text": "",
+      "description": "",
+      "bounds": "[36,969][1284,1011]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "位置",
+      "description": "",
+      "bounds": "[36,969][168,1011]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "0:00.9 / 0:05.0",
+      "description": "",
+      "bounds": "[192,969][1284,1011]",
+      "enabled": "true"
+    },
+    {
+      "type": "Row",
+      "text": "",
+      "description": "",
+      "bounds": "[36,1017][1284,1059]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "画面",
+      "description": "",
+      "bounds": "[36,1017][168,1059]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "960x540   首帧: yes",
+      "description": "",
+      "bounds": "[192,1017][1284,1059]",
+      "enabled": "true"
+    },
+    {
+      "type": "Row",
+      "text": "",
+      "description": "",
+      "bounds": "[36,1065][1284,1107]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "速率",
+      "description": "",
+      "bounds": "[36,1065][168,1107]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "1x",
+      "description": "",
+      "bounds": "[192,1065][1284,1107]",
+      "enabled": "true"
+    },
+    {
+      "type": "Row",
+      "text": "",
+      "description": "",
+      "bounds": "[36,1113][1284,1155]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "seek",
+      "description": "",
+      "bounds": "[36,1113][168,1155]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "-",
+      "description": "",
+      "bounds": "[192,1113][1284,1155]",
+      "enabled": "true"
+    },
+    {
+      "type": "Row",
+      "text": "",
+      "description": "",
+      "bounds": "[36,1161][1284,1203]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "surface",
+      "description": "",
+      "bounds": "[36,1161][168,1203]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "surface len=13",
+      "description": "",
+      "bounds": "[192,1161][1284,1203]",
+      "enabled": "true"
+    },
+    {
+      "type": "Row",
+      "text": "",
+      "description": "",
+      "bounds": "[36,1209][1284,1251]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "错误",
+      "description": "",
+      "bounds": "[36,1209][168,1251]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "none",
+      "description": "",
+      "bounds": "[192,1209][1284,1251]",
+      "enabled": "true"
+    },
+    {
+      "type": "Button",
+      "text": "本地 rawfile",
+      "description": "",
+      "bounds": "[12,1281][317,1395]",
+      "enabled": "true"
+    },
+    {
+      "type": "Button",
+      "text": "本地 AAC 内核验证",
+      "description": "",
+      "bounds": "[341,1281][770,1395]",
+      "enabled": "true"
+    },
+    {
+      "type": "Button",
+      "text": "HTTP MP4",
+      "description": "",
+      "bounds": "[794,1281][1080,1395]",
+      "enabled": "true"
+    },
+    {
+      "type": "Button",
+      "text": "HLS",
+      "description": "",
+      "bounds": "[1104,1281][1274,1395]",
+      "enabled": "true"
+    },
+    {
+      "type": "Button",
+      "text": "错误源",
+      "description": "",
+      "bounds": "[12,1419][226,1533]",
+      "enabled": "true"
+    },
+    {
+      "type": "Button",
+      "text": "播放",
+      "description": "",
+      "bounds": "[12,1557][187,1671]",
+      "enabled": "true"
+    },
+    {
+      "type": "Button",
+      "text": "暂停",
+      "description": "",
+      "bounds": "[211,1557][386,1671]",
+      "enabled": "true"
+    },
+    {
+      "type": "Button",
+      "text": "seek+10s",
+      "description": "",
+      "bounds": "[410,1557][673,1671]",
+      "enabled": "true"
+    },
+    {
+      "type": "Button",
+      "text": "1.5x",
+      "description": "",
+      "bounds": "[697,1557][868,1671]",
+      "enabled": "true"
+    },
+    {
+      "type": "Button",
+      "text": "Stop",
+      "description": "",
+      "bounds": "[12,1695][193,1809]",
+      "enabled": "true"
+    },
+    {
+      "type": "Button",
+      "text": "Reset",
+      "description": "",
+      "bounds": "[217,1695][415,1809]",
+      "enabled": "true"
+    },
+    {
+      "type": "Button",
+      "text": "Release",
+      "description": "",
+      "bounds": "[439,1695][674,1809]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "轨道: #0 video video/avc 960x540 * | #1 audio audio/mp4a-latm lang=und *",
+      "description": "",
+      "bounds": "[0,1821][1320,1866]",
+      "enabled": "true"
+    },
+    {
+      "type": "Scroll",
+      "text": "",
+      "description": "",
+      "bounds": "[0,1866][1320,2148]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "audioInterruptMode SHARE_MODE\nvideoScaleType=2\nsetPlaybackRate(1.0) reset for new source\nplay() call state=prepared reason=auto-play\nPLAYER state preparing -> ready\nprepare() promise resolved state=prepared\nplaybackRateDone rate=1\nstartRenderFrame (first frame handed to display module)\nstateChange playing reason=USER\nPLAYER state ready -> playing\nplay() promise resolved state=playing\ngetTrackDescription count=2",
+      "description": "",
+      "bounds": "[0,1866][1320,2148]",
+      "enabled": "true"
+    }
+  ]
+}

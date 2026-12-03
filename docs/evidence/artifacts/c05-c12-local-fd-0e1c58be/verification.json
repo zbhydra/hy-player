@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-26",
+  "result": "PASS_HOST_CANDIDATE",
+  "scope": "Local file descriptor transfer, bounds and single-reader ownership, consent and epoch invalidation, and shutdown acknowledgement.",
+  "candidateSourceSha256": "0e1c58be184adba73c44ed78a1f951413f916963dbfd76f34ec6de70f34306cd",
+  "sourceStageSeal": "7d8a390fc47221982aef9e01e437df28876223339af639f37d0d142d791c8585",
+  "sourceStageMemberCount": 13,
+  "independentHostReplay": {
+    "authority": 15,
+    "cast": 27,
+    "adapter": 6,
+    "observation": 5
+  },
+  "sdkValidationPending": false,
+  "listenerAndReceiverIntegrationPending": true,
+  "productionIntegrationPending": true,
+  "physicalDeviceValidationPending": true,
+  "sdkSeal": "03df1b56d720a9ac16c0401dd13328075de817df121e102a3858fcfee3ce46dc",
+  "sdkSealMembers": 28,
+  "sdkPackageSha256": {
+    "debug": "69a97da58026a1240ba836688bc485fcedfa0f1699a62c5ef1619b7ae242e20f",
+    "release": "76fd06136d851108d991de60d975122c9590ba9764beca2e3b500c5dc5dd854b"
+  },
+  "sdkCompileOnlyAuthority": true,
+  "sdkFdDeviceRuntimePending": true
+}

@@ -1,0 +1,21 @@
+{
+  "retiredPid": 4178,
+  "pid": 5877,
+  "control": {
+    "type": "Button",
+    "text": "播放保留的队列",
+    "description": "",
+    "bounds": "[839,535][1272,667]",
+    "visible": "true",
+    "enabled": "true"
+  },
+  "size": {
+    "type": "Text",
+    "text": "已保留 1 项",
+    "description": "",
+    "bounds": "[48,578][815,624]",
+    "visible": "true",
+    "enabled": "true"
+  },
+  "priorPlaybackEvents": []
+}

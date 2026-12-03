@@ -1,0 +1,8 @@
+f12a3f074280ae896873436e0a0d3e87f11e236cdd6a48e95b4b4716fbf96334  x07-origin-7806e4aa-device-check.json
+
+# Build provenance
+8323cafa7bd13e7798f39b74ac4f30d48bba4c4fe3f87a2b736dac5be634385e  source-before-build.sha256
+8323cafa7bd13e7798f39b74ac4f30d48bba4c4fe3f87a2b736dac5be634385e  source-after-build.sha256
+c505ea801a1d9c671c285b75bb77f22c702c96fac21982225d884541f8081a0c  merged-owned.sha256
+7b962362bef1a176ebe4cf4726c2f3f9755cef6dd21f1c8ad6770e52f7eb4b02  x07-v2-debug-unsigned.hap
+7806e4aa377b9e600ec7141d77308c1679186aae85b04c87ca3f5558ecdb9191  x07-v2-debug-signed.hap

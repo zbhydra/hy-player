@@ -1,0 +1,72 @@
+{
+  "stageSeals": {
+    "migrationSource": {
+      "manifestPath": ".tmp/x04-playlist-library-migration-v2-20261125/SHA256SUMS",
+      "count": 16,
+      "sha256": "336fe9d0937127f3de29970c540dae044068a39becc59cd564b3913db114c07c"
+    },
+    "migrationSdk": {
+      "manifestPath": ".tmp/x04-playlist-library-migration-sdk-v2-20261125/SHA256SUMS",
+      "count": 24,
+      "sha256": "8693e114c06ac0a56b2711c0e526227f87b12c1c4acbabb56a3093ff0ce17d31"
+    },
+    "probeSdk": {
+      "manifestPath": ".tmp/x04-playlist-lock-platform-probe-sdk-20261125/SHA256SUMS",
+      "count": 24,
+      "sha256": "fcd40ad3c13898e653fc5b0b239dfa0b3ebf49dc6dfd5138f6338ce7a1af9f32"
+    },
+    "firstProbe": {
+      "manifestPath": ".tmp/x04-playlist-lock-platform-probe-device-20261125/device-artifacts.sha256",
+      "count": 32,
+      "sha256": "1ca1e7375097c2f08be29168eda5e9ca17078da6812322050b06b7cb302248eb"
+    },
+    "secondProbe": {
+      "manifestPath": ".tmp/x04-playlist-lock-platform-probe-device-dialog-20261125/device-artifacts.sha256",
+      "count": 40,
+      "sha256": "06ed7395a8efef0484179dd90b1256265d747d4eb1a4a4305d73d07e1a587d11"
+    }
+  },
+  "checkedOriginalFiles": {
+    "migrationSource": {
+      "source-receipt.json": "7de78e61a0d35c7e18371c64394c069ac70a8dd1ff9b8c9c9edded56c0d20b85",
+      "host-migration.log": "1a5d7708accf1c740ec3a28efe690c407d651f4c53d1baa19e3e4d8ae52c58e5",
+      "host-lock-policy-v2.log": "e05fc77b86c240037a6bbd51959d6bbb3964a1a7d7b215e52d27b4b0b239a33d",
+      "host-v1-red.log": "38a90bb50626887aea51245a577c5f22db838b7839bf96db4ef47c9e6bf155cf",
+      "host.cjs": "31a1e367c2cf46273c68836cf3d580195adaf0cde9121922a227d33fd91cd95b"
+    },
+    "migrationSdk": {
+      "source-receipt.json": "16547ab14961161c2f18bbe01221b3049c41cc8a8cec2cd001208a979b636272",
+      "build-receipt.json": "82473d9f26497991ad78765b4ba26fc9020070b2a362fb02feaeae89a681e70f",
+      "package-proof.json": "1ba2db1c6113de9c1af74759a31db58fb27e309dcd3f6103d67c6b7fc535530e",
+      "cleanup-proof.json": "d6440fe2a162c2892725ae39e82e7e8ae7eaf7b5aa7d442a5dd4646e81fe3248"
+    },
+    "probeSdk": {
+      "signed-proof.json": "960442844e987a5bbb42db1a123468ce1a0da2210ae7399ec29851848cbcf207",
+      "build-receipt.json": "d7a65953181afb7e0a6e7393e0eb6a0f0ea3515e08b9f220e58af37dfaa2a085",
+      "package-proof.json": "76330a836ba02ea3956e432928f6ffaac6a56e5422695da8b4a69c1678ad30f2"
+    },
+    "firstProbe": {
+      "probe-hilog.log": "7f295b02e62d73add1f66d48a39818a21edb24f98adaf4d40d68e168c0378699",
+      "exercise-error.json": "5da5afc6348ebd1059e194298c109414f4a84746ff521d8b94a5c4ba7cbc970a",
+      "ui-inputs.json": "aedb40e7af111f3f84daacf4b7d99de261f31608049d3e8883a22c7aedee7166",
+      "02-seed_v4-receipt.json": "f6dfaa3d26b26f9443885b5cb7aba361b213b6fff0edcd23f902f919f3f67598",
+      "main-readonly-after.json": "b5f2f8c12fda3ed7cd6ae338a1a38aa7fc834029cb7f54d73cf2becc66ec6617",
+      "stop-and-hdc.json": "8d39040a4dcbfcc21ad7f43edc8833a78dff414daf57989061c29302a3c0aecc"
+    },
+    "secondProbe": {
+      "install-intent.json": "12ca22a0bec33e05f16f7f8452fd0fbfbbc35ccb0038337ab830ce00c9b4a864",
+      "probe-installed.json": "707a4ad81d9d713176611d5f1c2a9bb827fe6876cb8877e4e5176503aa455b40",
+      "probe-hilog.log": "66d185a0d63fa6742485d1dedcf5727cc7b685f8106995e54b2e7c0254fa82d9",
+      "ui-inputs.json": "804f3d74eb30e98af2ba1f9dc8defe92750639d58aaed165dd6d6e18aaa686fa",
+      "03-protect-receipt.json": "89da1adac8d5f0d3b2306442b40a742e378506bfb24aa5d85243394ffc6db73c",
+      "04-check-receipt.json": "8fd841a32da43e4632ee9367018032fb3355def8dcead68496d0c39162260475",
+      "05-remove-receipt.json": "1faf128f13289dd25f2695da62ad22bf139e2cd88c8eb0566ece30852daa6162",
+      "cold-boundary.json": "cadb812590eb51aa5d5117e72e1a29e2c4d063992f645d273724e43233db0ab5",
+      "cold-pid.json": "c464e1fe53d1fd5dbeace9b462093c3c0e1a8af8c97edaf5522fb86e6a94e100",
+      "main-readonly-before.json": "a57e6c5e5801369ca029593a5db0e6aef8fa31f65d2052698f881656ff4c8ccb",
+      "main-readonly-after.json": "b5f2f8c12fda3ed7cd6ae338a1a38aa7fc834029cb7f54d73cf2becc66ec6617",
+      "uninstall.json": "f63aba75a2a90d9947f9c22105dc2e0027361d1350ef919190c063fb594d4c28",
+      "stop-and-hdc.json": "af2ff80dbc52da255195f77c4c59e4c8db66a6966ab644115afc3b3225c66b3c"
+    }
+  }
+}

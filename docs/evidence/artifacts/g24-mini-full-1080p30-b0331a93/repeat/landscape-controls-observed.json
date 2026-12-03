@@ -1,0 +1,84 @@
+[
+  [
+    {
+      "id": "",
+      "type": "XComponent",
+      "text": "",
+      "description": "",
+      "bounds": "[0,0][1320,2232]",
+      "visible": "true",
+      "enabled": "true",
+      "hostWindowId": "28",
+      "accessibilityId": "1055",
+      "className": null,
+      "selected": "false"
+    },
+    {
+      "id": "",
+      "type": "Button",
+      "text": "更多",
+      "description": "",
+      "bounds": "[1049,114][1230,246]",
+      "visible": "true",
+      "enabled": "true",
+      "hostWindowId": "28",
+      "accessibilityId": "1082",
+      "className": null,
+      "selected": "false"
+    },
+    {
+      "id": "",
+      "type": "Slider",
+      "text": "18042.000000",
+      "description": "0:18 / 1:15",
+      "bounds": "[438,1860][1218,1992]",
+      "visible": "true",
+      "enabled": "true",
+      "hostWindowId": "28",
+      "accessibilityId": "1094",
+      "className": null,
+      "selected": "false"
+    }
+  ],
+  [
+    {
+      "id": "",
+      "type": "XComponent",
+      "text": "",
+      "description": "",
+      "bounds": "[0,0][1320,2232]",
+      "visible": "true",
+      "enabled": "true",
+      "hostWindowId": "28",
+      "accessibilityId": "1055",
+      "className": null,
+      "selected": "false"
+    },
+    {
+      "id": "",
+      "type": "Button",
+      "text": "更多",
+      "description": "",
+      "bounds": "[1049,114][1230,246]",
+      "visible": "true",
+      "enabled": "true",
+      "hostWindowId": "28",
+      "accessibilityId": "1082",
+      "className": null,
+      "selected": "false"
+    },
+    {
+      "id": "",
+      "type": "Slider",
+      "text": "25669.000000",
+      "description": "0:25 / 1:15",
+      "bounds": "[438,1860][1218,1992]",
+      "visible": "true",
+      "enabled": "true",
+      "hostWindowId": "28",
+      "accessibilityId": "1094",
+      "className": null,
+      "selected": "false"
+    }
+  ]
+]

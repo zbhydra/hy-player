@@ -1,0 +1,85 @@
+{
+  "sourceSha256": "0d1838a8cab242ce2cd41f994f29146fea56bac2d9ae0e2c393cd6c997686b2e",
+  "socketDeclarationSha256": "152f31d87b6c22b72ccdfd5d38f5f0e4110c7bd728e4f20247531bf483cb8a20",
+  "sdkSocketSignatures": [
+    "on(type: 'message', callback: Callback<SocketMessageInfo>): void;",
+    "send(options: TCPSendOptions): Promise<void>;",
+    "close(): Promise<void>;"
+  ],
+  "compilerOnlyCallerPath": "entry/src/main/ets/features/player/WindowPlaybackAdmission.ets",
+  "temporaryPackageSha256": "71f50b955236c707c9bb57318936498202e717e3303c5e845a20513646e9e9b0",
+  "responseAndParserChecks": {
+    "CastHttpConnection": {
+      "function": "any &entry.src.main.ets.features.player.CastHttpConnection&.#~@2=#CastHttpConnection(any a0, any a1, any a2, any a3, any a4, any a5) <static>",
+      "markers": [
+        "\"on\"",
+        "\"close\"",
+        "\"on\"",
+        "\"error\"",
+        "\"on\"",
+        "\"message\""
+      ]
+    },
+    "push": {
+      "function": "any &entry.src.main.ets.features.player.CastHttpConnection&.#~@1>#push(any a0, any a1, any a2, any a3) <static>",
+      "markers": [
+        "\"decodeToString\"",
+        "\"parse\""
+      ]
+    },
+    "receive": {
+      "function": "any &entry.src.main.ets.features.player.CastHttpConnection&.#~@2>#receive(any a0, any a1, any a2, any a3) <static>",
+      "markers": [
+        "\"push\"",
+        "\"clear\"",
+        "\"then\""
+      ]
+    },
+    "reply": {
+      "function": "any &entry.src.main.ets.features.player.CastHttpConnection&.#~@2>#reply(any a0, any a1, any a2, any a3) <static>",
+      "markers": [
+        "\"handle\"",
+        "\"send\"",
+        "\"canSend\"",
+        "asyncfunctionawaituncaught",
+        "\"writeTo\""
+      ]
+    },
+    "send": {
+      "function": "any &entry.src.main.ets.features.player.CastHttpConnection&.#~@2>#send(any a0, any a1, any a2, any a3, any a4) <static>",
+      "markers": [
+        "\"current\"",
+        "\"send\"",
+        "asyncfunctionawaituncaught",
+        "\"current\""
+      ]
+    },
+    "finish": {
+      "function": "any &entry.src.main.ets.features.player.CastHttpConnection&.#~@2>#finish(any a0, any a1, any a2, any a3) <static>",
+      "markers": [
+        "\"off\"",
+        "\"message\"",
+        "\"off\"",
+        "\"error\"",
+        "\"off\"",
+        "\"close\"",
+        "\"close\""
+      ]
+    },
+    "open": {
+      "function": "any &entry.src.main.ets.features.player.CastMediaHttpSession&.#~@2<#open(any a0, any a1, any a2, any a3, any a4) <static>",
+      "markers": [
+        "\"claimRequestBinding\""
+      ]
+    },
+    "handle": {
+      "function": "any &entry.src.main.ets.features.player.CastMediaHttpSession&.#~@2>#handle(any a0, any a1, any a2, any a3) <static>",
+      "markers": [
+        "\"ranges\"",
+        "\"isActive\""
+      ]
+    }
+  },
+  "runtimeSocketOrReceiverVerified": false,
+  "installedOrRetained": false
+}

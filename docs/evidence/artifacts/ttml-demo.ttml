@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<tt xmlns="http://www.w3.org/ns/ttml" xml:lang="zh">
+ <body><div>
+  <p begin="00:00:01.000" end="00:00:05.000">TTML 第一行<br/>第二行 &amp; 实体</p>
+  <p begin="00:00:05.000" dur="4s">TTML 第二条 <span>样式忽略</span></p>
+  <p begin="10s" end="12s">十秒</p>
+ </div></body>
+</tt>

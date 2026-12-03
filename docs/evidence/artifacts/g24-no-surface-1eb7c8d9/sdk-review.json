@@ -1,0 +1,201 @@
+{
+  "decision": "GO for controlled M0 installation of the exact Debug probe",
+  "device_observation": "Pending",
+  "signatures": {
+    "records": {
+      "probe": {
+        "path": ".tmp/g24-avplayer-no-surface-sdk-20261125/g24-avplayer-no-surface-debug-signed.hap",
+        "sha256": "1eb7c8d9b515e16c13559e9379b5724ab194f3c91a1fb80d109bbd127d880494",
+        "bytes": 889584,
+        "bundle": "com.dynoai.hyplayer.l13fixtureexport",
+        "chain_sha256": "c8786c2f7995832244532be868b61abf3911dc3072e928e82530f6b4f713ce4d",
+        "profile_sha256": "eb4b629c72058335fb96aba3652c959e0e03a4757b968bd90d9e547a0d862b2b",
+        "verify_app_rc": 0,
+        "verify_profile_rc": 0,
+        "device_count": 1
+      },
+      "exporter": {
+        "path": ".tmp/l13-current-local-20261124/l13-fixture-export-signed.hap",
+        "sha256": "ce7f6a14a7f5a4aaae6f098bcc6fed394e0c94c58d88df0e68338f2fd212e46d",
+        "bytes": 412945,
+        "bundle": "com.dynoai.hyplayer.l13fixtureexport",
+        "chain_sha256": "c8786c2f7995832244532be868b61abf3911dc3072e928e82530f6b4f713ce4d",
+        "profile_sha256": "eb4b629c72058335fb96aba3652c959e0e03a4757b968bd90d9e547a0d862b2b",
+        "verify_app_rc": 0,
+        "verify_profile_rc": 0,
+        "device_count": 1
+      },
+      "main": {
+        "path": ".tmp/main-sample-import-commit-sdk-20261125/hyplayer-sample-import-commit-debug-signed.hap",
+        "sha256": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+        "bytes": 24765386,
+        "bundle": "com.hy.player",
+        "chain_sha256": "c8786c2f7995832244532be868b61abf3911dc3072e928e82530f6b4f713ce4d",
+        "profile_sha256": "3eea99d1b2a1836db3558c1b04730d027aa73eb954f437b4f58033a7a128a25f",
+        "verify_app_rc": 0,
+        "verify_profile_rc": 0,
+        "device_count": 1
+      }
+    },
+    "same_cert_chain_and_single_device": true,
+    "probe_profile_equals_exporter_profile": true,
+    "temporary_signature_outputs_removed": true
+  },
+  "signed_package": {
+    "frozen_sha256": "4af3979f693b4b3badffa395a08097635b5f19ebbbc08aa430a20a85fdbff515",
+    "frozen_items": 22,
+    "source_manifest_sha256": "08ef62bbe40a5bcdd8ed69f08a026b6d9548e78916cd732275fa9a1e3f8fbd01",
+    "source_manifest_items": 19,
+    "abc_sha256": "7748752579a9b30d0cd27c0fff04afba5996f3779214d150496fe568dfe49e99",
+    "unsigned_payload_members": 10,
+    "signed_payload_names": [
+      ".pages.info",
+      "ets/modules.abc",
+      "ets/sourceMaps.map",
+      "module.json",
+      "pack.info",
+      "pkgContextInfo.json",
+      "resources.index",
+      "resources/base/media/app_icon.png",
+      "resources/base/profile/main_pages.json",
+      "resources/rawfile/G24-AAC-880Hz.m4a",
+      "resources/rawfile/G24-H264-AAC-880Hz.mp4"
+    ],
+    "exporter_common_payload_differences": [
+      ".pages.info",
+      "ets/modules.abc",
+      "ets/sourceMaps.map",
+      "resources.index"
+    ],
+    "module_sha256": "049e0d1333f5acb20afe91c2d9b83d8a391d6c3628fc43b0d8bf739d04c90f9a",
+    "profile_main_page": "pages/Index",
+    "abilities": [
+      "ProbeAbility"
+    ],
+    "permission_count": 0,
+    "native_lib_count": 0,
+    "api": {
+      "min": 20,
+      "target": 26
+    },
+    "fd_only": true,
+    "surface_binding_absent": true,
+    "own_ui_choices": [
+      "probe-play-aac",
+      "probe-play-av",
+      "probe-stop-release"
+    ],
+    "async_release_prior_to_close_raw_fd": true,
+    "temporary_bytecode_outputs_removed": true
+  },
+  "source_reconstruction": {
+    "sdk_source_version": "26.0.0.105",
+    "reconstructed_input_count": 19,
+    "template_manifest": ".tmp\\l13-current-local-20261124\\exporter-source.sha256",
+    "source_replaced": [
+      "AppScope/resources/base/element/string.json",
+      "entry/src/main/ets/pages/Index.ets",
+      "entry/src/main/resources/base/element/string.json"
+    ],
+    "source_added": [
+      "entry/src/main/resources/rawfile/G24-AAC-880Hz.m4a",
+      "entry/src/main/resources/rawfile/G24-H264-AAC-880Hz.mp4"
+    ],
+    "source_removed": [
+      "entry/src/main/ets/pages/OwnedFixtures.ets",
+      "entry/src/main/resources/rawfile/HyL13-1124-BOM.m3u8",
+      "entry/src/main/resources/rawfile/HyL13-1124-GBK.pls",
+      "entry/src/main/resources/rawfile/L13-1124-A.mp4",
+      "entry/src/main/resources/rawfile/L13-1124-B.mp4"
+    ],
+    "first_assemble_rc": 4294967295,
+    "retry_assemble_rc": 0,
+    "unsigned": {
+      "name": "g24-avplayer-no-surface-debug-unsigned.hap",
+      "sha256": "3eb0d3cc7f38d8dd53149177ede2e17c45cdf1314651ae1bed1f1a16d63604b6",
+      "bytes": 851244
+    }
+  },
+  "local_fixture_check": {
+    "streams": {
+      "G24-AAC-880Hz.m4a": {
+        "rawfile_sha256": "e2c5c8fb60f86a64f85e01ee9b591ae9c9cf79f965dc85f99efb2bf36718fe11",
+        "bytes": 66723,
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 1
+          }
+        ],
+        "format": {
+          "duration": "8.000000"
+        }
+      },
+      "G24-H264-AAC-880Hz.mp4": {
+        "rawfile_sha256": "da5053758e5d4735aa96e06f00f5aac78e2f5e66b15737116ff028ba1f7a146f",
+        "bytes": 726716,
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 1080
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 1
+          }
+        ],
+        "format": {
+          "duration": "8.000000"
+        }
+      }
+    },
+    "shared_encoded_aac_sha256": "385081d3d17d44d5ce6c8b4701c6a5559b5166cadae738b0151d538a6848c5db",
+    "archive_rawfile_storage": "ZIP_STORED"
+  },
+  "verification_tools": [
+    "Local HarmonyOS SDK hap-sign-tool.jar verify-app and verify-profile",
+    "Local HarmonyOS SDK ark_disasm.exe --quiet",
+    "Local ffprobe stream and duration inspection",
+    "Local ffmpeg AAC stream copy to ADTS pipe for byte comparison"
+  ],
+  "source_locations": {
+    "local_fd_setup": "Index.ets:75",
+    "current_run_and_watchdog": "Index.ets:53",
+    "clock_test": "Index.ets:152",
+    "stop_and_release": "Index.ets:182",
+    "wait_before_fd_close": "Index.ets:195",
+    "aac_control": "Index.ets:239",
+    "h264_aac_control": "Index.ets:245",
+    "root_page": "resources/base/profile/main_pages.json"
+  },
+  "cleanup_observed_in_source_and_bytecode": {
+    "stop_routes": [
+      "button",
+      "page_hide",
+      "page_disappear"
+    ],
+    "ordered_success": [
+      "wait_setup",
+      "await_AVPlayer_release_if_created",
+      "await_closeRawFd_if_open",
+      "retired"
+    ],
+    "on_player_release_rejection": "Retains player and FD for a subsequent Stop",
+    "on_closeRawFd_rejection": "Retains FD state; player reference cleared after successful release"
+  },
+  "normal_scope": {
+    "simulated_device_testing": "A guest operator should verify the reused com.dynoai.hyplayer.l13fixtureexport probe bundle is absent before installing",
+    "asynchronous_release": "Device run must record actual release and FD closure",
+    "expected_runtime_question": "Whether AVPlayer reaches PLAYING and reports increasing media time with no assigned surface for each sample"
+  }
+}

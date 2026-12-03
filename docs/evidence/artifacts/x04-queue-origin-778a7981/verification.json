@@ -1,0 +1,221 @@
+{
+  "mainHostSignedHapAssociation": {
+    "path": ".tmp/main-sample-import-commit-sdk-20261125/hyplayer-sample-import-commit-debug-signed.hap",
+    "sha256": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340"
+  },
+  "standaloneProbeV1": {
+    "deviceSeal": {
+      "path": ".tmp/x04-queue-origin-platform-probe-device-20261125/device-artifacts.sha256",
+      "sha256": "c421daa7ab98eeaa95e69e2a449b489c6ef5d64baa6328c8328a80d8746c9b14",
+      "verifiedMembers": 36
+    },
+    "sdkSeal": {
+      "path": ".tmp/x04-queue-origin-platform-probe-sdk-with-config-20261125/SHA256SUMS",
+      "sha256": "96e07577257d6395fd03dce4d44b52ae4ebe33c1b68bf98ce79b32843d2c3145",
+      "verifiedMembers": 24
+    },
+    "hostSignedHap": {
+      "path": ".tmp/x04-queue-origin-platform-probe-sdk-with-config-20261125/x04-queue-origin-probe-debug-signed.hap",
+      "sha256": "3afcaf550ae5841cf8eda45ad2092767d07ca83586afc86ac0a72e1d03e8dd63",
+      "bytes": 123219
+    },
+    "signatureProof": {
+      "path": ".tmp/x04-queue-origin-platform-probe-sdk-with-config-20261125/signed-proof.json",
+      "sha256": "873a31c66cc2355352672e8ee8d51f7a22d0a2706a715d938a932c9d6d452d53",
+      "verifiedApp": true,
+      "verifiedProfile": true,
+      "samePreviouslyAuthorizedM0": true,
+      "authorizedDevices": 1,
+      "unsignedMembersIdentical": 8,
+      "requestedPermissions": 0
+    },
+    "instance": "M0_Phone_Land",
+    "deviceSummary": {
+      "path": ".tmp/x04-queue-origin-platform-probe-device-20261125/device-summary.json",
+      "sha256": "2db8551455c28e6e0dd544f5606e8d43ecae752a462322cbf7edbac4939686f9"
+    },
+    "rawLog": {
+      "path": ".tmp/x04-queue-origin-platform-probe-device-20261125/queue-hilog.log",
+      "sha256": "cca3b549fa56f749b4cdae9fdd228f80d75aa1d35672a9b25352937c204de45d",
+      "archivedAs": "probe-v1-hilog.log"
+    },
+    "uiInputs": {
+      "path": ".tmp/x04-queue-origin-platform-probe-device-20261125/ui-inputs.json",
+      "sha256": "194c9fd530d7e208c272f099676baf16aab3fbdec5f39a2152efec5841056e23",
+      "acknowledgedActions": 7,
+      "phases": [
+        "Write marked v1 queue",
+        "confirm Write marked v1 queue",
+        "Check marked queue",
+        "Rewrite as the old app",
+        "confirm Rewrite as the old app",
+        "Clear test files",
+        "confirm Clear test files"
+      ]
+    },
+    "firstPid": 3029,
+    "coldPid": 3207,
+    "fullPass": false,
+    "stop": {
+      "path": ".tmp/x04-queue-origin-platform-probe-device-20261125/stop-and-hdc.json",
+      "sha256": "b9e5259572e23b8500a19a942d6ba60de9bf1236e363d88cb6a59502d09b6f3a",
+      "checkedAt": "2026-11-25T23:40:18.621+08:00",
+      "running": false,
+      "ownedListenerAbsent": true,
+      "ownedHdcTargetInactive": true,
+      "otherSessionAndForwardingsMatch": true,
+      "probeAndOwnedLayoutAbsent": true
+    },
+    "mainInstallMetadataMatched": true,
+    "buildCleanup": {
+      "path": ".tmp/x04-queue-origin-platform-probe-sdk-with-config-20261125/cleanup-proof.json",
+      "sha256": "bda5256052512a86d25aea5ca8b3d2c98dfc6fbcb4d879ea0f76822ce696a6d0",
+      "regenerableBytesRemoved": 19493016,
+      "filesRemoved": 1169,
+      "detachedJunctions": 2
+    }
+  },
+  "standaloneProbeV2": {
+    "deviceSeal": {
+      "path": ".tmp/x04-queue-origin-platform-probe-device-v2-20261126/device-artifacts.sha256",
+      "sha256": "0132ef8b2953e87cae45085c1045bb8abec54bbc610ed87febcc245c6b3cfb0a",
+      "verifiedMembers": 36
+    },
+    "sdkSeal": {
+      "path": ".tmp/x04-queue-origin-platform-probe-sdk-v2-20261126/SHA256SUMS",
+      "sha256": "742a1f54efde97ae796d16403cebd722cf5c85feb6f5d2340aa5f02c89d3d0b5",
+      "verifiedMembers": 24
+    },
+    "hostSignedHap": {
+      "path": ".tmp/x04-queue-origin-platform-probe-sdk-v2-20261126/x04-queue-origin-probe-v2-debug-signed.hap",
+      "sha256": "778a7981d04a28067558820c4e4e37ee5bda7a0f673edbe592a67f90207a9b68",
+      "bytes": 128177
+    },
+    "signatureProof": {
+      "path": ".tmp/x04-queue-origin-platform-probe-sdk-v2-20261126/signed-proof.json",
+      "sha256": "f3f90cb714e7cb6ebf75509851e17fe33aea545008f41ab30b6a37d658d1e268",
+      "verifiedApp": true,
+      "verifiedProfile": true,
+      "samePreviouslyAuthorizedM0": true,
+      "authorizedDevices": 1,
+      "unsignedMembersIdentical": 8,
+      "requestedPermissions": 0
+    },
+    "instance": "M0_Phone_Land",
+    "deviceSummary": {
+      "path": ".tmp/x04-queue-origin-platform-probe-device-v2-20261126/device-summary.json",
+      "sha256": "4d5fd0844f7304deb2ec5e3bb9c1c63e1907f91de39da15633b3a20abb4989fc"
+    },
+    "rawLog": {
+      "path": ".tmp/x04-queue-origin-platform-probe-device-v2-20261126/queue-hilog.log",
+      "sha256": "834fb14777c12167da94860ca5f7030ceb1f86c1b166612e8a52ca7a1f4d2dad",
+      "archivedAs": "probe-v2-hilog.log"
+    },
+    "uiInputs": {
+      "path": ".tmp/x04-queue-origin-platform-probe-device-v2-20261126/ui-inputs.json",
+      "sha256": "ef8703f84aad477245acd843bce1b81f20a0b769f791fd6498d70bb550a0acdb",
+      "acknowledgedActions": 7,
+      "phases": [
+        "Write marked v1 queue",
+        "confirm Write marked v1 queue",
+        "Check marked queue",
+        "Rewrite as the old app",
+        "confirm Rewrite as the old app",
+        "Clear test files",
+        "confirm Clear test files"
+      ]
+    },
+    "firstPid": 3055,
+    "coldPid": 3199,
+    "fullPass": true,
+    "stop": {
+      "path": ".tmp/x04-queue-origin-platform-probe-device-v2-20261126/stop-and-hdc.json",
+      "sha256": "491c56c19863b73ea779ab7d0ccf7405252c06c871c7af575a5e02943eb07377",
+      "checkedAt": "2026-11-26T00:46:24.793+08:00",
+      "running": false,
+      "ownedListenerAbsent": true,
+      "ownedHdcTargetInactive": true,
+      "otherSessionAndForwardingsMatch": true,
+      "probeAndOwnedLayoutAbsent": true
+    },
+    "mainInstallMetadataMatched": true,
+    "buildCleanup": {
+      "path": ".tmp/x04-queue-origin-platform-probe-sdk-v2-20261126/cleanup-proof.json",
+      "sha256": "293a9a4afddb58ae013cbe1afc0d5ccd067e9794cb05c456cc8bd2a807d16326",
+      "regenerableBytesRemoved": 19511921,
+      "filesRemoved": 1169,
+      "detachedJunctions": 2
+    },
+    "sourceSeal": {
+      "path": ".tmp/x04-queue-origin-platform-probe-v2-20261125/SHA256SUMS",
+      "sha256": "b352f45d6dfceb920664f340e932675ab3a4c42ff17ed1969371500df52c3867",
+      "verifiedMembers": 30
+    }
+  },
+  "applicationCandidateV3": {
+    "sourceSeal": {
+      "path": ".tmp/x04-retained-playlist-source-v3-20261125/SHA256SUMS",
+      "sha256": "86d519224b9f92420fae65e0fc77963a32006e08902903fc5932ac6282506610",
+      "verifiedMembers": 16
+    },
+    "sdkSeal": {
+      "path": ".tmp/x04-retained-playlist-source-sdk-v3-20261125/SHA256SUMS",
+      "sha256": "a76e21d9bc05346942879f3cf8e50ac8cc4388f3ae4a498828158c1cc2e54ce7",
+      "verifiedMembers": 24
+    },
+    "candidateSourceSha256": "3b6ae9cd93783d4e931deb3c08030a9a3f669a4fbcf3ad14b8a548a9e2b34486",
+    "mainBaselineFileHashes": {
+      "entry/src/main/ets/data/QueueRetentionStore.ets": "3b7a16a37d861940333c88f98ae7b2daa29a2b746d84153d0a09e485a78c7fe9",
+      "entry/src/main/ets/features/library/PlaybackHandoff.ets": "faca0a872386f8c6031efcce26d7dc643b092c8e4ef817d8e006455298066fc7",
+      "entry/src/main/ets/features/player/PlayerView.ets": "42834121a9fd8362fbcd8e0cde462c2b1a54d28e51b0ebed1aab4ff83d57a08e"
+    },
+    "candidateFileHashes": {
+      "entry/src/main/ets/data/QueueRetentionStore.ets": "55167c62d9b25c41d453276c5d463022b00aa4e438afcec3665748469c36fb3d",
+      "entry/src/main/ets/features/library/PlaybackHandoff.ets": "c57baba8bffaf056802418872a752811d7741930a881f5c5bf3c484f82f4f19f",
+      "entry/src/main/ets/features/player/PlayerView.ets": "c55cc23a51db62873433b0f2d7bc1ee5f7b37aadab2660d74320c0aa3312d157"
+    },
+    "hostLog": {
+      "path": ".tmp/x04-retained-playlist-source-v3-20261125/host-results.log",
+      "sha256": "f9272f2c1c9f24df5bed0547fa3de3ee4ab72a25869cafd266f02f82b415804c",
+      "pass": 35,
+      "fail": 0
+    },
+    "sdkVersion": "26.0.0.105",
+    "compilerPackageProof": {
+      "path": ".tmp/x04-retained-playlist-source-sdk-v3-20261125/package-proof.json",
+      "sha256": "c2622c2c2c7df13dcd755e4e7124faa18fb343b998a5961397d223c7b412701f"
+    },
+    "unsignedPackages": {
+      "debug": {
+        "path": ".tmp/x04-retained-playlist-source-sdk-v3-20261125/hyplayer-x04-retained-playlist-v3-debug-unsigned.hap",
+        "sha256": "70e1d4bb3052ee7a04c4b44ac80bc682752f19d61452a396adcf78b2dc1da16f",
+        "bytes": 24713055,
+        "abcSha256": "5df2d9372834bf09acdd4a2d3bd1aed172fc295e88f1c48e48ee4bcd5db4f4b6"
+      },
+      "release": {
+        "path": ".tmp/x04-retained-playlist-source-sdk-v3-20261125/hyplayer-x04-retained-playlist-v3-release-unsigned.hap",
+        "sha256": "17b02d9f2f7bf66c2fd5928ccd0fac899e9de28047052f341f53e9d552e9a371",
+        "bytes": 16253255,
+        "abcSha256": "4aec054976c51394414952a7410134de43b31e54430e5a92431d4af199c2c670"
+      }
+    },
+    "queueBodyVersion": 1,
+    "queueBodyFields": [
+      "version",
+      "enabled",
+      "ids",
+      "currentId",
+      "order",
+      "skipped"
+    ],
+    "mainIntegrationObserved": false,
+    "signedApplicationSmokePending": true,
+    "buildCleanup": {
+      "path": ".tmp/x04-retained-playlist-source-sdk-v3-20261125/cleanup-proof.json",
+      "sha256": "ef3d2e9f77ed224e07ac3444de21f02ef1cfa52e6ca098e3bd34174c6bc152ac",
+      "regenerableBytesRemoved": 310468507,
+      "filesRemoved": 3817,
+      "detachedJunctions": 6
+    }
+  }
+}

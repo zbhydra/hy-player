@@ -1,0 +1,78 @@
+11-12 13:21:32.731  8773  8773 I A07dfe/SystemShare: [SystemShareModalIndex] sheet onWillDisappear
+11-12 13:21:32.942  8773  8773 I A07dfe/SystemShare: [SystemShareModalIndex] sheet onWillDisappear and force close
+11-12 13:21:32.942  8773  8773 I A07dfe/SystemShare: [SystemShareModalIndex] destroySelf
+11-12 13:21:32.942  8773  8773 I A07dfe/SystemShare: [SessionContext] releaseUIContext. hasSharingBehavior:  false
+11-12 13:21:32.943  8773  8773 I A07dfe/SystemShare: [PageController] popContentComponentPage
+11-12 13:21:33.047  8773  8773 I A07dfe/SystemShare: [SystemShareModalIndex] onPageHide
+11-12 13:21:33.054  8773  8773 I A07dfe/SystemShare: [SystemShareModalAbility] onBackground
+11-12 13:21:33.054  8773  8773 I A07dfe/SystemShare: [SystemShareModalAbility] close by onBackground
+11-12 13:21:33.054  8773  8773 I A07dfe/SystemShare: [SessionContext] releaseUIContext. hasSharingBehavior:  false
+11-12 13:21:33.054  8773  8773 I A07dfe/SystemShare: [PageController] popContentComponentPage
+11-12 13:21:33.076  8773  8773 I A07dfe/SystemShare: [SystemShareModalAbility] onSessionDestroy
+11-12 13:21:33.090  8773  8773 I A07dfe/SystemShare: [SystemShareModalIndex] PageContent disappear
+11-12 13:21:33.091  8773  8773 I A07dfe/SystemShare: [SystemShareModalIndex] aboutToDisappear, session id is 0
+11-12 13:21:33.092  8773  8773 I A07dfe/SystemShare: [SessionContext] releaseUIContext. hasSharingBehavior:  false
+11-12 13:21:33.092  8773  8773 I A07dfe/SystemShare: [PageController] popContentComponentPage
+11-12 13:21:33.119  8773 11274 I A07dfe/HuaweiShare: dfxSystemShare write name: SHARE_PREVIEW_CONTROL successfully.
+11-12 13:21:33.179  8773  8773 I A07dfe/SystemShare: [SystemShareModalAbility] onDestroy
+11-12 13:21:33.202  8773  8773 I A07dfe/SystemShare: [WorkSchedulerUtils] Succeeded in scheduling storage manage work
+11-12 13:21:33.203  8773  8773 I A07dfe/SystemShare: [SessionContext] Release
+11-12 13:21:33.203  8773  8773 I A07dfe/SystemShare: [SharedDataManager] release
+11-12 13:21:33.204  8773  8773 I A07dfe/SystemShare: [HarmonyShareManager] release
+11-12 13:21:33.204  8773  8773 I A07dfe/SystemShare: [HarmonyShareManager] Unregister harmonyShare: callerPid - 8269, hostWindowId - 48
+11-12 13:21:33.205  8773  8773 I A07dfe/SystemShare: [RecommendSlotManager] release
+11-12 13:21:33.206  8773  8773 I A07dfe/SystemShare: [RecommendSlotContactManager] destroy
+11-12 13:21:33.208  8773  8773 I A07dfe/SystemShare: [BaseViewStrategy] Release
+11-12 13:21:33.208  8773  8773 I A07dfe/SystemShare: [SharedDataOptions] release
+11-12 13:21:33.209  8773  8773 I A07dfe/SystemShare: [ShareOperationManager] Release operations, succeeded: 7
+11-12 13:21:33.211 10353 10353 I A07dfe/SystemShare: [PhotosShareProxy] Release
+11-12 13:21:33.215  8773  8773 I A07dfe/SystemShare: [StateMachine] [FSM-DataStateMachine] emitEvent: RELEASE
+11-12 13:21:33.215  8773  8773 I A07dfe/SystemShare: [StateMachine] [FSM-DataStateMachine] Task runner looping: 1
+11-12 13:21:33.215  8773  8773 I A07dfe/SystemShare: [StateMachine] [FSM-DataStateMachine] handleEvent: 5, selected transition description: Release
+11-12 13:21:33.215  8773  8773 I A07dfe/SystemShare: [DataStateMachine] handleCancel
+11-12 13:21:33.215  8773  8773 I A07dfe/SystemShare: [StateMachine] [FSM-DataStateMachine] Tranfer state from 2[INITIALIZED] to 10[RELEASE]
+11-12 13:21:33.215  8773  8773 I A07dfe/SystemShare: [StateMachine] [FSM-DataStateMachine] Task runner waiting
+11-12 13:21:33.216  8773  8773 I A07dfe/SystemShare: [StateMachine] [FSM-DataStateMachine] Stop state machine
+11-12 13:21:33.216  8773  8773 I A07dfe/SystemShare: [StateMachine] [FSM-DataStateMachine] Task runner stoped
+11-12 13:21:33.286  8773  8773 I A07dfe/SystemShare: [SessionContext] globalSessionRelease
+11-12 13:21:33.286  8773  8773 I A07dfe/SystemShare: [BundleResources] release
+11-12 13:21:33.304  8773  8773 W A07dfe/SystemShare: [ProcessMemoryManager] Failed to find mem-config in system parameters: 14700101, System parameter not found
+11-12 13:21:33.304  8773  8773 I A07dfe/SystemShare: [ProcessMemoryManager] Get config of mem-level default config: LOW
+11-12 13:21:33.314 10353 10353 I A07dfe/HuaweiShare: [ShareServiceExtension] stopSelf  true
+11-12 13:21:33.319 10353 10353 I A07dfe/HuaweiShare: [ShareServiceExtension] onDisconnect
+11-12 13:21:33.331  8773  8773 I A07dfe/SystemShare: [BundleResources] Unsubscribe common events: undefined, message: undefined
+11-12 13:21:33.369  8773  8773 I A07dfe/SystemShare: [ProcessMemoryManager] Process mem[total=4025332]: heap: 0, native: 0, graphics: 0, PSS: 85770, VSS: 12617712 
+11-12 13:24:20.160  1346  1346 I A04200/WMS: SCBSceneSession --> onPrivacyModeChange id:48, isPrivacyWindow: true
+11-12 13:24:20.167  8269  8269 I A00000/PrivacyWindow: privacy mode=on
+11-12 13:30:26.671   460  1502 E C01651/DataShareServiceImpl: GetBMSAndMetaDataStatus: CalledInfo failed! token:0x200726c3,ret:1001,uri:******clockForms
+11-12 13:30:26.671   460  1502 E C01651/DataShareServiceImpl: GetSilentProxyStatus: BMS or metaData not ready to complete, token:0x200726c3, uri:******clockForms
+11-12 13:30:27.693   460  1502 E C01651/DataShareServiceImpl: GetBMSAndMetaDataStatus: CalledInfo failed! token:0x200726c3,ret:1001,uri:******clockForms
+11-12 13:30:27.693   460  1502 E C01651/DataShareServiceImpl: GetSilentProxyStatus: BMS or metaData not ready to complete, token:0x200726c3, uri:******clockForms
+11-12 13:30:28.710   460  1502 E C01651/DataShareServiceImpl: GetBMSAndMetaDataStatus: CalledInfo failed! token:0x200726c3,ret:1001,uri:******clockForms
+11-12 13:30:28.710   460  1502 E C01651/DataShareServiceImpl: GetSilentProxyStatus: BMS or metaData not ready to complete, token:0x200726c3, uri:******clockForms
+11-12 13:30:29.727   460  1502 E C01651/DataShareServiceImpl: GetBMSAndMetaDataStatus: CalledInfo failed! token:0x200726c3,ret:1001,uri:******clockForms
+11-12 13:30:29.727   460  1502 E C01651/DataShareServiceImpl: GetSilentProxyStatus: BMS or metaData not ready to complete, token:0x200726c3, uri:******clockForms
+11-12 13:30:30.743   460  1502 E C01651/DataShareServiceImpl: GetBMSAndMetaDataStatus: CalledInfo failed! token:0x200726c3,ret:1001,uri:******clockForms
+11-12 13:30:30.743   460  1502 E C01651/DataShareServiceImpl: GetSilentProxyStatus: BMS or metaData not ready to complete, token:0x200726c3, uri:******clockForms
+11-12 13:30:31.783   460  1502 E C01651/DataShareServiceImpl: GetBMSAndMetaDataStatus: CalledInfo failed! token:0x200726c3,ret:1001,uri:******clockForms
+11-12 13:30:31.783   460  1502 E C01651/DataShareServiceImpl: GetSilentProxyStatus: BMS or metaData not ready to complete, token:0x200726c3, uri:******clockForms
+11-12 13:30:32.804   460  1502 E C01651/DataShareServiceImpl: GetBMSAndMetaDataStatus: CalledInfo failed! token:0x200726c3,ret:1001,uri:******clockForms
+11-12 13:30:32.804   460  1502 E C01651/DataShareServiceImpl: GetSilentProxyStatus: BMS or metaData not ready to complete, token:0x200726c3, uri:******clockForms
+11-12 13:30:33.813   460  1502 E C01651/DataShareServiceImpl: GetBMSAndMetaDataStatus: CalledInfo failed! token:0x200726c3,ret:1001,uri:******clockForms
+11-12 13:30:33.813   460  1502 E C01651/DataShareServiceImpl: GetSilentProxyStatus: BMS or metaData not ready to complete, token:0x200726c3, uri:******clockForms
+11-12 13:30:34.828   460  1502 E C01651/DataShareServiceImpl: GetBMSAndMetaDataStatus: CalledInfo failed! token:0x200726c3,ret:1001,uri:******clockForms
+11-12 13:30:34.828   460  1502 E C01651/DataShareServiceImpl: GetSilentProxyStatus: BMS or metaData not ready to complete, token:0x200726c3, uri:******clockForms
+11-12 13:30:35.846   460  1502 E C01651/DataShareServiceImpl: GetBMSAndMetaDataStatus: CalledInfo failed! token:0x200726c3,ret:1001,uri:******clockForms
+11-12 13:30:35.846   460  1502 E C01651/DataShareServiceImpl: GetSilentProxyStatus: BMS or metaData not ready to complete, token:0x200726c3, uri:******clockForms
+11-12 13:30:36.879   460  1502 E C01651/DataShareServiceImpl: GetBMSAndMetaDataStatus: CalledInfo failed! token:0x200726c3,ret:1001,uri:******clockForms
+11-12 13:30:36.879   460  1502 E C01651/DataShareServiceImpl: GetSilentProxyStatus: BMS or metaData not ready to complete, token:0x200726c3, uri:******clockForms
+11-12 13:30:37.905   460  1502 E C01651/DataShareServiceImpl: GetBMSAndMetaDataStatus: CalledInfo failed! token:0x200726c3,ret:1001,uri:******clockForms
+11-12 13:30:37.905   460  1502 E C01651/DataShareServiceImpl: GetSilentProxyStatus: BMS or metaData not ready to complete, token:0x200726c3, uri:******clockForms
+11-12 13:30:38.920   460  1502 E C01651/DataShareServiceImpl: GetBMSAndMetaDataStatus: CalledInfo failed! token:0x200726c3,ret:1001,uri:******clockForms
+11-12 13:30:38.920   460  1502 E C01651/DataShareServiceImpl: GetSilentProxyStatus: BMS or metaData not ready to complete, token:0x200726c3, uri:******clockForms
+11-12 13:30:39.938   460  1502 E C01651/DataShareServiceImpl: GetBMSAndMetaDataStatus: CalledInfo failed! token:0x200726c3,ret:1001,uri:******clockForms
+11-12 13:30:39.938   460  1502 E C01651/DataShareServiceImpl: GetSilentProxyStatus: BMS or metaData not ready to complete, token:0x200726c3, uri:******clockForms
+11-12 13:30:40.959   460  1502 E C01651/DataShareServiceImpl: GetBMSAndMetaDataStatus: CalledInfo failed! token:0x200726c3,ret:1001,uri:******clockForms
+11-12 13:30:40.959   460  1502 E C01651/DataShareServiceImpl: GetSilentProxyStatus: BMS or metaData not ready to complete, token:0x200726c3, uri:******clockForms
+11-12 13:30:41.975   460  1502 E C01651/DataShareServiceImpl: GetBMSAndMetaDataStatus: CalledInfo failed! token:0x200726c3,ret:1001,uri:******clockForms
+11-12 13:30:41.975   460  1502 E C01651/DataShareServiceImpl: GetSilentProxyStatus: BMS or metaData not ready to complete, token:0x200726c3, uri:******clockForms

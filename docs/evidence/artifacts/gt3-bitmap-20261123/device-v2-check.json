@@ -1,0 +1,206 @@
+{
+  "date": "2026-11-23",
+  "device": {
+    "avd": "M0_Phone_Land",
+    "api": 26,
+    "abi": "x86_64",
+    "measured_page_size_bytes": null
+  },
+  "scope": "External synthetic PGS/VobSub demux and decoder regression and sample/library license provenance. S-12 renderer, K-37 embedded/malformed inputs, physical arm64 and release LGPL remain pending.",
+  "source": {
+    "ffmpeg": "9.0.2",
+    "archive_sha256": "8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e",
+    "vendor_receipt_sha256": "d5024e4d6fc32f8eec393b32c85571f2407970f23bb3f3b255fcb810333dad6c",
+    "declared_ffmpeg_license": "LGPL-2.1-or-later",
+    "fixture_license": "CC0-1.0",
+    "decoder_probe_source_sha256": "b661e4ed4136920ed8928925bf75edae23b13d4e73511694bb9f629c0900bac4"
+  },
+  "layout_rebuild": {
+    "sdk": "26.0.0.105",
+    "target_api": 20,
+    "v2_build_manifest_sha256": "d092d6843324683e6163e70c3ec355cf8f80f41c997e5cee8dd9e3811c3535fa",
+    "v2_build_manifest_files": 17,
+    "layout_sha256": "092c7ed847d398d798c67a921e11a170feabcb6b07b489fbba2bfb986bede7dd",
+    "abi": {
+      "arm64-v8a": {
+        "v1_sha256": "02bc751db46b775ede4c0ea40b98b35023e9e7c2f0b66215b26ca44adb5cd636",
+        "v2_sha256": "b6d678ac4b8faa3d6d10738cd0c00984c08c5b77c8ec81a386b9a5770d4b735e",
+        "unpadded_control_matches_v1": true,
+        "file_backed_relro_coverage_checked_at_kib": [
+          4,
+          16
+        ],
+        "load_alignment_bytes": 16384,
+        "wx_separated": true,
+        "nx_stack": true,
+        "bind_now": true,
+        "pie": true
+      },
+      "x86_64": {
+        "v1_sha256": "324843ae8af76232dd7d5c53a3c2b376d434636439bd781ab7422b142e3a2882",
+        "v2_sha256": "61d633d3bbeb50586a202eedaefee2a2a5e1c2aa9db873e886413353a3403bee",
+        "unpadded_control_matches_v1": true,
+        "file_backed_relro_coverage_checked_at_kib": [
+          4,
+          16
+        ],
+        "load_alignment_bytes": 16384,
+        "wx_separated": true,
+        "nx_stack": true,
+        "bind_now": true,
+        "pie": true
+      }
+    },
+    "only_runtime_file_changed": "gt3-bitmap-probe"
+  },
+  "v1": {
+    "device_manifest_sha256": "e67fab40bca18bb3c2e0ebf40888fe96d4acf405194e662a0e548553e4589707",
+    "device_manifest_files": 24,
+    "result_sha256": "63d63ce283df60f57ab927eaa4211100cd3b73df39ef579a6abe8fb1ea09c86b",
+    "probe_sha256": "324843ae8af76232dd7d5c53a3c2b376d434636439bd781ab7422b142e3a2882",
+    "runtime_file_hashes_verified": 8,
+    "native_exit": 127,
+    "stdout_bytes": 0,
+    "stderr_sha256": "2650f1e90c0bb007521475d2e59e65df24480aef6023a6d10b06d0edeac43822",
+    "test_emulator_stopped": true
+  },
+  "v2": {
+    "device_manifest_sha256": "3b990f671bf13f21aeb2888778915ea6152ab66c5eb973cdd558dac1e0c5d923",
+    "device_manifest_files": 22,
+    "result_sha256": "e87042c902d7e60cafeeb61bf0110ce918e31bd00d332f66314d2938181d444f",
+    "probe_sha256": "61d633d3bbeb50586a202eedaefee2a2a5e1c2aa9db873e886413353a3403bee",
+    "runtime_files_sha256": {
+      "gt3-bitmap-probe": "61d633d3bbeb50586a202eedaefee2a2a5e1c2aa9db873e886413353a3403bee",
+      "libavformat.so.63": "8e91ebfd0cb172466c8b2917afffce78266852834a2b6866a2fbd7599e20203b",
+      "libavcodec.so.63": "47d51b6d540d664954da5de3e63dea5d47a0a2c580260646571d6bf1aa26ee61",
+      "libavutil.so.61": "0172b5e23e54625f803af9ae151a0769f18be0dcd193d667157920155bb97001",
+      "libswresample.so.7": "1e970938a61b34dacb83864c1adb24f1b39267238cb5f6ff0923c1cd0d166902",
+      "fixtures/tiles.sup": "0eea4852eb8652c135bee71d7736d70887c8932cfa33671050f14dca34162b1f",
+      "fixtures/tiles.idx": "220cbe4c8e8db1feeeb3e237fecc849e210801763db75b8871638bd10bda4e49",
+      "fixtures/tiles.sub": "46cd1c118d2ff8afd796efc1e511f2cf14b6a4d6b62de1a21a3118c96aac29bb"
+    },
+    "native_exit": 0,
+    "hdc_exit": 0,
+    "stdout_bytes": 1607,
+    "stdout_sha256": "29c3b007be7d39c647bd21519c2c7f2b926a82d5e80dbc7ce5bd477fbfd5b365",
+    "stdout_identical_to_host": true,
+    "stderr_bytes": 0,
+    "cases_passed": 2,
+    "events": [
+      {
+        "demuxer": "sup",
+        "index": "0",
+        "packet_pts_us": "1000000",
+        "subtitle_pts_us": "1000000",
+        "start_ms": "0",
+        "end_ms": "4294967295",
+        "rectangles": "1",
+        "x": "48",
+        "y": "360",
+        "width": "24",
+        "height": "8",
+        "transparent": "114",
+        "partial": "42",
+        "opaque": "36",
+        "partial_argb": "80639dd9",
+        "opaque_argb": "fff8d687",
+        "pixels_fnv1a": "7ebacb7e76a5fe89",
+        "status": "ok"
+      },
+      {
+        "demuxer": "sup",
+        "index": "1",
+        "packet_pts_us": "2500000",
+        "subtitle_pts_us": "2500000",
+        "start_ms": "0",
+        "end_ms": "4294967295",
+        "rectangles": "0",
+        "status": "ok"
+      },
+      {
+        "demuxer": "sup",
+        "index": "2",
+        "packet_pts_us": "3250000",
+        "subtitle_pts_us": "3250000",
+        "start_ms": "0",
+        "end_ms": "4294967295",
+        "rectangles": "1",
+        "x": "96",
+        "y": "380",
+        "width": "24",
+        "height": "8",
+        "transparent": "114",
+        "partial": "54",
+        "opaque": "24",
+        "partial_argb": "80639dd9",
+        "opaque_argb": "fff8d687",
+        "pixels_fnv1a": "8b5a559eca0b28f9",
+        "status": "ok"
+      },
+      {
+        "demuxer": "sup",
+        "index": "3",
+        "packet_pts_us": "4750000",
+        "subtitle_pts_us": "4750000",
+        "start_ms": "0",
+        "end_ms": "4294967295",
+        "rectangles": "0",
+        "status": "ok"
+      },
+      {
+        "demuxer": "vobsub",
+        "index": "0",
+        "packet_pts_us": "1000000",
+        "subtitle_pts_us": "1000000",
+        "start_ms": "0",
+        "end_ms": "1501",
+        "rectangles": "1",
+        "x": "48",
+        "y": "360",
+        "width": "24",
+        "height": "8",
+        "transparent": "114",
+        "partial": "42",
+        "opaque": "36",
+        "partial_argb": "8839a7df",
+        "opaque_argb": "fffec453",
+        "pixels_fnv1a": "3f6c1e14a823dfd1",
+        "status": "ok"
+      },
+      {
+        "demuxer": "vobsub",
+        "index": "1",
+        "packet_pts_us": "3250000",
+        "subtitle_pts_us": "3250000",
+        "start_ms": "0",
+        "end_ms": "1501",
+        "rectangles": "1",
+        "x": "96",
+        "y": "380",
+        "width": "24",
+        "height": "8",
+        "transparent": "114",
+        "partial": "54",
+        "opaque": "24",
+        "partial_argb": "8839a7df",
+        "opaque_argb": "fffec453",
+        "pixels_fnv1a": "b74d394a54531621",
+        "status": "ok"
+      }
+    ],
+    "main_retained": true,
+    "owned_test_path_removed": true,
+    "test_emulator_stopped": true,
+    "hdc_targets_and_forwarding_empty": true
+  },
+  "reviews": [
+    {
+      "role": "static",
+      "reviewer": "playback_audit"
+    },
+    {
+      "role": "device and gate scope",
+      "reviewer": "integrated_audit"
+    }
+  ]
+}

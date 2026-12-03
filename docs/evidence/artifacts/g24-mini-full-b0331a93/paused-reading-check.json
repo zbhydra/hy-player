@@ -1,0 +1,71 @@
+{
+  "deviceSealSha256": "aeaa1c3d93b3fce11be3af851063d6a362b3b9f672537091c1b875c819974bac",
+  "signedHapSha256": "b0331a9353b70f51b66859957ea38500696bc4c1f1615ecad12f819298eeb1a1",
+  "pid": 3715,
+  "pausedPosition": {
+    "miniProgressMs": [
+      9951,
+      9951
+    ],
+    "expandedSliderMs": 9951,
+    "fullTimeLabel": "0:09 / 1:15",
+    "lastPeriodicSampleBeforePauseMs": 9025,
+    "nativePause": "11-25 13:59:39.190  3715  3715 I A00000/AvProbe: stateChange paused reason=USER",
+    "noNewSdkEventsDuringPausedExpand": true,
+    "originalSecondsComparison": "The mini Progress exposes decimal milliseconds, so the original text-only comparison did not match."
+  },
+  "resume": {
+    "nativePlaying": "11-25 13:59:52.183  3715  3715 I A00000/AvProbe: stateChange playing reason=USER",
+    "firstSampleAfterPlayingAck": [
+      11028,
+      "11-25 13:59:53.006  3715  3715 I A00000/AvProbe: timeUpdate position=11028ms duration=75000ms"
+    ],
+    "lastSampleBeforeClosing": [
+      21025,
+      "11-25 14:00:03.102  3715  3715 I A00000/AvProbe: timeUpdate position=21025ms duration=75000ms"
+    ]
+  },
+  "windowAndSurface": {
+    "hostWindowId": "28",
+    "xComponentAccessibilityId": "1221",
+    "leaseCreation": "11-25 13:59:28.506  3715  3715 I A00000/PlayerPage: SURFACE created len=13 lease=lease-1 epoch=1",
+    "surfaceDestroyedBeforeClose": false
+  },
+  "pausedVideoCrops": [
+    {
+      "path": "paused-mini-video/surface.png",
+      "sha256": "9cb0d78ad08a3cbc77738620afcba87e0fa190fc724c727a4f74d31a7d79fbd5"
+    },
+    {
+      "path": "paused-full-video/surface.png",
+      "sha256": "d7e1eb8df589c96c8bd93859615c70110ed3198a4159372a5cc75786abdccca2"
+    }
+  ],
+  "visibleFixtureMarkerInBothCrops": {
+    "frameNumber": 151,
+    "burnedInTime": "00:00:10.067"
+  },
+  "close": {
+    "pid": 3715,
+    "sdk": "11-25 14:00:04.153  3715  3715 I A00000/AvProbe: release() resolved attempt=0",
+    "controller": "11-25 14:00:04.154  3715  3715 I A00000/PlayerPage: window playback controller release resolved",
+    "fileClose": "11-25 14:00:04.159  3715  3715 I A00000/PlayerPage: window playback fd close confirmed=true",
+    "sdkBeforeControllerAndFileInDeviceLog": true,
+    "miniGone": true,
+    "underlyingFilesControl": {
+      "id": "",
+      "type": "Text",
+      "text": "\u5bfc\u5165\u6587\u4ef6",
+      "description": "",
+      "bounds": "[90,395][1190,451]",
+      "visible": "true",
+      "enabled": "true",
+      "hostWindowId": "28",
+      "accessibilityId": "464",
+      "className": null,
+      "selected": "false"
+    }
+  },
+  "restoredMainGuestUpdateTime": 1795586443527,
+  "officialStopObservedAt": "2026-11-25T14:01:32.013+08:00"
+}

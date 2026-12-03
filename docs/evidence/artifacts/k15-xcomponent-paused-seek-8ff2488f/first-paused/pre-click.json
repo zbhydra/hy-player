@@ -1,0 +1,12 @@
+{
+  "status": "Surface ready",
+  "canvasBounds": [
+    48,
+    476,
+    1272,
+    1165
+  ],
+  "label": "Pause on first frame",
+  "buttonBounds": "[391,1626][930,1746]",
+  "buttonEnabled": "true"
+}

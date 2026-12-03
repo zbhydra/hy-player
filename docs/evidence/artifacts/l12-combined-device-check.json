@@ -1,0 +1,76 @@
+{
+  "sdk_api": 26,
+  "package_sha256": "3a8fd007233fcc307d62831c6083f496f625c7f37e9511c16af9fbda7e005317",
+  "build_duration_ms": 23934,
+  "frozen_input_count": 2050,
+  "reviewed_path_count": 13,
+  "normal_system_file_picker_and_saved_playlist": true,
+  "original_playlist": [
+    "A",
+    "B",
+    "C"
+  ],
+  "keep_playback_queue": {
+    "before": false,
+    "opted_in": true,
+    "cleanup_value": false
+  },
+  "removed_paused_b": {
+    "b_sdk_idle_before_successor": true,
+    "next_fd": "C",
+    "next_duration_ms": 76000,
+    "first_frame": true,
+    "queue": [
+      "A",
+      "C"
+    ]
+  },
+  "filtered_drag": {
+    "filter": "L12-AC-",
+    "uiautomation_drag_used": true,
+    "queue": [
+      "C",
+      "A"
+    ],
+    "current": "C",
+    "reopened_source": false
+  },
+  "cold_restore": {
+    "retained_two_items": true,
+    "autoplay_events_before_action": 0,
+    "explicit_open": "C",
+    "first_frame": true,
+    "queue": [
+      "C",
+      "A"
+    ]
+  },
+  "clear": {
+    "sdk_state": "idle",
+    "time_updates_after_idle": false,
+    "additional_source": false,
+    "retained_queue_action_at_next_cold_start": false,
+    "saved_playlist_preserved": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  "host_regression": {
+    "combined_candidate": 95,
+    "keep_queue_candidate": 22,
+    "p11_before_merge": 66,
+    "p11_candidate": 66,
+    "p02_candidate": 9,
+    "n04_candidate": 8,
+    "s06_candidate": "passed"
+  },
+  "cleanup": {
+    "only_local_confirmed": true,
+    "follow_system_observed": true,
+    "owned_test_list_files_and_records_removed": true,
+    "main_package_retained": true,
+    "hdc_targets_and_forwarding_empty": true,
+    "emulator_stopped": true
+  }
+}

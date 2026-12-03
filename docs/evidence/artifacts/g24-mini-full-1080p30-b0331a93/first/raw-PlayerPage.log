@@ -1,0 +1,21 @@
+11-25 14:21:34.657  4355  4355 I A00000/PlayerPage: PAGE onPageShow
+11-25 14:21:34.699  4355  4355 I A00000/PlayerPage: LEASE acquired acquire len=13 epoch=1
+11-25 14:21:34.699  4355  4355 I A00000/PlayerPage: SURFACE created len=13 lease=lease-1 epoch=1
+11-25 14:21:34.700  4355  4355 I A00000/PlayerPage: SURFACE created duplicate ignored len=13 epoch=1
+11-25 14:21:34.700  4355  4355 I A00000/PlayerPage: SURFACE changed len=13 rect=1080x2400
+11-25 14:21:34.726  4355  4355 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2031
+11-25 14:21:34.773  4355  4355 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2232
+11-25 14:21:35.586  4355  4355 I A00000/PlayerPage: EVENT first-frame
+11-25 14:21:48.108  4355  4355 I A00000/PlayerPage: SURFACE changed len=13 rect=346x264
+11-25 14:21:54.242  4355  4355 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2232
+11-25 14:21:54.352  4355  4355 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2031
+11-25 14:21:54.369  4355  4355 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2232
+11-25 14:22:00.677  4355  4355 I A00000/PlayerPage: GESTURE single-tap osdInteractive=false opacity=0.00
+11-25 14:22:14.360  4355  4355 I A00000/PlayerPage: SURFACE changed len=13 rect=346x264
+11-25 14:22:22.049  4355  4355 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2232
+11-25 14:22:22.147  4355  4355 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2031
+11-25 14:22:22.284  4355  4355 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2232
+11-25 14:22:26.385  4355  4355 I A00000/PlayerPage: SURFACE changed len=13 rect=346x264
+11-25 14:22:30.519  4355  4355 I A00000/PlayerPage: window playback controller release resolved
+11-25 14:22:30.521  4355  4355 I A00000/PlayerPage: window playback fd close confirmed=true
+11-25 14:22:30.521  4355  4355 I A00000/PlayerPage: LEASE released release reason=pool-dispose epoch=1

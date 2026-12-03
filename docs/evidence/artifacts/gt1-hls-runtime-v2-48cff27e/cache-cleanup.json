@@ -1,0 +1,18 @@
+{
+  "removed": [
+    {
+      "path": "probe/.hvigor",
+      "bytes": 630976
+    },
+    {
+      "path": "probe/entry/build",
+      "bytes": 7570284
+    },
+    {
+      "path": "hvigor-user-probe",
+      "bytes": 17526431
+    }
+  ],
+  "totalRegularFileBytesRemoved": 25727691,
+  "toolchainTargetsRetained": true
+}

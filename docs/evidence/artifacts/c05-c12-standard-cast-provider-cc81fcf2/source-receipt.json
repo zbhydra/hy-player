@@ -1,0 +1,27 @@
+{
+  "baseStageSealSha256": "1526cc1ed49a79a917e61ceef2c84e0913014a986e234016b12b5abb9736878c",
+  "baseSourceSha256": "95965835b212bd3b4d84656b988cca75d428d9778900734445d72a5eb627201c",
+  "sourceInputs": 2085,
+  "candidateSourceSha256": "cc81fcf252bff15ce6be5dc9fde9978098461ddc15e12c9205884bc944daa47a",
+  "patchSha256": "143f8fb1649372f141deaa974122739c1c7c0d12947d97ea8f4f10ed301f0359",
+  "scope": [
+    "entry/src/main/ets/core/session/PlaybackSessionService.ets",
+    "entry/src/main/ets/features/player/CastLanAdmission.ets",
+    "entry/src/main/ets/features/player/CastRecovery.ets",
+    "entry/src/main/ets/features/player/NativeCastPort.ets",
+    "entry/src/main/ets/features/player/PlayerView.ets",
+    "entry/src/main/ets/features/player/StandardCastMedia.ets"
+  ],
+  "hostPasses": {
+    "provider": 6,
+    "adapter": 8,
+    "cast": 30
+  },
+  "predecessorHostPasses": 105,
+  "strictForwardAndReverse": true,
+  "ordinaryPlayerEntryLinkedInSource": true,
+  "productActivationDefault": false,
+  "actualListenerOrDeviceExecuted": false,
+  "platformPreparedStateVerified": false,
+  "sdkBuilt": false
+}

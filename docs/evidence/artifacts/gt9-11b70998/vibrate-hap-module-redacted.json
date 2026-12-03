@@ -1,0 +1,26 @@
+{
+  "bundle": {
+    "bundleName": "com.hy.player",
+    "debug": true,
+    "versionCode": 1000000,
+    "versionName": "1.0.0"
+  },
+  "formalModuleEntrySha256": "f24ea144772a06a64f41d104faeac544171f2f09b92c61609b6bc344a2670414",
+  "moduleName": "entry",
+  "permissionsRequested": [
+    "ohos.permission.INTERNET",
+    "ohos.permission.GET_NETWORK_INFO",
+    "ohos.permission.FILE_ACCESS_PERSIST",
+    "ohos.permission.KEEP_BACKGROUND_RUNNING",
+    "ohos.permission.PRIVACY_WINDOW",
+    "ohos.permission.VIBRATE"
+  ],
+  "signedHapSha256": "11b70998cbd6731050183078bf1a76fdbcc0a047e4ad377b4fea2c1ad40cba78",
+  "sourceModuleManifestPath": "entry/src/main/module.json5",
+  "sourceModuleManifestSha256": "654b6dc1ea6b2adc42d7c0a8b3ce7abcc8a75882eb864728b246d59d0730187a",
+  "vibrateRequestDetails": [
+    {
+      "name": "ohos.permission.VIBRATE"
+    }
+  ]
+}

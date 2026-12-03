@@ -1,0 +1,85 @@
+11-24 10:51:18.553  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=0 event=start responseSource=bundled
+11-24 10:51:18.581  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=28 event=fixtureGrant epoch=0
+11-24 10:51:18.589  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=36 event=fixtureRequest fixtureId=1 role=master input=hls/master.m3u8 method=GET status=200 delayMs=0
+11-24 10:51:18.589  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=36 event=fixtureReply fixtureId=1 role=master input=hls/master.m3u8 bytes=113 mime=application/vnd.apple.mpegurl
+11-24 10:51:18.589  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=36 event=fixtureClose fixtureId=1 role=master input=hls/master.m3u8 replied=true
+11-24 10:51:18.591  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=37 event=fixtureRequest fixtureId=2 role=variant input=hls/variant.m3u8 method=GET status=200 delayMs=0
+11-24 10:51:18.591  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=37 event=fixtureReply fixtureId=2 role=variant input=hls/variant.m3u8 bytes=346 mime=application/vnd.apple.mpegurl
+11-24 10:51:18.591  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=38 event=fixtureClose fixtureId=2 role=variant input=hls/variant.m3u8 replied=true
+11-24 10:51:18.593  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=40 event=planReady root=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/root.m3u8
+11-24 10:51:18.628  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=75 event=state state=initialized
+11-24 10:51:18.684  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=131 event=open id=1 role=master resource=hls/master.m3u8 url=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/root.m3u8 size=108 form=exact
+11-24 10:51:18.685  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=132 event=read id=1 role=master resource=hls/master.m3u8 offset=0 length=-1
+11-24 10:51:18.686  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=132 event=header id=1 role=master resource=hls/master.m3u8 length=108 mime=application/vnd.apple.mpegurl
+11-24 10:51:18.686  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=132 event=offer id=1 role=master resource=hls/master.m3u8 offset=0 bytes=108
+11-24 10:51:18.686  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=133 event=data id=1 role=master resource=hls/master.m3u8 offset=0 result=108 acceptedTotal=108
+11-24 10:51:18.705  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=151 event=finish id=1 role=master resource=hls/master.m3u8 status=0 acceptedTotal=108
+11-24 10:51:18.761  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=207 event=close id=1 role=master resource=hls/master.m3u8 reads=1 acceptedTotal=108 finishStatus=0 active=true
+11-24 10:51:18.761  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=208 event=open id=2 role=media-playlist resource=hls/variant.m3u8 url=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/r1.m3u8 size=314 form=exact
+11-24 10:51:18.762  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=208 event=read id=2 role=media-playlist resource=hls/variant.m3u8 offset=0 length=-1
+11-24 10:51:18.762  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=209 event=header id=2 role=media-playlist resource=hls/variant.m3u8 length=314 mime=application/vnd.apple.mpegurl
+11-24 10:51:18.762  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=209 event=offer id=2 role=media-playlist resource=hls/variant.m3u8 offset=0 bytes=314
+11-24 10:51:18.763  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=210 event=data id=2 role=media-playlist resource=hls/variant.m3u8 offset=0 result=314 acceptedTotal=314
+11-24 10:51:18.783  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=230 event=finish id=2 role=media-playlist resource=hls/variant.m3u8 status=0 acceptedTotal=314
+11-24 10:51:18.786  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=232 event=open id=3 role=aes128-key resource=hls/sample.key url=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/r2.key size=16 form=exact
+11-24 10:51:18.786  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=233 event=read id=3 role=aes128-key resource=hls/sample.key offset=0 length=-1
+11-24 10:51:18.787  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=234 event=header id=3 role=aes128-key resource=hls/sample.key length=16 mime=application/octet-stream
+11-24 10:51:18.787  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=234 event=fixtureRequest fixtureId=3 role=key input=hls/sample.key method=GET status=200 delayMs=0
+11-24 10:51:18.788  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=234 event=fixtureReply fixtureId=3 role=key input=hls/sample.key bytes=16 mime=application/octet-stream
+11-24 10:51:18.788  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=234 event=fixtureClose fixtureId=3 role=key input=hls/sample.key replied=true
+11-24 10:51:18.788  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=235 event=offer id=3 role=aes128-key resource=hls/sample.key offset=0 bytes=16
+11-24 10:51:18.789  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=236 event=data id=3 role=aes128-key resource=hls/sample.key offset=0 result=16 acceptedTotal=16
+11-24 10:51:18.814  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=260 event=finish id=3 role=aes128-key resource=hls/sample.key status=0 acceptedTotal=16
+11-24 10:51:18.814  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=260 event=open id=4 role=mpegts resource=hls/segment-0.ts url=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/r3.ts size=28960 form=exact
+11-24 10:51:18.814  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=261 event=read id=4 role=mpegts resource=hls/segment-0.ts offset=0 length=-1
+11-24 10:51:18.815  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=262 event=header id=4 role=mpegts resource=hls/segment-0.ts length=28960 mime=video/mp2t
+11-24 10:51:18.815  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=262 event=fixtureRequest fixtureId=4 role=media input=hls/segment-0.ts method=GET status=200 delayMs=0
+11-24 10:51:18.815  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=262 event=fixtureReply fixtureId=4 role=media input=hls/segment-0.ts bytes=28960 mime=video/mp2t
+11-24 10:51:18.815  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=262 event=fixtureClose fixtureId=4 role=media input=hls/segment-0.ts replied=true
+11-24 10:51:18.816  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=262 event=offer id=4 role=mpegts resource=hls/segment-0.ts offset=0 bytes=28960
+11-24 10:51:18.817  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=264 event=data id=4 role=mpegts resource=hls/segment-0.ts offset=0 result=28960 acceptedTotal=28960
+11-24 10:51:18.829  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=276 event=finish id=4 role=mpegts resource=hls/segment-0.ts status=0 acceptedTotal=28960
+11-24 10:51:18.830  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=276 event=close id=4 role=mpegts resource=hls/segment-0.ts reads=1 acceptedTotal=28960 finishStatus=0 active=true
+11-24 10:51:18.830  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=277 event=open id=5 role=mpegts resource=hls/segment-1.ts url=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/r4.ts size=29344 form=exact
+11-24 10:51:18.830  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=277 event=read id=5 role=mpegts resource=hls/segment-1.ts offset=0 length=-1
+11-24 10:51:18.831  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=277 event=header id=5 role=mpegts resource=hls/segment-1.ts length=29344 mime=video/mp2t
+11-24 10:51:18.831  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=278 event=fixtureRequest fixtureId=5 role=media input=hls/segment-1.ts method=GET status=200 delayMs=0
+11-24 10:51:18.831  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=278 event=fixtureReply fixtureId=5 role=media input=hls/segment-1.ts bytes=29344 mime=video/mp2t
+11-24 10:51:18.831  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=278 event=fixtureClose fixtureId=5 role=media input=hls/segment-1.ts replied=true
+11-24 10:51:18.831  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=278 event=offer id=5 role=mpegts resource=hls/segment-1.ts offset=0 bytes=29344
+11-24 10:51:18.832  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=279 event=data id=5 role=mpegts resource=hls/segment-1.ts offset=0 result=29344 acceptedTotal=29344
+11-24 10:51:18.844  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=291 event=finish id=5 role=mpegts resource=hls/segment-1.ts status=0 acceptedTotal=29344
+11-24 10:51:18.844  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=291 event=close id=5 role=mpegts resource=hls/segment-1.ts reads=1 acceptedTotal=29344 finishStatus=0 active=true
+11-24 10:51:18.845  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=291 event=open id=6 role=mpegts resource=hls/segment-2.ts url=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/r5.ts size=32912 form=exact
+11-24 10:51:18.845  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=292 event=read id=6 role=mpegts resource=hls/segment-2.ts offset=0 length=-1
+11-24 10:51:18.846  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=293 event=header id=6 role=mpegts resource=hls/segment-2.ts length=32912 mime=video/mp2t
+11-24 10:51:18.847  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=293 event=fixtureRequest fixtureId=6 role=media input=hls/segment-2.ts method=GET status=200 delayMs=0
+11-24 10:51:18.847  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=293 event=fixtureReply fixtureId=6 role=media input=hls/segment-2.ts bytes=32912 mime=video/mp2t
+11-24 10:51:18.847  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=294 event=fixtureClose fixtureId=6 role=media input=hls/segment-2.ts replied=true
+11-24 10:51:18.847  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=294 event=offer id=6 role=mpegts resource=hls/segment-2.ts offset=0 bytes=32912
+11-24 10:51:18.849  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=296 event=data id=6 role=mpegts resource=hls/segment-2.ts offset=0 result=32912 acceptedTotal=32912
+11-24 10:51:18.860  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=307 event=finish id=6 role=mpegts resource=hls/segment-2.ts status=0 acceptedTotal=32912
+11-24 10:51:18.860  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=307 event=close id=6 role=mpegts resource=hls/segment-2.ts reads=1 acceptedTotal=32912 finishStatus=0 active=true
+11-24 10:51:18.860  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=307 event=open id=7 role=mpegts resource=hls/segment-3.ts url=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/r6.ts size=34032 form=exact
+11-24 10:51:18.861  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=308 event=read id=7 role=mpegts resource=hls/segment-3.ts offset=0 length=-1
+11-24 10:51:18.862  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=308 event=header id=7 role=mpegts resource=hls/segment-3.ts length=34032 mime=video/mp2t
+11-24 10:51:18.862  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=309 event=fixtureRequest fixtureId=7 role=media input=hls/segment-3.ts method=GET status=200 delayMs=0
+11-24 10:51:18.862  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=309 event=fixtureReply fixtureId=7 role=media input=hls/segment-3.ts bytes=34032 mime=video/mp2t
+11-24 10:51:18.862  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=309 event=fixtureClose fixtureId=7 role=media input=hls/segment-3.ts replied=true
+11-24 10:51:18.862  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=309 event=offer id=7 role=mpegts resource=hls/segment-3.ts offset=0 bytes=34032
+11-24 10:51:18.863  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=310 event=data id=7 role=mpegts resource=hls/segment-3.ts offset=0 result=34032 acceptedTotal=34032
+11-24 10:51:18.876  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=323 event=finish id=7 role=mpegts resource=hls/segment-3.ts status=0 acceptedTotal=34032
+11-24 10:51:34.025  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=15472 event=state state=prepared
+11-24 10:51:34.026  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=15472 event=prepared durationMs=4000 video=320x180
+11-24 10:51:34.045  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=15492 event=firstFrame video=320x180
+11-24 10:51:34.047  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=15494 event=state state=playing
+11-24 10:51:38.081  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=19528 event=state state=completed
+11-24 10:51:38.082  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=19529 event=stop reason=completed firstFrame=true
+11-24 10:51:38.082  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=19529 event=delegateStopped opens=7 pendingClose=3
+11-24 10:51:38.094  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=19541 event=retired networkAllowed=false
+11-24 10:51:38.095  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=19541 event=grantCleared saved=true
+11-24 10:51:38.181  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=19628 event=release
+11-24 10:51:38.181  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=19628 event=runClosed playerCreated=true
+11-24 10:51:38.188  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=19635 event=close id=3 role=aes128-key resource=hls/sample.key reads=1 acceptedTotal=16 finishStatus=0 active=false
+11-24 10:51:38.189  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=19636 event=close id=2 role=media-playlist resource=hls/variant.m3u8 reads=1 acceptedTotal=314 finishStatus=0 active=false
+11-24 10:51:38.190  3579  3579 I A00000/Gt1HlsAcquire: run=1 mode=play-fixture atMs=19637 event=close id=7 role=mpegts resource=hls/segment-3.ts reads=1 acceptedTotal=34032 finishStatus=0 active=false

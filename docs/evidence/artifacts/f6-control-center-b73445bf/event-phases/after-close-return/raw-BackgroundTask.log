@@ -1,0 +1,4 @@
+11-25 16:44:33.926  3628  3628 I A00000/BackgroundTask: continuous task started reason=tracks detail=正在后台播放音频
+11-25 16:44:40.122  3628  3628 I A00000/BackgroundTask: continuous task stopped reason=state:paused
+11-25 16:44:50.310  3628  3628 I A00000/BackgroundTask: continuous task started reason=state:playing detail=正在后台播放音频
+11-25 16:44:56.304  3628  3628 I A00000/BackgroundTask: continuous task stopped reason=controller-unbound

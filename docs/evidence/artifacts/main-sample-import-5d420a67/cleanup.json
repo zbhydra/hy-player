@@ -1,0 +1,23 @@
+{
+  "removed": [
+    {
+      "directory": "sdk-project",
+      "files": 2733,
+      "bytes": 291544132,
+      "detachedJunctions": 4
+    },
+    {
+      "directory": "hvigor-user",
+      "files": 1077,
+      "bytes": 17526431,
+      "detachedJunctions": 2
+    }
+  ],
+  "sourceManifestSha256": "877fcbe00beb03429d42aa7365f1ae998a0d4970419366bce74deff78bbf0016",
+  "retainedPackageSha256": {
+    "hyplayer-sample-import-commit-debug-unsigned.hap": "4c3df8760b90ce750779fd2bffd11cfd3767d50accfd6bd53c073621e8168a6d",
+    "hyplayer-sample-import-commit-debug-signed.hap": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+    "hyplayer-sample-import-commit-release-unsigned.hap": "52a03ef730acf27d294afeba193e5e5b7741a100789252d677a3c4686249244f"
+  },
+  "completedAt": "2026-11-25T00:37:54.631656+08:00"
+}

@@ -1,0 +1,18 @@
+11-12 00:44:45.527  4638  4638 I A00000/PlayerController: play from ENDED: seek(0) then play
+11-12 00:44:45.527  4638  4638 I A00000/AvProbe: PLAYER state ended -> seeking seek target=0 reason=user
+11-12 00:44:45.531  4638  4638 I A00000/AvProbe: seek(0, SEEK_CLOSEST) from=74942ms duration=75000ms reason=user
+11-12 00:44:45.533  4638  4638 I A00000/AvProbe: play() call state=completed reason=user
+11-12 00:44:45.724  4638  4638 I A00000/AvProbe: timeUpdate position=0ms duration=75000ms
+11-12 00:44:45.725  4638  4638 I A00000/AvProbe: PLAYER state seeking -> paused seek-done actual=0ms
+11-12 00:44:45.729  4638  4638 I A00000/AvProbe: seekDone requested=0ms actual=0ms state=paused
+11-12 00:44:45.729  4638  4638 I A00000/PlayerController: seekDone requested=0ms
+11-12 00:44:45.927  4638  4638 I A00000/AvProbe: stateChange playing reason=USER
+11-12 00:44:45.928  4638  4638 I A00000/AvProbe: PLAYER state paused -> playing
+11-12 00:44:46.549  4638  4638 I A00000/AvProbe: timeUpdate position=1076ms duration=75000ms
+11-12 00:44:47.559  4638  4638 I A00000/AvProbe: timeUpdate position=2052ms duration=75000ms
+11-12 00:44:48.494  4638  4638 I A00000/AvProbe: timeUpdate position=3016ms duration=75000ms
+11-12 00:44:49.413  4638  4638 I A00000/AvProbe: timeUpdate position=4003ms duration=75000ms
+11-12 00:44:50.533  4638  4638 I A00000/AvProbe: timeUpdate position=5088ms duration=75000ms
+11-12 00:44:51.447  4638  4638 I A00000/AvProbe: timeUpdate position=6023ms duration=75000ms
+11-12 00:44:52.474  4638  4638 I A00000/AvProbe: timeUpdate position=7055ms duration=75000ms
+11-12 00:44:53.392  4638  4638 I A00000/AvProbe: timeUpdate position=8011ms duration=75000ms

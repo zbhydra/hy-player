@@ -1,0 +1,110 @@
+{
+  "rootRequests": [
+    {
+      "sequence": 1,
+      "observation": "已勾选保存并打开列表",
+      "pid": 3808,
+      "credentialClass": "已保存",
+      "httpStatus": 207,
+      "rootListingVisible": true,
+      "fixtureWroteResponse": true,
+      "fixtureAt": "2026-11-25T18:24:18.123+08:00"
+    },
+    {
+      "sequence": 2,
+      "observation": "强制停止后重新进入该源",
+      "pid": 4523,
+      "credentialClass": "已保存",
+      "httpStatus": 207,
+      "rootListingVisible": true,
+      "fixtureWroteResponse": true,
+      "fixtureAt": "2026-11-25T18:24:24.293+08:00"
+    },
+    {
+      "sequence": 3,
+      "observation": "夹具转入拒绝原密码阶段",
+      "pid": 4523,
+      "credentialClass": "已保存",
+      "httpStatus": 401,
+      "rootListingVisible": false,
+      "fixtureWroteResponse": true,
+      "fixtureAt": "2026-11-25T18:24:27.612+08:00"
+    },
+    {
+      "sequence": 4,
+      "observation": "重新输入且保留未勾选",
+      "pid": 4523,
+      "credentialClass": "临时重输",
+      "httpStatus": 207,
+      "rootListingVisible": true,
+      "fixtureWroteResponse": true,
+      "fixtureAt": "2026-11-25T18:24:44.842+08:00"
+    },
+    {
+      "sequence": 5,
+      "observation": "同进程刷新",
+      "pid": 4523,
+      "credentialClass": "临时重输",
+      "httpStatus": 207,
+      "rootListingVisible": true,
+      "fixtureWroteResponse": true,
+      "fixtureAt": "2026-11-25T18:24:48.028+08:00"
+    },
+    {
+      "sequence": 6,
+      "observation": "再次强制停止并进入该源",
+      "pid": 5306,
+      "credentialClass": "已保存",
+      "httpStatus": 207,
+      "rootListingVisible": true,
+      "fixtureWroteResponse": true,
+      "fixtureAt": "2026-11-25T18:24:53.418+08:00"
+    }
+  ],
+  "rememberPasswordControls": {
+    "temporaryAdd": {
+      "initial": false,
+      "lastObserved": false,
+      "selectedForTrial": false
+    },
+    "rememberedAdd": {
+      "initial": false,
+      "lastObserved": true,
+      "selectedForTrial": true
+    },
+    "temporaryRetry": {
+      "initial": false,
+      "lastObserved": false,
+      "selectedForTrial": false
+    }
+  },
+  "coldProcessChecks": {
+    "temporary-relaunch-cold": {
+      "oldPid": 3387,
+      "newPid": 3884,
+      "oldPidGone": true,
+      "requestsBeforeSelectingSource": 0
+    },
+    "saved-relaunch-cold": {
+      "oldPid": 3808,
+      "newPid": 4523,
+      "oldPidGone": true,
+      "requestsBeforeSelectingSource": 0
+    },
+    "override-relaunch-cold": {
+      "oldPid": 4523,
+      "newPid": 5306,
+      "oldPidGone": true,
+      "requestsBeforeSelectingSource": 0
+    }
+  },
+  "enteredRetryOnVisible401": true,
+  "defaultTemporaryTrial": {
+    "initialPid": 3387,
+    "initialStatus": 207,
+    "newPid": 3884,
+    "requestsAfterColdAndChallenge": 0,
+    "directorySeenAfterCold": false,
+    "credentialPromptSeenAfterCold": false
+  }
+}

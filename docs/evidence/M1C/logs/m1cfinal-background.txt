@@ -1,0 +1,8 @@
+11-12 06:44:52.906 11664 11664 I A00000/EntryAbility: Ability onBackground
+11-12 06:44:52.906 11664 11664 I A00000/PlaybackSession: app background
+11-12 06:44:57.372 11664 11664 I A00000/PlaybackSession: heartbeat state=playing pos=30755ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 06:45:02.448 11664 11664 I A00000/PlaybackSession: heartbeat state=playing pos=35817ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 06:45:07.513 11664 11664 I A00000/PlaybackSession: heartbeat state=playing pos=40922ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 06:45:12.573 11664 11664 I A00000/PlaybackSession: heartbeat state=playing pos=45966ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 06:45:17.633 11664 11664 I A00000/PlaybackSession: heartbeat state=playing pos=51060ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+11-12 06:45:22.691 11664 11664 I A00000/PlaybackSession: heartbeat state=playing pos=56061ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running

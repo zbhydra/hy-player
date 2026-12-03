@@ -1,0 +1,12 @@
+{
+  "sourceSeal": "f96e84fa8cd845a63c4f957958f632c0b195d660cf4bd688eb25910381b635cb",
+  "priorSdkSeal": "873de8212fe4e38b4898e6c21ba649e944f1b32305c00fc903412ccdf6d49a3e",
+  "tracePatch": "4c8ac089d55c157000b761cf9011f0f9125a46dbcf4d65c3a6f00553bfa9c0a4",
+  "unchangedTailPredicate": true,
+  "files": [
+    "entry/src/main/cpp/systemdemux/CMakeLists.txt",
+    "entry/src/main/cpp/systemdemux/ContinuousAudio.cpp",
+    "entry/src/main/cpp/systemdemux/ContinuousAudio.h",
+    "entry/src/main/cpp/systemdemux/LocalAudioPlayback.cpp"
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "sdk": "26.0.0.105",
+  "pinnedPublicDeclarationSha256": {
+    "@ohos.multimedia.avsession.d.ts": "521bc17dbce61a038c4b5789059eaa6a65a7ab7e81542edc837a9429106c030c",
+    "@ohos.multimedia.avCastPickerParam.d.ts": "f5dae6f59e1acfdc3ed7e73af3feaba7ab4abac893922449a0c76be3c772ba0d",
+    "@ohos.multimedia.avCastPicker.d.ets": "1b19335652d112afc88ba0892cca9ba72cdc7fd3a2ff846aabf08e21ed1ddc88",
+    "@ohos.distributedDeviceManager.d.ts": "6296dcc5e21ff35c11fa4070507dbd05a70600ed7bcd89e8b427e4aed1ead34f",
+    "@ohos.net.mdns.d.ts": "2f85ca7052be58928bdbff18c1fcacf794867342586a0b0acc8e3ac6155e1e4d",
+    "@ohos.net.connection.d.ts": "8cc5c139dbf43b6b38100ceb692aa2577d602acefcae7124b86fce842c88b7c5",
+    "@ohos.net.socket.d.ts": "152f31d87b6c22b72ccdfd5d38f5f0e4110c7bd728e4f20247531bf483cb8a20"
+  },
+  "declarations": {
+    "DeviceInfo": {
+      "startLine": 3805,
+      "declarations": [
+        "castCategory: AVCastCategory;",
+        "deviceId: string;",
+        "deviceName: string;",
+        "deviceType: DeviceType;",
+        "manufacturer?: string;",
+        "modelName?: string;",
+        "supportedProtocols?: number;",
+        "supportedDrmCapabilities?: Array<string>;",
+        "supportedPullClients?: Array<number>;",
+        "audioCapabilities?: AudioCapabilities;"
+      ]
+    },
+    "AVCastController": {
+      "startLine": 1787,
+      "declarations": [
+        "getAVPlaybackState(callback: AsyncCallback<AVPlaybackState>): void;",
+        "getAVPlaybackState(): Promise<AVPlaybackState>;",
+        "getSupportedDecoders(): Promise<Array<DecoderType>>;",
+        "getRecommendedResolutionLevel(decoderType: DecoderType): Promise<ResolutionLevel>;",
+        "getSupportedHdrCapabilities(): Promise<Array<hdrCapability.HDRFormat>>;",
+        "getSupportedPlaySpeeds(): Promise<Array<number>>;",
+        "sendControlCommand(command: AVCastControlCommand, callback: AsyncCallback<void>): void;",
+        "sendControlCommand(command: AVCastControlCommand): Promise<void>;",
+        "start(item: AVQueueItem, callback: AsyncCallback<void>): void;",
+        "start(item: AVQueueItem): Promise<void>;",
+        "prepare(item: AVQueueItem, callback: AsyncCallback<void>): void;",
+        "prepare(item: AVQueueItem): Promise<void>;",
+        "getCurrentItem(callback: AsyncCallback<AVQueueItem>): void;",
+        "getCurrentItem(): Promise<AVQueueItem>;",
+        "getValidCommands(callback: AsyncCallback<Array<AVCastControlCommandType>>): void;",
+        "getValidCommands(): Promise<Array<AVCastControlCommandType>>;",
+        "processMediaKeyResponse(assetId: string, response: Uint8Array): Promise<void>;",
+        "sendCustomData(data: Record<string, Object>): Promise<void>;",
+        "release(callback: AsyncCallback<void>): void;",
+        "release(): Promise<void>;",
+        "on(type: 'playbackStateChange', filter: Array<keyof AVPlaybackState> | 'all', callback: (state: AVPlaybackState) => void): void;",
+        "off(type: 'playbackStateChange', callback?: (state: AVPlaybackState) => void): void;",
+        "on(type: 'mediaItemChange', callback: Callback<AVQueueItem>): void;",
+        "off(type: 'mediaItemChange'): void;",
+        "on(type: 'playNext', callback: Callback<void>): void;",
+        "off(type: 'playNext'): void;",
+        "on(type: 'playPrevious', callback: Callback<void>): void;",
+        "off(type: 'playPrevious'): void;",
+        "on(type: 'requestPlay', callback: Callback<AVQueueItem>): void;",
+        "off(type: 'requestPlay', callback?: Callback<AVQueueItem>): void;",
+        "on(type: 'endOfStream', callback: Callback<void>): void;",
+        "off(type: 'endOfStream', callback?: Callback<void>): void;",
+        "on(type: 'seekDone', callback: Callback<number>): void;",
+        "off(type: 'seekDone'): void;",
+        "on(type: 'validCommandChange', callback: Callback<Array<AVCastControlCommandType>>);",
+        "off(type: 'validCommandChange', callback?: Callback<Array<AVCastControlCommandType>>);",
+        "on(type: 'videoSizeChange', callback: (width: number, height: number) => void): void;",
+        "off(type: 'videoSizeChange'): void;",
+        "on(type: 'error', callback: ErrorCallback): void;",
+        "off(type: 'error'): void;",
+        "on(type: 'castControlGenericError', callback: ErrorCallback): void;",
+        "off(type: 'castControlGenericError', callback?: ErrorCallback): void;",
+        "on(type: 'castControlIoError', callback: ErrorCallback): void;",
+        "off(type: 'castControlIoError', callback?: ErrorCallback): void;",
+        "on(type: 'castControlParsingError', callback: ErrorCallback): void;",
+        "off(type: 'castControlParsingError', callback?: ErrorCallback): void;",
+        "on(type: 'castControlDecodingError', callback: ErrorCallback): void;",
+        "off(type: 'castControlDecodingError', callback?: ErrorCallback): void;",
+        "on(type: 'castControlAudioRendererError', callback: ErrorCallback): void;",
+        "off(type: 'castControlAudioRendererError', callback?: ErrorCallback): void;",
+        "on(type: 'castControlDrmError', callback: ErrorCallback): void;",
+        "off(type: 'castControlDrmError', callback?: ErrorCallback): void;",
+        "on(type: 'keyRequest', callback: KeyRequestCallback): void;",
+        "off(type: 'keyRequest', callback?: KeyRequestCallback): void;",
+        "on(type: 'customDataChange', callback: Callback<Record<string, Object>>): void;",
+        "off(type: 'customDataChange', callback?: Callback<Record<string, Object>>): void;"
+      ]
+    },
+    "OutputDeviceInfo": {
+      "startLine": 3896,
+      "declarations": [
+        "devices: Array<DeviceInfo>;"
+      ]
+    },
+    "AudioCapabilities": {
+      "startLine": 2621,
+      "declarations": [
+        "readonly streamInfos: Array<audio.AudioStreamInfo>;"
+      ]
+    },
+    "AVCastPickerHelper": {
+      "startLine": 2550,
+      "declarations": [
+        "constructor(context: Context);",
+        "select(options?: AVCastPickerOptions): Promise<void>;",
+        "resetCommunicationDevice(): Promise<void>;",
+        "on(type: 'pickerStateChange', callback: Callback<AVCastPickerState>): void;",
+        "off(type: 'pickerStateChange', callback?: Callback<AVCastPickerState>): void;"
+      ]
+    },
+    "AVCastPickerOptions": {
+      "startLine": 2679,
+      "declarations": [
+        "sessionType?: AVSessionType;",
+        "pickerStyle?: AVCastPickerStyle;",
+        "menuPosition?: MenuPosition;"
+      ]
+    },
+    "AVCastPickerState": {
+      "startLine": 26,
+      "declarations": [
+        "STATE_APPEARING,",
+        "STATE_DISAPPEARING"
+      ]
+    },
+    "DistributedDeviceBasicInfo": {
+      "startLine": 40,
+      "declarations": [
+        "deviceId: string;",
+        "deviceName: string;",
+        "deviceType: string;",
+        "networkId?: string;"
+      ]
+    },
+    "LocalDefaultNetworkConnectionProperties": {
+      "startLine": 2099,
+      "declarations": [
+        "interfaceName: string;",
+        "domains: string;",
+        "linkAddresses: Array<LinkAddress>;",
+        "dnses: Array<NetAddress>;",
+        "routes: Array<RouteInfo>;",
+        "mtu: number;",
+        "isIPv4LinkValid?: boolean;",
+        "isIPv6LinkValid?: boolean;"
+      ]
+    },
+    "SocketRemoteInfo": {
+      "startLine": 348,
+      "declarations": [
+        "address: string;",
+        "family: 'IPv4' | 'IPv6';",
+        "port: number;",
+        "size: number;"
+      ]
+    }
+  },
+  "publicCastRouteProvesOutputIdentity": true,
+  "publicCastRouteSuppliesVerifiedReceiverIpv4": false,
+  "controllerCustomDataHasDocumentedAddressSemantics": false,
+  "socketPeerAddressAvailableAfterAccept": true,
+  "standardCastPlusCanActivateStrictAdmissionFromThesePublicTypes": false,
+  "runtimeReceiverBehaviorVerified": false
+}

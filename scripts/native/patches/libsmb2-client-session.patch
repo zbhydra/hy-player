@@ -1,0 +1,329 @@
+--- /dev/null
++++ b/lib/smb2-secret.h
+@@ -0,0 +1,26 @@
++#ifndef SMB2_SECRET_H
++#define SMB2_SECRET_H
++
++#include <stddef.h>
++#include <stdlib.h>
++#include <string.h>
++
++static inline void smb2_erase_secret(void *buffer, size_t size)
++{
++        volatile unsigned char *bytes = buffer;
++
++        while (size > 0) {
++                *bytes++ = 0;
++                --size;
++        }
++}
++
++static inline void smb2_free_password(char *password)
++{
++        if (password != NULL) {
++                smb2_erase_secret(password, strlen(password));
++                free(password);
++        }
++}
++
++#endif
+--- a/lib/init.c
++++ b/lib/init.c
+@@ -81,6 +81,7 @@
+ #endif
+ 
+ #include "compat.h"
++#include "smb2-secret.h"
+ 
+ #include "smb2.h"
+ #include "libsmb2.h"
+@@ -572,7 +573,7 @@
+         free(smb2->local_user);
+         free(discard_const(smb2->server));
+         free(discard_const(smb2->share));
+-        free(discard_const(smb2->password));
++        smb2_set_password(smb2, NULL);
+         free(discard_const(smb2->domain));
+         free(discard_const(smb2->workstation));
+         free(smb2->enc);
+@@ -908,19 +909,19 @@
+                 }
+                 if (domain[0] && smb2->domain && !strcmp(smb2->domain, domain)) {
+                         smb2_set_password(smb2, password);
+-                        fclose(fh);
+-                        return;
++                        goto done;
+                 }
+                 if (domain[0] && server_host_matches(smb2->server, domain)) {
+                         smb2_set_password(smb2, password);
+-                        fclose(fh);
+-                        return;
++                        goto done;
+                 }
+                 if (!domain[0]) {
+                         /* wildcard. grab this as default but continue looking for a better match */
+                         smb2_set_password(smb2, password);
+                 }
+         }
++ done:
++        smb2_erase_secret(buf, sizeof(buf));
+         fclose(fh);
+ #endif /* !defined(_XBOX) && !defined(_IOP) &&  ... */
+ }
+@@ -964,14 +965,10 @@
+ 
+ void smb2_set_password(struct smb2_context *smb2, const char *password)
+ {
+-        if (smb2->password) {
+-                free(discard_const(smb2->password));
+-                smb2->password = NULL;
+-        }
+-        if (password == NULL) {
+-                return;
+-        }
+-        smb2->password = strdup(password);
++        char *replacement = password != NULL ? strdup(password) : NULL;
++
++        smb2_free_password(discard_const(smb2->password));
++        smb2->password = replacement;
+ }
+ 
+ void smb2_set_domain(struct smb2_context *smb2, const char *domain)
+--- a/lib/ntlmssp.c
++++ b/lib/ntlmssp.c
+@@ -68,6 +68,7 @@
+ #endif
+ 
+ #include "compat.h"
++#include "smb2-secret.h"
+ 
+ #include "slist.h"
+ #include "smb2.h"
+@@ -135,7 +136,8 @@
+         free(auth->ntlm_buf);
+         free(auth->buf);
+         free(auth->user);
+-        free(auth->password);
++        smb2_free_password(auth->password);
++        smb2_erase_secret(auth->exported_session_key, sizeof(auth->exported_session_key));
+         free(auth->domain);
+         free(auth->workstation);
+         free(auth->target_name);
+@@ -203,18 +205,12 @@
+ static int
+ auth_data_set_password(struct auth_data *auth_data, const char *password)
+ {
+-        free(auth_data->password);
+-        auth_data->password = NULL;
+-
+-        if (password == NULL) {
+-                return 0;
+-        }
+-
+-        auth_data->password = strdup(password);
+-        if (auth_data->password == NULL) {
+-                return -ENOMEM;
+-        }
+-        return 0;
++        int present = password != NULL;
++        char *replacement = present ? strdup(password) : NULL;
++
++        smb2_free_password(auth_data->password);
++        auth_data->password = replacement;
++        return present && replacement == NULL ? -ENOMEM : 0;
+ }
+ 
+ static int
+@@ -280,11 +276,7 @@
+ 
+         return auth_data;
+  failed:
+-        free(auth_data->user);
+-        free(auth_data->password);
+-        free(auth_data->domain);
+-        free(auth_data->workstation);
+-        free(auth_data->client_challenge);
++        ntlmssp_destroy_context(auth_data);
+         return NULL;
+ }
+ 
+@@ -551,6 +543,13 @@
+         return -1;
+ }
+ 
++static void
++free_utf16_password(struct smb2_utf16 *password)
++{
++        smb2_erase_secret(password->val, password->len * sizeof(password->val[0]));
++        free(password);
++}
++
+ static int
+ ntlm_convert_password_hash(const char *password, unsigned char password_hash[16])
+ {
+@@ -570,7 +569,7 @@
+          * and writing.
+          */
+         if (utf16_password->len != 32) {
+-                free(utf16_password);
++                free_utf16_password(utf16_password);
+                 return -1;
+         }
+ 
+@@ -589,7 +588,7 @@
+                 password_hash[i / 2] = (hn << 4) | ln;
+         }
+ 
+-        free(utf16_password);
++        free_utf16_password(utf16_password);
+ 
+         return 0;
+ }
+@@ -607,7 +606,8 @@
+         MD4Init(&ctx);
+         MD4Update(&ctx, (unsigned char *)utf16_password->val, utf16_password->len * 2);
+         MD4Final(password_hash, &ctx);
+-        free(utf16_password);
++        smb2_erase_secret(&ctx, sizeof(ctx));
++        free_utf16_password(utf16_password);
+ 
+         return 0;
+ }
+@@ -621,6 +621,7 @@
+         char *userdomain;
+         struct smb2_utf16 *utf16_userdomain = NULL;
+         unsigned char ntlm_hash[16];
++        int result = -1;
+ 
+         if (user == NULL || password == NULL) {
+                 return -1;
+@@ -629,11 +630,11 @@
+         /* ntlm:F638EDF864C4805DC65D9BF2BB77E4C0 */
+         if ((strlen(password) == 37) && (strncmp(password, "ntlm:", 5) == 0)) {
+                 if (ntlm_convert_password_hash(password + 5, ntlm_hash) < 0) {
+-                        return -1;
++                        goto done;
+                 }
+         } else {
+                 if (NTOWFv1(password, ntlm_hash) < 0) {
+-                        return -1;
++                        goto done;
+                 }
+         }
+ 
+@@ -643,7 +644,7 @@
+         }
+         userdomain = malloc(len);
+         if (userdomain == NULL) {
+-                return -1;
++                goto done;
+         }
+ 
+         strcpy(userdomain, user);
+@@ -659,7 +660,7 @@
+         utf16_userdomain = smb2_utf8_to_utf16(userdomain);
+         if (utf16_userdomain == NULL) {
+                 free(userdomain);
+-                return -1;
++                goto done;
+         }
+ 
+         smb2_hmac_md5((unsigned char *)utf16_userdomain->val,
+@@ -668,7 +669,10 @@
+         free(userdomain);
+         free(utf16_userdomain);
+ 
+-        return 0;
++        result = 0;
++ done:
++        smb2_erase_secret(ntlm_hash, sizeof(ntlm_hash));
++        return result;
+ }
+ 
+ /* This is not the same temp as in MS-NLMP. This temp has an additional
+@@ -948,6 +952,8 @@
+ 
+         ret = 0;
+ finished:
++        smb2_erase_secret(ResponseKeyNT, sizeof(ResponseKeyNT));
++        smb2_erase_secret(key_exch, sizeof(key_exch));
+         free(utf16_domain);
+         free(utf16_user);
+         free(utf16_workstation);
+--- a/lib/libsmb2.c
++++ b/lib/libsmb2.c
+@@ -763,6 +763,14 @@
+                 void *command_data, void *private_data)
+ {
+         struct connect_data *c_data = private_data;
++        const struct smb2_tree_connect_reply *reply = command_data;
++        uint8_t expected_type = strcmp(c_data->share, "IPC$") == 0
++                ? SMB2_SHARE_TYPE_PIPE : SMB2_SHARE_TYPE_DISK;
++
++        if (status == SMB2_STATUS_SUCCESS &&
++            (reply == NULL || reply->share_type != expected_type)) {
++                status = SMB2_STATUS_NOT_SUPPORTED;
++        }
+ 
+         if (status != SMB2_STATUS_SUCCESS) {
+                 smb2_close_context(smb2);
+@@ -933,6 +941,12 @@
+         }
+ }
+ 
++int
++smb2_client_session_flags_valid(uint16_t flags)
++{
++        return !(flags & (SMB2_SESSION_FLAG_IS_GUEST | SMB2_SESSION_FLAG_IS_NULL));
++}
++
+ static void
+ session_setup_cb(struct smb2_context *smb2, int status,
+                  void *command_data, void *private_data)
+@@ -975,6 +989,15 @@
+                 return;
+         }
+ 
++        if (rep == NULL || !smb2_client_session_flags_valid(rep->session_flags)) {
++                smb2_close_context(smb2);
++                smb2_set_nterror(smb2, SMB2_STATUS_LOGON_FAILURE,
++                                 "SMB session requires an authenticated user");
++                c_data->cb(smb2, -EACCES, NULL, c_data->cb_data);
++                free_c_data(smb2, c_data);
++                return;
++        }
++
+         if (smb2->seal_requested != SMB2_SEAL_NONE &&
+             (rep->session_flags & SMB2_SESSION_FLAG_IS_ENCRYPT_DATA)) {
+                 if (smb2->dialect < SMB2_VERSION_0300) {
+@@ -987,7 +1010,6 @@
+                         return;
+                 }
+                 smb2->seal = 1;
+-                smb2->sign = 0;
+         }
+ 
+ #ifdef HAVE_LIBKRB5
+@@ -1090,6 +1112,10 @@
+                                 return;
+                         }
+                 }
++        }
++
++        if (smb2->seal) {
++                smb2->sign = 0;
+         }
+ 
+         memset(&req, 0, sizeof(struct smb2_tree_connect_request));
+--- a/include/smb2/libsmb2.h
++++ b/include/smb2/libsmb2.h
+@@ -453,6 +453,9 @@
+  *     smb2_set_authentication(SMB2_SEC_IAKERB) selects the same path.
+  */
+ void smb2_set_authentication(struct smb2_context *smb2, int val);
++
++/* Client policy used to reject guest and anonymous session setup replies. */
++int smb2_client_session_flags_valid(uint16_t flags);
+ 
+ /*
+  * Set the username that we will try to authenticate as.

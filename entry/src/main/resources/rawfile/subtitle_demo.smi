@@ -1,0 +1,10 @@
+<SAMI>
+<HEAD><STYLE TYPE="text/css"><!--
+.CN { Name: Chinese; Color: #FFFF00; font-weight: bold; font-size: 18pt; }
+--></STYLE></HEAD>
+<BODY>
+<SYNC Start=200><P Class=CN>示例 SMI 字幕：同步与类样式生效。<BR>
+<SYNC Start=2500><P Class=CN>第二句：SMI 结束时间取下一个同步点。
+<SYNC Start=5000><P Class=CN>&nbsp;
+</BODY>
+</SAMI>

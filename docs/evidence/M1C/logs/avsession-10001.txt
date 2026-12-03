@@ -1,0 +1,29 @@
+
+-------------------------------[ability]-------------------------------
+
+
+----------------------------------AVSessionService----------------------------------
+Session Information:
+
+Count                        : 1
+
+current session id: 521******FD4
+State:
+is active                    : true
+is the topsession            : true
+
+Configuration:
+pid                          : 12318
+uid                          : 20020062
+session type                 : video
+session tag                  : hyplayer.video
+bundle name                  : com.hy.player
+ability name                 : EntryAbility
+outputdevice
+        the count of devices         : 1
+        device id                    : 0  
+        device name                  : LocalDevice  
+
+Related Controllers:
+the count of controllers     : 1
+pid of controllers           : 3575  

@@ -1,0 +1,93 @@
+11-12 06:29:27.573 11664 11664 I A00000/PlaybackSession: controller bound state=idle pos=0ms dur=-1ms speed=1 tracks=0 audio=false userPaused=false focus=none
+11-12 06:29:27.573 11664 11664 I A00000/AVSessionBridge: session speed=1.00
+11-12 06:29:27.576 11664 11664 I A00000/PlayerPage: LIBRARY request items=2 index=0 title=sample_long pathTail=dvqe1uni_sample_long.mp4
+11-12 06:29:27.604 11664 11664 I A00000/PlayerPage: PAGE onPageShow
+11-12 06:29:27.624 11664 11664 I A00000/PlayerPage: WINDOW brightness=-1 followSystem=true
+11-12 06:29:27.630 11664 11664 I A00000/PlayerPage: AVOID safe top=39 bottom=28 left=12 right=12
+11-12 06:29:27.631 11664 11664 I A00000/PlayerPage: WINDOW ready 366x809
+11-12 06:29:27.632 11664 11664 I A00000/AvProbe: setVideoScaleType stored: no player type=2
+11-12 06:29:27.632 11664 11664 I A00000/PlayerPage: ACTION video-fit=contain frame=366x809 video=0x0
+11-12 06:29:27.644 11664 11664 I A00000/PlayerPage: LEASE acquired acquire len=13 epoch=1
+11-12 06:29:27.644 11664 11664 I A00000/PlayerPage: SURFACE created len=13 lease=lease-1 epoch=1
+11-12 06:29:27.645 11664 11664 I A00000/AvProbe: SURFACE attach idLen=13 lease=lease-1 epoch=1 fence=1 same=false
+11-12 06:29:27.645 11664 11664 I A00000/PlayerPage: EVENT surface attach epoch=1
+11-12 06:29:27.646 11664 11664 I A00000/PlayerController: surface attach accepted=true epoch=1 lease=lease-1
+11-12 06:29:27.646 11664 11664 I A00000/PlayerPage: SURFACE created duplicate ignored len=13 epoch=1
+11-12 06:29:27.646 11664 11664 I A00000/PlayerPage: SURFACE changed len=13 rect=1280x2832
+11-12 06:29:27.646 11664 11664 I A00000/AvProbe: SURFACE attach idLen=13 lease=lease-1 epoch=1 fence=1 same=true
+11-12 06:29:27.646 11664 11664 I A00000/PlayerPage: EVENT surface attach epoch=1
+11-12 06:29:27.647 11664 11664 I A00000/PlayerController: surface attach accepted=true epoch=1 lease=lease-1
+11-12 06:29:27.655 11664 11664 I A00000/PlayerPage: LIBRARY defaultSpeed pending=1.5
+11-12 06:29:27.656 11664 11664 I A00000/PlayerController: wantsPlay=true reason=open-item
+11-12 06:29:27.656 11664 11664 I A00000/PlayerController: open item id=mmwc5dvqe1uni start=0ms source=fd:41 off=0 len=1440514
+11-12 06:29:27.679 11664 11664 I A00000/AvProbe: createAVPlayer ok state=idle surfaces=true
+11-12 06:29:27.679 11664 11664 I A00000/PlayerController: engine state=idle reason=CREATED source=none
+11-12 06:29:27.679 11664 11664 I A00000/AvProbe: SURFACE apply deferred: state=idle epoch=1 lease=lease-1
+11-12 06:29:27.679 11664 11664 I A00000/AvProbe: RENDER clear reason=source-switch
+11-12 06:29:27.679 11664 11664 I A00000/PlayerController: render clear reason=source-switch
+11-12 06:29:27.679 11664 11664 I A00000/AvProbe: PLAYER state idle -> preparing open sample_long
+11-12 06:29:27.681 11664 11664 I A00000/AvProbe: open source: sample_long
+11-12 06:29:27.681 11664 11664 I A00000/AvProbe: set fdSrc fd=41 offset=0 length=1440514
+11-12 06:29:27.695 11664 11664 I A00000/AvProbe: [a92ab1ec47a1071, 0, 0] stateChange initialized reason=USER
+11-12 06:29:27.695 11664 11664 I A00000/PlayerController: [a92ab1ec47a1071, 0, 0] engine state=initialized reason=USER source=sample_long
+11-12 06:29:27.695 11664 11664 I A00000/AvProbe: [a92ab1ec47a1071, 0, 0] audioRendererInfo usage=MOVIE rendererFlags=0
+11-12 06:29:27.695 11664 11664 I A00000/AvProbe: surfaceId bound state=initialized epoch=1 lease=lease-1
+11-12 06:29:27.695 11664 11664 I A00000/PlayerController: surface rebound epoch=1 state=initialized len=13
+11-12 06:29:27.695 11664 11664 I A00000/PlayerPage: EVENT surface bound state=initialized epoch=1
+11-12 06:29:27.696 11664 11664 I A00000/AvProbe: prepare() call
+11-12 06:29:27.699 11664 11664 I A00000/AVSessionBridge: metadata asset=hy-ee06b341 title=sample_long duration=-1
+11-12 06:29:27.764 11664 11664 I A00000/AvProbe: bufferingUpdate START value=0
+11-12 06:29:27.830 11664 11664 I A00000/PlayerPage: AVOID safe top=24 bottom=16 left=12 right=12
+11-12 06:29:27.865 11664 11664 I A00000/PlayerPage: AVOID safe top=24 bottom=16 left=12 right=12
+11-12 06:29:28.044 11664 11664 I A00000/AvProbe: bufferingUpdate END value=0
+11-12 06:29:28.046 11664 11664 I A00000/AvProbe: videoSizeChange 320x180
+11-12 06:29:28.046 11664 11664 I A00000/PlayerController: videoSize=320x180
+11-12 06:29:28.047 11664 11664 I A00000/PlaybackSession: heartbeat state=preparing pos=0ms dur=-1ms speed=1 tracks=0 audio=false userPaused=false focus=none bg=false task=stopped
+11-12 06:29:28.047 11664 11664 I A00000/AvProbe: timeUpdate position=0ms duration=-1ms
+11-12 06:29:28.049 11664 11664 I A00000/AvProbe: stateChange prepared reason=USER
+11-12 06:29:28.049 11664 11664 I A00000/PlayerController: engine state=prepared reason=USER source=sample_long
+11-12 06:29:28.049 11664 11664 I A00000/AvProbe: prepared duration=72000ms video=320x180
+11-12 06:29:28.049 11664 11664 I A00000/AvProbe: audioInterruptMode SHARE_MODE
+11-12 06:29:28.049 11664 11664 I A00000/AvProbe: videoScaleType=2
+11-12 06:29:28.049 11664 11664 I A00000/AvProbe: setPlaybackRate(1.0) reset for new source
+11-12 06:29:28.049 11664 11664 I A00000/PlayerController: videoSize=320x180
+11-12 06:29:28.051 11664 11664 I A00000/AvProbe: PLAYER state preparing -> ready
+11-12 06:29:28.051 11664 11664 I A00000/PlayerController: READY wantsPlay=true playIssued=false
+11-12 06:29:28.051 11664 11664 I A00000/PlayerController: READY + wantsPlay => play
+11-12 06:29:28.051 11664 11664 I A00000/AvProbe: play() call state=prepared reason=user
+11-12 06:29:28.053 11664 11664 I A00000/AvProbe: setVolume(1.00) call state=prepared
+11-12 06:29:28.053 11664 11664 I A00000/PlaybackSession: user volume=1.00 ducked=false muted=false
+11-12 06:29:28.053 11664 11664 I A00000/PlayerPage: LIBRARY defaultSpeed applied=1.5
+11-12 06:29:28.054 11664 11664 I A00000/AvProbe: setPlaybackRate(1.5) call state=prepared
+11-12 06:29:28.058 11664 11664 I A00000/PlayerPage: EVENT speed=1.5
+11-12 06:29:28.058 11664 11664 I A00000/AVSessionBridge: session speed=1.50
+11-12 06:29:28.064 11664 11664 I A00000/AvProbe: prepare() promise resolved state=prepared
+11-12 06:29:28.065 11664 11664 I A00000/AvProbe: playbackRateDone rate=1
+11-12 06:29:28.065 11664 11664 I A00000/PlayerController: rate=}f
+11-12 06:29:28.066 11664 11664 I A00000/PlayerPage: EVENT speed=1
+11-12 06:29:28.066 11664 11664 I A00000/AVSessionBridge: session speed=1.00
+11-12 06:29:28.066 11664 11664 I A00000/AVSessionBridge: metadata asset=hy-ee06b341 title=sample_long duration=72000
+11-12 06:29:28.111 11664 11664 I A00000/AvProbe: startRenderFrame (first frame handed to display module)
+11-12 06:29:28.111 11664 11664 I A00000/PlayerController: first frame
+11-12 06:29:28.111 11664 11664 I A00000/PlayerPage: EVENT first-frame
+11-12 06:29:28.197 11664 11664 I A00000/AvProbe: stateChange playing reason=USER
+11-12 06:29:28.197 11664 11664 I A00000/PlayerController: engine state=playing reason=USER source=sample_long
+11-12 06:29:28.197 11664 11664 I A00000/AvProbe: PLAYER state ready -> playing
+11-12 06:29:28.202 11664 11664 I A00000/AvProbe: play() promise resolved state=playing
+11-12 06:29:28.251 11664 11664 I A00000/AvProbe: playbackRateDone rate=1.5
+11-12 06:29:28.252 11664 11664 I A00000/PlayerController: rate=}f
+11-12 06:29:28.253 11664 11664 I A00000/PlayerPage: EVENT speed=1.5
+11-12 06:29:28.253 11664 11664 I A00000/AVSessionBridge: session speed=1.50
+11-12 06:29:28.253 11664 11664 I A00000/AvProbe: getTrackDescription count=2
+11-12 06:29:28.253 11664 11664 I A00000/AvProbe: track #0 video video/avc 320x180 *
+11-12 06:29:28.253 11664 11664 I A00000/AvProbe: track #1 audio audio/mp4a-latm lang=und *
+11-12 06:29:28.253 11664 11664 I A00000/PlayerController: tracks=2
+11-12 06:29:28.254 11664 11664 I A00000/PlayerPage: EVENT tracks count=2
+11-12 06:29:28.285 11664 11664 I A00000/PlayerPage: SUB CUE primary="主字幕：SRT 解析、换行与描边显示正常。" secondary=""
+11-12 06:29:28.306 11664 11664 I A00000/BackgroundTask: continuous task started reason=tracks detail=正在后台播放音频
+11-12 06:29:28.587 11664 11664 I A00000/AvProbe: timeUpdate position=1026ms duration=72000ms
+11-12 06:29:29.295 11664 11664 I A00000/AvProbe: timeUpdate position=2028ms duration=72000ms
+11-12 06:29:29.503 11664 11664 I A00000/PlayerPage: SUB PERF lookups=20 lookup avg=0.10ms max=1ms refresh avg=0.50ms max=2ms
+11-12 06:29:29.603 11664 11664 I A00000/PlayerPage: SUB CUE primary="第二句：双字幕上下排列，不应重叠。 This is the primary subtitle l…" secondary=""
+11-12 06:29:30.013 11664 11664 I A00000/AvProbe: timeUpdate position=3090ms duration=72000ms
+11-12 06:29:30.624 11664 11664 I A00000/AvProbe: timeUpdate position=4013ms duration=72000ms

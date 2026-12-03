@@ -1,0 +1,11 @@
+11-23 17:42:39.016  9833  9833 I A00000/AvProbe: stateChange playing reason=USER
+11-23 17:42:39.384  9833  9833 I A00000/AvProbe: timeUpdate position=3310ms duration=48000ms
+11-23 17:42:40.093  9833  9833 I A00000/AvProbe: timeUpdate position=4028ms duration=48000ms
+11-23 17:42:41.107  9833  9833 I A00000/AvProbe: timeUpdate position=5034ms duration=48000ms
+11-23 17:42:41.446  9833  9833 I A00000/AvProbe: seek(9533, SEEK_CLOSEST) from=5378ms duration=48000ms reason=verified
+11-23 17:42:41.898  9833  9833 I A00000/AvProbe: timeUpdate position=9533ms duration=48000ms
+11-23 17:42:41.900  9833  9833 I A00000/AvProbe: seekDone requested=9533ms actual=9541ms state=playing
+11-23 17:42:42.425  9833  9833 I A00000/AvProbe: timeUpdate position=10071ms duration=48000ms
+11-23 17:42:42.746  9833  9833 I A00000/AvProbe: seek(5342, SEEK_CLOSEST) from=10400ms duration=48000ms reason=verified
+11-23 17:42:43.083  9833  9833 I A00000/AvProbe: timeUpdate position=5342ms duration=48000ms
+11-23 17:42:43.096  9833  9833 I A00000/AvProbe: seekDone requested=5342ms actual=5342ms state=playing

@@ -1,0 +1,37 @@
+# Live hilog -x excerpts, device 127.0.0.1:5559 (phone API26), final HAP b9fb36d3
+# Captured live during the run. The device hilog ring buffer was later rotated /
+# contended by com.telegram.haos, so this file is the preserved live excerpt,
+# not a post-run re-export. No timestamp or value was rewritten.
+
+# --- Pre-fix build (2a158aa7): library-fd chapter parse missed moov ---
+11-12 16:54:09.889  A00000/PlayerPage: CHAPTER parsed container=mp4 count=0 reason=当前源没有章节信息（MP4 未找到 moov） debug=ftyp@0/32;iso2@32/1769172845;
+
+# --- Final HAP (b9fb36d3) after FdChapterSource absolute-offset fix ---
+11-12 17:01:50.797  A00000/PlayerPage: CHAPTER parsed container=mp4 count=3 reason=已解析 3 个章节 debug=ftyp@0/32;free@32/8;mdat@40/1879435;moov@1879475/14006;
+11-12 17:01:50.812  A00000/PlayerController: open item id=mmwdb80b9sfv start=0ms source=fd:40 off=0 len=1893481
+
+# --- Chapter list / jump ---
+11-12 17:04:11.885  A00000/PlayerPage: ACTION chapter select index=0 start=0
+11-12 17:04:11.887  A00000/PlayerPage: ACTION seek 0ms reason=chapter
+11-12 17:05:17.319  A00000/PlayerPage: ACTION chapter jump index=1 delta=1 start=10000
+11-12 17:05:17.319  A00000/PlayerPage: ACTION seek 10000ms reason=chapter
+
+# --- A-B set / validation / loop / ended replay ---
+11-12 17:05:50.950  A00000/PlayerPage: AB set A=10000ms b=-1
+11-12 17:05:52.630  A00000/PlayerPage: AB set-B rejected: B 点需在 A 点之后至少 0.5 秒
+11-12 17:07:52.051  A00000/PlayerPage: AB set B=30000ms a=10000
+11-12 17:11:29.113  A00000/PlayerPage: AB loop position=30000ms >= B=30000ms -> seek A=10000ms
+11-12 17:11:29.260  A00000/PlayerPage: AB loop at ended -> replay from A=10000ms
+11-12 17:11:29.813  A00000/AvProbe: seekDone requested=10000ms actual=10066ms state=paused
+11-12 17:11:50.806  A00000/PlayerController: engine state=playing reason=USER source=chapter_demo
+
+# --- Frame step serialization (paused; 15 fps track) ---
+11-12 17:14:08.818  A00000/PlayerPage: FRAME step dir=1 fps=15 fromTrack=true stepMs=67 target=10700 approximate=true inFlight=true gen=1
+11-12 17:14:09.450  A00000/AvProbe: seekDone requested=10700ms actual=10800ms state=paused
+11-12 17:14:09.609  A00000/PlayerPage: FRAME step dir=1 fps=15 fromTrack=true stepMs=67 target=10767 approximate=true inFlight=true gen=2
+11-12 17:14:10.210  A00000/AvProbe: seekDone requested=10767ms actual=10767ms state=paused
+11-12 17:14:10.713  A00000/PlayerPage: FRAME step dir=-1 fps=15 fromTrack=true stepMs=67 target=10700 approximate=true inFlight=true gen=3
+11-12 17:14:11.330  A00000/AvProbe: seekDone requested=10700ms actual=10700ms state=paused
+
+# --- Sleep timer start on 5559 (later cancelled; see 10001 excerpt for cancel) ---
+11-12 17:15:08.264  A00000/PlayerPage: SLEEP start minutes=15 source=preset deadlineUptimeMs=3451903

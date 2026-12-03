@@ -1,0 +1,338 @@
+{
+  "pid": 3628,
+  "title": {
+    "type": "Text",
+    "bounds": "[204,588][588,637]",
+    "id": "MCC_Text_title",
+    "hostWindowId": "19",
+    "accessibilityId": "2462",
+    "visible": "true",
+    "enabled": "true"
+  },
+  "rows": [
+    {
+      "type": "Flex",
+      "bounds": "[204,432][588,813]",
+      "id": "",
+      "hostWindowId": "19",
+      "accessibilityId": "2003",
+      "visible": "true",
+      "enabled": "true",
+      "clickable": "false",
+      "label": []
+    },
+    {
+      "type": "Flex",
+      "bounds": "[204,432][348,576]",
+      "id": "",
+      "hostWindowId": "19",
+      "accessibilityId": "2005",
+      "visible": "true",
+      "enabled": "true",
+      "clickable": "false",
+      "label": []
+    },
+    {
+      "type": "Stack",
+      "bounds": "[204,432][348,576]",
+      "id": "control_center_media_card_picture",
+      "hostWindowId": "19",
+      "accessibilityId": "2006",
+      "visible": "true",
+      "enabled": "true",
+      "clickable": "false",
+      "label": []
+    },
+    {
+      "type": "Stack",
+      "bounds": "[204,432][348,576]",
+      "id": "",
+      "hostWindowId": "19",
+      "accessibilityId": "2007",
+      "visible": "true",
+      "enabled": "true",
+      "clickable": "false",
+      "label": []
+    },
+    {
+      "type": "Column",
+      "bounds": "[204,432][348,576]",
+      "id": "defaultStartBg",
+      "hostWindowId": "19",
+      "accessibilityId": "2009",
+      "visible": "true",
+      "enabled": "true",
+      "clickable": "false",
+      "label": []
+    },
+    {
+      "type": "SymbolGlyph",
+      "bounds": "[249,477][303,531]",
+      "id": "defaultStartImage",
+      "hostWindowId": "19",
+      "accessibilityId": "2010",
+      "visible": "true",
+      "enabled": "true",
+      "clickable": "false",
+      "label": []
+    },
+    {
+      "type": "Column",
+      "bounds": "[300,528][348,576]",
+      "id": "mediaPublicIconStart",
+      "hostWindowId": "19",
+      "accessibilityId": "2011",
+      "visible": "true",
+      "enabled": "true",
+      "clickable": "false",
+      "label": []
+    },
+    {
+      "type": "Image",
+      "bounds": "[300,528][348,576]",
+      "id": "MCC_Image_appIcon",
+      "hostWindowId": "19",
+      "accessibilityId": "2012",
+      "visible": "true",
+      "enabled": "true",
+      "clickable": "false",
+      "label": []
+    },
+    {
+      "type": "Flex",
+      "bounds": "[204,576][588,813]",
+      "id": "",
+      "hostWindowId": "19",
+      "accessibilityId": "2013",
+      "visible": "true",
+      "enabled": "true",
+      "clickable": "false",
+      "label": []
+    },
+    {
+      "type": "Flex",
+      "bounds": "[204,588][588,729]",
+      "id": "control_center_media_card_title",
+      "hostWindowId": "19",
+      "accessibilityId": "2014",
+      "visible": "true",
+      "enabled": "true",
+      "clickable": "true",
+      "label": []
+    },
+    {
+      "type": "Flex",
+      "bounds": "[204,588][588,681]",
+      "id": "songBoxStart",
+      "hostWindowId": "19",
+      "accessibilityId": "2297",
+      "visible": "true",
+      "enabled": "true",
+      "clickable": "false",
+      "label": []
+    },
+    {
+      "type": "Text",
+      "bounds": "[204,588][588,637]",
+      "id": "MCC_Text_title",
+      "hostWindowId": "19",
+      "accessibilityId": "2462",
+      "visible": "true",
+      "enabled": "true",
+      "clickable": "false",
+      "label": [
+        "示例视频（非 Picker）",
+        "",
+        ""
+      ]
+    },
+    {
+      "type": "Flex",
+      "bounds": "[204,681][588,729]",
+      "id": "",
+      "hostWindowId": "19",
+      "accessibilityId": "2016",
+      "visible": "true",
+      "enabled": "true",
+      "clickable": "false",
+      "label": []
+    },
+    {
+      "type": "Flex",
+      "bounds": "[204,609][588,759]",
+      "id": "textPlayBoxStart",
+      "hostWindowId": "19",
+      "accessibilityId": "2017",
+      "visible": "true",
+      "enabled": "true",
+      "clickable": "false",
+      "label": []
+    },
+    {
+      "type": "Text",
+      "bounds": "[204,663][588,705]",
+      "id": "MCC_Text_artist",
+      "hostWindowId": "19",
+      "accessibilityId": "2461",
+      "visible": "true",
+      "enabled": "true",
+      "clickable": "false",
+      "label": []
+    },
+    {
+      "type": "Stack",
+      "bounds": "[204,729][588,813]",
+      "id": "",
+      "hostWindowId": "19",
+      "accessibilityId": "2020",
+      "visible": "true",
+      "enabled": "true",
+      "clickable": "false",
+      "label": []
+    },
+    {
+      "type": "Flex",
+      "bounds": "[204,704][588,818]",
+      "id": "",
+      "hostWindowId": "19",
+      "accessibilityId": "2031",
+      "visible": "true",
+      "enabled": "true",
+      "clickable": "false",
+      "label": []
+    },
+    {
+      "type": "Flex",
+      "bounds": "[204,704][588,818]",
+      "id": "",
+      "hostWindowId": "19",
+      "accessibilityId": "2285",
+      "visible": "true",
+      "enabled": "true",
+      "clickable": "false",
+      "label": []
+    },
+    {
+      "type": "Stack",
+      "bounds": "[183,704][297,818]",
+      "id": "",
+      "hostWindowId": "19",
+      "accessibilityId": "2286",
+      "visible": "true",
+      "enabled": "true",
+      "clickable": "false",
+      "label": []
+    },
+    {
+      "type": "Column",
+      "bounds": "[183,704][297,818]",
+      "id": "buttonPrevious",
+      "hostWindowId": "19",
+      "accessibilityId": "2287",
+      "visible": "true",
+      "enabled": "true",
+      "clickable": "false",
+      "label": []
+    },
+    {
+      "type": "Button",
+      "bounds": "[183,704][297,818]",
+      "id": "control_center_media_card_rewind",
+      "hostWindowId": "19",
+      "accessibilityId": "2288",
+      "visible": "true",
+      "enabled": "true",
+      "clickable": "true",
+      "label": []
+    },
+    {
+      "type": "SymbolGlyph",
+      "bounds": "[210,731][270,791]",
+      "id": "MCC_Image_rewind",
+      "hostWindowId": "19",
+      "accessibilityId": "2289",
+      "visible": "true",
+      "enabled": "true",
+      "clickable": "false",
+      "label": []
+    },
+    {
+      "type": "Button",
+      "bounds": "[339,704][453,818]",
+      "id": "control_center_media_card_play_or_pause",
+      "hostWindowId": "19",
+      "accessibilityId": "2290",
+      "visible": "true",
+      "enabled": "true",
+      "clickable": "true",
+      "label": []
+    },
+    {
+      "type": "SymbolGlyph",
+      "bounds": "[360,725][433,797]",
+      "id": "MCC_Image_pause",
+      "hostWindowId": "19",
+      "accessibilityId": "2292",
+      "visible": "true",
+      "enabled": "true",
+      "clickable": "false",
+      "label": []
+    },
+    {
+      "type": "Stack",
+      "bounds": "[495,704][609,818]",
+      "id": "",
+      "hostWindowId": "19",
+      "accessibilityId": "2293",
+      "visible": "true",
+      "enabled": "true",
+      "clickable": "false",
+      "label": []
+    },
+    {
+      "type": "Column",
+      "bounds": "[495,704][609,818]",
+      "id": "buttonNext",
+      "hostWindowId": "19",
+      "accessibilityId": "2294",
+      "visible": "true",
+      "enabled": "true",
+      "clickable": "false",
+      "label": []
+    },
+    {
+      "type": "Button",
+      "bounds": "[495,704][609,818]",
+      "id": "control_center_media_card_fastForward",
+      "hostWindowId": "19",
+      "accessibilityId": "2295",
+      "visible": "true",
+      "enabled": "true",
+      "clickable": "true",
+      "label": []
+    },
+    {
+      "type": "SymbolGlyph",
+      "bounds": "[522,731][582,791]",
+      "id": "MCC_Image_fastForward",
+      "hostWindowId": "19",
+      "accessibilityId": "2296",
+      "visible": "true",
+      "enabled": "true",
+      "clickable": "false",
+      "label": []
+    }
+  ],
+  "visual": {
+    "file": "surface.png",
+    "bounds": [
+      204,
+      432,
+      588,
+      813
+    ],
+    "brightSaturatedPixelsAt64x36": 3,
+    "sha256": "ccdfab9ff0b3660f076bbaf5bfdaf30d4de5fd645f0a46618255435694b1dde3"
+  },
+  "validUntilHostMonotonicSeconds": 763359.5207643
+}

@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-23",
+  "sdk_api": 26,
+  "environment": "x86_64 phone emulator",
+  "build": {
+    "debug_seconds": 33.026,
+    "source_count": 2050,
+    "source_manifest_sha256": "0cf9f931031faf59edab823045ce682e27d89915d9ffad53af9f0730138665d4",
+    "source_manifest_unchanged": true,
+    "reviewed_file_sha256": {
+      "entry/src/main/ets/core/player/PlayerTypes.ets": "f7d95bca45eb78a0df9491fc84277085c7141061dd1666207bf9e1b93453994d",
+      "entry/src/main/ets/engine/AvPlayerEngine.ets": "97861e328ce894ab6c18ab48f59d61c3aabad75c1272789163d55621c510d22d",
+      "entry/src/main/ets/pages/PlayerPage.ets": "4300e7046ee3b9cf4dd4b1476c6b8a35d768adf0f517531902065b2dc610e919"
+    },
+    "reviewed_manifest_sha256": "7d542ac9b61457a757ffb6ec75b6fe2fc68867e7265f5c4b43f07b9b033ac8a9",
+    "signed_hap": {
+      "bytes": 11369546,
+      "sha256": "bdf6cd3a11f418e281862e8f3022ea9467211abe7e07a812673f0a2f4ed3ab8a"
+    },
+    "unsigned_hap": {
+      "bytes": 11266437,
+      "sha256": "557da08f7cc4dabeed9fe39a18907128ea6c196a6b8a719130302f2260671233"
+    },
+    "retain_data_install_and_start": true
+  },
+  "local_error": {
+    "source": "system FILE picker and FD",
+    "synthetic_file_bytes": 32,
+    "stage": "prepare",
+    "avplayer_code": 5400106,
+    "message": "不支持该媒体格式",
+    "retry_visible": false,
+    "back_visible": true,
+    "diagnostics_visible": true,
+    "diagnostics_opened": true,
+    "system_save_picker_opened_and_cancelled": true,
+    "returned_to_library": true
+  },
+  "tls_component_observations": {
+    "avplayer": {
+      "owned_self_signed_certificate": true,
+      "host_certificate_control_rejected": true,
+      "negotiated_tls": "TLSv1.3",
+      "http_status": 200,
+      "first_frame": true,
+      "completed": true,
+      "trust_changed": false
+    },
+    "netstack": {
+      "owned_self_signed_certificate": true,
+      "host_certificate_control_rejected": true,
+      "request_method": "HEAD",
+      "sdk_code": 2300060,
+      "tls_peer_alert": "UNKNOWN_CA",
+      "application_http_requests": 0
+    },
+    "status": "observed discrepancy; TLS acceptance pending"
+  },
+  "cleanup": {
+    "local_only_and_follow_system_restored_after_each_run": true,
+    "temporary_test_data_removed": true,
+    "named_emulator_stopped_after_each_run": true
+  }
+}

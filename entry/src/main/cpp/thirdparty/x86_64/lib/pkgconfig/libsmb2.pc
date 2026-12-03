@@ -1,0 +1,14 @@
+# libsmb2 pkg-config file
+
+prefix=E:/work/project/hy-player/entry/src/main/cpp/thirdparty/x86_64
+exec_prefix=E:/work/project/hy-player/entry/src/main/cpp/thirdparty/x86_64
+libdir=E:/work/project/hy-player/entry/src/main/cpp/thirdparty/x86_64/lib
+includedir=E:/work/project/hy-player/entry/src/main/cpp/thirdparty/x86_64/include
+
+Name: libsmb2
+Description: libsmb2 is a client library for accessing SMB shares over a network.
+Version: 7.0.0
+Requires:
+Conflicts:
+Libs: -L${libdir} -lsmb2
+Cflags: -I${includedir}

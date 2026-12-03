@@ -1,0 +1,3 @@
+9d8516cc99ac0d2ddd521ec2f893ddd571bbf3d7ee24008fb2189076b433e18b *device-check.json
+d34da3293d04f6f317d7b4ae148b78c33aea5e920eceb208cdba0e06f0b1278d *sdk-trace.log
+3a52fd18b2d68afe949ea5898ecae9cb8b7facfda7f0eccd6354b89242894d20 *surface-crop.png

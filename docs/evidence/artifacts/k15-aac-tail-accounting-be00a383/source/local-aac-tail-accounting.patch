@@ -1,0 +1,180 @@
+diff --git a/entry/src/main/cpp/systemdemux/ContinuousAudio.cpp b/entry/src/main/cpp/systemdemux/ContinuousAudio.cpp
+--- a/entry/src/main/cpp/systemdemux/ContinuousAudio.cpp
++++ b/entry/src/main/cpp/systemdemux/ContinuousAudio.cpp
+@@ -33,6 +33,41 @@
+ struct RecentAacBlock {
+     std::optional<int64_t> ptsUs;
+     std::array<uint8_t, AacLcStereoPcmBytes> bytes{};
++};
++
++class AacFrameAccounting {
++public:
++    explicit AacFrameAccounting(bool enabled) : intact_(enabled) {}
++
++    void Submit(int64_t ptsUs)
++    {
++        if (count_ == pending_.size()) {
++            intact_ = false;
++        }
++        if (intact_) {
++            pending_[(head_ + count_) % pending_.size()] = ptsUs;
++            ++count_;
++        }
++    }
++
++    void Accept(const PcmBlock &block, int64_t rawPts)
++    {
++        intact_ = intact_ && count_ > 0 && pending_[head_] == rawPts &&
++            block.frames == AacLcFramesPerAccessUnit && (block.flags & ~AVCODEC_BUFFER_FLAGS_SYNC_FRAME) == 0;
++        if (intact_) {
++            head_ = (head_ + 1) % pending_.size();
++            --count_;
++        }
++    }
++
++    bool Complete() const noexcept { return intact_ && count_ == 0; }
++
++private:
++    // Output can be delayed. A larger backlog may still play, but cannot establish this proof.
++    std::array<int64_t, 32> pending_{};
++    size_t head_ = 0;
++    size_t count_ = 0;
++    bool intact_;
+ };
+ 
+ class PcmRing {
+@@ -404,6 +439,8 @@
+     uint32_t refillTurns = MaxRefillTurnsBeforeClock;
+     std::optional<Clock::time_point> tailDeadline;
+     bool allowRepeatedTail = options.matchRepeatedAacLcTail && converter;
++    AacFrameAccounting aacOutput(allowRepeatedTail);
++    bool submittedBareEos = false;
+     int64_t firstAacInputPts = 0;
+     uint32_t inputFlagsSeen = 0;
+     std::array<RecentAacBlock, 2> recentAacBlocks{};
+@@ -460,6 +497,9 @@
+                         if (pushed) {
+                             pendingInput = false;
+                             result.inputEos = input.EndOfStream();
++                            if (result.inputEos) {
++                                submittedBareEos = SubmittedAacFlags(input.flags) == AVCODEC_BUFFER_FLAGS_EOS;
++                            }
+                             if (!result.inputEos) {
+                                 inputFlagsSeen |= input.flags;
+                                 if (allowRepeatedTail) {
+@@ -473,6 +513,9 @@
+                                     allowRepeatedTail = (SubmittedAacFlags(input.flags) & ~AVCODEC_BUFFER_FLAGS_SYNC_FRAME) == 0 &&
+                                         (precedingFrames == 0 || NormalizePcmPts(precedingFrames, inputFormat.sampleRate,
+                                             firstAacInputPts, lastInputPts, ptsTolerance, verifiedPts));
++                                    if (allowRepeatedTail) {
++                                        aacOutput.Submit(input.ptsUs);
++                                    }
+                                 }
+                                 lastInputPts = input.ptsUs;
+                                 ++result.inputPackets;
+@@ -499,17 +542,25 @@
+                 const auto &expected = options.verifiedEnd;
+                 const bool verifiedFixtureTail = expected && result.inputPackets == expected->accessUnits &&
+                     result.decodedFrames == expected->pcmFrames;
+-                const bool pcmMatchesPrevious = output.eos && output.bytes.size() == AacLcStereoPcmBytes &&
+-                    std::any_of(recentAacBlocks.begin(), recentAacBlocks.end(), [&output](const auto &block) {
+-                        return block.ptsUs == output.ptsUs &&
+-                            std::equal(block.bytes.begin(), block.bytes.end(), output.bytes.begin());
+-                    });
+-                const bool exactRepeatedAacTail = allowRepeatedTail && firstPts == firstAacInputPts &&
++                const auto seenPts = std::find_if(recentAacBlocks.begin(), recentAacBlocks.end(),
++                    [&output](const auto &block) { return block.ptsUs == output.ptsUs; });
++                const bool addressedRecordedBlock = seenPts != recentAacBlocks.end();
++                const bool pcmMatchesPrevious = output.eos && addressedRecordedBlock &&
++                    output.bytes.size() == AacLcStereoPcmBytes &&
++                    std::equal(seenPts->bytes.begin(), seenPts->bytes.end(), output.bytes.begin());
++                // The complete submitted frame sequence already occupies every PCM timestamp in scope.
++                // An EOS-only block at an already accepted timestamp cannot extend that sequence.
++                const bool fullyAccountedAacTail = allowRepeatedTail && aacOutput.Complete() && submittedBareEos &&
++                    firstPts == firstAacInputPts && output.frames == AacLcFramesPerAccessUnit &&
+                     result.decodedFrames == static_cast<uint64_t>(result.inputPackets) * AacLcFramesPerAccessUnit &&
+-                    pcmMatchesPrevious;
++                    addressedRecordedBlock;
+                 if (output.eos && result.inputEos && output.flags == AVCODEC_BUFFER_FLAGS_EOS && output.frames > 0 &&
+                     result.decodedFrames != 0 && lastOutputPts == lastInputPts && output.ptsUs <= lastOutputPts &&
+-                    (verifiedFixtureTail || exactRepeatedAacTail)) {
++                    (verifiedFixtureTail || fullyAccountedAacTail)) {
++                    if (fullyAccountedAacTail && options.onAacTerminalMetadata) {
++                        options.onAacTerminalMetadata(result.inputPackets, result.decodedFrames,
++                            output.ptsUs, pcmMatchesPrevious);
++                    }
+                     result.discardedVerifiedTerminalMetadata = true;
+                     output.bytes.clear();
+                     output.frames = 0;
+@@ -526,7 +577,7 @@
+                                 options.onPtsDiscontinuity({
+                                     result.inputPackets, inputFlagsSeen, result.decodedFrames, result.inputEos, output.eos,
+                                     output.flags, output.frames, firstAacInputPts, lastInputPts, firstPts, lastOutputPts,
+-                                    rawPts, ptsTolerance, allowRepeatedTail,
++                                    rawPts, ptsTolerance, allowRepeatedTail, aacOutput.Complete(),
+                                     std::any_of(recentAacBlocks.begin(), recentAacBlocks.end(),
+                                         [](const auto &block) { return block.ptsUs.has_value(); }),
+                                     pcmMatchesPrevious,
+@@ -538,6 +589,7 @@
+                     lastOutputPts = rawPts;
+                     result.decodedFrames += output.frames;
+                     if (allowRepeatedTail) {
++                        aacOutput.Accept(output, rawPts);
+                         auto &block = recentAacBlocks[nextTailBlock];
+                         block.ptsUs.reset();
+                         if (output.bytes.size() == block.bytes.size()) {
+diff --git a/entry/src/main/cpp/systemdemux/ContinuousAudio.h b/entry/src/main/cpp/systemdemux/ContinuousAudio.h
+--- a/entry/src/main/cpp/systemdemux/ContinuousAudio.h
++++ b/entry/src/main/cpp/systemdemux/ContinuousAudio.h
+@@ -96,6 +96,7 @@
+     int64_t outputPtsUs;
+     int64_t toleranceUs;
+     bool inputLedgerContinuous;
++    bool allSubmittedOutputAccounted;
+     bool previousBlockRecorded;
+     bool pcmMatchesPrevious;
+ };
+@@ -116,6 +117,8 @@
+     AudioPauseObserver onPaused = nullptr;
+     bool matchRepeatedAacLcTail = false;
+     void (*onPtsDiscontinuity)(const AudioPtsDiscontinuity &) noexcept = nullptr;
++    void (*onAacTerminalMetadata)(uint32_t packets, uint64_t decodedFrames, int64_t stalePtsUs,
++                                  bool samePcm) noexcept = nullptr;
+ };
+ 
+ // Run on the decode worker with an already selected local AAC track. The caller
+diff --git a/entry/src/main/cpp/systemdemux/LocalAudioPlayback.cpp b/entry/src/main/cpp/systemdemux/LocalAudioPlayback.cpp
+--- a/entry/src/main/cpp/systemdemux/LocalAudioPlayback.cpp
++++ b/entry/src/main/cpp/systemdemux/LocalAudioPlayback.cpp
+@@ -46,12 +46,21 @@
+         "input_eos=%{public}d output_eos=%{public}d output_flags=%{public}u output_frames=%{public}u "
+         "input_first_us=%{public}lld input_last_us=%{public}lld output_first_us=%{public}lld "
+         "output_last_us=%{public}lld output_pts_us=%{public}lld tolerance_us=%{public}lld "
+-        "input_ledger=%{public}d previous_pcm_recorded=%{public}d same_pcm=%{public}d",
++        "input_ledger=%{public}d output_accounted=%{public}d previous_pcm_recorded=%{public}d same_pcm=%{public}d",
+         data.inputPackets, data.inputFlagsSeen, static_cast<unsigned long long>(data.decodedFrames),
+         data.inputEos, data.outputEos, data.outputFlags, data.outputFrames, static_cast<long long>(data.firstInputPtsUs),
+         static_cast<long long>(data.lastInputPtsUs), static_cast<long long>(data.firstOutputPtsUs),
+         static_cast<long long>(data.lastOutputPtsUs), static_cast<long long>(data.outputPtsUs),
+-        static_cast<long long>(data.toleranceUs), data.inputLedgerContinuous, data.previousBlockRecorded, data.pcmMatchesPrevious);
++        static_cast<long long>(data.toleranceUs), data.inputLedgerContinuous, data.allSubmittedOutputAccounted,
++        data.previousBlockRecorded, data.pcmMatchesPrevious);
++}
++
++void ReportAacTerminalMetadata(uint32_t packets, uint64_t decodedFrames, int64_t stalePtsUs, bool samePcm) noexcept
++{
++    OH_LOG_Print(LOG_APP, LOG_INFO, 0, "NativeLocalAudio",
++        "AAC terminal metadata after complete output accounting packets=%{public}u decoded_frames=%{public}llu "
++        "stale_pts_us=%{public}lld same_pcm=%{public}d",
++        packets, static_cast<unsigned long long>(decodedFrames), static_cast<long long>(stalePtsUs), samePcm);
+ }
+ 
+ } // namespace
+@@ -227,6 +236,7 @@
+     // A verified AAC-LC ASC with frameLengthFlag clear establishes 1024 samples per complete access unit.
+     options.matchRepeatedAacLcTail = IsStereoLcConfig(config_.audioSpecificConfig);
+     options.onPtsDiscontinuity = ReportPtsDiscontinuity;
++    options.onAacTerminalMetadata = ReportAacTerminalMetadata;
+     ContinuousAudioResult result;
+     // Each owned demuxer starts at media generation zero. admission.generation
+     // identifies the route externally and never substitutes for decoder generations.

@@ -1,0 +1,34 @@
+[
+  {
+    "hostAt": "2026-11-25T14:53:08.418+08:00",
+    "point": [
+      1139,
+      180
+    ],
+    "node": {
+      "type": "Button",
+      "text": "更多",
+      "description": "",
+      "bounds": "[1049,114][1230,246]",
+      "visible": "true",
+      "enabled": "true"
+    },
+    "ack": "No Error"
+  },
+  {
+    "hostAt": "2026-11-25T14:53:15.597+08:00",
+    "point": [
+      1139,
+      180
+    ],
+    "node": {
+      "type": "Button",
+      "text": "更多",
+      "description": "",
+      "bounds": "[1049,114][1230,246]",
+      "visible": "true",
+      "enabled": "true"
+    },
+    "ack": "No Error"
+  }
+]

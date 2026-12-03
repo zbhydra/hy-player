@@ -1,0 +1,4820 @@
+{
+  "string": [
+    {
+      "name": "tmdb_group",
+      "value": "媒體中繼資料"
+    },
+    {
+      "name": "tmdb_settings",
+      "value": "TMDB 電影資料"
+    },
+    {
+      "name": "tmdb_settings_desc",
+      "value": "搜尋時，TMDB 會收到片名和年份。請從 TMDB 帳號的 API 設定取得讀取權杖。"
+    },
+    {
+      "name": "tmdb_token",
+      "value": "API 讀取權杖"
+    },
+    {
+      "name": "tmdb_enabled",
+      "value": "已啟用"
+    },
+    {
+      "name": "tmdb_enable",
+      "value": "儲存並啟用"
+    },
+    {
+      "name": "tmdb_replace_token",
+      "value": "更換權杖"
+    },
+    {
+      "name": "tmdb_disable",
+      "value": "關閉並移除權杖"
+    },
+    {
+      "name": "tmdb_match",
+      "value": "比對 TMDB 電影"
+    },
+    {
+      "name": "tmdb_title",
+      "value": "電影片名"
+    },
+    {
+      "name": "tmdb_year",
+      "value": "年份（可選）"
+    },
+    {
+      "name": "tmdb_search",
+      "value": "搜尋"
+    },
+    {
+      "name": "tmdb_searching",
+      "value": "搜尋中"
+    },
+    {
+      "name": "tmdb_no_matches",
+      "value": "找不到相符的電影。試試其他片名，或清除年份後再搜尋。"
+    },
+    {
+      "name": "tmdb_result_title",
+      "value": "%1$s（%2$d）"
+    },
+    {
+      "name": "tmdb_apply",
+      "value": "套用電影資料"
+    },
+    {
+      "name": "tmdb_applying",
+      "value": "儲存中"
+    },
+    {
+      "name": "tmdb_saved",
+      "value": "電影資料已更新"
+    },
+    {
+      "name": "tmdb_saved_without_poster",
+      "value": "電影資料已更新。海報下載失敗。"
+    },
+    {
+      "name": "tmdb_need_token",
+      "value": "請先在設定的「TMDB 電影資料」中新增 API 讀取權杖。"
+    },
+    {
+      "name": "tmdb_token_format",
+      "value": "請輸入 TMDB API 設定中的讀取權杖。"
+    },
+    {
+      "name": "tmdb_store_failed",
+      "value": "暫時無法讀取權杖。請解鎖裝置後再試一次。"
+    },
+    {
+      "name": "tmdb_query_invalid",
+      "value": "請輸入電影片名。年份可留空或填寫四位數字。"
+    },
+    {
+      "name": "tmdb_entry_unavailable",
+      "value": "無法比對此項目。請回到媒體庫重新選取。"
+    },
+    {
+      "name": "tmdb_auth_failed",
+      "value": "TMDB 拒絕了讀取權杖。請在設定中更換權杖。"
+    },
+    {
+      "name": "tmdb_rate_limited",
+      "value": "TMDB 收到太多請求。請稍後再試。"
+    },
+    {
+      "name": "tmdb_timeout",
+      "value": "TMDB 回應逾時。請檢查網路連線後再試。"
+    },
+    {
+      "name": "tmdb_network_failed",
+      "value": "暫時無法取得 TMDB 資料。請稍後再試。"
+    },
+    {
+      "name": "tmdb_save_failed",
+      "value": "無法儲存電影資料。請稍後再試。"
+    },
+    {
+      "name": "tmdb_cancelled",
+      "value": "已取消 TMDB 請求。請再試一次。"
+    },
+    {
+      "name": "tmdb_attribution",
+      "value": "This product uses the TMDB API but is not endorsed or certified by TMDB."
+    },
+    {
+      "name": "tmdb_batch_title",
+      "value": "批次比對電影"
+    },
+    {
+      "name": "tmdb_batch_library",
+      "value": "比對媒體庫的電影"
+    },
+    {
+      "name": "tmdb_batch_selected",
+      "value": "比對所選電影"
+    },
+    {
+      "name": "tmdb_batch_search_note",
+      "value": "TMDB 會收到下列片名和年份。"
+    },
+    {
+      "name": "tmdb_batch_search_count",
+      "value": "搜尋 %1$d 部電影"
+    },
+    {
+      "name": "tmdb_batch_review",
+      "value": "確認比對結果後，勾選要套用的資料。"
+    },
+    {
+      "name": "tmdb_batch_choose",
+      "value": "選擇比對結果"
+    },
+    {
+      "name": "tmdb_batch_change",
+      "value": "檢視比對結果"
+    },
+    {
+      "name": "tmdb_batch_use_match",
+      "value": "使用這部電影的資料"
+    },
+    {
+      "name": "tmdb_batch_check_all",
+      "value": "勾選所有比對結果"
+    },
+    {
+      "name": "tmdb_batch_clear_all",
+      "value": "清除勾選"
+    },
+    {
+      "name": "tmdb_batch_apply_count",
+      "value": "套用 %1$d 項"
+    },
+    {
+      "name": "tmdb_batch_search_progress",
+      "value": "搜尋進度 %1$d / %2$d"
+    },
+    {
+      "name": "tmdb_batch_apply_progress",
+      "value": "套用進度 %1$d / %2$d"
+    },
+    {
+      "name": "tmdb_batch_stop",
+      "value": "停止"
+    },
+    {
+      "name": "tmdb_batch_stopping",
+      "value": "正在停止…"
+    },
+    {
+      "name": "tmdb_batch_stopped",
+      "value": "已停止。"
+    },
+    {
+      "name": "tmdb_batch_pending",
+      "value": "等待搜尋"
+    },
+    {
+      "name": "tmdb_batch_needs_review",
+      "value": "從搜尋結果選擇一部電影。"
+    },
+    {
+      "name": "tmdb_batch_result",
+      "value": "已儲存 %1$d 項，失敗 %2$d 項"
+    },
+    {
+      "name": "tmdb_batch_none",
+      "value": "媒體庫沒有可比對的影片。"
+    },
+    {
+      "name": "tmdb_poster_preview",
+      "value": "海報預覽"
+    },
+    {
+      "name": "tmdb_poster_loading",
+      "value": "正在載入海報…"
+    },
+    {
+      "name": "tmdb_poster_unavailable",
+      "value": "海報無法預覽"
+    },
+    {
+      "name": "tmdb_poster_a11y",
+      "value": "%1$s 的海報"
+    },
+    {
+      "name": "module_desc",
+      "value": "HyPlayer 入口模組"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "HyPlayer 主程式"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "HyPlayer"
+    },
+    {
+      "name": "app_title",
+      "value": "HyPlayer"
+    },
+    {
+      "name": "scaffold_ready",
+      "value": "專案架構已備妥"
+    },
+    {
+      "name": "nav_library",
+      "value": "媒體庫"
+    },
+    {
+      "name": "nav_files",
+      "value": "檔案"
+    },
+    {
+      "name": "nav_network",
+      "value": "網路"
+    },
+    {
+      "name": "nav_me",
+      "value": "我的"
+    },
+    {
+      "name": "action_back",
+      "value": "返回"
+    },
+    {
+      "name": "action_cancel",
+      "value": "取消"
+    },
+    {
+      "name": "action_confirm",
+      "value": "確定"
+    },
+    {
+      "name": "action_delete",
+      "value": "刪除"
+    },
+    {
+      "name": "action_create",
+      "value": "建立"
+    },
+    {
+      "name": "action_select",
+      "value": "選取"
+    },
+    {
+      "name": "action_rename",
+      "value": "重新命名"
+    },
+    {
+      "name": "action_done",
+      "value": "完成"
+    },
+    {
+      "name": "action_import",
+      "value": "匯入"
+    },
+    {
+      "name": "action_play",
+      "value": "播放"
+    },
+    {
+      "name": "action_pause",
+      "value": "暫停"
+    },
+    {
+      "name": "player_mini_expand",
+      "value": "展開至全螢幕"
+    },
+    {
+      "name": "action_more",
+      "value": "更多"
+    },
+    {
+      "name": "action_close",
+      "value": "關閉"
+    },
+    {
+      "name": "action_retry",
+      "value": "重試"
+    },
+    {
+      "name": "action_clear",
+      "value": "清除"
+    },
+    {
+      "name": "library_title",
+      "value": "媒體庫"
+    },
+    {
+      "name": "library_subtitle",
+      "value": "匯入時會將檔案複製到應用程式沙箱，可離線播放。"
+    },
+    {
+      "name": "library_count",
+      "value": "共 %d 項"
+    },
+    {
+      "name": "library_empty_title",
+      "value": "媒體庫目前沒有項目"
+    },
+    {
+      "name": "library_empty_body",
+      "value": "使用檔案、相簿或音訊選取器匯入影片和音訊。匯入時會將檔案複製到應用程式沙箱。"
+    },
+    {
+      "name": "library_empty_action",
+      "value": "匯入媒體"
+    },
+    {
+      "name": "search_placeholder",
+      "value": "搜尋標題或檔名"
+    },
+    {
+      "name": "search_empty_title",
+      "value": "找不到符合條件的媒體"
+    },
+    {
+      "name": "search_empty_body",
+      "value": "試試更短的關鍵字，或變更篩選條件。"
+    },
+    {
+      "name": "sort_label",
+      "value": "排序"
+    },
+    {
+      "name": "sort_recent_added",
+      "value": "最近新增"
+    },
+    {
+      "name": "sort_name",
+      "value": "名稱"
+    },
+    {
+      "name": "sort_duration",
+      "value": "長度"
+    },
+    {
+      "name": "sort_size",
+      "value": "大小"
+    },
+    {
+      "name": "sort_last_played",
+      "value": "最近播放"
+    },
+    {
+      "name": "view_list",
+      "value": "清單"
+    },
+    {
+      "name": "view_grid",
+      "value": "網格"
+    },
+    {
+      "name": "view_poster",
+      "value": "海報牆"
+    },
+    {
+      "name": "filter_all",
+      "value": "全部"
+    },
+    {
+      "name": "filter_recent",
+      "value": "最近播放"
+    },
+    {
+      "name": "filter_continue",
+      "value": "繼續觀看"
+    },
+    {
+      "name": "filter_favorites",
+      "value": "收藏"
+    },
+    {
+      "name": "filter_playlists",
+      "value": "播放清單"
+    },
+    {
+      "name": "filter_collections",
+      "value": "合集"
+    },
+    {
+      "name": "continue_watching",
+      "value": "繼續觀看"
+    },
+    {
+      "name": "recent_played",
+      "value": "最近播放"
+    },
+    {
+      "name": "favorites",
+      "value": "收藏"
+    },
+    {
+      "name": "playlists",
+      "value": "播放清單"
+    },
+    {
+      "name": "playlist_count",
+      "value": "%d 項"
+    },
+    {
+      "name": "playlist_new",
+      "value": "建立播放清單"
+    },
+    {
+      "name": "playlist_name_hint",
+      "value": "播放清單名稱"
+    },
+    {
+      "name": "playlist_empty_title",
+      "value": "尚無播放清單"
+    },
+    {
+      "name": "playlist_empty_body",
+      "value": "建立播放清單，在清單中排列媒體庫的項目。"
+    },
+    {
+      "name": "playlist_detail_empty",
+      "value": "播放清單目前沒有項目。在媒體庫長按並選取項目，即可加入清單。"
+    },
+    {
+      "name": "playlist_delete_confirm_title",
+      "value": "刪除播放清單？"
+    },
+    {
+      "name": "playlist_delete_confirm_body",
+      "value": "只會刪除播放清單。媒體檔案會保留。"
+    },
+    {
+      "name": "playlist_remove",
+      "value": "從播放清單移除"
+    },
+    {
+      "name": "playlist_remove_confirm_body",
+      "value": "要從這份播放清單移除此項目嗎？"
+    },
+    {
+      "name": "collections",
+      "value": "合集"
+    },
+    {
+      "name": "collection_new",
+      "value": "建立合集"
+    },
+    {
+      "name": "collection_rename",
+      "value": "重新命名合集"
+    },
+    {
+      "name": "collection_name_hint",
+      "value": "合集名稱"
+    },
+    {
+      "name": "collection_empty_title",
+      "value": "尚無合集"
+    },
+    {
+      "name": "collection_empty_body",
+      "value": "將項目加入合集。同一項目可以放在多個合集。"
+    },
+    {
+      "name": "collection_detail_empty",
+      "value": "合集目前沒有項目。在媒體庫長按並選取項目，即可加入合集。"
+    },
+    {
+      "name": "collection_hidden",
+      "value": "內容已隱藏"
+    },
+    {
+      "name": "collection_hidden_body",
+      "value": "合集中的項目已被設為私密。"
+    },
+    {
+      "name": "collection_delete_confirm_title",
+      "value": "刪除合集？"
+    },
+    {
+      "name": "collection_delete_confirm_body",
+      "value": "只會刪除這個合集。媒體檔案、播放清單及其他合集會保留。"
+    },
+    {
+      "name": "collection_remove",
+      "value": "從合集移除"
+    },
+    {
+      "name": "collection_remove_confirm_body",
+      "value": "要從這個合集移除此項目嗎？"
+    },
+    {
+      "name": "add_to_collection_title",
+      "value": "加入合集"
+    },
+    {
+      "name": "add_to_collection_empty",
+      "value": "尚無合集。請先建立一個。"
+    },
+    {
+      "name": "add_to_collection_confirm",
+      "value": "加入"
+    },
+    {
+      "name": "selection_add_collection",
+      "value": "加入合集"
+    },
+    {
+      "name": "collection_created",
+      "value": "已建立合集"
+    },
+    {
+      "name": "collection_name_empty",
+      "value": "請輸入合集名稱"
+    },
+    {
+      "name": "collection_name_duplicate",
+      "value": "已有同名合集"
+    },
+    {
+      "name": "collection_limit",
+      "value": "合集數量已達上限"
+    },
+    {
+      "name": "collection_rename_failed",
+      "value": "找不到合集，或無法重新命名。"
+    },
+    {
+      "name": "collection_save_failed",
+      "value": "無法儲存合集。請再試一次。"
+    },
+    {
+      "name": "collection_action_failed",
+      "value": "找不到合集"
+    },
+    {
+      "name": "collection_busy",
+      "value": "正在還原備份。請稍後再試。"
+    },
+    {
+      "name": "collection_move_up",
+      "value": "上移"
+    },
+    {
+      "name": "collection_move_down",
+      "value": "下移"
+    },
+    {
+      "name": "add_to_playlist_title",
+      "value": "加入播放清單"
+    },
+    {
+      "name": "add_to_playlist_empty",
+      "value": "尚無播放清單。請先建立一份。"
+    },
+    {
+      "name": "add_to_playlist_confirm",
+      "value": "加入"
+    },
+    {
+      "name": "selected_count",
+      "value": "已選取 %d 項"
+    },
+    {
+      "name": "selection_delete_confirm_title",
+      "value": "刪除所選項目？"
+    },
+    {
+      "name": "selection_delete_confirm_body",
+      "value": "所選項目、沙箱內的副本及縮圖將一併刪除。原始檔案會保留。"
+    },
+    {
+      "name": "selection_favorite",
+      "value": "收藏"
+    },
+    {
+      "name": "selection_unfavorite",
+      "value": "取消收藏"
+    },
+    {
+      "name": "selection_add_playlist",
+      "value": "加入播放清單"
+    },
+    {
+      "name": "selection_cancel",
+      "value": "退出"
+    },
+    {
+      "name": "nfo_import",
+      "value": "匯入 NFO"
+    },
+    {
+      "name": "cover_pick",
+      "value": "選擇封面"
+    },
+    {
+      "name": "cover_source_title",
+      "value": "選擇封面來源"
+    },
+    {
+      "name": "cover_source_photos",
+      "value": "從圖庫選擇"
+    },
+    {
+      "name": "cover_source_files",
+      "value": "從檔案選擇"
+    },
+    {
+      "name": "nfo_import_ok",
+      "value": "已匯入 NFO：%s"
+    },
+    {
+      "name": "cover_import_ok",
+      "value": "已設定封面"
+    },
+    {
+      "name": "nfo_single_only",
+      "value": "請選取一個項目"
+    },
+    {
+      "name": "nfo_error_size",
+      "value": "NFO 檔案大於 2 MB，已略過。"
+    },
+    {
+      "name": "nfo_error_unsafe",
+      "value": "NFO 含有 DTD、實體或 XInclude，無法匯入。"
+    },
+    {
+      "name": "nfo_error_encoding",
+      "value": "無法讀取這種編碼的 NFO。請轉為 UTF-8 後再試。"
+    },
+    {
+      "name": "nfo_error_parse",
+      "value": "無法解析 NFO 檔案。項目維持原有資料。"
+    },
+    {
+      "name": "nfo_error_empty",
+      "value": "NFO 中沒有可用的標題、年份、簡介或評分。"
+    },
+    {
+      "name": "nfo_error_read",
+      "value": "無法讀取 NFO"
+    },
+    {
+      "name": "nfo_error_permission",
+      "value": "沒有讀取所選檔案的權限"
+    },
+    {
+      "name": "nfo_error_picker",
+      "value": "無法開啟檔案選取器"
+    },
+    {
+      "name": "nfo_error_missing",
+      "value": "項目已不存在"
+    },
+    {
+      "name": "cover_error_read",
+      "value": "無法讀取所選圖片"
+    },
+    {
+      "name": "cover_error_size",
+      "value": "圖片大於 20 MB，已略過。"
+    },
+    {
+      "name": "cover_error_dimensions",
+      "value": "請選擇像素尺寸較小的圖片。"
+    },
+    {
+      "name": "cover_error_save",
+      "value": "無法儲存圖片，將保留原封面。"
+    },
+    {
+      "name": "cover_error_permission",
+      "value": "沒有讀取所選圖片的權限"
+    },
+    {
+      "name": "cover_error_picker",
+      "value": "無法開啟圖片選取器"
+    },
+    {
+      "name": "type_video",
+      "value": "影片"
+    },
+    {
+      "name": "type_audio",
+      "value": "音訊"
+    },
+    {
+      "name": "type_subtitle",
+      "value": "字幕"
+    },
+    {
+      "name": "type_other",
+      "value": "檔案"
+    },
+    {
+      "name": "missing_file",
+      "value": "檔案遺失"
+    },
+    {
+      "name": "subtitle_not_playable",
+      "value": "請在播放影片時使用字幕檔。"
+    },
+    {
+      "name": "favorite_add",
+      "value": "收藏"
+    },
+    {
+      "name": "favorite_remove",
+      "value": "取消收藏"
+    },
+    {
+      "name": "resume_position",
+      "value": "上次播放到 %s"
+    },
+    {
+      "name": "completed_label",
+      "value": "已看完"
+    },
+    {
+      "name": "unknown_duration",
+      "value": "未知長度"
+    },
+    {
+      "name": "files_title",
+      "value": "檔案"
+    },
+    {
+      "name": "files_subtitle",
+      "value": "透過系統選取器匯入檔案並複製到應用程式沙箱。"
+    },
+    {
+      "name": "import_documents",
+      "value": "匯入檔案"
+    },
+    {
+      "name": "import_documents_desc",
+      "value": "選擇一或多個影片、音訊或字幕檔案"
+    },
+    {
+      "name": "import_folder",
+      "value": "匯入資料夾"
+    },
+    {
+      "name": "import_folder_desc",
+      "value": "掃描所選資料夾並複製其中的媒體，僅匯入媒體檔案。"
+    },
+    {
+      "name": "import_photos",
+      "value": "從相簿匯入影片"
+    },
+    {
+      "name": "import_photos_desc",
+      "value": "透過系統相簿選取器匯入，無需相簿讀取權限。"
+    },
+    {
+      "name": "import_audio",
+      "value": "匯入音訊"
+    },
+    {
+      "name": "import_audio_desc",
+      "value": "透過系統音訊選取器匯入並複製到沙箱。"
+    },
+    {
+      "name": "import_sample",
+      "value": "匯入範例媒體"
+    },
+    {
+      "name": "import_sample_desc",
+      "value": "使用 rawfile 內建範例測試匯入、中繼資料和播放。"
+    },
+    {
+      "name": "import_sample_video",
+      "value": "內建範例影片"
+    },
+    {
+      "name": "import_sample_video_desc",
+      "value": "75 秒內建影片，用來測試沙箱複製、中繼資料和播放。"
+    },
+    {
+      "name": "import_sample_audio",
+      "value": "內建範例音訊"
+    },
+    {
+      "name": "import_sample_audio_desc",
+      "value": "90 秒內建音訊，用來測試匯入、收藏、播放清單和續播。"
+    },
+    {
+      "name": "import_note",
+      "value": "匯入後會播放應用程式沙箱中的副本。原始檔案會保留。取消或匯入失敗時會清除未完成的 .part 暫存檔。範例可直接匯入。"
+    },
+    {
+      "name": "import_active",
+      "value": "正在匯入"
+    },
+    {
+      "name": "import_cancel",
+      "value": "取消匯入"
+    },
+    {
+      "name": "import_current",
+      "value": "正在匯入：%s"
+    },
+    {
+      "name": "import_summary",
+      "value": "完成 %d · 失敗 %d · 略過 %d"
+    },
+    {
+      "name": "import_job_done",
+      "value": "完成"
+    },
+    {
+      "name": "import_job_failed",
+      "value": "失敗"
+    },
+    {
+      "name": "import_job_skipped",
+      "value": "略過"
+    },
+    {
+      "name": "import_job_cancelled",
+      "value": "已取消"
+    },
+    {
+      "name": "import_job_queued",
+      "value": "等待中"
+    },
+    {
+      "name": "import_job_copying",
+      "value": "複製中"
+    },
+    {
+      "name": "import_detail_permission",
+      "value": "沒有讀取權限。請重新選取，或改用「匯入檔案」。"
+    },
+    {
+      "name": "import_detail_picker",
+      "value": "無法使用系統選取器，或選取已取消。"
+    },
+    {
+      "name": "import_detail_photo",
+      "value": "無法從相簿複製這個 URI 的檔案。請改用「匯入檔案」。"
+    },
+    {
+      "name": "import_detail_folder",
+      "value": "系統限制或授權已失效，無法讀取這個資料夾。"
+    },
+    {
+      "name": "import_detail_folder_empty",
+      "value": "所選資料夾中沒有可匯入的媒體"
+    },
+    {
+      "name": "import_detail_unsupported",
+      "value": "無法匯入此檔案類型"
+    },
+    {
+      "name": "import_detail_duplicate",
+      "value": "此檔案已在媒體庫中，已略過。"
+    },
+    {
+      "name": "import_detail_space",
+      "value": "儲存空間不足"
+    },
+    {
+      "name": "import_detail_copy",
+      "value": "複製失敗，已清除暫存檔。"
+    },
+    {
+      "name": "import_detail_cancelled",
+      "value": "已取消"
+    },
+    {
+      "name": "import_detail_folder_skipped",
+      "value": "已略過目錄項目"
+    },
+    {
+      "name": "files_recent",
+      "value": "最近匯入"
+    },
+    {
+      "name": "files_empty_title",
+      "value": "尚未匯入檔案"
+    },
+    {
+      "name": "files_empty_body",
+      "value": "使用上方選項匯入媒體，或匯入內建範例。"
+    },
+    {
+      "name": "files_go_library",
+      "value": "開啟媒體庫"
+    },
+    {
+      "name": "import_close",
+      "value": "收起"
+    },
+    {
+      "name": "network_title",
+      "value": "網路來源"
+    },
+    {
+      "name": "network_subtitle",
+      "value": "瀏覽並播放 WebDAV 與 DLNA 媒體。這項實驗功能已在模擬器驗證。"
+    },
+    {
+      "name": "network_webdav",
+      "value": "WebDAV"
+    },
+    {
+      "name": "network_smb",
+      "value": "SMB"
+    },
+    {
+      "name": "network_dlna",
+      "value": "DLNA"
+    },
+    {
+      "name": "network_note",
+      "value": "開啟「網路來源」後，才能傳送 WebDAV 和 DLNA 請求。SMB、FTP 及投放仍在開發中。"
+    },
+    {
+      "name": "settings_title",
+      "value": "設定"
+    },
+    {
+      "name": "settings_subtitle",
+      "value": "外觀、播放預設值與快取"
+    },
+    {
+      "name": "group_general",
+      "value": "通用"
+    },
+    {
+      "name": "group_appearance",
+      "value": "外觀"
+    },
+    {
+      "name": "playback_haptics",
+      "value": "播放觸覺回饋"
+    },
+    {
+      "name": "playback_haptics_desc",
+      "value": "在支援的裝置上操作播放器時，會輕微震動。"
+    },
+    {
+      "name": "playback_haptics_permission_denied",
+      "value": "裝置未授予震動權限，播放觸覺回饋已關閉。"
+    },
+    {
+      "name": "playback_completion_behavior",
+      "value": "播放結束時"
+    },
+    {
+      "name": "playback_completion_behavior_desc",
+      "value": "選擇「詢問」時，會在 5 秒後播放下一項。倒數時可以取消。"
+    },
+    {
+      "name": "playback_completion_stop",
+      "value": "停在結束畫面"
+    },
+    {
+      "name": "playback_completion_ask",
+      "value": "詢問"
+    },
+    {
+      "name": "playback_completion_next",
+      "value": "順序播放"
+    },
+    {
+      "name": "playback_completion_repeat_item",
+      "value": "重複播放目前項目"
+    },
+    {
+      "name": "playback_completion_repeat_playlist",
+      "value": "重複播放清單"
+    },
+    {
+      "name": "player_completion_countdown",
+      "value": "%1$d 秒後播放下一項"
+    },
+    {
+      "name": "player_completion_cancel",
+      "value": "取消連播"
+    },
+    {
+      "name": "player_completion_cancelled",
+      "value": "已取消連播"
+    },
+    {
+      "name": "playback_completion_exit",
+      "value": "離開播放器"
+    },
+    {
+      "name": "playback_completion_file",
+      "value": "此檔案播放結束後"
+    },
+    {
+      "name": "playback_completion_playlist",
+      "value": "播放清單項目結束後"
+    },
+    {
+      "name": "playback_completion_file_inherit",
+      "value": "依播放清單或全域設定"
+    },
+    {
+      "name": "playback_completion_playlist_inherit",
+      "value": "依全域設定"
+    },
+    {
+      "name": "player_completion_exit_failed",
+      "value": "無法離開播放器。"
+    },
+    {
+      "name": "player_completion_repeat_failed",
+      "value": "無法從頭重播。"
+    },
+    {
+      "name": "playback_sounds",
+      "value": "播放操作提示音"
+    },
+    {
+      "name": "playback_sounds_desc",
+      "value": "播放、暫停、鎖定或解鎖播放器時，會發出提示音。"
+    },
+    {
+      "name": "group_playback",
+      "value": "播放"
+    },
+    {
+      "name": "group_storage",
+      "value": "儲存與資料"
+    },
+    {
+      "name": "group_about",
+      "value": "關於"
+    },
+    {
+      "name": "theme_mode",
+      "value": "主題"
+    },
+    {
+      "name": "theme_system",
+      "value": "跟隨系統"
+    },
+    {
+      "name": "theme_light",
+      "value": "淺色"
+    },
+    {
+      "name": "theme_dark",
+      "value": "深色"
+    },
+    {
+      "name": "language_label",
+      "value": "語言"
+    },
+    {
+      "name": "language_system",
+      "value": "跟隨系統"
+    },
+    {
+      "name": "language_zh",
+      "value": "简体中文"
+    },
+    {
+      "name": "language_zh_hant",
+      "value": "繁體中文"
+    },
+    {
+      "name": "language_en",
+      "value": "English"
+    },
+    {
+      "name": "language_note",
+      "value": "選擇「跟隨系統」後，請重新開啟應用程式以使用系統語言。"
+    },
+    {
+      "name": "default_speed",
+      "value": "預設播放速度"
+    },
+    {
+      "name": "speed_value",
+      "value": "%sx"
+    },
+    {
+      "name": "auto_resume",
+      "value": "自動續播"
+    },
+    {
+      "name": "auto_resume_desc",
+      "value": "從上次位置繼續播放未看完的媒體"
+    },
+    {
+      "name": "continue_watching_setting",
+      "value": "顯示「繼續觀看」"
+    },
+    {
+      "name": "continue_watching_desc",
+      "value": "在媒體庫顯示已觀看至少 30 秒的項目"
+    },
+    {
+      "name": "performance_title",
+      "value": "媒體庫效能"
+    },
+    {
+      "name": "performance_high",
+      "value": "依一般設定預先載入縮圖"
+    },
+    {
+      "name": "performance_medium",
+      "value": "減少海報動畫和縮圖預先載入"
+    },
+    {
+      "name": "performance_low",
+      "value": "關閉海報動畫和背景縮圖預先載入"
+    },
+    {
+      "name": "performance_overheated",
+      "value": "裝置溫度過高，降溫後可恢復"
+    },
+    {
+      "name": "performance_limited",
+      "value": "裝置效能受限，本次自動調整已達上限"
+    },
+    {
+      "name": "performance_restored",
+      "value": "已恢復縮圖預先載入，30 分鐘後繼續自動調整"
+    },
+    {
+      "name": "performance_optimized",
+      "value": "已減少背景縮圖預先載入，可在設定中恢復"
+    },
+    {
+      "name": "performance_restore",
+      "value": "恢復 30 分鐘"
+    },
+    {
+      "name": "performance_resume_auto",
+      "value": "恢復自動調整"
+    },
+    {
+      "name": "reduce_motion",
+      "value": "減少動畫效果"
+    },
+    {
+      "name": "reduce_motion_desc",
+      "value": "關閉清單與卡片淡入等動畫效果"
+    },
+    {
+      "name": "subtitle_settings",
+      "value": "字幕"
+    },
+    {
+      "name": "subtitle_status_player",
+      "value": "在播放器內調整"
+    },
+    {
+      "name": "subtitle_placeholder_desc",
+      "value": "播放器支援 SRT、VTT、基本 ASS、雙字幕、樣式及編碼選擇。PGS 和 VobSub 點陣圖字幕仍在開發中。"
+    },
+    {
+      "name": "clear_history",
+      "value": "清除播放記錄"
+    },
+    {
+      "name": "clear_history_desc",
+      "value": "清除續播位置和最近播放時間。媒體檔案和收藏會保留。"
+    },
+    {
+      "name": "clear_history_confirm_title",
+      "value": "清除播放記錄？"
+    },
+    {
+      "name": "clear_history_confirm_body",
+      "value": "將清除所有項目的續播位置和最近播放時間。"
+    },
+    {
+      "name": "clear_history_done",
+      "value": "已清除播放記錄"
+    },
+    {
+      "name": "clear_thumbnails",
+      "value": "清除縮圖快取"
+    },
+    {
+      "name": "clear_thumbnails_desc",
+      "value": "刪除自動產生的縮圖。媒體檔案會保留。"
+    },
+    {
+      "name": "clear_thumbnails_confirm_title",
+      "value": "清除縮圖快取？"
+    },
+    {
+      "name": "clear_thumbnails_confirm_body",
+      "value": "需要時會重新產生縮圖。"
+    },
+    {
+      "name": "clear_thumbnails_done",
+      "value": "已清除縮圖快取"
+    },
+    {
+      "name": "library_stats",
+      "value": "媒體 %d · 收藏 %d · 播放清單 %d"
+    },
+    {
+      "name": "about_version",
+      "value": "版本"
+    },
+    {
+      "name": "about_version_value",
+      "value": "%s"
+    },
+    {
+      "name": "about_licenses",
+      "value": "開放原始碼授權"
+    },
+    {
+      "name": "about_licenses_title",
+      "value": "開放原始碼元件摘要"
+    },
+    {
+      "name": "about_licenses_body",
+      "value": "FFmpeg 9.0.2（LGPL-2.1-or-later，動態連結）\nlibsmb2 7.0.0（LGPL-2.1-or-later，隨原始碼提供）\nlibcurl 8.23.0（curl license）\nOpenSSL 3.5.9（Apache-2.0）\nzlib 1.3.1（zlib License）\n\n摘要來自 docs/native/SBOM-draft.md。此版本的 G-E2/G-E3/G-E4 檢查和 CVE 掃描仍待完成，這份摘要並非符合規範的聲明。完整授權條款隨原始碼提供。"
+    },
+    {
+      "name": "about_permissions",
+      "value": "權限說明"
+    },
+    {
+      "name": "about_permissions_body",
+      "value": "僅讀取你在系統選取器選取的檔案，並將檔案複製到應用程式沙箱。此應用程式無需 READ_IMAGEVIDEO、READ_AUDIO 等受限媒體權限，或存取所有檔案的權限。"
+    },
+    {
+      "name": "about_note",
+      "value": "已提供媒體庫、檔案匯入、字幕、背景播放和系統媒體控制。WebDAV 和 DLNA 為實驗功能，仍待 D/C 驗收。SMB、FTP 及投放仍在開發中。"
+    },
+    {
+      "name": "about_build",
+      "value": "本頁供內部測試，上架審核另行確認。"
+    },
+    {
+      "name": "toast_playback_failed",
+      "value": "無法播放此項目"
+    },
+    {
+      "name": "toast_file_missing",
+      "value": "檔案遺失，無法播放"
+    },
+    {
+      "name": "toast_playlist_created",
+      "value": "播放清單已建立"
+    },
+    {
+      "name": "toast_added_count",
+      "value": "已加入 %d 項"
+    },
+    {
+      "name": "toast_no_playlist",
+      "value": "請先建立播放清單"
+    },
+    {
+      "name": "toast_language_restart",
+      "value": "重新開啟應用程式後，將使用系統語言。"
+    },
+    {
+      "name": "toast_language_change_failed",
+      "value": "無法儲存語言設定。請再試一次。"
+    },
+    {
+      "name": "toast_theme_failed",
+      "value": "主題切換失敗"
+    },
+    {
+      "name": "toast_import_started",
+      "value": "已開始匯入"
+    },
+    {
+      "name": "toast_selected_none",
+      "value": "請先選取項目"
+    },
+    {
+      "name": "error_unknown",
+      "value": "操作失敗（%d）"
+    },
+    {
+      "name": "a11y_import",
+      "value": "匯入媒體"
+    },
+    {
+      "name": "a11y_search",
+      "value": "搜尋媒體"
+    },
+    {
+      "name": "a11y_favorite",
+      "value": "收藏"
+    },
+    {
+      "name": "a11y_grid_toggle",
+      "value": "切換清單或網格檢視"
+    },
+    {
+      "name": "a11y_view_toggle_list",
+      "value": "目前為清單檢視。點一下即可切換到網格。"
+    },
+    {
+      "name": "a11y_view_toggle_grid",
+      "value": "目前為網格檢視。點一下即可切換到海報牆。"
+    },
+    {
+      "name": "a11y_view_toggle_poster",
+      "value": "目前為海報牆檢視。點一下即可切換到清單。"
+    },
+    {
+      "name": "a11y_more",
+      "value": "更多操作"
+    },
+    {
+      "name": "a11y_play_item",
+      "value": "播放媒體"
+    },
+    {
+      "name": "empty_recent_title",
+      "value": "尚無播放記錄"
+    },
+    {
+      "name": "empty_recent_body",
+      "value": "這裡會顯示播放過的媒體。"
+    },
+    {
+      "name": "empty_continue_title",
+      "value": "沒有待續播的內容"
+    },
+    {
+      "name": "empty_continue_body",
+      "value": "這裡會顯示已觀看至少 30 秒且尚未看完的項目。"
+    },
+    {
+      "name": "empty_favorites_title",
+      "value": "尚無收藏"
+    },
+    {
+      "name": "empty_favorites_body",
+      "value": "點一下項目上的星號即可加入收藏。"
+    },
+    {
+      "name": "default_speed_desc",
+      "value": "開始播放時套用"
+    },
+    {
+      "name": "shell_badge_f4_library",
+      "value": "F4-library"
+    },
+    {
+      "name": "shell_library_subtitle",
+      "value": "將於後續開發加入本機媒體和播放記錄"
+    },
+    {
+      "name": "shell_files_subtitle",
+      "value": "將於後續開發加入檔案選取和匯入"
+    },
+    {
+      "name": "settings_scope_note",
+      "value": "已提供媒體庫、檔案匯入、字幕和背景播放。WebDAV 和 DLNA 網路來源為實驗功能，仍待 D/C 驗收。SMB、FTP 及投放仍在開發中。"
+    },
+    {
+      "name": "clear_cache",
+      "value": "清除歷史快取"
+    },
+    {
+      "name": "clear_cache_desc",
+      "value": "清除快取資料夾、播放記錄和續播位置。媒體檔案、收藏和播放清單會保留。"
+    },
+    {
+      "name": "clear_cache_confirm_title",
+      "value": "清除歷史快取？"
+    },
+    {
+      "name": "clear_cache_confirm_body",
+      "value": "將刪除應用程式快取，並清除播放記錄和續播位置。此操作無法復原。媒體檔案、收藏和播放清單會保留。"
+    },
+    {
+      "name": "clear_cache_done",
+      "value": "已清除歷史快取"
+    },
+    {
+      "name": "clear_cache_empty",
+      "value": "沒有可清理的快取"
+    },
+    {
+      "name": "clear_cache_size",
+      "value": "已清理 %s"
+    },
+    {
+      "name": "clear_cache_failed",
+      "value": "無法清除快取"
+    },
+    {
+      "name": "clear_cache_running",
+      "value": "正在清理…"
+    },
+    {
+      "name": "about_licenses_gate",
+      "value": "摘要來自 docs/native/SBOM-draft.md。G-E2/G-E3/G-E4 檢查和 CVE 掃描仍待完成，這份摘要並非符合規範的聲明。libsmb2 及完整授權條款隨原始碼提供。"
+    },
+    {
+      "name": "a11y_close_licenses",
+      "value": "關閉開放原始碼授權"
+    },
+    {
+      "name": "group_display_test",
+      "value": "顯示（測試）"
+    },
+    {
+      "name": "orientation_test",
+      "value": "主介面顯示方向"
+    },
+    {
+      "name": "orientation_test_desc",
+      "value": "驗證主介面的橫向和直向配置。播放器會維持原有方向。"
+    },
+    {
+      "name": "orientation_landscape",
+      "value": "橫向"
+    },
+    {
+      "name": "orientation_portrait",
+      "value": "直向"
+    },
+    {
+      "name": "orientation_landscape_done",
+      "value": "已切換為橫向"
+    },
+    {
+      "name": "orientation_portrait_done",
+      "value": "已切換為直向"
+    },
+    {
+      "name": "orientation_failed",
+      "value": "無法切換顯示方向"
+    },
+    {
+      "name": "background_task_reason",
+      "value": "正在背景播放音訊"
+    },
+    {
+      "name": "network_experimental_title",
+      "value": "實驗功能 · 僅完成模擬器驗證"
+    },
+    {
+      "name": "network_experimental_body",
+      "value": "WebDAV 和 DLNA 的瀏覽與播放已在模擬器驗證。實機、區域網路探索、伺服器驗證和效能仍待驗收。"
+    },
+    {
+      "name": "network_flag_label",
+      "value": "啟用網路來源（實驗）"
+    },
+    {
+      "name": "network_flag_body",
+      "value": "預設開啟。關閉後會停止傳送網路請求，並保留已儲存的伺服器資料。"
+    },
+    {
+      "name": "network_flag_off_title",
+      "value": "網路來源已關閉"
+    },
+    {
+      "name": "network_flag_off_body",
+      "value": "開啟上方的開關後，即可新增 WebDAV 伺服器或搜尋 DLNA 裝置。"
+    },
+    {
+      "name": "network_flv_play",
+      "value": "播放 FLV 直播"
+    },
+    {
+      "name": "network_flv_url_hint",
+      "value": "HTTPS 直播網址"
+    },
+    {
+      "name": "network_flv_url_invalid",
+      "value": "請輸入有效的 HTTPS 直播網址。"
+    },
+    {
+      "name": "network_webdav_section",
+      "value": "WebDAV 伺服器"
+    },
+    {
+      "name": "network_webdav_add",
+      "value": "新增伺服器"
+    },
+    {
+      "name": "network_webdav_empty",
+      "value": "尚未新增 WebDAV 伺服器。"
+    },
+    {
+      "name": "network_webdav_empty_body",
+      "value": "支援 HTTP 或 HTTPS 的 WebDAV 網址及 Basic 驗證。瀏覽功能需要 API 23 以上版本。"
+    },
+    {
+      "name": "network_webdav_anonymous",
+      "value": "匿名"
+    },
+    {
+      "name": "network_webdav_browse",
+      "value": "瀏覽"
+    },
+    {
+      "name": "network_webdav_delete",
+      "value": "刪除"
+    },
+    {
+      "name": "network_webdav_delete_title",
+      "value": "刪除 WebDAV 伺服器"
+    },
+    {
+      "name": "network_webdav_delete_body",
+      "value": "將刪除伺服器設定和已儲存的登入資料。遠端檔案會保留。"
+    },
+    {
+      "name": "network_webdav_forget_action",
+      "value": "清除密碼"
+    },
+    {
+      "name": "network_webdav_forget_body",
+      "value": "清除這台 WebDAV 伺服器已儲存的密碼和本次工作階段的密碼。伺服器設定會保留。"
+    },
+    {
+      "name": "network_webdav_forget_done",
+      "value": "密碼已清除"
+    },
+    {
+      "name": "network_webdav_forget_failed",
+      "value": "未能確認清除密碼。請重試。"
+    },
+    {
+      "name": "network_webdav_forget_status_failed",
+      "value": "密碼已清除，未能儲存狀態。請重試。"
+    },
+    {
+      "name": "network_webdav_forget_unavailable",
+      "value": "這台伺服器已不在設定清單中"
+    },
+    {
+      "name": "network_webdav_add_title",
+      "value": "新增 WebDAV 伺服器"
+    },
+    {
+      "name": "network_field_name",
+      "value": "名稱（選填）"
+    },
+    {
+      "name": "network_field_url",
+      "value": "WebDAV 網址"
+    },
+    {
+      "name": "network_field_user",
+      "value": "使用者名稱（選填）"
+    },
+    {
+      "name": "network_field_password",
+      "value": "密碼（選填）"
+    },
+    {
+      "name": "network_name_hint",
+      "value": "例如家用 NAS"
+    },
+    {
+      "name": "network_url_hint",
+      "value": "https://host/dav/"
+    },
+    {
+      "name": "network_user_hint",
+      "value": "留空表示匿名"
+    },
+    {
+      "name": "network_password_hint",
+      "value": "只用於 Basic 驗證"
+    },
+    {
+      "name": "network_save",
+      "value": "儲存"
+    },
+    {
+      "name": "network_dlna_section",
+      "value": "DLNA / UPnP 裝置"
+    },
+    {
+      "name": "network_dlna_scan",
+      "value": "掃描裝置"
+    },
+    {
+      "name": "network_dlna_manual",
+      "value": "手動輸入 IP"
+    },
+    {
+      "name": "network_dlna_empty",
+      "value": "找不到 DLNA MediaServer。"
+    },
+    {
+      "name": "network_dlna_empty_body",
+      "value": "選擇「掃描裝置」會傳送 SSDP M-SEARCH。模擬器可能封鎖多點傳送，可改用「手動輸入 IP」。"
+    },
+    {
+      "name": "network_dlna_scanning",
+      "value": "正在執行 SSDP 探索並讀取裝置描述…"
+    },
+    {
+      "name": "network_dlna_device_count",
+      "value": "台裝置"
+    },
+    {
+      "name": "network_dlna_connect",
+      "value": "連線"
+    },
+    {
+      "name": "network_dlna_connect_title",
+      "value": "連線 DLNA 裝置"
+    },
+    {
+      "name": "network_dlna_connect_body",
+      "value": "會讀取裝置描述並瀏覽 ContentDirectory。DLNA 只能在目前的區域網路使用，無須驗證。"
+    },
+    {
+      "name": "network_dlna_manual_title",
+      "value": "手動新增 DLNA 裝置"
+    },
+    {
+      "name": "network_dlna_manual_body",
+      "value": "輸入裝置描述的 URL，或輸入 IP[:連接埠]。輸入 IP 時會先嘗試用 SSDP 單點傳送搜尋裝置。"
+    },
+    {
+      "name": "network_dlna_manual_hint",
+      "value": "http://10.0.2.2:8090/desc.xml 或 10.0.2.2"
+    },
+    {
+      "name": "network_dlna_manual_add",
+      "value": "新增"
+    },
+    {
+      "name": "network_dlna_manual_failed",
+      "value": "無法手動新增裝置"
+    },
+    {
+      "name": "network_browse_back",
+      "value": "返回"
+    },
+    {
+      "name": "network_browse_refresh",
+      "value": "重新整理"
+    },
+    {
+      "name": "network_browse_loading",
+      "value": "正在載入目錄…"
+    },
+    {
+      "name": "network_browse_empty",
+      "value": "此目錄為空"
+    },
+    {
+      "name": "network_browse_empty_body",
+      "value": "沒有可顯示的目錄或媒體檔案。"
+    },
+    {
+      "name": "network_browse_more",
+      "value": "載入更多"
+    },
+    {
+      "name": "network_browse_root",
+      "value": "根目錄"
+    },
+    {
+      "name": "network_browse_path",
+      "value": "路徑"
+    },
+    {
+      "name": "network_error_title",
+      "value": "載入失敗"
+    },
+    {
+      "name": "network_retry",
+      "value": "重試"
+    },
+    {
+      "name": "network_error_api",
+      "value": "需 HarmonyOS 6.1+（API23）"
+    },
+    {
+      "name": "network_error_auth",
+      "value": "驗證失敗"
+    },
+    {
+      "name": "network_error_forbidden",
+      "value": "沒有權限"
+    },
+    {
+      "name": "network_error_notfound",
+      "value": "路徑不存在"
+    },
+    {
+      "name": "network_error_network",
+      "value": "網路錯誤"
+    },
+    {
+      "name": "network_error_timeout",
+      "value": "連線逾時"
+    },
+    {
+      "name": "network_error_webdav",
+      "value": "無法辨識此 WebDAV 伺服器"
+    },
+    {
+      "name": "network_error_xml",
+      "value": "無法接受或解析 XML 回應"
+    },
+    {
+      "name": "network_error_parse",
+      "value": "回應格式無效"
+    },
+    {
+      "name": "network_error_soap",
+      "value": "DLNA 伺服器拒絕請求"
+    },
+    {
+      "name": "network_error_unsupported",
+      "value": "不支援的操作"
+    },
+    {
+      "name": "network_error_proxy",
+      "value": "本機播放代理失敗"
+    },
+    {
+      "name": "network_error_credential",
+      "value": "無法讀取登入資料"
+    },
+    {
+      "name": "network_error_unknown",
+      "value": "未知錯誤"
+    },
+    {
+      "name": "network_play_unsupported",
+      "value": "不支援該檔案格式"
+    },
+    {
+      "name": "network_range_warning",
+      "value": "伺服器未回報支援 Range，精準跳轉可能會失敗。"
+    },
+    {
+      "name": "network_opening",
+      "value": "正在開啟播放頁…"
+    },
+    {
+      "name": "network_credential_memory",
+      "value": "此裝置無法儲存密碼，本次仍可使用。"
+    },
+    {
+      "name": "network_remember_password",
+      "value": "記住密碼"
+    },
+    {
+      "name": "network_credential_session",
+      "value": "此密碼僅供本次使用。"
+    },
+    {
+      "name": "network_password_saved",
+      "value": "已儲存密碼"
+    },
+    {
+      "name": "network_password_save_locked",
+      "value": "請先解鎖裝置，再儲存密碼。"
+    },
+    {
+      "name": "network_password_save_failed",
+      "value": "無法儲存密碼。請再試一次。"
+    },
+    {
+      "name": "network_https_warning",
+      "value": "明文 HTTP 僅供區域網路或測試使用。Basic 驗證本身不會加密密碼。"
+    },
+    {
+      "name": "network_no_smb",
+      "value": "SMB/FTP 與投放目前尚未支援。"
+    },
+    {
+      "name": "network_loading",
+      "value": "載入中…"
+    },
+    {
+      "name": "network_device_unknown",
+      "value": "DLNA 裝置"
+    },
+    {
+      "name": "network_play",
+      "value": "播放"
+    },
+    {
+      "name": "network_folder",
+      "value": "目錄"
+    },
+    {
+      "name": "network_file",
+      "value": "檔案"
+    },
+    {
+      "name": "network_unsupported_tag",
+      "value": "不支援"
+    },
+    {
+      "name": "network_scan_hint",
+      "value": "掃描約需 4 秒，離開此頁即會停止。"
+    },
+    {
+      "name": "network_manual_ip",
+      "value": "手動輸入 IP"
+    },
+    {
+      "name": "network_root",
+      "value": "根目錄"
+    },
+    {
+      "name": "network_back",
+      "value": "返回"
+    },
+    {
+      "name": "network_refresh",
+      "value": "重新整理"
+    },
+    {
+      "name": "network_saved",
+      "value": "已儲存"
+    },
+    {
+      "name": "network_deleted",
+      "value": "已刪除"
+    },
+    {
+      "name": "network_scan_failed",
+      "value": "掃描失敗"
+    },
+    {
+      "name": "network_connect_failed",
+      "value": "連線失敗"
+    },
+    {
+      "name": "network_browse_failed",
+      "value": "目錄載入失敗"
+    },
+    {
+      "name": "network_play_failed",
+      "value": "播放失敗"
+    },
+    {
+      "name": "network_no_devices",
+      "value": "未發現 DLNA 裝置"
+    },
+    {
+      "name": "network_manual_url_example",
+      "value": "範例：http://10.0.2.2:8090/desc.xml"
+    },
+    {
+      "name": "network_manual_scan_hint",
+      "value": "若只輸入 IP，將透過連接埠 1900 進行 SSDP 單點傳送。"
+    },
+    {
+      "name": "network_device_model",
+      "value": "型號"
+    },
+    {
+      "name": "network_webdav_url_label",
+      "value": "網址"
+    },
+    {
+      "name": "network_webdav_user_label",
+      "value": "使用者"
+    },
+    {
+      "name": "network_dlna_location_label",
+      "value": "位置"
+    },
+    {
+      "name": "network_dlna_control_label",
+      "value": "控制"
+    },
+    {
+      "name": "network_close",
+      "value": "關閉"
+    },
+    {
+      "name": "network_enable",
+      "value": "啟用"
+    },
+    {
+      "name": "network_disable",
+      "value": "關閉"
+    },
+    {
+      "name": "network_status_ready",
+      "value": "就緒"
+    },
+    {
+      "name": "network_status_scanning",
+      "value": "掃描中"
+    },
+    {
+      "name": "network_status_loading",
+      "value": "載入中"
+    },
+    {
+      "name": "network_status_error",
+      "value": "錯誤"
+    },
+    {
+      "name": "network_browse_count",
+      "value": "項"
+    },
+    {
+      "name": "network_unknown_size",
+      "value": "大小未知"
+    },
+    {
+      "name": "network_server",
+      "value": "伺服器"
+    },
+    {
+      "name": "network_device",
+      "value": "裝置"
+    },
+    {
+      "name": "network_webdav_requires_api_short",
+      "value": "瀏覽需要 HarmonyOS 6.1 以上版本（API 23）"
+    },
+    {
+      "name": "network_play_requires_http",
+      "value": "只支援透過 HTTP 串流播放的項目"
+    },
+    {
+      "name": "network_manual_invalid",
+      "value": "請輸入有效的裝置描述 URL 或 IP 位址。"
+    },
+    {
+      "name": "network_credential_saved_memory",
+      "value": "登入資料暫存在記憶體"
+    },
+    {
+      "name": "network_error_detail",
+      "value": "詳細資料"
+    },
+    {
+      "name": "network_action_connect",
+      "value": "連線"
+    },
+    {
+      "name": "network_action_cancel",
+      "value": "取消"
+    },
+    {
+      "name": "network_action_delete",
+      "value": "刪除"
+    },
+    {
+      "name": "network_action_add",
+      "value": "新增"
+    },
+    {
+      "name": "network_action_save",
+      "value": "儲存"
+    },
+    {
+      "name": "network_action_browse",
+      "value": "瀏覽"
+    },
+    {
+      "name": "network_action_play",
+      "value": "播放"
+    },
+    {
+      "name": "network_action_scan",
+      "value": "掃描"
+    },
+    {
+      "name": "network_action_manual",
+      "value": "手動"
+    },
+    {
+      "name": "network_action_back",
+      "value": "返回"
+    },
+    {
+      "name": "network_action_refresh",
+      "value": "重新整理"
+    },
+    {
+      "name": "network_action_retry",
+      "value": "重試"
+    },
+    {
+      "name": "network_action_close",
+      "value": "關閉"
+    },
+    {
+      "name": "open_error_invalid",
+      "value": "連結無效，或缺少媒體網址。"
+    },
+    {
+      "name": "open_error_scheme",
+      "value": "不支援的連結通訊協定"
+    },
+    {
+      "name": "open_error_host",
+      "value": "不支援的深層連結主機或路徑"
+    },
+    {
+      "name": "open_error_traversal",
+      "value": "連結中的路徑無效。"
+    },
+    {
+      "name": "open_error_credentials",
+      "value": "連結包含登入資料，無法開啟。"
+    },
+    {
+      "name": "open_error_file_network",
+      "value": "file:// 只支援本機檔案路徑。"
+    },
+    {
+      "name": "open_error_too_large",
+      "value": "連結過長"
+    },
+    {
+      "name": "open_error_type",
+      "value": "不支援該媒體類型"
+    },
+    {
+      "name": "open_error_permission",
+      "value": "沒有讀取該檔案的權限"
+    },
+    {
+      "name": "open_error_copy",
+      "value": "無法匯入該檔案"
+    },
+    {
+      "name": "open_error_private",
+      "value": "這是私密項目，無法從其他應用程式開啟。"
+    },
+    {
+      "name": "privacy_webdav_clear_action",
+      "value": "清除全部 WebDAV 密碼"
+    },
+    {
+      "name": "privacy_webdav_clear_body",
+      "value": "清除這 %s 台 WebDAV 伺服器已儲存的密碼和本次工作階段的密碼。伺服器設定會保留。"
+    },
+    {
+      "name": "privacy_webdav_clear_visible",
+      "value": "清除目前可見的 %s 台 WebDAV 伺服器的密碼。未能讀取其餘伺服器設定。"
+    },
+    {
+      "name": "privacy_webdav_clear_empty",
+      "value": "沒有可處理的 WebDAV 伺服器"
+    },
+    {
+      "name": "privacy_webdav_clear_unavailable",
+      "value": "未能讀取 WebDAV 伺服器設定"
+    },
+    {
+      "name": "privacy_webdav_clear_result",
+      "value": "已完成 %s 台，%s 台需重試，%s 台未處理"
+    },
+    {
+      "name": "privacy_network_title",
+      "value": "網路存取"
+    },
+    {
+      "name": "privacy_network_disclosure",
+      "value": "可離線播放及匯入本機檔案。串流播放與下載會連線至你選擇的伺服器。TMDB 會收到搜尋字詞。Wi-Fi 傳輸會在區域網路提供上傳頁面。診斷記錄預設儲存在此裝置。第三方元件與授權條款請見設定。"
+    },
+    {
+      "name": "privacy_network_allow",
+      "value": "同意並開啟網路存取"
+    },
+    {
+      "name": "privacy_network_local",
+      "value": "僅使用本機功能"
+    },
+    {
+      "name": "privacy_network_on",
+      "value": "網路存取已啟用"
+    },
+    {
+      "name": "privacy_network_off",
+      "value": "網路存取已關閉，可在設定中開啟。"
+    },
+    {
+      "name": "privacy_network_disable",
+      "value": "關閉網路存取"
+    },
+    {
+      "name": "privacy_network_save_failed",
+      "value": "無法儲存網路存取設定。請在設定中再試一次。"
+    },
+    {
+      "name": "privacy_pin_save_failed",
+      "value": "無法儲存 PIN 變更。請再試一次。"
+    },
+    {
+      "name": "privacy_window_enable_failed",
+      "value": "無法啟用視窗隱私保護。請再試一次。"
+    },
+    {
+      "name": "open_confirm_title",
+      "value": "開啟外部媒體？"
+    },
+    {
+      "name": "open_confirm_local",
+      "value": "其他應用程式要求開啟檔案 %s。"
+    },
+    {
+      "name": "open_confirm_network",
+      "value": "其他應用程式要求播放來自 %s 的媒體。"
+    },
+    {
+      "name": "open_confirm_action",
+      "value": "開啟"
+    },
+    {
+      "name": "open_confirm_hls_vod",
+      "value": "播放 HLS 隨選"
+    },
+    {
+      "name": "open_error_route",
+      "value": "無法開啟播放器"
+    },
+    {
+      "name": "privacy_lock_title",
+      "value": "應用程式已鎖定"
+    },
+    {
+      "name": "privacy_locked_placeholder",
+      "value": "解鎖後即可檢視媒體庫和播放內容"
+    },
+    {
+      "name": "privacy_lock_subtitle",
+      "value": "輸入 4 到 6 位數的 PIN 以解鎖"
+    },
+    {
+      "name": "privacy_lock_pin_short",
+      "value": "請輸入 4 到 6 位數的 PIN"
+    },
+    {
+      "name": "privacy_lock_locked",
+      "value": "嘗試次數過多。請等 %d 秒再試。"
+    },
+    {
+      "name": "privacy_lock_wrong",
+      "value": "PIN 不正確，還能再試 %d 次。"
+    },
+    {
+      "name": "privacy_lock_error",
+      "value": "無法驗證 PIN。請稍後再試。"
+    },
+    {
+      "name": "privacy_lock_unlock",
+      "value": "解鎖"
+    },
+    {
+      "name": "action_share",
+      "value": "分享"
+    },
+    {
+      "name": "action_private",
+      "value": "私密"
+    },
+    {
+      "name": "share_partial",
+      "value": "已準備分享 %d 項，略過 %d 項。"
+    },
+    {
+      "name": "share_panel_opened",
+      "value": "已開啟系統分享面板"
+    },
+    {
+      "name": "share_error_private",
+      "value": "無法分享私密項目"
+    },
+    {
+      "name": "share_error_no_file",
+      "value": "找不到可分享的本機檔案"
+    },
+    {
+      "name": "share_error_unsupported",
+      "value": "此類型不支援系統分享"
+    },
+    {
+      "name": "share_error_ipc",
+      "value": "分享的資料過大。請再試一次。"
+    },
+    {
+      "name": "share_error_failed",
+      "value": "分享失敗"
+    },
+    {
+      "name": "library_save_failed",
+      "value": "無法儲存媒體庫的變更。請再試一次。"
+    },
+    {
+      "name": "library_delete_pending",
+      "value": "已從媒體庫移除項目，部分檔案仍待清除。"
+    },
+    {
+      "name": "private_unchanged",
+      "value": "私密狀態維持原設定"
+    },
+    {
+      "name": "private_marked",
+      "value": "已將 %d 項設為私密"
+    },
+    {
+      "name": "private_unmarked",
+      "value": "已取消 %d 項的私密標記"
+    },
+    {
+      "name": "private_unmark",
+      "value": "取消私密"
+    },
+    {
+      "name": "group_privacy",
+      "value": "隱私"
+    },
+    {
+      "name": "privacy_app_lock",
+      "value": "應用程式鎖"
+    },
+    {
+      "name": "privacy_app_lock_desc",
+      "value": "重新開啟應用程式，或在背景超過 30 秒後，需輸入 PIN 解鎖。"
+    },
+    {
+      "name": "privacy_change_pin",
+      "value": "變更 PIN"
+    },
+    {
+      "name": "privacy_private_items",
+      "value": "私密項目"
+    },
+    {
+      "name": "privacy_private_items_desc",
+      "value": "私密項目會從媒體庫、搜尋結果、播放記錄和「繼續觀看」中隱藏。"
+    },
+    {
+      "name": "privacy_lock_status_on",
+      "value": "應用程式鎖已開啟。裝置只會儲存 PIN 的加鹽雜湊值。"
+    },
+    {
+      "name": "privacy_lock_status_off",
+      "value": "應用程式鎖已關閉。開啟後需輸入 PIN 才能使用媒體庫和播放器。"
+    },
+    {
+      "name": "privacy_pin_set_title",
+      "value": "設定應用程式鎖 PIN"
+    },
+    {
+      "name": "privacy_pin_change_title",
+      "value": "變更應用程式鎖的 PIN"
+    },
+    {
+      "name": "privacy_pin_disable_title",
+      "value": "關閉應用程式鎖"
+    },
+    {
+      "name": "privacy_pin_old",
+      "value": "目前 PIN"
+    },
+    {
+      "name": "privacy_pin_new",
+      "value": "新 PIN（4 到 6 位數）"
+    },
+    {
+      "name": "privacy_pin_confirm",
+      "value": "確認新 PIN"
+    },
+    {
+      "name": "privacy_pin_placeholder",
+      "value": "4 到 6 位數"
+    },
+    {
+      "name": "privacy_pin_invalid",
+      "value": "PIN 必須是 4 到 6 位數。"
+    },
+    {
+      "name": "privacy_pin_mismatch",
+      "value": "兩次輸入的 PIN 不一致"
+    },
+    {
+      "name": "privacy_pin_wrong_old",
+      "value": "目前的 PIN 不正確。"
+    },
+    {
+      "name": "privacy_pin_locked",
+      "value": "嘗試次數過多。請稍後再試。"
+    },
+    {
+      "name": "privacy_pin_crypto",
+      "value": "無法儲存或驗證 PIN。請再試一次。"
+    },
+    {
+      "name": "privacy_pin_enter_old",
+      "value": "請輸入目前 PIN"
+    },
+    {
+      "name": "privacy_lock_disabled_toast",
+      "value": "應用程式鎖已關閉"
+    },
+    {
+      "name": "privacy_lock_saved_toast",
+      "value": "應用程式鎖 PIN 已儲存"
+    },
+    {
+      "name": "privacy_lock_disable_action",
+      "value": "關閉"
+    },
+    {
+      "name": "privacy_private_items_manage_desc",
+      "value": "私密標記會儲存在中繼資料中。檔案會留在原處，也不會加密。取消私密標記後，項目會重新顯示在媒體庫。"
+    },
+    {
+      "name": "privacy_private_empty",
+      "value": "尚無私密媒體"
+    },
+    {
+      "name": "network_reenter_password",
+      "value": "重新輸入密碼"
+    },
+    {
+      "name": "network_password_retry_title",
+      "value": "更新 WebDAV 密碼"
+    },
+    {
+      "name": "network_password_retry_body",
+      "value": "輸入密碼後重新連線。"
+    },
+    {
+      "name": "network_webdav_url_required",
+      "value": "請輸入 WebDAV 網址。"
+    },
+    {
+      "name": "network_webdav_url_scheme",
+      "value": "WebDAV 網址必須以 http:// 或 https:// 開頭。"
+    },
+    {
+      "name": "network_webdav_url_invalid",
+      "value": "請輸入完整的 WebDAV 網址，並移除使用者名稱、密碼和 # 片段。"
+    },
+    {
+      "name": "network_delete_record_failed",
+      "value": "無法刪除伺服器記錄。請稍後再試。"
+    },
+    {
+      "name": "network_delete_credential_failed",
+      "value": "無法刪除已儲存的密碼。請稍後再試。"
+    },
+    {
+      "name": "network_error_browse_api",
+      "value": "WebDAV 瀏覽需要 HarmonyOS 6.1 或更高版本（API 23）。目前裝置為 API %d。"
+    },
+    {
+      "name": "network_manual_not_found",
+      "value": "找不到裝置。請輸入完整的裝置描述 URL。"
+    },
+    {
+      "name": "network_device_added",
+      "value": "已新增裝置"
+    },
+    {
+      "name": "network_source_unavailable",
+      "value": "無法使用此來源"
+    },
+    {
+      "name": "network_error_play_api",
+      "value": "此裝置不支援安全的 WebDAV 播放連線。"
+    },
+    {
+      "name": "network_error_auth_unsupported",
+      "value": "HyPlayer 僅支援 Basic 驗證。請使用已開啟 Basic 驗證的 WebDAV 設定。"
+    },
+    {
+      "name": "network_error_redirect",
+      "value": "伺服器的重新導向已封鎖。請使用伺服器的直接網址。"
+    },
+    {
+      "name": "network_error_locked",
+      "value": "伺服器已鎖定此資源（HTTP 423）。"
+    },
+    {
+      "name": "network_error_server_space",
+      "value": "伺服器儲存空間不足（HTTP 507）。"
+    },
+    {
+      "name": "network_error_http_status",
+      "value": "伺服器傳回 HTTP %d。"
+    },
+    {
+      "name": "network_error_with_code",
+      "value": "操作失敗（錯誤碼 %d）。"
+    },
+    {
+      "name": "network_error_cancelled",
+      "value": "已取消網路請求"
+    },
+    {
+      "name": "network_status_one_device",
+      "value": "找到 1 台裝置"
+    },
+    {
+      "name": "network_status_device_count",
+      "value": "找到 %d 台裝置"
+    },
+    {
+      "name": "network_status_one_entry",
+      "value": "1 項"
+    },
+    {
+      "name": "network_status_entry_count",
+      "value": "%d 項"
+    },
+    {
+      "name": "network_status_entries_shown",
+      "value": "已顯示 %1$d / %2$d 項"
+    },
+    {
+      "name": "network_a11y_open_folder",
+      "value": "開啟資料夾 %s"
+    },
+    {
+      "name": "network_a11y_play_entry",
+      "value": "播放 %s"
+    },
+    {
+      "name": "network_a11y_unsupported_entry",
+      "value": "無法播放 %s"
+    },
+    {
+      "name": "network_a11y_download_entry",
+      "value": "下載 %s"
+    },
+    {
+      "name": "diagnostics_title",
+      "value": "網路診斷"
+    },
+    {
+      "name": "diagnostics_open_failed",
+      "value": "無法開啟網路診斷。請再試一次。"
+    },
+    {
+      "name": "diagnostics_current_network",
+      "value": "目前網路"
+    },
+    {
+      "name": "diagnostics_connection_type",
+      "value": "連線類型"
+    },
+    {
+      "name": "diagnostics_internet",
+      "value": "可存取網際網路"
+    },
+    {
+      "name": "diagnostics_validated",
+      "value": "系統已驗證網路連線"
+    },
+    {
+      "name": "diagnostics_metered",
+      "value": "按用量計費的網路"
+    },
+    {
+      "name": "diagnostics_wifi",
+      "value": "Wi-Fi"
+    },
+    {
+      "name": "diagnostics_cellular",
+      "value": "行動數據"
+    },
+    {
+      "name": "diagnostics_ethernet",
+      "value": "乙太網路"
+    },
+    {
+      "name": "diagnostics_vpn",
+      "value": "VPN"
+    },
+    {
+      "name": "diagnostics_other",
+      "value": "其他網路"
+    },
+    {
+      "name": "diagnostics_offline",
+      "value": "無預設網路"
+    },
+    {
+      "name": "diagnostics_show_details",
+      "value": "顯示 IP 和 DNS"
+    },
+    {
+      "name": "diagnostics_hide_details",
+      "value": "隱藏 IP 和 DNS"
+    },
+    {
+      "name": "diagnostics_details_unavailable",
+      "value": "無法讀取目前的 IP 和 DNS 資訊。請重新整理網路狀態後再試。"
+    },
+    {
+      "name": "diagnostics_device_addresses",
+      "value": "裝置 IP 位址"
+    },
+    {
+      "name": "diagnostics_dns_servers",
+      "value": "DNS 伺服器"
+    },
+    {
+      "name": "diagnostics_url_prompt",
+      "value": "檢查你使用的媒體伺服器。檢查時會查詢 DNS，並向你輸入的 HTTPS 網址索取一次回應標頭。"
+    },
+    {
+      "name": "diagnostics_url_label",
+      "value": "媒體伺服器的 HTTPS 網址"
+    },
+    {
+      "name": "diagnostics_url_placeholder",
+      "value": "輸入 HTTPS 網址"
+    },
+    {
+      "name": "diagnostics_invalid_url",
+      "value": "請輸入完整的 HTTPS 網址，並移除使用者名稱、密碼和 # 片段。"
+    },
+    {
+      "name": "diagnostics_metered_hint",
+      "value": "目前的網路可能會依用量收費。"
+    },
+    {
+      "name": "diagnostics_start",
+      "value": "開始檢查"
+    },
+    {
+      "name": "diagnostics_running",
+      "value": "正在檢查 DNS 和 HTTPS 連線…"
+    },
+    {
+      "name": "diagnostics_normal",
+      "value": "正常"
+    },
+    {
+      "name": "diagnostics_slow",
+      "value": "較慢"
+    },
+    {
+      "name": "diagnostics_failed",
+      "value": "失敗"
+    },
+    {
+      "name": "diagnostics_not_tested",
+      "value": "未檢查"
+    },
+    {
+      "name": "diagnostics_dns_skipped",
+      "value": "直接使用 IP"
+    },
+    {
+      "name": "diagnostics_dns_lookup",
+      "value": "DNS 查詢"
+    },
+    {
+      "name": "diagnostics_head",
+      "value": "HTTPS HEAD"
+    },
+    {
+      "name": "diagnostics_elapsed",
+      "value": "所需時間"
+    },
+    {
+      "name": "diagnostics_ms",
+      "value": "%d 毫秒"
+    },
+    {
+      "name": "diagnostics_http_status",
+      "value": "HTTP 狀態碼"
+    },
+    {
+      "name": "diagnostics_error_code",
+      "value": "錯誤碼"
+    },
+    {
+      "name": "diagnostics_tcp_connected",
+      "value": "建立 TCP 連線"
+    },
+    {
+      "name": "diagnostics_tls_connected",
+      "value": "建立 TLS 連線"
+    },
+    {
+      "name": "diagnostics_first_byte",
+      "value": "已收到第一個位元組"
+    },
+    {
+      "name": "diagnostics_request_complete",
+      "value": "請求完成"
+    },
+    {
+      "name": "diagnostics_dns_failed",
+      "value": "無法解析伺服器的網域。請確認網址或檢查 DNS 設定。"
+    },
+    {
+      "name": "diagnostics_tls_failed",
+      "value": "無法建立安全連線。請檢查伺服器的 TLS 設定和憑證。"
+    },
+    {
+      "name": "diagnostics_auth_required",
+      "value": "伺服器要求身分驗證。請從原本的網路來源登入。"
+    },
+    {
+      "name": "diagnostics_head_unsupported",
+      "value": "伺服器無法回應 HEAD 請求。"
+    },
+    {
+      "name": "diagnostics_permission",
+      "value": "系統沒有授予所需的網路權限。"
+    },
+    {
+      "name": "diagnostics_unsupported",
+      "value": "此裝置不支援診斷所需的安全請求。"
+    },
+    {
+      "name": "diagnostics_report_scope",
+      "value": "報告僅包含網路類型、時間和狀態。"
+    },
+    {
+      "name": "diagnostics_copy",
+      "value": "複製報告"
+    },
+    {
+      "name": "diagnostics_save",
+      "value": "儲存 JSON"
+    },
+    {
+      "name": "diagnostics_copied",
+      "value": "已複製報告"
+    },
+    {
+      "name": "diagnostics_copy_failed",
+      "value": "無法複製報告。請再試一次。"
+    },
+    {
+      "name": "diagnostics_saved",
+      "value": "已儲存報告"
+    },
+    {
+      "name": "diagnostics_save_failed",
+      "value": "無法儲存報告。請再試一次，或選擇複製報告。"
+    },
+    {
+      "name": "capability_title",
+      "value": "解碼能力"
+    },
+    {
+      "name": "capability_subtitle",
+      "value": "裝置的影片解碼能力（AVCodec Capability API）"
+    },
+    {
+      "name": "capability_desc",
+      "value": "此處顯示系統 AVCodec API 回報的解碼能力。系統未提供的欄位會顯示「未知」。實際播放效果須以播放結果為準。"
+    },
+    {
+      "name": "capability_refresh",
+      "value": "重新整理"
+    },
+    {
+      "name": "capability_loading",
+      "value": "查詢中…"
+    },
+    {
+      "name": "capability_query_failed",
+      "value": "查詢失敗"
+    },
+    {
+      "name": "capability_api_card",
+      "value": "裝置與查詢方式"
+    },
+    {
+      "name": "capability_query_mode",
+      "value": "查詢方式"
+    },
+    {
+      "name": "capability_secure_api",
+      "value": "Secure API"
+    },
+    {
+      "name": "capability_decoder_count",
+      "value": "解碼器數量"
+    },
+    {
+      "name": "capability_available",
+      "value": "可用"
+    },
+    {
+      "name": "capability_unavailable",
+      "value": "未發現"
+    },
+    {
+      "name": "capability_hardware",
+      "value": "硬體解碼"
+    },
+    {
+      "name": "capability_software",
+      "value": "軟體解碼"
+    },
+    {
+      "name": "capability_mode_none",
+      "value": "無"
+    },
+    {
+      "name": "capability_unknown",
+      "value": "未知"
+    },
+    {
+      "name": "capability_yes",
+      "value": "支援"
+    },
+    {
+      "name": "capability_no",
+      "value": "不支援"
+    },
+    {
+      "name": "capability_summary",
+      "value": "支援狀況"
+    },
+    {
+      "name": "capability_hdr_unknown_note",
+      "value": "系統 API 不提供 HDR 輸出、傳輸特性或顯示色調對應資訊。10 位元的設定檔只能說明位元深度。請使用實機和對應的媒體來源驗證 HDR 效果。"
+    },
+    {
+      "name": "capability_no_decoder",
+      "value": "找不到此編碼的解碼器"
+    },
+    {
+      "name": "capability_ten_bit",
+      "value": "10-bit"
+    },
+    {
+      "name": "capability_secure",
+      "value": "Secure"
+    },
+    {
+      "name": "capability_unknown_note",
+      "value": "如果系統未提供資料，或裝置版本低於 API 24，欄位會顯示「未知」。播放仍由 AVPlayer 使用既有引擎處理。"
+    },
+    {
+      "name": "capability_a11y_back",
+      "value": "返回"
+    },
+    {
+      "name": "capability_a11y_refresh",
+      "value": "重新整理解碼能力"
+    },
+    {
+      "name": "capability_settings_entry",
+      "value": "解碼能力"
+    },
+    {
+      "name": "capability_settings_entry_desc",
+      "value": "查詢 10 位元 HEVC、4K、AV1"
+    },
+    {
+      "name": "capability_navigation_failed",
+      "value": "無法開啟解碼能力"
+    },
+    {
+      "name": "player_sheet_more_title",
+      "value": "更多"
+    },
+    {
+      "name": "player_sheet_speed_title",
+      "value": "播放速度"
+    },
+    {
+      "name": "player_sheet_audio_title",
+      "value": "音軌"
+    },
+    {
+      "name": "player_sheet_ratio_title",
+      "value": "畫面比例"
+    },
+    {
+      "name": "player_ab_title",
+      "value": "A-B 循環"
+    },
+    {
+      "name": "player_ab_set_start",
+      "value": "設 A 點"
+    },
+    {
+      "name": "player_ab_set_end",
+      "value": "設 B 點"
+    },
+    {
+      "name": "player_ab_clear",
+      "value": "清除"
+    },
+    {
+      "name": "player_ab_set_start_a11y",
+      "value": "設定 A-B 循環的起點 A"
+    },
+    {
+      "name": "player_ab_set_end_a11y",
+      "value": "設定 A-B 循環的終點 B"
+    },
+    {
+      "name": "player_ab_clear_a11y",
+      "value": "清除 A-B 循環"
+    },
+    {
+      "name": "player_ab_status_empty",
+      "value": "先設 A 點，再設 B 點"
+    },
+    {
+      "name": "player_ab_status_start",
+      "value": "A %1$s · 再設 B 點"
+    },
+    {
+      "name": "player_ab_status_active",
+      "value": "A %1$s · B %2$s · 循環中"
+    },
+    {
+      "name": "player_ab_hint",
+      "value": "播放到 B 時回到 A。兩點間隔須大於 %1$s 秒。"
+    },
+    {
+      "name": "player_ab_unavailable",
+      "value": "只有可跳轉播放位置的媒體才支援 A-B 循環"
+    },
+    {
+      "name": "player_ab_start_required",
+      "value": "請先設定 A 點"
+    },
+    {
+      "name": "player_ab_gap",
+      "value": "B 點必須比 A 點晚超過 %1$s 秒"
+    },
+    {
+      "name": "player_ab_saved_start",
+      "value": "已設 A 點 %1$s"
+    },
+    {
+      "name": "player_ab_saved_end",
+      "value": "已設 B 點 %1$s"
+    },
+    {
+      "name": "player_ab_cleared",
+      "value": "已清除 A-B 循環"
+    },
+    {
+      "name": "player_ab_blocks_skip",
+      "value": "請先清除 A-B 循環，再略過"
+    },
+    {
+      "name": "player_error_surface",
+      "value": "正在恢復播放畫面"
+    },
+    {
+      "name": "player_video_display_unavailable",
+      "value": "無法顯示影片畫面"
+    },
+    {
+      "name": "player_error_permission",
+      "value": "沒有存取媒體的權限"
+    },
+    {
+      "name": "player_error_bad_parameter",
+      "value": "播放參數錯誤"
+    },
+    {
+      "name": "player_error_unsupported",
+      "value": "裝置不支援所需的播放功能"
+    },
+    {
+      "name": "player_error_memory",
+      "value": "記憶體不足"
+    },
+    {
+      "name": "player_error_state",
+      "value": "播放器無法執行目前操作"
+    },
+    {
+      "name": "player_error_io",
+      "value": "無法讀取媒體"
+    },
+    {
+      "name": "player_error_timeout",
+      "value": "連線逾時"
+    },
+    {
+      "name": "player_error_service",
+      "value": "播放服務目前無法使用"
+    },
+    {
+      "name": "player_error_format",
+      "value": "不支援此媒體格式"
+    },
+    {
+      "name": "player_flv_unsupported",
+      "value": "這部裝置無法播放這個 FLV 直播。請試用 HLS 直播網址。"
+    },
+    {
+      "name": "player_live",
+      "value": "直播"
+    },
+    {
+      "name": "player_live_ended",
+      "value": "直播已結束"
+    },
+    {
+      "name": "player_live_reconnect",
+      "value": "重新連線"
+    },
+    {
+      "name": "player_live_reconnect_a11y",
+      "value": "重新連線至目前直播"
+    },
+    {
+      "name": "player_live_reconnect_before_track",
+      "value": "重新連線直播後即可切換軌道。"
+    },
+    {
+      "name": "player_error_audio_interrupt",
+      "value": "其他應用程式正在使用音訊"
+    },
+    {
+      "name": "player_error_seek_mode",
+      "value": "此媒體來源不支援拖曳時即時跳轉"
+    },
+    {
+      "name": "player_error_stream_changed",
+      "value": "媒體串流已變更"
+    },
+    {
+      "name": "player_error_dns",
+      "value": "找不到伺服器"
+    },
+    {
+      "name": "player_error_network",
+      "value": "網路連線異常"
+    },
+    {
+      "name": "player_error_network_permission",
+      "value": "沒有網路存取權限"
+    },
+    {
+      "name": "player_error_server_rejected",
+      "value": "伺服器拒絕了請求"
+    },
+    {
+      "name": "player_error_not_found",
+      "value": "媒體資源不存在（404）"
+    },
+    {
+      "name": "player_error_certificate",
+      "value": "安全連線失敗"
+    },
+    {
+      "name": "player_error_request_unsupported",
+      "value": "伺服器不支援該請求"
+    },
+    {
+      "name": "player_error_cleartext",
+      "value": "需要 HTTPS 連線"
+    },
+    {
+      "name": "player_error_hint_retry",
+      "value": "選擇「重試」可再次播放"
+    },
+    {
+      "name": "player_no_source",
+      "value": "沒有可播放的媒體"
+    },
+    {
+      "name": "playback_diagnostics_export",
+      "value": "匯出診斷"
+    },
+    {
+      "name": "playback_diagnostics_title",
+      "value": "播放診斷"
+    },
+    {
+      "name": "playback_diagnostics_basic",
+      "value": "基本"
+    },
+    {
+      "name": "playback_diagnostics_basic_desc",
+      "value": "包含播放狀態、最近一次錯誤和播放位置跳轉統計。"
+    },
+    {
+      "name": "playback_diagnostics_detailed",
+      "value": "詳細"
+    },
+    {
+      "name": "playback_diagnostics_detailed_desc",
+      "value": "另含近期的狀態變更、錯誤分類和播放位置跳轉所需時間。"
+    },
+    {
+      "name": "playback_diagnostics_contents",
+      "value": "報告內的檔案"
+    },
+    {
+      "name": "playback_diagnostics_manifest",
+      "value": "所選範圍、格式和記錄數量。"
+    },
+    {
+      "name": "playback_diagnostics_device",
+      "value": "應用程式版本代碼和系統 API 等級。"
+    },
+    {
+      "name": "playback_diagnostics_summary",
+      "value": "播放摘要。"
+    },
+    {
+      "name": "playback_diagnostics_events",
+      "value": "播放摘要和 %d 筆近期記錄。"
+    },
+    {
+      "name": "playback_diagnostics_dropped",
+      "value": "已省略較早的 %d 筆記錄。"
+    },
+    {
+      "name": "playback_diagnostics_privacy",
+      "value": "診斷報告會在此裝置產生，僅包含預覽列出的診斷資料。"
+    },
+    {
+      "name": "playback_diagnostics_fallback",
+      "value": "無法產生 ZIP 時，會以 JSONL 格式儲存相同的資料。"
+    },
+    {
+      "name": "playback_diagnostics_save",
+      "value": "儲存至檔案"
+    },
+    {
+      "name": "playback_diagnostics_saving",
+      "value": "正在儲存診斷報告…"
+    },
+    {
+      "name": "playback_diagnostics_saved",
+      "value": "已儲存播放診斷報告。"
+    },
+    {
+      "name": "playback_diagnostics_saved_jsonl",
+      "value": "已儲存為 JSONL 檔案。"
+    },
+    {
+      "name": "playback_diagnostics_cancelled",
+      "value": "已取消儲存。"
+    },
+    {
+      "name": "playback_diagnostics_rate_limited",
+      "value": "請稍候再匯出。"
+    },
+    {
+      "name": "playback_diagnostics_failed",
+      "value": "無法儲存診斷報告。請檢查儲存空間後再試。"
+    },
+    {
+      "name": "playback_diagnostics_open_failed",
+      "value": "無法開啟播放診斷。請再試一次。"
+    },
+    {
+      "name": "player_error_hint_check_source",
+      "value": "請檢查媒體來源或網路連線，再試一次。"
+    },
+    {
+      "name": "player_error_hint_retry_later",
+      "value": "請稍後重試"
+    },
+    {
+      "name": "player_playlist_previous",
+      "value": "上一項"
+    },
+    {
+      "name": "player_playlist_next",
+      "value": "下一項"
+    },
+    {
+      "name": "player_playlist_skipped",
+      "value": "已略過 %1$d 個無法播放的項目"
+    },
+    {
+      "name": "player_queue_title",
+      "value": "播放佇列"
+    },
+    {
+      "name": "player_queue_hint",
+      "value": "檢視和調整播放順序"
+    },
+    {
+      "name": "player_queue_sequential",
+      "value": "順序播放"
+    },
+    {
+      "name": "player_queue_shuffle",
+      "value": "隨機播放"
+    },
+    {
+      "name": "player_queue_search",
+      "value": "搜尋標題、檔名或標籤"
+    },
+    {
+      "name": "player_queue_current",
+      "value": "目前項目 · %1$s"
+    },
+    {
+      "name": "player_queue_next",
+      "value": "下一項 · %1$s"
+    },
+    {
+      "name": "player_queue_empty",
+      "value": "佇列沒有可顯示的媒體"
+    },
+    {
+      "name": "player_queue_missing",
+      "value": "檔案遺失 · %1$s"
+    },
+    {
+      "name": "player_queue_up",
+      "value": "上移 %1$s"
+    },
+    {
+      "name": "player_queue_down",
+      "value": "下移 %1$s"
+    },
+    {
+      "name": "player_queue_select",
+      "value": "選取"
+    },
+    {
+      "name": "player_queue_selected",
+      "value": "已選 %d 項"
+    },
+    {
+      "name": "player_queue_select_results",
+      "value": "選取搜尋結果"
+    },
+    {
+      "name": "player_queue_select_item",
+      "value": "選取 %s"
+    },
+    {
+      "name": "player_queue_remove_selected",
+      "value": "移除所選項目"
+    },
+    {
+      "name": "player_queue_remove_duplicates",
+      "value": "移除重複項目"
+    },
+    {
+      "name": "player_queue_no_duplicates",
+      "value": "佇列中沒有重複的本機檔案。"
+    },
+    {
+      "name": "player_queue_clear",
+      "value": "清空佇列"
+    },
+    {
+      "name": "player_queue_clear_message",
+      "value": "清空佇列並停止播放？"
+    },
+    {
+      "name": "player_queue_remove_failed",
+      "value": "無法停止播放，佇列維持原狀。請再試一次。"
+    },
+    {
+      "name": "player_queue_remove",
+      "value": "從佇列移除 %1$s"
+    },
+    {
+      "name": "player_queue_interrupted",
+      "value": "切換播放已中斷"
+    },
+    {
+      "name": "player_error_retry_failed",
+      "value": "無法重新播放"
+    },
+    {
+      "name": "player_error_retry_a11y",
+      "value": "重試播放"
+    },
+    {
+      "name": "shortcuts_title",
+      "value": "快速鍵"
+    },
+    {
+      "name": "shortcuts_hint",
+      "value": "鍵盤和遊戲控制器操作"
+    },
+    {
+      "name": "shortcuts_keyboard",
+      "value": "鍵盤\n空白鍵　播放或暫停\n← / →　倒退或快轉 5 秒\nShift + ← / →　倒退或快轉 30 秒\n↑ / ↓　調整應用程式音量\nM　靜音或恢復音量\nF　切換全螢幕\nEsc　關閉面板、解鎖、離開全螢幕或返回\n, / .　暫停時倒退或前進一格\nL　鎖定或解鎖\n[ / ]　降低或提高播放速度"
+    },
+    {
+      "name": "shortcuts_gamepad",
+      "value": "遊戲控制器\nA　播放或暫停\n方向鍵 ← / →　倒退或快轉 5 秒\nL1 / R1　降低或提高播放速度"
+    },
+    {
+      "name": "shortcuts_focus",
+      "value": "輕點影片畫面可將焦點移回播放器。按 Tab 切換控制項，按 Enter 或空白鍵操作目前的按鈕。"
+    },
+    {
+      "name": "shortcuts_app_volume",
+      "value": "應用程式音量"
+    },
+    {
+      "name": "shortcuts_muted",
+      "value": "已靜音"
+    },
+    {
+      "name": "shortcuts_unmuted",
+      "value": "已恢復音量"
+    },
+    {
+      "name": "shortcuts_fullscreen_failed",
+      "value": "無法切換全螢幕"
+    },
+    {
+      "name": "shortcuts_fullscreen_split",
+      "value": "請先離開分割畫面，再切換全螢幕。"
+    },
+    {
+      "name": "more_playback_settings",
+      "value": "播放設定"
+    },
+    {
+      "name": "more_playback_settings_hint",
+      "value": "A-B 循環 · 逐格播放 · 章節 · 睡眠定時 · 保持螢幕開啟"
+    },
+    {
+      "name": "more_media_info",
+      "value": "媒體資訊"
+    },
+    {
+      "name": "more_media_info_hint",
+      "value": "來源、容器格式、解析度、軌道、編碼及遮蔽的路徑"
+    },
+    {
+      "name": "more_test_sources",
+      "value": "測試媒體來源"
+    },
+    {
+      "name": "more_source_local",
+      "value": "本機範例"
+    },
+    {
+      "name": "more_source_local_a11y",
+      "value": "播放本機測試範例"
+    },
+    {
+      "name": "more_source_http",
+      "value": "HTTP MP4"
+    },
+    {
+      "name": "more_source_http_a11y",
+      "value": "播放 HTTP MP4 測試影片"
+    },
+    {
+      "name": "more_source_hls",
+      "value": "HLS"
+    },
+    {
+      "name": "more_source_hls_a11y",
+      "value": "播放 HLS 測試串流"
+    },
+    {
+      "name": "more_source_404",
+      "value": "404 測試來源"
+    },
+    {
+      "name": "more_source_404_a11y",
+      "value": "播放 404 測試來源"
+    },
+    {
+      "name": "more_one_hand",
+      "value": "單手模式"
+    },
+    {
+      "name": "more_one_hand_desc",
+      "value": "手機直向時，將畫面頂端的控制項移到拇指能觸及的位置。"
+    },
+    {
+      "name": "more_rotate",
+      "value": "旋轉螢幕"
+    },
+    {
+      "name": "more_rotate_hint_landscape",
+      "value": "目前為橫向。輕點切換為直向。"
+    },
+    {
+      "name": "more_rotate_hint_portrait",
+      "value": "目前為直向。輕點切換為橫向。"
+    },
+    {
+      "name": "more_switch",
+      "value": "切換"
+    },
+    {
+      "name": "more_reset_zoom",
+      "value": "重置畫面縮放（%sx）"
+    },
+    {
+      "name": "more_reset_zoom_a11y",
+      "value": "重置畫面縮放"
+    },
+    {
+      "name": "more_a11y_rotate",
+      "value": "切換橫向或直向"
+    },
+    {
+      "name": "more_a11y_landscape",
+      "value": "目前為橫向"
+    },
+    {
+      "name": "more_a11y_portrait",
+      "value": "目前為直向"
+    },
+    {
+      "name": "download_title",
+      "value": "下載與離線"
+    },
+    {
+      "name": "download_subtitle",
+      "value": "下載的檔案會儲存至應用程式沙箱。HLS 和 DASH 暫不支援離線播放。"
+    },
+    {
+      "name": "download_action_open",
+      "value": "下載佇列"
+    },
+    {
+      "name": "download_action_open_count",
+      "value": "下載佇列 (%s)"
+    },
+    {
+      "name": "download_action_add",
+      "value": "新增連結"
+    },
+    {
+      "name": "download_action_close",
+      "value": "收起"
+    },
+    {
+      "name": "download_url_placeholder",
+      "value": "影片或音訊的 http(s) 直接網址"
+    },
+    {
+      "name": "download_name_placeholder",
+      "value": "顯示名稱（選填）"
+    },
+    {
+      "name": "download_hash_placeholder",
+      "value": "SHA-256（可選，64 位十六進位）"
+    },
+    {
+      "name": "download_action_enqueue",
+      "value": "加入佇列"
+    },
+    {
+      "name": "download_empty_title",
+      "value": "尚無下載項目"
+    },
+    {
+      "name": "download_empty_body",
+      "value": "在「網路」分頁選取檔案，或新增檔案的直接連結。"
+    },
+    {
+      "name": "download_state_queued",
+      "value": "排隊中"
+    },
+    {
+      "name": "download_state_running",
+      "value": "下載中"
+    },
+    {
+      "name": "download_state_paused",
+      "value": "已暫停"
+    },
+    {
+      "name": "download_state_completed",
+      "value": "已完成"
+    },
+    {
+      "name": "download_state_failed",
+      "value": "失敗"
+    },
+    {
+      "name": "download_action_pause",
+      "value": "暫停"
+    },
+    {
+      "name": "download_action_resume",
+      "value": "繼續"
+    },
+    {
+      "name": "download_action_cancel",
+      "value": "取消"
+    },
+    {
+      "name": "download_action_retry",
+      "value": "重試"
+    },
+    {
+      "name": "download_action_remove",
+      "value": "刪除"
+    },
+    {
+      "name": "download_action_play",
+      "value": "播放"
+    },
+    {
+      "name": "download_action_confirm_delete_title",
+      "value": "刪除下載？"
+    },
+    {
+      "name": "download_action_confirm_delete_body",
+      "value": "將刪除沙箱中的離線檔案，並從媒體庫移除該項目。"
+    },
+    {
+      "name": "download_toast_queued",
+      "value": "已加入下載佇列"
+    },
+    {
+      "name": "download_toast_resumed",
+      "value": "已繼續下載"
+    },
+    {
+      "name": "download_toast_paused",
+      "value": "已暫停"
+    },
+    {
+      "name": "download_storage_free",
+      "value": "可用空間 %s"
+    },
+    {
+      "name": "download_free_unknown",
+      "value": "無法取得可用空間"
+    },
+    {
+      "name": "download_checksum_ok",
+      "value": "SHA-256 已驗證"
+    },
+    {
+      "name": "download_checksum_recorded",
+      "value": "SHA-256 已記錄"
+    },
+    {
+      "name": "download_interrupted_hint",
+      "value": "下載已中斷。請從頭開始下載。"
+    },
+    {
+      "name": "download_stream_hint",
+      "value": "下載需要應用程式在前景執行。離開時可能會暫停。"
+    },
+    {
+      "name": "download_error_invalid_url",
+      "value": "下載網址無效"
+    },
+    {
+      "name": "download_error_unsupported_scheme",
+      "value": "僅支援 http:// 或 https://"
+    },
+    {
+      "name": "download_error_credentials_in_url",
+      "value": "請移除下載網址中的使用者名稱和密碼。"
+    },
+    {
+      "name": "download_error_sensitive_query",
+      "value": "下載網址包含類似權杖的參數，無法儲存。"
+    },
+    {
+      "name": "download_error_unsupported_type",
+      "value": "僅支援影片或音訊檔案"
+    },
+    {
+      "name": "download_error_hls",
+      "value": "暫不支援 HLS 離線下載"
+    },
+    {
+      "name": "download_error_dash",
+      "value": "暫不支援 DASH 離線下載"
+    },
+    {
+      "name": "download_error_duplicate",
+      "value": "此網址已加入佇列或已下載。"
+    },
+    {
+      "name": "download_error_task_limit",
+      "value": "下載佇列已滿（100 項）"
+    },
+    {
+      "name": "download_error_space",
+      "value": "儲存空間不足"
+    },
+    {
+      "name": "download_error_checksum_format",
+      "value": "檢查碼必須由 64 個十六進位字元組成。"
+    },
+    {
+      "name": "download_error_checksum",
+      "value": "SHA-256 驗證失敗"
+    },
+    {
+      "name": "download_error_size",
+      "value": "檔案大小驗證失敗"
+    },
+    {
+      "name": "download_error_file",
+      "value": "無法讀取或寫入檔案"
+    },
+    {
+      "name": "download_error_path",
+      "value": "下載路徑無效"
+    },
+    {
+      "name": "download_error_service",
+      "value": "無法使用系統下載服務"
+    },
+    {
+      "name": "download_error_network",
+      "value": "網路錯誤"
+    },
+    {
+      "name": "download_error_wifi",
+      "value": "請連線至不按用量計費的 Wi-Fi，以繼續下載。"
+    },
+    {
+      "name": "download_error_save",
+      "value": "無法儲存下載狀態。請再試一次。"
+    },
+    {
+      "name": "download_error_library",
+      "value": "無法更新媒體庫。請再試一次。"
+    },
+    {
+      "name": "download_error_http_403",
+      "value": "伺服器拒絕存取（403）"
+    },
+    {
+      "name": "download_error_http_404",
+      "value": "檔案不存在（404）"
+    },
+    {
+      "name": "download_error_server",
+      "value": "伺服器錯誤"
+    },
+    {
+      "name": "download_error_interrupted",
+      "value": "下載已中斷。請從頭開始下載。"
+    },
+    {
+      "name": "download_error_unknown",
+      "value": "下載失敗"
+    },
+    {
+      "name": "download_error_open",
+      "value": "無法開啟下載頁面"
+    },
+    {
+      "name": "download_action_download",
+      "value": "下載"
+    },
+    {
+      "name": "download_a11y_download",
+      "value": "下載該檔案"
+    },
+    {
+      "name": "download_a11y_open",
+      "value": "開啟下載佇列"
+    },
+    {
+      "name": "group_backup",
+      "value": "備份與還原"
+    },
+    {
+      "name": "backup_export",
+      "value": "匯出備份"
+    },
+    {
+      "name": "backup_export_desc",
+      "value": "匯出設定、播放進度、收藏和播放清單。登入資料及私密項目會留在此裝置。"
+    },
+    {
+      "name": "backup_restore",
+      "value": "還原備份"
+    },
+    {
+      "name": "backup_restore_desc",
+      "value": "從 .hyplayer-backup 合併或覆寫資料。還原前會自動建立沙箱快照。"
+    },
+    {
+      "name": "backup_action_export",
+      "value": "匯出"
+    },
+    {
+      "name": "backup_action_restore",
+      "value": "還原"
+    },
+    {
+      "name": "backup_busy",
+      "value": "處理中…"
+    },
+    {
+      "name": "backup_export_done",
+      "value": "備份已匯出"
+    },
+    {
+      "name": "backup_export_cancel",
+      "value": "已取消匯出"
+    },
+    {
+      "name": "backup_export_failed",
+      "value": "匯出失敗"
+    },
+    {
+      "name": "backup_restore_cancel",
+      "value": "已取消還原"
+    },
+    {
+      "name": "backup_restore_empty",
+      "value": "備份中沒有可還原的項目"
+    },
+    {
+      "name": "backup_parse_failed",
+      "value": "備份檔案無效或已損壞"
+    },
+    {
+      "name": "backup_version_failed",
+      "value": "不支援此備份版本"
+    },
+    {
+      "name": "backup_size_failed",
+      "value": "備份檔案過大"
+    },
+    {
+      "name": "backup_read_failed",
+      "value": "無法讀取備份檔案"
+    },
+    {
+      "name": "backup_write_failed",
+      "value": "無法寫入備份檔案"
+    },
+    {
+      "name": "backup_picker_failed",
+      "value": "無法開啟檔案選取器"
+    },
+    {
+      "name": "backup_recovery_failed",
+      "value": "無法完成備份還原"
+    },
+    {
+      "name": "backup_restore_settings_only",
+      "value": "還原此備份中的設定"
+    },
+    {
+      "name": "backup_restore_failed",
+      "value": "無法還原備份。已嘗試復原這次變更。"
+    },
+    {
+      "name": "backup_restore_title",
+      "value": "還原備份？"
+    },
+    {
+      "name": "backup_restore_body",
+      "value": "將還原 %s 個項目和 %s 份播放清單。合併會保留現有資料。覆寫會重設收藏、播放進度和播放清單。"
+    },
+    {
+      "name": "backup_merge",
+      "value": "合併"
+    },
+    {
+      "name": "backup_overwrite",
+      "value": "覆寫"
+    },
+    {
+      "name": "backup_restore_done",
+      "value": "已完成還原"
+    },
+    {
+      "name": "group_transfer",
+      "value": "傳輸"
+    },
+    {
+      "name": "wifi_entry",
+      "value": "Wi-Fi 傳輸"
+    },
+    {
+      "name": "wifi_entry_desc",
+      "value": "在相同的 Wi-Fi 網路上使用電腦瀏覽器上傳影片、音訊或字幕。上傳透過區域網路的明文 HTTP 進行。"
+    },
+    {
+      "name": "wifi_title",
+      "value": "Wi-Fi 傳輸"
+    },
+    {
+      "name": "wifi_subtitle",
+      "value": "從電腦瀏覽器上傳至手機收件匣"
+    },
+    {
+      "name": "wifi_toggle",
+      "value": "允許區域網路傳輸"
+    },
+    {
+      "name": "wifi_running",
+      "value": "傳輸服務已啟動，離開此頁面即停止。"
+    },
+    {
+      "name": "wifi_stopped",
+      "value": "傳輸服務已停止"
+    },
+    {
+      "name": "wifi_code_label",
+      "value": "配對碼"
+    },
+    {
+      "name": "wifi_warning",
+      "value": "請在可信任的同一區域網路使用。連結有效期為 30 分鐘，關閉傳輸後即失效。"
+    },
+    {
+      "name": "wifi_inbox",
+      "value": "收件匣"
+    },
+    {
+      "name": "wifi_empty",
+      "value": "尚無上傳檔案"
+    },
+    {
+      "name": "wifi_import",
+      "value": "匯入"
+    },
+    {
+      "name": "wifi_import_all",
+      "value": "全部匯入"
+    },
+    {
+      "name": "wifi_remove",
+      "value": "移除"
+    },
+    {
+      "name": "wifi_hint",
+      "value": "上傳的檔案會儲存在應用程式沙箱，匯入後才會顯示在媒體庫。"
+    },
+    {
+      "name": "wifi_error_wifi",
+      "value": "請連線至 Wi-Fi 或乙太網路。僅支援區域網路的私有 IP 位址。"
+    },
+    {
+      "name": "wifi_error_bind",
+      "value": "連接埠無法使用，無法啟動傳輸服務。"
+    },
+    {
+      "name": "wifi_error_storage",
+      "value": "無法準備收件匣資料夾"
+    },
+    {
+      "name": "wifi_a11y_back",
+      "value": "返回"
+    },
+    {
+      "name": "wifi_import_failed",
+      "value": "無法匯入，檔案已保留。"
+    },
+    {
+      "name": "playlist_import",
+      "value": "匯入播放清單"
+    },
+    {
+      "name": "playlist_import_title",
+      "value": "匯入播放清單？"
+    },
+    {
+      "name": "playlist_import_summary",
+      "value": "已比對 %d 項 · 無法使用 %d 項 · 網路連結 %d 項 · 無效路徑 %d 項 · 重複 %d 項"
+    },
+    {
+      "name": "playlist_import_http_blocked",
+      "value": "%d 個 HTTP 連結不可用。請選擇 HTTPS 連結。"
+    },
+    {
+      "name": "playlist_import_links_too_long",
+      "value": "%d 個連結過長，無法安全儲存。"
+    },
+    {
+      "name": "playlist_import_link_storage_failed",
+      "value": "無法安全地儲存所選連結。請解鎖裝置後再試一次。"
+    },
+    {
+      "name": "playlist_link_credential_unavailable",
+      "value": "無法讀取此連結。請解鎖裝置後再試一次，或重新匯入連結。"
+    },
+    {
+      "name": "playlist_import_folder_links",
+      "value": "若要匯入網路連結，請切換至「以媒體庫比對」。"
+    },
+    {
+      "name": "playlist_item_https",
+      "value": "HTTPS 連結"
+    },
+    {
+      "name": "playlist_export_local_scope",
+      "value": "選擇本機項目的匯出格式。網路連結會留在此裝置。"
+    },
+    {
+      "name": "playlist_export_links_only",
+      "value": "這份清單只有網路連結。請先加入可匯出的本機項目。"
+    },
+    {
+      "name": "playlist_import_select_all",
+      "value": "全選"
+    },
+    {
+      "name": "playlist_import_clear_selection",
+      "value": "清除選取"
+    },
+    {
+      "name": "playlist_import_added",
+      "value": "已匯入 %d 項"
+    },
+    {
+      "name": "playlist_import_partial",
+      "value": "已匯入 %d 項，另有 %d 項無法匯入。"
+    },
+    {
+      "name": "playlist_import_action",
+      "value": "匯入"
+    },
+    {
+      "name": "playlist_import_choose_folder",
+      "value": "選擇媒體資料夾"
+    },
+    {
+      "name": "playlist_import_folder_tip",
+      "value": "相對路徑從所選資料夾開始計算。通常可選擇播放清單所在的資料夾。"
+    },
+    {
+      "name": "playlist_import_root_selected",
+      "value": "媒體資料夾 %1$s"
+    },
+    {
+      "name": "playlist_import_link_media",
+      "value": "連結媒體檔案"
+    },
+    {
+      "name": "playlist_import_link_tip",
+      "value": "可一次選取多個音訊或影片檔案。如果檔案的路徑與播放清單不符，請在對應項目個別選取檔案。"
+    },
+    {
+      "name": "playlist_import_choose_files",
+      "value": "選擇媒體檔案"
+    },
+    {
+      "name": "playlist_import_link_file",
+      "value": "選取檔案"
+    },
+    {
+      "name": "playlist_import_link_file_for",
+      "value": "為 %1$s 選取檔案"
+    },
+    {
+      "name": "playlist_import_change_file",
+      "value": "更換檔案"
+    },
+    {
+      "name": "playlist_import_linked_file",
+      "value": "已連結至 %1$s"
+    },
+    {
+      "name": "playlist_import_file_matches_incomplete",
+      "value": "有 %1$d 個檔案無法連結。請在播放清單中對應的項目選取檔案。"
+    },
+    {
+      "name": "playlist_import_link_unavailable",
+      "value": "無法讀取此檔案，或檔案已連結至其他項目。請選取另一個本機媒體檔案。"
+    },
+    {
+      "name": "playlist_import_file_picker_failed",
+      "value": "無法取得所選檔案。請重新開啟系統檔案選取器。"
+    },
+    {
+      "name": "playlist_import_library_matches",
+      "value": "以媒體庫比對"
+    },
+    {
+      "name": "playlist_import_checking_folder",
+      "value": "正在檢查資料夾…"
+    },
+    {
+      "name": "playlist_import_folder_unavailable",
+      "value": "無法讀取所選資料夾。請選擇可存取的本機資料夾。"
+    },
+    {
+      "name": "playlist_import_copy_action",
+      "value": "複製並匯入"
+    },
+    {
+      "name": "playlist_import_copy_progress",
+      "value": "已處理 %1$d / %2$d 項"
+    },
+    {
+      "name": "playlist_import_copy_cancelled",
+      "value": "已停止匯入。已複製的檔案會留在媒體庫。"
+    },
+    {
+      "name": "playlist_import_copy_busy",
+      "value": "媒體庫正在匯入檔案。請在匯入完成後再試一次。"
+    },
+    {
+      "name": "playlist_import_copies_failed",
+      "value": "無法匯入所選檔案。請檢查儲存空間和檔案存取權限。"
+    },
+    {
+      "name": "playlist_import_empty",
+      "value": "沒有可匯入的項目"
+    },
+    {
+      "name": "playlist_import_failed",
+      "value": "無法解析播放清單"
+    },
+    {
+      "name": "playlist_import_size",
+      "value": "播放清單檔案過大，或項目數量超過上限。"
+    },
+    {
+      "name": "playlist_import_encoding",
+      "value": "不支援這份播放清單的文字編碼"
+    },
+    {
+      "name": "playlist_export",
+      "value": "匯出"
+    },
+    {
+      "name": "playlist_export_title",
+      "value": "匯出播放清單"
+    },
+    {
+      "name": "collection_export_title",
+      "value": "匯出合集"
+    },
+    {
+      "name": "favorites_export_title",
+      "value": "匯出收藏"
+    },
+    {
+      "name": "collection_exported",
+      "value": "已匯出合集"
+    },
+    {
+      "name": "favorites_exported",
+      "value": "已匯出收藏"
+    },
+    {
+      "name": "playlist_export_body",
+      "value": "請選擇格式。清單中會使用檔名表示檔案路徑。沙箱路徑與登入憑證會留在此裝置。"
+    },
+    {
+      "name": "export_empty",
+      "value": "沒有可匯出的項目"
+    },
+    {
+      "name": "playlist_export_m3u8",
+      "value": "M3U8"
+    },
+    {
+      "name": "playlist_export_pls",
+      "value": "PLS"
+    },
+    {
+      "name": "playlist_export_write",
+      "value": "無法寫入播放清單"
+    },
+    {
+      "name": "playlist_export_picker",
+      "value": "無法開啟檔案選取器"
+    },
+    {
+      "name": "toast_playlist_imported",
+      "value": "已匯入播放清單"
+    },
+    {
+      "name": "toast_playlist_exported",
+      "value": "已匯出播放清單"
+    },
+    {
+      "name": "privacy_pin_interrupted",
+      "value": "操作已中斷。請回到應用程式後再試一次。"
+    },
+    {
+      "name": "cover_regenerate",
+      "value": "重新產生封面"
+    },
+    {
+      "name": "cover_regenerate_done",
+      "value": "已重新產生封面"
+    },
+    {
+      "name": "cover_regenerate_failed",
+      "value": "無法產生封面"
+    },
+    {
+      "name": "thumbnail_unavailable",
+      "value": "縮圖無法顯示"
+    },
+    {
+      "name": "bookmark_title",
+      "value": "書籤"
+    },
+    {
+      "name": "bookmark_hint",
+      "value": "為目前檔案加上書籤，或跳到已有的書籤位置"
+    },
+    {
+      "name": "bookmark_here",
+      "value": "目前位置"
+    },
+    {
+      "name": "bookmark_placeholder",
+      "value": "備註（可選）"
+    },
+    {
+      "name": "bookmark_add",
+      "value": "新增"
+    },
+    {
+      "name": "bookmark_empty",
+      "value": "尚無書籤"
+    },
+    {
+      "name": "bookmark_no_note",
+      "value": "無備註"
+    },
+    {
+      "name": "bookmark_delete",
+      "value": "刪除"
+    },
+    {
+      "name": "bookmark_jump",
+      "value": "已跳轉到"
+    },
+    {
+      "name": "bookmark_added",
+      "value": "書籤已新增"
+    },
+    {
+      "name": "bookmark_deleted",
+      "value": "書籤已刪除"
+    },
+    {
+      "name": "bookmark_limit",
+      "value": "書籤數量已達上限"
+    },
+    {
+      "name": "bookmark_export",
+      "value": "匯出 JSON"
+    },
+    {
+      "name": "bookmark_export_done",
+      "value": "書籤已匯出"
+    },
+    {
+      "name": "bookmark_export_failed",
+      "value": "無法匯出書籤"
+    },
+    {
+      "name": "bookmark_save_failed",
+      "value": "無法儲存書籤"
+    },
+    {
+      "name": "bookmark_load_failed",
+      "value": "無法讀取書籤"
+    },
+    {
+      "name": "bookmark_delete_title",
+      "value": "刪除書籤？"
+    },
+    {
+      "name": "bookmark_delete_body",
+      "value": "刪除後無法復原。"
+    },
+    {
+      "name": "player_sleep_title",
+      "value": "睡眠計時器"
+    },
+    {
+      "name": "player_sleep_remaining",
+      "value": "剩餘 %1$s"
+    },
+    {
+      "name": "player_sleep_fade_hint",
+      "value": "計時結束前會逐步降低音量，接著暫停播放。"
+    },
+    {
+      "name": "player_sleep_cancel",
+      "value": "取消計時"
+    },
+    {
+      "name": "player_sleep_cancel_a11y",
+      "value": "取消睡眠計時器"
+    },
+    {
+      "name": "player_sleep_preset",
+      "value": "%1$d 分鐘"
+    },
+    {
+      "name": "player_sleep_preset_a11y",
+      "value": "將睡眠計時器設定為 %1$d 分鐘"
+    },
+    {
+      "name": "player_sleep_placeholder",
+      "value": "分鐘（%1$d–%2$d）"
+    },
+    {
+      "name": "player_sleep_custom_a11y",
+      "value": "輸入睡眠計時器的分鐘數"
+    },
+    {
+      "name": "player_sleep_start",
+      "value": "開始"
+    },
+    {
+      "name": "player_sleep_start_a11y",
+      "value": "啟動自訂睡眠計時器"
+    },
+    {
+      "name": "player_sleep_lifecycle_hint",
+      "value": "暫停播放或切換到背景時，計時仍持續。關閉播放器時會取消計時。"
+    },
+    {
+      "name": "player_sleep_input_empty",
+      "value": "請輸入計時的分鐘數"
+    },
+    {
+      "name": "player_sleep_input_range",
+      "value": "請輸入 %1$d–%2$d 分鐘"
+    },
+    {
+      "name": "player_sleep_started",
+      "value": "%1$d 分鐘後暫停播放"
+    },
+    {
+      "name": "player_sleep_cancelled",
+      "value": "已取消睡眠計時器"
+    },
+    {
+      "name": "player_sleep_minute_warning",
+      "value": "將在 1 分鐘內暫停播放"
+    },
+    {
+      "name": "player_sleep_seconds_warning",
+      "value": "%1$d 秒後暫停播放"
+    },
+    {
+      "name": "player_sleep_expired",
+      "value": "睡眠計時已結束，播放已暫停。"
+    },
+    {
+      "name": "player_sleep_chip",
+      "value": "睡眠 %1$s"
+    },
+    {
+      "name": "player_sleep_chip_a11y",
+      "value": "睡眠計時器還剩 %1$s"
+    },
+    {
+      "name": "player_keep_screen_title",
+      "value": "保持螢幕開啟"
+    },
+    {
+      "name": "player_keep_screen_hint",
+      "value": "在前景播放影片時保持螢幕開啟"
+    },
+    {
+      "name": "player_keep_screen_enabled",
+      "value": "播放影片時將保持螢幕開啟"
+    },
+    {
+      "name": "player_keep_screen_disabled",
+      "value": "已關閉「保持螢幕開啟」"
+    },
+    {
+      "name": "player_skip_prompt_setting",
+      "value": "顯示略過提示"
+    },
+    {
+      "name": "player_skip_prompt_setting_hint",
+      "value": "關閉提示後仍保留已儲存的標記"
+    },
+    {
+      "name": "player_skip_mark_hint",
+      "value": "在目前播放位置標記起點。到達片段結束處時，選擇對應的終點來儲存。"
+    },
+    {
+      "name": "player_skip_intro_start",
+      "value": "片頭起點"
+    },
+    {
+      "name": "player_skip_intro_end",
+      "value": "片頭終點"
+    },
+    {
+      "name": "player_skip_outro_start",
+      "value": "片尾起點"
+    },
+    {
+      "name": "player_skip_outro_end",
+      "value": "片尾終點"
+    },
+    {
+      "name": "player_skip_intro_start_a11y",
+      "value": "記錄片頭起點"
+    },
+    {
+      "name": "player_skip_intro_end_a11y",
+      "value": "記錄片頭終點"
+    },
+    {
+      "name": "player_skip_outro_start_a11y",
+      "value": "記錄片尾起點"
+    },
+    {
+      "name": "player_skip_outro_end_a11y",
+      "value": "記錄片尾終點"
+    },
+    {
+      "name": "player_skip_clear",
+      "value": "清除片頭片尾標記"
+    },
+    {
+      "name": "player_skip_undo_hint",
+      "value": "略過後 %1$d 秒內可以復原。"
+    },
+    {
+      "name": "player_skip_done",
+      "value": "已略過"
+    },
+    {
+      "name": "player_skip_undo",
+      "value": "復原"
+    },
+    {
+      "name": "player_skip_undo_a11y",
+      "value": "復原略過"
+    },
+    {
+      "name": "player_skip_intro_action",
+      "value": "略過片頭"
+    },
+    {
+      "name": "player_skip_outro_action",
+      "value": "略過片尾"
+    },
+    {
+      "name": "player_skip_failed",
+      "value": "無法略過這個片段"
+    },
+    {
+      "name": "player_skip_undone",
+      "value": "已復原略過"
+    },
+    {
+      "name": "player_skip_undo_failed",
+      "value": "無法復原略過"
+    },
+    {
+      "name": "player_skip_intro_started",
+      "value": "已記錄片頭起點。片頭結束時，請選擇「片頭終點」。"
+    },
+    {
+      "name": "player_skip_outro_started",
+      "value": "已記錄片尾起點。片尾結束時，請選擇「片尾終點」。"
+    },
+    {
+      "name": "player_skip_intro_start_required",
+      "value": "請先記錄片頭起點"
+    },
+    {
+      "name": "player_skip_outro_start_required",
+      "value": "請先記錄片尾起點"
+    },
+    {
+      "name": "player_skip_range_min",
+      "value": "終點必須晚於起點至少 %1$s 秒"
+    },
+    {
+      "name": "player_skip_intro_saved",
+      "value": "片頭標記已儲存"
+    },
+    {
+      "name": "player_skip_outro_saved",
+      "value": "片尾標記已儲存"
+    },
+    {
+      "name": "player_skip_cleared",
+      "value": "已清除略過標記"
+    },
+    {
+      "name": "player_skip_enabled",
+      "value": "已啟用片頭片尾提示"
+    },
+    {
+      "name": "player_skip_disabled",
+      "value": "已關閉片頭片尾提示"
+    },
+    {
+      "name": "player_skip_save_load_failed",
+      "value": "無法讀取已儲存的略過標記"
+    },
+    {
+      "name": "player_skip_save_invalid",
+      "value": "標記的時間範圍無效"
+    },
+    {
+      "name": "player_skip_save_limit",
+      "value": "略過標記數量已達上限"
+    },
+    {
+      "name": "player_skip_save_failed",
+      "value": "無法儲存略過標記"
+    },
+    {
+      "name": "player_skip_status_load_failed",
+      "value": "無法讀取略過標記"
+    },
+    {
+      "name": "player_skip_intro_range",
+      "value": "片頭 %1$s–%2$s"
+    },
+    {
+      "name": "player_skip_intro_pending",
+      "value": "片頭起點 %1$s，等待終點"
+    },
+    {
+      "name": "player_skip_intro_unset",
+      "value": "片頭未設定"
+    },
+    {
+      "name": "player_skip_outro_range",
+      "value": "片尾 %1$s–%2$s"
+    },
+    {
+      "name": "player_skip_outro_pending",
+      "value": "片尾起點 %1$s，等待終點"
+    },
+    {
+      "name": "player_skip_outro_unset",
+      "value": "片尾未設定"
+    },
+    {
+      "name": "player_media_info_empty",
+      "value": "播放媒體後即可檢視媒體資訊"
+    },
+    {
+      "name": "player_media_info_row",
+      "value": "%1$s：%2$s"
+    },
+    {
+      "name": "player_media_info_copy",
+      "value": "複製媒體資訊"
+    },
+    {
+      "name": "player_media_info_copying",
+      "value": "複製中…"
+    },
+    {
+      "name": "player_media_info_copied",
+      "value": "已複製媒體資訊"
+    },
+    {
+      "name": "player_media_info_copy_failed",
+      "value": "無法複製媒體資訊"
+    },
+    {
+      "name": "player_media_info_hint",
+      "value": "欄位缺少資料時會顯示「未知」或「無法取得」。容器格式依檔名推測。已從路徑中隱藏查詢參數與登入資料。"
+    },
+    {
+      "name": "player_media_info_title",
+      "value": "標題"
+    },
+    {
+      "name": "player_media_info_source",
+      "value": "來源類型"
+    },
+    {
+      "name": "player_media_info_container",
+      "value": "容器格式"
+    },
+    {
+      "name": "player_media_info_resolution",
+      "value": "解析度"
+    },
+    {
+      "name": "player_media_info_original_size",
+      "value": "原始解析度"
+    },
+    {
+      "name": "player_media_info_duration",
+      "value": "播放長度"
+    },
+    {
+      "name": "player_media_info_track_count",
+      "value": "軌道數"
+    },
+    {
+      "name": "player_media_info_video_codec",
+      "value": "視訊編碼"
+    },
+    {
+      "name": "player_media_info_frame_rate",
+      "value": "影格率"
+    },
+    {
+      "name": "player_media_info_bitrate",
+      "value": "位元率"
+    },
+    {
+      "name": "player_media_info_audio_codec",
+      "value": "音訊編碼"
+    },
+    {
+      "name": "player_media_info_bit_depth",
+      "value": "位元深度"
+    },
+    {
+      "name": "player_media_info_seekable",
+      "value": "可跳轉播放位置"
+    },
+    {
+      "name": "player_media_info_buffer",
+      "value": "緩衝"
+    },
+    {
+      "name": "player_media_info_position",
+      "value": "播放位置"
+    },
+    {
+      "name": "player_media_info_engine",
+      "value": "引擎"
+    },
+    {
+      "name": "player_media_info_decoding",
+      "value": "解碼"
+    },
+    {
+      "name": "player_media_info_path",
+      "value": "路徑"
+    },
+    {
+      "name": "player_media_info_source_sample",
+      "value": "內建範例（rawfile）"
+    },
+    {
+      "name": "player_media_info_source_file",
+      "value": "本機檔案"
+    },
+    {
+      "name": "player_media_info_source_hls",
+      "value": "網路串流（HLS）"
+    },
+    {
+      "name": "player_media_info_source_url",
+      "value": "網路位址"
+    },
+    {
+      "name": "player_media_info_path_hidden",
+      "value": "%1$s（本機檔案，路徑已隱藏）"
+    },
+    {
+      "name": "player_media_info_container_hls",
+      "value": "HLS（m3u8）"
+    },
+    {
+      "name": "player_media_info_container_inferred",
+      "value": "%1$s（依檔名推測）"
+    },
+    {
+      "name": "player_media_info_no_extension",
+      "value": "未知（沒有副檔名）"
+    },
+    {
+      "name": "player_media_info_track_total",
+      "value": "%1$s 等 %2$d 軌"
+    },
+    {
+      "name": "player_media_info_hdr_reported",
+      "value": "%1$s（系統回報）"
+    },
+    {
+      "name": "player_media_info_hdr_type",
+      "value": "類型 %1$s（系統回報）"
+    },
+    {
+      "name": "player_media_info_hdr_unknown",
+      "value": "未知（系統未提供）"
+    },
+    {
+      "name": "player_media_info_resolution_with_original",
+      "value": "%1$s（原始 %2$s）"
+    },
+    {
+      "name": "player_media_info_duration_unavailable",
+      "value": "未知（直播或未就緒）"
+    },
+    {
+      "name": "player_media_info_track_counts",
+      "value": "影片 %1$d · 音訊 %2$d · 字幕 %3$d"
+    },
+    {
+      "name": "player_media_info_no_video",
+      "value": "沒有視訊軌"
+    },
+    {
+      "name": "player_media_info_nominal_frame_rate",
+      "value": "%1$s（軌道標示值）"
+    },
+    {
+      "name": "player_media_info_no_audio",
+      "value": "沒有音軌"
+    },
+    {
+      "name": "player_media_info_audio_channels",
+      "value": "%1$s · %2$d 聲道"
+    },
+    {
+      "name": "player_media_info_subtitle_count",
+      "value": "內嵌 %1$d 條"
+    },
+    {
+      "name": "player_media_info_no_subtitles",
+      "value": "無內嵌字幕"
+    },
+    {
+      "name": "player_media_info_external_subtitle",
+      "value": "%1$s · 外部：%2$s"
+    },
+    {
+      "name": "player_media_info_yes",
+      "value": "是"
+    },
+    {
+      "name": "player_media_info_unavailable",
+      "value": "不可用"
+    },
+    {
+      "name": "player_media_info_buffering",
+      "value": "%1$s（緩衝中）"
+    },
+    {
+      "name": "player_media_info_engine_value",
+      "value": "Engine A（AVPlayer）"
+    },
+    {
+      "name": "player_media_info_decoding_value",
+      "value": "由系統選擇硬體或軟體解碼"
+    },
+    {
+      "name": "skip_title",
+      "value": "略過片頭或片尾"
+    },
+    {
+      "name": "skip_hint",
+      "value": "手動標記片頭或片尾的時間範圍。播放到該片段時會顯示略過按鈕。"
+    },
+    {
+      "name": "screenshot_title",
+      "value": "截圖"
+    },
+    {
+      "name": "screenshot_hint",
+      "value": "儲存目前畫面為 PNG"
+    },
+    {
+      "name": "screenshot_saved",
+      "value": "截圖已儲存"
+    },
+    {
+      "name": "screenshot_cancelled",
+      "value": "已取消截圖"
+    },
+    {
+      "name": "screenshot_not_ready",
+      "value": "畫面未就緒，無法截圖"
+    },
+    {
+      "name": "screenshot_failed",
+      "value": "無法擷取畫面"
+    },
+    {
+      "name": "player_subtitle_replay_to_select",
+      "value": "重播後可切換內嵌字幕。"
+    },
+    {
+      "name": "player_subtitle_switch_failed",
+      "value": "無法切換內嵌字幕。"
+    },
+    {
+      "name": "player_subtitle_unconfirmed_file",
+      "value": "系統未確認內嵌字幕。可選擇字幕檔案。"
+    },
+    {
+      "name": "player_subtitle_dash_embedded_active",
+      "value": "內嵌字幕已啟用。關閉後可選擇字幕檔案。"
+    },
+    {
+      "name": "player_subtitle_embedded_count",
+      "value": "內嵌字幕軌（%d）"
+    },
+    {
+      "name": "player_subtitle_embedded_none",
+      "value": "未找到內嵌字幕軌。可選擇字幕檔案。"
+    },
+    {
+      "name": "player_subtitle_embedded_switching",
+      "value": "正在切換內嵌字幕"
+    },
+    {
+      "name": "player_subtitle_embedded_active",
+      "value": "正在使用內嵌字幕"
+    },
+    {
+      "name": "player_subtitle_no_cue_file",
+      "value": "尚未收到此軌的字幕文字。可選擇字幕檔案。"
+    },
+    {
+      "name": "player_subtitle_embedded_off",
+      "value": "關閉內嵌字幕"
+    },
+    {
+      "name": "player_subtitle_embedded_off_confirmed",
+      "value": "內嵌字幕已關閉"
+    },
+    {
+      "name": "player_subtitle_embedded_hidden",
+      "value": "內嵌字幕已在播放器中隱藏。系統未確認關閉該軌。"
+    },
+    {
+      "name": "player_subtitle_embedded_hide",
+      "value": "隱藏內嵌字幕"
+    },
+    {
+      "name": "player_subtitle_embedded_hidden_local",
+      "value": "內嵌字幕已在播放器中隱藏。"
+    },
+    {
+      "name": "player_subtitle_files_cleared_embedded_hidden",
+      "value": "已關閉字幕檔案並隱藏內嵌字幕。"
+    },
+    {
+      "name": "player_subtitle_replace_file",
+      "value": "更換字幕檔案"
+    },
+    {
+      "name": "player_subtitle_pick_file",
+      "value": "選擇字幕檔案"
+    },
+    {
+      "name": "player_subtitle_pgs_unavailable",
+      "value": "無法使用這個 PGS 字幕"
+    },
+    {
+      "name": "player_subtitle_local_formats",
+      "value": "選擇文字字幕或 SUP。使用 VobSub 時，先選 IDX，再選配對的 SUB。"
+    },
+    {
+      "name": "player_subtitle_vobsub_partner",
+      "value": "配對的 SUB 檔案"
+    },
+    {
+      "name": "player_subtitle_vobsub_unavailable",
+      "value": "無法使用這組 VobSub 字幕"
+    },
+    {
+      "name": "player_subtitle_file_loaded",
+      "value": "已載入字幕 %s"
+    },
+    {
+      "name": "player_subtitle_all_cleared",
+      "value": "已關閉全部字幕"
+    },
+    {
+      "name": "player_subtitle_files_cleared_native_unconfirmed",
+      "value": "已關閉字幕檔案並隱藏內嵌字幕。系統未確認關閉該軌。"
+    },
+    {
+      "name": "queue_retention_keep",
+      "value": "保留播放佇列"
+    },
+    {
+      "name": "queue_retention_keep_desc",
+      "value": "儲存媒體庫中的本機音訊和影片佇列。關閉後會清除已保留的佇列。"
+    },
+    {
+      "name": "queue_retention_save_failed",
+      "value": "無法儲存佇列設定，請重試。"
+    },
+    {
+      "name": "queue_retention_play_saved",
+      "value": "播放已保留的佇列"
+    },
+    {
+      "name": "queue_retention_saved_count",
+      "value": "已保留 %d 個項目"
+    },
+    {
+      "name": "queue_retention_skipped",
+      "value": "已略過 %d 個無法使用的佇列項目"
+    },
+    {
+      "name": "queue_retention_corrupt",
+      "value": "無法讀取已保留的佇列。"
+    },
+    {
+      "name": "queue_retention_restore_failed",
+      "value": "無法播放已保留的佇列，請重試。"
+    },
+    {
+      "name": "playlist_lock_card",
+      "value": "已上鎖的播放清單"
+    },
+    {
+      "name": "playlist_lock_enable",
+      "value": "為播放清單上鎖"
+    },
+    {
+      "name": "playlist_lock_open",
+      "value": "解鎖播放清單"
+    },
+    {
+      "name": "playlist_lock_remove",
+      "value": "移除播放清單鎖"
+    },
+    {
+      "name": "playlist_lock_enable_note",
+      "value": "上鎖完成後，查看播放清單需要輸入 PIN。媒體檔案不會加密。設定中斷時，請用原 PIN 重試。"
+    },
+    {
+      "name": "playlist_lock_remove_note",
+      "value": "移除鎖定後，無需 PIN 即可查看播放清單及其中的項目。"
+    },
+    {
+      "name": "playlist_lock_pin",
+      "value": "播放清單 PIN"
+    },
+    {
+      "name": "playlist_lock_repeat_pin",
+      "value": "再次輸入 PIN"
+    },
+    {
+      "name": "playlist_lock_pin_rule",
+      "value": "請輸入 4 到 6 位數字。"
+    },
+    {
+      "name": "playlist_lock_mismatch",
+      "value": "兩次輸入的 PIN 不一致。"
+    },
+    {
+      "name": "playlist_lock_pin_incorrect",
+      "value": "PIN 不正確，請重試。"
+    },
+    {
+      "name": "playlist_lock_retry_later",
+      "value": "嘗試次數過多，請稍後再試。"
+    },
+    {
+      "name": "playlist_lock_unavailable",
+      "value": "無法驗證播放清單鎖的狀態。請重試。"
+    },
+    {
+      "name": "playlist_lock_empty",
+      "value": "此清單沒有可顯示的項目。"
+    },
+    {
+      "name": "theme_amoled",
+      "value": "AMOLED 純黑"
+    },
+    {
+      "name": "theme_save_failed",
+      "value": "無法儲存主題，請重試。"
+    }
+  ]
+}

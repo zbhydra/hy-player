@@ -1,0 +1,147 @@
+TAP version 13
+# Subtest: picker cancellation preserves playing and cleans an owned connection even before Start
+ok 1 - picker cancellation preserves playing and cleans an owned connection even before Start
+  ---
+  type: 'test'
+  ...
+# Subtest: start waits for true pause and rollback waits for true playing on the same FD and lease
+ok 2 - start waits for true pause and rollback waits for true playing on the same FD and lease
+  ---
+  type: 'test'
+  ...
+# Subtest: unavailable controller and rejected Start preserve the expected local intent
+ok 3 - unavailable controller and rejected Start preserve the expected local intent
+  ---
+  type: 'test'
+  ...
+# Subtest: already submitted local Play drains before a fresh pause can allow cast Start
+ok 4 - already submitted local Play drains before a fresh pause can allow cast Start
+  ---
+  type: 'test'
+  ...
+# Subtest: remote disconnect and consent withdrawal both recover a still-authorized original FD
+ok 5 - remote disconnect and consent withdrawal both recover a still-authorized original FD
+  ---
+  type: 'test'
+  ...
+# Subtest: an early disconnect cannot outrun Start or give a new Window owner automatic audio
+ok 6 - an early disconnect cannot outrun Start or give a new Window owner automatic audio
+  ---
+  type: 'test'
+  ...
+# Subtest: a different current target and a stale 6600109 cannot discharge the old attempt
+ok 7 - a different current target and a stale 6600109 cannot discharge the old attempt
+  ---
+  type: 'test'
+  ...
+# Subtest: cast hold guards both Engine A play paths and Surface error recovery
+ok 8 - cast hold guards both Engine A play paths and Surface error recovery
+  ---
+  type: 'test'
+  ...
+# Subtest: rollback waits for a same-lease Surface rebound before it seeks
+ok 9 - rollback waits for a same-lease Surface rebound before it seeks
+  ---
+  type: 'test'
+  ...
+# Subtest: the ordinary AVSession STOP cancels a pending rollback seek and calls native local Stop
+ok 10 - the ordinary AVSession STOP cancels a pending rollback seek and calls native local Stop
+  ---
+  type: 'test'
+  ...
+# Subtest: ordinary STOP is the last native action when a rollback Play is already pending
+ok 11 - ordinary STOP is the last native action when a rollback Play is already pending
+  ---
+  type: 'test'
+  ...
+{"scenario":"remote-start-deadline","verdict":"deferred","mediaClosed":1,"controllerReleased":1,"remoteStopped":0,"nativePlays":1,"localState":"paused","blocksLocalPlay":true}
+# Subtest: audit: an unanswered remote Start reaches its own deadline with no other user action
+ok 12 - audit: an unanswered remote Start reaches its own deadline with no other user action
+  ---
+  type: 'test'
+  ...
+{"scenario":"stop-after-rollback-timeout","verdict":"deferred","stoppedBeforeLocalPlaySettled":0,"localState":"stopped","localStops":1,"localPlays":2,"remoteStopped":1}
+# Subtest: audit: ordinary Stop remains last after recovery times out with submitted local Play
+ok 13 - audit: ordinary Stop remains last after recovery times out with submitted local Play
+  ---
+  type: 'test'
+  ...
+{"scenario":"close-while-stop-waits","closed":true,"sdkReleases":1,"nativeState":"released","fdsClosed":1,"remainingRoutes":0,"remoteStopped":1}
+# Subtest: audit: Close releases the original FD even while ordinary Stop awaits an unresolved rollback Play
+ok 14 - audit: Close releases the original FD even while ordinary Stop awaits an unresolved rollback Play
+  ---
+  type: 'test'
+  ...
+# Subtest: V2: the Start deadline stays sealed until late Start settles and its own target stops
+ok 15 - V2: the Start deadline stays sealed until late Start settles and its own target stops
+  ---
+  type: 'test'
+  ...
+# Subtest: V2: Close after a timed-out rollback leaves a replacement owner outside the old Stop
+ok 16 - V2: Close after a timed-out rollback leaves a replacement owner outside the old Stop
+  ---
+  type: 'test'
+  ...
+# Subtest: V2: a delayed Stop expires when Surface recovery replaces the native source
+ok 17 - V2: a delayed Stop expires when Surface recovery replaces the native source
+  ---
+  type: 'test'
+  ...
+# Subtest: a picker acknowledgement can precede the selected connection without granting or starting media
+ok 18 - a picker acknowledgement can precede the selected connection without granting or starting media
+  ---
+  type: 'test'
+  ...
+# Subtest: an acknowledged picker with unknown output never grants media or starts playback
+ok 19 - an acknowledged picker with unknown output never grants media or starts playback
+  ---
+  type: 'test'
+  ...
+# Subtest: Start acknowledgement and unrelated or incomplete states cannot publish playback
+ok 20 - Start acknowledgement and unrelated or incomplete states cannot publish playback
+  ---
+  type: 'test'
+  ...
+# Subtest: a newer paused event supersedes a matching playing event before the command settles
+ok 21 - a newer paused event supersedes a matching playing event before the command settles
+  ---
+  type: 'test'
+  ...
+# Subtest: an output change while local pause is pending prevents Start and leaves the other device alone
+ok 22 - an output change while local pause is pending prevents Start and leaves the other device alone
+  ---
+  type: 'test'
+  ...
+# Subtest: an acknowledged Start without confirmed playback reaches its deadline and stops its own device
+ok 23 - an acknowledged Start without confirmed playback reaches its deadline and stops its own device
+  ---
+  type: 'test'
+  ...
+# Subtest: losing the native local pause after verification still prevents Start
+ok 24 - losing the native local pause after verification still prevents Start
+  ---
+  type: 'test'
+  ...
+# Subtest: output replacement after a successful command prevents remote playing publication
+ok 25 - output replacement after a successful command prevents remote playing publication
+  ---
+  type: 'test'
+  ...
+# Subtest: an inactive media lease cannot pause local playback or submit remote start
+ok 26 - an inactive media lease cannot pause local playback or submit remote start
+  ---
+  type: 'test'
+  ...
+# Subtest: lease revoked after local pause prevents the remote command and retires media
+ok 27 - lease revoked after local pause prevents the remote command and retires media
+  ---
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

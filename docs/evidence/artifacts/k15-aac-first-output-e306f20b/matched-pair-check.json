@@ -1,0 +1,7 @@
+{
+  "script": "k15-aac-first-output-diagnostic-20261124/compare_trials.py",
+  "scriptSha256": "3d8c4d21915749a763ae35c934b3a4ae600f5453ce3aa81cc186b39c1652564c",
+  "exitCode": 2,
+  "stdout": "",
+  "stderr": "usage: compare_trials.py [-h] --pid PID --a-run A_RUN --b-run B_RUN raw_log\ncompare_trials.py: error: Trial A reached no eight-packet window.\n"
+}

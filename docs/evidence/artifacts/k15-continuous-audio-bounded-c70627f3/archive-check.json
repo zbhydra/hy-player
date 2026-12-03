@@ -1,0 +1,44 @@
+{
+  "signedPackage": {
+    "source": ".tmp/k15-continuous-audio-bounded-sdk-20261124/k15-continuous-audio-bounded-signed.hap",
+    "sha256": "c70627f321a00b1d5570ed518ee32657361f80649cbb4ca4bc70f0ddbbb1798c"
+  },
+  "originalBuildManifest": {
+    "source": ".tmp/k15-continuous-audio-bounded-sdk-20261124/SHA256SUMS",
+    "entries": 18,
+    "sha256": "76f006420d4ee558e602a1e9413fb94d33f837d85743c604f1ad87b8cff9fea4",
+    "memberBase": ".tmp/k15-continuous-audio-bounded-sdk-20261124"
+  },
+  "originalSourceManifest": {
+    "source": ".tmp/k15-continuous-audio-bounded-sdk-20261124/source.sha256",
+    "entries": 33,
+    "sha256": "4686b57c7007fdbf2552c8468b86109e990a57a2d0c2c13e29d62dcb6bc9e70c",
+    "memberBase": ".tmp/k15-continuous-audio-bounded-sdk-20261124/app"
+  },
+  "originalCheckerManifest": {
+    "source": ".tmp/k15-continuous-audio-check-v2-20261124/SHA256SUMS",
+    "entries": 4,
+    "sha256": "d220eda204184685d0776ae0d02915de81e17acef9e7ee45aa5b8b9a7b212e7d",
+    "memberBase": ".tmp/k15-continuous-audio-check-v2-20261124"
+  },
+  "actualDeviceManifest": {
+    "source": ".tmp/k15-bounded-audio-m0-retest-20261124/device/device-artifacts.sha256",
+    "entries": 33,
+    "sha256": "b2b60b43a2b63312c8ea6faddd354e6cb9e5b429d5f9cf08cee67f1c8b567768",
+    "memberBase": ".tmp/k15-bounded-audio-m0-retest-20261124/device"
+  },
+  "previousBootBlockedManifest": {
+    "source": ".tmp/k15-continuous-audio-bounded-sdk-20261124/device/device-artifacts.sha256",
+    "entries": 15,
+    "sha256": "5e903cce899d91f6351f0dc1422d3d2afbc63072257e4c52129091f28d04a1be",
+    "memberBase": ".tmp/k15-continuous-audio-bounded-sdk-20261124/device"
+  },
+  "previousV1RawLog": {
+    "path": "../k15-continuous-audio-v1-75da7b7c/raw-hilog.log",
+    "sha256": "854005d0a257b541f4b75e0d04abbf8ae23627f3e384d9ee39f34621442ce17c"
+  },
+  "sameBootOfficialShutdown": {
+    "path": "../gt1-dash-static-b40c0fea/stop-and-hdc.json",
+    "sha256": "a0ec906ecf3c115e4a2b88ebb381b7ae63f1301a1356f59d29388c2070ecdf3b"
+  }
+}

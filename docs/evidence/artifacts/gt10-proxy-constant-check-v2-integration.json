@@ -1,0 +1,110 @@
+{
+  "patchSha256": "eaed00efefcf7a07a91b6daf11697f8212380af28fa7d85c1630f3f9de433832",
+  "validatedFreezeFiles": 18,
+  "mainBefore": {
+    "docs/research/11-security-privacy.md": "985c5dcfa2b4d9aefae4a3d47178b119143dfa87f9b0aac103f76d8809ed5736",
+    "docs/research/93-security-threat-model.md": "0e6501a53f7d61e9ca499c29e76a045b54df4d603d97a9d106e4f33ec85c57e6",
+    "docs/research/09-cast-background-pip.md": "249270f1404bb9162fcd5cf0cf335bce11d9565f3724e7ac6dd0fe45ef009310",
+    "docs/research/92-performance.md": "f3ec3b8334777885a8984d63e442c8f11aa25213b1b51801d14a3438561b488a",
+    "docs/ARCHITECTURE.md": "64707aaed1e6195feff8d67c96081405b0b9122a6495f5c79c7a9852c448c65a",
+    "scripts/validate_evidence.py": "6e6823c1a8ba4c37ae541f0e9027fb9ac773805f4e6db1dba044b31e82b78fce",
+    "entry/src/main/ets/features/wifi/WifiTransferService.ets": "77065671cdbe5e91ff5f87104cf41af6e5171d87a7ed0261f1828af80e4341a1"
+  },
+  "mainAfter": {
+    "docs/research/11-security-privacy.md": "f8c55b761be7714605b31002df02d3ee6c6a4e941b5a070add8273d72fb11dc2",
+    "docs/research/93-security-threat-model.md": "998d7bf97ea62ed0cd5f312fcf751fd06791ebc25525f651c7f0ab4c814c0742",
+    "docs/research/09-cast-background-pip.md": "249270f1404bb9162fcd5cf0cf335bce11d9565f3724e7ac6dd0fe45ef009310",
+    "docs/research/92-performance.md": "f3ec3b8334777885a8984d63e442c8f11aa25213b1b51801d14a3438561b488a",
+    "docs/ARCHITECTURE.md": "64707aaed1e6195feff8d67c96081405b0b9122a6495f5c79c7a9852c448c65a",
+    "scripts/validate_evidence.py": "6e6823c1a8ba4c37ae541f0e9027fb9ac773805f4e6db1dba044b31e82b78fce",
+    "entry/src/main/ets/features/wifi/WifiTransferService.ets": "77065671cdbe5e91ff5f87104cf41af6e5171d87a7ed0261f1828af80e4341a1",
+    "scripts/validate_proxy_constants.py": "2881c8b291f159896fe46e4613a814c63f854b1b196ef055a7366aa173f704c5"
+  },
+  "changedPaths": [
+    "docs/research/11-security-privacy.md",
+    "docs/research/93-security-threat-model.md",
+    "scripts/validate_proxy_constants.py"
+  ],
+  "strictReplayExactBytes": true,
+  "mainScriptDefaultExit": 0,
+  "mainScriptRuntimeRequiredExit": 2,
+  "mainScriptOutput": [
+    "投屏代理规约与生产 Wi-Fi 传输有效期通过本地一致性检查。",
+    "投屏代理运行时常量尚未对账，G-T10 保持 OPEN。"
+  ],
+  "hostCaseCount": 16,
+  "hostTestOutput": [
+    "ArkTS literal masking preserves positions and executable template references",
+    "candidate exit 0",
+    "cast runtime required exit 2",
+    "09 TTL drift exit 1",
+    "11 active limit drift exit 1",
+    "11 repeated idle drift exit 1",
+    "93 missing CPU reference row exit 1",
+    "92 CPU budget drift exit 1",
+    "ARCH legacy route exit 1",
+    "ARCH legacy TTL exit 1",
+    "literal in F-03 conflict history exit 0",
+    "production Wi-Fi TTL drift exit 1",
+    "severed Wi-Fi expiry link exit 1",
+    "severed Wi-Fi stop link exit 1",
+    "commented Wi-Fi expiry assignment exit 1",
+    "commented Wi-Fi stop timer exit 1",
+    "reversed ARCH TTL bound exit 1",
+    "16 offline checks passed"
+  ],
+  "independentReplayOutput": [
+    "Frozen baseline rc=0 | 投屏代理规约与生产 Wi-Fi 传输有效期通过本地一致性检查。 投屏代理运行时常量尚未对账，G-T10 保持 OPEN。",
+    "Cast runtime required rc=2 | 投屏代理规约与生产 Wi-Fi 传输有效期通过本地一致性检查。 投屏代理运行时常量尚未对账，G-T10 保持 OPEN。",
+    "Commented Wi-Fi expiry assignment rc=1 | entry/src/main/ets/features/wifi/WifiTransferService.ets 的 doStart 缺少使用 TOKEN_TTL_MS 的 expiresAt 赋值",
+    "Commented Wi-Fi stop timer rc=1 | entry/src/main/ets/features/wifi/WifiTransferService.ets 的 doStart 缺少使用 TOKEN_TTL_MS 的停服定时器",
+    "Reversed architecture TTL bound rc=1 | ARCHITECTURE.md:1454 的投屏 TTL 条款应使用 ≤ 或 <= 并列出括号内的硬上限"
+  ],
+  "gateStatus": "OPEN",
+  "standardValidators": {
+    "validate_claims.py": {
+      "sameOutputAndExit": true,
+      "before": {
+        "exit": 0,
+        "out": "P0 119 项、229 个范围，内部待验 229，符合结构化证据要求的对外声明 0。\n扫描 4 份资源、132 个 ArkTS 源文件中的可见字面量、0 份发布文案，命中 0。\n声明本地校验通过。发布文案仍需人工复核。\n",
+        "err": ""
+      },
+      "after": {
+        "exit": 0,
+        "out": "P0 119 项、229 个范围，内部待验 229，符合结构化证据要求的对外声明 0。\n扫描 4 份资源、132 个 ArkTS 源文件中的可见字面量、0 份发布文案，命中 0。\n声明本地校验通过。发布文案仍需人工复核。\n",
+        "err": ""
+      },
+      "afterOutputSha256": "c5074b0c9e6132c06c07cecf3e1dfafa113fe1c9eb162fbcb464366ef0bad492"
+    },
+    "validate_evidence.py": {
+      "sameOutputAndExit": true,
+      "before": {
+        "exit": 0,
+        "out": "215 个功能（E 132 / D 53 / C 30），274 个用例，28 个验收组\nE 主等级含 D 子能力 103 项，其中 P0 78 项\nROADMAP 记载 49 个功能子范围和 28 个组的 E 进展\n给定清单含 3 份 manifest，0 条结果通过构建和附件校验\ndocs/research/94-test-matrix.md:1544 记载 273 条独立用例，当前 274 条并有 5 个仅引用或示例 ID\n",
+        "err": ""
+      },
+      "after": {
+        "exit": 0,
+        "out": "215 个功能（E 132 / D 53 / C 30），274 个用例，28 个验收组\nE 主等级含 D 子能力 103 项，其中 P0 78 项\nROADMAP 记载 49 个功能子范围和 28 个组的 E 进展\n给定清单含 3 份 manifest，0 条结果通过构建和附件校验\ndocs/research/94-test-matrix.md:1544 记载 273 条独立用例，当前 274 条并有 5 个仅引用或示例 ID\n",
+        "err": ""
+      },
+      "afterOutputSha256": "496192161b050d84b876ca09b8e3445c22b7df66db42818baeceb2bf62354dbf"
+    },
+    "validate_performance_refs.py": {
+      "sameOutputAndExit": true,
+      "before": {
+        "exit": 0,
+        "out": "核对 82 项权威预算、16 处引用、16 个明确摘录的数值。\n",
+        "err": ""
+      },
+      "after": {
+        "exit": 0,
+        "out": "核对 82 项权威预算、16 处引用、16 个明确摘录的数值。\n",
+        "err": ""
+      },
+      "afterOutputSha256": "6205eadcdf71cf7dd168c8cd112efd56ef9ca8e5c30bf124c7ea8f34aacf13ef"
+    }
+  },
+  "temporaryReplaysRemoved": true,
+  "pycacheCreated": false
+}

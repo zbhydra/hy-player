@@ -1,0 +1,15 @@
+{
+  "sdk": "26.0.0.105",
+  "packages": {
+    "debug": {
+      "file": "hyplayer-c06-cast-recovery-v2-debug-unsigned.hap",
+      "bytes": 24674623,
+      "sha256": "b50e69683ede39006b471a11fd137ccd502842fc0ab1a20efc9d37e0e6095df1"
+    },
+    "release": {
+      "file": "hyplayer-c06-cast-recovery-v2-release-unsigned.hap",
+      "bytes": 16231617,
+      "sha256": "5ac34fca8fca2fbc0d4c4461164d322981358080826f6a3bd2adcfeaf231cfba"
+    }
+  }
+}

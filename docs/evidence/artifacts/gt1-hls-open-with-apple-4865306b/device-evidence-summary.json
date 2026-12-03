@@ -1,0 +1,144 @@
+{
+  "installedSignedSha256": "4865306b82e0c1a212dc8d7b7356a3cc1c8d4679d7540804e67d5ea1545f54c7",
+  "deviceScope": "M0_Phone_Land API 26 x86_64",
+  "pid": 3752,
+  "previewRun": 1,
+  "cancelAndPreconfirmationWithoutMediaDispatch": [
+    {
+      "path": "consent/before-privacy-scoped.log",
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "consent/raw-hilog.log",
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    },
+    {
+      "path": "cancel/before-tap.log",
+      "sha256": "001bc326bdd4507b9a58ad591f7659e86dca12674f5d2f742a7bb4a9b1ea1492"
+    },
+    {
+      "path": "cancel/raw-hilog.log",
+      "sha256": "149f3817b79da6c2873d979a040621d24f4549d7198cd9e5873ff8142a2a15b0"
+    },
+    {
+      "path": "preview/before-tap.log",
+      "sha256": "0614a02af112532dfd574b4a3349a717ce44730ebd542509c6b7ca025de481e0"
+    }
+  ],
+  "previewRawSha256": "1ce6a308d96238e0362d3e68249cd68fb8c5d51bbfee4e9892e56b14a534bd6d",
+  "requests": [
+    {
+      "ordinal": 0,
+      "lines": {
+        "sdkDispatch": 23,
+        "sdkResponse": 33,
+        "sdkDestroy": 34,
+        "bodyAccepted": 35,
+        "planReady": 36
+      },
+      "sdkDispatchAtDevice": "11-24 20:32:31.789",
+      "sdkResponseAtDevice": "11-24 20:32:32.882",
+      "acceptedBytes": 6701
+    },
+    {
+      "ordinal": 1,
+      "lines": {
+        "sdkDispatch": 46,
+        "sdkResponse": 47,
+        "sdkDestroy": 48,
+        "bodyAccepted": 49
+      },
+      "sdkDispatchAtDevice": "11-24 20:32:32.990",
+      "sdkResponseAtDevice": "11-24 20:32:34.017",
+      "acceptedBytes": 291588
+    },
+    {
+      "ordinal": 2,
+      "lines": {
+        "sdkDispatch": 50,
+        "sdkResponse": 52,
+        "sdkDestroy": 53,
+        "bodyAccepted": 54
+      },
+      "sdkDispatchAtDevice": "11-24 20:32:34.047",
+      "sdkResponseAtDevice": "11-24 20:32:35.021",
+      "acceptedBytes": 288204
+    },
+    {
+      "ordinal": 3,
+      "lines": {
+        "sdkDispatch": 55,
+        "sdkResponse": 56,
+        "sdkDestroy": 57,
+        "bodyAccepted": 58
+      },
+      "sdkDispatchAtDevice": "11-24 20:32:35.040",
+      "sdkResponseAtDevice": "11-24 20:32:35.405",
+      "acceptedBytes": 293280
+    }
+  ],
+  "observedPeakConcurrentSegmentRequests": 1,
+  "scope": "One directed Want cancel followed by one directed Want preview after the normal privacy selection.",
+  "threeSegmentPlan": "11-24 20:32:32.885  3752  3752 I A00000/AppleHlsPreview: run=1 ordinal=0 event=planReady segments=3",
+  "syntheticHlsAssignment": "11-24 20:32:32.889  3752  3752 I A00000/AvProbe: setMediaSource kind=hls",
+  "deviceTimeline": [
+    "11-24 20:32:31.653  3752  3752 I A00000/HlsOpenProbe: event=decision choice=open_hls_vod",
+    "11-24 20:32:31.691  3752  3752 I A00000/HlsOpenProbe: event=handoffConsumed",
+    "11-24 20:32:31.789  3752  3752 I A00000/AppleHlsPreview: run=1 ordinal=0 event=sdkDispatch",
+    "11-24 20:32:32.885  3752  3752 I A00000/AppleHlsPreview: run=1 ordinal=0 event=planReady segments=3",
+    "11-24 20:32:32.889  3752  3752 I A00000/AvProbe: setMediaSource kind=hls",
+    "11-24 20:32:44.830  3752  3752 I A00000/AvProbe: prepared duration=29930ms video=400x300",
+    "11-24 20:32:44.907  3752  3752 I A00000/AvProbe: startRenderFrame (first frame handed to display module)",
+    "11-24 20:32:45.092  3752  3752 I A00000/AvProbe: stateChange playing reason=USER",
+    "11-24 20:33:15.028  3752  3752 I A00000/AvProbe: stateChange completed reason=USER",
+    "11-24 20:33:16.793  3752  3752 I A00000/AvProbe: release() resolved attempt=0"
+  ],
+  "nativeMediaDurationMs": 29930,
+  "videoSize": [
+    400,
+    300
+  ],
+  "deviceDecisionToFirstFrameMs": 13254,
+  "devicePlayingToCompletedMs": 29936,
+  "appScreenshotSha256": "59397fc4623abf58f8c1347443e27cbbdd85df6d38da99d11f546f471aede457",
+  "visibleScreenshot": "Gear 1 test pattern at 0:02 of 0:29 in player controls.",
+  "noPendingRequestsAtObservedReturn": true,
+  "cleanup": {
+    "probeAbsent": true,
+    "layoutAbsent": true,
+    "temporarySurfaceAbsent": true,
+    "retainedMainSignedAssociation": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b",
+    "mainMetadataReadOnlyBeforeAfter": {
+      "bundleName": "com.hy.player",
+      "versionName": "1.0.0",
+      "versionCode": 1000000,
+      "debug": true
+    },
+    "mainMetadataReadOnlyMatches": true
+  },
+  "officialStop": {
+    "officialStop": {
+      "rc": 0,
+      "stdout": "Stop emulator M0_Phone_Land successfully",
+      "stderr": ""
+    },
+    "officialM0IsRunning": false,
+    "observedAfterStop": [
+      "true",
+      "true",
+      "false"
+    ],
+    "targets": {
+      "rc": 0,
+      "stdout": "[Empty]",
+      "stderr": ""
+    },
+    "forwardings": {
+      "rc": 0,
+      "stdout": "[Empty]",
+      "stderr": ""
+    },
+    "retainedMainSignedAssociation": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b",
+    "checkedAt": "2026-11-24T20:34:15.738+08:00"
+  }
+}

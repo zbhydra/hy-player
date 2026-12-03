@@ -1,0 +1,106 @@
+11-24 17:29:38.803  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=0 event=start
+11-24 17:29:38.810  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=7 event=planReady mpdBytes=1079 root=https://127.0.0.1:1/gt1-dash-vod/145055c4a4b843bc9942ea4173c0a439/manifest.mpd
+11-24 17:29:38.895  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=93 event=nativeState state=initialized retired=false
+11-24 17:29:38.971  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=168 event=nativeOpen id=1 expected=1079 url=https://127.0.0.1:1/gt1-dash-vod/145055c4a4b843bc9942ea4173c0a439/manifest.mpd
+11-24 17:29:38.971  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=169 event=nativeRead id=1 offset=0 length=-1 retired=false
+11-24 17:29:38.972  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=170 event=nativeHeader id=1 length=1079 range=-
+11-24 17:29:38.972  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=170 event=nativeOffer id=1 offset=0 bytes=1079
+11-24 17:29:38.973  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=170 event=nativeData id=1 offset=0 accepted=1079
+11-24 17:29:38.997  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=195 event=nativeFinish id=1 status=0 bytes=1079
+11-24 17:29:39.065  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=263 event=nativeOpen id=2 expected=806 url=https://127.0.0.1:1/gt1-dash-vod/145055c4a4b843bc9942ea4173c0a439/r-init-0.m4s
+11-24 17:29:39.066  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=263 event=nativeRead id=2 offset=0 length=-1 retired=false
+11-24 17:29:39.066  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=264 event=nativeHeader id=2 length=806 range=-
+11-24 17:29:39.066  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=264 event=fixtureRead file=init-0.m4s delayMs=0
+11-24 17:29:39.067  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=265 event=fixtureReply file=init-0.m4s bytes=806
+11-24 17:29:39.067  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=265 event=nativeOffer id=2 offset=0 bytes=806
+11-24 17:29:39.068  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=266 event=nativeData id=2 offset=0 accepted=806
+11-24 17:29:39.081  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=279 event=nativeFinish id=2 status=0 bytes=806
+11-24 17:29:39.082  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=279 event=nativeClose id=2 retired=false known=true reads=1 accepted=806 finish=0
+11-24 17:29:39.082  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=280 event=nativeOpen id=3 expected=24534 url=https://127.0.0.1:1/gt1-dash-vod/145055c4a4b843bc9942ea4173c0a439/r-segment-0-01.m4s
+11-24 17:29:39.082  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=280 event=nativeRead id=3 offset=0 length=-1 retired=false
+11-24 17:29:39.084  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=281 event=nativeHeader id=3 length=24534 range=-
+11-24 17:29:39.084  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=282 event=fixtureRead file=segment-0-01.m4s delayMs=0
+11-24 17:29:39.084  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=282 event=fixtureReply file=segment-0-01.m4s bytes=24534
+11-24 17:29:39.085  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=283 event=nativeOffer id=3 offset=0 bytes=24534
+11-24 17:29:39.086  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=283 event=nativeData id=3 offset=0 accepted=24534
+11-24 17:29:39.097  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=294 event=nativeFinish id=3 status=0 bytes=24534
+11-24 17:29:39.097  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=294 event=nativeClose id=3 retired=false known=true reads=1 accepted=24534 finish=0
+11-24 17:29:39.097  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=295 event=nativeOpen id=4 expected=25451 url=https://127.0.0.1:1/gt1-dash-vod/145055c4a4b843bc9942ea4173c0a439/r-segment-0-02.m4s
+11-24 17:29:39.098  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=296 event=nativeRead id=4 offset=0 length=-1 retired=false
+11-24 17:29:39.099  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=297 event=nativeHeader id=4 length=25451 range=-
+11-24 17:29:39.099  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=297 event=fixtureRead file=segment-0-02.m4s delayMs=0
+11-24 17:29:39.099  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=297 event=fixtureReply file=segment-0-02.m4s bytes=25451
+11-24 17:29:39.100  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=297 event=nativeOffer id=4 offset=0 bytes=25451
+11-24 17:29:39.100  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=298 event=nativeData id=4 offset=0 accepted=25451
+11-24 17:29:39.117  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=314 event=nativeFinish id=4 status=0 bytes=25451
+11-24 17:29:39.117  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=314 event=nativeClose id=4 retired=false known=true reads=1 accepted=25451 finish=0
+11-24 17:29:39.118  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=315 event=nativeOpen id=5 expected=28899 url=https://127.0.0.1:1/gt1-dash-vod/145055c4a4b843bc9942ea4173c0a439/r-segment-0-03.m4s
+11-24 17:29:39.118  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=316 event=nativeRead id=5 offset=0 length=-1 retired=false
+11-24 17:29:39.119  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=317 event=nativeHeader id=5 length=28899 range=-
+11-24 17:29:39.119  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=317 event=fixtureRead file=segment-0-03.m4s delayMs=0
+11-24 17:29:39.120  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=318 event=fixtureReply file=segment-0-03.m4s bytes=28899
+11-24 17:29:39.120  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=318 event=nativeOffer id=5 offset=0 bytes=28899
+11-24 17:29:39.121  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=319 event=nativeData id=5 offset=0 accepted=28899
+11-24 17:29:39.133  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=331 event=nativeFinish id=5 status=0 bytes=28899
+11-24 17:29:39.134  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=332 event=nativeClose id=5 retired=false known=true reads=1 accepted=28899 finish=0
+11-24 17:29:39.135  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=333 event=nativeOpen id=6 expected=30183 url=https://127.0.0.1:1/gt1-dash-vod/145055c4a4b843bc9942ea4173c0a439/r-segment-0-04.m4s
+11-24 17:29:39.136  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=334 event=nativeRead id=6 offset=0 length=-1 retired=false
+11-24 17:29:39.137  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=335 event=nativeHeader id=6 length=30183 range=-
+11-24 17:29:39.137  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=335 event=fixtureRead file=segment-0-04.m4s delayMs=0
+11-24 17:29:39.138  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=336 event=fixtureReply file=segment-0-04.m4s bytes=30183
+11-24 17:29:39.139  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=336 event=nativeOffer id=6 offset=0 bytes=30183
+11-24 17:29:39.140  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=338 event=nativeData id=6 offset=0 accepted=30183
+11-24 17:29:39.152  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=350 event=nativeFinish id=6 status=0 bytes=30183
+11-24 17:29:39.337  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=535 event=nativeState state=prepared retired=false
+11-24 17:29:39.337  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=535 event=prepared durationMs=4000 video=320x180
+11-24 17:29:39.362  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=559 event=firstFrame video=320x180
+11-24 17:29:39.363  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=560 event=nativeState state=playing retired=false
+11-24 17:29:43.281  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=4479 event=nativeState state=completed retired=false
+11-24 17:29:43.281  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=4479 event=retireRequest reason=completed firstFrame=true state=completed
+11-24 17:29:43.282  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=4479 event=ownerRetired
+11-24 17:29:43.282  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=4479 event=delegateRetired awaitingNativeClose=2
+11-24 17:29:43.381  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=4579 event=nativeState state=released retired=true
+11-24 17:29:43.381  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=4579 event=nativeRelease state=released
+11-24 17:29:43.389  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=4586 event=nativeClose id=6 retired=true known=true reads=1 accepted=30183 finish=0
+11-24 17:29:43.389  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=4587 event=nativeClose id=1 retired=true known=true reads=1 accepted=1079 finish=0
+11-24 17:29:44.651  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=0 event=start
+11-24 17:29:44.653  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=2 event=planReady mpdBytes=1079 root=https://127.0.0.1:1/gt1-dash-vod/9c3596cd7cf8449099734c1015b386fd/manifest.mpd
+11-24 17:29:44.676  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=25 event=nativeState state=initialized retired=false
+11-24 17:29:44.702  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=51 event=nativeOpen id=1 expected=1079 url=https://127.0.0.1:1/gt1-dash-vod/9c3596cd7cf8449099734c1015b386fd/manifest.mpd
+11-24 17:29:44.702  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=51 event=nativeRead id=1 offset=0 length=-1 retired=false
+11-24 17:29:44.703  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=52 event=nativeHeader id=1 length=1079 range=-
+11-24 17:29:44.703  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=52 event=nativeOffer id=1 offset=0 bytes=1079
+11-24 17:29:44.704  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=52 event=nativeData id=1 offset=0 accepted=1079
+11-24 17:29:44.728  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=76 event=nativeFinish id=1 status=0 bytes=1079
+11-24 17:29:44.734  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=82 event=nativeOpen id=2 expected=806 url=https://127.0.0.1:1/gt1-dash-vod/9c3596cd7cf8449099734c1015b386fd/r-init-0.m4s
+11-24 17:29:44.734  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=83 event=nativeRead id=2 offset=0 length=-1 retired=false
+11-24 17:29:44.737  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=85 event=nativeHeader id=2 length=806 range=-
+11-24 17:29:44.737  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=85 event=fixtureRead file=init-0.m4s delayMs=0
+11-24 17:29:44.738  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=86 event=fixtureReply file=init-0.m4s bytes=806
+11-24 17:29:44.738  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=87 event=nativeOffer id=2 offset=0 bytes=806
+11-24 17:29:44.739  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=88 event=nativeData id=2 offset=0 accepted=806
+11-24 17:29:44.759  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=108 event=nativeFinish id=2 status=0 bytes=806
+11-24 17:29:44.760  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=108 event=nativeClose id=2 retired=false known=true reads=1 accepted=806 finish=0
+11-24 17:29:44.760  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=109 event=nativeOpen id=3 expected=24534 url=https://127.0.0.1:1/gt1-dash-vod/9c3596cd7cf8449099734c1015b386fd/r-segment-0-01.m4s
+11-24 17:29:44.761  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=110 event=nativeRead id=3 offset=0 length=-1 retired=false
+11-24 17:29:44.766  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=115 event=nativeHeader id=3 length=24534 range=-
+11-24 17:29:44.767  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=115 event=fixtureRead file=segment-0-01.m4s delayMs=8000
+11-24 17:29:46.023  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1372 event=retireRequest reason=button firstFrame=false state=initialized
+11-24 17:29:46.023  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1372 event=ownerRetired
+11-24 17:29:46.023  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1372 event=fixtureCancel file=segment-0-01.m4s wasPending=true
+11-24 17:29:46.023  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1372 event=delegateRetired awaitingNativeClose=2
+11-24 17:29:46.024  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1372 event=nativeStopByRelease state=initialized
+11-24 17:29:46.026  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1375 event=nativeClose id=3 retired=true known=true reads=1 accepted=0 finish=-1
+11-24 17:29:46.027  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1375 event=nativeOpen rejected retired=true url=https://127.0.0.1:1/gt1-dash-vod/9c3596cd7cf8449099734c1015b386fd/r-segment-0-02.m4s
+11-24 17:29:46.029  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1376 event=nativeOpen rejected retired=true url=https://127.0.0.1:1/gt1-dash-vod/9c3596cd7cf8449099734c1015b386fd/r-segment-0-02.m4s
+11-24 17:29:46.034  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1383 event=nativeOpen rejected retired=true url=https://127.0.0.1:1/gt1-dash-vod/9c3596cd7cf8449099734c1015b386fd/r-segment-0-02.m4s
+11-24 17:29:46.035  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1384 event=nativeOpen rejected retired=true url=https://127.0.0.1:1/gt1-dash-vod/9c3596cd7cf8449099734c1015b386fd/r-segment-0-02.m4s
+11-24 17:29:46.035  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1384 event=nativeState state=released retired=true
+11-24 17:29:46.035  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1384 event=nativeRelease state=released
+11-24 17:29:46.037  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1386 event=nativeOpen rejected retired=true url=https://127.0.0.1:1/gt1-dash-vod/9c3596cd7cf8449099734c1015b386fd/r-segment-0-02.m4s
+11-24 17:29:46.038  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1386 event=nativeOpen rejected retired=true url=https://127.0.0.1:1/gt1-dash-vod/9c3596cd7cf8449099734c1015b386fd/r-segment-0-02.m4s
+11-24 17:29:46.038  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1387 event=nativeOpen rejected retired=true url=https://127.0.0.1:1/gt1-dash-vod/9c3596cd7cf8449099734c1015b386fd/r-segment-0-02.m4s
+11-24 17:29:46.039  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1388 event=nativeOpen rejected retired=true url=https://127.0.0.1:1/gt1-dash-vod/9c3596cd7cf8449099734c1015b386fd/r-segment-0-02.m4s
+11-24 17:29:46.040  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1389 event=nativeOpen rejected retired=true url=https://127.0.0.1:1/gt1-dash-vod/9c3596cd7cf8449099734c1015b386fd/r-segment-0-02.m4s
+11-24 17:29:46.040  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1389 event=nativeOpen rejected retired=true url=https://127.0.0.1:1/gt1-dash-vod/9c3596cd7cf8449099734c1015b386fd/r-segment-0-02.m4s
+11-24 17:29:46.041  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1389 event=nativeRead id=3 offset=0 length=-1 retired=true

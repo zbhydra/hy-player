@@ -1,0 +1,125 @@
+{"selectorSize":1,"selectorCode":0,"result":"applied","phase":null}
+TAP version 13
+# Subtest: v5 normal parser to one-time import preserves stable IDs, duplicate positions, and shared public membership after reopen
+ok 1 - v5 normal parser to one-time import preserves stable IDs, duplicate positions, and shared public membership after reopen
+  ---
+  duration_ms: 257.466
+  type: 'test'
+  ...
+# Subtest: failed import rolls back both playlists, members, and marker before a successful retry
+ok 2 - failed import rolls back both playlists, members, and marker before a successful retry
+  ---
+  duration_ms: 92.8502
+  type: 'test'
+  ...
+# Subtest: ordinary rename and reorder commit together, and a protected row rejects that edit
+ok 3 - ordinary rename and reorder commit together, and a protected row rejects that edit
+  ---
+  duration_ms: 108.7534
+  type: 'test'
+  ...
+# Subtest: pending protection is durable and visible while Asset write is waiting
+ok 4 - pending protection is durable and visible while Asset write is waiting
+  ---
+  duration_ms: 98.1682
+  type: 'test'
+  ...
+# Subtest: consent loss and failed intent commit never send Asset work, and post-commit uncertainty stays protected
+ok 5 - consent loss and failed intent commit never send Asset work, and post-commit uncertainty stays protected
+  ---
+  duration_ms: 128.6879
+  type: 'test'
+  ...
+# Subtest: lost Asset add response is settled after reopen with exact operation, alias labels, and verifier bytes
+ok 6 - lost Asset add response is settled after reopen with exact operation, alias labels, and verifier bytes
+  ---
+  duration_ms: 130.1751
+  type: 'test'
+  ...
+# Subtest: known Asset rejection remains protected and a different label never receives a secret read or removal
+ok 7 - known Asset rejection remains protected and a different label never receives a secret read or removal
+  ---
+  duration_ms: 85.9969
+  type: 'test'
+  ...
+# Subtest: interrupted authorized unlock resumes only its saved intent and retains the exact ordered playlist
+ok 8 - interrupted authorized unlock resumes only its saved intent and retains the exact ordered playlist
+  ---
+  duration_ms: 153.3556
+  type: 'test'
+  ...
+# Subtest: playlist deletion rollback keeps members and pending policy after exact Asset removal
+ok 9 - playlist deletion rollback keeps members and pending policy after exact Asset removal
+  ---
+  duration_ms: 145.468
+  type: 'test'
+  ...
+# Subtest: an ownership mismatch before removal keeps the record and the placeholder
+ok 10 - an ownership mismatch before removal keeps the record and the placeholder
+  ---
+  duration_ms: 102.687
+  type: 'test'
+  ...
+# Subtest: session changes during attributes prevent a duplicate verifier read for pending and active policies
+ok 11 - session changes during attributes prevent a duplicate verifier read for pending and active policies
+  ---
+  duration_ms: 188.1346
+  type: 'test'
+  ...
+# Subtest: a cold repository finds authorized removals itself, inspects pending enable, and serializes later actions
+ok 12 - a cold repository finds authorized removals itself, inspects pending enable, and serializes later actions
+  ---
+  duration_ms: 314.5017
+  type: 'test'
+  ...
+# Subtest: a dispatched Asset add can settle after confirmation expires and leaves a protected pending row
+ok 13 - a dispatched Asset add can settle after confirmation expires and leaves a protected pending row
+  ---
+  duration_ms: 95.4664
+  type: 'test'
+  ...
+# Subtest: a verifier query authorized at dispatch yields no successful retry after its session expires
+ok 14 - a verifier query authorized at dispatch yields no successful retry after its session expires
+  ---
+  duration_ms: 91.2953
+  type: 'test'
+  ...
+# Subtest: authorization lost after the active SQL update rolls back before commit
+ok 15 - authorization lost after the active SQL update rolls back before commit
+  ---
+  duration_ms: 92.2332
+  type: 'test'
+  ...
+# Subtest: v4 legacy parser preserves Chinese and punctuation in titles and shared member order
+ok 16 - v4 legacy parser preserves Chinese and punctuation in titles and shared member order
+  ---
+  duration_ms: 110.8949
+  type: 'test'
+  ...
+# Subtest: confirmed removal with the one-alias driver keeps the other verifier and order
+ok 17 - confirmed removal with the one-alias driver keeps the other verifier and order
+  ---
+  duration_ms: 113.1618
+  type: 'test'
+  ...
+# Subtest: preflight uncertainty stays pending without dispatch, then cold recovery reuses the same command
+ok 18 - preflight uncertainty stays pending without dispatch, then cold recovery reuses the same command
+  ---
+  duration_ms: 144.9012
+  type: 'test'
+  ...
+# Subtest: remove NOT_FOUND checks attributes again and waits for confirmed absence
+ok 19 - remove NOT_FOUND checks attributes again and waits for confirmed absence
+  ---
+  duration_ms: 113.1565
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2581.4863

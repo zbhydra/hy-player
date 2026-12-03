@@ -1,0 +1,17 @@
+== L-19 final install v7 ==
+host_time=2026-11-15T14:33:27+0800
+acadd4a229682abe2f3ad93761b452e409032ae6bc716afa3eedf66fd6654d26 *docs/evidence/artifacts/m2download-acadd4a2-signed.hap
+30118e8405f1e44ee02ebb67b1f697d2ec707c38eb8821514bc7c0437b7dbc3d *docs/evidence/artifacts/m2download-acadd4a2-unsigned.hap
+-- device 127.0.0.1:10020 14:33:27 --
+[Info]App install path:E:\work\project\hy-player\docs/evidence/artifacts/m2download-acadd4a2-signed.hap msg:install bundle successfully. 
+AppMod finish
+exit=0
+-- device 127.0.0.1:10057 14:33:29 --
+[Info]App install path:E:\work\project\hy-player\docs/evidence/artifacts/m2download-acadd4a2-signed.hap msg:install bundle successfully. 
+AppMod finish
+exit=0
+-- device 127.0.0.1:5555 14:33:31 --
+[Info]App install path:E:\work\project\hy-player\docs/evidence/artifacts/m2download-acadd4a2-signed.hap msg:install bundle successfully. 
+AppMod finish
+exit=0
+finished=2026-11-15T14:33:32+0800

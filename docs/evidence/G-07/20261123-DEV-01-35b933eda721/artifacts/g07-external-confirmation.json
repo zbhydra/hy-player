@@ -1,0 +1,23 @@
+[
+  {
+    "text": "打开外部媒体？",
+    "description": "",
+    "type": "Text",
+    "bounds": "[180,945][600,1015]",
+    "enabled": "true"
+  },
+  {
+    "text": "取消",
+    "description": "",
+    "type": "Button",
+    "bounds": "[180,1167][648,1287]",
+    "enabled": "true"
+  },
+  {
+    "text": "打开",
+    "description": "",
+    "type": "Button",
+    "bounds": "[672,1167][1140,1287]",
+    "enabled": "true"
+  }
+]

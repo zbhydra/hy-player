@@ -1,0 +1,24 @@
+{
+  "removed": {
+    "sdk-project": {
+      "regularFiles": 3249,
+      "bytes": 354086202
+    },
+    "hvigor-user": {
+      "regularFiles": 1077,
+      "bytes": 17526431
+    }
+  },
+  "regularFilesRemoved": 4326,
+  "regenerableBytesRemoved": 371612633,
+  "junctionsDetached": [
+    "hvigor-user/project_caches/72b9f5ff689debd4fc76eded118a0d5c/workspace/node_modules/@ohos/hvigor",
+    "hvigor-user/project_caches/72b9f5ff689debd4fc76eded118a0d5c/workspace/node_modules/@ohos/hvigor-ohos-plugin",
+    "sdk-project/entry/build/default/outputs/default/symbol/release/arm64-v8a",
+    "sdk-project/entry/build/default/outputs/default/symbol/release/x86_64",
+    "sdk-project/entry/oh_modules/libcapability.so",
+    "sdk-project/entry/oh_modules/libsubtitlepgs.so"
+  ],
+  "sdkToolTargetsPreserved": 2,
+  "sdkArtifactMode": "release-complete"
+}

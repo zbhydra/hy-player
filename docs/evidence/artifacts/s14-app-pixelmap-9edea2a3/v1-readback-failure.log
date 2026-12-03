@@ -1,0 +1,9 @@
+11-23 21:02:07.914  2925  6474 I A00000/S14AssProbe: worker id=1 command=0 ok=1 closed=0
+11-23 21:02:07.915  2925  6474 I A00000/S14AssProbe: worker id=2 command=1 ok=1 closed=0
+11-23 21:02:07.916  2925  2925 I A00000/S14AssProbe: clear sample_ms=0
+11-23 21:02:07.926  2925  6474 I A00000/S14AssProbe: worker id=3 command=1 ok=1 closed=0
+11-23 21:02:07.939  2925  2925 I A00000/S14AssProbe: readback sample_ms=600 format=3 alpha=2 stride=432 bytes=18144
+11-23 21:02:07.940  2925  2925 E A00000/S14AssProbe: sample_failed sample_ms=600 detail=PixelMap changed the native RGBA
+11-23 21:02:07.941  2925  2925 E A00000/S14AssProbe: finish passed=1 expected=8 detail=Reference sequence failed
+11-23 21:02:07.943  2925  6474 I A00000/S14AssProbe: worker id=4 command=2 ok=1 closed=1
+11-23 21:02:07.944  2925  2925 I A00000/S14AssProbe: worker_exit code=0

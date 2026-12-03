@@ -1,0 +1,35 @@
+11-25 16:05:11.829  3963  3963 I A00000/PlayerPage: PAGE onPageShow
+11-25 16:05:11.886  3963  3963 I A00000/PlayerPage: LEASE acquired acquire len=13 epoch=1
+11-25 16:05:11.886  3963  3963 I A00000/PlayerPage: SURFACE created len=13 lease=lease-1 epoch=1
+11-25 16:05:11.886  3963  3963 I A00000/PlayerPage: EVENT surface
+11-25 16:05:11.888  3963  3963 I A00000/PlayerPage: SURFACE created duplicate ignored len=13 epoch=1
+11-25 16:05:11.888  3963  3963 I A00000/PlayerPage: SURFACE changed len=13 rect=1080x2400
+11-25 16:05:11.889  3963  3963 I A00000/PlayerPage: EVENT surface
+11-25 16:05:11.916  3963  3963 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2031
+11-25 16:05:11.917  3963  3963 I A00000/PlayerPage: EVENT surface
+11-25 16:05:12.012  3963  3963 I A00000/PlayerPage: WINDOW ready 440x744
+11-25 16:05:12.076  3963  3963 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2232
+11-25 16:05:12.080  3963  3963 I A00000/PlayerPage: EVENT surface
+11-25 16:05:12.245  3963  3963 I A00000/PlayerPage: EVENT surface
+11-25 16:05:12.708  3963  3963 I A00000/PlayerPage: EVENT first-frame
+11-25 16:05:17.488  3963  3963 I A00000/PlayerPage: SURFACE changed len=13 rect=346x264
+11-25 16:05:17.489  3963  3963 I A00000/PlayerPage: EVENT surface
+11-25 16:05:28.772  3963  3963 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2232
+11-25 16:05:28.780  3963  3963 I A00000/PlayerPage: EVENT surface
+11-25 16:05:28.873  3963  3963 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2031
+11-25 16:05:28.879  3963  3963 I A00000/PlayerPage: EVENT surface
+11-25 16:05:29.082  3963  3963 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2232
+11-25 16:05:29.088  3963  3963 I A00000/PlayerPage: EVENT surface
+11-25 16:05:35.821  3963  3963 I A00000/PlayerPage: SURFACE changed len=13 rect=346x264
+11-25 16:05:35.826  3963  3963 I A00000/PlayerPage: EVENT surface
+11-25 16:05:41.736  3963  3963 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2232
+11-25 16:05:41.737  3963  3963 I A00000/PlayerPage: EVENT surface
+11-25 16:05:41.810  3963  3963 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2031
+11-25 16:05:41.811  3963  3963 I A00000/PlayerPage: EVENT surface
+11-25 16:05:41.827  3963  3963 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2232
+11-25 16:05:41.828  3963  3963 I A00000/PlayerPage: EVENT surface
+11-25 16:05:46.499  3963  3963 I A00000/PlayerPage: SURFACE changed len=13 rect=346x264
+11-25 16:05:46.500  3963  3963 I A00000/PlayerPage: EVENT surface
+11-25 16:05:52.463  3963  3963 I A00000/PlayerPage: window playback controller release resolved
+11-25 16:05:52.469  3963  3963 I A00000/PlayerPage: window playback fd close confirmed=true
+11-25 16:05:52.469  3963  3963 I A00000/PlayerPage: LEASE released release reason=pool-dispose epoch=1

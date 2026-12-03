@@ -1,0 +1,18 @@
+Main source and original test
+K-15 Surface host checks passed
+Main source and reviewed regression
+K-15 Surface host checks passed
+Paused seek renders exactly one generation 1 frame at 420000 us after 3 discards.
+Resume paces the successor from the actual render and later Play.
+Early Play keeps one seek frame and paces its successor.
+A second Seek discards the previous pending sample and confirms generation 2 only.
+Replacement window receives only the new source's 550000 us seek frame.
+Stop and Cancel retire a pending seek without a frame.
+EOS before an eligible target frame fails the seek and retires the decoder.
+Seek deadline expires on schedule while paused or after early Play.
+A frame acquired after the seek deadline is freed before any render.
+Consumed render failure: extra Free calls=0, confirmed frames=0.
+Replacement flush failure retires the decoder without confirming a seek.
+Play/Pause preserves a paused seek and a playing seek still requires Play.
+Seek from Drained waits for explicit Play before rendering.
+External timing still waits for Play and a sufficient caller clock.

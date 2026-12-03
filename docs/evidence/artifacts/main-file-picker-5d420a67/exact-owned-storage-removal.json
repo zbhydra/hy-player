@@ -1,0 +1,8 @@
+{
+  "path": "/storage/media/100/local/files/Docs/Download/HyK15-Save-20261125/L13-1124-A.mp4",
+  "sha256BeforeRemoval": "b02f03c4699c5ba77802bd4e96f72bf91abae91271a5f6e48bbfadaf6f286b51",
+  "bytesBeforeRemoval": 291706,
+  "verifiedOnlyEntry": "L13-1124-A.mp4",
+  "ownedFolderAbsent": true,
+  "reasonForSdkShellRemoval": "The native File Manager did not navigate to the saved test folder in the bounded UI attempt."
+}

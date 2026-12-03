@@ -1,0 +1,102 @@
+{
+  "date": "2026-11-23",
+  "scope": "independent single-segment HLS composition probe",
+  "device": {
+    "name": "M0_Phone_Land",
+    "api": 26,
+    "abi": "x86_64",
+    "pid": 4570
+  },
+  "package": {
+    "signedSha256": "3386991823511004390cfd7952cba35df9d937c4ecef4a65b45a880a6a509f8a",
+    "unsignedSha256": "a7c8cfc908ad724bfb4413d7cac4c7e674fe8120989a271e20e83ac1ae111348",
+    "bundle": "com.dynoai.hyplayer.hlscomposedprobe",
+    "permissions": [
+      "ohos.permission.INTERNET"
+    ],
+    "packagedMediaFiles": 0
+  },
+  "provenance": {
+    "deviceManifestSha256": "20c7f6b14f2bec08804b9404e5534cec074a0dc8143350665b94d78fb267e128",
+    "deviceReceiptsVerified": 20,
+    "deviceSummarySha256": "c3b4c9e5320884c41b1559d55197a9838c455bd011cf3de295cfc9dbc3949861",
+    "sourceManifestSha256": "87ef8c0e0c0ed578003f44e0f7e88271e78d6dd48e6c612564f85382b2b0e462",
+    "hostManifestSha256": "983fc043bf318030139e53538283f64f3f14bfa47c1fc00156030153149d4e11",
+    "originalTraceSha256": "d34da3293d04f6f317d7b4ae148b78c33aea5e920eceb208cdba0e06f0b1278d"
+  },
+  "trial": {
+    "run": 1,
+    "uiTaps": 1,
+    "consentEpoch": 0,
+    "grantedMs": 51,
+    "appGeneratedPlaylistReadyMs": 56,
+    "oneObservedAppleGet": {
+      "url": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear1/fileSequence0.ts",
+      "startedMs": 298,
+      "acceptedMs": 632,
+      "status": 200,
+      "mime": "video/mp2t",
+      "bytes": 291588,
+      "sha256": "8a19a92c6846d7aec855d386df4a9ee8a12acbe068eff59f7c5955cfc3058e39"
+    },
+    "sdkResources": [
+      {
+        "name": "root.m3u8",
+        "id": 1,
+        "role": "media-playlist",
+        "acceptedInterval": [
+          0,
+          137
+        ],
+        "finishCode": 0,
+        "finishMs": 296,
+        "nativeCloseMs": 26903
+      },
+      {
+        "name": "r1.ts",
+        "id": 2,
+        "role": "mpegts",
+        "acceptedInterval": [
+          0,
+          291588
+        ],
+        "finishCode": 0,
+        "finishMs": 647,
+        "nativeCloseMs": 26905
+      }
+    ],
+    "sdkPreparedMs": 16030,
+    "segmentFinishToPreparedMs": 15383,
+    "sdkFirstFrameMs": 16161,
+    "width": 400,
+    "height": 300,
+    "naturalCompletionMs": 26421,
+    "grantRevokedMs": 26442,
+    "clearedGrantSavedMs": 26443,
+    "sdkReleaseMs": 26831,
+    "surface": {
+      "path": "surface-crop.png",
+      "sha256": "3a52fd18b2d68afe949ea5898ecae9cb8b7facfda7f0eccd6354b89242894d20",
+      "originalScreenCrop": [
+        54,
+        171,
+        1266,
+        853
+      ],
+      "frameText": "Gear 1, 00:00:02.22"
+    }
+  },
+  "preflight": {
+    "coldTargetLateRegistrationBeforeAppInstall": true
+  },
+  "cleanup": {
+    "probeAbsent": true,
+    "layoutAbsent": true,
+    "surfaceTempAbsent": true,
+    "retainedMainSignedAssociation": "b28ab6685e0efc31d9f8b939472a3a8a7b893cfb4fa6637a97ab40ee0d3587f7",
+    "mainMetadataReadOnlyMatches": true,
+    "namedM0Stopped": true,
+    "hdcTargetsEmpty": true,
+    "hdcForwardingsEmpty": true
+  }
+}

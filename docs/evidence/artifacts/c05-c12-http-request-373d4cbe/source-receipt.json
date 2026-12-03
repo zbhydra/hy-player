@@ -1,0 +1,21 @@
+{
+  "baseStageSealSha256": "2b166295a35e5109708488e0232e6b99d17a330259d86522b4aa45f4392eee3c",
+  "baseSourceSha256": "cdd3e44dac0ab3289f5ba5f55c971e18357163eb86f878c7aed8ac24a0783237",
+  "sourcePaths": [
+    "entry/src/main/ets/features/player/CastMediaHttpSession.ets"
+  ],
+  "candidateSourceSha256": "373d4cbee4240cd526336440bcad031f88865f9cc32e4638a276a8f3596b9dbc",
+  "sourceInputs": 2081,
+  "patchSha256": "ddc0b1756eaa99e0934d8c64818b8d10600bbacde04e07502965bf22254ddc69",
+  "strictForwardAndReverse": true,
+  "hostPasses": {
+    "request": 15,
+    "authority": 15,
+    "cast": 27,
+    "adapter": 6,
+    "observation": 5
+  },
+  "controlledAdditionalCastPasses": 27,
+  "selectedRangeCapBytes": 8388608,
+  "actualReceiverVerified": false
+}

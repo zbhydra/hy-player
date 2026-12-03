@@ -1,0 +1,200 @@
+{
+  "signedProbe": {
+    "path": ".tmp/k15-continuous-av-timing-sdk-20261125/k15-continuous-av-timing-signed.hap",
+    "sha256": "e4dff197f017d9a6e1f0e02347b7dab5f29a1c0f72182d5437554753439c8e2c",
+    "bytes": 1605208
+  },
+  "hostMainSignedAssociation": {
+    "path": ".tmp/main-sample-import-commit-sdk-20261125/hyplayer-sample-import-commit-debug-signed.hap",
+    "sha256": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+    "bytes": 24765386
+  },
+  "sourceManifests": [
+    {
+      "path": ".tmp/k15-continuous-av-timing-sdk-20261125/SHA256SUMS",
+      "sha256": "4caaea55e60a5398b116bd1ea6dc4df4271057131f16b6fefc361f9e8a4d6c9d",
+      "bytes": 2165,
+      "entriesVerified": 25
+    },
+    {
+      "path": ".tmp/k15-continuous-av-timing-device-20261125/device-artifacts.sha256",
+      "sha256": "a1344eba6d42902c6b5901f6042c46667cc6e123ebe514a4eabe70e828e3c2cd",
+      "bytes": 2290,
+      "entriesVerified": 26
+    },
+    {
+      "path": ".tmp/k15-continuous-av-timing-device-audit-20261125/SHA256SUMS",
+      "sha256": "e70fd676d7556f7adc7b62d5a1a1647b65c1cea09d9a81a91f1b43ad32f29100",
+      "bytes": 161,
+      "entriesVerified": 2
+    },
+    {
+      "path": ".tmp/k15-continuous-av-timing-sdk-20261125/APP-TIMING-EXPERIMENT.sha256",
+      "sha256": "5de4ff87314a61bf14fae4cb76d87c5040b7bb9dc7845547c08028da42938261",
+      "bytes": 4369,
+      "entriesListed": 42
+    }
+  ],
+  "rawLogLines": 39,
+  "guestProbePid": 2978,
+  "deviceUiStartCount": 2,
+  "actualStopClicked": false,
+  "controlReceipt": {
+    "path": ".tmp/k15-continuous-av-timing-device-20261125/control-receipt.json",
+    "sha256": "88656115f2211120c239846638eb70809558e5aa984dc108543871083871f144",
+    "bytes": 4731
+  },
+  "terminalControlCrops": [
+    {
+      "path": ".tmp/k15-continuous-av-timing-device-20261125/natural-status/surface.png",
+      "sha256": "edb8d1e4722b295e305e31dc48ee02734996f18a2034342322585cb12cd7e115",
+      "bytes": 41539
+    },
+    {
+      "path": ".tmp/k15-continuous-av-timing-device-20261125/stop-status/surface.png",
+      "sha256": "edb8d1e4722b295e305e31dc48ee02734996f18a2034342322585cb12cd7e115",
+      "bytes": 41539
+    }
+  ],
+  "observedRuns": [
+    {
+      "run": 1,
+      "submittedFrames": 1,
+      "confirmedFrames": 0,
+      "failedCaptureClock": {
+        "readEndNs": 78303086467,
+        "deadlineNs": 78378087773,
+        "samplePublishedNs": 78377517438,
+        "sampleStampNs": 78280529905,
+        "sampleFramePosition": 8352,
+        "sampleMapped": true,
+        "qualifiedUpperBound": false,
+        "publishedMinusReadEndNs": 74430971,
+        "publishedMinusDeadlineNs": -570335,
+        "sampleStampMinusReadEndNs": -22556562,
+        "sampleQueryNs": 405287
+      },
+      "maximumTimestampQueryNs": 14568375,
+      "silenceFramesBeforeCancel": 0,
+      "audioAccessUnitsAtStart": 12,
+      "audioAccessUnitsProcessed": 30,
+      "pcmFramesDelivered": 17832,
+      "stopOrigin": "capture",
+      "videoStopped": true,
+      "audioCleanedUp": true,
+      "videoInputEos": false,
+      "videoOutputEos": false,
+      "audioInputEos": false,
+      "audioOutputEos": false
+    },
+    {
+      "run": 2,
+      "submittedFrames": 2,
+      "confirmedFrames": 1,
+      "failedCaptureClock": {
+        "readEndNs": 81186841210,
+        "deadlineNs": 81261842068,
+        "samplePublishedNs": 81261195742,
+        "sampleStampNs": 81183961681,
+        "sampleFramePosition": 7392,
+        "sampleMapped": true,
+        "qualifiedUpperBound": false,
+        "publishedMinusReadEndNs": 74354532,
+        "publishedMinusDeadlineNs": -646326,
+        "sampleStampMinusReadEndNs": -2879529,
+        "sampleQueryNs": 719690
+      },
+      "maximumTimestampQueryNs": 1418212,
+      "silenceFramesBeforeCancel": 0,
+      "audioAccessUnitsAtStart": 12,
+      "audioAccessUnitsProcessed": 30,
+      "pcmFramesDelivered": 17832,
+      "stopOrigin": "capture",
+      "videoStopped": true,
+      "audioCleanedUp": true,
+      "videoInputEos": false,
+      "videoOutputEos": false,
+      "audioInputEos": false,
+      "audioOutputEos": false
+    }
+  ],
+  "onlyConfirmedFrame": {
+    "marker": 0,
+    "pts_us": 0,
+    "width": 320,
+    "height": 180,
+    "lag_lower_us": 92667,
+    "lag_upper_us": 132667,
+    "audio_after_frame": 7392,
+    "audio_after_stamp_ns": 81183961681
+  },
+  "guestMainReadOnlyBefore": {
+    "path": ".tmp/k15-continuous-av-timing-device-20261125/main-readonly-control.json",
+    "sha256": "0cc2ad395f22a45a05227b8df56f141df5d40b592629fb121d652834013db5a6",
+    "bytes": 599
+  },
+  "guestMainMetadataMatched": true,
+  "officialShutdownCheckedAt": "2026-11-25T10:08:37.599+08:00",
+  "exactCopies": {
+    "APP-TIMING-EXPERIMENT.sha256": {
+      "path": ".tmp/k15-continuous-av-timing-sdk-20261125/APP-TIMING-EXPERIMENT.sha256",
+      "sha256": "5de4ff87314a61bf14fae4cb76d87c5040b7bb9dc7845547c08028da42938261",
+      "bytes": 4369
+    },
+    "package-proof.json": {
+      "path": ".tmp/k15-continuous-av-timing-sdk-20261125/package-proof.json",
+      "sha256": "5f20d07a6f4fdd0d1c62bb73b5ab543ed784249ba949f1b820b176185b27961a",
+      "bytes": 1061
+    },
+    "sdk-artifacts.sha256": {
+      "path": ".tmp/k15-continuous-av-timing-sdk-20261125/SHA256SUMS",
+      "sha256": "4caaea55e60a5398b116bd1ea6dc4df4271057131f16b6fefc361f9e8a4d6c9d",
+      "bytes": 2165
+    },
+    "device-artifacts.sha256": {
+      "path": ".tmp/k15-continuous-av-timing-device-20261125/device-artifacts.sha256",
+      "sha256": "a1344eba6d42902c6b5901f6042c46667cc6e123ebe514a4eabe70e828e3c2cd",
+      "bytes": 2290
+    },
+    "device-review.sha256": {
+      "path": ".tmp/k15-continuous-av-timing-device-audit-20261125/SHA256SUMS",
+      "sha256": "e70fd676d7556f7adc7b62d5a1a1647b65c1cea09d9a81a91f1b43ad32f29100",
+      "bytes": 161
+    },
+    "independent-device-review.json": {
+      "path": ".tmp/k15-continuous-av-timing-device-audit-20261125/review.json",
+      "sha256": "bd1441d49aca6606bf2e03a1670bf3ed9cc064408bb6cae3ebe89cae19d60270",
+      "bytes": 6690
+    },
+    "raw-hilog.log": {
+      "path": ".tmp/k15-continuous-av-timing-device-20261125/raw-hilog.log",
+      "sha256": "6d5ad22c2d8e5cd827e6d253c1aaf0f7946a2b9077f9a710bcf5f46d4fb8ef92",
+      "bytes": 6196
+    },
+    "natural-start-click.json": {
+      "path": ".tmp/k15-continuous-av-timing-device-20261125/natural-start-click.json",
+      "sha256": "3b7dbaac8a848744cbf468f09cdc4c43f8c2407d73c9718df6a23d50b74f2c54",
+      "bytes": 169
+    },
+    "second-start-for-stop-click.json": {
+      "path": ".tmp/k15-continuous-av-timing-device-20261125/second-start-for-stop-click.json",
+      "sha256": "eacc13877b4eae3500b5dea04578fb62a61bb1e5448f7986d8db2c043138934a",
+      "bytes": 169
+    },
+    "cleanup-before-stop.json": {
+      "path": ".tmp/k15-continuous-av-timing-device-20261125/cleanup-before-stop.json",
+      "sha256": "776384d35acf923dbe2ca5e31853443fe85eb2c8b9717ee4912769c696d50494",
+      "bytes": 392
+    },
+    "main-readonly-after.json": {
+      "path": ".tmp/k15-continuous-av-timing-device-20261125/main-readonly-after.json",
+      "sha256": "f013e403ccbc5e48cb645d1fafb72f37c2c9bc1a520c5de2778f53823c49f58f",
+      "bytes": 412
+    },
+    "stop-and-hdc.json": {
+      "path": ".tmp/k15-continuous-av-timing-device-20261125/stop-and-hdc.json",
+      "sha256": "2648af84c82d489bd712bcb0a8419faa4b671261381e6af65e518fdad35b58e7",
+      "bytes": 557
+    }
+  }
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<movie>
+  <title>Nested Rating</title>
+  <year>2020</year>
+  <ratings>
+    <rating name="imdb" max="10"><value>8.7</value></rating>
+    <rating name="tmdb" max="10"><value>8.1</value></rating>
+  </ratings>
+  <plot>Nested rating form used by some Kodi scrapers.</plot>
+</movie>

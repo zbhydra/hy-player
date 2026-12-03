@@ -1,0 +1,10 @@
+<SAMI>
+<HEAD><STYLE TYPE="text/css"><!--
+.ENCC { Name: Chinese; lang: zh-TW; Color: #FFFF00; font-size: 18pt; }
+--></STYLE></HEAD>
+<BODY>
+<SYNC Start=200><P Class=ENCC>Big5 編碼字幕：繁體中文顯示正常。<BR>
+<SYNC Start=2500><P Class=ENCC>第二句：時間軸與主字幕重疊。
+<SYNC Start=5000><P Class=ENCC>&nbsp;
+</BODY>
+</SAMI>

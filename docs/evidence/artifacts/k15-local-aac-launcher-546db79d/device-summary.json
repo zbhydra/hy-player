@@ -1,0 +1,11 @@
+{
+  "pid": 3037,
+  "launcherReachedProbePage": true,
+  "engineAFirstFrameBeforeHandoff": true,
+  "handoffAcknowledgedBeforeNativeReady": true,
+  "playingAndPausedPositionsMs": [
+    700,
+    1100,
+    1100
+  ]
+}

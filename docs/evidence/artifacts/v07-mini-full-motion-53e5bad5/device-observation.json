@@ -1,0 +1,118 @@
+{
+  "device": "M0_Phone_Land",
+  "sample": {
+    "durationMs": 75000,
+    "resolutionPx": [
+      320,
+      180
+    ],
+    "origin": "synthetic"
+  },
+  "pid": 3542,
+  "window": 28,
+  "xComponentAccessibilityId": 1222,
+  "lease": "lease-1",
+  "epoch": 1,
+  "operations": [
+    {
+      "operation": "first-mini",
+      "nativeCallbackMs": 284,
+      "completionMs": 284,
+      "intermediateSurfaceSizesPx": [
+        [
+          356,
+          291
+        ],
+        [
+          411,
+          433
+        ],
+        [
+          577,
+          826
+        ],
+        [
+          948,
+          1583
+        ],
+        [
+          1186,
+          2009
+        ]
+      ],
+      "lastNativeSizePx": [
+        346,
+        264
+      ]
+    },
+    {
+      "operation": "paused-expand",
+      "nativeCallbackMs": 299,
+      "completionMs": 300,
+      "intermediateSurfaceSizesPx": [
+        [
+          759,
+          1118
+        ],
+        [
+          929,
+          1417
+        ],
+        [
+          1281,
+          1974
+        ]
+      ],
+      "lastNativeSizePx": [
+        1320,
+        2232
+      ]
+    },
+    {
+      "operation": "last-mini",
+      "nativeCallbackMs": 278,
+      "completionMs": 288,
+      "intermediateSurfaceSizesPx": [
+        [
+          375,
+          340
+        ],
+        [
+          474,
+          586
+        ],
+        [
+          733,
+          1161
+        ],
+        [
+          1186,
+          2009
+        ]
+      ],
+      "lastNativeSizePx": [
+        346,
+        264
+      ]
+    }
+  ],
+  "guardrailMs": 350,
+  "collapseTargetMs": 280,
+  "expandTargetMs": 320,
+  "pausedPositionMs": [
+    12176.0,
+    12176.0,
+    12176.0
+  ],
+  "nativeOpenPrepareFirstFrameCount": 1,
+  "stableEndpointCapture": true,
+  "restoredOriginalSignedHapSha256": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+  "restoredMainLibrary": {
+    "mediaCount": 4,
+    "playlistCount": 7,
+    "onlyLocal": true
+  },
+  "restoredKeepQueue": false,
+  "restoredReduceMotion": false,
+  "scopedEmulatorShutdown": "2026-11-26T03:46:25.437+08:00"
+}

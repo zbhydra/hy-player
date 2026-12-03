@@ -1,0 +1,13 @@
+{
+  "pid": 5015,
+  "startedAtHost": "2026-11-24T20:11:40.094+08:00",
+  "file": "surface.png",
+  "bounds": [
+    362,
+    835,
+    958,
+    1227
+  ],
+  "brightSaturatedPixelsAt64x36": 947,
+  "sha256": "917d3a3d833e792d0d7d9e2c37922adcbbc620422d7340825c46087ccf6452dc"
+}

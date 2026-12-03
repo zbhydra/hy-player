@@ -1,0 +1,9 @@
+{
+  "candidateSha256": "93d6e76d566e3a5db962f403abc1bdb261b0a9d4efcf101e09d3e2b8b140f08f",
+  "candidateSourceSha256": "32dec6a84756a52d4a693aae291c7675db1718faf4700e6ef68fbc5cb29cc2a8",
+  "exactInputs": 2077,
+  "referenceRestoreSha256": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+  "fixtureSha256": "ea0262cbe938822c0b248c5c407b5edf95b578d6c5f144bd046b06c9cf3bb202",
+  "case": "TC-P15-001",
+  "target": "127.0.0.1:14151"
+}

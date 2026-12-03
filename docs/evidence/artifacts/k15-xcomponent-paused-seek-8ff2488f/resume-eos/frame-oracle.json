@@ -1,0 +1,39 @@
+{
+  "capturedAtHost": "2026-11-24T19:21:40.474+08:00",
+  "uiStatus": "11 frames submitted · EOS",
+  "image": {
+    "file": "surface.png",
+    "bounds": [
+      48,
+      476,
+      1272,
+      1165
+    ],
+    "brightSaturatedPixelsAt64x36": 2021,
+    "sha256": "315d67a51e978ec9f71159d4035d6facb896f58a07e37bd095e2b3ac8677b4c6"
+  },
+  "expectedMarker": 23,
+  "marker": {
+    "marker": 23,
+    "top": [
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0
+    ],
+    "bottom": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  "markerError": null,
+  "solidRgb": null
+}

@@ -1,0 +1,4820 @@
+{
+  "string": [
+    {
+      "name": "tmdb_group",
+      "value": "Media metadata"
+    },
+    {
+      "name": "tmdb_settings",
+      "value": "TMDB movie metadata"
+    },
+    {
+      "name": "tmdb_settings_desc",
+      "value": "TMDB receives the title and year when you search. Get an API Read Access Token from your TMDB account’s API settings."
+    },
+    {
+      "name": "tmdb_token",
+      "value": "API Read Access Token"
+    },
+    {
+      "name": "tmdb_enabled",
+      "value": "Enabled"
+    },
+    {
+      "name": "tmdb_enable",
+      "value": "Save and enable"
+    },
+    {
+      "name": "tmdb_replace_token",
+      "value": "Replace token"
+    },
+    {
+      "name": "tmdb_disable",
+      "value": "Turn off and remove token"
+    },
+    {
+      "name": "tmdb_match",
+      "value": "Match a TMDB movie"
+    },
+    {
+      "name": "tmdb_title",
+      "value": "Movie title"
+    },
+    {
+      "name": "tmdb_year",
+      "value": "Year (optional)"
+    },
+    {
+      "name": "tmdb_search",
+      "value": "Search"
+    },
+    {
+      "name": "tmdb_searching",
+      "value": "Searching"
+    },
+    {
+      "name": "tmdb_no_matches",
+      "value": "No matching movies. Try a different title or clear the year."
+    },
+    {
+      "name": "tmdb_result_title",
+      "value": "%1$s (%2$d)"
+    },
+    {
+      "name": "tmdb_apply",
+      "value": "Apply metadata"
+    },
+    {
+      "name": "tmdb_applying",
+      "value": "Saving"
+    },
+    {
+      "name": "tmdb_saved",
+      "value": "Movie metadata updated"
+    },
+    {
+      "name": "tmdb_saved_without_poster",
+      "value": "Movie metadata updated. The poster couldn’t be downloaded."
+    },
+    {
+      "name": "tmdb_need_token",
+      "value": "Add an API Read Access Token under TMDB movie metadata in Settings."
+    },
+    {
+      "name": "tmdb_token_format",
+      "value": "Enter the API Read Access Token from your TMDB API settings."
+    },
+    {
+      "name": "tmdb_store_failed",
+      "value": "The token is unavailable. Unlock your device and try again."
+    },
+    {
+      "name": "tmdb_query_invalid",
+      "value": "Enter a movie title and an optional four-digit release year."
+    },
+    {
+      "name": "tmdb_entry_unavailable",
+      "value": "This item is unavailable for matching. Select it again in your library."
+    },
+    {
+      "name": "tmdb_auth_failed",
+      "value": "TMDB rejected the token. Replace the API Read Access Token in Settings."
+    },
+    {
+      "name": "tmdb_rate_limited",
+      "value": "Too many TMDB requests. Try again in a minute."
+    },
+    {
+      "name": "tmdb_timeout",
+      "value": "TMDB timed out. Check your connection and try again."
+    },
+    {
+      "name": "tmdb_network_failed",
+      "value": "TMDB metadata is unavailable. Try again later."
+    },
+    {
+      "name": "tmdb_save_failed",
+      "value": "Movie metadata couldn’t be saved. Try again later."
+    },
+    {
+      "name": "tmdb_cancelled",
+      "value": "The TMDB request was canceled. Try again."
+    },
+    {
+      "name": "tmdb_attribution",
+      "value": "This product uses the TMDB API but is not endorsed or certified by TMDB."
+    },
+    {
+      "name": "tmdb_batch_title",
+      "value": "Match movies in bulk"
+    },
+    {
+      "name": "tmdb_batch_library",
+      "value": "Match all library movies"
+    },
+    {
+      "name": "tmdb_batch_selected",
+      "value": "Match selected"
+    },
+    {
+      "name": "tmdb_batch_search_note",
+      "value": "TMDB will receive the movie titles and years listed below."
+    },
+    {
+      "name": "tmdb_batch_search_count",
+      "value": "Search %1$d"
+    },
+    {
+      "name": "tmdb_batch_review",
+      "value": "Review the matches and select which metadata to apply."
+    },
+    {
+      "name": "tmdb_batch_choose",
+      "value": "Choose match"
+    },
+    {
+      "name": "tmdb_batch_change",
+      "value": "Review match"
+    },
+    {
+      "name": "tmdb_batch_use_match",
+      "value": "Use this match"
+    },
+    {
+      "name": "tmdb_batch_check_all",
+      "value": "Select all matches"
+    },
+    {
+      "name": "tmdb_batch_clear_all",
+      "value": "Clear selection"
+    },
+    {
+      "name": "tmdb_batch_apply_count",
+      "value": "Apply %1$d"
+    },
+    {
+      "name": "tmdb_batch_search_progress",
+      "value": "Search progress %1$d of %2$d"
+    },
+    {
+      "name": "tmdb_batch_apply_progress",
+      "value": "Apply progress %1$d of %2$d"
+    },
+    {
+      "name": "tmdb_batch_stop",
+      "value": "Stop"
+    },
+    {
+      "name": "tmdb_batch_stopping",
+      "value": "Stopping…"
+    },
+    {
+      "name": "tmdb_batch_stopped",
+      "value": "Stopped."
+    },
+    {
+      "name": "tmdb_batch_pending",
+      "value": "Pending search"
+    },
+    {
+      "name": "tmdb_batch_needs_review",
+      "value": "Choose a movie from the search results."
+    },
+    {
+      "name": "tmdb_batch_result",
+      "value": "Saved %1$d, failed %2$d"
+    },
+    {
+      "name": "tmdb_batch_none",
+      "value": "No videos are eligible for matching."
+    },
+    {
+      "name": "tmdb_poster_preview",
+      "value": "Preview poster"
+    },
+    {
+      "name": "tmdb_poster_loading",
+      "value": "Loading poster…"
+    },
+    {
+      "name": "tmdb_poster_unavailable",
+      "value": "Poster unavailable"
+    },
+    {
+      "name": "tmdb_poster_a11y",
+      "value": "Poster for %1$s"
+    },
+    {
+      "name": "module_desc",
+      "value": "HyPlayer entry module"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "HyPlayer main ability"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "HyPlayer"
+    },
+    {
+      "name": "app_title",
+      "value": "HyPlayer"
+    },
+    {
+      "name": "scaffold_ready",
+      "value": "Project scaffold is ready"
+    },
+    {
+      "name": "nav_library",
+      "value": "Library"
+    },
+    {
+      "name": "nav_files",
+      "value": "Files"
+    },
+    {
+      "name": "nav_network",
+      "value": "Network"
+    },
+    {
+      "name": "nav_me",
+      "value": "Me"
+    },
+    {
+      "name": "action_back",
+      "value": "Back"
+    },
+    {
+      "name": "action_cancel",
+      "value": "Cancel"
+    },
+    {
+      "name": "action_confirm",
+      "value": "OK"
+    },
+    {
+      "name": "action_delete",
+      "value": "Delete"
+    },
+    {
+      "name": "action_create",
+      "value": "Create"
+    },
+    {
+      "name": "action_select",
+      "value": "Select"
+    },
+    {
+      "name": "action_rename",
+      "value": "Rename"
+    },
+    {
+      "name": "action_done",
+      "value": "Done"
+    },
+    {
+      "name": "action_import",
+      "value": "Import"
+    },
+    {
+      "name": "action_play",
+      "value": "Play"
+    },
+    {
+      "name": "action_pause",
+      "value": "Pause"
+    },
+    {
+      "name": "player_mini_expand",
+      "value": "Full screen"
+    },
+    {
+      "name": "action_more",
+      "value": "More"
+    },
+    {
+      "name": "action_close",
+      "value": "Close"
+    },
+    {
+      "name": "action_retry",
+      "value": "Retry"
+    },
+    {
+      "name": "action_clear",
+      "value": "Clear"
+    },
+    {
+      "name": "library_title",
+      "value": "Library"
+    },
+    {
+      "name": "library_subtitle",
+      "value": "Local files are copied into the app sandbox for offline playback"
+    },
+    {
+      "name": "library_count",
+      "value": "%d items"
+    },
+    {
+      "name": "library_empty_title",
+      "value": "Your library is empty"
+    },
+    {
+      "name": "library_empty_body",
+      "value": "Import video or audio from the file, photo or audio picker. Imported files are copied into the app sandbox."
+    },
+    {
+      "name": "library_empty_action",
+      "value": "Import media"
+    },
+    {
+      "name": "search_placeholder",
+      "value": "Search title or file name"
+    },
+    {
+      "name": "search_empty_title",
+      "value": "No matching media"
+    },
+    {
+      "name": "search_empty_body",
+      "value": "Try a shorter keyword or change the filter."
+    },
+    {
+      "name": "sort_label",
+      "value": "Sort"
+    },
+    {
+      "name": "sort_recent_added",
+      "value": "Recently added"
+    },
+    {
+      "name": "sort_name",
+      "value": "Name"
+    },
+    {
+      "name": "sort_duration",
+      "value": "Duration"
+    },
+    {
+      "name": "sort_size",
+      "value": "Size"
+    },
+    {
+      "name": "sort_last_played",
+      "value": "Recently played"
+    },
+    {
+      "name": "view_list",
+      "value": "List"
+    },
+    {
+      "name": "view_grid",
+      "value": "Grid"
+    },
+    {
+      "name": "view_poster",
+      "value": "Poster wall"
+    },
+    {
+      "name": "filter_all",
+      "value": "All"
+    },
+    {
+      "name": "filter_recent",
+      "value": "Recent"
+    },
+    {
+      "name": "filter_continue",
+      "value": "Continue"
+    },
+    {
+      "name": "filter_favorites",
+      "value": "Favorites"
+    },
+    {
+      "name": "filter_playlists",
+      "value": "Playlists"
+    },
+    {
+      "name": "filter_collections",
+      "value": "Collections"
+    },
+    {
+      "name": "continue_watching",
+      "value": "Continue watching"
+    },
+    {
+      "name": "recent_played",
+      "value": "Recently played"
+    },
+    {
+      "name": "favorites",
+      "value": "Favorites"
+    },
+    {
+      "name": "playlists",
+      "value": "Playlists"
+    },
+    {
+      "name": "playlist_count",
+      "value": "%d items"
+    },
+    {
+      "name": "playlist_new",
+      "value": "New playlist"
+    },
+    {
+      "name": "playlist_name_hint",
+      "value": "Playlist name"
+    },
+    {
+      "name": "playlist_empty_title",
+      "value": "No playlists yet"
+    },
+    {
+      "name": "playlist_empty_body",
+      "value": "Create a playlist to order items from your library."
+    },
+    {
+      "name": "playlist_detail_empty",
+      "value": "This playlist is empty. Long-press items in the library and add them here."
+    },
+    {
+      "name": "playlist_delete_confirm_title",
+      "value": "Delete playlist?"
+    },
+    {
+      "name": "playlist_delete_confirm_body",
+      "value": "Only the playlist is deleted. Media files are kept."
+    },
+    {
+      "name": "playlist_remove",
+      "value": "Remove from playlist"
+    },
+    {
+      "name": "playlist_remove_confirm_body",
+      "value": "Remove this item from the current playlist?"
+    },
+    {
+      "name": "collections",
+      "value": "Collections"
+    },
+    {
+      "name": "collection_new",
+      "value": "New collection"
+    },
+    {
+      "name": "collection_rename",
+      "value": "Rename collection"
+    },
+    {
+      "name": "collection_name_hint",
+      "value": "Collection name"
+    },
+    {
+      "name": "collection_empty_title",
+      "value": "No collections yet"
+    },
+    {
+      "name": "collection_empty_body",
+      "value": "Group items into collections; an item can belong to several."
+    },
+    {
+      "name": "collection_detail_empty",
+      "value": "This collection is empty. Long-press items in the library and add them here."
+    },
+    {
+      "name": "collection_hidden",
+      "value": "Content hidden"
+    },
+    {
+      "name": "collection_hidden_body",
+      "value": "Items in this collection are marked private."
+    },
+    {
+      "name": "collection_delete_confirm_title",
+      "value": "Delete collection?"
+    },
+    {
+      "name": "collection_delete_confirm_body",
+      "value": "Only the collection is deleted. Media files, playlists and other collections are kept."
+    },
+    {
+      "name": "collection_remove",
+      "value": "Remove from collection"
+    },
+    {
+      "name": "collection_remove_confirm_body",
+      "value": "Remove this item from the current collection?"
+    },
+    {
+      "name": "add_to_collection_title",
+      "value": "Add to collection"
+    },
+    {
+      "name": "add_to_collection_empty",
+      "value": "No collections yet. Create one first."
+    },
+    {
+      "name": "add_to_collection_confirm",
+      "value": "Add"
+    },
+    {
+      "name": "selection_add_collection",
+      "value": "Add to collection"
+    },
+    {
+      "name": "collection_created",
+      "value": "Collection created"
+    },
+    {
+      "name": "collection_name_empty",
+      "value": "Collection name cannot be empty"
+    },
+    {
+      "name": "collection_name_duplicate",
+      "value": "A collection with this name already exists"
+    },
+    {
+      "name": "collection_limit",
+      "value": "Collection limit reached"
+    },
+    {
+      "name": "collection_rename_failed",
+      "value": "Collection not found or cannot be renamed"
+    },
+    {
+      "name": "collection_save_failed",
+      "value": "Could not save the collection. Try again."
+    },
+    {
+      "name": "collection_action_failed",
+      "value": "Collection was not found or was deleted"
+    },
+    {
+      "name": "collection_busy",
+      "value": "Backup restore is in progress. Try again later."
+    },
+    {
+      "name": "collection_move_up",
+      "value": "Move up"
+    },
+    {
+      "name": "collection_move_down",
+      "value": "Move down"
+    },
+    {
+      "name": "add_to_playlist_title",
+      "value": "Add to playlist"
+    },
+    {
+      "name": "add_to_playlist_empty",
+      "value": "No playlists yet. Create one first."
+    },
+    {
+      "name": "add_to_playlist_confirm",
+      "value": "Add"
+    },
+    {
+      "name": "selected_count",
+      "value": "%d selected"
+    },
+    {
+      "name": "selection_delete_confirm_title",
+      "value": "Delete selected items?"
+    },
+    {
+      "name": "selection_delete_confirm_body",
+      "value": "The selected entries, their sandbox copies and thumbnails are deleted. Original files are not touched."
+    },
+    {
+      "name": "selection_favorite",
+      "value": "Favorite"
+    },
+    {
+      "name": "selection_unfavorite",
+      "value": "Unfavorite"
+    },
+    {
+      "name": "selection_add_playlist",
+      "value": "Add to playlist"
+    },
+    {
+      "name": "selection_cancel",
+      "value": "Exit"
+    },
+    {
+      "name": "nfo_import",
+      "value": "Import NFO"
+    },
+    {
+      "name": "cover_pick",
+      "value": "Choose cover"
+    },
+    {
+      "name": "cover_source_title",
+      "value": "Choose cover source"
+    },
+    {
+      "name": "cover_source_photos",
+      "value": "From gallery"
+    },
+    {
+      "name": "cover_source_files",
+      "value": "From files"
+    },
+    {
+      "name": "nfo_import_ok",
+      "value": "NFO imported: %s"
+    },
+    {
+      "name": "cover_import_ok",
+      "value": "Cover updated"
+    },
+    {
+      "name": "nfo_single_only",
+      "value": "Select exactly one item"
+    },
+    {
+      "name": "nfo_error_size",
+      "value": "NFO is larger than 2 MB and was ignored"
+    },
+    {
+      "name": "nfo_error_unsafe",
+      "value": "NFO contains DTD, entities or XInclude and was rejected"
+    },
+    {
+      "name": "nfo_error_encoding",
+      "value": "Unsupported NFO encoding; convert it to UTF-8"
+    },
+    {
+      "name": "nfo_error_parse",
+      "value": "Could not parse the NFO; the item was not changed"
+    },
+    {
+      "name": "nfo_error_empty",
+      "value": "NFO has no usable title, year, plot or rating"
+    },
+    {
+      "name": "nfo_error_read",
+      "value": "Could not read the NFO"
+    },
+    {
+      "name": "nfo_error_permission",
+      "value": "Permission to read the selected file was denied"
+    },
+    {
+      "name": "nfo_error_picker",
+      "value": "Could not open the file picker"
+    },
+    {
+      "name": "nfo_error_missing",
+      "value": "The item no longer exists"
+    },
+    {
+      "name": "cover_error_read",
+      "value": "Could not read the selected image"
+    },
+    {
+      "name": "cover_error_size",
+      "value": "Image is larger than 20 MB and was ignored"
+    },
+    {
+      "name": "cover_error_dimensions",
+      "value": "Choose an image with smaller dimensions"
+    },
+    {
+      "name": "cover_error_save",
+      "value": "Could not save the cover; nothing was changed"
+    },
+    {
+      "name": "cover_error_permission",
+      "value": "Permission to read the selected image was denied"
+    },
+    {
+      "name": "cover_error_picker",
+      "value": "Could not open the photo picker"
+    },
+    {
+      "name": "type_video",
+      "value": "Video"
+    },
+    {
+      "name": "type_audio",
+      "value": "Audio"
+    },
+    {
+      "name": "type_subtitle",
+      "value": "Subtitle"
+    },
+    {
+      "name": "type_other",
+      "value": "File"
+    },
+    {
+      "name": "missing_file",
+      "value": "Missing file"
+    },
+    {
+      "name": "subtitle_not_playable",
+      "value": "Subtitle files cannot be played on their own yet"
+    },
+    {
+      "name": "favorite_add",
+      "value": "Favorite"
+    },
+    {
+      "name": "favorite_remove",
+      "value": "Unfavorite"
+    },
+    {
+      "name": "resume_position",
+      "value": "Resume at %s"
+    },
+    {
+      "name": "completed_label",
+      "value": "Watched"
+    },
+    {
+      "name": "unknown_duration",
+      "value": "Unknown duration"
+    },
+    {
+      "name": "files_title",
+      "value": "Files"
+    },
+    {
+      "name": "files_subtitle",
+      "value": "Import through system pickers; files are copied into the app sandbox"
+    },
+    {
+      "name": "import_documents",
+      "value": "Import files"
+    },
+    {
+      "name": "import_documents_desc",
+      "value": "Choose one or more video, audio or subtitle files"
+    },
+    {
+      "name": "import_folder",
+      "value": "Import folder"
+    },
+    {
+      "name": "import_folder_desc",
+      "value": "Scan the selected folder and copy media (no directory tree)"
+    },
+    {
+      "name": "import_photos",
+      "value": "Import videos from Gallery"
+    },
+    {
+      "name": "import_photos_desc",
+      "value": "System gallery picker; no photo library permission requested"
+    },
+    {
+      "name": "import_audio",
+      "value": "Import audio"
+    },
+    {
+      "name": "import_audio_desc",
+      "value": "System audio picker; copied into the sandbox"
+    },
+    {
+      "name": "import_sample",
+      "value": "Import sample media"
+    },
+    {
+      "name": "import_sample_desc",
+      "value": "Packaged rawfile sample to verify import, metadata and playback"
+    },
+    {
+      "name": "import_sample_video",
+      "value": "Sample video (non-Picker)"
+    },
+    {
+      "name": "import_sample_video_desc",
+      "value": "75s packaged video using the same sandbox copy, metadata and playback path; not a system Picker result"
+    },
+    {
+      "name": "import_sample_audio",
+      "value": "Sample audio (non-Picker)"
+    },
+    {
+      "name": "import_sample_audio_desc",
+      "value": "90s packaged audio for import, favorite, playlist and resume testing; not a system Picker result"
+    },
+    {
+      "name": "import_note",
+      "value": "Original files are never modified or deleted; playback uses the sandbox copy. Partial .part files are cleaned on cancel or failure. Sample buttons are a non-Picker test path."
+    },
+    {
+      "name": "import_active",
+      "value": "Importing"
+    },
+    {
+      "name": "import_cancel",
+      "value": "Cancel import"
+    },
+    {
+      "name": "import_current",
+      "value": "Importing: %s"
+    },
+    {
+      "name": "import_summary",
+      "value": "Done %d · Failed %d · Skipped %d"
+    },
+    {
+      "name": "import_job_done",
+      "value": "Done"
+    },
+    {
+      "name": "import_job_failed",
+      "value": "Failed"
+    },
+    {
+      "name": "import_job_skipped",
+      "value": "Skipped"
+    },
+    {
+      "name": "import_job_cancelled",
+      "value": "Cancelled"
+    },
+    {
+      "name": "import_job_queued",
+      "value": "Queued"
+    },
+    {
+      "name": "import_job_copying",
+      "value": "Copying"
+    },
+    {
+      "name": "import_detail_permission",
+      "value": "No read permission. Pick again or use file import."
+    },
+    {
+      "name": "import_detail_picker",
+      "value": "System picker unavailable or cancelled"
+    },
+    {
+      "name": "import_detail_photo",
+      "value": "The gallery URI cannot be copied directly. Use file import instead."
+    },
+    {
+      "name": "import_detail_folder",
+      "value": "Cannot read this folder (system limit or authorization revoked)"
+    },
+    {
+      "name": "import_detail_folder_empty",
+      "value": "No importable media in the selected folder"
+    },
+    {
+      "name": "import_detail_unsupported",
+      "value": "Unsupported file type"
+    },
+    {
+      "name": "import_detail_duplicate",
+      "value": "Already in the library; skipped"
+    },
+    {
+      "name": "import_detail_space",
+      "value": "Not enough storage"
+    },
+    {
+      "name": "import_detail_copy",
+      "value": "Copy failed; temporary file cleaned up"
+    },
+    {
+      "name": "import_detail_cancelled",
+      "value": "Cancelled"
+    },
+    {
+      "name": "import_detail_folder_skipped",
+      "value": "Directory entry skipped"
+    },
+    {
+      "name": "files_recent",
+      "value": "Recently imported"
+    },
+    {
+      "name": "files_empty_title",
+      "value": "Nothing imported yet"
+    },
+    {
+      "name": "files_empty_body",
+      "value": "Use an entry above, or import the packaged sample to verify the pipeline."
+    },
+    {
+      "name": "files_go_library",
+      "value": "Open library"
+    },
+    {
+      "name": "import_close",
+      "value": "Collapse"
+    },
+    {
+      "name": "network_title",
+      "value": "Network sources"
+    },
+    {
+      "name": "network_subtitle",
+      "value": "Browse and play WebDAV and DLNA (experimental, emulator-verified only)"
+    },
+    {
+      "name": "network_webdav",
+      "value": "WebDAV"
+    },
+    {
+      "name": "network_smb",
+      "value": "SMB"
+    },
+    {
+      "name": "network_dlna",
+      "value": "DLNA"
+    },
+    {
+      "name": "network_note",
+      "value": "WebDAV/DLNA requests are only made when the Network sources switch is on; SMB/FTP and casting are not implemented yet."
+    },
+    {
+      "name": "settings_title",
+      "value": "Settings"
+    },
+    {
+      "name": "settings_subtitle",
+      "value": "Appearance, playback defaults and cache"
+    },
+    {
+      "name": "group_general",
+      "value": "General"
+    },
+    {
+      "name": "group_appearance",
+      "value": "Appearance"
+    },
+    {
+      "name": "playback_haptics",
+      "value": "Playback haptics"
+    },
+    {
+      "name": "playback_haptics_desc",
+      "value": "Feel short vibrations for player actions on supported devices."
+    },
+    {
+      "name": "playback_haptics_permission_denied",
+      "value": "Vibration permission was denied. Playback haptics are off."
+    },
+    {
+      "name": "playback_completion_behavior",
+      "value": "When playback ends"
+    },
+    {
+      "name": "playback_completion_behavior_desc",
+      "value": "Ask waits 5 seconds before playing the next item."
+    },
+    {
+      "name": "playback_completion_stop",
+      "value": "Stay on end screen"
+    },
+    {
+      "name": "playback_completion_ask",
+      "value": "Ask"
+    },
+    {
+      "name": "playback_completion_next",
+      "value": "Play next"
+    },
+    {
+      "name": "playback_completion_repeat_item",
+      "value": "Repeat item"
+    },
+    {
+      "name": "playback_completion_repeat_playlist",
+      "value": "Repeat playlist"
+    },
+    {
+      "name": "player_completion_countdown",
+      "value": "Playing next in %1$d s"
+    },
+    {
+      "name": "player_completion_cancel",
+      "value": "Cancel autoplay"
+    },
+    {
+      "name": "player_completion_cancelled",
+      "value": "Autoplay canceled"
+    },
+    {
+      "name": "playback_completion_exit",
+      "value": "Exit player"
+    },
+    {
+      "name": "playback_completion_file",
+      "value": "When this file ends"
+    },
+    {
+      "name": "playback_completion_playlist",
+      "value": "When a playlist item ends"
+    },
+    {
+      "name": "playback_completion_file_inherit",
+      "value": "Use playlist or global setting"
+    },
+    {
+      "name": "playback_completion_playlist_inherit",
+      "value": "Use global setting"
+    },
+    {
+      "name": "player_completion_exit_failed",
+      "value": "Couldn't close the player."
+    },
+    {
+      "name": "player_completion_repeat_failed",
+      "value": "Couldn't replay from the start."
+    },
+    {
+      "name": "playback_sounds",
+      "value": "Playback confirmation sound"
+    },
+    {
+      "name": "playback_sounds_desc",
+      "value": "Hear a short tone when you play, pause, lock, or unlock the player."
+    },
+    {
+      "name": "group_playback",
+      "value": "Playback"
+    },
+    {
+      "name": "group_storage",
+      "value": "Storage and data"
+    },
+    {
+      "name": "group_about",
+      "value": "About"
+    },
+    {
+      "name": "theme_mode",
+      "value": "Theme"
+    },
+    {
+      "name": "theme_system",
+      "value": "System"
+    },
+    {
+      "name": "theme_light",
+      "value": "Light"
+    },
+    {
+      "name": "theme_dark",
+      "value": "Dark"
+    },
+    {
+      "name": "language_label",
+      "value": "Language"
+    },
+    {
+      "name": "language_system",
+      "value": "System"
+    },
+    {
+      "name": "language_zh",
+      "value": "简体中文"
+    },
+    {
+      "name": "language_zh_hant",
+      "value": "繁體中文"
+    },
+    {
+      "name": "language_en",
+      "value": "English"
+    },
+    {
+      "name": "language_note",
+      "value": "After you choose System, reopen the app to use your device’s language."
+    },
+    {
+      "name": "default_speed",
+      "value": "Default speed"
+    },
+    {
+      "name": "speed_value",
+      "value": "%sx"
+    },
+    {
+      "name": "auto_resume",
+      "value": "Auto resume"
+    },
+    {
+      "name": "auto_resume_desc",
+      "value": "Continue unfinished media from the last position"
+    },
+    {
+      "name": "continue_watching_setting",
+      "value": "Show continue watching"
+    },
+    {
+      "name": "continue_watching_desc",
+      "value": "Show items watched for at least 30 seconds"
+    },
+    {
+      "name": "performance_title",
+      "value": "Library performance"
+    },
+    {
+      "name": "performance_high",
+      "value": "Standard thumbnail prefetch"
+    },
+    {
+      "name": "performance_medium",
+      "value": "Reduced poster animations and thumbnail prefetch"
+    },
+    {
+      "name": "performance_low",
+      "value": "Poster animations and background thumbnail prefetch are off"
+    },
+    {
+      "name": "performance_overheated",
+      "value": "The device is too hot. You can restore these effects once it cools."
+    },
+    {
+      "name": "performance_limited",
+      "value": "Device performance is limited. Automatic adjustments have reached the limit for this session."
+    },
+    {
+      "name": "performance_restored",
+      "value": "Thumbnail prefetch is restored. Automatic adjustments resume after 30 minutes."
+    },
+    {
+      "name": "performance_optimized",
+      "value": "Background thumbnail prefetch has been reduced. Restore it in Settings."
+    },
+    {
+      "name": "performance_restore",
+      "value": "Restore for 30 minutes"
+    },
+    {
+      "name": "performance_resume_auto",
+      "value": "Resume automatic adjustments"
+    },
+    {
+      "name": "reduce_motion",
+      "value": "Reduce motion"
+    },
+    {
+      "name": "reduce_motion_desc",
+      "value": "Disable non-essential list and card animations"
+    },
+    {
+      "name": "subtitle_settings",
+      "value": "Subtitles"
+    },
+    {
+      "name": "subtitle_status_player",
+      "value": "Adjust in player"
+    },
+    {
+      "name": "subtitle_placeholder_desc",
+      "value": "Player supports SRT/VTT/ASS basic, dual subtitles, styling and encoding; PGS/VobSub bitmap subtitles come later."
+    },
+    {
+      "name": "clear_history",
+      "value": "Clear playback history"
+    },
+    {
+      "name": "clear_history_desc",
+      "value": "Clear resume positions and last-played times; keep files and favorites"
+    },
+    {
+      "name": "clear_history_confirm_title",
+      "value": "Clear playback history?"
+    },
+    {
+      "name": "clear_history_confirm_body",
+      "value": "All resume positions and last-played times will be cleared."
+    },
+    {
+      "name": "clear_history_done",
+      "value": "Playback history cleared"
+    },
+    {
+      "name": "clear_thumbnails",
+      "value": "Clear thumbnail cache"
+    },
+    {
+      "name": "clear_thumbnails_desc",
+      "value": "Delete generated thumbnails; media files are kept"
+    },
+    {
+      "name": "clear_thumbnails_confirm_title",
+      "value": "Clear thumbnail cache?"
+    },
+    {
+      "name": "clear_thumbnails_confirm_body",
+      "value": "Thumbnails will be generated again when needed."
+    },
+    {
+      "name": "clear_thumbnails_done",
+      "value": "Thumbnail cache cleared"
+    },
+    {
+      "name": "library_stats",
+      "value": "Media %d · Favorites %d · Playlists %d"
+    },
+    {
+      "name": "about_version",
+      "value": "Version"
+    },
+    {
+      "name": "about_version_value",
+      "value": "%s"
+    },
+    {
+      "name": "about_licenses",
+      "value": "Open source licenses"
+    },
+    {
+      "name": "about_licenses_title",
+      "value": "Open source components"
+    },
+    {
+      "name": "about_licenses_body",
+      "value": "FFmpeg 9.0.2 (LGPL-2.1-or-later, dynamically linked)\nlibsmb2 7.0.0 (LGPL-2.1-or-later, source repository only)\nlibcurl 8.23.0 (curl license)\nOpenSSL 3.5.9 (Apache-2.0)\nzlib 1.3.1 (zlib License)\n\nSummary of docs/native/SBOM-draft.md. This build has not closed gates G-E2/G-E3/G-E4 or completed a CVE scan; this is not a compliance statement. Full license texts are kept with the source repository."
+    },
+    {
+      "name": "about_permissions",
+      "value": "Permissions"
+    },
+    {
+      "name": "about_permissions_body",
+      "value": "The app reads only files explicitly chosen in system pickers and copies them into the app sandbox. It does not request READ_IMAGEVIDEO, READ_AUDIO or broad file access."
+    },
+    {
+      "name": "about_note",
+      "value": "Media library, file import, subtitles, background playback and system media controls are implemented; WebDAV/DLNA network sources are experimental (D/C acceptance pending). SMB/FTP and casting are not implemented yet and will follow."
+    },
+    {
+      "name": "about_build",
+      "value": "Internal test information; not a store compliance statement."
+    },
+    {
+      "name": "toast_playback_failed",
+      "value": "Cannot play this item"
+    },
+    {
+      "name": "toast_file_missing",
+      "value": "File is missing"
+    },
+    {
+      "name": "toast_playlist_created",
+      "value": "Playlist created"
+    },
+    {
+      "name": "toast_added_count",
+      "value": "Added %d items"
+    },
+    {
+      "name": "toast_no_playlist",
+      "value": "Create a playlist first"
+    },
+    {
+      "name": "toast_language_restart",
+      "value": "The app will use your device’s language when you reopen it."
+    },
+    {
+      "name": "toast_language_change_failed",
+      "value": "Couldn’t save the language setting. Try again."
+    },
+    {
+      "name": "toast_theme_failed",
+      "value": "Theme change failed"
+    },
+    {
+      "name": "toast_import_started",
+      "value": "Import started"
+    },
+    {
+      "name": "toast_selected_none",
+      "value": "Select items first"
+    },
+    {
+      "name": "error_unknown",
+      "value": "Operation failed (%d)"
+    },
+    {
+      "name": "a11y_import",
+      "value": "Import media"
+    },
+    {
+      "name": "a11y_search",
+      "value": "Search media"
+    },
+    {
+      "name": "a11y_favorite",
+      "value": "Favorite"
+    },
+    {
+      "name": "a11y_grid_toggle",
+      "value": "Toggle list or grid"
+    },
+    {
+      "name": "a11y_view_toggle_list",
+      "value": "Current view: List. Activate to switch to Grid."
+    },
+    {
+      "name": "a11y_view_toggle_grid",
+      "value": "Current view: Grid. Activate to switch to Poster wall."
+    },
+    {
+      "name": "a11y_view_toggle_poster",
+      "value": "Current view: Poster wall. Activate to switch to List."
+    },
+    {
+      "name": "a11y_more",
+      "value": "More actions"
+    },
+    {
+      "name": "a11y_play_item",
+      "value": "Play media"
+    },
+    {
+      "name": "empty_recent_title",
+      "value": "No recent playback"
+    },
+    {
+      "name": "empty_recent_body",
+      "value": "Media you play will appear here."
+    },
+    {
+      "name": "empty_continue_title",
+      "value": "Nothing to continue"
+    },
+    {
+      "name": "empty_continue_body",
+      "value": "Items watched for at least 30 seconds and not finished will appear here."
+    },
+    {
+      "name": "empty_favorites_title",
+      "value": "No favorites yet"
+    },
+    {
+      "name": "empty_favorites_body",
+      "value": "Tap the star on an item to favorite it."
+    },
+    {
+      "name": "default_speed_desc",
+      "value": "Applied when playback starts"
+    },
+    {
+      "name": "shell_badge_f4_library",
+      "value": "F4-library"
+    },
+    {
+      "name": "shell_library_subtitle",
+      "value": "Local media and playback history arrive in a later task"
+    },
+    {
+      "name": "shell_files_subtitle",
+      "value": "File selection and import arrive in a later task"
+    },
+    {
+      "name": "settings_scope_note",
+      "value": "Media library, file import, subtitles, background playback and network sources (WebDAV/DLNA, experimental, D/C acceptance pending) are implemented. SMB/FTP and casting are not implemented yet and will follow."
+    },
+    {
+      "name": "clear_cache",
+      "value": "Clear history cache"
+    },
+    {
+      "name": "clear_cache_desc",
+      "value": "Clear cache directories and reset playback history/resume positions; media files, favorites and playlists are untouched"
+    },
+    {
+      "name": "clear_cache_confirm_title",
+      "value": "Clear history cache?"
+    },
+    {
+      "name": "clear_cache_confirm_body",
+      "value": "App cache directories will be deleted and playback history/resume positions reset. This cannot be undone, but media files, favorites and playlists are not deleted."
+    },
+    {
+      "name": "clear_cache_done",
+      "value": "History cache cleared"
+    },
+    {
+      "name": "clear_cache_empty",
+      "value": "No cache to clear"
+    },
+    {
+      "name": "clear_cache_size",
+      "value": "Cleared %s"
+    },
+    {
+      "name": "clear_cache_failed",
+      "value": "Failed to clear cache"
+    },
+    {
+      "name": "clear_cache_running",
+      "value": "Clearing…"
+    },
+    {
+      "name": "about_licenses_gate",
+      "value": "Summary from docs/native/SBOM-draft.md. Gates G-E2/G-E3/G-E4 are open and the CVE scan is incomplete; this is not a compliance statement. libsmb2 is available only in the source repository, along with the full license texts."
+    },
+    {
+      "name": "a11y_close_licenses",
+      "value": "Close open source licenses"
+    },
+    {
+      "name": "group_display_test",
+      "value": "Display (test)"
+    },
+    {
+      "name": "orientation_test",
+      "value": "Shell orientation"
+    },
+    {
+      "name": "orientation_test_desc",
+      "value": "Internal test: verify the shell landscape/portrait layout; player orientation is unchanged"
+    },
+    {
+      "name": "orientation_landscape",
+      "value": "Landscape"
+    },
+    {
+      "name": "orientation_portrait",
+      "value": "Portrait"
+    },
+    {
+      "name": "orientation_landscape_done",
+      "value": "Switched to landscape"
+    },
+    {
+      "name": "orientation_portrait_done",
+      "value": "Switched to portrait"
+    },
+    {
+      "name": "orientation_failed",
+      "value": "Orientation change failed"
+    },
+    {
+      "name": "background_task_reason",
+      "value": "Playing audio in the background"
+    },
+    {
+      "name": "network_experimental_title",
+      "value": "Experimental · emulator verification only"
+    },
+    {
+      "name": "network_experimental_body",
+      "value": "WebDAV/DLNA browsing and playback are available but verified on emulators only. Real devices, LAN discovery, authenticated servers and performance are not yet accepted."
+    },
+    {
+      "name": "network_flag_label",
+      "value": "Enable network sources (experimental)"
+    },
+    {
+      "name": "network_flag_body",
+      "value": "On by default. When off, no network requests are made; saved server metadata is kept."
+    },
+    {
+      "name": "network_flag_off_title",
+      "value": "Network sources are off"
+    },
+    {
+      "name": "network_flag_off_body",
+      "value": "Turn on the switch above to add WebDAV servers or discover DLNA devices."
+    },
+    {
+      "name": "network_flv_play",
+      "value": "Play FLV live stream"
+    },
+    {
+      "name": "network_flv_url_hint",
+      "value": "HTTPS live stream URL"
+    },
+    {
+      "name": "network_flv_url_invalid",
+      "value": "Enter a valid HTTPS live stream URL."
+    },
+    {
+      "name": "network_webdav_section",
+      "value": "WebDAV servers"
+    },
+    {
+      "name": "network_webdav_add",
+      "value": "Add server"
+    },
+    {
+      "name": "network_webdav_empty",
+      "value": "No WebDAV server added yet."
+    },
+    {
+      "name": "network_webdav_empty_body",
+      "value": "Supports http/https WebDAV URLs with Basic auth; browsing requires API23+."
+    },
+    {
+      "name": "network_webdav_anonymous",
+      "value": "Anonymous"
+    },
+    {
+      "name": "network_webdav_browse",
+      "value": "Browse"
+    },
+    {
+      "name": "network_webdav_delete",
+      "value": "Delete"
+    },
+    {
+      "name": "network_webdav_delete_title",
+      "value": "Delete WebDAV server"
+    },
+    {
+      "name": "network_webdav_delete_body",
+      "value": "Removes server metadata and saved credentials; remote files are not deleted."
+    },
+    {
+      "name": "network_webdav_forget_action",
+      "value": "Clear password"
+    },
+    {
+      "name": "network_webdav_forget_body",
+      "value": "Clear the saved password and the password for this session. The WebDAV server stays configured."
+    },
+    {
+      "name": "network_webdav_forget_done",
+      "value": "Password cleared"
+    },
+    {
+      "name": "network_webdav_forget_failed",
+      "value": "Couldn’t confirm that the password was cleared. Try again."
+    },
+    {
+      "name": "network_webdav_forget_status_failed",
+      "value": "Password cleared. Couldn’t save its status. Try again."
+    },
+    {
+      "name": "network_webdav_forget_unavailable",
+      "value": "This server is no longer in the list"
+    },
+    {
+      "name": "network_webdav_add_title",
+      "value": "Add WebDAV server"
+    },
+    {
+      "name": "network_field_name",
+      "value": "Name (optional)"
+    },
+    {
+      "name": "network_field_url",
+      "value": "WebDAV URL"
+    },
+    {
+      "name": "network_field_user",
+      "value": "Username (optional)"
+    },
+    {
+      "name": "network_field_password",
+      "value": "Password (optional)"
+    },
+    {
+      "name": "network_name_hint",
+      "value": "e.g. Home NAS"
+    },
+    {
+      "name": "network_url_hint",
+      "value": "https://host/dav/"
+    },
+    {
+      "name": "network_user_hint",
+      "value": "Leave empty for anonymous"
+    },
+    {
+      "name": "network_password_hint",
+      "value": "Used for Basic auth only"
+    },
+    {
+      "name": "network_save",
+      "value": "Save"
+    },
+    {
+      "name": "network_dlna_section",
+      "value": "DLNA / UPnP devices"
+    },
+    {
+      "name": "network_dlna_scan",
+      "value": "Scan devices"
+    },
+    {
+      "name": "network_dlna_manual",
+      "value": "Manual IP"
+    },
+    {
+      "name": "network_dlna_empty",
+      "value": "No DLNA MediaServer discovered yet."
+    },
+    {
+      "name": "network_dlna_empty_body",
+      "value": "Tap Scan devices to send SSDP M-SEARCH. Multicast may be isolated in emulators; use Manual IP."
+    },
+    {
+      "name": "network_dlna_scanning",
+      "value": "Scanning SSDP and reading device descriptions…"
+    },
+    {
+      "name": "network_dlna_device_count",
+      "value": "devices"
+    },
+    {
+      "name": "network_dlna_connect",
+      "value": "Connect"
+    },
+    {
+      "name": "network_dlna_connect_title",
+      "value": "Connect DLNA device"
+    },
+    {
+      "name": "network_dlna_connect_body",
+      "value": "Reads the device description and browses ContentDirectory. DLNA has no authentication and is limited to the current LAN."
+    },
+    {
+      "name": "network_dlna_manual_title",
+      "value": "Add DLNA device manually"
+    },
+    {
+      "name": "network_dlna_manual_body",
+      "value": "Enter a device description URL (recommended) or IP[:port]. An IP first tries SSDP unicast discovery."
+    },
+    {
+      "name": "network_dlna_manual_hint",
+      "value": "http://10.0.2.2:8090/desc.xml or 10.0.2.2"
+    },
+    {
+      "name": "network_dlna_manual_add",
+      "value": "Add"
+    },
+    {
+      "name": "network_dlna_manual_failed",
+      "value": "Failed to add manual device"
+    },
+    {
+      "name": "network_browse_back",
+      "value": "Back"
+    },
+    {
+      "name": "network_browse_refresh",
+      "value": "Refresh"
+    },
+    {
+      "name": "network_browse_loading",
+      "value": "Loading directory…"
+    },
+    {
+      "name": "network_browse_empty",
+      "value": "This directory is empty"
+    },
+    {
+      "name": "network_browse_empty_body",
+      "value": "No folders or media files to show."
+    },
+    {
+      "name": "network_browse_more",
+      "value": "Load more"
+    },
+    {
+      "name": "network_browse_root",
+      "value": "Root"
+    },
+    {
+      "name": "network_browse_path",
+      "value": "Path"
+    },
+    {
+      "name": "network_error_title",
+      "value": "Load failed"
+    },
+    {
+      "name": "network_retry",
+      "value": "Retry"
+    },
+    {
+      "name": "network_error_api",
+      "value": "Requires HarmonyOS 6.1+ (API23)"
+    },
+    {
+      "name": "network_error_auth",
+      "value": "Authentication failed"
+    },
+    {
+      "name": "network_error_forbidden",
+      "value": "Permission denied"
+    },
+    {
+      "name": "network_error_notfound",
+      "value": "Path not found"
+    },
+    {
+      "name": "network_error_network",
+      "value": "Network error"
+    },
+    {
+      "name": "network_error_timeout",
+      "value": "Connection timed out"
+    },
+    {
+      "name": "network_error_webdav",
+      "value": "Not a standard WebDAV server"
+    },
+    {
+      "name": "network_error_xml",
+      "value": "XML rejected or failed to parse"
+    },
+    {
+      "name": "network_error_parse",
+      "value": "Invalid response"
+    },
+    {
+      "name": "network_error_soap",
+      "value": "DLNA server rejected the request"
+    },
+    {
+      "name": "network_error_unsupported",
+      "value": "Unsupported operation"
+    },
+    {
+      "name": "network_error_proxy",
+      "value": "Local playback proxy failed"
+    },
+    {
+      "name": "network_error_credential",
+      "value": "Credential unavailable"
+    },
+    {
+      "name": "network_error_unknown",
+      "value": "Unknown error"
+    },
+    {
+      "name": "network_play_unsupported",
+      "value": "Unsupported file format"
+    },
+    {
+      "name": "network_range_warning",
+      "value": "Server does not advertise Range support; precise seeking may fail"
+    },
+    {
+      "name": "network_opening",
+      "value": "Opening player…"
+    },
+    {
+      "name": "network_credential_memory",
+      "value": "This device can’t save the password. You can still use it for this session."
+    },
+    {
+      "name": "network_remember_password",
+      "value": "Remember password"
+    },
+    {
+      "name": "network_credential_session",
+      "value": "This password is used for this session only."
+    },
+    {
+      "name": "network_password_saved",
+      "value": "Password saved"
+    },
+    {
+      "name": "network_password_save_locked",
+      "value": "Unlock your device, then save the password."
+    },
+    {
+      "name": "network_password_save_failed",
+      "value": "Couldn’t save the password. Try again."
+    },
+    {
+      "name": "network_https_warning",
+      "value": "Cleartext HTTP is for LAN/testing only; Basic auth is not encryption."
+    },
+    {
+      "name": "network_no_smb",
+      "value": "SMB/FTP and casting are not supported yet."
+    },
+    {
+      "name": "network_loading",
+      "value": "Loading…"
+    },
+    {
+      "name": "network_device_unknown",
+      "value": "DLNA device"
+    },
+    {
+      "name": "network_play",
+      "value": "Play"
+    },
+    {
+      "name": "network_folder",
+      "value": "Folder"
+    },
+    {
+      "name": "network_file",
+      "value": "File"
+    },
+    {
+      "name": "network_unsupported_tag",
+      "value": "Unsupported"
+    },
+    {
+      "name": "network_scan_hint",
+      "value": "Scan lasts about 4 seconds and stops when leaving the page."
+    },
+    {
+      "name": "network_manual_ip",
+      "value": "Manual IP"
+    },
+    {
+      "name": "network_root",
+      "value": "Root"
+    },
+    {
+      "name": "network_back",
+      "value": "Back"
+    },
+    {
+      "name": "network_refresh",
+      "value": "Refresh"
+    },
+    {
+      "name": "network_saved",
+      "value": "Saved"
+    },
+    {
+      "name": "network_deleted",
+      "value": "Deleted"
+    },
+    {
+      "name": "network_scan_failed",
+      "value": "Scan failed"
+    },
+    {
+      "name": "network_connect_failed",
+      "value": "Connection failed"
+    },
+    {
+      "name": "network_browse_failed",
+      "value": "Directory load failed"
+    },
+    {
+      "name": "network_play_failed",
+      "value": "Playback failed"
+    },
+    {
+      "name": "network_no_devices",
+      "value": "No DLNA device found"
+    },
+    {
+      "name": "network_manual_url_example",
+      "value": "Example: http://10.0.2.2:8090/desc.xml"
+    },
+    {
+      "name": "network_manual_scan_hint",
+      "value": "A bare IP sends SSDP unicast to port 1900."
+    },
+    {
+      "name": "network_device_model",
+      "value": "Model"
+    },
+    {
+      "name": "network_webdav_url_label",
+      "value": "URL"
+    },
+    {
+      "name": "network_webdav_user_label",
+      "value": "User"
+    },
+    {
+      "name": "network_dlna_location_label",
+      "value": "Location"
+    },
+    {
+      "name": "network_dlna_control_label",
+      "value": "Control"
+    },
+    {
+      "name": "network_close",
+      "value": "Close"
+    },
+    {
+      "name": "network_enable",
+      "value": "Enable"
+    },
+    {
+      "name": "network_disable",
+      "value": "Disable"
+    },
+    {
+      "name": "network_status_ready",
+      "value": "Ready"
+    },
+    {
+      "name": "network_status_scanning",
+      "value": "Scanning"
+    },
+    {
+      "name": "network_status_loading",
+      "value": "Loading"
+    },
+    {
+      "name": "network_status_error",
+      "value": "Error"
+    },
+    {
+      "name": "network_browse_count",
+      "value": "items"
+    },
+    {
+      "name": "network_unknown_size",
+      "value": "Unknown size"
+    },
+    {
+      "name": "network_server",
+      "value": "Server"
+    },
+    {
+      "name": "network_device",
+      "value": "Device"
+    },
+    {
+      "name": "network_webdav_requires_api_short",
+      "value": "Browse requires 6.1+ (API23)"
+    },
+    {
+      "name": "network_play_requires_http",
+      "value": "Only HTTP streaming entries are supported"
+    },
+    {
+      "name": "network_manual_invalid",
+      "value": "Enter a valid description URL or IP"
+    },
+    {
+      "name": "network_credential_saved_memory",
+      "value": "Credential memory-only (P1)"
+    },
+    {
+      "name": "network_error_detail",
+      "value": "Detail"
+    },
+    {
+      "name": "network_action_connect",
+      "value": "Connect"
+    },
+    {
+      "name": "network_action_cancel",
+      "value": "Cancel"
+    },
+    {
+      "name": "network_action_delete",
+      "value": "Delete"
+    },
+    {
+      "name": "network_action_add",
+      "value": "Add"
+    },
+    {
+      "name": "network_action_save",
+      "value": "Save"
+    },
+    {
+      "name": "network_action_browse",
+      "value": "Browse"
+    },
+    {
+      "name": "network_action_play",
+      "value": "Play"
+    },
+    {
+      "name": "network_action_scan",
+      "value": "Scan"
+    },
+    {
+      "name": "network_action_manual",
+      "value": "Manual"
+    },
+    {
+      "name": "network_action_back",
+      "value": "Back"
+    },
+    {
+      "name": "network_action_refresh",
+      "value": "Refresh"
+    },
+    {
+      "name": "network_action_retry",
+      "value": "Retry"
+    },
+    {
+      "name": "network_action_close",
+      "value": "Close"
+    },
+    {
+      "name": "open_error_invalid",
+      "value": "Invalid link or missing media address"
+    },
+    {
+      "name": "open_error_scheme",
+      "value": "Unsupported link scheme"
+    },
+    {
+      "name": "open_error_host",
+      "value": "Unsupported deep-link host or path"
+    },
+    {
+      "name": "open_error_traversal",
+      "value": "The link contains an illegal path"
+    },
+    {
+      "name": "open_error_credentials",
+      "value": "Links with credentials are rejected"
+    },
+    {
+      "name": "open_error_file_network",
+      "value": "Network file paths are not supported (file:// is local only)"
+    },
+    {
+      "name": "open_error_too_large",
+      "value": "The link is too long"
+    },
+    {
+      "name": "open_error_type",
+      "value": "This media type is not supported"
+    },
+    {
+      "name": "open_error_permission",
+      "value": "No permission to read this file"
+    },
+    {
+      "name": "open_error_copy",
+      "value": "Could not import this file"
+    },
+    {
+      "name": "open_error_private",
+      "value": "This file is private and can’t be opened from another app."
+    },
+    {
+      "name": "privacy_webdav_clear_action",
+      "value": "Clear all WebDAV passwords"
+    },
+    {
+      "name": "privacy_webdav_clear_body",
+      "value": "Clear saved and session passwords for these %s WebDAV servers. The servers stay configured."
+    },
+    {
+      "name": "privacy_webdav_clear_visible",
+      "value": "Clear passwords for the %s visible WebDAV servers. Other server configurations couldn’t be loaded."
+    },
+    {
+      "name": "privacy_webdav_clear_empty",
+      "value": "No WebDAV servers to clear"
+    },
+    {
+      "name": "privacy_webdav_clear_unavailable",
+      "value": "Couldn’t load WebDAV server configurations"
+    },
+    {
+      "name": "privacy_webdav_clear_result",
+      "value": "%s complete, %s to retry, %s skipped"
+    },
+    {
+      "name": "privacy_network_title",
+      "value": "Network access"
+    },
+    {
+      "name": "privacy_network_disclosure",
+      "value": "You can play and import local files offline. Streaming and downloads contact the servers you choose. TMDB receives search terms. Wi-Fi transfer makes an upload page available on your local network. Diagnostic logs stay on this device by default. See Settings for third-party components and licenses."
+    },
+    {
+      "name": "privacy_network_allow",
+      "value": "Agree and enable network"
+    },
+    {
+      "name": "privacy_network_local",
+      "value": "Use local features only"
+    },
+    {
+      "name": "privacy_network_on",
+      "value": "Network access is enabled"
+    },
+    {
+      "name": "privacy_network_off",
+      "value": "Network access is off. You can enable it in Settings."
+    },
+    {
+      "name": "privacy_network_disable",
+      "value": "Turn off network access"
+    },
+    {
+      "name": "privacy_network_save_failed",
+      "value": "Your network choice is unsaved. Try again in Settings."
+    },
+    {
+      "name": "privacy_pin_save_failed",
+      "value": "Couldn’t save the PIN change. Try again."
+    },
+    {
+      "name": "privacy_window_enable_failed",
+      "value": "Couldn’t enable window privacy. Try again."
+    },
+    {
+      "name": "open_confirm_title",
+      "value": "Open external media?"
+    },
+    {
+      "name": "open_confirm_local",
+      "value": "Another app requested to open %s."
+    },
+    {
+      "name": "open_confirm_network",
+      "value": "Another app requested to play media from %s."
+    },
+    {
+      "name": "open_confirm_action",
+      "value": "Open"
+    },
+    {
+      "name": "open_confirm_hls_vod",
+      "value": "Play HLS on demand"
+    },
+    {
+      "name": "open_error_route",
+      "value": "Could not open the player page"
+    },
+    {
+      "name": "privacy_lock_title",
+      "value": "App locked"
+    },
+    {
+      "name": "privacy_locked_placeholder",
+      "value": "Unlock to view your library and playback"
+    },
+    {
+      "name": "privacy_lock_subtitle",
+      "value": "Enter your 4-6 digit PIN to unlock"
+    },
+    {
+      "name": "privacy_lock_pin_short",
+      "value": "Enter a 4-6 digit PIN"
+    },
+    {
+      "name": "privacy_lock_locked",
+      "value": "Too many attempts. Try again in %d s"
+    },
+    {
+      "name": "privacy_lock_wrong",
+      "value": "Wrong PIN. %d attempt(s) left"
+    },
+    {
+      "name": "privacy_lock_error",
+      "value": "Could not verify the PIN. Try again later"
+    },
+    {
+      "name": "privacy_lock_unlock",
+      "value": "Unlock"
+    },
+    {
+      "name": "action_share",
+      "value": "Share"
+    },
+    {
+      "name": "action_private",
+      "value": "Private"
+    },
+    {
+      "name": "share_partial",
+      "value": "Prepared %d items for sharing. Skipped %d."
+    },
+    {
+      "name": "share_panel_opened",
+      "value": "System share opened"
+    },
+    {
+      "name": "share_error_private",
+      "value": "Private items cannot be shared"
+    },
+    {
+      "name": "share_error_no_file",
+      "value": "No local file available to share"
+    },
+    {
+      "name": "share_error_unsupported",
+      "value": "This type cannot be shared"
+    },
+    {
+      "name": "share_error_ipc",
+      "value": "Share data is too large. Try again"
+    },
+    {
+      "name": "share_error_failed",
+      "value": "Share failed"
+    },
+    {
+      "name": "library_save_failed",
+      "value": "Could not save changes to the library. Try again."
+    },
+    {
+      "name": "library_delete_pending",
+      "value": "Removed from the library. Some files still need to be cleaned up."
+    },
+    {
+      "name": "private_unchanged",
+      "value": "Privacy state unchanged"
+    },
+    {
+      "name": "private_marked",
+      "value": "Marked %d item(s) private"
+    },
+    {
+      "name": "private_unmarked",
+      "value": "Removed privacy from %d item(s)"
+    },
+    {
+      "name": "private_unmark",
+      "value": "Make public"
+    },
+    {
+      "name": "group_privacy",
+      "value": "Privacy"
+    },
+    {
+      "name": "privacy_app_lock",
+      "value": "App lock"
+    },
+    {
+      "name": "privacy_app_lock_desc",
+      "value": "Requires a PIN on cold start or after 30 seconds in the background"
+    },
+    {
+      "name": "privacy_change_pin",
+      "value": "Change PIN"
+    },
+    {
+      "name": "privacy_private_items",
+      "value": "Private items"
+    },
+    {
+      "name": "privacy_private_items_desc",
+      "value": "Private items are hidden from library, search, history and continue watching"
+    },
+    {
+      "name": "privacy_lock_status_on",
+      "value": "App lock is on. Only a salted PIN hash is stored, never the PIN."
+    },
+    {
+      "name": "privacy_lock_status_off",
+      "value": "App lock is off. When enabled, the library and player require a PIN."
+    },
+    {
+      "name": "privacy_pin_set_title",
+      "value": "Set app lock PIN"
+    },
+    {
+      "name": "privacy_pin_change_title",
+      "value": "Change app lock PIN"
+    },
+    {
+      "name": "privacy_pin_disable_title",
+      "value": "Turn off app lock"
+    },
+    {
+      "name": "privacy_pin_old",
+      "value": "Current PIN"
+    },
+    {
+      "name": "privacy_pin_new",
+      "value": "New PIN (4-6 digits)"
+    },
+    {
+      "name": "privacy_pin_confirm",
+      "value": "Confirm new PIN"
+    },
+    {
+      "name": "privacy_pin_placeholder",
+      "value": "4-6 digits"
+    },
+    {
+      "name": "privacy_pin_invalid",
+      "value": "PIN must be 4-6 digits"
+    },
+    {
+      "name": "privacy_pin_mismatch",
+      "value": "The PINs do not match"
+    },
+    {
+      "name": "privacy_pin_wrong_old",
+      "value": "Current PIN is wrong"
+    },
+    {
+      "name": "privacy_pin_locked",
+      "value": "Too many attempts. Try again later"
+    },
+    {
+      "name": "privacy_pin_crypto",
+      "value": "Could not save or verify the PIN. Try again"
+    },
+    {
+      "name": "privacy_pin_enter_old",
+      "value": "Enter the current PIN"
+    },
+    {
+      "name": "privacy_lock_disabled_toast",
+      "value": "App lock turned off"
+    },
+    {
+      "name": "privacy_lock_saved_toast",
+      "value": "App lock PIN saved"
+    },
+    {
+      "name": "privacy_lock_disable_action",
+      "value": "Turn off"
+    },
+    {
+      "name": "privacy_private_items_manage_desc",
+      "value": "Private items are only flagged in metadata; files are not moved or encrypted. They reappear after making them public."
+    },
+    {
+      "name": "privacy_private_empty",
+      "value": "No private media yet"
+    },
+    {
+      "name": "network_reenter_password",
+      "value": "Re-enter password"
+    },
+    {
+      "name": "network_password_retry_title",
+      "value": "Update WebDAV password"
+    },
+    {
+      "name": "network_password_retry_body",
+      "value": "Enter your password to reconnect."
+    },
+    {
+      "name": "network_webdav_url_required",
+      "value": "Enter the WebDAV URL."
+    },
+    {
+      "name": "network_webdav_url_scheme",
+      "value": "Start the WebDAV URL with http:// or https://."
+    },
+    {
+      "name": "network_webdav_url_invalid",
+      "value": "Enter a complete WebDAV URL without credentials or a # fragment."
+    },
+    {
+      "name": "network_delete_record_failed",
+      "value": "Couldn’t remove the server record. Try again."
+    },
+    {
+      "name": "network_delete_credential_failed",
+      "value": "Couldn’t remove the saved password. Try again."
+    },
+    {
+      "name": "network_error_browse_api",
+      "value": "WebDAV browsing requires HarmonyOS 6.1 or later (API 23). This device uses API %d."
+    },
+    {
+      "name": "network_manual_not_found",
+      "value": "No device found. Enter its full description URL."
+    },
+    {
+      "name": "network_device_added",
+      "value": "Device added"
+    },
+    {
+      "name": "network_source_unavailable",
+      "value": "This source is unavailable"
+    },
+    {
+      "name": "network_error_play_api",
+      "value": "This device doesn’t support secure WebDAV playback."
+    },
+    {
+      "name": "network_error_auth_unsupported",
+      "value": "HyPlayer supports Basic authentication only. Use a WebDAV configuration with Basic enabled."
+    },
+    {
+      "name": "network_error_redirect",
+      "value": "Server redirect blocked. Use the server’s direct URL."
+    },
+    {
+      "name": "network_error_locked",
+      "value": "The server has locked this resource (HTTP 423)."
+    },
+    {
+      "name": "network_error_server_space",
+      "value": "The server is out of storage (HTTP 507)."
+    },
+    {
+      "name": "network_error_http_status",
+      "value": "The server returned HTTP %d."
+    },
+    {
+      "name": "network_error_with_code",
+      "value": "Operation failed (error %d)."
+    },
+    {
+      "name": "network_error_cancelled",
+      "value": "Network request canceled"
+    },
+    {
+      "name": "network_status_one_device",
+      "value": "1 device found"
+    },
+    {
+      "name": "network_status_device_count",
+      "value": "%d devices found"
+    },
+    {
+      "name": "network_status_one_entry",
+      "value": "1 item"
+    },
+    {
+      "name": "network_status_entry_count",
+      "value": "%d items"
+    },
+    {
+      "name": "network_status_entries_shown",
+      "value": "%1$d of %2$d shown"
+    },
+    {
+      "name": "network_a11y_open_folder",
+      "value": "Open folder %s"
+    },
+    {
+      "name": "network_a11y_play_entry",
+      "value": "Play %s"
+    },
+    {
+      "name": "network_a11y_unsupported_entry",
+      "value": "Can’t play %s"
+    },
+    {
+      "name": "network_a11y_download_entry",
+      "value": "Download %s"
+    },
+    {
+      "name": "diagnostics_title",
+      "value": "Network diagnostics"
+    },
+    {
+      "name": "diagnostics_open_failed",
+      "value": "Couldn’t open network diagnostics. Try again."
+    },
+    {
+      "name": "diagnostics_current_network",
+      "value": "Current network"
+    },
+    {
+      "name": "diagnostics_connection_type",
+      "value": "Connection type"
+    },
+    {
+      "name": "diagnostics_internet",
+      "value": "Internet access available"
+    },
+    {
+      "name": "diagnostics_validated",
+      "value": "Connectivity verified by system"
+    },
+    {
+      "name": "diagnostics_metered",
+      "value": "Metered connection"
+    },
+    {
+      "name": "diagnostics_wifi",
+      "value": "Wi-Fi"
+    },
+    {
+      "name": "diagnostics_cellular",
+      "value": "Mobile data"
+    },
+    {
+      "name": "diagnostics_ethernet",
+      "value": "Ethernet"
+    },
+    {
+      "name": "diagnostics_vpn",
+      "value": "VPN"
+    },
+    {
+      "name": "diagnostics_other",
+      "value": "Other network"
+    },
+    {
+      "name": "diagnostics_offline",
+      "value": "No default network"
+    },
+    {
+      "name": "diagnostics_show_details",
+      "value": "Show IP and DNS"
+    },
+    {
+      "name": "diagnostics_hide_details",
+      "value": "Hide IP and DNS"
+    },
+    {
+      "name": "diagnostics_details_unavailable",
+      "value": "Couldn’t read IP and DNS details. Refresh the network status and try again."
+    },
+    {
+      "name": "diagnostics_device_addresses",
+      "value": "Device IP addresses"
+    },
+    {
+      "name": "diagnostics_dns_servers",
+      "value": "DNS servers"
+    },
+    {
+      "name": "diagnostics_url_prompt",
+      "value": "Check your media server. The check looks up DNS and requests headers once from the HTTPS URL you enter."
+    },
+    {
+      "name": "diagnostics_url_label",
+      "value": "Media server HTTPS URL"
+    },
+    {
+      "name": "diagnostics_url_placeholder",
+      "value": "Enter an HTTPS URL"
+    },
+    {
+      "name": "diagnostics_invalid_url",
+      "value": "Enter a full HTTPS URL without a username, password, or # fragment."
+    },
+    {
+      "name": "diagnostics_metered_hint",
+      "value": "Your network may charge for data."
+    },
+    {
+      "name": "diagnostics_start",
+      "value": "Start check"
+    },
+    {
+      "name": "diagnostics_running",
+      "value": "Checking DNS and HTTPS…"
+    },
+    {
+      "name": "diagnostics_normal",
+      "value": "Normal"
+    },
+    {
+      "name": "diagnostics_slow",
+      "value": "Slow"
+    },
+    {
+      "name": "diagnostics_failed",
+      "value": "Failed"
+    },
+    {
+      "name": "diagnostics_not_tested",
+      "value": "Unchecked"
+    },
+    {
+      "name": "diagnostics_dns_skipped",
+      "value": "IP address used"
+    },
+    {
+      "name": "diagnostics_dns_lookup",
+      "value": "DNS lookup"
+    },
+    {
+      "name": "diagnostics_head",
+      "value": "HTTPS HEAD"
+    },
+    {
+      "name": "diagnostics_elapsed",
+      "value": "Elapsed time"
+    },
+    {
+      "name": "diagnostics_ms",
+      "value": "%d ms"
+    },
+    {
+      "name": "diagnostics_http_status",
+      "value": "HTTP status"
+    },
+    {
+      "name": "diagnostics_error_code",
+      "value": "Error code"
+    },
+    {
+      "name": "diagnostics_tcp_connected",
+      "value": "TCP connected"
+    },
+    {
+      "name": "diagnostics_tls_connected",
+      "value": "TLS connected"
+    },
+    {
+      "name": "diagnostics_first_byte",
+      "value": "First byte received"
+    },
+    {
+      "name": "diagnostics_request_complete",
+      "value": "Request complete"
+    },
+    {
+      "name": "diagnostics_dns_failed",
+      "value": "Couldn’t resolve the server. Check the address or your DNS settings."
+    },
+    {
+      "name": "diagnostics_tls_failed",
+      "value": "Couldn’t establish a secure connection. Check the server’s TLS settings and certificate."
+    },
+    {
+      "name": "diagnostics_auth_required",
+      "value": "The server requires authentication. Sign in through the original source."
+    },
+    {
+      "name": "diagnostics_head_unsupported",
+      "value": "The server doesn’t support HEAD requests."
+    },
+    {
+      "name": "diagnostics_permission",
+      "value": "The required network permission is unavailable."
+    },
+    {
+      "name": "diagnostics_unsupported",
+      "value": "This device lacks the secure request capability needed for this check."
+    },
+    {
+      "name": "diagnostics_report_scope",
+      "value": "The report includes network type, timings, and status."
+    },
+    {
+      "name": "diagnostics_copy",
+      "value": "Copy report"
+    },
+    {
+      "name": "diagnostics_save",
+      "value": "Save JSON"
+    },
+    {
+      "name": "diagnostics_copied",
+      "value": "Report copied"
+    },
+    {
+      "name": "diagnostics_copy_failed",
+      "value": "Couldn’t copy the report. Try again."
+    },
+    {
+      "name": "diagnostics_saved",
+      "value": "Report saved"
+    },
+    {
+      "name": "diagnostics_save_failed",
+      "value": "Couldn’t save the report. Try again or copy it."
+    },
+    {
+      "name": "capability_title",
+      "value": "Decoder capability"
+    },
+    {
+      "name": "capability_subtitle",
+      "value": "Local video decoder capability (AVCodec Capability API)"
+    },
+    {
+      "name": "capability_desc",
+      "value": "Queried through the system AVCodec capability API. Fields the API does not provide are shown as unknown; this page does not change the playback engine choice or claim actual playback."
+    },
+    {
+      "name": "capability_refresh",
+      "value": "Refresh"
+    },
+    {
+      "name": "capability_loading",
+      "value": "Querying…"
+    },
+    {
+      "name": "capability_query_failed",
+      "value": "Query failed"
+    },
+    {
+      "name": "capability_api_card",
+      "value": "Device and query"
+    },
+    {
+      "name": "capability_query_mode",
+      "value": "Query mode"
+    },
+    {
+      "name": "capability_secure_api",
+      "value": "Secure API"
+    },
+    {
+      "name": "capability_decoder_count",
+      "value": "Decoder entries"
+    },
+    {
+      "name": "capability_available",
+      "value": "Available"
+    },
+    {
+      "name": "capability_unavailable",
+      "value": "Not found"
+    },
+    {
+      "name": "capability_hardware",
+      "value": "Hardware"
+    },
+    {
+      "name": "capability_software",
+      "value": "Software"
+    },
+    {
+      "name": "capability_mode_none",
+      "value": "None"
+    },
+    {
+      "name": "capability_unknown",
+      "value": "Unknown"
+    },
+    {
+      "name": "capability_yes",
+      "value": "Supported"
+    },
+    {
+      "name": "capability_no",
+      "value": "Not supported"
+    },
+    {
+      "name": "capability_summary",
+      "value": "Availability hints"
+    },
+    {
+      "name": "capability_hdr_unknown_note",
+      "value": "The capability API does not expose HDR output, transfer characteristics, or display tone mapping. HDR needs real-device and content verification; a 10-bit profile is not an HDR claim."
+    },
+    {
+      "name": "capability_no_decoder",
+      "value": "No decoder found for this codec"
+    },
+    {
+      "name": "capability_ten_bit",
+      "value": "10-bit"
+    },
+    {
+      "name": "capability_secure",
+      "value": "Secure"
+    },
+    {
+      "name": "capability_unknown_note",
+      "value": "\"Unknown\" means the system capability API did not provide the field or the device API is below 24; it does not mean supported. This page does not change AVPlayer's engine choice."
+    },
+    {
+      "name": "capability_a11y_back",
+      "value": "Back"
+    },
+    {
+      "name": "capability_a11y_refresh",
+      "value": "Refresh decoder capability"
+    },
+    {
+      "name": "capability_settings_entry",
+      "value": "Decoder capability"
+    },
+    {
+      "name": "capability_settings_entry_desc",
+      "value": "10-bit HEVC / 4K / AV1 checks"
+    },
+    {
+      "name": "capability_navigation_failed",
+      "value": "Can't open decoder capabilities"
+    },
+    {
+      "name": "player_sheet_more_title",
+      "value": "More"
+    },
+    {
+      "name": "player_sheet_speed_title",
+      "value": "Playback speed"
+    },
+    {
+      "name": "player_sheet_audio_title",
+      "value": "Audio tracks"
+    },
+    {
+      "name": "player_sheet_ratio_title",
+      "value": "Aspect ratio"
+    },
+    {
+      "name": "player_ab_title",
+      "value": "A-B loop"
+    },
+    {
+      "name": "player_ab_set_start",
+      "value": "Set A"
+    },
+    {
+      "name": "player_ab_set_end",
+      "value": "Set B"
+    },
+    {
+      "name": "player_ab_clear",
+      "value": "Clear"
+    },
+    {
+      "name": "player_ab_set_start_a11y",
+      "value": "Set A as the loop start"
+    },
+    {
+      "name": "player_ab_set_end_a11y",
+      "value": "Set B as the loop end"
+    },
+    {
+      "name": "player_ab_clear_a11y",
+      "value": "Clear the A-B loop"
+    },
+    {
+      "name": "player_ab_status_empty",
+      "value": "Set A, then B"
+    },
+    {
+      "name": "player_ab_status_start",
+      "value": "A %1$s · Set B"
+    },
+    {
+      "name": "player_ab_status_active",
+      "value": "A %1$s · B %2$s · Looping"
+    },
+    {
+      "name": "player_ab_hint",
+      "value": "Playback jumps back to A at B. Set the points more than %1$s seconds apart."
+    },
+    {
+      "name": "player_ab_unavailable",
+      "value": "A-B looping requires a media source you can seek through"
+    },
+    {
+      "name": "player_ab_start_required",
+      "value": "Set A first"
+    },
+    {
+      "name": "player_ab_gap",
+      "value": "Set B more than %1$s seconds after A"
+    },
+    {
+      "name": "player_ab_saved_start",
+      "value": "A set at %1$s"
+    },
+    {
+      "name": "player_ab_saved_end",
+      "value": "B set at %1$s"
+    },
+    {
+      "name": "player_ab_cleared",
+      "value": "A-B loop cleared"
+    },
+    {
+      "name": "player_ab_blocks_skip",
+      "value": "Clear the A-B loop to skip"
+    },
+    {
+      "name": "player_error_surface",
+      "value": "Restoring the video display"
+    },
+    {
+      "name": "player_video_display_unavailable",
+      "value": "Video display unavailable"
+    },
+    {
+      "name": "player_error_permission",
+      "value": "Permission to access the media is missing"
+    },
+    {
+      "name": "player_error_bad_parameter",
+      "value": "Invalid playback parameters"
+    },
+    {
+      "name": "player_error_unsupported",
+      "value": "This device lacks a required playback feature"
+    },
+    {
+      "name": "player_error_memory",
+      "value": "Not enough memory to play the media"
+    },
+    {
+      "name": "player_error_state",
+      "value": "The player could not perform this action"
+    },
+    {
+      "name": "player_error_io",
+      "value": "Couldn't read the media"
+    },
+    {
+      "name": "player_error_timeout",
+      "value": "Connection timed out"
+    },
+    {
+      "name": "player_error_service",
+      "value": "The playback service is unavailable"
+    },
+    {
+      "name": "player_error_format",
+      "value": "Unsupported media format"
+    },
+    {
+      "name": "player_flv_unsupported",
+      "value": "This device can’t play this FLV live stream. Try an HLS live stream URL."
+    },
+    {
+      "name": "player_live",
+      "value": "Live"
+    },
+    {
+      "name": "player_live_ended",
+      "value": "The live stream ended"
+    },
+    {
+      "name": "player_live_reconnect",
+      "value": "Reconnect"
+    },
+    {
+      "name": "player_live_reconnect_a11y",
+      "value": "Reconnect to this live stream"
+    },
+    {
+      "name": "player_live_reconnect_before_track",
+      "value": "Reconnect to the live stream to switch tracks."
+    },
+    {
+      "name": "player_error_audio_interrupt",
+      "value": "Another app is using audio"
+    },
+    {
+      "name": "player_error_seek_mode",
+      "value": "This source does not support seeking while you drag"
+    },
+    {
+      "name": "player_error_stream_changed",
+      "value": "The media stream changed"
+    },
+    {
+      "name": "player_error_dns",
+      "value": "Couldn't find the server"
+    },
+    {
+      "name": "player_error_network",
+      "value": "Network connection failed"
+    },
+    {
+      "name": "player_error_network_permission",
+      "value": "Network access permission is missing"
+    },
+    {
+      "name": "player_error_server_rejected",
+      "value": "The server rejected the request"
+    },
+    {
+      "name": "player_error_not_found",
+      "value": "Media not found (HTTP 404)"
+    },
+    {
+      "name": "player_error_certificate",
+      "value": "Couldn't establish a secure connection"
+    },
+    {
+      "name": "player_error_request_unsupported",
+      "value": "The server does not support this request"
+    },
+    {
+      "name": "player_error_cleartext",
+      "value": "An HTTPS connection is required"
+    },
+    {
+      "name": "player_error_hint_retry",
+      "value": "Select Retry to try again"
+    },
+    {
+      "name": "player_no_source",
+      "value": "No media to play"
+    },
+    {
+      "name": "playback_diagnostics_export",
+      "value": "Export diagnostics"
+    },
+    {
+      "name": "playback_diagnostics_title",
+      "value": "Playback diagnostics"
+    },
+    {
+      "name": "playback_diagnostics_basic",
+      "value": "Basic"
+    },
+    {
+      "name": "playback_diagnostics_basic_desc",
+      "value": "Includes playback state, the latest error, and seek totals."
+    },
+    {
+      "name": "playback_diagnostics_detailed",
+      "value": "Detailed"
+    },
+    {
+      "name": "playback_diagnostics_detailed_desc",
+      "value": "Adds recent state changes, classified errors, and seek timings."
+    },
+    {
+      "name": "playback_diagnostics_contents",
+      "value": "Files in the report"
+    },
+    {
+      "name": "playback_diagnostics_manifest",
+      "value": "Selected scope, format, and record counts."
+    },
+    {
+      "name": "playback_diagnostics_device",
+      "value": "App version code and system API level."
+    },
+    {
+      "name": "playback_diagnostics_summary",
+      "value": "Playback summary."
+    },
+    {
+      "name": "playback_diagnostics_events",
+      "value": "Playback summary and %d recent events."
+    },
+    {
+      "name": "playback_diagnostics_dropped",
+      "value": "Omitted %d earlier events."
+    },
+    {
+      "name": "playback_diagnostics_privacy",
+      "value": "The report is created on this device and includes only the data listed here."
+    },
+    {
+      "name": "playback_diagnostics_fallback",
+      "value": "If ZIP is unavailable, the same data is saved as a JSONL file."
+    },
+    {
+      "name": "playback_diagnostics_save",
+      "value": "Save to file"
+    },
+    {
+      "name": "playback_diagnostics_saving",
+      "value": "Saving diagnostics…"
+    },
+    {
+      "name": "playback_diagnostics_saved",
+      "value": "Playback diagnostics saved."
+    },
+    {
+      "name": "playback_diagnostics_saved_jsonl",
+      "value": "Diagnostics saved as a JSONL file."
+    },
+    {
+      "name": "playback_diagnostics_cancelled",
+      "value": "Save canceled."
+    },
+    {
+      "name": "playback_diagnostics_rate_limited",
+      "value": "Wait a moment before exporting again."
+    },
+    {
+      "name": "playback_diagnostics_failed",
+      "value": "Couldn't save diagnostics. Check your storage and try again."
+    },
+    {
+      "name": "playback_diagnostics_open_failed",
+      "value": "Couldn't open playback diagnostics. Try again."
+    },
+    {
+      "name": "player_error_hint_check_source",
+      "value": "Check the media source or connection, then retry"
+    },
+    {
+      "name": "player_error_hint_retry_later",
+      "value": "Try again later"
+    },
+    {
+      "name": "player_playlist_previous",
+      "value": "Previous"
+    },
+    {
+      "name": "player_playlist_next",
+      "value": "Next"
+    },
+    {
+      "name": "player_playlist_skipped",
+      "value": "Unavailable playlist items skipped · %1$d"
+    },
+    {
+      "name": "player_queue_title",
+      "value": "Playback queue"
+    },
+    {
+      "name": "player_queue_hint",
+      "value": "View and change playback order"
+    },
+    {
+      "name": "player_queue_sequential",
+      "value": "Play in order"
+    },
+    {
+      "name": "player_queue_shuffle",
+      "value": "Shuffle"
+    },
+    {
+      "name": "player_queue_search",
+      "value": "Search titles, filenames or tags"
+    },
+    {
+      "name": "player_queue_current",
+      "value": "Current · %1$s"
+    },
+    {
+      "name": "player_queue_next",
+      "value": "Next · %1$s"
+    },
+    {
+      "name": "player_queue_empty",
+      "value": "No visible media in this queue"
+    },
+    {
+      "name": "player_queue_missing",
+      "value": "Missing file · %1$s"
+    },
+    {
+      "name": "player_queue_up",
+      "value": "Move %1$s up"
+    },
+    {
+      "name": "player_queue_down",
+      "value": "Move %1$s down"
+    },
+    {
+      "name": "player_queue_select",
+      "value": "Select"
+    },
+    {
+      "name": "player_queue_selected",
+      "value": "%d selected"
+    },
+    {
+      "name": "player_queue_select_results",
+      "value": "Select results"
+    },
+    {
+      "name": "player_queue_select_item",
+      "value": "Select %s"
+    },
+    {
+      "name": "player_queue_remove_selected",
+      "value": "Remove selected"
+    },
+    {
+      "name": "player_queue_remove_duplicates",
+      "value": "Remove duplicates"
+    },
+    {
+      "name": "player_queue_no_duplicates",
+      "value": "No duplicate local files in the queue."
+    },
+    {
+      "name": "player_queue_clear",
+      "value": "Clear queue"
+    },
+    {
+      "name": "player_queue_clear_message",
+      "value": "Clear the queue and stop playback?"
+    },
+    {
+      "name": "player_queue_remove_failed",
+      "value": "Couldn’t stop playback. Try editing the queue again."
+    },
+    {
+      "name": "player_queue_remove",
+      "value": "Remove %1$s from the queue"
+    },
+    {
+      "name": "player_queue_interrupted",
+      "value": "Playback switch interrupted"
+    },
+    {
+      "name": "player_error_retry_failed",
+      "value": "Couldn't retry playback"
+    },
+    {
+      "name": "player_error_retry_a11y",
+      "value": "Retry playback"
+    },
+    {
+      "name": "shortcuts_title",
+      "value": "Shortcuts"
+    },
+    {
+      "name": "shortcuts_hint",
+      "value": "Keyboard and gamepad controls"
+    },
+    {
+      "name": "shortcuts_keyboard",
+      "value": "Keyboard\nSpace   Play or pause\n← / →   Seek back or forward 5 seconds\nShift + ← / →   Seek back or forward 30 seconds\n↑ / ↓   App volume\nM   Mute or restore volume\nF   Toggle full screen\nEsc   Close panel, unlock, exit full screen, or go back\n, / .   Step one frame back or forward while paused\nL   Lock or unlock\n[ / ]   Slow down or speed up"
+    },
+    {
+      "name": "shortcuts_gamepad",
+      "value": "Gamepad\nA   Play or pause\nD-pad ← / →   Seek back or forward 5 seconds\nL1 / R1   Slow down or speed up"
+    },
+    {
+      "name": "shortcuts_focus",
+      "value": "Tap the video to return focus to playback. Press Tab to move between controls and Enter or Space to activate the focused button."
+    },
+    {
+      "name": "shortcuts_app_volume",
+      "value": "App volume"
+    },
+    {
+      "name": "shortcuts_muted",
+      "value": "Muted"
+    },
+    {
+      "name": "shortcuts_unmuted",
+      "value": "Volume restored"
+    },
+    {
+      "name": "shortcuts_fullscreen_failed",
+      "value": "Couldn't switch full screen"
+    },
+    {
+      "name": "shortcuts_fullscreen_split",
+      "value": "Leave split screen to switch to full screen"
+    },
+    {
+      "name": "more_playback_settings",
+      "value": "Playback settings"
+    },
+    {
+      "name": "more_playback_settings_hint",
+      "value": "A-B loop · Frame step · Chapters · Sleep timer · Keep screen on"
+    },
+    {
+      "name": "more_media_info",
+      "value": "Media info"
+    },
+    {
+      "name": "more_media_info_hint",
+      "value": "Source, container, resolution, tracks, codecs, masked path"
+    },
+    {
+      "name": "more_test_sources",
+      "value": "Test sources"
+    },
+    {
+      "name": "more_source_local",
+      "value": "Local sample"
+    },
+    {
+      "name": "more_source_local_a11y",
+      "value": "Play test source: local sample"
+    },
+    {
+      "name": "more_source_http",
+      "value": "HTTP MP4"
+    },
+    {
+      "name": "more_source_http_a11y",
+      "value": "Play test source: HTTP MP4"
+    },
+    {
+      "name": "more_source_hls",
+      "value": "HLS"
+    },
+    {
+      "name": "more_source_hls_a11y",
+      "value": "Play test source: HLS"
+    },
+    {
+      "name": "more_source_404",
+      "value": "404 source"
+    },
+    {
+      "name": "more_source_404_a11y",
+      "value": "Play test source: 404 source"
+    },
+    {
+      "name": "more_one_hand",
+      "value": "One-handed mode"
+    },
+    {
+      "name": "more_one_hand_desc",
+      "value": "Moves top controls into thumb reach on a portrait phone"
+    },
+    {
+      "name": "more_rotate",
+      "value": "Rotate screen"
+    },
+    {
+      "name": "more_rotate_hint_landscape",
+      "value": "Landscape now · Tap to switch back to portrait"
+    },
+    {
+      "name": "more_rotate_hint_portrait",
+      "value": "Portrait now · Tap to switch to landscape"
+    },
+    {
+      "name": "more_switch",
+      "value": "Switch"
+    },
+    {
+      "name": "more_reset_zoom",
+      "value": "Reset zoom (%sx)"
+    },
+    {
+      "name": "more_reset_zoom_a11y",
+      "value": "Reset zoom"
+    },
+    {
+      "name": "more_a11y_rotate",
+      "value": "Toggle orientation"
+    },
+    {
+      "name": "more_a11y_landscape",
+      "value": "Currently landscape"
+    },
+    {
+      "name": "more_a11y_portrait",
+      "value": "Currently portrait"
+    },
+    {
+      "name": "download_title",
+      "value": "Downloads & offline"
+    },
+    {
+      "name": "download_subtitle",
+      "value": "Saved to the app sandbox; HLS/DASH offline is not supported"
+    },
+    {
+      "name": "download_action_open",
+      "value": "Downloads"
+    },
+    {
+      "name": "download_action_open_count",
+      "value": "Downloads (%s)"
+    },
+    {
+      "name": "download_action_add",
+      "value": "Add link"
+    },
+    {
+      "name": "download_action_close",
+      "value": "Close"
+    },
+    {
+      "name": "download_url_placeholder",
+      "value": "http(s) media URL"
+    },
+    {
+      "name": "download_name_placeholder",
+      "value": "Display name (optional)"
+    },
+    {
+      "name": "download_hash_placeholder",
+      "value": "SHA-256 (optional, 64 hex)"
+    },
+    {
+      "name": "download_action_enqueue",
+      "value": "Add to queue"
+    },
+    {
+      "name": "download_empty_title",
+      "value": "No downloads yet"
+    },
+    {
+      "name": "download_empty_body",
+      "value": "Pick a file on the Network tab or add a direct link."
+    },
+    {
+      "name": "download_state_queued",
+      "value": "Queued"
+    },
+    {
+      "name": "download_state_running",
+      "value": "Downloading"
+    },
+    {
+      "name": "download_state_paused",
+      "value": "Paused"
+    },
+    {
+      "name": "download_state_completed",
+      "value": "Completed"
+    },
+    {
+      "name": "download_state_failed",
+      "value": "Failed"
+    },
+    {
+      "name": "download_action_pause",
+      "value": "Pause"
+    },
+    {
+      "name": "download_action_resume",
+      "value": "Resume"
+    },
+    {
+      "name": "download_action_cancel",
+      "value": "Cancel"
+    },
+    {
+      "name": "download_action_retry",
+      "value": "Retry"
+    },
+    {
+      "name": "download_action_remove",
+      "value": "Delete"
+    },
+    {
+      "name": "download_action_play",
+      "value": "Play"
+    },
+    {
+      "name": "download_action_confirm_delete_title",
+      "value": "Delete download?"
+    },
+    {
+      "name": "download_action_confirm_delete_body",
+      "value": "This also removes the offline file and the library entry."
+    },
+    {
+      "name": "download_toast_queued",
+      "value": "Added to the download queue"
+    },
+    {
+      "name": "download_toast_resumed",
+      "value": "Resumed"
+    },
+    {
+      "name": "download_toast_paused",
+      "value": "Paused"
+    },
+    {
+      "name": "download_storage_free",
+      "value": "Free %s"
+    },
+    {
+      "name": "download_free_unknown",
+      "value": "Free space unknown"
+    },
+    {
+      "name": "download_checksum_ok",
+      "value": "SHA-256 verified"
+    },
+    {
+      "name": "download_checksum_recorded",
+      "value": "SHA-256 recorded"
+    },
+    {
+      "name": "download_interrupted_hint",
+      "value": "Interrupted; restart is required (the app cannot resume it)"
+    },
+    {
+      "name": "download_stream_hint",
+      "value": "Foreground download; leaving the app may pause it"
+    },
+    {
+      "name": "download_error_invalid_url",
+      "value": "Invalid download URL"
+    },
+    {
+      "name": "download_error_unsupported_scheme",
+      "value": "Only http:// or https:// is supported"
+    },
+    {
+      "name": "download_error_credentials_in_url",
+      "value": "The URL must not contain a username or password"
+    },
+    {
+      "name": "download_error_sensitive_query",
+      "value": "The URL contains token-like parameters and was rejected"
+    },
+    {
+      "name": "download_error_unsupported_type",
+      "value": "Only video or audio files are supported"
+    },
+    {
+      "name": "download_error_hls",
+      "value": "HLS offline download is not supported"
+    },
+    {
+      "name": "download_error_dash",
+      "value": "DASH offline download is not supported"
+    },
+    {
+      "name": "download_error_duplicate",
+      "value": "This URL is already queued or downloaded"
+    },
+    {
+      "name": "download_error_task_limit",
+      "value": "Download queue is full (100)"
+    },
+    {
+      "name": "download_error_space",
+      "value": "Not enough storage"
+    },
+    {
+      "name": "download_error_checksum_format",
+      "value": "Checksum must be 64 hex characters"
+    },
+    {
+      "name": "download_error_checksum",
+      "value": "SHA-256 verification failed"
+    },
+    {
+      "name": "download_error_size",
+      "value": "File size verification failed"
+    },
+    {
+      "name": "download_error_file",
+      "value": "File access failed"
+    },
+    {
+      "name": "download_error_path",
+      "value": "Invalid download path"
+    },
+    {
+      "name": "download_error_service",
+      "value": "System download service unavailable"
+    },
+    {
+      "name": "download_error_network",
+      "value": "Network error"
+    },
+    {
+      "name": "download_error_wifi",
+      "value": "Connect to unmetered Wi-Fi to continue"
+    },
+    {
+      "name": "download_error_save",
+      "value": "Couldn’t save the download status. Try again."
+    },
+    {
+      "name": "download_error_library",
+      "value": "Couldn’t update the library. Try again."
+    },
+    {
+      "name": "download_error_http_403",
+      "value": "Access denied (403)"
+    },
+    {
+      "name": "download_error_http_404",
+      "value": "File not found (404)"
+    },
+    {
+      "name": "download_error_server",
+      "value": "Server error"
+    },
+    {
+      "name": "download_error_interrupted",
+      "value": "Task was interrupted; start it again"
+    },
+    {
+      "name": "download_error_unknown",
+      "value": "Download failed"
+    },
+    {
+      "name": "download_error_open",
+      "value": "Could not open downloads"
+    },
+    {
+      "name": "download_action_download",
+      "value": "Download"
+    },
+    {
+      "name": "download_a11y_download",
+      "value": "Download this file"
+    },
+    {
+      "name": "download_a11y_open",
+      "value": "Open download queue"
+    },
+    {
+      "name": "group_backup",
+      "value": "Backup & restore"
+    },
+    {
+      "name": "backup_export",
+      "value": "Export backup"
+    },
+    {
+      "name": "backup_export_desc",
+      "value": "Settings, progress, favorites and playlists; no credentials or private items"
+    },
+    {
+      "name": "backup_restore",
+      "value": "Restore backup"
+    },
+    {
+      "name": "backup_restore_desc",
+      "value": "Merge or overwrite from .hyplayer-backup; a sandbox snapshot is written first"
+    },
+    {
+      "name": "backup_action_export",
+      "value": "Export"
+    },
+    {
+      "name": "backup_action_restore",
+      "value": "Restore"
+    },
+    {
+      "name": "backup_busy",
+      "value": "Working…"
+    },
+    {
+      "name": "backup_export_done",
+      "value": "Backup exported"
+    },
+    {
+      "name": "backup_export_cancel",
+      "value": "Export cancelled"
+    },
+    {
+      "name": "backup_export_failed",
+      "value": "Export failed"
+    },
+    {
+      "name": "backup_restore_cancel",
+      "value": "Restore cancelled"
+    },
+    {
+      "name": "backup_restore_empty",
+      "value": "The backup is empty"
+    },
+    {
+      "name": "backup_parse_failed",
+      "value": "The backup file is invalid or corrupt"
+    },
+    {
+      "name": "backup_version_failed",
+      "value": "Unsupported backup version"
+    },
+    {
+      "name": "backup_size_failed",
+      "value": "The backup file is too large"
+    },
+    {
+      "name": "backup_read_failed",
+      "value": "Cannot read the backup file"
+    },
+    {
+      "name": "backup_write_failed",
+      "value": "Cannot write the backup file"
+    },
+    {
+      "name": "backup_picker_failed",
+      "value": "Cannot open the file picker"
+    },
+    {
+      "name": "backup_recovery_failed",
+      "value": "Could not finish backup recovery"
+    },
+    {
+      "name": "backup_restore_settings_only",
+      "value": "Restore the settings saved in this backup"
+    },
+    {
+      "name": "backup_restore_failed",
+      "value": "Restore failed; rollback attempted"
+    },
+    {
+      "name": "backup_restore_title",
+      "value": "Restore backup?"
+    },
+    {
+      "name": "backup_restore_body",
+      "value": "Restore %s items and %s playlists. Merge keeps current data; overwrite resets favorites, progress and playlists."
+    },
+    {
+      "name": "backup_merge",
+      "value": "Merge"
+    },
+    {
+      "name": "backup_overwrite",
+      "value": "Overwrite"
+    },
+    {
+      "name": "backup_restore_done",
+      "value": "Restore complete"
+    },
+    {
+      "name": "group_transfer",
+      "value": "Transfer"
+    },
+    {
+      "name": "wifi_entry",
+      "value": "Wi-Fi Transfer"
+    },
+    {
+      "name": "wifi_entry_desc",
+      "value": "Upload videos, audio or subtitles from a computer browser on the same Wi-Fi (LAN only, plain HTTP)"
+    },
+    {
+      "name": "wifi_title",
+      "value": "Wi-Fi Transfer"
+    },
+    {
+      "name": "wifi_subtitle",
+      "value": "Upload from a computer browser to the phone inbox"
+    },
+    {
+      "name": "wifi_toggle",
+      "value": "Allow LAN transfer"
+    },
+    {
+      "name": "wifi_running",
+      "value": "Running; leaving this page stops it"
+    },
+    {
+      "name": "wifi_stopped",
+      "value": "Stopped"
+    },
+    {
+      "name": "wifi_code_label",
+      "value": "Pairing code"
+    },
+    {
+      "name": "wifi_warning",
+      "value": "Use only on a trusted LAN. The link expires in 30 minutes and dies when you switch off."
+    },
+    {
+      "name": "wifi_inbox",
+      "value": "Inbox"
+    },
+    {
+      "name": "wifi_empty",
+      "value": "No uploads yet"
+    },
+    {
+      "name": "wifi_import",
+      "value": "Import"
+    },
+    {
+      "name": "wifi_import_all",
+      "value": "Import all"
+    },
+    {
+      "name": "wifi_remove",
+      "value": "Remove"
+    },
+    {
+      "name": "wifi_hint",
+      "value": "Uploads stay in the app sandbox until imported into the library."
+    },
+    {
+      "name": "wifi_error_wifi",
+      "value": "Connect Wi-Fi or Ethernet (private LAN addresses only)"
+    },
+    {
+      "name": "wifi_error_bind",
+      "value": "Could not start the transfer service (port unavailable)"
+    },
+    {
+      "name": "wifi_error_storage",
+      "value": "Could not prepare the inbox folder"
+    },
+    {
+      "name": "wifi_a11y_back",
+      "value": "Back"
+    },
+    {
+      "name": "wifi_import_failed",
+      "value": "Import failed; the file was kept"
+    },
+    {
+      "name": "playlist_import",
+      "value": "Import list"
+    },
+    {
+      "name": "playlist_import_title",
+      "value": "Import playlist?"
+    },
+    {
+      "name": "playlist_import_summary",
+      "value": "%d matched · %d unavailable · %d online · %d invalid paths · %d duplicates"
+    },
+    {
+      "name": "playlist_import_http_blocked",
+      "value": "%d HTTP links are unavailable. Select HTTPS links."
+    },
+    {
+      "name": "playlist_import_links_too_long",
+      "value": "%d links are too long to store securely."
+    },
+    {
+      "name": "playlist_import_link_storage_failed",
+      "value": "Couldn’t store the selected links securely. Unlock your device and try again."
+    },
+    {
+      "name": "playlist_link_credential_unavailable",
+      "value": "Couldn’t read this link. Unlock your device and try again, or import the link again."
+    },
+    {
+      "name": "playlist_import_folder_links",
+      "value": "To import online links, switch to Use library matches."
+    },
+    {
+      "name": "playlist_item_https",
+      "value": "HTTPS link"
+    },
+    {
+      "name": "playlist_export_local_scope",
+      "value": "Choose a format for the local items. Online links stay on this device."
+    },
+    {
+      "name": "playlist_export_links_only",
+      "value": "This list contains online links. You can export local items."
+    },
+    {
+      "name": "playlist_import_select_all",
+      "value": "Select all"
+    },
+    {
+      "name": "playlist_import_clear_selection",
+      "value": "Clear selection"
+    },
+    {
+      "name": "playlist_import_added",
+      "value": "%d imported"
+    },
+    {
+      "name": "playlist_import_partial",
+      "value": "%d imported, %d unavailable"
+    },
+    {
+      "name": "playlist_import_action",
+      "value": "Import"
+    },
+    {
+      "name": "playlist_import_choose_folder",
+      "value": "Choose media folder"
+    },
+    {
+      "name": "playlist_import_folder_tip",
+      "value": "Relative paths start from the selected folder. This is usually the folder containing the playlist."
+    },
+    {
+      "name": "playlist_import_root_selected",
+      "value": "Media folder %1$s"
+    },
+    {
+      "name": "playlist_import_link_media",
+      "value": "Link media files"
+    },
+    {
+      "name": "playlist_import_link_tip",
+      "value": "Select multiple audio or video files. If a file doesn’t match its path in the playlist, choose it on the corresponding row."
+    },
+    {
+      "name": "playlist_import_choose_files",
+      "value": "Choose media files"
+    },
+    {
+      "name": "playlist_import_link_file",
+      "value": "Choose file"
+    },
+    {
+      "name": "playlist_import_link_file_for",
+      "value": "Choose a file for %1$s"
+    },
+    {
+      "name": "playlist_import_change_file",
+      "value": "Change file"
+    },
+    {
+      "name": "playlist_import_linked_file",
+      "value": "Linked to %1$s"
+    },
+    {
+      "name": "playlist_import_file_matches_incomplete",
+      "value": "%1$d files couldn’t be linked. Choose each file on its playlist row."
+    },
+    {
+      "name": "playlist_import_link_unavailable",
+      "value": "This file couldn’t be read or is already linked to another row. Choose a different local media file."
+    },
+    {
+      "name": "playlist_import_file_picker_failed",
+      "value": "The selected files are unavailable. Open the system file picker again."
+    },
+    {
+      "name": "playlist_import_library_matches",
+      "value": "Use library matches"
+    },
+    {
+      "name": "playlist_import_checking_folder",
+      "value": "Checking folder…"
+    },
+    {
+      "name": "playlist_import_folder_unavailable",
+      "value": "The selected folder couldn’t be read. Choose an accessible local folder."
+    },
+    {
+      "name": "playlist_import_copy_action",
+      "value": "Copy and import"
+    },
+    {
+      "name": "playlist_import_copy_progress",
+      "value": "Processed %1$d of %2$d"
+    },
+    {
+      "name": "playlist_import_copy_cancelled",
+      "value": "Import stopped. Any files already copied remain in your library."
+    },
+    {
+      "name": "playlist_import_copy_busy",
+      "value": "The library is importing files. Try again when the import finishes."
+    },
+    {
+      "name": "playlist_import_copies_failed",
+      "value": "The selected files couldn’t be imported. Check storage space and file access."
+    },
+    {
+      "name": "playlist_import_empty",
+      "value": "Nothing to import"
+    },
+    {
+      "name": "playlist_import_failed",
+      "value": "Could not parse the playlist"
+    },
+    {
+      "name": "playlist_import_size",
+      "value": "Playlist is too large"
+    },
+    {
+      "name": "playlist_import_encoding",
+      "value": "Unsupported playlist encoding"
+    },
+    {
+      "name": "playlist_export",
+      "value": "Export"
+    },
+    {
+      "name": "playlist_export_title",
+      "value": "Export playlist"
+    },
+    {
+      "name": "collection_export_title",
+      "value": "Export collection"
+    },
+    {
+      "name": "favorites_export_title",
+      "value": "Export favorites"
+    },
+    {
+      "name": "collection_exported",
+      "value": "Collection exported"
+    },
+    {
+      "name": "favorites_exported",
+      "value": "Favorites exported"
+    },
+    {
+      "name": "playlist_export_body",
+      "value": "Choose a format. Only file names are written; no sandbox paths or credentials."
+    },
+    {
+      "name": "export_empty",
+      "value": "Nothing to export"
+    },
+    {
+      "name": "playlist_export_m3u8",
+      "value": "M3U8"
+    },
+    {
+      "name": "playlist_export_pls",
+      "value": "PLS"
+    },
+    {
+      "name": "playlist_export_write",
+      "value": "Could not write the playlist"
+    },
+    {
+      "name": "playlist_export_picker",
+      "value": "Could not open the file dialog"
+    },
+    {
+      "name": "toast_playlist_imported",
+      "value": "Playlist imported"
+    },
+    {
+      "name": "toast_playlist_exported",
+      "value": "Playlist exported"
+    },
+    {
+      "name": "privacy_pin_interrupted",
+      "value": "Interrupted; retry with the app in the foreground"
+    },
+    {
+      "name": "cover_regenerate",
+      "value": "Regenerate cover"
+    },
+    {
+      "name": "cover_regenerate_done",
+      "value": "Cover regenerated"
+    },
+    {
+      "name": "cover_regenerate_failed",
+      "value": "Cover generation failed"
+    },
+    {
+      "name": "thumbnail_unavailable",
+      "value": "Thumbnail unavailable"
+    },
+    {
+      "name": "bookmark_title",
+      "value": "Bookmarks"
+    },
+    {
+      "name": "bookmark_hint",
+      "value": "Add and jump to time points in this file"
+    },
+    {
+      "name": "bookmark_here",
+      "value": "Position"
+    },
+    {
+      "name": "bookmark_placeholder",
+      "value": "Note (optional)"
+    },
+    {
+      "name": "bookmark_add",
+      "value": "Add"
+    },
+    {
+      "name": "bookmark_empty",
+      "value": "No bookmarks yet"
+    },
+    {
+      "name": "bookmark_no_note",
+      "value": "No note"
+    },
+    {
+      "name": "bookmark_delete",
+      "value": "Delete"
+    },
+    {
+      "name": "bookmark_jump",
+      "value": "Jumped to"
+    },
+    {
+      "name": "bookmark_added",
+      "value": "Bookmark added"
+    },
+    {
+      "name": "bookmark_deleted",
+      "value": "Bookmark deleted"
+    },
+    {
+      "name": "bookmark_limit",
+      "value": "Bookmark limit reached"
+    },
+    {
+      "name": "bookmark_export",
+      "value": "Export JSON"
+    },
+    {
+      "name": "bookmark_export_done",
+      "value": "Bookmarks exported"
+    },
+    {
+      "name": "bookmark_export_failed",
+      "value": "Bookmark export failed"
+    },
+    {
+      "name": "bookmark_save_failed",
+      "value": "Could not save the bookmark"
+    },
+    {
+      "name": "bookmark_load_failed",
+      "value": "Could not read bookmarks"
+    },
+    {
+      "name": "bookmark_delete_title",
+      "value": "Delete bookmark?"
+    },
+    {
+      "name": "bookmark_delete_body",
+      "value": "This cannot be undone."
+    },
+    {
+      "name": "player_sleep_title",
+      "value": "Sleep timer"
+    },
+    {
+      "name": "player_sleep_remaining",
+      "value": "%1$s remaining"
+    },
+    {
+      "name": "player_sleep_fade_hint",
+      "value": "Volume fades before playback pauses"
+    },
+    {
+      "name": "player_sleep_cancel",
+      "value": "Cancel timer"
+    },
+    {
+      "name": "player_sleep_cancel_a11y",
+      "value": "Cancel sleep timer"
+    },
+    {
+      "name": "player_sleep_preset",
+      "value": "%1$d min"
+    },
+    {
+      "name": "player_sleep_preset_a11y",
+      "value": "Set sleep timer for %1$d min"
+    },
+    {
+      "name": "player_sleep_placeholder",
+      "value": "Minutes (%1$d–%2$d)"
+    },
+    {
+      "name": "player_sleep_custom_a11y",
+      "value": "Custom sleep timer in minutes"
+    },
+    {
+      "name": "player_sleep_start",
+      "value": "Start"
+    },
+    {
+      "name": "player_sleep_start_a11y",
+      "value": "Start custom sleep timer"
+    },
+    {
+      "name": "player_sleep_lifecycle_hint",
+      "value": "The timer runs while paused or in the background. Closing the player cancels it."
+    },
+    {
+      "name": "player_sleep_input_empty",
+      "value": "Enter a duration in minutes"
+    },
+    {
+      "name": "player_sleep_input_range",
+      "value": "Enter %1$d–%2$d minutes"
+    },
+    {
+      "name": "player_sleep_started",
+      "value": "Playback pauses in %1$d min"
+    },
+    {
+      "name": "player_sleep_cancelled",
+      "value": "Sleep timer cancelled"
+    },
+    {
+      "name": "player_sleep_minute_warning",
+      "value": "Playback pauses within 1 min"
+    },
+    {
+      "name": "player_sleep_seconds_warning",
+      "value": "Playback pauses in %1$d sec"
+    },
+    {
+      "name": "player_sleep_expired",
+      "value": "Sleep timer ended. Playback paused."
+    },
+    {
+      "name": "player_sleep_chip",
+      "value": "Sleep %1$s"
+    },
+    {
+      "name": "player_sleep_chip_a11y",
+      "value": "Sleep timer, %1$s remaining"
+    },
+    {
+      "name": "player_keep_screen_title",
+      "value": "Keep screen on"
+    },
+    {
+      "name": "player_keep_screen_hint",
+      "value": "Keep the screen on while video plays in the foreground"
+    },
+    {
+      "name": "player_keep_screen_enabled",
+      "value": "Screen will stay on during video playback"
+    },
+    {
+      "name": "player_keep_screen_disabled",
+      "value": "Keep screen on disabled"
+    },
+    {
+      "name": "player_skip_prompt_setting",
+      "value": "Show skip prompts"
+    },
+    {
+      "name": "player_skip_prompt_setting_hint",
+      "value": "Saved markers stay when prompts are off"
+    },
+    {
+      "name": "player_skip_mark_hint",
+      "value": "Mark the start at the current position. At the end of the section, select the matching end marker to save it."
+    },
+    {
+      "name": "player_skip_intro_start",
+      "value": "Intro start"
+    },
+    {
+      "name": "player_skip_intro_end",
+      "value": "Intro end"
+    },
+    {
+      "name": "player_skip_outro_start",
+      "value": "Outro start"
+    },
+    {
+      "name": "player_skip_outro_end",
+      "value": "Outro end"
+    },
+    {
+      "name": "player_skip_intro_start_a11y",
+      "value": "Mark intro start"
+    },
+    {
+      "name": "player_skip_intro_end_a11y",
+      "value": "Mark intro end"
+    },
+    {
+      "name": "player_skip_outro_start_a11y",
+      "value": "Mark outro start"
+    },
+    {
+      "name": "player_skip_outro_end_a11y",
+      "value": "Mark outro end"
+    },
+    {
+      "name": "player_skip_clear",
+      "value": "Clear intro and outro markers"
+    },
+    {
+      "name": "player_skip_undo_hint",
+      "value": "You can undo a skip within %1$d seconds."
+    },
+    {
+      "name": "player_skip_done",
+      "value": "Skipped"
+    },
+    {
+      "name": "player_skip_undo",
+      "value": "Undo"
+    },
+    {
+      "name": "player_skip_undo_a11y",
+      "value": "Undo skip"
+    },
+    {
+      "name": "player_skip_intro_action",
+      "value": "Skip intro"
+    },
+    {
+      "name": "player_skip_outro_action",
+      "value": "Skip outro"
+    },
+    {
+      "name": "player_skip_failed",
+      "value": "Couldn't skip this section"
+    },
+    {
+      "name": "player_skip_undone",
+      "value": "Skip undone"
+    },
+    {
+      "name": "player_skip_undo_failed",
+      "value": "Couldn't undo the skip"
+    },
+    {
+      "name": "player_skip_intro_started",
+      "value": "Intro start marked. Select Intro end when the intro ends."
+    },
+    {
+      "name": "player_skip_outro_started",
+      "value": "Outro start marked. Select Outro end when the outro ends."
+    },
+    {
+      "name": "player_skip_intro_start_required",
+      "value": "Mark the intro start first"
+    },
+    {
+      "name": "player_skip_outro_start_required",
+      "value": "Mark the outro start first"
+    },
+    {
+      "name": "player_skip_range_min",
+      "value": "Set the end at least %1$s seconds after the start"
+    },
+    {
+      "name": "player_skip_intro_saved",
+      "value": "Intro markers saved"
+    },
+    {
+      "name": "player_skip_outro_saved",
+      "value": "Outro markers saved"
+    },
+    {
+      "name": "player_skip_cleared",
+      "value": "Skip markers cleared"
+    },
+    {
+      "name": "player_skip_enabled",
+      "value": "Skip prompts enabled"
+    },
+    {
+      "name": "player_skip_disabled",
+      "value": "Skip prompts disabled"
+    },
+    {
+      "name": "player_skip_save_load_failed",
+      "value": "Couldn't load the saved skip markers"
+    },
+    {
+      "name": "player_skip_save_invalid",
+      "value": "Invalid skip range"
+    },
+    {
+      "name": "player_skip_save_limit",
+      "value": "Skip marker limit reached"
+    },
+    {
+      "name": "player_skip_save_failed",
+      "value": "Couldn't save skip markers"
+    },
+    {
+      "name": "player_skip_status_load_failed",
+      "value": "Couldn't load skip markers"
+    },
+    {
+      "name": "player_skip_intro_range",
+      "value": "Intro %1$s–%2$s"
+    },
+    {
+      "name": "player_skip_intro_pending",
+      "value": "Intro start %1$s, end pending"
+    },
+    {
+      "name": "player_skip_intro_unset",
+      "value": "Intro unset"
+    },
+    {
+      "name": "player_skip_outro_range",
+      "value": "Outro %1$s–%2$s"
+    },
+    {
+      "name": "player_skip_outro_pending",
+      "value": "Outro start %1$s, end pending"
+    },
+    {
+      "name": "player_skip_outro_unset",
+      "value": "Outro unset"
+    },
+    {
+      "name": "player_media_info_empty",
+      "value": "Open a source to view media info"
+    },
+    {
+      "name": "player_media_info_row",
+      "value": "%1$s: %2$s"
+    },
+    {
+      "name": "player_media_info_copy",
+      "value": "Copy media info"
+    },
+    {
+      "name": "player_media_info_copying",
+      "value": "Copying…"
+    },
+    {
+      "name": "player_media_info_copied",
+      "value": "Media info copied"
+    },
+    {
+      "name": "player_media_info_copy_failed",
+      "value": "Couldn't copy media info"
+    },
+    {
+      "name": "player_media_info_hint",
+      "value": "Unknown or unavailable fields lack source or system data. Containers are inferred from filenames. Paths omit queries and credentials."
+    },
+    {
+      "name": "player_media_info_title",
+      "value": "Title"
+    },
+    {
+      "name": "player_media_info_source",
+      "value": "Source type"
+    },
+    {
+      "name": "player_media_info_container",
+      "value": "Container"
+    },
+    {
+      "name": "player_media_info_resolution",
+      "value": "Resolution"
+    },
+    {
+      "name": "player_media_info_original_size",
+      "value": "Original size"
+    },
+    {
+      "name": "player_media_info_duration",
+      "value": "Duration"
+    },
+    {
+      "name": "player_media_info_track_count",
+      "value": "Tracks"
+    },
+    {
+      "name": "player_media_info_video_codec",
+      "value": "Video codec"
+    },
+    {
+      "name": "player_media_info_frame_rate",
+      "value": "Frame rate"
+    },
+    {
+      "name": "player_media_info_bitrate",
+      "value": "Bitrate"
+    },
+    {
+      "name": "player_media_info_audio_codec",
+      "value": "Audio codec"
+    },
+    {
+      "name": "player_media_info_bit_depth",
+      "value": "Bit depth"
+    },
+    {
+      "name": "player_media_info_seekable",
+      "value": "Seekable"
+    },
+    {
+      "name": "player_media_info_buffer",
+      "value": "Buffer"
+    },
+    {
+      "name": "player_media_info_position",
+      "value": "Position"
+    },
+    {
+      "name": "player_media_info_engine",
+      "value": "Engine"
+    },
+    {
+      "name": "player_media_info_decoding",
+      "value": "Decoding"
+    },
+    {
+      "name": "player_media_info_path",
+      "value": "Path"
+    },
+    {
+      "name": "player_media_info_source_sample",
+      "value": "Built-in sample (rawfile)"
+    },
+    {
+      "name": "player_media_info_source_file",
+      "value": "Local file"
+    },
+    {
+      "name": "player_media_info_source_hls",
+      "value": "Network stream (HLS)"
+    },
+    {
+      "name": "player_media_info_source_url",
+      "value": "Network URL"
+    },
+    {
+      "name": "player_media_info_path_hidden",
+      "value": "%1$s (local path hidden)"
+    },
+    {
+      "name": "player_media_info_container_hls",
+      "value": "HLS (m3u8)"
+    },
+    {
+      "name": "player_media_info_container_inferred",
+      "value": "%1$s (inferred from filename)"
+    },
+    {
+      "name": "player_media_info_no_extension",
+      "value": "Unknown (no file extension)"
+    },
+    {
+      "name": "player_media_info_track_total",
+      "value": "%1$s (%2$d tracks)"
+    },
+    {
+      "name": "player_media_info_hdr_reported",
+      "value": "%1$s (reported by system)"
+    },
+    {
+      "name": "player_media_info_hdr_type",
+      "value": "Type %1$s (reported by system)"
+    },
+    {
+      "name": "player_media_info_hdr_unknown",
+      "value": "Unknown (system did not report)"
+    },
+    {
+      "name": "player_media_info_resolution_with_original",
+      "value": "%1$s (original %2$s)"
+    },
+    {
+      "name": "player_media_info_duration_unavailable",
+      "value": "Unknown (live or loading)"
+    },
+    {
+      "name": "player_media_info_track_counts",
+      "value": "Video %1$d · Audio %2$d · Subtitles %3$d"
+    },
+    {
+      "name": "player_media_info_no_video",
+      "value": "No video track"
+    },
+    {
+      "name": "player_media_info_nominal_frame_rate",
+      "value": "%1$s (nominal)"
+    },
+    {
+      "name": "player_media_info_no_audio",
+      "value": "No audio track"
+    },
+    {
+      "name": "player_media_info_audio_channels",
+      "value": "%1$s · %2$d ch"
+    },
+    {
+      "name": "player_media_info_subtitle_count",
+      "value": "%1$d embedded"
+    },
+    {
+      "name": "player_media_info_no_subtitles",
+      "value": "No embedded subtitles"
+    },
+    {
+      "name": "player_media_info_external_subtitle",
+      "value": "%1$s · External %2$s"
+    },
+    {
+      "name": "player_media_info_yes",
+      "value": "Yes"
+    },
+    {
+      "name": "player_media_info_unavailable",
+      "value": "Unavailable"
+    },
+    {
+      "name": "player_media_info_buffering",
+      "value": "%1$s (buffering)"
+    },
+    {
+      "name": "player_media_info_engine_value",
+      "value": "Engine A (AVPlayer)"
+    },
+    {
+      "name": "player_media_info_decoding_value",
+      "value": "System selects hardware or software decoding"
+    },
+    {
+      "name": "skip_title",
+      "value": "Skip intro/outro"
+    },
+    {
+      "name": "skip_hint",
+      "value": "Mark intro/outro ranges manually; a skip button appears inside them"
+    },
+    {
+      "name": "screenshot_title",
+      "value": "Screenshot"
+    },
+    {
+      "name": "screenshot_hint",
+      "value": "Save the current frame as PNG"
+    },
+    {
+      "name": "screenshot_saved",
+      "value": "Screenshot saved"
+    },
+    {
+      "name": "screenshot_cancelled",
+      "value": "Screenshot cancelled"
+    },
+    {
+      "name": "screenshot_not_ready",
+      "value": "Frame not ready; cannot capture"
+    },
+    {
+      "name": "screenshot_failed",
+      "value": "Screenshot failed"
+    },
+    {
+      "name": "player_subtitle_replay_to_select",
+      "value": "Replay the video to switch embedded subtitles."
+    },
+    {
+      "name": "player_subtitle_switch_failed",
+      "value": "Couldn't switch embedded subtitles."
+    },
+    {
+      "name": "player_subtitle_unconfirmed_file",
+      "value": "The system couldn't confirm the embedded track. You can choose a subtitle file."
+    },
+    {
+      "name": "player_subtitle_dash_embedded_active",
+      "value": "Embedded subtitles are active. Turn them off to choose a subtitle file."
+    },
+    {
+      "name": "player_subtitle_embedded_count",
+      "value": "Embedded subtitle tracks (%d)"
+    },
+    {
+      "name": "player_subtitle_embedded_none",
+      "value": "No embedded subtitle tracks found. You can choose a subtitle file."
+    },
+    {
+      "name": "player_subtitle_embedded_switching",
+      "value": "Switching embedded subtitles"
+    },
+    {
+      "name": "player_subtitle_embedded_active",
+      "value": "Using embedded subtitles"
+    },
+    {
+      "name": "player_subtitle_no_cue_file",
+      "value": "No text has arrived for this track yet. You can choose a subtitle file."
+    },
+    {
+      "name": "player_subtitle_embedded_off",
+      "value": "Turn off embedded subtitles"
+    },
+    {
+      "name": "player_subtitle_embedded_off_confirmed",
+      "value": "Embedded subtitles off"
+    },
+    {
+      "name": "player_subtitle_embedded_hidden",
+      "value": "Embedded subtitles hidden in the player. The system hasn’t confirmed that the track is off."
+    },
+    {
+      "name": "player_subtitle_embedded_hide",
+      "value": "Hide embedded subtitles"
+    },
+    {
+      "name": "player_subtitle_embedded_hidden_local",
+      "value": "Embedded subtitles hidden in the player."
+    },
+    {
+      "name": "player_subtitle_files_cleared_embedded_hidden",
+      "value": "Subtitle files are off and embedded subtitles are hidden in the player."
+    },
+    {
+      "name": "player_subtitle_replace_file",
+      "value": "Replace subtitle file"
+    },
+    {
+      "name": "player_subtitle_pick_file",
+      "value": "Choose subtitle file"
+    },
+    {
+      "name": "player_subtitle_pgs_unavailable",
+      "value": "Could not use this PGS subtitle"
+    },
+    {
+      "name": "player_subtitle_local_formats",
+      "value": "Choose a text or SUP subtitle. For VobSub, choose IDX, then its SUB."
+    },
+    {
+      "name": "player_subtitle_vobsub_partner",
+      "value": "Matching SUB file"
+    },
+    {
+      "name": "player_subtitle_vobsub_unavailable",
+      "value": "Could not use this VobSub subtitle pair"
+    },
+    {
+      "name": "player_subtitle_file_loaded",
+      "value": "Loaded subtitles from %s"
+    },
+    {
+      "name": "player_subtitle_all_cleared",
+      "value": "All subtitles turned off"
+    },
+    {
+      "name": "player_subtitle_files_cleared_native_unconfirmed",
+      "value": "Subtitle files are off and embedded subtitles are hidden in the player. The system hasn’t confirmed that the track is off."
+    },
+    {
+      "name": "queue_retention_keep",
+      "value": "Keep playback queue"
+    },
+    {
+      "name": "queue_retention_keep_desc",
+      "value": "Save your queue of local audio and video from the library. Turn this off to clear the saved queue."
+    },
+    {
+      "name": "queue_retention_save_failed",
+      "value": "Couldn't save your queue setting. Try again."
+    },
+    {
+      "name": "queue_retention_play_saved",
+      "value": "Play saved queue"
+    },
+    {
+      "name": "queue_retention_saved_count",
+      "value": "Saved items: %d"
+    },
+    {
+      "name": "queue_retention_skipped",
+      "value": "Skipped %d unavailable queue items"
+    },
+    {
+      "name": "queue_retention_corrupt",
+      "value": "The saved queue couldn't be read."
+    },
+    {
+      "name": "queue_retention_restore_failed",
+      "value": "Couldn't play the saved queue. Try again."
+    },
+    {
+      "name": "playlist_lock_card",
+      "value": "Locked playlist"
+    },
+    {
+      "name": "playlist_lock_enable",
+      "value": "Lock playlist"
+    },
+    {
+      "name": "playlist_lock_open",
+      "value": "Unlock playlist"
+    },
+    {
+      "name": "playlist_lock_remove",
+      "value": "Remove playlist lock"
+    },
+    {
+      "name": "playlist_lock_enable_note",
+      "value": "Once setup finishes, viewing this playlist requires a PIN. Media files stay unencrypted. If setup is interrupted, retry with the original PIN."
+    },
+    {
+      "name": "playlist_lock_remove_note",
+      "value": "Anyone who can open the library will be able to view this playlist without a PIN."
+    },
+    {
+      "name": "playlist_lock_pin",
+      "value": "Playlist PIN"
+    },
+    {
+      "name": "playlist_lock_repeat_pin",
+      "value": "Re-enter PIN"
+    },
+    {
+      "name": "playlist_lock_pin_rule",
+      "value": "Enter 4 to 6 digits."
+    },
+    {
+      "name": "playlist_lock_mismatch",
+      "value": "The PINs do not match."
+    },
+    {
+      "name": "playlist_lock_pin_incorrect",
+      "value": "Incorrect PIN. Try again."
+    },
+    {
+      "name": "playlist_lock_retry_later",
+      "value": "Too many attempts. Try again later."
+    },
+    {
+      "name": "playlist_lock_unavailable",
+      "value": "Could not confirm playlist lock status. Try again."
+    },
+    {
+      "name": "playlist_lock_empty",
+      "value": "There are no items to show in this playlist."
+    },
+    {
+      "name": "theme_amoled",
+      "value": "AMOLED black"
+    },
+    {
+      "name": "theme_save_failed",
+      "value": "Could not save the theme. Try again."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "pid": 3728,
+  "signedHapSha256": "c83db18b814da1b2fb89e7d1c3032906532dcbb2e6f499743cab6d0d1dee0fe3",
+  "eventCount": 37,
+  "rawHilogSha256": "901127ba0843a6fc3f9c5214122d29841a17f0932b3b95c62d3284668d97dec6",
+  "issue": {
+    "case": "stop-empty",
+    "error": "{'capturedAtHost': '2026-11-24T13:08:28.254+08:00', 'uiStatus': 'Stopped', 'image': {'file': 'surface.png', 'bounds': (48, 638, 1272, 1327), 'brightSaturatedPixelsAt64x36': 0, 'sha256': 'bc6ae380e31604c3ae651386215acafa19a2b8060c9956cf5547f62d11215287'}, 'expectedMarker': None, 'marker': None, 'markerError': 'Marker anchors or complement row differ', 'solidRgb': (24, 35, 46)}"
+  }
+}

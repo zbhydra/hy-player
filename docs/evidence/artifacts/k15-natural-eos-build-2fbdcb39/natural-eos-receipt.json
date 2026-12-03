@@ -1,0 +1,12 @@
+{
+  "launcherSeal": "2102b5344917ff77165264486c6db86b5eb12bfa0172b8f1c9e024e8dbebed9c",
+  "patchSha256": "322af80e51937faed8c08c3d26d521bf4647683ad04dc4eaad70f636e565a605",
+  "fourMemberSha256": "f797f38010236b77c39b0934f1ee6015be225dcb8a81ec6f2c83a9d33075793d",
+  "files": [
+    "entry/src/main/cpp/systemdemux/ContinuousAudio.cpp",
+    "entry/src/main/cpp/systemdemux/ContinuousAudio.h",
+    "entry/src/main/cpp/systemdemux/LocalAudioPlayback.cpp",
+    "entry/src/main/ets/pages/ProbePage.ets"
+  ],
+  "releaseGateInheritedFromVerifiedComposition": true
+}

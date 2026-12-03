@@ -1,0 +1,20 @@
+{
+  "signedPackage": {
+    "source": ".tmp/k15-continuous-audio-sdk-20261124/k15-continuous-audio-signed.hap",
+    "sha256": "75da7b7cc805fc7863380d219b1a756702b88aff893f244e8a01c6335c0858a4"
+  },
+  "originalBuildManifest": {
+    "source": ".tmp/k15-continuous-audio-sdk-20261124/SHA256SUMS",
+    "entries": 20,
+    "sha256": "7a7c95666d94220ce7f70bd377fcc1207d26e8bba492aaf8328138f28ad7025c"
+  },
+  "originalDeviceManifest": {
+    "source": ".tmp/k15-continuous-audio-sdk-20261124/device/device-artifacts.sha256",
+    "entries": 21,
+    "sha256": "2fc5e8d12c0a089b5d112cff0072919480ec14c4c31d841741ac22d5ad6725a7"
+  },
+  "cleanupReceiptWithIdenticalBytes": {
+    "path": "../gt1-hls-runtime-v1-1ba81054/retest/cleanup-before-stop.json",
+    "sha256": "529a5d5c714cc8b7fd1c3528de1d9146007f8463298878107548f3ccaf776a5b"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "observed": false,
+  "pid": 6002,
+  "activeSessionConsistent": false,
+  "reason": "no-unambiguous-owned-system-play-control-in-inspected-surfaces"
+}

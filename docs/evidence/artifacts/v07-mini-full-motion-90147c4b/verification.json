@@ -1,0 +1,14 @@
+{
+  "signedSha256": "90147c4b4ade992c05d924750b39933e70ea9549f68426f42b53d9ddc35fe3b5",
+  "sdkSealSha256": "f9abdd568678e73116df22fd381ab27583826bf9f4d52edaa4b9191b0c931716",
+  "deviceSealSha256": "ef38d0b758478433478b7e0af9fa51a1a156bc035c2fd5f1fad1acd6e3fb9899",
+  "sourceCount": 2072,
+  "sourceSha256": "4a9d323412db36c9d700de6381b60ec64d9ef1e6d23f279fa1b8e1352198c649",
+  "rawInputSha256": {
+    "spring-device-observations.json": "5076e6d5eed8f2d16d79f522ec8a740cfe65837e9bb8dc78130bd4782bd39cb0",
+    "normal-route-proof.json": "f3e0527356ec00c8ff8b0b9453f06087482e3b0be3b237a3e30b1edce157866d",
+    "restored-main.json": "9f7aaed7a3543864ac00ce53af24e0c2937c28d249f67ce5d2ae58d832db68ab",
+    "restored-preferences.json": "37caa8fc4f6a1253f17d149edfada9b664ff929f176966ac0a26f3f5e2711059",
+    "stop-and-hdc.json": "300fb1bd85ab4ae0efa54f0353ed59075a22c97eea5d4e17c866d18dfafe10c4"
+  }
+}

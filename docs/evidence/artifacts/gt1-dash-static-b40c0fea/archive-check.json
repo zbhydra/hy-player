@@ -1,0 +1,36 @@
+{
+  "signedPackage": {
+    "source": ".tmp/gt1-dash-static-sdk-probe-20261124/gt1-dash-static-signed.hap",
+    "sha256": "b40c0feacf820622d8b681605cb74bb6f2bcaa1a8f7d755f181eba13c730398b"
+  },
+  "originalBuildManifest": {
+    "source": ".tmp/gt1-dash-static-sdk-probe-20261124/SHA256SUMS",
+    "sha256": "a5148ef49ba778da22486633d5daee2a05a8fdb37cdb78a00a947cde3b23fa7a",
+    "entries": 55
+  },
+  "compileTimeSourceManifest": {
+    "source": ".tmp/gt1-dash-static-sdk-probe-20261124/build-source.sha256",
+    "sha256": "4c890b7a43e1978941c18c643b0b4615f6e11c62489c48f3b78e5c59891cfd91",
+    "entries": 39
+  },
+  "finalSourceManifest": {
+    "source": ".tmp/gt1-dash-static-sdk-probe-20261124/source.sha256",
+    "sha256": "9fbefb3ea4f974229407555145ea6044581dc94eab50fd126ebbc9d0080ea6b7",
+    "entries": 39
+  },
+  "changedHelperInputs": {
+    "prepare_probe.py": {
+      "atCompile": "b463cd38488f4d123c43b354dd808514612053bf9998880e34f673670705a85f",
+      "atArchive": "d585abb97fa9bc20f7a3ff8fb7feb279edd93a41d7cab12259dfa0de89193037"
+    },
+    "sign_probe.py": {
+      "atCompile": "b195782b74dca779112bbf603f9fb75debeb05f202051aae7d057349f94abd55",
+      "atArchive": "29443570c0dffdd5ac9b113d7c223289efbf061cab2a45ffe08b3c449cd7a0ce"
+    }
+  },
+  "originalDeviceManifest": {
+    "source": ".tmp/gt1-dash-static-sdk-probe-20261124/device/device-artifacts.sha256",
+    "sha256": "042be63ac0e920be578fa48b886b4ce848262e642af96c030049c466642690ca",
+    "entries": 25
+  }
+}

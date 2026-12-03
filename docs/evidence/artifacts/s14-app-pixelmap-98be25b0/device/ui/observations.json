@@ -1,0 +1,223 @@
+[
+  {
+    "id": "suite-600",
+    "actualButton": null,
+    "sampleLabel": "600 ms · 320 × 180",
+    "status": "8 checks passed",
+    "imageBounds": [
+      297,
+      809,
+      710,
+      970
+    ],
+    "canvasBounds": [
+      48,
+      591,
+      1272,
+      1280
+    ],
+    "canvasSize": [
+      1224,
+      689
+    ],
+    "measuredClearCanvasRgb": [
+      24,
+      35,
+      46
+    ],
+    "pixelsDifferentFromBackground": 24916,
+    "pixelExtentInCanvas": [
+      249,
+      218,
+      622,
+      327
+    ],
+    "pngSha256": "5e7c2eb6ec969fb46ca3faeee53e1db60d3d2c9c8c1f46dabc1af4689cd3f804",
+    "captureCompletedHostMonotonicMsAfterTap": null,
+    "trace": []
+  },
+  {
+    "id": "tap-1150",
+    "actualButton": "1150 ms",
+    "sampleLabel": "1150 ms · 320 × 180",
+    "status": "8 checks passed",
+    "imageBounds": [
+      438,
+      905,
+      855,
+      1062
+    ],
+    "canvasBounds": [
+      48,
+      591,
+      1272,
+      1280
+    ],
+    "canvasSize": [
+      1224,
+      689
+    ],
+    "measuredClearCanvasRgb": [
+      24,
+      35,
+      46
+    ],
+    "pixelsDifferentFromBackground": 24673,
+    "pixelExtentInCanvas": [
+      390,
+      314,
+      763,
+      419
+    ],
+    "pngSha256": "885ebf5048fab9e4fe8e4b39c96c728c9bd83ba418c128949ca0477f7a3f75cb",
+    "captureCompletedHostMonotonicMsAfterTap": 2152,
+    "trace": [
+      "11-24 10:30:47.104  3407  3600 I A00000/S14AssProbe: worker id=17 command=1 ok=1 closed=0",
+      "11-24 10:30:47.115  3407  3407 I A00000/S14AssProbe: readback sample_ms=1150 format=3 alpha=2 stride=436 bytes=17876",
+      "11-24 10:30:47.262  3407  3407 I A00000/S14AssProbe: pixels sample_ms=1150 width=320 x=102 y=82 crop_width=109 crop_height=41 covered=1573 partial=547 crc=7c1e6246"
+    ]
+  },
+  {
+    "id": "back-to-600",
+    "actualButton": "600 ms",
+    "sampleLabel": "600 ms · 320 × 180",
+    "status": "8 checks passed",
+    "imageBounds": [
+      297,
+      809,
+      710,
+      970
+    ],
+    "canvasBounds": [
+      48,
+      591,
+      1272,
+      1280
+    ],
+    "canvasSize": [
+      1224,
+      689
+    ],
+    "measuredClearCanvasRgb": [
+      24,
+      35,
+      46
+    ],
+    "pixelsDifferentFromBackground": 24916,
+    "pixelExtentInCanvas": [
+      249,
+      218,
+      622,
+      327
+    ],
+    "pngSha256": "5e7c2eb6ec969fb46ca3faeee53e1db60d3d2c9c8c1f46dabc1af4689cd3f804",
+    "captureCompletedHostMonotonicMsAfterTap": 2149,
+    "trace": [
+      "11-24 10:30:50.204  3407  3600 I A00000/S14AssProbe: worker id=18 command=1 ok=1 closed=0",
+      "11-24 10:30:50.343  3407  3407 I A00000/S14AssProbe: native_sample sample_ms=600 crc=7f786563 covered=1578 first=0,0,0,0",
+      "11-24 10:30:50.344  3407  3407 I A00000/S14AssProbe: readback sample_ms=600 format=3 alpha=2 stride=432 bytes=18144",
+      "11-24 10:30:50.458  3407  3407 I A00000/S14AssProbe: pixel_compare sample_ms=600 crc=7f786563 different_bytes=0 first_byte=-1 source=0,0,0,0 actual=0,0,0,0",
+      "11-24 10:30:50.458  3407  3407 I A00000/S14AssProbe: pixels sample_ms=600 width=320 x=65 y=57 crop_width=108 crop_height=42 covered=1578 partial=549 crc=7f786563"
+    ]
+  },
+  {
+    "id": "tap-gap",
+    "actualButton": "Gap",
+    "sampleLabel": "1950 ms · clear",
+    "status": "8 checks passed",
+    "imageBounds": null,
+    "canvasBounds": [
+      48,
+      591,
+      1272,
+      1280
+    ],
+    "canvasSize": [
+      1224,
+      689
+    ],
+    "measuredClearCanvasRgb": [
+      24,
+      35,
+      46
+    ],
+    "pixelsDifferentFromBackground": 0,
+    "pixelExtentInCanvas": null,
+    "pngSha256": "bc6ae380e31604c3ae651386215acafa19a2b8060c9956cf5547f62d11215287",
+    "captureCompletedHostMonotonicMsAfterTap": 2097,
+    "trace": [
+      "11-24 10:30:53.289  3407  3600 I A00000/S14AssProbe: worker id=19 command=1 ok=1 closed=0",
+      "11-24 10:30:53.290  3407  3407 I A00000/S14AssProbe: clear sample_ms=1950"
+    ]
+  },
+  {
+    "id": "tap-resize",
+    "actualButton": "Resize",
+    "sampleLabel": "600 ms · 640 × 360",
+    "status": "8 checks passed",
+    "imageBounds": [
+      297,
+      811,
+      681,
+      939
+    ],
+    "canvasBounds": [
+      48,
+      591,
+      1272,
+      1280
+    ],
+    "canvasSize": [
+      1224,
+      689
+    ],
+    "measuredClearCanvasRgb": [
+      24,
+      35,
+      46
+    ],
+    "pixelsDifferentFromBackground": 22821,
+    "pixelExtentInCanvas": [
+      249,
+      220,
+      619,
+      324
+    ],
+    "pngSha256": "276ccddaabf3b82fda8b2708d3bccd489d8dec8112d63f2f08d11aaaffe435de",
+    "captureCompletedHostMonotonicMsAfterTap": 2102,
+    "trace": [
+      "11-24 10:30:56.371  3407  3600 I A00000/S14AssProbe: worker id=20 command=1 ok=1 closed=0",
+      "11-24 10:30:56.373  3407  3407 I A00000/S14AssProbe: readback sample_ms=600 format=3 alpha=2 stride=804 bytes=53868",
+      "11-24 10:30:56.835  3407  3407 I A00000/S14AssProbe: pixels sample_ms=600 width=640 x=130 y=115 crop_width=201 crop_height=67 covered=5975 partial=1464 crc=2596ba65"
+    ]
+  },
+  {
+    "id": "tap-stop",
+    "actualButton": "Stop",
+    "sampleLabel": "",
+    "status": "Stopped",
+    "imageBounds": null,
+    "canvasBounds": [
+      48,
+      617,
+      1272,
+      1306
+    ],
+    "canvasSize": [
+      1224,
+      689
+    ],
+    "measuredClearCanvasRgb": [
+      24,
+      35,
+      46
+    ],
+    "pixelsDifferentFromBackground": 0,
+    "pixelExtentInCanvas": null,
+    "pngSha256": "bc6ae380e31604c3ae651386215acafa19a2b8060c9956cf5547f62d11215287",
+    "captureCompletedHostMonotonicMsAfterTap": 2160,
+    "trace": [
+      "11-24 10:30:59.435  3407  3600 I A00000/S14AssProbe: worker id=21 command=2 ok=1 closed=1"
+    ]
+  }
+]

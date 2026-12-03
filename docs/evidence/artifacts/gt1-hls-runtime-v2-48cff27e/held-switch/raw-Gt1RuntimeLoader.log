@@ -1,0 +1,89 @@
+11-24 16:04:34.339  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=delegateAttached
+11-24 16:04:34.406  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=nativeOpen id=1 file=root.m3u8 retired=false
+11-24 16:04:34.412  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=nativeRead id=1 file=root.m3u8 offset=0 length=-1 retired=false
+11-24 16:04:34.440  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=nativeHeader id=1 file=root.m3u8
+11-24 16:04:34.442  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=nativeData id=1 file=root.m3u8 offset=0 offered=118 accepted=118
+11-24 16:04:34.471  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=nativeFinish id=1 file=root.m3u8 status=0 bytes=118
+11-24 16:04:34.491  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=nativeClose id=1 file=root.m3u8 retired=false reads=1 acceptedBytes=118 finished=true
+11-24 16:04:34.493  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=nativeOpen id=2 file=r1.m3u8 retired=false
+11-24 16:04:34.505  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=nativeRead id=2 file=r1.m3u8 offset=0 length=-1 retired=false
+11-24 16:04:34.506  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=nativeHeader id=2 file=r1.m3u8
+11-24 16:04:34.507  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=nativeData id=2 file=r1.m3u8 offset=0 offered=333 accepted=333
+11-24 16:04:34.524  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=nativeFinish id=2 file=r1.m3u8 status=0 bytes=333
+11-24 16:04:34.528  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=nativeOpen id=3 file=r2.ts retired=false
+11-24 16:04:34.543  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=nativeRead id=3 file=r2.ts offset=0 length=-1 retired=false
+11-24 16:04:36.342  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=planRetired withoutNativeClose=2
+11-24 16:04:36.364  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=nativeClose id=3 file=r2.ts retired=true reads=1 acceptedBytes=0 finished=false
+11-24 16:04:36.365  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=nativeOpen id=0 file=r3.ts retired=true
+11-24 16:04:36.365  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=nativeOpen id=0 file=r3.ts retired=true
+11-24 16:04:36.366  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=nativeOpen id=0 file=r3.ts retired=true
+11-24 16:04:36.367  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=nativeOpen id=0 file=r3.ts retired=true
+11-24 16:04:36.369  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=nativeOpen id=0 file=r3.ts retired=true
+11-24 16:04:36.371  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=nativeOpen id=0 file=r3.ts retired=true
+11-24 16:04:36.399  3623  3623 I A00000/Gt1RuntimeLoader: [a92ab545145b520, 0, 0] source=5a71ca9dc330418b99ca5b9508c02743 event=nativeOpen id=0 file=r3.ts retired=true
+11-24 16:04:36.404  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=delegateAttached
+11-24 16:04:36.411  3623  3623 I A00000/Gt1RuntimeLoader: [a92ab545145b520, 0, 0] source=5a71ca9dc330418b99ca5b9508c02743 event=nativeOpen id=0 file=r3.ts retired=true
+11-24 16:04:36.412  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=nativeOpen id=0 file=r3.ts retired=true
+11-24 16:04:36.413  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=nativeOpen id=0 file=r3.ts retired=true
+11-24 16:04:36.414  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=nativeRead id=3 file=unknown offset=0 length=-1 retired=true
+11-24 16:04:36.457  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeOpen id=1 file=root.m3u8 retired=false
+11-24 16:04:36.458  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeRead id=1 file=root.m3u8 offset=0 length=-1 retired=false
+11-24 16:04:36.460  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeHeader id=1 file=root.m3u8
+11-24 16:04:36.460  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeData id=1 file=root.m3u8 offset=0 offered=118 accepted=118
+11-24 16:04:36.486  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeFinish id=1 file=root.m3u8 status=0 bytes=118
+11-24 16:04:36.487  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeClose id=1 file=root.m3u8 retired=false reads=1 acceptedBytes=118 finished=true
+11-24 16:04:36.488  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeOpen id=2 file=r1.m3u8 retired=false
+11-24 16:04:36.488  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeRead id=2 file=r1.m3u8 offset=0 length=-1 retired=false
+11-24 16:04:36.489  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeHeader id=2 file=r1.m3u8
+11-24 16:04:36.491  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeData id=2 file=r1.m3u8 offset=0 offered=333 accepted=333
+11-24 16:04:36.516  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeFinish id=2 file=r1.m3u8 status=0 bytes=333
+11-24 16:04:36.518  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeOpen id=3 file=r2.ts retired=false
+11-24 16:04:36.518  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeRead id=3 file=r2.ts offset=0 length=-1 retired=false
+11-24 16:04:36.521  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeHeader id=3 file=r2.ts
+11-24 16:04:36.522  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeData id=3 file=r2.ts offset=0 offered=46248 accepted=46248
+11-24 16:04:36.542  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeFinish id=3 file=r2.ts status=0 bytes=46248
+11-24 16:04:36.542  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeClose id=3 file=r2.ts retired=false reads=1 acceptedBytes=46248 finished=true
+11-24 16:04:36.543  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeOpen id=4 file=r3.ts retired=false
+11-24 16:04:36.547  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeRead id=4 file=r3.ts offset=0 length=-1 retired=false
+11-24 16:04:36.551  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeHeader id=4 file=r3.ts
+11-24 16:04:36.552  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeData id=4 file=r3.ts offset=0 offered=46248 accepted=46248
+11-24 16:04:36.571  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeFinish id=4 file=r3.ts status=0 bytes=46248
+11-24 16:04:36.573  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeClose id=4 file=r3.ts retired=false reads=1 acceptedBytes=46248 finished=true
+11-24 16:04:36.573  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeOpen id=5 file=r4.ts retired=false
+11-24 16:04:36.573  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeRead id=5 file=r4.ts offset=0 length=-1 retired=false
+11-24 16:04:36.575  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeHeader id=5 file=r4.ts
+11-24 16:04:36.576  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeData id=5 file=r4.ts offset=0 offered=50196 accepted=50196
+11-24 16:04:36.593  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeFinish id=5 file=r4.ts status=0 bytes=50196
+11-24 16:04:36.594  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeClose id=5 file=r4.ts retired=false reads=1 acceptedBytes=50196 finished=true
+11-24 16:04:36.595  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeOpen id=6 file=r5.ts retired=false
+11-24 16:04:36.596  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeRead id=6 file=r5.ts offset=0 length=-1 retired=false
+11-24 16:04:36.598  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeHeader id=6 file=r5.ts
+11-24 16:04:36.599  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeData id=6 file=r5.ts offset=0 offered=53768 accepted=53768
+11-24 16:04:36.625  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeFinish id=6 file=r5.ts status=0 bytes=53768
+11-24 16:04:36.625  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeClose id=6 file=r5.ts retired=false reads=1 acceptedBytes=53768 finished=true
+11-24 16:04:36.626  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeOpen id=7 file=r6.ts retired=false
+11-24 16:04:36.627  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeRead id=7 file=r6.ts offset=0 length=-1 retired=false
+11-24 16:04:36.629  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeHeader id=7 file=r6.ts
+11-24 16:04:36.631  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeData id=7 file=r6.ts offset=0 offered=49256 accepted=49256
+11-24 16:04:36.657  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeFinish id=7 file=r6.ts status=0 bytes=49256
+11-24 16:04:36.658  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeClose id=7 file=r6.ts retired=false reads=1 acceptedBytes=49256 finished=true
+11-24 16:04:36.659  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeOpen id=8 file=r7.ts retired=false
+11-24 16:04:36.660  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeRead id=8 file=r7.ts offset=0 length=-1 retired=false
+11-24 16:04:36.662  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeHeader id=8 file=r7.ts
+11-24 16:04:36.664  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeData id=8 file=r7.ts offset=0 offered=48316 accepted=48316
+11-24 16:04:36.689  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeFinish id=8 file=r7.ts status=0 bytes=48316
+11-24 16:04:36.689  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeClose id=8 file=r7.ts retired=false reads=1 acceptedBytes=48316 finished=true
+11-24 16:04:36.690  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeOpen id=9 file=r8.ts retired=false
+11-24 16:04:36.691  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeRead id=9 file=r8.ts offset=0 length=-1 retired=false
+11-24 16:04:36.693  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeHeader id=9 file=r8.ts
+11-24 16:04:36.694  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeData id=9 file=r8.ts offset=0 offered=53016 accepted=53016
+11-24 16:04:36.719  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeFinish id=9 file=r8.ts status=0 bytes=53016
+11-24 16:04:36.720  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeClose id=9 file=r8.ts retired=false reads=1 acceptedBytes=53016 finished=true
+11-24 16:04:36.720  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeOpen id=10 file=r9.ts retired=false
+11-24 16:04:36.721  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeRead id=10 file=r9.ts offset=0 length=-1 retired=false
+11-24 16:04:36.723  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeHeader id=10 file=r9.ts
+11-24 16:04:36.724  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeData id=10 file=r9.ts offset=0 offered=53204 accepted=53204
+11-24 16:04:36.735  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeFinish id=10 file=r9.ts status=0 bytes=53204
+11-24 16:04:58.825  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=planRetired withoutNativeClose=2
+11-24 16:04:59.441  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeClose id=2 file=r1.m3u8 retired=true reads=1 acceptedBytes=333 finished=true
+11-24 16:04:59.444  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeClose id=10 file=r9.ts retired=true reads=1 acceptedBytes=53204 finished=true

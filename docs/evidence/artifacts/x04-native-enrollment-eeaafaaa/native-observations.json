@@ -1,0 +1,80 @@
+{
+  "nativeNormalEntryPass": true,
+  "processes": [
+    3091,
+    3390,
+    3706
+  ],
+  "receipts": [
+    {
+      "time": "11-26 09:22:41.944",
+      "pid": 3091,
+      "step": 1,
+      "pass": 1,
+      "stage": 0,
+      "result": "applied",
+      "edited": 0,
+      "code": 0
+    },
+    {
+      "time": "11-26 09:22:46.981",
+      "pid": 3390,
+      "step": 2,
+      "pass": 1,
+      "stage": 0,
+      "result": "denied",
+      "edited": 0,
+      "code": 0
+    },
+    {
+      "time": "11-26 09:22:55.764",
+      "pid": 3390,
+      "step": 3,
+      "pass": 1,
+      "stage": 0,
+      "result": "applied",
+      "edited": 0,
+      "code": 0
+    },
+    {
+      "time": "11-26 09:22:59.400",
+      "pid": 3390,
+      "step": 4,
+      "pass": 1,
+      "stage": 0,
+      "result": "applied",
+      "edited": 1,
+      "code": 0
+    },
+    {
+      "time": "11-26 09:23:04.230",
+      "pid": 3706,
+      "step": 2,
+      "pass": 1,
+      "stage": 0,
+      "result": "denied",
+      "edited": 0,
+      "code": 0
+    },
+    {
+      "time": "11-26 09:23:12.517",
+      "pid": 3706,
+      "step": 3,
+      "pass": 1,
+      "stage": 0,
+      "result": "applied",
+      "edited": 1,
+      "code": 0
+    },
+    {
+      "time": "11-26 09:23:16.845",
+      "pid": 3706,
+      "step": 2,
+      "pass": 1,
+      "stage": 0,
+      "result": "denied",
+      "edited": 0,
+      "code": 0
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "scope": "M0_Phone_Land API 26 x86_64，普通网络页的单条忘记密码",
+  "sourceSeals": {
+    "device": {
+      "path": ".tmp/x05-forget-webdav-device-20261125/device-artifacts.sha256",
+      "files": 75,
+      "sha256": "8a091623aef429680b8d94fe051cc0704c9bd4f191390ccdc6b93c4f58986716"
+    },
+    "sdk": {
+      "path": ".tmp/x05-forget-webdav-sdk-20261125/SHA256SUMS",
+      "files": 26,
+      "sha256": "098a91b1162056e9b0ab348f645d30131b8f94077e8250e7c89ef5a2ce501a2b"
+    },
+    "candidate": {
+      "path": ".tmp/x05-forget-webdav-20261125/SHA256SUMS",
+      "files": 21,
+      "sha256": "887c3340c185b69d41167399d2fb7f0b82b2729b3f17e4b16ced9261e326a2e2"
+    }
+  },
+  "sourceDetails": {
+    "baselineManifestSha256": "9203c59b3a0d4eba824e133d6f14b090da235b66b727f4384087fa8808b34d3f",
+    "candidateManifestSha256": "f880c8914b7db0a1e9d5a3c603e7a602d7c8d31501440c91d0b0eb09a0c2c5d5",
+    "sourceFiles": 2071,
+    "changedPaths": 9
+  },
+  "signedDebugLinkage": {
+    "sha256": "ed3cd4a8a2e55a26495ff247a9fe35ece07d4477ded5b2006409fe7b91fb5a6d",
+    "bytes": 24932803,
+    "unchangedUnsignedMembers": 36,
+    "verifiedHostSignatureReceipt": true,
+    "sameSingleM0Profile": true,
+    "retainingInstallPid": 3427,
+    "guestPackageSha256Read": false
+  },
+  "checkedSourceFiles": {
+    "device": {
+      "ui-evidence.json": "de34a35a75c2ee63025f2ee4abeced1aedad8d7273b5236f119354822b675a95",
+      "requests.jsonl": "a29f37f8d65cafa5c6fddde172ddc33e4ec2306b8b8ffa4a09fa6581e6753f69",
+      "package-preflight.json": "6ba6fcc556bab500a23cd32b3b811068bd12b32c4514fa4f047025f140cca8ea",
+      "candidate-installed.json": "0ac4f72b4df55a2034dceec0e67cf59af550470f9949ba5a01505ae1ede67ba7",
+      "saved-add-remember.json": "3e96993811000ba5264f2575d5dfc9dcd4327de7c0f3a5d476467357c6fca0b5",
+      "saved-relaunch-cold.json": "5918dfa185e5108eb8ca109e46ea7cd5d359f0303aa65ec929a3a4552aa53d04",
+      "forgotten-relaunch-cold.json": "a1236227026b9bbe3fa6fa8dc076115c6352c0426ce0c6573b971c417ccf0d57",
+      "owned-forget-action-1.json": "bb7975b87c493000624486be758c7fd6440d1430cb297f7c9b6841e9657666d9",
+      "owned-forget-confirmation.json": "0207835a5b791c4442e6f94c5aa439d179429194f418ef353eb65172c812e202",
+      "owned-forget-result.json": "c17166e6e7096216fb91948cf64fdd74902dcd9c5728f5e0e52830f360a6ef89",
+      "metadata-after-forget-1.json": "6fd1b16207d77ea6a8641aecfb8f1850b73078a161214ddaf787b8694c45a7b2",
+      "away-tab-observation.json": "d26876de9506fa9f50f7ed85481473dbef99289946804970b25c9fc77e1f5359",
+      "same-process-after-forget-prompt-1.json": "4795d347051a4f81abb9dc5c4fcc52f7af78a1e27548e744eff71f2361b3f827",
+      "cold-after-forget-prompt-1.json": "4795d347051a4f81abb9dc5c4fcc52f7af78a1e27548e744eff71f2361b3f827",
+      "temporary-reentry-remember.json": "1814925d5c3d4dca538b94b280d24f88873ab23ee851dabff302ed5840248694",
+      "owned-record-cleanup.json": "f84a451cb392cd3b043f62941c3c4bd79b996f832ceeaffb4532a58bc5a1c1d0",
+      "fixture-stopped.json": "4fbed98d34cacf26ee5a410655536b2e17ba4b95edeb76a7bf5a5c2d69e189f2",
+      "reverse-close.json": "fc36c7a727b25efb280c32b1187c8450cc50827fe023e10477ad41a3944f7b25",
+      "owned-paths-clean.json": "c61893f7020fa57fc73f89faa046ac9a0f292b01809283ed1973621d8530522d",
+      "restored-main.json": "e3787b52f733a0063b30c00f80f98be4831169a1661b6a1ec5ee32192e66a0ec",
+      "network-restored.json": "8d143de9617c9e0aef53c51ba53e14f5ebd3f704943b13f706949d02cb458c47",
+      "experimental-flag.json": "efd6ddf2926679552182847abf62677de67311a35e2f652520c459fe1cba84c6",
+      "stop-and-hdc.json": "8a7f07e7140fd3c655959af9bb39559fd76b1a32699d60c1df6b72465ad5ab0e"
+    },
+    "sdk": {
+      "signed-debug-proof.json": "c7a99520a4ad0b60e335f38afab779953f749dd02ad2f64fe333571be2c8e30a",
+      "source-receipt.json": "4eb30540e3e075b93861d8e24b5aab0af24c4e2913b787f750c91686969ba1ca",
+      "cleanup-proof.json": "47c44f65ec783ece1c932f338c63decc0c85d14f33ab6873208dcf35c46aa701"
+    },
+    "candidate": {
+      "host-candidate.log": "6ee7a5a712d3f31ed6e0e14030e96be48a0ba4bdf25c66c5c2bda1271a1c33c8"
+    }
+  },
+  "host": {
+    "totalPass": 41,
+    "batchPass": 3,
+    "batchDeviceObserved": false
+  }
+}

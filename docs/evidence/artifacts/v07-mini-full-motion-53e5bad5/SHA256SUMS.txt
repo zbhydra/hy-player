@@ -1,0 +1,2 @@
+262175e0bd92acc54383484f3b452074636c80d5af2f187aec5274657bb30cc7  device-observation.json
+0c41c228c16dc54fd99f1a1eeec805c2e1374295eee2bdcaf8f2a9e294187afb  verification.json

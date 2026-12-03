@@ -1,0 +1,45 @@
+{
+  "bundle": "com.dynoai.hyplayer.hlsopenwithprobe",
+  "ability": "EntryAbility",
+  "scheme": "hyplayeropenprobe",
+  "declaredPermissions": [],
+  "minApi": 20,
+  "targetApi": 26,
+  "compileSdk": "26.0.0.105",
+  "abi": "x86_64",
+  "bytecodeSha256": "f0bd4af4b675e8dacb7c0e533a6396fe245562af3f6b8ea4dbc4d59cbe4c03b2",
+  "fixtures": {
+    "resources/rawfile/hls/master.m3u8": "92fb7b5bf6fcf1fb52a33f3b411dbe35733daef9c39259d8de5e7ca48894911d",
+    "resources/rawfile/hls/rendition.m3u8": "5968061e50653efde01acca97b63c5be283e2c3fd1dc9ce2d03180a56d4f4c7c",
+    "resources/rawfile/hls/segment-00.ts": "a425427f5fadd33347676e023d1d877c7a3121f67717a704a395b3582c358f37",
+    "resources/rawfile/hls/segment-01.ts": "00fc94a2a318b729c15e70adcb3939766fe2de03df90be848249e3b198ffa5b5",
+    "resources/rawfile/hls/segment-02.ts": "c0a056843f5edfbf7ae3fa335d92d4aef446ec464b77b028a669ada32343c356",
+    "resources/rawfile/hls/segment-03.ts": "30e60c610c38d21f17da8d0a64e9ac045c01352841e7d73f6dcdb838654735f5",
+    "resources/rawfile/hls/segment-04.ts": "93030a919a877a562e757009256b65a8ecca24427a0f2305095046b00da898f7",
+    "resources/rawfile/hls/segment-05.ts": "44f04931429b4d3eeaa8ebf291c8c5c5da3f89c2f9beb1f2e40bf72475b2b919",
+    "resources/rawfile/hls/segment-06.ts": "ef04ff535ae040c2a8c5f20f63ba349023d36a6b3cb8d19fce0b79113e9091ff",
+    "resources/rawfile/hls/segment-07.ts": "27926e80df1aec5b84449709a3f0fccc635c929d8b2c2547b6066adef8f8a83c"
+  },
+  "nativeLibraries": {
+    "libs/x86_64/libavcodec.so.63": "47d51b6d540d664954da5de3e63dea5d47a0a2c580260646571d6bf1aa26ee61",
+    "libs/x86_64/libavformat.so.63": "8e91ebfd0cb172466c8b2917afffce78266852834a2b6866a2fbd7599e20203b",
+    "libs/x86_64/libavutil.so.61": "0172b5e23e54625f803af9ae151a0769f18be0dcd193d667157920155bb97001",
+    "libs/x86_64/libcapability.so": "47a212bc3b50d78fe44be37ac3ad4eca2699e395ba9fbf1d4e2529c7129b0495",
+    "libs/x86_64/libsubtitlepgs.so": "befc67fc50509fbd4b2cf282d58af913c00ef2079efe1ba6a4381cbc81bff396",
+    "libs/x86_64/libswresample.so.7": "1e970938a61b34dacb83864c1adb24f1b39267238cb5f6ff0923c1cd0d166902"
+  },
+  "sourceManifestSha256": "3c54069a155aff70d5a3eaec8f1fce6d1bb2128c04bec0224f3ad627f4872591",
+  "signedSha256": "f879540e0fc81a1bf912f4d40d26c4d9d0e1d774ecbeef9b85f95a7dc1ef6cd9",
+  "unsignedSha256": "7c18a05487f5c48d4f42d4908627539ad4c6791619f5abc53262739f37f9ce1c",
+  "applicationCertChainSha256": "c8786c2f7995832244532be868b61abf3911dc3072e928e82530f6b4f713ce4d",
+  "signedPayloadMatchesUnsigned": true,
+  "sdkAddedEntry": {
+    ".pages.info": "1e188c5961e080e354bc1a8733841a35afe591e5434d94f54b527f097564414c"
+  },
+  "sameSdkApplicationCertAsE13": true,
+  "sdkVerifyAppPassed": true,
+  "sdkVerifyProfilePassed": true,
+  "authorizedDebugDevices": 1,
+  "samePreviouslyAuthorizedM0": true,
+  "signedBytes": 18850346
+}

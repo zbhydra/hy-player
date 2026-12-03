@@ -1,0 +1,131 @@
+{
+  "debug": {
+    "bytes": 10650853,
+    "sha256": "82F9CC0F94770AFE42BC30032EDB883EB8CB3B80ABC457FC03A60C346DE67C63",
+    "module_sha256": "F24EA144772A06A64F41D104FAEAC544171F2F09B92C61609B6BC344A2670414",
+    "pages_sha256": "C8A90EF2CC31D8300E567351BBD7028F5C41EF88FE37D1194CED30094CE95293",
+    "abc_bytes": 3924912,
+    "abc_sha256": "665DCA0F4A0D5285FCE1E8619F7907B69C2D1070F6168F37A6A95F73F3776895",
+    "debug": true,
+    "bundle": "com.hy.player",
+    "pages": [
+      "pages/Index",
+      "pages/HomePage",
+      "pages/SettingsPage",
+      "pages/PlayerPage",
+      "pages/PrivacyLockPage",
+      "pages/ProbePage",
+      "pages/SurfaceLeasePage",
+      "pages/CapabilityPage",
+      "pages/DownloadsPage",
+      "pages/NetworkDiagnosticsPage",
+      "pages/WifiTransferPage"
+    ],
+    "raw": {
+      "player_confirm.wav": "5858423EFE96F1E9EEBFFF5B82E41769A7FC160484D2A897510CB316DCF87DA3",
+      "probe_local.mp4": "0CD83D944A6CA7822B4A8306CECC60A36E859B041F6702C6A1AD9EAD78924451",
+      "sample_audio_90s.mp3": "6307453C2A824D610D653CD95F6C87BBA73BC261E4CB31AB0ACAA259C9C15074",
+      "sample_video_75s.mp4": "EA0262CBE938822C0B248C5C407B5EDF95B578D6C5F144BD046B06C9CF3BB202",
+      "subtitle_big5.smi": "F07E0AB753ACC0E95EF99EC9650836419C0EFCC83E85E954E50A48610FAE234C",
+      "subtitle_demo.ass": "82A34208D93CF4EA311274CC70932929F67CA19AE1831E46F2AB6FD14A1FA672",
+      "subtitle_demo.smi": "8557F674B03C4E9325E8DD36533A724676E1D96F063FE2A14FE7E2994A1D4735",
+      "subtitle_demo.srt": "AB3DC4B340AEFCD3DD8747D5802696FEF475C7EB3E0FD7E49B766527F7ACC7BD",
+      "subtitle_demo.sub": "6EBCD82F0D72F792310831070BAFE4BEAFDC45535EC9F8766C11CE2D83FE18B1",
+      "subtitle_gbk.srt": "627F16934C3BAF5716185BA026466F7698B7305E5A191E222A46D0684EC263A5",
+      "subtitle_long.srt": "985781B990FF0C03C1FA0652726592659DCF9DBC99B0126ED42C11E9F3B7ABC5",
+      "subtitle_secondary.vtt": "3B79DAB84FACA5D4F21D579EF3EF8A68516EAB090F2FC92904314B89580032BC",
+      "subtitle_utf16be.srt": "38FF696A80C16CFF84AB1DBB9A869F4A11BF6D6ADFC7C056139F89209D56599E",
+      "subtitle_utf16le.vtt": "DC43B8E7932B2A64CFFCD653AEDAAD4A7E92A74513057CADEAEDA1BAC311981F"
+    },
+    "wav": {
+      "channels": 1,
+      "sample_rate_hz": 48000,
+      "frames": 1920,
+      "bytes_per_sample": 2
+    },
+    "diagnostic_route_symbols": [
+      "pages/ProbePage",
+      "pages/SurfaceLeasePage"
+    ],
+    "f6_command_literal": true,
+    "staging_abc_sha256": "9D363F33E1B40817C614422141AA1DE6C1D5FDB02FFCE9209D0DDD381ACF4679",
+    "staging_unsigned_sha256": "1E40B5AA460EED43A1762FD189106444F9E0FA15E4ABD1019A36CE54A19F1AEB",
+    "staging_abc_byte_identical": false,
+    "module_declarations_match_staging": true,
+    "module_resource_id_differences": {
+      "module.descriptionId": {
+        "main": 16777544,
+        "staging": 16777605
+      },
+      "EntryAbility.startWindowBackgroundId": {
+        "main": 16777903,
+        "staging": 16778308
+      },
+      "EntryAbility.startWindowIconId": {
+        "main": 16777933,
+        "staging": 16778338
+      }
+    },
+    "raw_sha256_matches_staging": true
+  },
+  "release": {
+    "bytes": 3115900,
+    "sha256": "12E091843D7FED91BEF358220ABDDB56023697BFAD505796256CED70711983C6",
+    "module_sha256": "3F6D91C79ADDC35CEFB9E588F1E9A9EA9450A8BF4C902ACA6AB3F079AA0B42F7",
+    "pages_sha256": "B61EDED995A4DFD0EB9C3FDACD2B84D8C67C5AD08EB6E3F5E35A7760BABF34EF",
+    "abc_bytes": 2141332,
+    "abc_sha256": "649D26DB23932EB05EA59A0A3E230BD10517667F9FCC3DE0D3F63BDB0F3FB060",
+    "debug": false,
+    "bundle": "com.hy.player",
+    "pages": [
+      "pages/Index",
+      "pages/HomePage",
+      "pages/SettingsPage",
+      "pages/PlayerPage",
+      "pages/PrivacyLockPage",
+      "pages/CapabilityPage",
+      "pages/DownloadsPage",
+      "pages/NetworkDiagnosticsPage",
+      "pages/WifiTransferPage"
+    ],
+    "raw": {
+      "player_confirm.wav": "5858423EFE96F1E9EEBFFF5B82E41769A7FC160484D2A897510CB316DCF87DA3"
+    },
+    "wav": {
+      "channels": 1,
+      "sample_rate_hz": 48000,
+      "frames": 1920,
+      "bytes_per_sample": 2
+    },
+    "diagnostic_route_symbols": [],
+    "f6_command_literal": true,
+    "staging_abc_sha256": "7F5421CCCEA1AA074497DDF72799AC941B498C0774BC67F4A0D666964E37C994",
+    "staging_unsigned_sha256": "C66A2F7C556D7BC8B1D48A6A5E3EB70A79B1E55D7238C005C84FDB2AD86FBFC5",
+    "staging_abc_byte_identical": false,
+    "module_declarations_match_staging": true,
+    "module_resource_id_differences": {
+      "module.descriptionId": {
+        "main": 16777544,
+        "staging": 16777605
+      },
+      "EntryAbility.startWindowBackgroundId": {
+        "main": 16777903,
+        "staging": 16778308
+      },
+      "EntryAbility.startWindowIconId": {
+        "main": 16777933,
+        "staging": 16778338
+      }
+    },
+    "raw_sha256_matches_staging": true
+  },
+  "summary": {
+    "source_scope": 2040,
+    "signed_debug_sha256": "a2946ebc51fe508b06e58cabe6c59970194a2fc224ac6f6461e610d42e3e7af3",
+    "sdk_verification": "debug verified",
+    "debug_sign_added_zip_entries": [
+      ".pages.info"
+    ],
+    "host_behavior": "debug preserves probes; release gates samples, example imports and F6 commands; normal URL, file and playlist paths passed"
+  }
+}

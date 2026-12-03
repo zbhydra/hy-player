@@ -1,0 +1,37 @@
+{
+  "bundle": "com.dynoai.hyplayer.l13fixtureexport",
+  "mainCandidateSha256": "f303a4c9309a998ecc4e5e6806e8dcbf5044e36160c8b3b81ebd70e7f8b38ea5",
+  "permissions": [],
+  "fixtures": [
+    {
+      "output": "L13-1124-A.mp4",
+      "location": "L13-1124-A.mp4",
+      "bytes": 291706,
+      "sha256": "b02f03c4699c5ba77802bd4e96f72bf91abae91271a5f6e48bbfadaf6f286b51"
+    },
+    {
+      "output": "L13-1124-B.mp4",
+      "location": "nested/L13-1124-B.mp4",
+      "bytes": 42292,
+      "sha256": "bbed385cca95c8093c216c01d5e0a74d7300919a72a81db3ef03495f3b2fff22"
+    },
+    {
+      "output": "HyL13-1124-GBK.pls",
+      "location": "HyL13-1124-GBK.pls",
+      "bytes": 175,
+      "sha256": "eb769436b70396d8099debe1505d276661071bf12f8c08d3761cbbaf690bb37a"
+    },
+    {
+      "output": "HyL13-1124-BOM.m3u8",
+      "location": "HyL13-1124-BOM.m3u8",
+      "bytes": 93,
+      "sha256": "37cd18eb6cc366edcf2b96d58556514f35e030687517bcb6efc89c59265e95e4"
+    }
+  ],
+  "payloadMembers": 13,
+  "sourceManifestSha256": "a1af3f3d4d628c25a610c5eeb44244c4303f1ca43d30e091f723cd28c7f32238",
+  "sha256": "ce7f6a14a7f5a4aaae6f098bcc6fed394e0c94c58d88df0e68338f2fd212e46d",
+  "packageBytes": 412945,
+  "minApi": 20,
+  "targetApi": 26
+}

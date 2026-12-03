@@ -1,0 +1,55 @@
+{
+  "appSeal": "6aa923490a72c449a219b7747361df34e4421d56443068aec18a25b67f337933",
+  "sdkSeal": "3397bc325efe17eac1d250548a11fbc21e26a0fd01f99b95dde1b314af5b7f20",
+  "appHostCases": 6,
+  "nativeBoundaryHostGroups": 14,
+  "signedDebugSha256": "d8602fd806e037014c09cb8f3ee165d8c7f102da1e74a42fac6e5f0d28062adb",
+  "debugSourceSha256": "89bf6a1baea81d165537f6a1459e8fae7da687428d9b4aa579b27e83197a608f",
+  "releaseUnsignedSha256": "7a22e3ab3c3185738a74d46be748ab9554e40e4d7b045298734f0a1af6d906e1",
+  "isolationOnly": true,
+  "archiveReleaseProof": {
+    "unsignedSha256": "7a22e3ab3c3185738a74d46be748ab9554e40e4d7b045298734f0a1af6d906e1",
+    "sourceSha256": "adfc8d313dc5f41b1176a5d0f8b58cc321db8242c2bc473f7d89663879de97e9",
+    "bundle": "com.hy.player",
+    "abiArtifacts": {
+      "arm64-v8a": {
+        "sha256": "ead800f6ae9bedebed1c5a5d134fb2f9a76b76e657fa2c8b950e358cb1e2b4b1",
+        "bytes": 396136,
+        "align": 16384,
+        "nativeNamesPresent": false,
+        "needed": [
+          "libace_napi.z.so",
+          "libc.so",
+          "libdeviceinfo_ndk.z.so",
+          "libhilog_ndk.z.so",
+          "libnative_media_codecbase.so",
+          "libnative_media_core.so"
+        ]
+      },
+      "x86_64": {
+        "sha256": "50f13a3057cd863badaed65851e827d751075337fdc9487527ae6a89d4a79587",
+        "bytes": 406672,
+        "align": 16384,
+        "nativeNamesPresent": false,
+        "needed": [
+          "libace_napi.z.so",
+          "libc.so",
+          "libdeviceinfo_ndk.z.so",
+          "libhilog_ndk.z.so",
+          "libnative_media_codecbase.so",
+          "libnative_media_core.so"
+        ]
+      }
+    },
+    "rawStereoFixturePresent": false,
+    "permissions": [
+      "ohos.permission.FILE_ACCESS_PERSIST",
+      "ohos.permission.GET_NETWORK_INFO",
+      "ohos.permission.INTERNET",
+      "ohos.permission.KEEP_BACKGROUND_RUNNING",
+      "ohos.permission.PRIVACY_WINDOW",
+      "ohos.permission.VIBRATE"
+    ]
+  },
+  "regenerableBytesRetired": null
+}

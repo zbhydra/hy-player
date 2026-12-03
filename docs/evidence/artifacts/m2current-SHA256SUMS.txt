@@ -1,0 +1,3 @@
+402694ca328a021a5ca70f42626292515a8f3d091f4d53ed3d43a5d2d4bc9a2b *m2current-402694ca-unsigned.hap
+source_sha256=284917814b1c79576106da67473daed7652c4094f44a88bda7729194fbbe8a0f
+signed_hap=NONE (OHOS_SIGN_KEYSTORE_PWD unavailable; P-12/P-13/P-14 Probe fixes not device-verified)

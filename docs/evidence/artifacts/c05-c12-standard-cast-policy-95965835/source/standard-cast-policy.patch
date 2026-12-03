@@ -1,0 +1,545 @@
+--- a/entry/src/main/ets/features/player/CastHttpConnection.ets
++++ b/entry/src/main/ets/features/player/CastHttpConnection.ets
+@@ -25,6 +25,8 @@
+ export interface CastHttpPeerProof {
+   readonly matches: (remote: socket.SocketRemoteInfo) => boolean;
+   readonly verifyDestination: () => Promise<boolean>;
++  readonly takePeerRequest: () => boolean;
++  readonly reserveResponse: () => boolean;
+   readonly settled: (closed: boolean) => void;
+ }
+ 
+@@ -265,15 +267,16 @@
+       if (!this.current() || !await this.proof.verifyDestination() || !this.current()) {
+         return;
+       }
+-      if (frame.request === undefined) {
++      const withinRate: boolean = this.proof.takePeerRequest();
++      if (!withinRate || frame.request === undefined) {
+         const headers: Map<string, string> = new Map<string, string>([
+           ['Content-Length', '0'], ['Cache-Control', 'no-store'],
+           ['X-Content-Type-Options', 'nosniff'], ['Connection', 'close']
+         ]);
+-        await this.send(responseHead(frame.version, frame.error, headers), (): boolean => true);
++        await this.send(responseHead(frame.version, withinRate ? frame.error : 429, headers), (): boolean => true);
+         return;
+       }
+-      const response: CastHttpResponse = this.session.handle(frame.request);
++      const response: CastHttpResponse = this.session.handle(frame.request, this.proof.reserveResponse);
+       if (!this.current()) {
+         response.body?.close();
+         return;
+--- a/entry/src/main/ets/features/player/CastLanAdmission.ets
++++ b/entry/src/main/ets/features/player/CastLanAdmission.ets
+@@ -1,14 +1,23 @@
+ import { connection } from '@kit.NetworkKit';
+ import type { socket } from '@kit.NetworkKit';
++import { avSession } from '@kit.AVSessionKit';
+ import { PrivacyConsentService } from '../privacy/PrivacyConsentService';
+ import { CastHttpConnection } from './CastHttpConnection';
+ import type { CastHttpPeerProof } from './CastHttpConnection';
+-import type { CastMediaHttpSession } from './CastMediaHttpSession';
++import type { CastHttpBinding, CastMediaHttpSession } from './CastMediaHttpSession';
++import { CAST_TRAFFIC_BUDGET } from './CastTrafficBudget';
+ 
+ const FIRST_DYNAMIC_PORT: number = 49152;
+ const LAST_PORT: number = 65535;
+-const MAX_TRACKED_SOCKETS: number = 16;
+ const IPV4: number = 1;
++
++export interface CastPlusSelection {
++  readonly session: avSession.AVSession;
++  readonly activeSession: () => avSession.AVSession | undefined;
++  // This ID comes from the selected output's STATE_CONNECTED, not picker panel state.
++  readonly connectedDeviceId: string;
++  readonly binding: CastHttpBinding;
++}
+ 
+ function canonicalPrivateIpv4(address: string): number | undefined {
+   if (typeof address !== 'string' || !/^(0|[1-9][0-9]{0,2})(\.(0|[1-9][0-9]{0,2})){3}$/.test(address)) {
+@@ -26,15 +35,41 @@
+   return ((first * 256 + second) * 256 + parts[2]) * 256 + parts[3];
+ }
+ 
+-function subnetPeers(left: number, right: number, prefix: number): boolean {
++function subnetPeers(left: number, right: number | undefined, prefix: number): boolean {
+   if (!Number.isInteger(prefix) || prefix < 8 || prefix > 30 || left === right) {
+     return false;
+   }
+   const width: number = Math.pow(2, 32 - prefix);
+   const leftHost: number = left % width;
+-  const rightHost: number = right % width;
+-  return Math.floor(left / width) === Math.floor(right / width) && leftHost > 0 && leftHost < width - 1 &&
+-    rightHost > 0 && rightHost < width - 1;
++  return leftHost > 0 && leftHost < width - 1 && (right === undefined ||
++    (Math.floor(left / width) === Math.floor(right / width) && right % width > 0 && right % width < width - 1));
++}
++
++function castPlusId(output: avSession.OutputDeviceInfo): string | undefined {
++  let selected: string | undefined;
++  for (const device of output.devices) {
++    if (device.castCategory === avSession.AVCastCategory.CATEGORY_LOCAL) {
++      continue;
++    }
++    if (selected !== undefined || device.castCategory !== avSession.AVCastCategory.CATEGORY_REMOTE ||
++      typeof device.deviceId !== 'string' || device.deviceId.length === 0 ||
++      ((device.supportedProtocols ?? 0) & avSession.ProtocolType.TYPE_CAST_PLUS_STREAM) === 0) {
++      return undefined;
++    }
++    selected = device.deviceId;
++  }
++  return selected;
++}
++
++function consentGuard(ownerCurrent: () => boolean, consent: PrivacyConsentService): () => boolean {
++  const epoch: number = consent.networkEpoch();
++  return (): boolean => {
++    try {
++      return consent.isCurrent(epoch) && ownerCurrent() === true && consent.isCurrent(epoch);
++    } catch (_error) {
++      return false;
++    }
++  };
+ }
+ 
+ class CastLanNetwork {
+@@ -56,7 +91,7 @@
+   }
+ }
+ 
+-async function selectLan(peer: number, active: () => boolean): Promise<CastLanNetwork | undefined> {
++async function selectLan(peer: number | undefined, active: () => boolean): Promise<CastLanNetwork | undefined> {
+   try {
+     if (!active()) {
+       return undefined;
+@@ -101,27 +136,32 @@
+   }
+ }
+ 
+-/** Admission for one application-selected receiver with an independently verified IPv4 address. */
++/** Admission for an application-selected cast session on one concrete LAN interface. */
+ export class CastLanAdmission {
+   readonly listenAddress: string;
+-  private readonly peerAddress: string;
+-  private readonly peer: number;
++  private readonly peer: number | undefined;
++  private readonly local: number;
+   private readonly expected: CastLanNetwork;
+   private readonly active: () => boolean;
+   private readonly sockets: Set<CastHttpConnection> = new Set<CastHttpConnection>();
+   private readonly removeConsentObserver: () => void;
++  private readonly verifyRoute: () => Promise<boolean>;
++  private readonly sessionMedia: CastMediaHttpSession | undefined;
++  private endRoute: (() => void) | undefined;
+   private server: socket.TCPSocketServer | undefined;
+   private port: number = 0;
+   private verifying: boolean = false;
+   private ending: Promise<boolean> | undefined;
+ 
+-  private constructor(address: string, peer: number, expected: CastLanNetwork, active: () => boolean,
+-    consent: PrivacyConsentService) {
+-    this.peerAddress = address;
++  private constructor(peer: number | undefined, local: number, expected: CastLanNetwork, active: () => boolean,
++    consent: PrivacyConsentService, verifyRoute: () => Promise<boolean>, media?: CastMediaHttpSession) {
+     this.peer = peer;
++    this.local = local;
+     this.expected = expected;
+     this.listenAddress = expected.address;
+     this.active = active;
++    this.verifyRoute = verifyRoute;
++    this.sessionMedia = media;
+     this.removeConsentObserver = consent.onRevoked((): void => { void this.close(); });
+   }
+ 
+@@ -131,20 +171,84 @@
+       return undefined;
+     }
+     const consent: PrivacyConsentService = PrivacyConsentService.instance();
+-    const epoch: number = consent.networkEpoch();
++    const active: () => boolean = consentGuard(ownerCurrent, consent);
++    const expected: CastLanNetwork | undefined = await selectLan(peer, active);
++    const local: number | undefined = expected === undefined ? undefined : canonicalPrivateIpv4(expected.address);
++    return expected !== undefined && local !== undefined && active() ?
++      new CastLanAdmission(peer, local, expected, active, consent, (): Promise<boolean> => Promise.resolve(active())) :
++      undefined;
++  }
++
++  static async prepareCastPlus(selection: CastPlusSelection, media: CastMediaHttpSession):
++    Promise<CastLanAdmission | undefined> {
++    const session: avSession.AVSession = selection.session;
++    const activeSession: () => avSession.AVSession | undefined = selection.activeSession;
++    const target: string = selection.connectedDeviceId;
++    const binding: CastHttpBinding = selection.binding;
++    const owner: Object = binding.owner;
++    const epoch: number = binding.epoch;
++    const receiver: Object = binding.receiver;
++    const consent: PrivacyConsentService = PrivacyConsentService.instance();
++    const guard: () => boolean = consentGuard((): boolean =>
++      session.sessionType === 'video' && activeSession() === session && media.isBound(owner, epoch, receiver), consent);
++    let invalidated: boolean = false;
++    let admission: CastLanAdmission | undefined;
+     const active = (): boolean => {
++      return !invalidated && guard() && !invalidated;
++    };
++    const verify = async (): Promise<boolean> => {
++      return active() && castPlusId(await session.getOutputDevice()) === target && active();
++    };
++    const changed = (state: avSession.ConnectionState, output: avSession.OutputDeviceInfo): void => {
+       try {
+-        return consent.isCurrent(epoch) && ownerCurrent() === true && consent.isCurrent(epoch);
++        if (state === avSession.ConnectionState.STATE_CONNECTED && castPlusId(output) === target && active()) {
++          return;
++        }
+       } catch (_error) {
+-        return false;
+-      }
+-    };
+-    const expected: CastLanNetwork | undefined = await selectLan(peer, active);
+-    return expected !== undefined && active() ?
+-      new CastLanAdmission(verifiedReceiverIpv4, peer, expected, active, consent) : undefined;
+-  }
+-
+-  // The caller owns the listener and calls this only after bind completes.
++        // Unknown output disables this grant.
++      }
++      invalidated = true;
++      void admission?.close();
++    };
++    if (typeof target !== 'string' || target.length === 0 || !active() || !media.claimTransport(owner, epoch, receiver)) {
++      return undefined;
++    }
++    let subscribed: boolean = false;
++    const unsubscribe = (): void => {
++      try {
++        session.off('outputDeviceChange', changed);
++      } catch (_error) {
++        // The callback no longer has authority after invalidation.
++      }
++    };
++    try {
++      session.on('outputDeviceChange', changed);
++      subscribed = true;
++      if (await verify()) {
++        const expected: CastLanNetwork | undefined = await selectLan(undefined, active);
++        const local: number | undefined = expected === undefined ? undefined : canonicalPrivateIpv4(expected.address);
++        if (expected !== undefined && local !== undefined && await verify()) {
++          admission = new CastLanAdmission(undefined, local, expected, active, consent, verify, media);
++          admission.endRoute = (): void => {
++            invalidated = true;
++            unsubscribe();
++            void media.retire(owner, epoch, receiver);
++          };
++          return admission;
++        }
++      }
++    } catch (_error) {
++      // Treat loss of the selected session as failed preparation.
++    }
++    if (subscribed) {
++      unsubscribe();
++    }
++    invalidated = true;
++    void media.retire(owner, epoch, receiver);
++    return undefined;
++  }
++
++  // After a successful confirmation the standard route takes ownership of the bound listener.
+   async confirmBoundServer(server: socket.TCPSocketServer, port: number): Promise<boolean> {
+     if (!this.current() || this.server !== undefined || this.verifying || !Number.isInteger(port) ||
+       port < FIRST_DYNAMIC_PORT || port > LAST_PORT) {
+@@ -153,7 +257,7 @@
+     this.verifying = true;
+     try {
+       const bound: socket.NetAddress = await server.getLocalAddress();
+-      if (!this.current() || !this.matchesLocal(bound, port) || !await this.sameLan() || !this.current()) {
++      if (!this.current() || !this.matchesLocal(bound, port) || !await this.sameRoute() || !this.current()) {
+         return false;
+       }
+       this.server = server;
+@@ -166,34 +270,45 @@
+     }
+   }
+ 
+-  // Transfers an accepted socket to the admission. The caller retains the server.
++  // Transfers an accepted socket to the admission.
+   accept(server: socket.TCPSocketServer, accepted: socket.TCPSocketConnection,
+     media: CastMediaHttpSession): CastHttpConnection | undefined {
+-    if (!this.current() || this.server !== server || this.sockets.size >= MAX_TRACKED_SOCKETS) {
++    if (CAST_TRAFFIC_BUDGET.ownsSocket(accepted)) {
++      return undefined;
++    }
++    if (!this.current() || this.server !== server || (this.sessionMedia !== undefined && this.sessionMedia !== media) ||
++      !CAST_TRAFFIC_BUDGET.reserveSocket(accepted)) {
+       void this.rejectSocket(accepted);
+       return undefined;
+     }
+     const port: number = this.port;
+     const current = (): boolean => this.current() && this.server === server && this.port === port;
+     let peerPort: number = 0;
++    let sourceAddress: number = -1;
+     let owned: CastHttpConnection | undefined;
+     const proof: CastHttpPeerProof = {
+       matches: (peer: socket.SocketRemoteInfo): boolean => {
+-        if (peer?.family !== 'IPv4' || peer.address !== this.peerAddress ||
++        const address: number | undefined = peer?.family === 'IPv4' ? canonicalPrivateIpv4(peer.address) : undefined;
++        if (address === undefined || !subnetPeers(this.local, address, this.expected.prefix) ||
++          (this.peer !== undefined && address !== this.peer) || (sourceAddress >= 0 && address !== sourceAddress) ||
+           !Number.isInteger(peer.port) || peer.port <= 0 || peer.port > LAST_PORT ||
+           (peerPort !== 0 && peer.port !== peerPort)) {
+           return false;
+         }
++        sourceAddress = address;
+         peerPort = peer.port;
+         return true;
+       },
+       verifyDestination: async (): Promise<boolean> => {
+         const local: socket.NetAddress = await accepted.getLocalAddress();
+-        return current() && this.matchesLocal(local, port) && await this.sameLan() && current();
++        return current() && this.matchesLocal(local, port) && await this.sameRoute() && current();
+       },
++      takePeerRequest: (): boolean => CAST_TRAFFIC_BUDGET.takePeerRequest(sourceAddress),
++      reserveResponse: (): boolean => CAST_TRAFFIC_BUDGET.reserveResponse(accepted),
+       settled: (closed: boolean): void => {
+         if (closed && owned !== undefined) {
+           this.sockets.delete(owned);
++          CAST_TRAFFIC_BUDGET.acknowledgeClosed(accepted);
+         }
+       },
+     };
+@@ -206,29 +321,49 @@
+   // The future listener supplies netLost and link-change invalidation before rebinding.
+   close(): Promise<boolean> {
+     if (this.ending === undefined) {
++      const ownedServer: socket.TCPSocketServer | undefined = this.sessionMedia === undefined ? undefined : this.server;
+       this.ending = Promise.resolve().then(async (): Promise<boolean> => {
+-        const results: boolean[] = await Promise.all(Array.from(this.sockets, (socket: CastHttpConnection):
+-          Promise<boolean> => socket.close()));
++        const pending: Promise<boolean>[] = Array.from(this.sockets, (socket: CastHttpConnection):
++          Promise<boolean> => socket.close());
++        if (ownedServer !== undefined) {
++          pending.push(Promise.resolve().then((): Promise<void> => ownedServer.close())
++            .then((): boolean => true, (): boolean => false));
++        }
++        const results: boolean[] = await Promise.all(pending);
+         return results.every((closed: boolean): boolean => closed);
+       });
+       this.server = undefined;
+       this.port = 0;
+       this.removeConsentObserver();
++      this.endRoute?.();
++      this.endRoute = undefined;
+     }
+     return this.ending;
+   }
+ 
+   private current(): boolean {
+-    return this.ending === undefined && this.active() && this.ending === undefined;
+-  }
+-
+-  private async sameLan(): Promise<boolean> {
+-    const actual: CastLanNetwork | undefined = await selectLan(this.peer, (): boolean => this.current());
+-    if (actual === undefined || !this.expected.same(actual) || !this.current()) {
++    if (this.ending !== undefined) {
++      return false;
++    }
++    if (!this.active()) {
+       void this.close();
+       return false;
+     }
+-    return true;
++    return this.ending === undefined;
++  }
++
++  private async sameRoute(): Promise<boolean> {
++    try {
++      const actual: CastLanNetwork | undefined = await selectLan(this.peer, (): boolean => this.current());
++      if (actual !== undefined && this.expected.same(actual) && this.current() && await this.verifyRoute() &&
++        this.current()) {
++        return true;
++      }
++    } catch (_error) {
++      // A disappeared route cannot serve another request.
++    }
++    void this.close();
++    return false;
+   }
+ 
+   private matchesLocal(local: socket.NetAddress, port: number): boolean {
+--- a/entry/src/main/ets/features/player/CastMediaHttpSession.ets
++++ b/entry/src/main/ets/features/player/CastMediaHttpSession.ets
+@@ -3,6 +3,7 @@
+ import { parseHttpLength } from '../network/WebDavHttp';
+ import { CAST_MEDIA_MAX_RANGE_BYTES, isCastMediaAssetId } from './CastMediaAuthority';
+ import type { LocalCastMediaLease } from './CastMediaAuthority';
++import { CastTokenRate } from './CastTrafficBudget';
+ 
+ const TOKEN_BYTES: number = 16;
+ const TOKEN_LENGTH: number = 22;
+@@ -141,6 +142,8 @@
+   private readonly size: number;
+   private readonly current: () => boolean;
+   private token: string;
++  private readonly tokenRate: CastTokenRate = new CastTokenRate();
++  private claimedTransport: boolean = false;
+   private activeBodies: number = 0;
+   private retirement: Promise<boolean> | undefined;
+   private reading: Promise<void> = Promise.resolve();
+@@ -207,8 +210,20 @@
+ 
+   /** The app passes this to the selected receiver only after the listener is ready. */
+   requestTarget(owner: Object, epoch: number, receiver: Object): string | undefined {
+-    return this.owns(owner, epoch, receiver) && this.isActive() ?
++    return this.isBound(owner, epoch, receiver) ?
+       '/s/' + this.token + '/' + this.assetId + '/' + this.name : undefined;
++  }
++
++  isBound(owner: Object, epoch: number, receiver: Object): boolean {
++    return this.owns(owner, epoch, receiver) && this.isActive();
++  }
++
++  claimTransport(owner: Object, epoch: number, receiver: Object): boolean {
++    if (this.claimedTransport || !this.isBound(owner, epoch, receiver)) {
++      return false;
++    }
++    this.claimedTransport = true;
++    return true;
+   }
+ 
+   retire(owner: Object, epoch: number, receiver: Object): Promise<boolean> {
+@@ -238,7 +253,7 @@
+     return this.retirement === undefined;
+   }
+ 
+-  handle(request: CastHttpRequest): CastHttpResponse {
++  handle(request: CastHttpRequest, reserveResponse?: () => boolean): CastHttpResponse {
+     const headers: Map<string, string> = baseHeaders();
+     const error = (status: number): CastHttpResponse => new CastHttpResponse(status, headers, (): boolean => true);
+     const target: string = request.target;
+@@ -250,6 +265,9 @@
+       target.substring(3, tokenEnd >= 0 ? tokenEnd : target.length) : '';
+     if (!this.isActive() || !equalToken(this.token, offered)) {
+       return error(401);
++    }
++    if (!this.tokenRate.take()) {
++      return error(429);
+     }
+     const route: string[] = tokenEnd >= 0 ? target.substring(tokenEnd + 1).split('/') : [];
+     if (route.length !== 2 || !isCastMediaAssetId(route[0]) ||
+@@ -289,7 +307,7 @@
+         range = parsed;
+       }
+     }
+-    if (!head && this.activeBodies >= MAX_BODIES) {
++    if ((!head && this.activeBodies >= MAX_BODIES) || (reserveResponse !== undefined && !reserveResponse())) {
+       return error(429);
+     }
+     const start: number = range?.start ?? 0;
+--- /dev/null
++++ b/entry/src/main/ets/features/player/CastTrafficBudget.ets
+@@ -0,0 +1,106 @@
++import { systemDateTime } from '@kit.BasicServicesKit';
++
++const MAX_SOCKETS: number = 16;
++const MAX_ACTIVE: number = 4;
++const IP_RATE: number = 40;
++const MAX_RECENT_PEERS: number = 128;
++const TOKEN_BURST: number = 40;
++const TOKEN_RATE: number = 20;
++
++function uptime(): number {
++  try {
++    const now: number = systemDateTime.getUptime(systemDateTime.TimeType.STARTUP, false);
++    return Number.isSafeInteger(now) && now >= 0 ? now : -1;
++  } catch (_error) {
++    return -1;
++  }
++}
++
++export class CastTokenRate {
++  private sampledAt: number = -1;
++  private remaining: number = TOKEN_BURST * 1000;
++
++  take(): boolean {
++    const now: number = uptime();
++    if (now < 0 || now < this.sampledAt) {
++      return false;
++    }
++    if (this.sampledAt >= 0) {
++      this.remaining = Math.min(TOKEN_BURST * 1000,
++        this.remaining + Math.min(now - this.sampledAt, 2000) * TOKEN_RATE);
++    }
++    this.sampledAt = now;
++    if (this.remaining < 1000) {
++      return false;
++    }
++    this.remaining -= 1000;
++    return true;
++  }
++}
++
++export class CastTrafficBudget {
++  private readonly sockets: Set<Object> = new Set<Object>();
++  private readonly responses: Set<Object> = new Set<Object>();
++  private readonly recent: Map<number, number[]> = new Map<number, number[]>();
++  private sampledAt: number = -1;
++
++  reserveSocket(ticket: Object): boolean {
++    if (this.sockets.has(ticket) || this.sockets.size >= MAX_SOCKETS) {
++      return false;
++    }
++    this.sockets.add(ticket);
++    return true;
++  }
++
++  ownsSocket(ticket: Object): boolean {
++    return this.sockets.has(ticket);
++  }
++
++  reserveResponse(ticket: Object): boolean {
++    if (!this.sockets.has(ticket) || this.responses.has(ticket) || this.responses.size >= MAX_ACTIVE) {
++      return false;
++    }
++    this.responses.add(ticket);
++    return true;
++  }
++
++  acknowledgeClosed(ticket: Object): void {
++    this.responses.delete(ticket);
++    this.sockets.delete(ticket);
++  }
++
++  takePeerRequest(peer: number): boolean {
++    const now: number = uptime();
++    if (now < 0 || now < this.sampledAt || !Number.isSafeInteger(peer) || peer < 0 || peer >= 2 ** 32) {
++      return false;
++    }
++    this.sampledAt = now;
++    for (const key of this.recent.keys()) {
++      const timestamps: number[] | undefined = this.recent.get(key);
++      if (timestamps === undefined) {
++        continue;
++      }
++      while (timestamps.length > 0 && now - timestamps[0] >= 1000) {
++        timestamps.shift();
++      }
++      if (timestamps.length === 0) {
++        this.recent.delete(key);
++      }
++    }
++    let times: number[] | undefined = this.recent.get(peer);
++    if (times === undefined) {
++      if (this.recent.size >= MAX_RECENT_PEERS) {
++        return false;
++      }
++      times = [];
++      this.recent.set(peer, times);
++    }
++    if (times.length >= IP_RATE) {
++      return false;
++    }
++    times.push(now);
++    return true;
++  }
++}
++
++export const CAST_TRAFFIC_BUDGET: CastTrafficBudget = new CastTrafficBudget();

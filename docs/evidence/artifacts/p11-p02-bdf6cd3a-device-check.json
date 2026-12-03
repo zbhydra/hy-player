@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-23",
+  "environment": "API 26 x86_64 phone emulator",
+  "signed_hap_sha256": "bdf6cd3a11f418e281862e8f3022ea9467211abe7e07a812673f0a2f4ed3ab8a",
+  "fixtures": {
+    "A": {
+      "duration_ms": 12000,
+      "sha256": "e0c4f0916e69455b70ccbf4d50465d201ee20ab38f8903a5047f6aebd55e381d"
+    },
+    "B": {
+      "duration_ms": 15000,
+      "sha256": "4161972b44665d917d75c8098028ea294cda1c562426530a667de7f69ddf7368"
+    }
+  },
+  "p11_ask_expiry": {
+    "first_visible_countdown_seconds": 5,
+    "user_cancelled": false,
+    "first_eos_to_next_fd_ms": 5131,
+    "fd_durations_ms": [
+      12000,
+      15000
+    ],
+    "next_first_frame": true,
+    "tail_end_card": true,
+    "tail_next_disabled": true,
+    "tail_no_third_fd_observed_seconds": 5.97
+  },
+  "p11_repeat_playlist": {
+    "fd_durations_ms": [
+      15000,
+      12000
+    ],
+    "tail_natural_eos": true,
+    "wrapped_source_first_frame": true,
+    "manually_paused_after_first_frame": true
+  },
+  "p02_normal_thumb": {
+    "slider_visible": true,
+    "drag_start_px": [
+      488,
+      1782
+    ],
+    "drag_end_px": [
+      1015,
+      1782
+    ],
+    "slider_cropped_region_px": [
+      438,
+      1716,
+      1218,
+      1848
+    ],
+    "reason": "slider",
+    "action_count": 1,
+    "sdk_seek_count": 1,
+    "sdk_callback_count": 1,
+    "requested_seek_ms": 9067,
+    "actual_seek_ms": 9067,
+    "state": "paused"
+  },
+  "cleanup": {
+    "local_only": true,
+    "follow_system": true,
+    "keep_queue": false,
+    "global_completion_unchanged": true,
+    "global_completion": "STOP",
+    "owned_test_data_removed": true,
+    "test_emulator_stopped": true,
+    "hdc_targets_and_forwarding_empty": true
+  }
+}

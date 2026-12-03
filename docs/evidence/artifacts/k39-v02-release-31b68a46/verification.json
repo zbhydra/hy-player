@@ -1,0 +1,25 @@
+{
+  "baselineHapSha256": "9068aabf3b383c8c713c9379594f4c44aeb99511d76ba7e9834f4ff472ff98e8",
+  "currentUnsignedReleaseSha256": "31b68a4638dad6d963ce965b5ccf2626d0920438a717c59fdc7e220ab2a192c5",
+  "nativeEvidenceSha256": "810080916363a2700845cc914978b7b1442a8f1df7b1ce358925982e790fcbd6",
+  "zipMembers": 22,
+  "changedMembers": [
+    "ets/modules.abc"
+  ],
+  "identicalNativeMembers": {
+    "libs/x86_64/libavformat.so.63": "8e91ebfd0cb172466c8b2917afffce78266852834a2b6866a2fbd7599e20203b",
+    "libs/x86_64/libavcodec.so.63": "47d51b6d540d664954da5de3e63dea5d47a0a2c580260646571d6bf1aa26ee61",
+    "libs/arm64-v8a/libcapability.so": "ead800f6ae9bedebed1c5a5d134fb2f9a76b76e657fa2c8b950e358cb1e2b4b1",
+    "libs/x86_64/libavutil.so.61": "0172b5e23e54625f803af9ae151a0769f18be0dcd193d667157920155bb97001",
+    "libs/x86_64/libswresample.so.7": "1e970938a61b34dacb83864c1adb24f1b39267238cb5f6ff0923c1cd0d166902",
+    "libs/arm64-v8a/libsubtitlepgs.so": "0fcc2a5c0546f68888c6b74708e2254be99bbbc979d5dd31864e69e92d314adb",
+    "libs/arm64-v8a/libavutil.so.61": "3321f76b7e97ddd60ea61a8139d8a4226794d766692b866525eec02540401208",
+    "libs/arm64-v8a/libswresample.so.7": "6e82b13f93c4c54c32d39e483cb1afc8bbe2fad30ebe63558447d2f4d38e3356",
+    "libs/arm64-v8a/libavformat.so.63": "d901737c3c3175729ca239b8fec33594313856cc82a34291116727dc9a6588a1",
+    "libs/x86_64/libcapability.so": "50f13a3057cd863badaed65851e827d751075337fdc9487527ae6a89d4a79587",
+    "libs/x86_64/libsubtitlepgs.so": "8504400a279c364233697bf97e718218672e013ee6440d7234a0ebe589a96824",
+    "libs/arm64-v8a/libavcodec.so.63": "a815889f964b6b9fe44a039cd08bd00b4015b7a949000bbe578f3c5370e45820"
+  },
+  "deviceRuntimeTested": false,
+  "officialReleaseSigned": false
+}

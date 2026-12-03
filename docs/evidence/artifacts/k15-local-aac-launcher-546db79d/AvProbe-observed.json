@@ -1,0 +1,9 @@
+{
+  "pid": 3037,
+  "lines": [
+    "11-26 18:36:20.567  3037  3037 I A00000/AvProbe: stateChange initialized reason=USER",
+    "11-26 18:36:20.993  3037  3037 I A00000/AvProbe: stateChange prepared reason=USER",
+    "11-26 18:36:21.039  3037  3037 I A00000/AvProbe: startRenderFrame (first frame handed to display module)",
+    "11-26 18:36:21.130  3037  3037 I A00000/AvProbe: stateChange playing reason=USER"
+  ]
+}

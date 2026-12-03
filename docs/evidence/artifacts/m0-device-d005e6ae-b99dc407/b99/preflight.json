@@ -1,0 +1,11 @@
+{
+  "signedSha256": "b99dc40716b6e687b1d697ab8db72624544028072d567d68fc4fddc0fd9aa6b3",
+  "artifactCount": 23,
+  "artifactManifestSha256": "8d0fd80719ede695feee6c4e95e0a9ff1e937af10769d098f3e25735a078d9b1",
+  "sourceCount": 188,
+  "sourceManifestSha256": "3e1465fda099f99838fa4ed97f1b0661b5485ba846f6d21383acf103c1c6cacf",
+  "fixtureSha256": "647ead711d9384ef31cdcedd57faf6f1a2ef3eeb201e1683c83151feda942f28",
+  "fixtureBytes": 56176,
+  "mainSignedAssociation": "d005e6ae911af2adefddf45c1faaf58e539affa5e9ae23fc756d3d94a7732c53",
+  "alreadyRunningM0": 6664
+}

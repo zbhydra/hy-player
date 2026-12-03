@@ -1,0 +1,31 @@
+{
+  "audioScope": "target_process_tree",
+  "targetPid": 33536,
+  "status": "PROCESS_AUDIO_MEASURED",
+  "toolExitCode": 0,
+  "receivedFrames": 1849113,
+  "timedFrames": 1849113,
+  "timestampErrorFrames": 0,
+  "discontinuityPackets": 0,
+  "targetExited": false,
+  "validBaselineWindows": 56,
+  "windowMs": 100,
+  "baselineTone880Median": 0.75181045,
+  "baselineRmsMedian": 0.53161272,
+  "toneThreshold": 0.225543135,
+  "rmsThreshold": 0.10632254400000002,
+  "actions": {
+    "playing-mini": {
+      "windowsOverlapping": 24,
+      "covered": true,
+      "minFrames": 4410,
+      "allWindowsMeetOwnFixtureThresholds": true
+    },
+    "playing-expand": {
+      "windowsOverlapping": 22,
+      "covered": true,
+      "minFrames": 4410,
+      "allWindowsMeetOwnFixtureThresholds": true
+    }
+  }
+}

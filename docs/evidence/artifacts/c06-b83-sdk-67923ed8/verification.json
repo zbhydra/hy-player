@@ -1,0 +1,11 @@
+{
+  "sdkSeal": "4561efff41533eecfb17ef56e6a93bac2a75e2d97d5d6af009f27219e9c312b7",
+  "debugUnsignedSha256": "147bea48cac7b023ddeb11bb7f90c3e5034a22034bc131cf206f7a0170e4c769",
+  "releaseUnsignedSha256": "67923ed8671a110aa76b6417db832fc041c515afec053ccb1d62e2c8f509a725",
+  "releaseChangedMembers": [
+    "ets/modules.abc"
+  ],
+  "linkedObservation": "Debug route reads actual SDK only after branch checks. Release callback and function exist with disabled branch.",
+  "castAdapterIncluded": false,
+  "deviceEvidence": false
+}

@@ -1,0 +1,50 @@
+{
+  "checkedAtUtc": "2026-11-23T12:35:51+00:00",
+  "nvdDirectId": {
+    "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-107696",
+    "httpStatus": 200,
+    "curlExit": 0,
+    "responseSha256": "bcc587087f82006f42135ae0540ee69870182d816536d542b02862efe19ce00f",
+    "returnedCount": 1,
+    "records": [
+      {
+        "id": "CVE-2026-107696",
+        "vulnStatus": "Analyzed",
+        "published": "2026-10-08T18:17:26.133",
+        "lastModified": "2026-10-14T23:54:22.317",
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {
+                    "vulnerable": true,
+                    "criteria": "cpe:2.3:a:ffmpeg:ffmpeg:*:*:*:*:*:*:*:*",
+                    "versionEndIncluding": "9.0.2",
+                    "matchCriteriaId": "3022821F-41A7-4B62-809E-BD475556C7DC"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "osvGenericPurlQuery": {
+    "url": "https://api.osv.dev/v1/query",
+    "httpStatus": 200,
+    "curlExit": 0,
+    "request": {
+      "package": {
+        "purl": "pkg:generic/ffmpeg@9.0.2"
+      }
+    },
+    "responseSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "returnedCount": 0,
+    "hasPageToken": false,
+    "G-E3IdIncluded": false
+  }
+}

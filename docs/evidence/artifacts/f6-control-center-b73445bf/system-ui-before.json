@@ -1,0 +1,55 @@
+{
+  "hostAt": "2026-11-25T16:44:46.855+08:00",
+  "pid": 3628,
+  "surface": "control-center",
+  "layoutRoots": [
+    {
+      "type": "",
+      "bounds": "[0,0][1320,2232]",
+      "id": "",
+      "hostWindowId": "",
+      "accessibilityId": "",
+      "visible": null,
+      "enabled": "",
+      "bundle": null
+    },
+    {
+      "type": "WindowScene",
+      "bounds": "[0,208][1320,2232]",
+      "id": "session19",
+      "hostWindowId": "19",
+      "accessibilityId": "530",
+      "visible": "true",
+      "enabled": "true",
+      "bundle": "com.ohos.sceneboard"
+    },
+    {
+      "type": "WindowScene",
+      "bounds": "[0,0][1320,208]",
+      "id": "session27",
+      "hostWindowId": "27",
+      "accessibilityId": "782",
+      "visible": "true",
+      "enabled": "true",
+      "bundle": "com.ohos.sceneboard"
+    }
+  ],
+  "systemLabels": [],
+  "credentialsPrompt": false,
+  "recognizedOwnedTitleNodes": [
+    {
+      "type": "Text",
+      "bounds": "[204,588][588,637]",
+      "id": "MCC_Text_title",
+      "hostWindowId": "19",
+      "accessibilityId": "2462",
+      "visible": "true",
+      "enabled": "true",
+      "title": "示例视频（非 Picker）"
+    }
+  ],
+  "candidatePlayControls": [],
+  "onePlayControlOnOwnedCard": false,
+  "cardBounds": null,
+  "visibleWidgetCount": 258
+}

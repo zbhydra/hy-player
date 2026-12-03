@@ -1,0 +1,2 @@
+8117b3de29d4d363e3faf297e4d6a9f73b0fb45e69d85d4759d9b8fdfae07b9b *device-check.json
+e399f378ee19e727ef075457702d19df990d72d33a60a67bcaf692edea7e1f5f *play-surface.png

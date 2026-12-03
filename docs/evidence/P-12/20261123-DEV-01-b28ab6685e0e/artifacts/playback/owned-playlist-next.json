@@ -1,0 +1,32 @@
+{
+  "at": "2026-11-23T17:37:00.289+08:00",
+  "list": "HyPlayer-P12v3-20261123",
+  "scope": "playlist",
+  "order": [
+    "M0Fixture-9f73f4c8-S13-Clock.mp4",
+    "M0Fixture-9f73f4c8-S12-Control.mp4"
+  ],
+  "visibleRows": [
+    {
+      "text": "M0Fixture-9f73f4c8-S13-Clock",
+      "type": "Text",
+      "id": "",
+      "bounds": "[456,1356][966,1412]",
+      "enabled": "true"
+    },
+    {
+      "text": "M0Fixture-9f73f4c8-S12-Control",
+      "type": "Text",
+      "id": "",
+      "bounds": "[456,1620][966,1676]",
+      "enabled": "true"
+    }
+  ],
+  "selected": {
+    "text": "顺序播放",
+    "type": "Select",
+    "id": "",
+    "bounds": "[926,979][1272,1111]",
+    "enabled": "true"
+  }
+}

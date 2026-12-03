@@ -1,0 +1,14 @@
+11-23 14:03:07.643  3276  3276 I A00000/PlayerPage: GESTURE single-tap osdInteractive=false opacity=0.00
+11-23 14:03:07.643  3276  3276 I A00000/PlayerPage: OSD show by single-tap
+11-23 14:03:09.864  3276  3276 I A00000/PlayerPage: SUB PERF lookups=50 lookup avg=0.04ms max=1ms refresh avg=0.06ms max=1ms
+11-23 14:03:14.039  3276  3276 I A00000/PlayerPage: GESTURE single-tap osdInteractive=false opacity=0.00
+11-23 14:03:14.039  3276  3276 I A00000/PlayerPage: OSD show by single-tap
+11-23 14:03:14.923  3276  3276 I A00000/PlayerPage: SUB PERF lookups=50 lookup avg=0.00ms max=0ms refresh avg=0.08ms max=1ms
+11-23 14:03:15.834  3276  3276 I A00000/PlayerPage: TOAST len=16
+11-23 14:03:15.835  3276  3276 I A00000/PlayerPage: ACTION lock=true
+11-23 14:03:15.872  3276  3276 E A00000/PlayerPage: request player focus failed code=
+11-23 14:03:20.019  3276  3276 I A00000/PlayerPage: SUB PERF lookups=50 lookup avg=0.06ms max=1ms refresh avg=0.16ms max=1ms
+11-23 14:03:25.081  3276  3276 I A00000/PlayerPage: SUB PERF lookups=50 lookup avg=0.06ms max=1ms refresh avg=0.14ms max=1ms
+11-23 14:03:29.411  3276  3276 I A00000/PlayerPage: TOAST len=3
+11-23 14:03:29.411  3276  3276 I A00000/PlayerPage: ACTION lock=false
+11-23 14:03:30.142  3276  3276 I A00000/PlayerPage: SUB PERF lookups=49 lookup avg=0.00ms max=0ms refresh avg=0.14ms max=3ms

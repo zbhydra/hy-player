@@ -1,0 +1,30 @@
+{
+  "signedHapSha256": "eeaafaaac0c18c3e7075ac61afca7ee44958bd6ffb9986cc5a94e989982766f4",
+  "evidenceSeals": [
+    {
+      "sha256": "c2acb22a31c4b88b9e15df9040eab1f472e4933677410fc24bacdd1ffd59b543",
+      "members": 47
+    },
+    {
+      "sha256": "f285f1e2aad2d0ad3ded0a0302828cbbde05f8c35f3dc2c31c9a1912d211c50b",
+      "members": 19
+    },
+    {
+      "sha256": "43f9799584218b6a8a74ec51d0cb4968235c7f97aed5fbea4c26460ce7bc580d",
+      "members": 6
+    }
+  ],
+  "rawSha256": {
+    "lifecycle.json": "093511c27066cdfa2b29b404225ff81a63daab18186d30c5039c812b3f69357b",
+    "main-readonly-after.json": "36042576540bd7d7e6eb2093e6395cc645dddda81129aae2f388c70cadaa53b2",
+    "network-match.json": "1be194e08d5d3473cf49fc019c3e441037a33bf7673b9141606e8e787c87d231",
+    "probe-absence-after.json": "c44bdf60b4e9d661d080db82c06a789ccbf8eb0de832aaafed3796a1f6a427f6",
+    "stop-and-hdc.json": "dc254d41efb76c8e4e80f2c76d904569c63ccf522675e2c5484fcfdbefc16437"
+  },
+  "restoration": {
+    "connectedNetworkMatches": true,
+    "mainMetadataMatches": true,
+    "probeAbsent": true,
+    "namedEmulatorStopped": true
+  }
+}

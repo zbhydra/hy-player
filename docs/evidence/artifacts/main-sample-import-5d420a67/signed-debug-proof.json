@@ -1,0 +1,17 @@
+{
+  "signedSha256": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+  "unsignedSha256": "4c3df8760b90ce750779fd2bffd11cfd3767d50accfd6bd53c073621e8168a6d",
+  "d005SignedSha256": "d005e6ae911af2adefddf45c1faaf58e539affa5e9ae23fc756d3d94a7732c53",
+  "e13SignedSha256": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b",
+  "bytes": 24765386,
+  "bundleName": "com.hy.player",
+  "versionCode": 1000000,
+  "sameOfficialCertificateSha256": "c8786c2f7995832244532be868b61abf3911dc3072e928e82530f6b4f713ce4d",
+  "sameEmbeddedProfileSha256": "3eea99d1b2a1836db3558c1b04730d027aa73eb954f437b4f58033a7a128a25f",
+  "sameEmbeddedProfile": true,
+  "singlePreviouslyAuthorizedM0": true,
+  "verifyAppPassed": true,
+  "verifyProfilePassed": true,
+  "originalEntriesAllIdentical": 36,
+  "sdkAddedEntry": ".pages.info"
+}

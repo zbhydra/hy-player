@@ -1,0 +1,73 @@
+{
+  "bundle": "com.dynoai.hyplayer.hlsruntimesdkprobe",
+  "ability": "ProbeAbility",
+  "permissions": [],
+  "nativeLibraries": [],
+  "compileSdk": "26.0.0.105",
+  "minApi": 20,
+  "targetApi": 26,
+  "runtimeMinApi": 23,
+  "fixture": {
+    "segments": 8,
+    "durationSeconds": 8,
+    "videoFrames": 192,
+    "videoSize": [
+      320,
+      180
+    ],
+    "sha256": {
+      "master.m3u8": "4392d27d5752e6ccd17a280f1928b10a3c090b71310a05cf4e2eb97c3cef64cc",
+      "rendition.m3u8": "5968061e50653efde01acca97b63c5be283e2c3fd1dc9ce2d03180a56d4f4c7c",
+      "segment-00.ts": "a425427f5fadd33347676e023d1d877c7a3121f67717a704a395b3582c358f37",
+      "segment-01.ts": "00fc94a2a318b729c15e70adcb3939766fe2de03df90be848249e3b198ffa5b5",
+      "segment-02.ts": "c0a056843f5edfbf7ae3fa335d92d4aef446ec464b77b028a669ada32343c356",
+      "segment-03.ts": "30e60c610c38d21f17da8d0a64e9ac045c01352841e7d73f6dcdb838654735f5",
+      "segment-04.ts": "93030a919a877a562e757009256b65a8ecca24427a0f2305095046b00da898f7",
+      "segment-05.ts": "44f04931429b4d3eeaa8ebf291c8c5c5da3f89c2f9beb1f2e40bf72475b2b919",
+      "segment-06.ts": "ef04ff535ae040c2a8c5f20f63ba349023d36a6b3cb8d19fce0b79113e9091ff",
+      "segment-07.ts": "27926e80df1aec5b84449709a3f0fccc635c929d8b2c2547b6066adef8f8a83c"
+    }
+  },
+  "transport": "fixed bundled complete responses with the application's consent and cancellation wrapper",
+  "loader": "SDK with observed callback forwarding",
+  "bytecodeSha256": "b041357041f6f3d6acdce2f2848a78419dd3f3971cf97d15b095d163e1740198",
+  "sha256": "1ba81054b0cb0dbf25cedef61ee967c5879063c75af21b9660099dd45fd1785a",
+  "bytes": 1436095,
+  "sourceManifestSha256": "2e32d08fe7903f18f01f9081c85ab87f0d952d83cdbbcd7b6ff0398ca9fbf8e4",
+  "zipMemberNames": [
+    ".pages.info",
+    "ets/modules.abc",
+    "ets/sourceMaps.map",
+    "module.json",
+    "pack.info",
+    "pkgContextInfo.json",
+    "resources.index",
+    "resources/base/media/app_icon.png",
+    "resources/base/profile/main_pages.json",
+    "resources/rawfile/hls/master.m3u8",
+    "resources/rawfile/hls/rendition.m3u8",
+    "resources/rawfile/hls/segment-00.ts",
+    "resources/rawfile/hls/segment-01.ts",
+    "resources/rawfile/hls/segment-02.ts",
+    "resources/rawfile/hls/segment-03.ts",
+    "resources/rawfile/hls/segment-04.ts",
+    "resources/rawfile/hls/segment-05.ts",
+    "resources/rawfile/hls/segment-06.ts",
+    "resources/rawfile/hls/segment-07.ts"
+  ],
+  "profile": {
+    "type": "debug",
+    "onePreviouslyAuthorizedM0": true,
+    "extraAclOrGrants": false,
+    "embeddedSha256": "bf535a13791f5da407f094e2565e9b87281d105a52d45cb42fd2bf2e726146fe"
+  },
+  "unsignedSha256": "ae296eabdacce4406c5c0130781d3fd0eff6b632b4592c21873e0c5dd6133110",
+  "officialSdkVerify": true,
+  "fixtureProofSha256": "be76cd6006743e9feb04e6cb58153a33d7c6b5e1f24689e7fe76c76af6eedb22",
+  "reviewedWiringSourceSeal": "f962979cbd8287acc6d29d2f94cc99adbf776bb89f7d77f8b1340e9bf9b870fe",
+  "probeOnlyWiringChange": {
+    "path": "entry/src/main/ets/engine/CheckedHlsSession.ets",
+    "priorSha256": "8f8b79450a38288d7475a54a903ce910070bb2b6e86ccad6d1dc97a064f14a1f",
+    "instrumentedSha256": "89705e23ac3de96f78e76c9e1b9d763055433873aaa0b192c358e35ab1a8a0ef"
+  }
+}

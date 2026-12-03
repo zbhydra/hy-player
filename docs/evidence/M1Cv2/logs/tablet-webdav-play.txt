@@ -1,0 +1,3 @@
+11-12 18:37:21.244 26107 26107 I A00000/PlayerPage: PAGE open title=sample_video_75s.mp4 source=http://127.0.0.1:52106/m/sample_video_75s.mp4
+11-12 18:37:21.294 26107 26107 I A00000/PlayerController: open item id=route-url start=0ms source=http://127.0.0.1:52106/m/sample_video_75s.mp4
+11-12 18:37:22.486 26107 26107 I A00000/AvProbe: prepared duration=75000ms video=320x180

@@ -1,0 +1,109 @@
+{
+  "pid": 8113,
+  "signedHapSha256": "b40c0feacf820622d8b681605cb74bb6f2bcaa1a8f7d755f181eba13c730398b",
+  "natural": {
+    "plan": {
+      "time": "11-24 17:29:38.810",
+      "raw": "11-24 17:29:38.810  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=7 event=planReady mpdBytes=1079 root=https://127.0.0.1:1/gt1-dash-vod/145055c4a4b843bc9942ea4173c0a439/manifest.mpd",
+      "run": "1",
+      "hold": "false",
+      "atMs": "7",
+      "event": "planReady",
+      "mpdBytes": "1079",
+      "root": "https://127.0.0.1:1/gt1-dash-vod/145055c4a4b843bc9942ea4173c0a439/manifest.mpd"
+    },
+    "firstFrame": {
+      "time": "11-24 17:29:39.362",
+      "raw": "11-24 17:29:39.362  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=559 event=firstFrame video=320x180",
+      "run": "1",
+      "hold": "false",
+      "atMs": "559",
+      "event": "firstFrame",
+      "video": "320x180"
+    },
+    "surface": {
+      "file": "surface.png",
+      "bounds": [
+        54,
+        171,
+        1266,
+        853
+      ],
+      "brightSaturatedPixelsAt64x36": 2168,
+      "sha256": "95f887dd81686760fc3f853d51bd322633f1a6602e7d9efff0b98d1177af7d7d"
+    },
+    "completed": {
+      "time": "11-24 17:29:43.281",
+      "raw": "11-24 17:29:43.281  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=4479 event=nativeState state=completed retired=false",
+      "run": "1",
+      "hold": "false",
+      "atMs": "4479",
+      "event": "nativeState",
+      "state": "completed",
+      "retired": "false"
+    },
+    "released": {
+      "time": "11-24 17:29:43.381",
+      "raw": "11-24 17:29:43.381  8113  8113 I A00000/Gt1DashStatic: run=1 hold=false atMs=4579 event=nativeRelease state=released",
+      "run": "1",
+      "hold": "false",
+      "atMs": "4579",
+      "event": "nativeRelease",
+      "state": "released"
+    },
+    "terminalUi": [
+      "Completed"
+    ]
+  },
+  "held": {
+    "plan": {
+      "time": "11-24 17:29:44.653",
+      "raw": "11-24 17:29:44.653  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=2 event=planReady mpdBytes=1079 root=https://127.0.0.1:1/gt1-dash-vod/9c3596cd7cf8449099734c1015b386fd/manifest.mpd",
+      "run": "2",
+      "hold": "true",
+      "atMs": "2",
+      "event": "planReady",
+      "mpdBytes": "1079",
+      "root": "https://127.0.0.1:1/gt1-dash-vod/9c3596cd7cf8449099734c1015b386fd/manifest.mpd"
+    },
+    "pending": {
+      "time": "11-24 17:29:44.767",
+      "raw": "11-24 17:29:44.767  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=115 event=fixtureRead file=segment-0-01.m4s delayMs=8000",
+      "run": "2",
+      "hold": "true",
+      "atMs": "115",
+      "event": "fixtureRead",
+      "file": "segment-0-01.m4s",
+      "delayMs": "8000"
+    },
+    "visiblePending": true,
+    "cancel": {
+      "time": "11-24 17:29:46.023",
+      "raw": "11-24 17:29:46.023  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1372 event=fixtureCancel file=segment-0-01.m4s wasPending=true",
+      "run": "2",
+      "hold": "true",
+      "atMs": "1372",
+      "event": "fixtureCancel",
+      "file": "segment-0-01.m4s",
+      "wasPending": "true"
+    },
+    "released": {
+      "time": "11-24 17:29:46.035",
+      "raw": "11-24 17:29:46.035  8113  8113 I A00000/Gt1DashStatic: run=2 hold=true atMs=1384 event=nativeRelease state=released",
+      "run": "2",
+      "hold": "true",
+      "atMs": "1384",
+      "event": "nativeRelease",
+      "state": "released"
+    },
+    "observedBeyondHold": true,
+    "terminalUi": [
+      "Stopped"
+    ]
+  },
+  "rows": {
+    "live": 106,
+    "ring": 106,
+    "merged": 106
+  }
+}

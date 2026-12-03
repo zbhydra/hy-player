@@ -1,0 +1,14 @@
+11-25 11:09:39.777  3980  3980 I A00000/AvProbe: open source kind=fd
+11-25 11:09:39.786  3980  3980 I A00000/AvProbe: stateChange initialized reason=USER
+11-25 11:09:39.942  3980  3980 I A00000/AvProbe: stateChange prepared reason=USER
+11-25 11:09:39.943  3980  3980 I A00000/AvProbe: prepared duration=6000ms video=352x198
+11-25 11:09:39.976  3980  3980 I A00000/AvProbe: startRenderFrame (first frame handed to display module)
+11-25 11:09:40.003  3980  3980 I A00000/AvProbe: stateChange playing reason=USER
+11-25 11:09:40.003  3980  3980 I A00000/AvProbe: PLAYER state ready -> playing
+11-25 11:09:45.706  3980  3980 I A00000/AvProbe: stateChange completed reason=USER
+11-25 11:09:45.707  3980  3980 I A00000/AvProbe: completed position=6013ms
+11-25 11:09:45.707  3980  3980 I A00000/AvProbe: PLAYER state playing -> ended
+11-25 11:09:49.365  3980  3980 I A00000/AvProbe: release() requested; queued behind in-flight operations
+11-25 11:09:49.366  3980  3980 I A00000/AvProbe: release() call
+11-25 11:09:49.476  3980  3980 I A00000/AvProbe: release() resolved attempt=0
+11-25 11:09:49.476  3980  3980 I A00000/AvProbe: PLAYER state releasing -> released release

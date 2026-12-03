@@ -1,0 +1,9 @@
+Removed app/.hvigor
+Removed app/entry/.cxx
+Removed app/entry/build
+Removed app/entry/oh_modules
+Removed app/oh_modules
+Removed hvigor-user
+Removed elf/libs/arm64-v8a/libk15surface.so
+Removed elf/libs/x86_64/libk15surface.so
+All 35 sources and both archived HAPs verified.

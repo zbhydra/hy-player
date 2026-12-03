@@ -1,0 +1,107 @@
+{
+  "pid": 3549,
+  "sameWindowAndXComponent": true,
+  "oneOpenPrepareAndFirstFrame": true,
+  "pauseUiMs": 9719,
+  "direction": {
+    "first-mini": {
+      "callbackMs": 293,
+      "finishedMs": 293,
+      "nativeIntermediateSizesPx": [
+        [
+          374,
+          338
+        ],
+        [
+          471,
+          581
+        ],
+        [
+          729,
+          1154
+        ],
+        [
+          1185,
+          2006
+        ]
+      ],
+      "initialPx": [
+        1320,
+        2232
+      ],
+      "terminalPx": [
+        346,
+        264
+      ]
+    },
+    "paused-expand": {
+      "callbackMs": 347,
+      "finishedMs": 347,
+      "nativeIntermediateSizesPx": [
+        [
+          415,
+          424
+        ],
+        [
+          744,
+          1091
+        ],
+        [
+          1051,
+          1618
+        ],
+        [
+          1227,
+          1893
+        ],
+        [
+          1301,
+          2003
+        ]
+      ],
+      "initialPx": [
+        346,
+        264
+      ],
+      "terminalPx": [
+        1320,
+        2232
+      ]
+    },
+    "last-mini": {
+      "callbackMs": 300,
+      "finishedMs": 300,
+      "nativeIntermediateSizesPx": [
+        [
+          374,
+          337
+        ],
+        [
+          471,
+          581
+        ],
+        [
+          729,
+          1154
+        ],
+        [
+          1185,
+          2007
+        ]
+      ],
+      "initialPx": [
+        1320,
+        2232
+      ],
+      "terminalPx": [
+        346,
+        264
+      ]
+    }
+  },
+  "intermediateComposedPicturesObserved": false,
+  "oldPackageUpdateTime": 1795634311412,
+  "ownedEndpointInactive": true,
+  "checkedAt": "2026-11-26T03:19:19.387+08:00",
+  "otherTargetsAndInstancesMatch": true
+}

@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-26",
+  "result": "PARTIAL_E",
+  "device": "M0_Phone_Land API 26 x86_64 emulator",
+  "signedHapSha256": "546db79d5fd5578e244886bdaa46e6956b432d3b0659f6a0e74c9cbbe37842e8",
+  "sdkSeal": "2102b5344917ff77165264486c6db86b5eb12bfa0172b8f1c9e024e8dbebed9c",
+  "deviceSeal": "4c844700b12dc29564bc882c0486000b3936b4f09063c50bd9326f10a547f184",
+  "sourceSdkFileCount": 18,
+  "sourceDeviceFileCount": 33,
+  "engineAFirstFrameBeforeHandoff": true,
+  "engineARetirementAcknowledgedBeforeNativeReady": true,
+  "nativePlayingAndPausedPositionsMs": [
+    700,
+    1100,
+    1100
+  ],
+  "resumeRecordedPlayingBeforeFailure": true,
+  "terminalResult": "Native InvalidData code 10 displayed. The launcher did not capture a sustained resumed-playing snapshot.",
+  "remaining": [
+    "natural EOF after pause and resume",
+    "production route",
+    "physical-device D"
+  ],
+  "cleanup": "Debug clone uninstalled, owned layout cleared, named emulator stopped and unrelated transports preserved.",
+  "runV3": {
+    "result": "PASS_E_FOR_DIAGNOSTIC_HANDOFF_PAUSE_RESUME_STOP",
+    "deviceSeal": "14fc79b4bff934daf642ade56f7ddafe98cc10181464eef7024145ba1555755a",
+    "sourceDeviceFileCount": 33,
+    "deviceSummary": "v3/device-summary.json",
+    "sameSignedHap": true,
+    "sameProcessEngineAFirstFrameBeforeAndAfterNativeSession": true,
+    "engineARetiredBeforeCallerFdReleaseAndNativeReady": true,
+    "stablePausedPositionMs": 400,
+    "positionAfterResumeMs": 1200,
+    "nativeStopWhilePausedAcknowledged": true,
+    "didNotWaitForNaturalEnd": true,
+    "originalAppFingerprintEqual": true
+  }
+}

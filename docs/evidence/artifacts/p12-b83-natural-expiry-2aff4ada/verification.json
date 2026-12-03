@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-26",
+  "result": "PASS_E_FOR_NATURAL_OUTRO_ENTRY_AND_EXPIRY_AUDIO",
+  "device": "M0_Phone_Land API 26 x86_64 emulator",
+  "signedIdentityOnlyCloneSha256": "2aff4ada2fb6db34089f1bd3224c5b0463819e5152e2c105ff08f7868d046612",
+  "mainSourceSha256": "b83c4308d73177c0ad29ce3152c50aa5ec0772fedd286067c9da2b58fa22041c",
+  "deviceSeal": "3c6d36d0110bb56a2aca208b6082872d4fad54d2d09993e0e12cc6e3f3ad0e9d",
+  "sourceDeviceFileCount": 93,
+  "storedOutMs": [
+    18066,
+    33697
+  ],
+  "naturalEntrySeekEvents": 0,
+  "actualOutroSkipMs": 74837,
+  "nextAudioOpenedOnceAfterSeconds": 5.314,
+  "nextAudioPlayingClockMs": [
+    1018,
+    2008,
+    3124
+  ],
+  "cleanup": "Test clone absent, original application metadata and readable data fingerprints match, owned simulator stopped."
+}

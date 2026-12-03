@@ -1,0 +1,20 @@
+{
+  "at": "2026-11-24T23:01:52.384+08:00",
+  "visibleStates": {
+    "queued": 0,
+    "running": 0,
+    "paused": 0,
+    "completed": 3,
+    "failed": 2
+  },
+  "visibleActions": {
+    "pause": 0,
+    "resume": 0,
+    "retry": 2,
+    "cancel": 0,
+    "play": 3,
+    "remove": 5
+  },
+  "scrollableList": false,
+  "explicitEmpty": false
+}

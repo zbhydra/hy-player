@@ -1,0 +1,26 @@
+L-19 delete evidence v14 (HAP 5c4ca6cc, device 10020)
+2026-11-15
+
+Before deleting completed pause (id dlmwhq7zegfe07):
+- downloads.json tasks (6): big.mp4=completed, chapter_demo.mp4=completed, pause=completed, pause(dlmwhq7zegfe07)=completed, broken=failed(404), fast=failed(checksum)
+- library.json items (4): pause, pause, chapter_demo, big
+- media/offline files (4): 4 x 1,893,481 B
+
+Action: Downloads page -> pause (dlmwhq7zegfe07) -> 删除 -> confirmation dialog -> 删除.
+
+After:
+- downloads.json tasks (5): big.mp4=completed, chapter_demo.mp4=completed, pause=completed, broken=failed, fast=failed
+- library.json items (3): pause, chapter_demo, big
+- media/offline files (3): dlmwhpy613agzq.mp4, dlmwhpy6g2je37.mp4, dlmwhpzbrd92kx.mp4 (each 1,893,481 B)
+
+Raw ls -l after delete:
+-rw-rw---- 1 20020063 20020063 1893481 2026-11-15 18:57 dlmwhpy613agzq.mp4
+-rw-rw---- 1 20020063 20020063 1893481 2026-11-15 18:57 dlmwhpy6g2je37.mp4
+-rw-rw---- 1 20020063 20020063 1893481 2026-11-15 18:59 dlmwhpzbrd92kx.mp4
+
+Artifacts:
+- m2download-v14-delete2-before-downloads.json
+- m2download-v14-delete2-before-library.json
+- m2download-v14-delete2-after-downloads.json
+- m2download-v14-delete2-after-library.json
+- screenshots/M2/download/phone-download-deleted-v14.jpg

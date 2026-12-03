@@ -1,0 +1,104 @@
+{
+  "status": "two-controls-blocked-before-presentation",
+  "pid": 9549,
+  "api": 26,
+  "abi": "x86_64",
+  "signedHapSha256": "75da7b7cc805fc7863380d219b1a756702b88aff893f244e8a01c6335c0858a4",
+  "rawRows": 17,
+  "liveCaptureSha256": "88555cbab9814cb2fdba2c93e8562835152fe97c62718592611661d3d944e61e",
+  "combinedCaptureSha256": "854005d0a257b541f4b75e0d04abbf8ae23627f3e384d9ee39f34621442ce17c",
+  "cases": [
+    {
+      "run": 1,
+      "mode": "drain",
+      "workerTid": 11154,
+      "uiClick": {
+        "label": "Play to end",
+        "point": [
+          660,
+          1083
+        ],
+        "ack": "No Error",
+        "hostAt": "2026-11-24T15:32:50.372+08:00",
+        "hostDurationMs": 673
+      },
+      "uiTerminal": "Audio verification failed. See K15Continuity log.",
+      "decoderSubmissions": 8,
+      "firstAdtsPacket": "11-24 15:32:51.868  9549 11154 I A00000/K15Continuity: run=1 stage=first_packet fixture=adts track=0 rate=48000 channels=1 is_adts=1 asc_bytes=0 framing=adts adts_frames=1 pts_us=0 bytes=180 flags=10 reported_duration_us=24022083",
+      "failure": "11-24 15:32:52.272  9549 11154 E A00000/K15Continuity: run=1 stage=continuous_result error=invalid_argument native=3 errno=0 operation=OH_AudioCodec_QueryInputBuffer",
+      "terminal": "11-24 15:32:52.272  9549 11154 E A00000/K15Continuity: run=1 stage=evidence mode=drain outcome=0 finish=0 input_packets=8 packets_before_start=0 decoded_frames=0 delivered_frames=0 peak_queued_frames=0 last_media_frame=0 renderer_frame=-1 stamp_ns=0 clock_advances=0 valid_clock_reads=0 media_clock_unavailable_reads=0 silence_frames=0 interior_gap=0 input_eos=0 output_eos=0 sdk_terminal_metadata=0 stop_ns=0 retired=1 retirement_pending=0",
+      "rendererRelease": "11-24 15:32:52.271  9549 11154 I A00000/K15Continuity: run=1 stage=renderer_release attempt=1 code=0 at_ns=1067829193060",
+      "actualRendererStartOrStopObserved": false,
+      "actualPositivePresentationObserved": false
+    },
+    {
+      "run": 2,
+      "mode": "stop_wait",
+      "workerTid": 11154,
+      "uiClick": {
+        "label": "Start stop test",
+        "point": [
+          660,
+          1251
+        ],
+        "ack": "No Error",
+        "hostAt": "2026-11-24T15:32:53.625+08:00",
+        "hostDurationMs": 585
+      },
+      "uiTerminal": "Audio verification failed. See K15Continuity log.",
+      "decoderSubmissions": 8,
+      "firstAdtsPacket": "11-24 15:32:54.345  9549 11154 I A00000/K15Continuity: run=2 stage=first_packet fixture=adts track=0 rate=48000 channels=1 is_adts=1 asc_bytes=0 framing=adts adts_frames=1 pts_us=0 bytes=180 flags=10 reported_duration_us=24022083",
+      "failure": "11-24 15:32:54.577  9549 11154 E A00000/K15Continuity: run=2 stage=continuous_result error=invalid_argument native=3 errno=0 operation=OH_AudioCodec_QueryInputBuffer",
+      "terminal": "11-24 15:32:54.578  9549 11154 E A00000/K15Continuity: run=2 stage=evidence mode=stop_wait outcome=0 finish=0 input_packets=8 packets_before_start=0 decoded_frames=0 delivered_frames=0 peak_queued_frames=0 last_media_frame=0 renderer_frame=-1 stamp_ns=0 clock_advances=0 valid_clock_reads=0 media_clock_unavailable_reads=0 silence_frames=0 interior_gap=0 input_eos=0 output_eos=0 sdk_terminal_metadata=0 stop_ns=0 retired=1 retirement_pending=0",
+      "rendererRelease": "11-24 15:32:54.577  9549 11154 I A00000/K15Continuity: run=2 stage=renderer_release attempt=1 code=0 at_ns=1070134899438",
+      "actualRendererStartOrStopObserved": false,
+      "actualPositivePresentationObserved": false
+    }
+  ],
+  "stopButtonActualClick": false,
+  "stopBarrierObserved": false,
+  "mp4MetadataOnly": "11-24 15:32:52.309  9549 11154 I A00000/K15Continuity: run=1 stage=first_packet fixture=mp4 track=1 rate=48000 channels=1 is_adts=1 asc_bytes=5 framing=no_adts_sync adts_frames=0 pts_us=-21333 bytes=173 flags=26 reported_duration_us=24000000",
+  "hostFixtureOracle": {
+    "adtsAccessUnits": 1126,
+    "adtsDecodedPcmFrames": 1153024
+  },
+  "mainMetadataAndCleanup": {
+    "probeAbsent": true,
+    "layoutAbsent": true,
+    "temporarySurfaceAbsent": true,
+    "retainedMainSignedAssociation": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b",
+    "mainMetadataReadOnlyBeforeAfter": {
+      "bundleName": "com.hy.player",
+      "versionName": "1.0.0",
+      "versionCode": 1000000,
+      "debug": true
+    },
+    "mainMetadataReadOnlyMatches": true
+  },
+  "officialShutdown": {
+    "officialStop": {
+      "rc": 0,
+      "stdout": "Stop emulator M0_Phone_Land successfully",
+      "stderr": ""
+    },
+    "officialM0IsRunning": false,
+    "observedAfterStop": [
+      "true",
+      "true",
+      "true",
+      "false"
+    ],
+    "targets": {
+      "rc": 0,
+      "stdout": "[Empty]",
+      "stderr": ""
+    },
+    "forwardings": {
+      "rc": 0,
+      "stdout": "[Empty]",
+      "stderr": ""
+    },
+    "retainedMainSignedAssociation": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b",
+    "checkedAt": "2026-11-24T15:33:50.087+08:00"
+  }
+}

@@ -1,0 +1,12 @@
+ffmpeg=9.0.2 avformat=4129126 avcodec=4129126 license=LGPL version 2.1 or later
+opened demuxer=sup decoder=pgssub streams=1 timebase=1/90000
+event demuxer=sup index=0 packet_pts_us=1000000 subtitle_pts_us=1000000 start_ms=0 end_ms=4294967295 rectangles=1 x=48 y=360 width=24 height=8 transparent=114 partial=42 opaque=36 partial_argb=80639dd9 opaque_argb=fff8d687 pixels_fnv1a=7ebacb7e76a5fe89 status=ok
+event demuxer=sup index=1 packet_pts_us=2500000 subtitle_pts_us=2500000 start_ms=0 end_ms=4294967295 rectangles=0 status=ok
+event demuxer=sup index=2 packet_pts_us=3250000 subtitle_pts_us=3250000 start_ms=0 end_ms=4294967295 rectangles=1 x=96 y=380 width=24 height=8 transparent=114 partial=54 opaque=24 partial_argb=80639dd9 opaque_argb=fff8d687 pixels_fnv1a=8b5a559eca0b28f9 status=ok
+event demuxer=sup index=3 packet_pts_us=4750000 subtitle_pts_us=4750000 start_ms=0 end_ms=4294967295 rectangles=0 status=ok
+result demuxer=sup packets=14 events=4 status=0
+opened demuxer=vobsub decoder=dvdsub streams=1 timebase=1/1000
+event demuxer=vobsub index=0 packet_pts_us=1000000 subtitle_pts_us=1000000 start_ms=0 end_ms=1501 rectangles=1 x=48 y=360 width=24 height=8 transparent=114 partial=42 opaque=36 partial_argb=8839a7df opaque_argb=fffec453 pixels_fnv1a=3f6c1e14a823dfd1 status=ok
+event demuxer=vobsub index=1 packet_pts_us=3250000 subtitle_pts_us=3250000 start_ms=0 end_ms=1501 rectangles=1 x=96 y=380 width=24 height=8 transparent=114 partial=54 opaque=24 partial_argb=8839a7df opaque_argb=fffec453 pixels_fnv1a=b74d394a54531621 status=ok
+result demuxer=vobsub packets=2 events=2 status=0
+passed=2/2

@@ -1,0 +1,15 @@
+{
+  "baselineSignedHapSha256": "d005e6ae911af2adefddf45c1faaf58e539affa5e9ae23fc756d3d94a7732c53",
+  "baselineSourceManifestSha256": "048acdbc6f5f77f4722064ccf2d9e206cbbd45180d606c121a1f0e850b5c9846",
+  "sourceManifestSha256": "877fcbe00beb03429d42aa7365f1ae998a0d4970419366bce74deff78bbf0016",
+  "sourceCount": 2069,
+  "changedSource": [
+    "entry/src/main/ets/features/library/ImportService.ets"
+  ],
+  "baselineImportServiceSha256": "6814ccebc236248db22035c5202786556bda760c0a5e085ef650600bd31f54be",
+  "importServiceSha256": "e5c4558fc04991e8a0530812473ceda735caf5dc812565f1918718bf569e50f5",
+  "patchSha256": "ee8beb931697d88fb5d48727cf9e6cf675dfa7e15a266df147aa39e3b26e7840",
+  "rollbackCopy": "before/entry/src/main/ets/features/library/ImportService.ets",
+  "reversePatchCheckPassed": true,
+  "appliedAt": "2026-11-25T00:21:41.042695+08:00"
+}

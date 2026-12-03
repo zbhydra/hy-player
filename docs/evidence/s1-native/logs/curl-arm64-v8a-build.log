@@ -1,0 +1,971 @@
+[1/205] Generating CURLOPT_UNRESTRICTED_AUTH.3, CURLOPT_UPKEEP_INTERVAL_MS.3, CURLOPT_UPLOAD.3, CURLOPT_UPLOAD_BUFFERSIZE.3, CURLOPT_UPLOAD_FLAGS.3, CURLOPT_URL.3, CURLOPT_USE_SSL.3, CURLOPT_USERAGENT.3, CURLOPT_USERNAME.3, CURLOPT_USERPWD.3, CURLOPT_VERBOSE.3, CURLOPT_WILDCARDMATCH.3, CURLOPT_WRITEDATA.3, CURLOPT_WRITEFUNCTION.3, CURLOPT_WS_OPTIONS.3, CURLOPT_XFERINFODATA.3, CURLOPT_XFERINFOFUNCTION.3, CURLOPT_XOAUTH2_BEARER.3, CURLSHOPT_LOCKFUNC.3, CURLSHOPT_SHARE.3, CURLSHOPT_UNLOCKFUNC.3, CURLSHOPT_UNSHARE.3, CURLSHOPT_USERDATA.3
+[2/205] Building C object lib/CMakeFiles/libcurl_shared.dir/altsvc.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[3/205] Building C object lib/CMakeFiles/libcurl_shared.dir/amigaos.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[4/205] Building C object lib/CMakeFiles/libcurl_shared.dir/api.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[5/205] Building C object lib/CMakeFiles/libcurl_shared.dir/bufq.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[6/205] Building C object lib/CMakeFiles/libcurl_shared.dir/bufref.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[7/205] Generating CURLOPT_HTTPGET.3, CURLOPT_HTTPHEADER.3, CURLOPT_HTTPPOST.3, CURLOPT_HTTPPROXYTUNNEL.3, CURLOPT_HTTPSIG_ALGORITHM.3, CURLOPT_HTTPSIG_HEADERS.3, CURLOPT_HTTPSIG_KEY.3, CURLOPT_HTTPSIG_KEYID.3, CURLOPT_IGNORE_CONTENT_LENGTH.3, CURLOPT_INFILESIZE.3, CURLOPT_INFILESIZE_LARGE.3, CURLOPT_INTERFACE.3, CURLOPT_INTERLEAVEDATA.3, CURLOPT_INTERLEAVEFUNCTION.3, CURLOPT_IOCTLDATA.3, CURLOPT_IOCTLFUNCTION.3, CURLOPT_IPRESOLVE.3, CURLOPT_ISSUERCERT.3, CURLOPT_ISSUERCERT_BLOB.3, CURLOPT_KEEP_SENDING_ON_ERROR.3, CURLOPT_KEYPASSWD.3, CURLOPT_KRBLEVEL.3, CURLOPT_LOCALPORT.3, CURLOPT_LOCALPORTRANGE.3, CURLOPT_LOGIN_OPTIONS.3, CURLOPT_LOW_SPEED_LIMIT.3, CURLOPT_LOW_SPEED_TIME.3, CURLOPT_MAIL_AUTH.3, CURLOPT_MAIL_FROM.3, CURLOPT_MAIL_RCPT.3, CURLOPT_MAIL_RCPT_ALLOWFAILS.3, CURLOPT_MAX_RECV_SPEED_LARGE.3, CURLOPT_MAX_SEND_SPEED_LARGE.3, CURLOPT_MAXAGE_CONN.3, CURLOPT_MAXCONNECTS.3, CURLOPT_MAXFILESIZE.3, CURLOPT_MAXFILESIZE_LARGE.3, CURLOPT_MAXLIFETIME_CONN.3, CURLOPT_MAXREDIRS.3, CURLOPT_MIME_OPTIONS.3, CURLOPT_MIMEPOST.3, CURLOPT_NETRC.3, CURLOPT_NETRC_FILE.3, CURLOPT_NEW_DIRECTORY_PERMS.3, CURLOPT_NEW_FILE_PERMS.3, CURLOPT_NOBODY.3, CURLOPT_NOPROGRESS.3, CURLOPT_NOPROXY.3, CURLOPT_NOSIGNAL.3, CURLOPT_OPENSOCKETDATA.3, CURLOPT_OPENSOCKETFUNCTION.3, CURLOPT_PASSWORD.3, CURLOPT_PATH_AS_IS.3, CURLOPT_PINNEDPUBLICKEY.3, CURLOPT_PIPEWAIT.3, CURLOPT_PORT.3, CURLOPT_POST.3, CURLOPT_POSTFIELDS.3, CURLOPT_POSTFIELDSIZE.3, CURLOPT_POSTFIELDSIZE_LARGE.3, CURLOPT_POSTQUOTE.3, CURLOPT_POSTREDIR.3, CURLOPT_PRE_PROXY.3, CURLOPT_PREQUOTE.3, CURLOPT_PREREQDATA.3, CURLOPT_PREREQFUNCTION.3, CURLOPT_PRIVATE.3, CURLOPT_PROGRESSDATA.3, CURLOPT_PROGRESSFUNCTION.3, CURLOPT_PROTOCOLS.3, CURLOPT_PROTOCOLS_STR.3, CURLOPT_PROXY.3, CURLOPT_PROXY_CAINFO.3, CURLOPT_PROXY_CAINFO_BLOB.3, CURLOPT_PROXY_CAPATH.3, CURLOPT_PROXY_CRLFILE.3, CURLOPT_PROXY_ISSUERCERT.3, CURLOPT_PROXY_ISSUERCERT_BLOB.3, CURLOPT_PROXY_KEYPASSWD.3, CURLOPT_PROXY_PINNEDPUBLICKEY.3, CURLOPT_PROXY_SERVICE_NAME.3, CURLOPT_PROXY_SSL_CIPHER_LIST.3, CURLOPT_PROXY_SSL_OPTIONS.3, CURLOPT_PROXY_SSL_VERIFYHOST.3, CURLOPT_PROXY_SSL_VERIFYPEER.3, CURLOPT_PROXY_SSLCERT.3, CURLOPT_PROXY_SSLCERT_BLOB.3, CURLOPT_PROXY_SSLCERTTYPE.3, CURLOPT_PROXY_SSLKEY.3, CURLOPT_PROXY_SSLKEY_BLOB.3, CURLOPT_PROXY_SSLKEYTYPE.3, CURLOPT_PROXY_SSLVERSION.3, CURLOPT_PROXY_TLS13_CIPHERS.3, CURLOPT_PROXY_TLSAUTH_PASSWORD.3, CURLOPT_PROXY_TLSAUTH_TYPE.3, CURLOPT_PROXY_TLSAUTH_USERNAME.3, CURLOPT_PROXY_TRANSFER_MODE.3, CURLOPT_PROXYAUTH.3, CURLOPT_PROXYHEADER.3, CURLOPT_PROXYPASSWORD.3, CURLOPT_PROXYPORT.3, CURLOPT_PROXYTYPE.3, CURLOPT_PROXYUSERNAME.3, CURLOPT_PROXYUSERPWD.3, CURLOPT_PUT.3, CURLOPT_QUICK_EXIT.3, CURLOPT_QUOTE.3, CURLOPT_RANDOM_FILE.3, CURLOPT_RANGE.3, CURLOPT_READDATA.3, CURLOPT_READFUNCTION.3, CURLOPT_REDIR_PROTOCOLS.3, CURLOPT_REDIR_PROTOCOLS_STR.3, CURLOPT_REFERER.3, CURLOPT_REQUEST_TARGET.3, CURLOPT_RESOLVE.3, CURLOPT_RESOLVER_START_DATA.3, CURLOPT_RESOLVER_START_FUNCTION.3, CURLOPT_RESUME_FROM.3, CURLOPT_RESUME_FROM_LARGE.3, CURLOPT_RTSP_CLIENT_CSEQ.3, CURLOPT_RTSP_REQUEST.3, CURLOPT_RTSP_SERVER_CSEQ.3, CURLOPT_RTSP_SESSION_ID.3, CURLOPT_RTSP_STREAM_URI.3, CURLOPT_RTSP_TRANSPORT.3, CURLOPT_SASL_AUTHZID.3, CURLOPT_SASL_IR.3, CURLOPT_SEEKDATA.3, CURLOPT_SEEKFUNCTION.3, CURLOPT_SERVER_RESPONSE_TIMEOUT.3, CURLOPT_SERVER_RESPONSE_TIMEOUT_MS.3, CURLOPT_SERVICE_NAME.3, CURLOPT_SHARE.3, CURLOPT_SOCKOPTDATA.3, CURLOPT_SOCKOPTFUNCTION.3, CURLOPT_SOCKS5_AUTH.3, CURLOPT_SOCKS5_GSSAPI_NEC.3, CURLOPT_SOCKS5_GSSAPI_SERVICE.3, CURLOPT_SSH_AUTH_TYPES.3, CURLOPT_SSH_COMPRESSION.3, CURLOPT_SSH_HOSTKEYDATA.3, CURLOPT_SSH_HOSTKEYFUNCTION.3, CURLOPT_SSH_HOST_PUBLIC_KEY_MD5.3, CURLOPT_SSH_HOST_PUBLIC_KEY_SHA256.3, CURLOPT_SSH_KEYDATA.3, CURLOPT_SSH_KEYFUNCTION.3, CURLOPT_SSH_KNOWNHOSTS.3, CURLOPT_SSH_PRIVATE_KEYFILE.3, CURLOPT_SSH_PUBLIC_KEYFILE.3, CURLOPT_SSL_CIPHER_LIST.3, CURLOPT_SSL_CTX_DATA.3, CURLOPT_SSL_CTX_FUNCTION.3, CURLOPT_SSL_EC_CURVES.3, CURLOPT_SSL_ENABLE_ALPN.3, CURLOPT_SSL_ENABLE_NPN.3, CURLOPT_SSL_FALSESTART.3, CURLOPT_SSL_OPTIONS.3, CURLOPT_SSL_SESSIONID_CACHE.3, CURLOPT_SSL_SIGNATURE_ALGORITHMS.3, CURLOPT_SSL_VERIFYHOST.3, CURLOPT_SSL_VERIFYPEER.3, CURLOPT_SSL_VERIFYSTATUS.3, CURLOPT_SSLCERT.3, CURLOPT_SSLCERT_BLOB.3, CURLOPT_SSLCERTTYPE.3, CURLOPT_SSLENGINE.3, CURLOPT_SSLENGINE_DEFAULT.3, CURLOPT_SSLKEY.3, CURLOPT_SSLKEY_BLOB.3, CURLOPT_SSLKEYTYPE.3, CURLOPT_SSLVERSION.3, CURLOPT_STDERR.3, CURLOPT_STREAM_DEPENDS.3, CURLOPT_STREAM_DEPENDS_E.3, CURLOPT_STREAM_WEIGHT.3, CURLOPT_SUPPRESS_CONNECT_HEADERS.3, CURLOPT_TCP_FASTOPEN.3, CURLOPT_TCP_KEEPALIVE.3, CURLOPT_TCP_KEEPIDLE.3, CURLOPT_TCP_KEEPINTVL.3, CURLOPT_TCP_KEEPCNT.3, CURLOPT_TCP_NODELAY.3, CURLOPT_TELNETOPTIONS.3, CURLOPT_TFTP_BLKSIZE.3, CURLOPT_TFTP_NO_OPTIONS.3, CURLOPT_TIMECONDITION.3, CURLOPT_TIMEOUT.3, CURLOPT_TIMEOUT_MS.3, CURLOPT_TIMEVALUE.3, CURLOPT_TIMEVALUE_LARGE.3, CURLOPT_TLS13_CIPHERS.3, CURLOPT_TLSAUTH_PASSWORD.3, CURLOPT_TLSAUTH_TYPE.3, CURLOPT_TLSAUTH_USERNAME.3, CURLOPT_TRAILERDATA.3, CURLOPT_TRAILERFUNCTION.3, CURLOPT_TRANSFER_ENCODING.3, CURLOPT_TRANSFERTEXT.3, CURLOPT_UNIX_SOCKET_PATH.3
+[8/205] Generating CURLINFO_ACTIVESOCKET.3, CURLINFO_APPCONNECT_TIME.3, CURLINFO_APPCONNECT_TIME_T.3, CURLINFO_CAINFO.3, CURLINFO_CAPATH.3, CURLINFO_CERTINFO.3, CURLINFO_CONDITION_UNMET.3, CURLINFO_CONNECT_TIME.3, CURLINFO_CONN_ID.3, CURLINFO_CONNECT_TIME_T.3, CURLINFO_CONTENT_LENGTH_DOWNLOAD.3, CURLINFO_CONTENT_LENGTH_DOWNLOAD_T.3, CURLINFO_CONTENT_LENGTH_UPLOAD.3, CURLINFO_CONTENT_LENGTH_UPLOAD_T.3, CURLINFO_CONTENT_TYPE.3, CURLINFO_COOKIELIST.3, CURLINFO_EARLYDATA_SENT_T.3, CURLINFO_EFFECTIVE_METHOD.3, CURLINFO_EFFECTIVE_URL.3, CURLINFO_FILETIME.3, CURLINFO_FILETIME_T.3, CURLINFO_FTP_ENTRY_PATH.3, CURLINFO_HEADER_SIZE.3, CURLINFO_HTTP_CONNECTCODE.3, CURLINFO_HTTP_VERSION.3, CURLINFO_HTTPAUTH_AVAIL.3, CURLINFO_HTTPAUTH_USED.3, CURLINFO_LASTSOCKET.3, CURLINFO_LOCAL_IP.3, CURLINFO_LOCAL_PORT.3, CURLINFO_NAMELOOKUP_TIME.3, CURLINFO_NAMELOOKUP_TIME_T.3, CURLINFO_NUM_CONNECTS.3, CURLINFO_OS_ERRNO.3, CURLINFO_PRETRANSFER_TIME.3, CURLINFO_PRETRANSFER_TIME_T.3, CURLINFO_POSTTRANSFER_TIME_T.3, CURLINFO_PRIMARY_IP.3, CURLINFO_PRIMARY_PORT.3, CURLINFO_PRIVATE.3, CURLINFO_PROTOCOL.3, CURLINFO_PROXY_ERROR.3, CURLINFO_PROXY_SSL_VERIFYRESULT.3, CURLINFO_PROXYAUTH_AVAIL.3, CURLINFO_PROXYAUTH_USED.3, CURLINFO_QUEUE_TIME_T.3, CURLINFO_REDIRECT_COUNT.3, CURLINFO_REDIRECT_TIME.3, CURLINFO_REDIRECT_TIME_T.3, CURLINFO_REDIRECT_URL.3, CURLINFO_REFERER.3, CURLINFO_REQUEST_SIZE.3, CURLINFO_RESPONSE_CODE.3, CURLINFO_RETRY_AFTER.3, CURLINFO_RTSP_CLIENT_CSEQ.3, CURLINFO_RTSP_CSEQ_RECV.3, CURLINFO_RTSP_SERVER_CSEQ.3, CURLINFO_RTSP_SESSION_ID.3, CURLINFO_SCHEME.3, CURLINFO_SIZE_DELIVERED.3, CURLINFO_SIZE_DOWNLOAD.3, CURLINFO_SIZE_DOWNLOAD_T.3, CURLINFO_SIZE_UPLOAD.3, CURLINFO_SIZE_UPLOAD_T.3, CURLINFO_SPEED_DOWNLOAD.3, CURLINFO_SPEED_DOWNLOAD_T.3, CURLINFO_SPEED_UPLOAD.3, CURLINFO_SPEED_UPLOAD_T.3, CURLINFO_SSL_ENGINES.3, CURLINFO_SSL_VERIFYRESULT.3, CURLINFO_STARTTRANSFER_TIME.3, CURLINFO_STARTTRANSFER_TIME_T.3, CURLINFO_TLS_SESSION.3, CURLINFO_TLS_SSL_PTR.3, CURLINFO_TOTAL_TIME.3, CURLINFO_TOTAL_TIME_T.3, CURLINFO_USED_PROXY.3, CURLINFO_XFER_ID.3, CURLMINFO_XFERS_ADDED.3, CURLMINFO_XFERS_CURRENT.3, CURLMINFO_XFERS_DONE.3, CURLMINFO_XFERS_PENDING.3, CURLMINFO_XFERS_RUNNING.3, CURLMOPT_CHUNK_LENGTH_PENALTY_SIZE.3, CURLMOPT_CONTENT_LENGTH_PENALTY_SIZE.3, CURLMOPT_MAX_CONCURRENT_STREAMS.3, CURLMOPT_MAX_HOST_CONNECTIONS.3, CURLMOPT_MAX_PIPELINE_LENGTH.3, CURLMOPT_MAX_TOTAL_CONNECTIONS.3, CURLMOPT_MAXCONNECTS.3, CURLMOPT_NETWORK_CHANGED.3, CURLMOPT_NOTIFYDATA.3, CURLMOPT_NOTIFYFUNCTION.3, CURLMOPT_PIPELINING.3, CURLMOPT_PIPELINING_SERVER_BL.3, CURLMOPT_PIPELINING_SITE_BL.3, CURLMOPT_PUSHDATA.3, CURLMOPT_PUSHFUNCTION.3, CURLMOPT_QUICK_EXIT.3, CURLMOPT_RESOLVE_THREADS_MAX.3, CURLMOPT_SOCKETDATA.3, CURLMOPT_SOCKETFUNCTION.3, CURLMOPT_TIMERDATA.3, CURLMOPT_TIMERFUNCTION.3, CURLOPT_ABSTRACT_UNIX_SOCKET.3, CURLOPT_ACCEPT_ENCODING.3, CURLOPT_ACCEPTTIMEOUT_MS.3, CURLOPT_ADDRESS_SCOPE.3, CURLOPT_ALTSVC.3, CURLOPT_ALTSVC_CTRL.3, CURLOPT_APPEND.3, CURLOPT_AUTOREFERER.3, CURLOPT_AWS_SIGV4.3, CURLOPT_BUFFERSIZE.3, CURLOPT_CAINFO.3, CURLOPT_CAINFO_BLOB.3, CURLOPT_CAPATH.3, CURLOPT_CA_CACHE_TIMEOUT.3, CURLOPT_CERTINFO.3, CURLOPT_CHUNK_BGN_FUNCTION.3, CURLOPT_CHUNK_DATA.3, CURLOPT_CHUNK_END_FUNCTION.3, CURLOPT_CLOSESOCKETDATA.3, CURLOPT_CLOSESOCKETFUNCTION.3, CURLOPT_CONNECT_ONLY.3, CURLOPT_CONNECT_TO.3, CURLOPT_CONNECTTIMEOUT.3, CURLOPT_CONNECTTIMEOUT_MS.3, CURLOPT_CONV_FROM_NETWORK_FUNCTION.3, CURLOPT_CONV_FROM_UTF8_FUNCTION.3, CURLOPT_CONV_TO_NETWORK_FUNCTION.3, CURLOPT_COOKIE.3, CURLOPT_COOKIEFILE.3, CURLOPT_COOKIEJAR.3, CURLOPT_COOKIELIST.3, CURLOPT_COOKIESESSION.3, CURLOPT_COPYPOSTFIELDS.3, CURLOPT_CRLF.3, CURLOPT_CRLFILE.3, CURLOPT_CURLU.3, CURLOPT_CUSTOMREQUEST.3, CURLOPT_DEBUGDATA.3, CURLOPT_DEBUGFUNCTION.3, CURLOPT_DEFAULT_PROTOCOL.3, CURLOPT_DIRLISTONLY.3, CURLOPT_DISALLOW_USERNAME_IN_URL.3, CURLOPT_DNS_CACHE_TIMEOUT.3, CURLOPT_DNS_INTERFACE.3, CURLOPT_DNS_LOCAL_IP4.3, CURLOPT_DNS_LOCAL_IP6.3, CURLOPT_DNS_SERVERS.3, CURLOPT_DNS_SHUFFLE_ADDRESSES.3, CURLOPT_DNS_USE_GLOBAL_CACHE.3, CURLOPT_DOH_SSL_VERIFYHOST.3, CURLOPT_DOH_SSL_VERIFYPEER.3, CURLOPT_DOH_SSL_VERIFYSTATUS.3, CURLOPT_DOH_URL.3, CURLOPT_ECH.3, CURLOPT_EGDSOCKET.3, CURLOPT_ERRORBUFFER.3, CURLOPT_EXPECT_100_TIMEOUT_MS.3, CURLOPT_FAILONERROR.3, CURLOPT_FILETIME.3, CURLOPT_FNMATCH_DATA.3, CURLOPT_FNMATCH_FUNCTION.3, CURLOPT_FOLLOWLOCATION.3, CURLOPT_FORBID_REUSE.3, CURLOPT_FRESH_CONNECT.3, CURLOPT_FTP_ACCOUNT.3, CURLOPT_FTP_ALTERNATIVE_TO_USER.3, CURLOPT_FTP_CREATE_MISSING_DIRS.3, CURLOPT_FTP_FILEMETHOD.3, CURLOPT_FTP_SKIP_PASV_IP.3, CURLOPT_FTP_SSL_CCC.3, CURLOPT_FTP_USE_EPRT.3, CURLOPT_FTP_USE_EPSV.3, CURLOPT_FTP_USE_PRET.3, CURLOPT_FTPPORT.3, CURLOPT_FTPSSLAUTH.3, CURLOPT_GSSAPI_DELEGATION.3, CURLOPT_HAPPY_EYEBALLS_TIMEOUT_MS.3, CURLOPT_HAPROXYPROTOCOL.3, CURLOPT_HAPROXY_CLIENT_IP.3, CURLOPT_HEADER.3, CURLOPT_HEADERDATA.3, CURLOPT_HEADERFUNCTION.3, CURLOPT_HEADEROPT.3, CURLOPT_HSTS.3, CURLOPT_HSTS_CTRL.3, CURLOPT_HSTSREADDATA.3, CURLOPT_HSTSREADFUNCTION.3, CURLOPT_HSTSWRITEDATA.3, CURLOPT_HSTSWRITEFUNCTION.3, CURLOPT_HTTP09_ALLOWED.3, CURLOPT_HTTP200ALIASES.3, CURLOPT_HTTP_CONTENT_DECODING.3, CURLOPT_HTTP_TRANSFER_DECODING.3, CURLOPT_HTTP_VERSION.3, CURLOPT_HTTPAUTH.3
+[9/205] Building C object lib/CMakeFiles/libcurl_shared.dir/cf-h1-proxy.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[10/205] Building C object lib/CMakeFiles/libcurl_shared.dir/cf-h2-proxy.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[11/205] Building C object lib/CMakeFiles/libcurl_shared.dir/cf-haproxy.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[12/205] Building C object lib/CMakeFiles/libcurl_shared.dir/cf-recvbuf.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[13/205] Building C object lib/CMakeFiles/libcurl_shared.dir/cf-https-connect.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[14/205] Building C object lib/CMakeFiles/libcurl_shared.dir/cf-setup.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[15/205] Building C object lib/CMakeFiles/libcurl_shared.dir/cf-ip-happy.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[16/205] Building C object lib/CMakeFiles/libcurl_shared.dir/cfilters.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[17/205] Building C object lib/CMakeFiles/libcurl_shared.dir/cf-socket.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[18/205] Building C object lib/CMakeFiles/libcurl_shared.dir/connect.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[19/205] Building C object lib/CMakeFiles/libcurl_shared.dir/conncache.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[20/205] Building C object lib/CMakeFiles/libcurl_shared.dir/creds.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[21/205] Building C object lib/CMakeFiles/libcurl_shared.dir/content_encoding.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[22/205] Building C object lib/CMakeFiles/libcurl_shared.dir/cshutdn.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[23/205] Building C object lib/CMakeFiles/libcurl_shared.dir/cookie.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[24/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curl_addrinfo.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[25/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curl_endian.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[26/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curl_fnmatch.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[27/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curl_get_line.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[28/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curl_gethostname.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[29/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curl_fopen.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[30/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curl_gssapi.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[31/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curl_memrchr.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[32/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curl_ntlm_core.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[33/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curl_range.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[34/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curl_sasl.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[35/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curl_sha512_256.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[36/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curl_sspi.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[37/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curl_share.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[38/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curl_threads.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[39/205] Building C object lib/CMakeFiles/libcurl_shared.dir/cw-out.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[40/205] Building C object lib/CMakeFiles/libcurl_shared.dir/cw-pause.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[41/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curl_trc.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[42/205] Building C object lib/CMakeFiles/libcurl_shared.dir/dict.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[43/205] Building C object lib/CMakeFiles/libcurl_shared.dir/easygetopt.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[44/205] Building C object lib/CMakeFiles/libcurl_shared.dir/dynhds.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[45/205] Building C object lib/CMakeFiles/libcurl_shared.dir/easyoptions.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[46/205] Building C object lib/CMakeFiles/libcurl_shared.dir/easy.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[47/205] Building C object lib/CMakeFiles/libcurl_shared.dir/fake_addrinfo.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[48/205] Building C object lib/CMakeFiles/libcurl_shared.dir/file.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[49/205] Building C object lib/CMakeFiles/libcurl_shared.dir/escape.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[50/205] Building C object lib/CMakeFiles/libcurl_shared.dir/fileinfo.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[51/205] Building C object lib/CMakeFiles/libcurl_shared.dir/ftp.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[52/205] Building C object lib/CMakeFiles/libcurl_shared.dir/ftplistparser.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[53/205] Building C object lib/CMakeFiles/libcurl_shared.dir/formdata.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[54/205] Building C object lib/CMakeFiles/libcurl_shared.dir/getenv.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[55/205] Building C object lib/CMakeFiles/libcurl_shared.dir/gopher.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[56/205] Building C object lib/CMakeFiles/libcurl_shared.dir/getinfo.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[57/205] Building C object lib/CMakeFiles/libcurl_shared.dir/hash.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[58/205] Building C object lib/CMakeFiles/libcurl_shared.dir/headers.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[59/205] Building C object lib/CMakeFiles/libcurl_shared.dir/hmac.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[60/205] Building C object lib/CMakeFiles/libcurl_shared.dir/hsts.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[61/205] Building C object lib/CMakeFiles/libcurl_shared.dir/http2.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[62/205] Building C object lib/CMakeFiles/libcurl_shared.dir/http1.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[63/205] Building C object lib/CMakeFiles/libcurl_shared.dir/http_httpsig.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[64/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curl_ed25519.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[65/205] Building C object lib/CMakeFiles/libcurl_shared.dir/http_aws_sigv4.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[66/205] Building C object lib/CMakeFiles/libcurl_shared.dir/http_chunks.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[67/205] Building C object lib/CMakeFiles/libcurl_shared.dir/http_digest.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[68/205] Building C object lib/CMakeFiles/libcurl_shared.dir/http.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[69/205] Building C object lib/CMakeFiles/libcurl_shared.dir/http_negotiate.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[70/205] Building C object lib/CMakeFiles/libcurl_shared.dir/http_ntlm.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[71/205] Building C object lib/CMakeFiles/libcurl_shared.dir/idn.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[72/205] Building C object lib/CMakeFiles/libcurl_shared.dir/imap.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[73/205] Building C object lib/CMakeFiles/libcurl_shared.dir/if2ip.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[74/205] Building C object lib/CMakeFiles/libcurl_shared.dir/http_proxy.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[75/205] Building C object lib/CMakeFiles/libcurl_shared.dir/llist.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[76/205] Building C object lib/CMakeFiles/libcurl_shared.dir/macos.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[77/205] Building C object lib/CMakeFiles/libcurl_shared.dir/ldap.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[78/205] Building C object lib/CMakeFiles/libcurl_shared.dir/md4.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[79/205] Building C object lib/CMakeFiles/libcurl_shared.dir/memdebug.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[80/205] Building C object lib/CMakeFiles/libcurl_shared.dir/md5.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[81/205] Building C object lib/CMakeFiles/libcurl_shared.dir/mqtt.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[82/205] Building C object lib/CMakeFiles/libcurl_shared.dir/mprintf.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[83/205] Building C object lib/CMakeFiles/libcurl_shared.dir/mime.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[84/205] Building C object lib/CMakeFiles/libcurl_shared.dir/multi_ev.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[85/205] Building C object lib/CMakeFiles/libcurl_shared.dir/multi_ntfy.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[86/205] Building C object lib/CMakeFiles/libcurl_shared.dir/netrc.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[87/205] Building C object lib/CMakeFiles/libcurl_shared.dir/openldap.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[88/205] Building C object lib/CMakeFiles/libcurl_shared.dir/multi.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[89/205] Building C object lib/CMakeFiles/libcurl_shared.dir/parsedate.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[90/205] Building C object lib/CMakeFiles/libcurl_shared.dir/pingpong.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[91/205] Building C object lib/CMakeFiles/libcurl_shared.dir/peer.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[92/205] Building C object lib/CMakeFiles/libcurl_shared.dir/pop3.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[93/205] Building C object lib/CMakeFiles/libcurl_shared.dir/protocol.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[94/205] Building C object lib/CMakeFiles/libcurl_shared.dir/progress.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[95/205] Building C object lib/CMakeFiles/libcurl_shared.dir/proxy.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[96/205] Building C object lib/CMakeFiles/libcurl_shared.dir/psl.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[97/205] Building C object lib/CMakeFiles/libcurl_shared.dir/ptrarray.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[98/205] Building C object lib/CMakeFiles/libcurl_shared.dir/rand.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[99/205] Building C object lib/CMakeFiles/libcurl_shared.dir/ratelimit.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[100/205] Building C object lib/CMakeFiles/libcurl_shared.dir/rtsp.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[101/205] Building C object lib/CMakeFiles/libcurl_shared.dir/request.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[102/205] Building C object lib/CMakeFiles/libcurl_shared.dir/select.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[103/205] Building C object lib/CMakeFiles/libcurl_shared.dir/slist.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[104/205] Building C object lib/CMakeFiles/libcurl_shared.dir/sha256.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[105/205] Building C object lib/CMakeFiles/libcurl_shared.dir/sendf.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[106/205] Building C object lib/CMakeFiles/libcurl_shared.dir/setopt.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[107/205] Building C object lib/CMakeFiles/libcurl_shared.dir/socks_gssapi.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[108/205] Building C object lib/CMakeFiles/libcurl_shared.dir/smtp.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[109/205] Building C object lib/CMakeFiles/libcurl_shared.dir/socketpair.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[110/205] Building C object lib/CMakeFiles/libcurl_shared.dir/socks_sspi.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[111/205] Building C object lib/CMakeFiles/libcurl_shared.dir/socks.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[112/205] Building C object lib/CMakeFiles/libcurl_shared.dir/splay.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[113/205] Building C object lib/CMakeFiles/libcurl_shared.dir/strcase.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[114/205] Building C object lib/CMakeFiles/libcurl_shared.dir/strerror.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[115/205] Building C object lib/CMakeFiles/libcurl_shared.dir/strequal.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[116/205] Building C object lib/CMakeFiles/libcurl_shared.dir/telnet.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[117/205] Building C object lib/CMakeFiles/libcurl_shared.dir/tftp.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[118/205] Building C object lib/CMakeFiles/libcurl_shared.dir/thrdpool.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[119/205] Building C object lib/CMakeFiles/libcurl_shared.dir/thrdqueue.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[120/205] Building C object lib/CMakeFiles/libcurl_shared.dir/u8_strset.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[121/205] Building C object lib/CMakeFiles/libcurl_shared.dir/u32_ptrset.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[122/205] Building C object lib/CMakeFiles/libcurl_shared.dir/transfer.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[123/205] Building C object lib/CMakeFiles/libcurl_shared.dir/uint-bset.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[124/205] Building C object lib/CMakeFiles/libcurl_shared.dir/uint-table.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[125/205] Building C object lib/CMakeFiles/libcurl_shared.dir/uint-spbset.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[126/205] Building C object lib/CMakeFiles/libcurl_shared.dir/version.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[127/205] Building C object lib/CMakeFiles/libcurl_shared.dir/ws.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[128/205] Building C object lib/CMakeFiles/libcurl_shared.dir/url.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[129/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vauth/cleartext.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[130/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vauth/cram.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[131/205] Building C object lib/CMakeFiles/libcurl_shared.dir/urlapi.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[132/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vauth/digest_sspi.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[133/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vauth/gsasl.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[134/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vauth/digest.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[135/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vauth/krb5_gssapi.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[136/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vauth/krb5_sspi.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[137/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vauth/ntlm.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[138/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vauth/ntlm_sspi.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[139/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vauth/oauth2.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[140/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vauth/spnego_sspi.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[141/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vauth/spnego_gssapi.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[142/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vdns/asyn-ares.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[143/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vauth/vauth.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[144/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vdns/asyn-base.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[145/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vdns/asyn-thrdd.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[146/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vdns/cf-dns.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[147/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vdns/dnscache.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[148/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vdns/hostip.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[149/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vdns/hostip4.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[150/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vdns/doh.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[151/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vdns/httpsrr.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[152/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vdns/hostip6.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[153/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vtls/cipher_suite.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[154/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vtls/apple.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[155/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vtls/gtls.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[156/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vtls/hostcheck.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[157/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vtls/mbedtls.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[158/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vtls/keylog.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[159/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vtls/rustls.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[160/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vtls/schannel.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[161/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vtls/schannel_verify.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[162/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vtls/vtls_config.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[163/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vtls/vtls.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[164/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vtls/vtls_spack.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[165/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vtls/openssl.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[166/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vtls/vtls_scache.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[167/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vtls/wolfssl.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[168/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vtls/x509asn1.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[169/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vquic/cf-ngtcp2.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[170/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vquic/capsule.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[171/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vquic/cf-capsule.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[172/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vquic/cf-ngtcp2-proxy.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[173/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vquic/cf-quiche.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[174/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vquic/cf-ngtcp2-cmn.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[175/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vquic/vquic.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[176/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vquic/vquic-tls.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[177/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vssh/libssh.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[178/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vssh/vssh.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[179/205] Building C object lib/CMakeFiles/libcurl_shared.dir/vssh/libssh2.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[180/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curlx/base64.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[181/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curlx/win32-fopen.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[182/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curlx/dynbuf.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[183/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curlx/basename.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[184/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curlx/multibyte.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[185/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curlx/inet_ntop.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[186/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curlx/nonblock.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[187/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curlx/inet_pton.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[188/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curlx/snprintf.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[189/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curlx/strcopy.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[190/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curlx/strdup.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[191/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curlx/strerr.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[192/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curlx/timediff.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[193/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curlx/version_win32.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[194/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curlx/timeval.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[195/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curlx/strparse.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[196/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curlx/wait.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[197/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curlx/warnless.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[198/205] Building C object lib/CMakeFiles/libcurl_shared.dir/curlx/winapi.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[199/205] Generating libcurl-symbols.md
+[200/205] Generating mk-ca-bundle.1
+[201/205] Generating curl-config.1
+[202/205] Linking C shared library lib\libcurl.so.4.8.0
+[203/205] Generating curl_easy_cleanup.3, curl_easy_duphandle.3, curl_easy_escape.3, curl_easy_getinfo.3, curl_easy_header.3, curl_easy_init.3, curl_easy_nextheader.3, curl_easy_option_by_id.3, curl_easy_option_by_name.3, curl_easy_option_next.3, curl_easy_pause.3, curl_easy_perform.3, curl_easy_recv.3, curl_easy_reset.3, curl_easy_send.3, curl_easy_setopt.3, curl_easy_ssls_export.3, curl_easy_ssls_import.3, curl_easy_strerror.3, curl_easy_unescape.3, curl_easy_upkeep.3, curl_escape.3, curl_formadd.3, curl_formfree.3, curl_formget.3, curl_free.3, curl_getdate.3, curl_getenv.3, curl_global_cleanup.3, curl_global_init.3, curl_global_init_mem.3, curl_global_sslset.3, curl_global_trace.3, curl_mime_addpart.3, curl_mime_data.3, curl_mime_data_cb.3, curl_mime_encoder.3, curl_mime_filedata.3, curl_mime_filename.3, curl_mime_free.3, curl_mime_headers.3, curl_mime_init.3, curl_mime_name.3, curl_mime_subparts.3, curl_mime_type.3, curl_mprintf.3, curl_multi_add_handle.3, curl_multi_assign.3, curl_multi_cleanup.3, curl_multi_fdset.3, curl_multi_get_handles.3, curl_multi_get_offt.3, curl_multi_info_read.3, curl_multi_init.3, curl_multi_notify_disable.3, curl_multi_notify_enable.3, curl_multi_perform.3, curl_multi_poll.3, curl_multi_remove_handle.3, curl_multi_setopt.3, curl_multi_socket.3, curl_multi_socket_action.3, curl_multi_socket_all.3, curl_multi_strerror.3, curl_multi_timeout.3, curl_multi_wait.3, curl_multi_waitfds.3, curl_multi_wakeup.3, curl_pushheader_byname.3, curl_pushheader_bynum.3, curl_share_cleanup.3, curl_share_init.3, curl_share_setopt.3, curl_share_strerror.3, curl_slist_append.3, curl_slist_free_all.3, curl_strequal.3, curl_strnequal.3, curl_unescape.3, curl_url.3, curl_url_cleanup.3, curl_url_dup.3, curl_url_get.3, curl_url_set.3, curl_url_strerror.3, curl_version.3, curl_version_info.3, curl_ws_meta.3, curl_ws_recv.3, curl_ws_send.3, curl_ws_start_frame.3, libcurl-easy.3, libcurl-env-dbg.3, libcurl-env.3, libcurl-errors.3, libcurl-multi.3, libcurl-security.3, libcurl-share.3, libcurl-symbols.3, libcurl-thread.3, libcurl-tutorial.3, libcurl-url.3, libcurl-ws.3, libcurl.3
+[204/205] Creating library symlink lib/libcurl.so.4 lib/libcurl.so
+[204/205] Install the project...
+-- Install configuration: "Release"
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_easy_cleanup.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_easy_duphandle.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_easy_escape.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_easy_getinfo.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_easy_header.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_easy_init.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_easy_nextheader.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_easy_option_by_id.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_easy_option_by_name.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_easy_option_next.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_easy_pause.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_easy_perform.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_easy_recv.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_easy_reset.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_easy_send.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_easy_setopt.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_easy_ssls_export.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_easy_ssls_import.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_easy_strerror.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_easy_unescape.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_easy_upkeep.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_escape.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_formadd.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_formfree.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_formget.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_free.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_getdate.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_getenv.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_global_cleanup.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_global_init.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_global_init_mem.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_global_sslset.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_global_trace.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_mime_addpart.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_mime_data.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_mime_data_cb.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_mime_encoder.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_mime_filedata.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_mime_filename.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_mime_free.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_mime_headers.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_mime_init.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_mime_name.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_mime_subparts.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_mime_type.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_mprintf.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_multi_add_handle.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_multi_assign.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_multi_cleanup.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_multi_fdset.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_multi_get_handles.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_multi_get_offt.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_multi_info_read.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_multi_init.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_multi_notify_disable.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_multi_notify_enable.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_multi_perform.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_multi_poll.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_multi_remove_handle.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_multi_setopt.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_multi_socket.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_multi_socket_action.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_multi_socket_all.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_multi_strerror.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_multi_timeout.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_multi_wait.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_multi_waitfds.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_multi_wakeup.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_pushheader_byname.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_pushheader_bynum.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_share_cleanup.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_share_init.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_share_setopt.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_share_strerror.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_slist_append.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_slist_free_all.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_strequal.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_strnequal.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_unescape.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_url.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_url_cleanup.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_url_dup.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_url_get.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_url_set.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_url_strerror.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_version.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_version_info.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_ws_meta.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_ws_recv.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_ws_send.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/curl_ws_start_frame.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/libcurl-easy.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/libcurl-env-dbg.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/libcurl-env.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/libcurl-errors.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/libcurl-multi.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/libcurl-security.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/libcurl-share.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/libcurl-symbols.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/libcurl-thread.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/libcurl-tutorial.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/libcurl-url.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/libcurl-ws.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/libcurl.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_ACTIVESOCKET.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_APPCONNECT_TIME.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_APPCONNECT_TIME_T.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_CAINFO.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_CAPATH.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_CERTINFO.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_CONDITION_UNMET.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_CONNECT_TIME.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_CONN_ID.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_CONNECT_TIME_T.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_CONTENT_LENGTH_DOWNLOAD.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_CONTENT_LENGTH_DOWNLOAD_T.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_CONTENT_LENGTH_UPLOAD.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_CONTENT_LENGTH_UPLOAD_T.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_CONTENT_TYPE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_COOKIELIST.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_EARLYDATA_SENT_T.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_EFFECTIVE_METHOD.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_EFFECTIVE_URL.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_FILETIME.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_FILETIME_T.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_FTP_ENTRY_PATH.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_HEADER_SIZE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_HTTP_CONNECTCODE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_HTTP_VERSION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_HTTPAUTH_AVAIL.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_HTTPAUTH_USED.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_LASTSOCKET.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_LOCAL_IP.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_LOCAL_PORT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_NAMELOOKUP_TIME.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_NAMELOOKUP_TIME_T.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_NUM_CONNECTS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_OS_ERRNO.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_PRETRANSFER_TIME.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_PRETRANSFER_TIME_T.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_POSTTRANSFER_TIME_T.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_PRIMARY_IP.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_PRIMARY_PORT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_PRIVATE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_PROTOCOL.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_PROXY_ERROR.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_PROXY_SSL_VERIFYRESULT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_PROXYAUTH_AVAIL.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_PROXYAUTH_USED.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_QUEUE_TIME_T.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_REDIRECT_COUNT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_REDIRECT_TIME.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_REDIRECT_TIME_T.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_REDIRECT_URL.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_REFERER.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_REQUEST_SIZE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_RESPONSE_CODE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_RETRY_AFTER.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_RTSP_CLIENT_CSEQ.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_RTSP_CSEQ_RECV.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_RTSP_SERVER_CSEQ.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_RTSP_SESSION_ID.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_SCHEME.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_SIZE_DELIVERED.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_SIZE_DOWNLOAD.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_SIZE_DOWNLOAD_T.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_SIZE_UPLOAD.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_SIZE_UPLOAD_T.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_SPEED_DOWNLOAD.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_SPEED_DOWNLOAD_T.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_SPEED_UPLOAD.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_SPEED_UPLOAD_T.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_SSL_ENGINES.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_SSL_VERIFYRESULT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_STARTTRANSFER_TIME.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_STARTTRANSFER_TIME_T.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_TLS_SESSION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_TLS_SSL_PTR.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_TOTAL_TIME.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_TOTAL_TIME_T.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_USED_PROXY.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLINFO_XFER_ID.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLMINFO_XFERS_ADDED.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLMINFO_XFERS_CURRENT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLMINFO_XFERS_DONE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLMINFO_XFERS_PENDING.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLMINFO_XFERS_RUNNING.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLMOPT_CHUNK_LENGTH_PENALTY_SIZE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLMOPT_CONTENT_LENGTH_PENALTY_SIZE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLMOPT_MAX_CONCURRENT_STREAMS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLMOPT_MAX_HOST_CONNECTIONS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLMOPT_MAX_PIPELINE_LENGTH.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLMOPT_MAX_TOTAL_CONNECTIONS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLMOPT_MAXCONNECTS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLMOPT_NETWORK_CHANGED.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLMOPT_NOTIFYDATA.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLMOPT_NOTIFYFUNCTION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLMOPT_PIPELINING.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLMOPT_PIPELINING_SERVER_BL.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLMOPT_PIPELINING_SITE_BL.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLMOPT_PUSHDATA.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLMOPT_PUSHFUNCTION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLMOPT_QUICK_EXIT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLMOPT_RESOLVE_THREADS_MAX.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLMOPT_SOCKETDATA.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLMOPT_SOCKETFUNCTION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLMOPT_TIMERDATA.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLMOPT_TIMERFUNCTION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_ABSTRACT_UNIX_SOCKET.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_ACCEPT_ENCODING.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_ACCEPTTIMEOUT_MS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_ADDRESS_SCOPE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_ALTSVC.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_ALTSVC_CTRL.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_APPEND.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_AUTOREFERER.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_AWS_SIGV4.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_BUFFERSIZE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_CAINFO.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_CAINFO_BLOB.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_CAPATH.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_CA_CACHE_TIMEOUT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_CERTINFO.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_CHUNK_BGN_FUNCTION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_CHUNK_DATA.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_CHUNK_END_FUNCTION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_CLOSESOCKETDATA.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_CLOSESOCKETFUNCTION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_CONNECT_ONLY.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_CONNECT_TO.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_CONNECTTIMEOUT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_CONNECTTIMEOUT_MS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_CONV_FROM_NETWORK_FUNCTION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_CONV_FROM_UTF8_FUNCTION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_CONV_TO_NETWORK_FUNCTION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_COOKIE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_COOKIEFILE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_COOKIEJAR.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_COOKIELIST.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_COOKIESESSION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_COPYPOSTFIELDS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_CRLF.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_CRLFILE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_CURLU.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_CUSTOMREQUEST.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_DEBUGDATA.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_DEBUGFUNCTION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_DEFAULT_PROTOCOL.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_DIRLISTONLY.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_DISALLOW_USERNAME_IN_URL.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_DNS_CACHE_TIMEOUT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_DNS_INTERFACE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_DNS_LOCAL_IP4.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_DNS_LOCAL_IP6.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_DNS_SERVERS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_DNS_SHUFFLE_ADDRESSES.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_DNS_USE_GLOBAL_CACHE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_DOH_SSL_VERIFYHOST.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_DOH_SSL_VERIFYPEER.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_DOH_SSL_VERIFYSTATUS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_DOH_URL.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_ECH.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_EGDSOCKET.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_ERRORBUFFER.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_EXPECT_100_TIMEOUT_MS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_FAILONERROR.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_FILETIME.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_FNMATCH_DATA.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_FNMATCH_FUNCTION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_FOLLOWLOCATION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_FORBID_REUSE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_FRESH_CONNECT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_FTP_ACCOUNT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_FTP_ALTERNATIVE_TO_USER.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_FTP_CREATE_MISSING_DIRS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_FTP_FILEMETHOD.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_FTP_SKIP_PASV_IP.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_FTP_SSL_CCC.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_FTP_USE_EPRT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_FTP_USE_EPSV.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_FTP_USE_PRET.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_FTPPORT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_FTPSSLAUTH.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_GSSAPI_DELEGATION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_HAPPY_EYEBALLS_TIMEOUT_MS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_HAPROXYPROTOCOL.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_HAPROXY_CLIENT_IP.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_HEADER.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_HEADERDATA.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_HEADERFUNCTION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_HEADEROPT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_HSTS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_HSTS_CTRL.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_HSTSREADDATA.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_HSTSREADFUNCTION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_HSTSWRITEDATA.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_HSTSWRITEFUNCTION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_HTTP09_ALLOWED.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_HTTP200ALIASES.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_HTTP_CONTENT_DECODING.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_HTTP_TRANSFER_DECODING.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_HTTP_VERSION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_HTTPAUTH.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_HTTPGET.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_HTTPHEADER.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_HTTPPOST.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_HTTPPROXYTUNNEL.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_HTTPSIG_ALGORITHM.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_HTTPSIG_HEADERS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_HTTPSIG_KEY.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_HTTPSIG_KEYID.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_IGNORE_CONTENT_LENGTH.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_INFILESIZE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_INFILESIZE_LARGE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_INTERFACE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_INTERLEAVEDATA.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_INTERLEAVEFUNCTION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_IOCTLDATA.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_IOCTLFUNCTION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_IPRESOLVE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_ISSUERCERT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_ISSUERCERT_BLOB.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_KEEP_SENDING_ON_ERROR.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_KEYPASSWD.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_KRBLEVEL.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_LOCALPORT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_LOCALPORTRANGE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_LOGIN_OPTIONS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_LOW_SPEED_LIMIT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_LOW_SPEED_TIME.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_MAIL_AUTH.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_MAIL_FROM.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_MAIL_RCPT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_MAIL_RCPT_ALLOWFAILS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_MAX_RECV_SPEED_LARGE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_MAX_SEND_SPEED_LARGE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_MAXAGE_CONN.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_MAXCONNECTS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_MAXFILESIZE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_MAXFILESIZE_LARGE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_MAXLIFETIME_CONN.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_MAXREDIRS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_MIME_OPTIONS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_MIMEPOST.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_NETRC.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_NETRC_FILE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_NEW_DIRECTORY_PERMS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_NEW_FILE_PERMS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_NOBODY.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_NOPROGRESS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_NOPROXY.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_NOSIGNAL.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_OPENSOCKETDATA.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_OPENSOCKETFUNCTION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PASSWORD.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PATH_AS_IS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PINNEDPUBLICKEY.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PIPEWAIT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PORT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_POST.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_POSTFIELDS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_POSTFIELDSIZE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_POSTFIELDSIZE_LARGE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_POSTQUOTE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_POSTREDIR.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PRE_PROXY.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PREQUOTE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PREREQDATA.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PREREQFUNCTION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PRIVATE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROGRESSDATA.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROGRESSFUNCTION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROTOCOLS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROTOCOLS_STR.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROXY.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROXY_CAINFO.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROXY_CAINFO_BLOB.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROXY_CAPATH.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROXY_CRLFILE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROXY_ISSUERCERT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROXY_ISSUERCERT_BLOB.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROXY_KEYPASSWD.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROXY_PINNEDPUBLICKEY.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROXY_SERVICE_NAME.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROXY_SSL_CIPHER_LIST.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROXY_SSL_OPTIONS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROXY_SSL_VERIFYHOST.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROXY_SSL_VERIFYPEER.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROXY_SSLCERT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROXY_SSLCERT_BLOB.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROXY_SSLCERTTYPE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROXY_SSLKEY.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROXY_SSLKEY_BLOB.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROXY_SSLKEYTYPE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROXY_SSLVERSION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROXY_TLS13_CIPHERS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROXY_TLSAUTH_PASSWORD.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROXY_TLSAUTH_TYPE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROXY_TLSAUTH_USERNAME.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROXY_TRANSFER_MODE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROXYAUTH.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROXYHEADER.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROXYPASSWORD.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROXYPORT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROXYTYPE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROXYUSERNAME.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PROXYUSERPWD.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_PUT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_QUICK_EXIT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_QUOTE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_RANDOM_FILE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_RANGE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_READDATA.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_READFUNCTION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_REDIR_PROTOCOLS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_REDIR_PROTOCOLS_STR.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_REFERER.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_REQUEST_TARGET.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_RESOLVE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_RESOLVER_START_DATA.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_RESOLVER_START_FUNCTION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_RESUME_FROM.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_RESUME_FROM_LARGE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_RTSP_CLIENT_CSEQ.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_RTSP_REQUEST.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_RTSP_SERVER_CSEQ.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_RTSP_SESSION_ID.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_RTSP_STREAM_URI.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_RTSP_TRANSPORT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SASL_AUTHZID.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SASL_IR.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SEEKDATA.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SEEKFUNCTION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SERVER_RESPONSE_TIMEOUT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SERVER_RESPONSE_TIMEOUT_MS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SERVICE_NAME.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SHARE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SOCKOPTDATA.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SOCKOPTFUNCTION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SOCKS5_AUTH.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SOCKS5_GSSAPI_NEC.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SOCKS5_GSSAPI_SERVICE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SSH_AUTH_TYPES.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SSH_COMPRESSION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SSH_HOSTKEYDATA.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SSH_HOSTKEYFUNCTION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SSH_HOST_PUBLIC_KEY_MD5.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SSH_HOST_PUBLIC_KEY_SHA256.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SSH_KEYDATA.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SSH_KEYFUNCTION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SSH_KNOWNHOSTS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SSH_PRIVATE_KEYFILE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SSH_PUBLIC_KEYFILE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SSL_CIPHER_LIST.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SSL_CTX_DATA.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SSL_CTX_FUNCTION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SSL_EC_CURVES.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SSL_ENABLE_ALPN.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SSL_ENABLE_NPN.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SSL_FALSESTART.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SSL_OPTIONS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SSL_SESSIONID_CACHE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SSL_SIGNATURE_ALGORITHMS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SSL_VERIFYHOST.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SSL_VERIFYPEER.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SSL_VERIFYSTATUS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SSLCERT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SSLCERT_BLOB.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SSLCERTTYPE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SSLENGINE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SSLENGINE_DEFAULT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SSLKEY.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SSLKEY_BLOB.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SSLKEYTYPE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SSLVERSION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_STDERR.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_STREAM_DEPENDS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_STREAM_DEPENDS_E.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_STREAM_WEIGHT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_SUPPRESS_CONNECT_HEADERS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_TCP_FASTOPEN.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_TCP_KEEPALIVE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_TCP_KEEPIDLE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_TCP_KEEPINTVL.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_TCP_KEEPCNT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_TCP_NODELAY.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_TELNETOPTIONS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_TFTP_BLKSIZE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_TFTP_NO_OPTIONS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_TIMECONDITION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_TIMEOUT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_TIMEOUT_MS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_TIMEVALUE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_TIMEVALUE_LARGE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_TLS13_CIPHERS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_TLSAUTH_PASSWORD.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_TLSAUTH_TYPE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_TLSAUTH_USERNAME.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_TRAILERDATA.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_TRAILERFUNCTION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_TRANSFER_ENCODING.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_TRANSFERTEXT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_UNIX_SOCKET_PATH.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_UNRESTRICTED_AUTH.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_UPKEEP_INTERVAL_MS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_UPLOAD.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_UPLOAD_BUFFERSIZE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_UPLOAD_FLAGS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_URL.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_USE_SSL.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_USERAGENT.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_USERNAME.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_USERPWD.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_VERBOSE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_WILDCARDMATCH.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_WRITEDATA.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_WRITEFUNCTION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_WS_OPTIONS.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_XFERINFODATA.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_XFERINFOFUNCTION.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLOPT_XOAUTH2_BEARER.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLSHOPT_LOCKFUNC.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLSHOPT_SHARE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLSHOPT_UNLOCKFUNC.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLSHOPT_UNSHARE.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man3/CURLSHOPT_USERDATA.3
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/share/man/man1/curl-config.1
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/libcurl.so.4.8.0
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/libcurl.so.4
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/libcurl.so
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/bin/curl-config
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/pkgconfig/libcurl.pc
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/include/curl
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/include/curl/curl.h
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/include/curl/curlver.h
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/include/curl/easy.h
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/include/curl/header.h
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/include/curl/mprintf.h
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/include/curl/multi.h
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/include/curl/options.h
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/include/curl/stdcheaders.h
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/include/curl/system.h
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/include/curl/typecheck-gcc.h
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/include/curl/urlapi.h
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/include/curl/websockets.h
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/cmake/CURL/CURLTargets.cmake
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/cmake/CURL/CURLTargets-release.cmake
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/cmake/CURL/CURLConfigVersion.cmake
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/cmake/CURL/CURLConfig.cmake
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/cmake/CURL/FindBrotli.cmake
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/cmake/CURL/FindCares.cmake
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/cmake/CURL/FindGSS.cmake
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/cmake/CURL/FindGnuTLS.cmake
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/cmake/CURL/FindLDAP.cmake
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/cmake/CURL/FindLibbacktrace.cmake
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/cmake/CURL/FindLibgsasl.cmake
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/cmake/CURL/FindLibidn2.cmake
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/cmake/CURL/FindLibpsl.cmake
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/cmake/CURL/FindLibssh.cmake
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/cmake/CURL/FindLibssh2.cmake
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/cmake/CURL/FindLibuv.cmake
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/cmake/CURL/FindMbedTLS.cmake
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/cmake/CURL/FindNGHTTP2.cmake
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/cmake/CURL/FindNGHTTP3.cmake
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/cmake/CURL/FindNGTCP2.cmake
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/cmake/CURL/FindNettle.cmake
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/cmake/CURL/FindQuiche.cmake
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/cmake/CURL/FindRustls.cmake
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/cmake/CURL/FindWolfSSL.cmake
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/cmake/CURL/FindZstd.cmake

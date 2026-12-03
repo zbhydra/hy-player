@@ -1,0 +1,21 @@
+{
+  "pid": 9549,
+  "signedHapSha256": "75da7b7cc805fc7863380d219b1a756702b88aff893f244e8a01c6335c0858a4",
+  "initiatedAt": "2026-11-24T15:32:48.363+08:00",
+  "drain": {
+    "terminal": "11-24 15:32:52.272  9549 11154 E A00000/K15Continuity: run=1 stage=evidence mode=drain outcome=0 finish=0 input_packets=8 packets_before_start=0 decoded_frames=0 delivered_frames=0 peak_queued_frames=0 last_media_frame=0 renderer_frame=-1 stamp_ns=0 clock_advances=0 valid_clock_reads=0 media_clock_unavailable_reads=0 silence_frames=0 interior_gap=0 input_eos=0 output_eos=0 sdk_terminal_metadata=0 stop_ns=0 retired=1 retirement_pending=0",
+    "status": [
+      "Audio verification failed. See K15Continuity log."
+    ]
+  },
+  "stop": {
+    "barrier": null,
+    "terminal": "11-24 15:32:54.578  9549 11154 E A00000/K15Continuity: run=2 stage=evidence mode=stop_wait outcome=0 finish=0 input_packets=8 packets_before_start=0 decoded_frames=0 delivered_frames=0 peak_queued_frames=0 last_media_frame=0 renderer_frame=-1 stamp_ns=0 clock_advances=0 valid_clock_reads=0 media_clock_unavailable_reads=0 silence_frames=0 interior_gap=0 input_eos=0 output_eos=0 sdk_terminal_metadata=0 stop_ns=0 retired=1 retirement_pending=0",
+    "status": [
+      "Audio verification failed. See K15Continuity log."
+    ]
+  },
+  "liveRows": 17,
+  "ringRows": 17,
+  "combinedRows": 17
+}

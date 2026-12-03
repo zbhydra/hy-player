@@ -1,0 +1,4 @@
+L-19 offline playback v6 (HAP be6e5221, device 10020)
+host_time=2026-11-15T14:08:12+0800
+command: curl -sS -o /dev/null -w '%{http_code}' --max-time 3 http://127.0.0.1:18080/dav/pause.mp4
+http_code=000 curl_exit=7

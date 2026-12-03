@@ -1,0 +1,48 @@
+{
+  "primary": {
+    "signedDebugSha256": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+    "restoredPid": 4427,
+    "installTime": 1794533925189,
+    "updateTime": 1795608773994,
+    "library": {
+      "mediaCount": 4,
+      "playlistCount": 7,
+      "onlyLocal": true
+    },
+    "officialM0Stopped": true,
+    "stopReceiptAt": "2026-11-25T20:13:25.014+08:00",
+    "ownedEndpointInactive": true,
+    "otherSessionsAndForwardingsMatched": true,
+    "deviceTemporaryPathsAbsent": 2
+  },
+  "compatibility": {
+    "signedDebugSha256": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+    "restoredPid": 4567,
+    "installTime": 1794533925189,
+    "updateTime": 1795609292019,
+    "library": {
+      "mediaCount": 4,
+      "playlistCount": 7,
+      "onlyLocal": true
+    },
+    "officialM0Stopped": true,
+    "stopReceiptAt": "2026-11-25T20:21:57.307+08:00",
+    "ownedEndpointInactive": true,
+    "otherSessionsAndForwardingsMatched": true,
+    "deviceTemporaryPathsAbsent": 2
+  },
+  "sdkCleanup": {
+    "red": {
+      "regenerableFiles": 3318,
+      "regenerableBytes": 267597623,
+      "detachedJunctions": 4,
+      "pathsAbsent": true
+    },
+    "sdk": {
+      "regenerableFiles": 3817,
+      "regenerableBytes": 310364332,
+      "detachedJunctions": 6,
+      "pathsAbsent": true
+    }
+  }
+}

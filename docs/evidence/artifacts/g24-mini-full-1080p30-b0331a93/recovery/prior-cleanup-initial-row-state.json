@@ -1,0 +1,25 @@
+{
+  "library": {
+    "mediaCount": 5,
+    "playlistCount": 7,
+    "onlyLocal": true
+  },
+  "exactRows": [
+    {
+      "type": "Text",
+      "text": "HY-G24-1080p30-20261125",
+      "description": "",
+      "bounds": "[72,1287][564,1333]",
+      "visible": "true",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "HY-G24-1080p30-20261125",
+      "description": "",
+      "bounds": "[456,1617][1080,1673]",
+      "visible": "true",
+      "enabled": "true"
+    }
+  ]
+}

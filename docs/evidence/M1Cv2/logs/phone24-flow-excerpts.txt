@@ -1,0 +1,14 @@
+11-12 18:44:17.703 19235 19235 I A00000/Subtitles: PARSE target=0 file=subtitle_utf16le.vtt format=vtt encoding=utf-16le cues=1 bytes=140 ms=1
+11-12 18:44:17.706 19235 19235 I A00000/Subtitles: PARSE target=1 file=subtitle_secondary.vtt format=vtt encoding=utf-8 cues=2 bytes=327 ms=0
+11-12 18:44:18.088 19235 19235 I A00000/AvProbe: videoScaleType=2
+11-12 18:44:18.089 19235 19235 I A00000/AvProbe: seek(69216, SEEK_CLOSEST) from=0ms duration=75000ms reason=resume-position
+11-12 18:44:18.089 19235 19235 I A00000/HYMETRIC: HYMETRIC event=seek_request gen=1 target_ms=69216 reason=resume-position
+11-12 18:44:18.427 19235 19235 I A00000/BackgroundTask: continuous task started reason=state:playing detail=正在后台播放音频
+11-12 18:44:20.841 19235 19235 I A00000/BackgroundTask: continuous task stopped reason=state:paused
+11-12 18:45:00.140 19235 19235 I A00000/BackgroundTask: continuous task started reason=state:playing detail=正在后台播放音频
+11-12 18:45:02.924   269   336 I C01711/CONTINUOUS_TASK: [a92ab698aee1a66] [StopBackgroundRunningInner:1532] uid: 20020062 stop continuous task by interface
+11-12 18:45:02.926   269 15269 I C01706/ueaServer-IntelliSenseServer: [a92ab698aee1a66] [ReportContinuousTask]:19235 continuous task end
+11-12 18:45:02.968   269   336 I C01711/CONTINUOUS_TASK: [a92ab698aee1a66] [StopBackgroundRunningByTask:1578] remove continuous task success, taskId: 73
+11-12 18:45:02.968   269   336 I C01711/CONTINUOUS_TASK: [a92ab698aee1a66] [HandleAppContinuousTaskStop:2839] All continuous task has stopped of uid: 20020062, so notify related subsystem
+11-12 18:45:02.972 19235 19235 I A00000/BackgroundTask: continuous task stopped reason=state:ended
+11-12 18:45:02.986   183   193 I C02b87/AudioBackgroundTaskListener: [a92ab698aee1a66] [GetSizeOfContinuousTaskIdSet]Background task get size of continuous task Id set pid:19235

@@ -1,0 +1,61 @@
+{
+  "sqliteFileOnHost": true,
+  "arkDataAndAssetTestDoubles": true,
+  "v4LegacyParserFixture": true,
+  "originalV1TenCases": {
+    "sha256": "89cb585fba4a8a281d07d75ee92d4cd83dc4e4ec4e808fdc0faa7860963b6201",
+    "tests": 10,
+    "pass": 10,
+    "fail": 0
+  },
+  "sameSuiteOriginalV1": {
+    "sha256": "e8ffa8281f814fb1839c77f3a1b9e123a2afe1eacd6b6769f268662d7d9d669a",
+    "tests": 16,
+    "pass": 11,
+    "fail": 5
+  },
+  "sameSuiteOriginalV2": {
+    "sha256": "4413d869928c5723a14df000261337d5acfe67289eb7eab6af868c933bcb9364",
+    "tests": 16,
+    "pass": 16,
+    "fail": 0
+  },
+  "independentReplay": {
+    "v1": {
+      "tests": 16,
+      "pass": 11,
+      "fail": 5,
+      "exitCode": 1
+    },
+    "v2": {
+      "tests": 16,
+      "pass": 16,
+      "fail": 0,
+      "exitCode": 0
+    },
+    "privateScratchRemoved": true
+  },
+  "casesThatChangedFromFailToPass": [
+    {
+      "index": 11,
+      "case": "session changes during attributes prevent a duplicate verifier read for pending and active policies"
+    },
+    {
+      "index": 12,
+      "case": "a cold repository finds authorized removals itself, inspects pending enable, and serializes later actions"
+    },
+    {
+      "index": 13,
+      "case": "a dispatched Asset add can settle after confirmation expires and leaves a protected pending row"
+    },
+    {
+      "index": 14,
+      "case": "a verifier query authorized at dispatch yields no successful retry after its session expires"
+    },
+    {
+      "index": 15,
+      "case": "authorization lost after the active SQL update rolls back before commit"
+    }
+  ],
+  "v4FixtureCase": "v4 legacy parser preserves Chinese and punctuation in titles and shared member order"
+}

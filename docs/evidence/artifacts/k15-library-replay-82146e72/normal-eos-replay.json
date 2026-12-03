@@ -1,0 +1,17 @@
+{
+  "pid": 11776,
+  "originalNaturalEos": "11-25 00:15:56.580 11776 12080 I A00000/K15SurfaceProbe: native_phase generation=1 epoch=1 phase=3 frames=24 pts_us=-1 input_eos=1",
+  "control": {
+    "text": "重播",
+    "description": "",
+    "bounds": "[480,1136][840,1280]",
+    "type": "Button",
+    "id": ""
+  },
+  "newFirstFrame": "11-25 00:17:42.430 11776 12080 I A00000/K15SurfaceProbe: native_phase generation=2 epoch=1 phase=2 frames=1 pts_us=0 input_eos=0",
+  "newNaturalEos": "11-25 00:17:44.475 11776 12080 I A00000/K15SurfaceProbe: native_phase generation=2 epoch=1 phase=3 frames=24 pts_us=-1 input_eos=1",
+  "backAck": "No Error",
+  "libraryAfterBack": true,
+  "retiredAfterBack": "11-25 00:17:46.165 11776 12080 I A00000/K15SurfaceProbe: native_closed generation=2 epoch=1 held=0 cancel=1",
+  "nativeLogSha256": "ced051f1be3af5afd2ebaf91503fa668a8f5df69d6d885ad202792d0091e44a0"
+}

@@ -1,0 +1,9 @@
+{
+  "at": "2026-11-24T14:54:38.2416957+08:00",
+  "namedIsRunning": "true",
+  "ownedHostPid": 35400,
+  "ownedProcessCpuSeconds": 913.578125,
+  "hdcTargets": "[Empty]",
+  "loopbackControlListenerObserved": false,
+  "launcher": "Windows Hypervisor Platform accelerator is operational"
+}

@@ -1,0 +1,13 @@
+{
+  "removedGeneratedPaths": [
+    "probe/.hvigor",
+    "probe/oh_modules",
+    "probe/entry/build",
+    "probe/entry/oh_modules",
+    "probe/entry/oh-package-lock.json5",
+    "hvigor-user-probe"
+  ],
+  "remainingSourceFiles": 186,
+  "sourceManifestSha256": "fcc879d29b189b96c0759317fe4985fe83f3a80e31c6712e85d981287250bd27",
+  "signedSha256": "4865306b82e0c1a212dc8d7b7356a3cc1c8d4679d7540804e67d5ea1545f54c7"
+}

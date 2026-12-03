@@ -1,0 +1,40 @@
+{
+  "signedHapSha256": "4865306b82e0c1a212dc8d7b7356a3cc1c8d4679d7540804e67d5ea1545f54c7",
+  "signedHapBytes": 18462499,
+  "artifactFilesVerified": 23,
+  "artifactManifestSha256": "b2460f9a52954ff3b5a6a262872fba5895ef207f82c577df442bd6d2ffb96564",
+  "sourceFilesVerified": 186,
+  "sourceManifestSha256": "fcc879d29b189b96c0759317fe4985fe83f3a80e31c6712e85d981287250bd27",
+  "approvedSourceManifestSha256": "547212fd10a86d8d4dbb07f0721aef72274d51d0eef987f27510972bb1b9e9bb",
+  "permissions": [
+    "ohos.permission.INTERNET"
+  ],
+  "bundledHlsFixtures": [],
+  "nativeE13Libraries": {
+    "libs/x86_64/libavcodec.so.63": "47d51b6d540d664954da5de3e63dea5d47a0a2c580260646571d6bf1aa26ee61",
+    "libs/x86_64/libavformat.so.63": "8e91ebfd0cb172466c8b2917afffce78266852834a2b6866a2fbd7599e20203b",
+    "libs/x86_64/libavutil.so.61": "0172b5e23e54625f803af9ae151a0769f18be0dcd193d667157920155bb97001",
+    "libs/x86_64/libcapability.so": "47a212bc3b50d78fe44be37ac3ad4eca2699e395ba9fbf1d4e2529c7129b0495",
+    "libs/x86_64/libsubtitlepgs.so": "befc67fc50509fbd4b2cf282d58af913c00ef2079efe1ba6a4381cbc81bff396",
+    "libs/x86_64/libswresample.so.7": "1e970938a61b34dacb83864c1adb24f1b39267238cb5f6ff0923c1cd0d166902"
+  },
+  "fixedAction": "ohos.want.action.viewData",
+  "fixedWant": "hyplayerapplepreview://open/play?url=https%3A%2F%2Fdevstreaming-cdn.apple.com%2Fvideos%2Fstreaming%2Fexamples%2Fbipbop_4x3%2Fgear1%2Fprog_index.m3u8&title=Apple%20Gear1%20Preview",
+  "perPreviewScope": {
+    "playlistRequests": 1,
+    "allowedLeafOrdinals": [
+      1,
+      2,
+      3
+    ],
+    "attemptsPerLeaf": 1,
+    "maxPendingLeaves": 2
+  },
+  "mainSignedAssociation": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b",
+  "mainMetadataReadOnlyExpected": {
+    "bundleName": "com.hy.player",
+    "versionName": "1.0.0",
+    "versionCode": 1000000,
+    "debug": true
+  }
+}

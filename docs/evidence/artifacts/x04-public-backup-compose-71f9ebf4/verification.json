@@ -1,0 +1,37 @@
+{
+  "seals": [
+    {
+      "sha256": "ccb1f452eb4cd5275cfba780e25aa0d345c65a595cbe5f62c8a2bf7589482938",
+      "members": 22
+    },
+    {
+      "sha256": "44cd55f289bd20442172cbe6ae313e676dd1fc70cbc259e6d5615e719ba666d2",
+      "members": 26
+    }
+  ],
+  "hostUniqueCases": 62,
+  "independentHostExecutions": 80,
+  "build": {
+    "sdkVersion": "26.0.0.105",
+    "pinnedSdkInputs": {
+      "ets/oh-uni-package.json": "250b53f383be634ada496cfb4a1cbebd1e7ad6f14f44fd136ca55d2d9a35acab",
+      "native/oh-uni-package.json": "3dbc4a06ffd3b1be6b45c3c346a7900ca42f8a81a5b0454dc7f5cc1e5a9509a8",
+      "ets/api/@ohos.data.relationalStore.d.ts": "22ac0c2fba7c5ab6caa658399f14d5b26953757370aad3a2d30aebb9304047cc",
+      "ets/api/@ohos.security.asset.d.ts": "64bcd492d4c03e8507afd6da87c14b4cc0f88f4c8feacfeba04649244ed68d32"
+    },
+    "candidateSourceSha256": "71f9ebf496da28dfc8391ed429da2f6bf23ccb8c35bf96e6ad1f40921640aac7",
+    "packages": {
+      "debug": {
+        "file": "hyplayer-x04-playlist-composed-debug-unsigned.hap",
+        "sha256": "d1f1a82355d37a692bbd21cf679f01c8fb2828adf97e7bc15f039debc105ef66",
+        "bytes": 25091319
+      },
+      "release": {
+        "file": "hyplayer-x04-playlist-composed-release-unsigned.hap",
+        "sha256": "45736c2f4dc7410407a5556574ea3f9dc4166a31af23d67a1108490dd0ad1b0e",
+        "bytes": 16389403
+      }
+    }
+  },
+  "packageProofSha256": "20e3e2d60b098917ef6ec3adc56de899b299af01a9212f1d8798eeb578e4e63b"
+}

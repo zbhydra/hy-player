@@ -1,0 +1,372 @@
+{
+  "date": "2026-11-23",
+  "environment": "API 26 x86_64 M0_Phone_Land emulator",
+  "build": {
+    "before_and_after_inputs": 2060,
+    "frozen_source_sha256": "170e711cfcb27f5a16d4602b85d427a2b3be1f18ed620b7b25474f47ff6c47de",
+    "reviewed_paths_sha256": {
+      "entry/oh-package.json5": "e7b16c101e3e3d16f0e6177d20c55d9062f35686cf1f9f0cabe20c410d0e793a",
+      "entry/src/main/cpp/capability/CMakeLists.txt": "7ea3b34a33e26b27942889be2031ff71ba21ac0fd6a2e38a8b6accc6a3e32666",
+      "entry/src/main/cpp/subtitlepgs/CMakeLists.txt": "981ec11ccccace23a1324d00dd1775ebfe17f062d8070bcdebfd7c7a033c32b6",
+      "entry/src/main/cpp/subtitlepgs/PgsNapi.cpp": "24271c5fa2ad562a4542e63b927020603d95ff941bc706630516e635edfe8fde",
+      "entry/src/main/cpp/subtitlepgs/PgsTrack.cpp": "bf3eaf37fe5beee76416a380856040ee8da3c2ad144d912fc2d5c76dfd55edfa",
+      "entry/src/main/cpp/subtitlepgs/PgsTrack.h": "fc7213b494e78426e69fed43dfd76c726a2f07950c55b73f33194a5adbb3e8e2",
+      "entry/src/main/cpp/subtitlepgs/relro-padding.ld": "eaf4f62277223469aba8dd4843cc9cbe8fd4737288fc2c04b836811e3fe20cd6",
+      "entry/src/main/cpp/subtitlepgs/types/libsubtitlepgs/index.d.ts": "08eaecce176294b798715834171123f9b3a9fe7d5bb7bb1d4ccb09808abc7f1c",
+      "entry/src/main/cpp/subtitlepgs/types/libsubtitlepgs/oh-package.json5": "446723807c5c49f169a2692db934ebbc5e6c263c0a53cf1d65302ccbb2c240c1",
+      "entry/src/main/ets/features/subtitles/SubtitleFileLoader.ets": "6ed28e09fbb15cdf6fde2e9c26bf99e0b25e8e93c0473b396d9f30ea696bc022",
+      "entry/src/main/ets/features/subtitles/SubtitleParserTtml.ets": "c705e7706743b9ccc3310787f85820847671ad08313752c8be5d974a24388bf8",
+      "entry/src/main/ets/features/subtitles/SubtitlePgs.ets": "0cb2e284ba8a0d1e1a0a9ac780315d69fff8d22be2b47a698cf860e9e466f2a7",
+      "entry/src/main/ets/pages/PlayerPage.ets": "4e358d8e9e4535b318b7991af86b58733ec93e7b334a976568ad2e2994b58318",
+      "entry/src/main/resources/base/element/string.json": "c4da64bee4b38684b2e5063e56626bc88950113739af0ffa1acf197f77656f60",
+      "entry/src/main/resources/en_US/element/string.json": "20efbb4dc5e3a5574c5767c1c1df1141369acffe46dde28f5a29a45243af4af1",
+      "entry/src/main/resources/zh_Hant/element/string.json": "39b8bb75eefcaec4dfbd7385ee9492b8ae0d8ce03930f670dfd3415a77195b6c"
+    },
+    "clean_debug_and_release": true,
+    "debug_unsigned_sha256": "b585b05df12e1b3def1eea0cc9aa8ef9e3b9af3fda2c2b6babf21d463db63f13",
+    "release_unsigned_sha256": "1c6dc2579036968e2165680c8832607be3d52d6a4003992805724975cfc9290c",
+    "debug_signed_sha256": "c6a320c4d3e35e9655521f839035d2fd22a866dc715e06f0ed8c55ec96c6cc3a",
+    "packaged_native": {
+      "debug": {
+        "receipt_sha256": "4c94462451cf7ba034efb68fc7f7829401ba257aede6441361826a8154df5285",
+        "bridges": {
+          "arm64-v8a": {
+            "bridgeSha256": "f93a70d4b729381587ef656c39b71ce1741e6926df070672e67540fc635493ea",
+            "dtNeeded": [
+              "libavformat.so.63",
+              "libavcodec.so.63",
+              "libavutil.so.61",
+              "libswresample.so.7",
+              "libace_napi.z.so",
+              "libc.so"
+            ],
+            "relro": {
+              "offset": 479072,
+              "start": 511840,
+              "fileSize": 28832,
+              "memorySize": 28832,
+              "flags": "R",
+              "alignment": 1
+            },
+            "loads": [
+              {
+                "offset": 0,
+                "start": 0,
+                "fileSize": 205004,
+                "memorySize": 205004,
+                "flags": "R",
+                "alignment": 16384
+              },
+              {
+                "offset": 205004,
+                "start": 221388,
+                "fileSize": 274068,
+                "memorySize": 274068,
+                "flags": "RE",
+                "alignment": 16384
+              },
+              {
+                "offset": 479072,
+                "start": 511840,
+                "fileSize": 28832,
+                "memorySize": 28832,
+                "flags": "RW",
+                "alignment": 16384
+              },
+              {
+                "offset": 507904,
+                "start": 540672,
+                "fileSize": 424,
+                "memorySize": 5200,
+                "flags": "RW",
+                "alignment": 16384
+              }
+            ],
+            "filePageGaps4KiB": [],
+            "filePageGaps16KiB": [],
+            "vendorFiles": {
+              "libavformat.so.63": "d901737c3c3175729ca239b8fec33594313856cc82a34291116727dc9a6588a1",
+              "libavcodec.so.63": "a815889f964b6b9fe44a039cd08bd00b4015b7a949000bbe578f3c5370e45820",
+              "libavutil.so.61": "3321f76b7e97ddd60ea61a8139d8a4226794d766692b866525eec02540401208",
+              "libswresample.so.7": "6e82b13f93c4c54c32d39e483cb1afc8bbe2fad30ebe63558447d2f4d38e3356"
+            },
+            "nowBinding": true,
+            "nonExecutableStack": true,
+            "nonWritableExecutableLoad": true
+          },
+          "x86_64": {
+            "bridgeSha256": "4569469e4cb2144a1900ce0c3d799036dee8f2c32bf90706a080f45b6a58b633",
+            "dtNeeded": [
+              "libavformat.so.63",
+              "libavcodec.so.63",
+              "libavutil.so.61",
+              "libswresample.so.7",
+              "libace_napi.z.so",
+              "libc.so"
+            ],
+            "relro": {
+              "offset": 483040,
+              "start": 515808,
+              "fileSize": 24864,
+              "memorySize": 24864,
+              "flags": "R",
+              "alignment": 1
+            },
+            "loads": [
+              {
+                "offset": 0,
+                "start": 0,
+                "fileSize": 213820,
+                "memorySize": 213820,
+                "flags": "R",
+                "alignment": 16384
+              },
+              {
+                "offset": 213824,
+                "start": 230208,
+                "fileSize": 269216,
+                "memorySize": 269216,
+                "flags": "RE",
+                "alignment": 16384
+              },
+              {
+                "offset": 483040,
+                "start": 515808,
+                "fileSize": 24864,
+                "memorySize": 24864,
+                "flags": "RW",
+                "alignment": 16384
+              },
+              {
+                "offset": 507904,
+                "start": 540672,
+                "fileSize": 424,
+                "memorySize": 5184,
+                "flags": "RW",
+                "alignment": 16384
+              }
+            ],
+            "filePageGaps4KiB": [],
+            "filePageGaps16KiB": [],
+            "vendorFiles": {
+              "libavformat.so.63": "8e91ebfd0cb172466c8b2917afffce78266852834a2b6866a2fbd7599e20203b",
+              "libavcodec.so.63": "47d51b6d540d664954da5de3e63dea5d47a0a2c580260646571d6bf1aa26ee61",
+              "libavutil.so.61": "0172b5e23e54625f803af9ae151a0769f18be0dcd193d667157920155bb97001",
+              "libswresample.so.7": "1e970938a61b34dacb83864c1adb24f1b39267238cb5f6ff0923c1cd0d166902"
+            },
+            "nowBinding": true,
+            "nonExecutableStack": true,
+            "nonWritableExecutableLoad": true
+          }
+        }
+      },
+      "release": {
+        "receipt_sha256": "5406d60e439e8270d2b24266460a944eabaf1d9fdb0506d380456b8251d9f2e3",
+        "bridges": {
+          "arm64-v8a": {
+            "bridgeSha256": "627d27deca2350ff9e8bedc2fd0393628f15797b2bc956c1d1b61d45faa3da4e",
+            "dtNeeded": [
+              "libavformat.so.63",
+              "libavcodec.so.63",
+              "libavutil.so.61",
+              "libswresample.so.7",
+              "libace_napi.z.so",
+              "libc.so"
+            ],
+            "relro": {
+              "offset": 409568,
+              "start": 442336,
+              "fileSize": 32800,
+              "memorySize": 32800,
+              "flags": "R",
+              "alignment": 1
+            },
+            "loads": [
+              {
+                "offset": 0,
+                "start": 0,
+                "fileSize": 181124,
+                "memorySize": 181124,
+                "flags": "R",
+                "alignment": 16384
+              },
+              {
+                "offset": 181124,
+                "start": 197508,
+                "fileSize": 228444,
+                "memorySize": 228444,
+                "flags": "RE",
+                "alignment": 16384
+              },
+              {
+                "offset": 409568,
+                "start": 442336,
+                "fileSize": 32800,
+                "memorySize": 32800,
+                "flags": "RW",
+                "alignment": 16384
+              },
+              {
+                "offset": 442368,
+                "start": 475136,
+                "fileSize": 424,
+                "memorySize": 5200,
+                "flags": "RW",
+                "alignment": 16384
+              }
+            ],
+            "filePageGaps4KiB": [],
+            "filePageGaps16KiB": [],
+            "vendorFiles": {
+              "libavformat.so.63": "d901737c3c3175729ca239b8fec33594313856cc82a34291116727dc9a6588a1",
+              "libavcodec.so.63": "a815889f964b6b9fe44a039cd08bd00b4015b7a949000bbe578f3c5370e45820",
+              "libavutil.so.61": "3321f76b7e97ddd60ea61a8139d8a4226794d766692b866525eec02540401208",
+              "libswresample.so.7": "6e82b13f93c4c54c32d39e483cb1afc8bbe2fad30ebe63558447d2f4d38e3356"
+            },
+            "nowBinding": true,
+            "nonExecutableStack": true,
+            "nonWritableExecutableLoad": true
+          },
+          "x86_64": {
+            "bridgeSha256": "e23e95ef3365ef0a02f422feb4bdfe5b61954628a168bbf9f07a927a691bda87",
+            "dtNeeded": [
+              "libavformat.so.63",
+              "libavcodec.so.63",
+              "libavutil.so.61",
+              "libswresample.so.7",
+              "libace_napi.z.so",
+              "libc.so"
+            ],
+            "relro": {
+              "offset": 415488,
+              "start": 448256,
+              "fileSize": 26880,
+              "memorySize": 26880,
+              "flags": "R",
+              "alignment": 1
+            },
+            "loads": [
+              {
+                "offset": 0,
+                "start": 0,
+                "fileSize": 188364,
+                "memorySize": 188364,
+                "flags": "R",
+                "alignment": 16384
+              },
+              {
+                "offset": 188368,
+                "start": 204752,
+                "fileSize": 227120,
+                "memorySize": 227120,
+                "flags": "RE",
+                "alignment": 16384
+              },
+              {
+                "offset": 415488,
+                "start": 448256,
+                "fileSize": 26880,
+                "memorySize": 26880,
+                "flags": "RW",
+                "alignment": 16384
+              },
+              {
+                "offset": 442368,
+                "start": 475136,
+                "fileSize": 424,
+                "memorySize": 5184,
+                "flags": "RW",
+                "alignment": 16384
+              }
+            ],
+            "filePageGaps4KiB": [],
+            "filePageGaps16KiB": [],
+            "vendorFiles": {
+              "libavformat.so.63": "8e91ebfd0cb172466c8b2917afffce78266852834a2b6866a2fbd7599e20203b",
+              "libavcodec.so.63": "47d51b6d540d664954da5de3e63dea5d47a0a2c580260646571d6bf1aa26ee61",
+              "libavutil.so.61": "0172b5e23e54625f803af9ae151a0769f18be0dcd193d667157920155bb97001",
+              "libswresample.so.7": "1e970938a61b34dacb83864c1adb24f1b39267238cb5f6ff0923c1cd0d166902"
+            },
+            "nowBinding": true,
+            "nonExecutableStack": true,
+            "nonWritableExecutableLoad": true
+          }
+        }
+      }
+    },
+    "signature_payload_association": {
+      "identicalCounts": {
+        "libs/": 12,
+        "ets/": 2,
+        "resources/": 18
+      },
+      "signerAdded": [
+        ".pages.info"
+      ],
+      "signerRemoved": [],
+      "signerChanged": []
+    }
+  },
+  "host": {
+    "s12": {
+      "frozen_stage_receipt_sha256": "5862d95efcc401c50630044e19d80039a68e80132034465cdbecd1f8be62fac4",
+      "verified_stage_files": 31,
+      "scoped_source_paths": 15,
+      "native_probe_log_sha256": "20435c0ba2854af30527119cbc462d5dbdc6ff9e2ea39a09043508cc0fa275fb",
+      "presenter_cases_passed": 5,
+      "presenter_log_sha256": "6bd31e9a11ce040b15076a2e182bd4c190a510455f1e9bada1af50d828dce28d",
+      "sdk_arkts_replay_red_sha256": "2be3a0498f34d8423186baae9aca62723730e33f0fdcadf253f2cd699d4beb92",
+      "sdk_arkts_replay_green_sha256": "959cd2037c7c4cb441ef6ec5fcae621fe0a0d5196993ad05dcbd9efebaa95e50",
+      "sdk_arkts_replay_corrected_cases": 2
+    },
+    "s13": {
+      "candidate_receipt_sha256": "a271fc7766d240d164ff7e5dcf7d2b3e4aeb299a4c9281d599bf0008285b9e95",
+      "one_parser_source_path": "entry/src/main/ets/features/subtitles/SubtitleParserTtml.ets",
+      "host_passed": 11,
+      "host_log_sha256": "f9fbdbd1361f54602dd9d954c6a013330223691ad759d5f53f702e88af40e468",
+      "explicit_time_edges_ms": {
+        "visible_1009_hidden_1010": [
+          1009,
+          1010
+        ],
+        "near_24h_end": 86399991
+      }
+    }
+  },
+  "device": {
+    "main_installed_with_data_retention": true,
+    "normal_launch": true,
+    "result_receipt_sha256": "671ad1244e41138497468c39e4f1f645c934f7b687861ad707f74ca359238a9b",
+    "s12": {
+      "owned_files_transfer_confirmed": true,
+      "file_root_and_subfolder_checked": true,
+      "fixture_visible_in_picker": false,
+      "application_overlay_verified": false,
+      "picker_scroll_sha256": "e5d1c3aa216eb1102e747982aecd0a092251999b3bd86007caa08b21234c0192"
+    },
+    "s13": {
+      "normal_url_first_frame": true,
+      "source": "W3 Sintel Trailer",
+      "duration_ms": 52209,
+      "size": [
+        854,
+        480
+      ],
+      "subtitle_file_visible_in_picker": false,
+      "time_window_verified": false,
+      "native_playback_log_sha256": "1e8b9802716c255720ebd14cc552d544aa3516e365eca4905d06be533a799233",
+      "picker_capture_sha256": "5809b3be4e129944d656371f2c6bbe40ba7a45483cdb8b204e7f2ad3c1871f5d"
+    }
+  },
+  "cleanup": {
+    "fixture_copies_removed": 6,
+    "temporary_directory_removed": true,
+    "temporary_ui_helpers_removed": 2,
+    "retained_main": true,
+    "library_total_restored": 4,
+    "preferences_restored": true,
+    "test_emulator_stopped": true,
+    "hdc_targets_and_forwarding_empty": true
+  },
+  "scope": "Signed main installation and standard app launch. S-12 app overlay and S-13 verified TTML timing on device await picker fixture access. Physical and release acceptance remain pending."
+}

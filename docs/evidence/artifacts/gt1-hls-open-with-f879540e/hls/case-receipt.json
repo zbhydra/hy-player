@@ -1,0 +1,41 @@
+{
+  "pid": 4415,
+  "signedHapSha256": "f879540e0fc81a1bf912f4d40d26c4d9d0e1d774ecbeef9b85f95a7dc1ef6cd9",
+  "case": "hls",
+  "action": "ohos.want.action.viewData",
+  "fixedWant": "hyplayeropenprobe://open/play?url=https%3A%2F%2Fhls-fixture.invalid%2Fa%2Fmaster.m3u8&title=Local%20sample",
+  "newWant": "11-24 18:05:01.741  4415  4415 I A00000/EntryAbility: [a92ab1614d61b40, 3fb38f7, 1c47309] Ability onNewWant",
+  "queued": "11-24 18:05:01.742  4415  4415 I A00000/ExternalOpen: [a92ab1614d61b40, 3fb38f7, 1c47309] external open queued kind=network",
+  "dialog": "11-24 18:05:01.830  4415  4415 I A00000/HlsOpenProbe: [a92ab1614d61b40, 77350a, 208ed7d] event=dialog offer=1",
+  "dialogScreenshot": {
+    "file": "surface.png",
+    "bounds": [
+      168,
+      821,
+      1152,
+      1411
+    ],
+    "brightSaturatedPixelsAt64x36": 228,
+    "sha256": "ebfca36cc49b80c7fd48cf9b6dfde91b09370744d08a3f7162d7f6fb7d75f356"
+  },
+  "decision": "11-24 18:05:05.385  4415  4415 I A00000/HlsOpenProbe: event=decision choice=open_hls_vod",
+  "handoff": "11-24 18:05:05.494  4415  4415 I A00000/HlsOpenProbe: event=handoffConsumed",
+  "firstFrame": "11-24 18:05:19.065  4415  4415 I A00000/AvProbe: startRenderFrame (first frame handed to display module)",
+  "playingScreenshot": {
+    "file": "surface.png",
+    "bounds": [
+      0,
+      0,
+      1320,
+      2232
+    ],
+    "brightSaturatedPixelsAt64x36": 713,
+    "sha256": "bedea699b4a8f6decfb83fdf9446c65e739fe8375fcfac01e7d07be5fac7267f"
+  },
+  "completed": "11-24 18:05:27.393  4415  4415 I A00000/AvProbe: stateChange completed reason=USER",
+  "released": "11-24 18:05:30.731  4415  4415 I A00000/AvProbe: release() resolved attempt=0",
+  "logs": {
+    "records": 109,
+    "sha256": "d18ed7b494b20e25b1e5762904af8ba1b54ca7dc1a4c4cc436b61ae95ee48f28"
+  }
+}

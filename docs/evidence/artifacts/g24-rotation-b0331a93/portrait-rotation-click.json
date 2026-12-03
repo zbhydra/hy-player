@@ -1,0 +1,16 @@
+{
+  "hostAt": "2026-11-25T15:49:37.237+08:00",
+  "point": [
+    1116,
+    1025
+  ],
+  "node": {
+    "type": "Row",
+    "text": "旋转屏幕, 当前横屏 · 点击切回竖屏, 切换",
+    "description": "当前横屏",
+    "bounds": "[207,947][2025,1103]",
+    "visible": "true",
+    "enabled": "true"
+  },
+  "ack": "No Error"
+}

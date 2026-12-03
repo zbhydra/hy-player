@@ -1,0 +1,11 @@
+{
+  "nativePlaying": "11-25 15:49:44.263  3537  3537 I A00000/AvProbe: stateChange playing reason=USER",
+  "priorTime": [
+    4026,
+    "11-25 15:49:13.547  3537  3537 I A00000/AvProbe: timeUpdate position=4026ms duration=75000ms"
+  ],
+  "advanced": [
+    5221,
+    "11-25 15:49:44.599  3537  3537 I A00000/AvProbe: timeUpdate position=5221ms duration=75000ms"
+  ]
+}

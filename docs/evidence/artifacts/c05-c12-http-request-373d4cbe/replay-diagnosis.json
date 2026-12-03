@@ -1,0 +1,37 @@
+{
+  "scenario": "stop-after-rollback-timeout",
+  "archivedRawObservation": {
+    "scenario": "stop-after-rollback-timeout",
+    "verdict": "deferred",
+    "stoppedBeforeLocalPlaySettled": 0,
+    "localState": "stopped",
+    "localStops": 1,
+    "localPlays": 2,
+    "remoteStopped": 1
+  },
+  "controlledRawObservation": {
+    "scenario": "stop-after-rollback-timeout",
+    "verdict": "failed",
+    "stoppedBeforeLocalPlaySettled": 0,
+    "localState": "stopped",
+    "localStops": 1,
+    "localPlays": 2,
+    "remoteStopped": 1
+  },
+  "stableEvidence": {
+    "scenario": "stop-after-rollback-timeout",
+    "acceptedVerdicts": [
+      "deferred",
+      "failed"
+    ],
+    "stoppedBeforeLocalPlaySettled": 0,
+    "localState": "stopped",
+    "localStops": 1,
+    "localPlays": 2,
+    "remoteStopped": 1
+  },
+  "controlledSchedule": "Only the outer 110 ms C06 caller timer was delayed to 260 ms in the host",
+  "rawLinesChangedAfterDurationRemoval": 1,
+  "all27AssertionsPassedInBothSchedules": true,
+  "normalizedByteDifference": 20
+}

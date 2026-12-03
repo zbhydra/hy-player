@@ -1,0 +1,4 @@
+11-25 13:58:49.226  3715  3715 I A00000/EntryAbility: Ability onCreate
+11-25 13:58:49.442  3715  3715 I A00000/EntryAbility: Ability onWindowStageCreate
+11-25 13:58:49.542  3715  3715 I A00000/EntryAbility: Ability onForeground
+11-25 13:58:49.994  3715  3715 I A00000/EntryAbility: Succeeded in loading the content.

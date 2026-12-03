@@ -1,0 +1,71 @@
+{
+  "signedPackage": {
+    "source": ".tmp/k15-controller-local-surface-commit-sdk-20261124/k15-local-probe-signed.hap",
+    "sha256": "82146e728b7daeda7619c41448f4d10c9d6cc4a79afaf51853905b802b765469",
+    "bytes": 19009872
+  },
+  "priorDiagnosticSignedPackage": {
+    "source": ".tmp/k15-controller-local-surface-diagnostic-sdk-20261124/k15-local-probe-signed.hap",
+    "sha256": "74bcce6e836d110bd90cb5f2908a38e761cc9e753b2caf9d805dca3af0874209"
+  },
+  "originalBuildManifest": {
+    "source": ".tmp/k15-controller-local-surface-commit-sdk-20261124/SHA256SUMS",
+    "sha256": "5aa5d3a9867affbd81148977bdd1a3aabedb2d4286a8dbc492190181915b74ec",
+    "entries": 32,
+    "memberBase": ".tmp/k15-controller-local-surface-commit-sdk-20261124"
+  },
+  "originalDeviceManifest": {
+    "source": ".tmp/k15-controller-local-surface-commit-sdk-20261124/device/device-artifacts.sha256",
+    "sha256": "f243776c8a2e6b975db471c7bf02102666d7bb29eabb044d010e16dc36b06d29",
+    "entries": 39,
+    "memberBase": ".tmp/k15-controller-local-surface-commit-sdk-20261124/device"
+  },
+  "originalSourceManifest": {
+    "source": ".tmp/k15-controller-local-surface-commit-sdk-20261124/source.sha256",
+    "sha256": "ac644fa10c844186ae020f416b02bee87e63c414e1253871fd81ec058d01913b",
+    "entries": 188
+  },
+  "priorDiagnosticSourceManifest": {
+    "source": ".tmp/k15-controller-local-surface-diagnostic-sdk-20261124/source.sha256",
+    "sha256": "d1ba1db116e6d336fc967470ddb359c4e1a5a4a243e3fa7cfc9e1cb0de3e5859",
+    "entries": 188
+  },
+  "deviceSummary": {
+    "source": ".tmp/k15-controller-local-surface-commit-sdk-20261124/device/device-evidence-summary.json",
+    "sha256": "a92cde16267a82c029f3a186cabd2be79888aea1c318d5335ff2b2de7bb27797"
+  },
+  "officialStop": {
+    "source": ".tmp/k15-controller-local-surface-commit-sdk-20261124/device/stop-and-hdc.json",
+    "sha256": "b8d0cea501edeb6e2470d0825e3516ef8e9084dc7f78bfa941e800b37df36d75"
+  },
+  "cleanupLogicalBytes": {
+    "generatedBuild": 111563290,
+    "replayMirror": 7527698,
+    "reconstructableBytecode": 39276015,
+    "total": 158367003
+  },
+  "copiedFrom": {
+    "bdiag-sample-import-commit.patch": ".tmp/k15-controller-local-surface-commit-sdk-20261124/bdiag-sample-import-commit.patch",
+    "bytecode-excerpts.txt": ".tmp/k15-controller-local-surface-commit-sdk-20261124/bytecode-excerpts.txt",
+    "bytecode-proof.json": ".tmp/k15-controller-local-surface-commit-sdk-20261124/bytecode-proof.json",
+    "cleanup-before-stop.json": ".tmp/k15-controller-local-surface-commit-sdk-20261124/device/cleanup-before-stop.json",
+    "cleanup.json": ".tmp/k15-controller-local-surface-commit-sdk-20261124/cleanup.json",
+    "d005-readonly-control.json": ".tmp/k15-controller-local-surface-commit-sdk-20261124/device/d005-readonly-control.json",
+    "device-evidence-summary.json": ".tmp/k15-controller-local-surface-commit-sdk-20261124/device/device-evidence-summary.json",
+    "import-service-after.log": ".tmp/k15-controller-local-surface-commit-sdk-20261124/device/import-service-after.log",
+    "legacy-cleanup.json": ".tmp/k15-controller-local-surface-commit-sdk-20261124/legacy-cleanup.json",
+    "native-replay-window.log": ".tmp/k15-controller-local-surface-commit-sdk-20261124/device/native-replay-window.log",
+    "normal-eos-replay.json": ".tmp/k15-controller-local-surface-commit-sdk-20261124/device/normal-eos-replay.json",
+    "one-explicit-local-import/case-receipt.json": ".tmp/k15-controller-local-surface-commit-sdk-20261124/device/one-explicit-local-import/case-receipt.json",
+    "one-explicit-local-import/choose-local-click.json": ".tmp/k15-controller-local-surface-commit-sdk-20261124/device/one-explicit-local-import/choose-local-click.json",
+    "one-explicit-local-import/first-visible-surface/surface-receipt.json": ".tmp/k15-controller-local-surface-commit-sdk-20261124/device/one-explicit-local-import/first-visible-surface/surface-receipt.json",
+    "one-explicit-local-import/first-visible-surface/surface.png": ".tmp/k15-controller-local-surface-commit-sdk-20261124/device/one-explicit-local-import/first-visible-surface/surface.png",
+    "one-explicit-local-import/open-b-fixture-click.json": ".tmp/k15-controller-local-surface-commit-sdk-20261124/device/one-explicit-local-import/open-b-fixture-click.json",
+    "one-explicit-local-import/raw-hilog.log": ".tmp/k15-controller-local-surface-commit-sdk-20261124/device/one-explicit-local-import/raw-hilog.log",
+    "ordinary-play-after-eos-click.json": ".tmp/k15-controller-local-surface-commit-sdk-20261124/device/ordinary-play-after-eos-click.json",
+    "owned-library-row-after-back.json": ".tmp/k15-controller-local-surface-commit-sdk-20261124/device/owned-library-row-after-back.json",
+    "package-proof.json": ".tmp/k15-controller-local-surface-commit-sdk-20261124/package-proof.json",
+    "source-delta.json": ".tmp/k15-controller-local-surface-commit-sdk-20261124/source-delta.json",
+    "stop-and-hdc.json": ".tmp/k15-controller-local-surface-commit-sdk-20261124/device/stop-and-hdc.json"
+  }
+}

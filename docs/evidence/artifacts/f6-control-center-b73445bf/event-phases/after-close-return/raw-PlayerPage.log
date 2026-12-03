@@ -1,0 +1,6 @@
+11-25 16:44:33.692  3628  3628 I A00000/PlayerPage: EVENT first-frame
+11-25 16:44:37.997  3628  3628 I A00000/PlayerPage: SURFACE changed len=13 rect=346x264
+11-25 16:44:37.998  3628  3628 I A00000/PlayerPage: EVENT surface
+11-25 16:44:56.447  3628  3628 I A00000/PlayerPage: window playback controller release resolved
+11-25 16:44:56.456  3628  3628 I A00000/PlayerPage: window playback fd close confirmed=true
+11-25 16:44:56.457  3628  3628 I A00000/PlayerPage: LEASE released release reason=pool-dispose epoch=1

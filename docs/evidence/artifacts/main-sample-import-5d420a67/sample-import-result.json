@@ -1,0 +1,15 @@
+{
+  "pid": 3759,
+  "observedLog": [
+    "11-25 00:49:22.913  3759  3759 I A00000/ImportService: sample import done kind=video bytes=1553304"
+  ],
+  "ownRowProven": true,
+  "mediaCountAfter": 5,
+  "exactSampleTitleAfter": [
+    "示例视频（非 Picker）"
+  ],
+  "visibleImportStatus": [
+    "示例视频（非 Picker）"
+  ],
+  "fixtureSha256": "ea0262cbe938822c0b248c5c407b5edf95b578d6c5f144bd046b06c9cf3bb202"
+}

@@ -1,0 +1,52 @@
+{
+  "verifiedStageSeals": {
+    "v1": {
+      "manifestPath": ".tmp/x04-lock-policy-transaction-20261125/SHA256SUMS",
+      "files": 11,
+      "sha256": "31c35cc5f17ac04acca6e06f5475cfcd1de4339b534c11d1934c999b3c9a39ae"
+    },
+    "v2": {
+      "manifestPath": ".tmp/x04-lock-policy-transaction-v2-20261125/SHA256SUMS",
+      "files": 13,
+      "sha256": "62c4d5c147d162b6e3a66de9c0513f3f8c1030a47eae83b7a64fd1db2c235ccb"
+    },
+    "sdk": {
+      "manifestPath": ".tmp/x04-lock-policy-transaction-sdk-v2-20261125/SHA256SUMS",
+      "files": 33,
+      "sha256": "524be46982fe3bb468a77d1234eff7a8c22a43ed2f33384f88b6437eefea3e99"
+    }
+  },
+  "isolatedBaseline": {
+    "sha256": "f880c8914b7db0a1e9d5a3c603e7a602d7c8d31501440c91d0b0eb09a0c2c5d5",
+    "sourceCount": 2071
+  },
+  "sourceFiles": {
+    "added": {
+      "entry/src/main/ets/features/privacy/PlaylistLockRepository.ets": "7c7dee5bc0fdf0405a95389f9f32e467e989685a7a820d6ecc26f7aaf6176ef0",
+      "entry/src/main/ets/features/privacy/PlaylistVerifierStore.ets": "fd903dcf9c6100ae9293abc5f2c63d85cbe6c957699836faa59b38f85ab5f6e7"
+    },
+    "total": 2073
+  },
+  "isolatedCandidateSourceSha256": "cb58483866bfce758f95aea65862fa4ae19ca227d4e16e7c1d0235bb4ca1314c",
+  "checkedOriginalFiles": {
+    "v1": {
+      "host-results.log": "89cb585fba4a8a281d07d75ee92d4cd83dc4e4ec4e808fdc0faa7860963b6201",
+      "source-receipt.json": "2e313ff192d32b63c8ecbf2061df7142fb0e6f3da3875b1294ccee68e43937fc"
+    },
+    "v2": {
+      "host.cjs": "491965ac2985c1bc1d639043a1fc6ba2e4548425dd1e9139a6f3f38e3f6344ea",
+      "host-v1-results.log": "e8ffa8281f814fb1839c77f3a1b9e123a2afe1eacd6b6769f268662d7d9d669a",
+      "host-results.log": "4413d869928c5723a14df000261337d5acfe67289eb7eab6af868c933bcb9364",
+      "source-receipt.json": "357871e306ac1c74889290cef4479fd3cca5eb8da6b0ccb103cf1fc2c8193e58",
+      "playlist-lock-transaction-v1-to-v2.patch": "59ca829a20b3c20d62bc59990b1be2bc7e961f72815b00ad1a5c8adfecdead03"
+    },
+    "sdk": {
+      "source-receipt.json": "356a8d23d0c678a7ff95544dd7ecdbd3d49123d7e6b9f54019b30a6ea2254c13",
+      "build-receipt.json": "9108b61f5fd813284aacbc34b7c42bbeb1be3129fff715882debfa38598f9435",
+      "compile-only-source-receipt.json": "ccddff9209026f2545df82ce19c8a9366e9e7d51692843bcf86810975c7a4c5d",
+      "compile-only-build-receipt.json": "0b78c37914860e333a7c84098b0d12674e509a3548138c5f547f2a4671db7f96",
+      "package-proof.json": "a92696c596a97173f843ba7d4890c7f04b01a63d25b3c481bbe39499060abc0b",
+      "cleanup-proof.json": "6b62a80072508906a09d6f8e8eeeaad140aeed266d977ab59926ffd21bd699d4"
+    }
+  }
+}

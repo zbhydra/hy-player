@@ -1,0 +1,17 @@
+== L-19 final install v2 ==
+host_time=2026-11-15T10:37:59+0800
+hap=docs/evidence/artifacts/m2download-8647975c-signed.hap
+8647975cf16b0a77208860c1ea4a88c050549e51412baf0a4ed684313599fd83 *docs/evidence/artifacts/m2download-8647975c-signed.hap
+-- device 127.0.0.1:10020 10:38:00 --
+[Info]App install path:E:\work\project\hy-player\docs/evidence/artifacts/m2download-8647975c-signed.hap msg:install bundle successfully. 
+AppMod finish
+exit=0
+-- device 127.0.0.1:10057 10:38:01 --
+[Info]App install path:E:\work\project\hy-player\docs/evidence/artifacts/m2download-8647975c-signed.hap msg:install bundle successfully. 
+AppMod finish
+exit=0
+-- device 127.0.0.1:5555 10:38:03 --
+[Info]App install path:E:\work\project\hy-player\docs/evidence/artifacts/m2download-8647975c-signed.hap msg:install bundle successfully. 
+AppMod finish
+exit=0
+finished=2026-11-15T10:38:04+0800

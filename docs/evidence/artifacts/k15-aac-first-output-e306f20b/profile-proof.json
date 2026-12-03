@@ -1,0 +1,13 @@
+{
+  "verifiedPackages": {
+    "c706": "c70627f321a00b1d5570ed518ee32657361f80649cbb4ca4bc70f0ddbbb1798c",
+    "42a": "42a8e9408df091ae17bf3e3fa93bdd2547dc2f31e3acbeed44d95625fa77f4f4",
+    "053c": "053c1889a6ad0bcd8ee1da5795e6b4f0d079adce9378a0bed4c86faa6aa7b5e8",
+    "diagnostic": "e306f20b2e226788c63937c1b2da18cd285a31089d3b4cf785d3ab8ac6f7d8ef"
+  },
+  "appAndProfileVerification": true,
+  "identicalCertificateChainAndProfile": true,
+  "authorizedDebugDevices": 1,
+  "certificateChainSha256": "c8786c2f7995832244532be868b61abf3911dc3072e928e82530f6b4f713ce4d",
+  "debugProfileSha256": "f921f2efe472536b0b247f8f25d98c6addae8402351f8666314b891910ec5227"
+}

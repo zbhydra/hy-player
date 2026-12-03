@@ -1,0 +1,25 @@
+{
+  "signedPackage": {
+    "source": ".tmp/gt1-hls-runtime-sdk-probe-v2-20261124/gt1-hls-runtime-sdk-v2-signed.hap",
+    "sha256": "48cff27eef69e43e4cbd44a47e2dfd8ea2c0ac4d818b069140e1cb5d0208d110"
+  },
+  "originalBuildManifest": {
+    "source": ".tmp/gt1-hls-runtime-sdk-probe-v2-20261124/SHA256SUMS",
+    "entries": 73,
+    "sha256": "8e441ba335d44af6261a9b1578ae20aeb2aeda63a784f1584d5339afdb9a196f"
+  },
+  "originalSourceManifest": {
+    "source": ".tmp/gt1-hls-runtime-sdk-probe-v2-20261124/source.sha256",
+    "entries": 61,
+    "sha256": "fe071b89712673a83888017e278ed37d56a43072779783e610c7fbe728c07cdb"
+  },
+  "originalDeviceManifest": {
+    "source": ".tmp/gt1-hls-runtime-sdk-probe-v2-20261124/device/device-artifacts.sha256",
+    "entries": 80,
+    "sha256": "2b3efc5c179d41db85c85bd3cf5e88a9c59c98ba0ef733afcd6b0cf42c86bbc1"
+  },
+  "releaseJoinSource": {
+    "source": ".tmp/gt1-hls-runtime-sdk-probe-v2-20261124/probe/entry/src/main/ets/pages/Index.ets",
+    "sha256": "a09845e12738d0edbeddc5f4ed1717791acbf2afc1a68f32c5c5a1425bdf1f8a"
+  }
+}

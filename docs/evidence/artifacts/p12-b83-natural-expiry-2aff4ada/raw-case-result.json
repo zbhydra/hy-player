@@ -1,0 +1,8 @@
+{
+  "isolatedBundle": "com.dynoai.hyplayer.x04librarytest",
+  "isolatedPackageSha256": "2aff4ada2fb6db34089f1bd3224c5b0463819e5152e2c105ff08f7868d046612",
+  "coldReadback": false,
+  "introUndo": false,
+  "nextAudioProgress": true,
+  "errors": {}
+}

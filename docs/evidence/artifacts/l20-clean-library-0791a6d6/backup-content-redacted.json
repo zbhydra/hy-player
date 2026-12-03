@@ -1,0 +1,35 @@
+{
+  "at": "2026-11-23T19:16:52.200+08:00",
+  "foreground": {
+    "bundle": "com.dynoai.hyplayer.l20backup",
+    "pid": "3185",
+    "focusWindow": "28",
+    "windowName": "l20backup0"
+  },
+  "exactName": "L20Fixture-20261123.hyplayer-backup",
+  "path": "/storage/media/100/local/files/Docs/Download/L20Fixture-20261123.hyplayer-backup",
+  "sha256": "de54f2509366ee624ba5cd68f2858cc2457eb0ef716480c33dda356636576b63",
+  "bytes": 1136,
+  "schemaVersion": 1,
+  "speed": 1.5,
+  "itemCount": 2,
+  "exactOwnItems": true,
+  "aFavorite": true,
+  "bFavorite": false,
+  "aPositionMs": 34067,
+  "bPositionMs": 0,
+  "playlistCount": 1,
+  "exactListAndOrder": true,
+  "fakeAssetMarkerAbsent": true,
+  "credentialAndPathKeysAbsent": true,
+  "sourcePathsAndUrlsAbsent": true,
+  "exportKeys": [
+    "appVersion",
+    "exclusionRules",
+    "exportedAt",
+    "items",
+    "playlists",
+    "schemaVersion",
+    "settings"
+  ]
+}

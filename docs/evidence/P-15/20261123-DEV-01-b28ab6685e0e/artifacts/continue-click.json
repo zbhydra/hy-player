@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-23T18:13:19.589+08:00",
+  "pid": "11857",
+  "heading": {
+    "text": "继续观看",
+    "type": "Text",
+    "id": "",
+    "bounds": "[0,835][1320,891]",
+    "enabled": "true"
+  },
+  "ownedCard": {
+    "text": "P15-M0-owned-clock-20261123",
+    "type": "Text",
+    "id": "",
+    "bounds": "[72,1287][564,1333]",
+    "enabled": "true"
+  }
+}

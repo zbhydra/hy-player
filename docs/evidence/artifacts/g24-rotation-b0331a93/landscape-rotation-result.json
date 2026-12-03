@@ -1,0 +1,64 @@
+{
+  "pid": 3537,
+  "direction": "LANDSCAPE",
+  "clickedLocalizedOuterRow": {
+    "id": "",
+    "type": "Row",
+    "text": "旋转屏幕, 当前竖屏 · 点击切换横屏, 切换",
+    "description": "当前竖屏",
+    "bounds": "[51,1859][1269,2015]",
+    "visible": "true",
+    "enabled": "true",
+    "hostWindowId": "28",
+    "accessibilityId": "1383",
+    "className": null,
+    "selected": "false"
+  },
+  "nativeAcknowledgment": "11-25 15:49:25.041  3537  3537 I A00000/PlayerPage: ORIENTATION applied=LANDSCAPE",
+  "before": {
+    "id": "",
+    "type": "XComponent",
+    "text": "",
+    "description": "",
+    "bounds": "[0,0][1320,2232]",
+    "visible": "true",
+    "enabled": "true",
+    "hostWindowId": "28",
+    "accessibilityId": "956",
+    "className": null,
+    "selected": "false"
+  },
+  "after": {
+    "id": "",
+    "type": "XComponent",
+    "text": "",
+    "description": "",
+    "bounds": "[0,0][2232,1320]",
+    "visible": "true",
+    "enabled": "true",
+    "hostWindowId": "28",
+    "accessibilityId": "956",
+    "className": null,
+    "selected": "false"
+  },
+  "beforeSize": [
+    1320,
+    2232
+  ],
+  "afterSize": [
+    2232,
+    1320
+  ],
+  "sameWindowId": true,
+  "lastNativeTimeBefore": [
+    4026,
+    "11-25 15:49:13.547  3537  3537 I A00000/AvProbe: timeUpdate position=4026ms duration=75000ms"
+  ],
+  "newPageEvents": [
+    "11-25 15:49:24.580  3537  3537 I A00000/PlayerPage: SHEET close kind=more",
+    "11-25 15:49:25.040  3537  3537 I A00000/PlayerPage: ACTION orientation=LANDSCAPE",
+    "11-25 15:49:25.041  3537  3537 I A00000/PlayerPage: ORIENTATION applied=LANDSCAPE",
+    "11-25 15:49:25.567  3537  3537 I A00000/PlayerPage: WINDOW size=744x440 landscape",
+    "11-25 15:49:25.634  3537  3537 I A00000/PlayerPage: SURFACE changed len=13 rect=2232x1320"
+  ]
+}

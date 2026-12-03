@@ -1,0 +1,59 @@
+TAP version 13
+# Subtest: the two quota clocks implement 20/s token refill with burst 40 and a 40/s per-IP window
+ok 1 - the two quota clocks implement 20/s token refill with burst 40 and a 40/s per-IP window
+  ---
+  type: 'test'
+  ...
+# Subtest: standard Cast+ uses the session token while OS peer addresses stay transport scope only
+ok 2 - standard Cast+ uses the session token while OS peer addresses stay transport scope only
+  ---
+  type: 'test'
+  ...
+# Subtest: independent address provenance retains the exact-peer policy
+ok 3 - independent address provenance retains the exact-peer policy
+  ---
+  type: 'test'
+  ...
+# Subtest: unique real Cast+ output, active video session and consent are required before binding
+ok 4 - unique real Cast+ output, active video session and consent are required before binding
+  ---
+  type: 'test'
+  ...
+# Subtest: disconnect removes the token, closes accepted sockets, and a second listener cannot claim the same media
+ok 5 - disconnect removes the token, closes accepted sockets, and a second listener cannot claim the same media
+  ---
+  type: 'test'
+  ...
+# Subtest: network or active AVSession replacement invalidates the route at the next native destination proof
+ok 6 - network or active AVSession replacement invalidates the route at the next native destination proof
+  ---
+  type: 'test'
+  ...
+# Subtest: revocation stops the listener even while an accepted socket has not acknowledged close
+ok 7 - revocation stops the listener even while an accepted socket has not acknowledged close
+  ---
+  type: 'test'
+  ...
+# Subtest: four active authorized HTTP responses are shared across two admissions, including HEAD
+ok 8 - four active authorized HTTP responses are shared across two admissions, including HEAD
+  ---
+  type: 'test'
+  ...
+# Subtest: socket quota is shared across admissions and still counts an unacknowledged close
+ok 9 - socket quota is shared across admissions and still counts an unacknowledged close
+  ---
+  type: 'test'
+  ...
+# Subtest: rate is actually enforced before authorization and separately after a matching token
+ok 10 - rate is actually enforced before authorization and separately after a matching token
+  ---
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

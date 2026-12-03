@@ -1,0 +1,5 @@
+453ba7d210e723095a864e5e464cacd9331e82b61a5d45201b3d3e3831d214d8 *docs/evidence/artifacts/l06-453ba7d2-signed.hap
+0b070bafeba106ba9e382d355ecb2bd33150e4daf339192243429dfb4f8d3020 *docs/evidence/artifacts/l06-453ba7d2-unsigned.hap
+e45d881c007122a4ccbe7fa2ee946be96afd61842118b7a4611d279c7d11ed9d *docs/evidence/artifacts/l06-install.log
+0c118cd6ae9928957a4c1f3d9f8bdcb72b2f32265f9b47412f51ca471722f723 *docs/evidence/screenshots/M2/thumbnail/l06-regenerated.jpg
+cb05ae1e94c56abc184cbd9d425d30ab03cb298ea296699dc457277ed5d6655f *docs/evidence/screenshots/M2/thumbnail/l06-selected.jpg

@@ -1,0 +1,33 @@
+{
+  "signedPackage": {
+    "source": ".tmp/gt1-hls-runtime-sdk-probe-20261124/gt1-hls-runtime-sdk-signed.hap",
+    "sha256": "1ba81054b0cb0dbf25cedef61ee967c5879063c75af21b9660099dd45fd1785a"
+  },
+  "originalBuildManifest": {
+    "source": ".tmp/gt1-hls-runtime-sdk-probe-20261124/SHA256SUMS",
+    "entries": 75,
+    "sha256": "600d70124b93d88c3c992838089261ed9b1d677d02bc40b722f8c5ab4f1306c6"
+  },
+  "originalDeviceManifests": {
+    "blockedBeforeInstall": {
+      "source": ".tmp/gt1-hls-runtime-sdk-probe-20261124/device/device-artifacts.sha256",
+      "entries": 16,
+      "sha256": "899f371dd7b223cebba54f2491e95cdc9b85f3b0c72c6213ab6b42b8fbdf7f3b"
+    },
+    "installedRetest": {
+      "source": ".tmp/gt1-hls-runtime-sdk-probe-20261124/device-retest/device-artifacts.sha256",
+      "entries": 28,
+      "sha256": "0291df7ea9531faec0406e89bf7912df4f48a936ad9d0346986ae035da488c4f"
+    }
+  },
+  "packagedRootInspection": {
+    "member": "resources/rawfile/hls/master.m3u8",
+    "sha256": "4392d27d5752e6ccd17a280f1928b10a3c090b71310a05cf4e2eb97c3cef64cc",
+    "bytes": 94,
+    "codecsAttributePresent": false
+  },
+  "sameEmulatorLaneShutdown": {
+    "path": "../k15-continuous-audio-v1-75da7b7c/stop-and-hdc.json",
+    "sha256": "307f4c92a93525f6dfb2d2f61a3ba077a5ab63bce625ce6fc07114e6470282ca"
+  }
+}

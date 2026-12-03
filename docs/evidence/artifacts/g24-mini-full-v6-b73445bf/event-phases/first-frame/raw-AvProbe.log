@@ -1,0 +1,12 @@
+11-25 16:05:12.213  3963  3963 I A00000/AvProbe: createAVPlayer ok state=idle surfaces=true
+11-25 16:05:12.216  3963  3963 I A00000/AvProbe: open source kind=fd
+11-25 16:05:12.243  3963  3963 I A00000/AvProbe: stateChange initialized reason=USER
+11-25 16:05:12.245  3963  3963 I A00000/AvProbe: prepare() call
+11-25 16:05:12.593  3963  3963 I A00000/AvProbe: timeUpdate position=0ms duration=75000ms
+11-25 16:05:12.593  3963  3963 I A00000/AvProbe: stateChange prepared reason=USER
+11-25 16:05:12.594  3963  3963 I A00000/AvProbe: prepared duration=75000ms video=320x180
+11-25 16:05:12.596  3963  3963 I A00000/AvProbe: play() call state=prepared reason=user
+11-25 16:05:12.707  3963  3963 I A00000/AvProbe: startRenderFrame (first frame handed to display module)
+11-25 16:05:12.799  3963  3963 I A00000/AvProbe: stateChange playing reason=USER
+11-25 16:05:12.799  3963  3963 I A00000/AvProbe: PLAYER state ready -> playing
+11-25 16:05:13.593  3963  3963 I A00000/AvProbe: timeUpdate position=1050ms duration=75000ms

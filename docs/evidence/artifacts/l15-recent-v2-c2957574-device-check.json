@@ -1,0 +1,192 @@
+{
+  "date": "2026-11-23",
+  "environment": "API 26 x86_64 M0_Phone_Land emulator",
+  "evidence_scope": "E",
+  "build": {
+    "sdk": "26.0.0.105",
+    "build_seconds": 18.693,
+    "source_inputs": 2052,
+    "source_manifest_sha256": "5ee2dda8b0939614780be1453094b64fd3333d46b942a45973123ef4862ba4c4",
+    "reviewed_source_sha256": {
+      "entry/src/main/ets/features/library/RecentLibraryIndex.ets": "fab1fb709de501da655b32d6ffa358bd7c3ece78ecb2bbed30441250a6e56263",
+      "entry/src/main/ets/features/library/components/PosterDataSource.ets": "2916a4b74a9e9db72d986dc9d5dd41f8a27680d731a6f4d530915978e338f09f",
+      "entry/src/main/ets/pages/LibraryPage.ets": "0da76339ec5683373a5ccb31fa00a26978ce7d4f30af3e7694094c5b440787a4"
+    },
+    "signed_hap": {
+      "sha256": "c2957574843b92829075a5feeec15f2226b67a33c2711295d4d0a1ec814ad24f",
+      "bytes": 11451644
+    },
+    "unsigned_hap": {
+      "sha256": "6f3e2a043eb00ca514e650161291469768d3b6d81ec27b298313b21997e8b9c0",
+      "bytes": 11347443
+    },
+    "sdk_signed_and_verified": true,
+    "identical_signed_payload_items": 26,
+    "extra_signed_zip_member": ".pages.info",
+    "reviewed_comparison_newer_locale_paths": [
+      "entry/src/main/resources/base/element/string.json",
+      "entry/src/main/resources/en_US/element/string.json",
+      "entry/src/main/resources/zh_Hant/element/string.json"
+    ]
+  },
+  "provenance": {
+    "device_manifest_sha256": "15c5c2023dd3039e371765feb9dc66ccf62a3db0b1678f50e88060a40c343e2a",
+    "checked_manifest_entries": 58,
+    "original_acceptance_sha256": "b064b00e95a3154ba1fa3100ff9aa4df16edbb3b6cb91321513dc0eb35005fc3",
+    "sdk_signing_receipt_sha256": "e292ae35e3bb66db264a0f2e9db1625528e4803a91897d508b3849ee447b14f9"
+  },
+  "host": {
+    "candidate_manifest_sha256": "019cb15cca14026dad25bd341bc118d9b44cc992c5d624b3498dcd36f6c5e248",
+    "candidate_passed": 57,
+    "candidate_suites": [
+      {
+        "log": "recent-host.log",
+        "passed": 14,
+        "sha256": "9580885894f66dc3c8980d4cc189afcf975182c7b7ba950cdb8a37f024e1e38f"
+      },
+      {
+        "log": "sandbox-host.log",
+        "passed": 8,
+        "sha256": "5f2cb7057b24799c38df8d375bb8370e5d8696bbaa6955690a652bae5781f339"
+      },
+      {
+        "log": "export-host.log",
+        "passed": 13,
+        "sha256": "a4d76b4086a7b88938be6a4b8d5e006095195836adc43ace644335351e70500c"
+      },
+      {
+        "log": "keep-host.log",
+        "passed": 22,
+        "sha256": "44336c3f6898643576b6070e6e0f8043dcad3d6c52fba40e6ae9a33dbf5c7da8"
+      }
+    ],
+    "integrated_passed": 14,
+    "integrated_log_sha256": "f79a63ad4cd15505580f0f1d10f4e3ec021296daa49dce105a5f63ff6539046a"
+  },
+  "library": {
+    "baseline_total": 4,
+    "system_file_picker_uri_imports": 56,
+    "initial_single_controls": 2,
+    "further_individual_receipts": 54,
+    "receipt_sha256": "5fff8d99c6b8a16c6066c134a0ff6f1057c5898d1514bd1afb861639531a1ef3",
+    "verified_boundary_totals": [
+      50,
+      51,
+      60
+    ],
+    "boundary_receipts": {
+      "50": {
+        "total": 50,
+        "receipt_sha256": "a83826adf613e6f9244127d4ed852d146580d77af3c5aeced551605d72918a90"
+      },
+      "51": {
+        "total": 51,
+        "receipt_sha256": "7554bb83624832e4a0aa06f19286b5e287e0ccb720a4ecffe31576894753c771"
+      }
+    },
+    "ui_test_tree_viewports": 19,
+    "displayed_owned_fixture_titles_in_order": [
+      "L15Recent-0f5c41-56",
+      "L15Recent-0f5c41-55",
+      "L15Recent-0f5c41-54",
+      "L15Recent-0f5c41-53",
+      "L15Recent-0f5c41-52",
+      "L15Recent-0f5c41-51",
+      "L15Recent-0f5c41-50",
+      "L15Recent-0f5c41-49",
+      "L15Recent-0f5c41-48",
+      "L15Recent-0f5c41-47",
+      "L15Recent-0f5c41-46",
+      "L15Recent-0f5c41-45",
+      "L15Recent-0f5c41-44",
+      "L15Recent-0f5c41-43",
+      "L15Recent-0f5c41-42",
+      "L15Recent-0f5c41-41",
+      "L15Recent-0f5c41-40",
+      "L15Recent-0f5c41-39",
+      "L15Recent-0f5c41-38",
+      "L15Recent-0f5c41-37",
+      "L15Recent-0f5c41-36",
+      "L15Recent-0f5c41-35",
+      "L15Recent-0f5c41-34",
+      "L15Recent-0f5c41-33",
+      "L15Recent-0f5c41-32",
+      "L15Recent-0f5c41-31",
+      "L15Recent-0f5c41-30",
+      "L15Recent-0f5c41-29",
+      "L15Recent-0f5c41-28",
+      "L15Recent-0f5c41-27",
+      "L15Recent-0f5c41-26",
+      "L15Recent-0f5c41-25",
+      "L15Recent-0f5c41-24",
+      "L15Recent-0f5c41-23",
+      "L15Recent-0f5c41-22",
+      "L15Recent-0f5c41-21",
+      "L15Recent-0f5c41-20",
+      "L15Recent-0f5c41-19",
+      "L15Recent-0f5c41-18",
+      "L15Recent-0f5c41-17",
+      "L15Recent-0f5c41-16",
+      "L15Recent-0f5c41-15",
+      "L15Recent-0f5c41-14",
+      "L15Recent-0f5c41-11",
+      "L15Recent-0f5c41-10",
+      "L15Recent-0f5c41-09",
+      "L15Recent-0f5c41-08",
+      "L15Recent-0f5c41-07",
+      "L15Recent-0f5c41-06",
+      "L15Recent-0f5c41-05",
+      "L15Recent-0f5c41-04",
+      "L15Recent-0f5c41-03",
+      "L15Recent-0f5c41-02",
+      "L15Recent-0f5c41-01",
+      "L15Recent-0f5c41-12",
+      "L15Recent-0f5c41-13"
+    ],
+    "reverse_import_order_matches": true,
+    "scroll_summary_sha256": "275b74e748adbc489d06e9f555ee8a152744b2b560d922e8bcbf512903206fe2"
+  },
+  "playback": {
+    "fixture": "L15Recent-0f5c41-02",
+    "recent_ordinal": 53,
+    "library_handoff_items": 60,
+    "zero_based_item_index": 52,
+    "fd_bytes": 16453,
+    "duration_ms": 4048,
+    "observed_playing_progress_ms": 1038,
+    "paused_observed": true,
+    "full_queue_panel_sampled": false,
+    "native_log_sha256": "55362ecea3c1a7bde9be1f76d4bd89d610dc0c9696579f11bb22b9893ed332a4"
+  },
+  "privacy": {
+    "matching_counts": [
+      56,
+      55,
+      55,
+      56
+    ],
+    "reentry_kept_hidden": true,
+    "raw_summary_sha256": "5aab315f3ab734cff45b4a1e6c7e4c9c4d5d93d93f339d61fd00c113574f1e45"
+  },
+  "audio_picker_control": {
+    "submitted_selection_count": 50,
+    "observation_window_seconds": 30,
+    "library_total_after_observation": 4,
+    "picker_summary_sha256": "6aaaf4210b8bd40e5faaecaccea00dc4f60dc93ba7e50d7b85e4dd22e948fa44"
+  },
+  "runtime_index": {
+    "configured_storage": "memory",
+    "matching_index_log_lines": 0,
+    "per_index_allocations_verified": false
+  },
+  "cleanup": {
+    "removed_owned_library_rows": 56,
+    "removed_owned_download_files": 56,
+    "restored_library_items": 4,
+    "restored_all_list_recent": true,
+    "retained_main": true,
+    "test_emulator_stopped": true,
+    "hdc_targets_and_forwarding_empty": true
+  },
+  "scope": "Stock UI with synthetic local media. Full queue panel, native memory-index hit and allocation data, and 10,000-item physical-device performance remain pending."
+}

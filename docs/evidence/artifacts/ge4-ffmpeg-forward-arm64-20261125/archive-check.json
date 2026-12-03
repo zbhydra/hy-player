@@ -1,0 +1,177 @@
+{
+  "originalCaptureManifest": {
+    "path": ".tmp/ge4-ffmpeg-forward-arm64-20261125/SHA256SUMS",
+    "bytes": 3805,
+    "sha256": "f93fb9b2b0b53e3b6e58316cb6dfdf8abd227f66282f2e14c994c5038bc8dc05",
+    "entries": 41,
+    "memberBase": ".tmp/ge4-ffmpeg-forward-arm64-20261125"
+  },
+  "sourceTar": {
+    "path": "entry/src/main/cpp/thirdparty/sources/ffmpeg-9.0.2.tar.xz",
+    "bytes": 12040788,
+    "sha256": "8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e"
+  },
+  "priorUnmodifiedReleaseHap": {
+    "path": ".tmp/main-sample-import-commit-sdk-20261125/hyplayer-sample-import-commit-release-unsigned.hap",
+    "bytes": 16165574,
+    "sha256": "52a03ef730acf27d294afeba193e5e5b7741a100789252d677a3c4686249244f"
+  },
+  "linkedObjectsArchive": {
+    "path": ".tmp/ge4-ffmpeg-forward-arm64-20261125/linked-objects.tar.gz",
+    "bytes": 3479057,
+    "sha256": "695a41746d18580f52b59b76ae6003993bf76406b7ef3665b63cd290921972aa",
+    "entries": 525,
+    "uncompressedObjectBytes": 10184632
+  },
+  "unstrippedLibrariesArchive": {
+    "path": ".tmp/ge4-ffmpeg-forward-arm64-20261125/linked-unstripped.tar.gz",
+    "bytes": 2924925,
+    "sha256": "1a852b67ab46f92a146b89ce460375fc5bd0e8d2197e61c38a547c075aac1931",
+    "entries": 5,
+    "uncompressedElfBytes": 7050352
+  },
+  "freshStrippedLibraries": {
+    "libavcodec.so.63": {
+      "path": ".tmp/ge4-ffmpeg-forward-arm64-20261125/lib/libavcodec.so.63",
+      "bytes": 3760544,
+      "sha256": "8fb5fef559c7ef2a8a1ed202ccda0f9de0514f53d663001618307089331406d6"
+    },
+    "libavformat.so.63": {
+      "path": ".tmp/ge4-ffmpeg-forward-arm64-20261125/lib/libavformat.so.63",
+      "bytes": 600512,
+      "sha256": "afe1ccbce165510fceda8c4b16fa3502c008aca81176ec9f4788366f9a478b1e"
+    },
+    "libavutil.so.61": {
+      "path": ".tmp/ge4-ffmpeg-forward-arm64-20261125/lib/libavutil.so.61",
+      "bytes": 685400,
+      "sha256": "b04f8245414b728f5181890dc1dd6cd0a2c1394a63c9cfc614dc3d3c01c9086f"
+    },
+    "libswresample.so.7": {
+      "path": ".tmp/ge4-ffmpeg-forward-arm64-20261125/lib/libswresample.so.7",
+      "bytes": 92280,
+      "sha256": "e07dc540d8bff4e1558b0d99a65da2f3c062de0ac65da21de702e0176f5940f2"
+    },
+    "libswscale.so.10": {
+      "path": ".tmp/ge4-ffmpeg-forward-arm64-20261125/lib/libswscale.so.10",
+      "bytes": 1025488,
+      "sha256": "6aa30495f72ef35ab3f789efb531fab99b781fb6e31cf90ba0f0fa2d346fce09"
+    }
+  },
+  "oldStrippedLibraries": {
+    "libavcodec.so.63": {
+      "path": "entry/src/main/cpp/thirdparty/arm64-v8a/lib/libavcodec.so.63",
+      "bytes": 3760304,
+      "sha256": "a815889f964b6b9fe44a039cd08bd00b4015b7a949000bbe578f3c5370e45820"
+    },
+    "libavformat.so.63": {
+      "path": "entry/src/main/cpp/thirdparty/arm64-v8a/lib/libavformat.so.63",
+      "bytes": 600288,
+      "sha256": "d901737c3c3175729ca239b8fec33594313856cc82a34291116727dc9a6588a1"
+    },
+    "libavutil.so.61": {
+      "path": "entry/src/main/cpp/thirdparty/arm64-v8a/lib/libavutil.so.61",
+      "bytes": 685176,
+      "sha256": "3321f76b7e97ddd60ea61a8139d8a4226794d766692b866525eec02540401208"
+    },
+    "libswresample.so.7": {
+      "path": "entry/src/main/cpp/thirdparty/arm64-v8a/lib/libswresample.so.7",
+      "bytes": 92056,
+      "sha256": "6e82b13f93c4c54c32d39e483cb1afc8bbe2fad30ebe63558447d2f4d38e3356"
+    },
+    "libswscale.so.10": {
+      "path": "entry/src/main/cpp/thirdparty/arm64-v8a/lib/libswscale.so.10",
+      "bytes": 1025248,
+      "sha256": "37f371b667cd75d79f5e8f0435bd296cc558b9635485111342089ffce7c0dbaf"
+    }
+  },
+  "clangLinkTraces": {
+    "libavcodec.so.63": {
+      "path": ".tmp/ge4-ffmpeg-forward-arm64-20261125/links/libavcodec.so.63.clang-stderr",
+      "bytes": 9856,
+      "sha256": "9b8c765a5c00951314ee62716481de4f9007efe4fce17782c51715e008042c0f"
+    },
+    "libavformat.so.63": {
+      "path": ".tmp/ge4-ffmpeg-forward-arm64-20261125/links/libavformat.so.63.clang-stderr",
+      "bytes": 4542,
+      "sha256": "fb1037c5509d2bbdd475d8e057cca07f7f336b0725ff931c808c30770b6dc7ff"
+    },
+    "libavutil.so.61": {
+      "path": ".tmp/ge4-ffmpeg-forward-arm64-20261125/links/libavutil.so.61.clang-stderr",
+      "bytes": 4770,
+      "sha256": "9ea24ff79d051ad9ff64b505f2d42f86f0e87343f4cc309f5dc87c33de89d883"
+    },
+    "libswresample.so.7": {
+      "path": ".tmp/ge4-ffmpeg-forward-arm64-20261125/links/libswresample.so.7.clang-stderr",
+      "bytes": 3004,
+      "sha256": "9fc71131ce9f236f3714383175e7356d87f81ef373d0312dd0e61dde2c194e7d"
+    },
+    "libswscale.so.10": {
+      "path": ".tmp/ge4-ffmpeg-forward-arm64-20261125/links/libswscale.so.10.clang-stderr",
+      "bytes": 3709,
+      "sha256": "6b9627ade9e067033afaaa1f6dd9e2a25b433f82e2304863ea5cc11689ccd007"
+    }
+  },
+  "retainedSourceConfiguration": {
+    "config.log": {
+      "path": ".tmp/ge4-ffmpeg-forward-arm64-20261125/config/config.log",
+      "bytes": 835984,
+      "sha256": "7e70c6c172ad38800b25af0000ef33a1a1107deec4e3af118fbe6688df5bdb8c"
+    },
+    "config.mak": {
+      "path": ".tmp/ge4-ffmpeg-forward-arm64-20261125/config/config.mak",
+      "bytes": 91802,
+      "sha256": "184b97a2a4e184b59ad60d941f0ae480e04f389ac41b07c3683654da78f9b2f4"
+    },
+    "ffmpeg.txt": {
+      "path": ".tmp/ge4-ffmpeg-forward-arm64-20261125/config/ffmpeg.txt",
+      "bytes": 1590,
+      "sha256": "cc742661bf8ac0cd1bd59904a5ad4b25c7d5563e7e7db0d35d69d13aef09288f"
+    }
+  },
+  "originalLocalChecker": {
+    "path": ".tmp/ge4-ffmpeg-forward-arm64-20261125/record-build.py",
+    "bytes": 22886,
+    "sha256": "be18957a2626aab743c1b7bc5f727d256ae714f545c2f8f50aa7f141894c4b6a"
+  },
+  "counts": {
+    "normalizedConfigureArguments": 33,
+    "actualLldInvocations": 5,
+    "objects": 525,
+    "uniqueObjectsWithMapEntries": 515,
+    "mapEntriesByLibrary": {
+      "libavcodec.so.63": 275,
+      "libavformat.so.63": 83,
+      "libavutil.so.61": 99,
+      "libswresample.so.7": 13,
+      "libswscale.so.10": 45
+    },
+    "compilerRuntimeArchiveExtractions": {
+      "libavutil.so.61": 5,
+      "libswscale.so.10": 4
+    },
+    "strippedElfBytes": 6164224,
+    "removedWorkTreeBytes": 146519291
+  },
+  "copiedFrom": {
+    "build-receipt.json": ".tmp/ge4-ffmpeg-forward-arm64-20261125/build-receipt.json",
+    "cleanup.json": ".tmp/ge4-ffmpeg-forward-arm64-20261125/cleanup.json",
+    "config/config.h": ".tmp/ge4-ffmpeg-forward-arm64-20261125/config/config.h",
+    "config/config_components.h": ".tmp/ge4-ffmpeg-forward-arm64-20261125/config/config_components.h",
+    "config/libavcodec.ver": ".tmp/ge4-ffmpeg-forward-arm64-20261125/config/libavcodec.ver",
+    "config/libavformat.ver": ".tmp/ge4-ffmpeg-forward-arm64-20261125/config/libavformat.ver",
+    "config/libavutil.ver": ".tmp/ge4-ffmpeg-forward-arm64-20261125/config/libavutil.ver",
+    "config/libswresample.ver": ".tmp/ge4-ffmpeg-forward-arm64-20261125/config/libswresample.ver",
+    "config/libswscale.ver": ".tmp/ge4-ffmpeg-forward-arm64-20261125/config/libswscale.ver",
+    "link-evidence.json": ".tmp/ge4-ffmpeg-forward-arm64-20261125/link-evidence.json",
+    "links/libavcodec.so.63.map.gz": ".tmp/ge4-ffmpeg-forward-arm64-20261125/links/libavcodec.so.63.map.gz",
+    "links/libavcodec.so.63.why-extract.tsv.gz": ".tmp/ge4-ffmpeg-forward-arm64-20261125/links/libavcodec.so.63.why-extract.tsv.gz",
+    "links/libavformat.so.63.map.gz": ".tmp/ge4-ffmpeg-forward-arm64-20261125/links/libavformat.so.63.map.gz",
+    "links/libavformat.so.63.why-extract.tsv.gz": ".tmp/ge4-ffmpeg-forward-arm64-20261125/links/libavformat.so.63.why-extract.tsv.gz",
+    "links/libavutil.so.61.map.gz": ".tmp/ge4-ffmpeg-forward-arm64-20261125/links/libavutil.so.61.map.gz",
+    "links/libavutil.so.61.why-extract.tsv.gz": ".tmp/ge4-ffmpeg-forward-arm64-20261125/links/libavutil.so.61.why-extract.tsv.gz",
+    "links/libswresample.so.7.map.gz": ".tmp/ge4-ffmpeg-forward-arm64-20261125/links/libswresample.so.7.map.gz",
+    "links/libswresample.so.7.why-extract.tsv.gz": ".tmp/ge4-ffmpeg-forward-arm64-20261125/links/libswresample.so.7.why-extract.tsv.gz",
+    "links/libswscale.so.10.map.gz": ".tmp/ge4-ffmpeg-forward-arm64-20261125/links/libswscale.so.10.map.gz",
+    "links/libswscale.so.10.why-extract.tsv.gz": ".tmp/ge4-ffmpeg-forward-arm64-20261125/links/libswscale.so.10.why-extract.tsv.gz"
+  }
+}

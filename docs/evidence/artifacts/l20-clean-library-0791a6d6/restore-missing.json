@@ -1,0 +1,21 @@
+{
+  "at": "2026-11-23T19:22:05.880+08:00",
+  "foreground": {
+    "bundle": "com.dynoai.hyplayer.l20backup",
+    "pid": "3185",
+    "focusWindow": "28",
+    "windowName": "l20backup0"
+  },
+  "previewItems": 2,
+  "previewPlaylists": 1,
+  "actualOverwrite": true,
+  "matchLog": {
+    "matched": 0,
+    "skipped": 2,
+    "traceLine": "11-23 19:21:32.417  3185  3185 I A00000/BackupService: backup restored matched=0 skipped=2"
+  },
+  "libraryCount": 0,
+  "namedPlaylistPresent": true,
+  "namedPlaylistMemberCount": 0,
+  "emptyScreenLabels": 2
+}

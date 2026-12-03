@@ -1,0 +1,6 @@
+11-12 17:53:03.557 19235 19235 I A00000/PlayerController: open item id=mmwdc7rmucyh start=30517ms source=fd:40 off=0 len=1553304
+11-12 17:53:03.627 19235 19235 I C02b2b/AVPlayerNapi: #3572 0x8FA700 JsSetOnCallback callbackName: seekDone success
+11-12 17:53:04.015 19235 19235 I A00000/AvProbe: seek(30517, SEEK_CLOSEST) from=0ms duration=75000ms reason=resume-position
+11-12 17:53:04.015 19235 19235 I A00000/HYMETRIC: HYMETRIC event=seek_request gen=1 target_ms=30517 reason=resume-position
+11-12 17:53:04.150 19235 19235 I A00000/AvProbe: seekDone requested=30517ms actual=30517ms state=prepared
+11-12 17:53:04.150 19235 19235 I A00000/PlayerController: seekDone requested=30517ms

@@ -1,0 +1,10 @@
+{
+  "sha256": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b",
+  "rollbackSha256": "f303a4c9309a998ecc4e5e6806e8dcbf5044e36160c8b3b81ebd70e7f8b38ea5",
+  "bundleName": "com.hy.player",
+  "versionCode": 1000000,
+  "sameSigningCertificateAndBundleIdentity": true,
+  "sameAuthorizedDebugDeviceCount": 1,
+  "officialVerifyAppPassed": true,
+  "officialVerifyProfilePassed": true
+}

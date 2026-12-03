@@ -1,0 +1,14 @@
+{
+  "pid": 4155,
+  "run": "1",
+  "signedHapSha256": "1ba81054b0cb0dbf25cedef61ee967c5879063c75af21b9660099dd45fd1785a",
+  "observed": null,
+  "issue": "11-24 15:20:11.026  4155  4155 I A00000/Gt1HlsRuntime: run=1 event=playbackError code=801 stage=open",
+  "sha256": {
+    "Gt1HlsRuntime": "b7bdef4ff5d4086d33f4e83857c3fe12980a43e74c6319f887c9feab147c9836",
+    "Gt1RuntimeLoader": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "AvProbe": "6497000012bc975e8eca853cd3dd7962a99d69be6ab20ab230b6aa406358c170",
+    "PlayerController": "04eec83f0e066e29d7d2f6887a71faa69eef786c8cacc73a8a6b86627038fbee",
+    "HYMETRIC": "4290dd378110e47003ab28e4bfa82b4c6d8a60a859cb049d4ba947adf47f17c7"
+  }
+}

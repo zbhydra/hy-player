@@ -1,0 +1,10 @@
+{
+  "bundle": "com.hyplayer.k15surfaceprobe",
+  "sdkVerifyApp": true,
+  "sdkVerifyDebugProfile": true,
+  "authorizedDeviceCount": 1,
+  "payloadEntriesUnchanged": true,
+  "unsignedSha256": "3be98489db2ad11bba6d7f332ae056fd8be5ded5ef5aad5675df44f30374a05f",
+  "signedSha256": "c83db18b814da1b2fb89e7d1c3032906532dcbb2e6f499743cab6d0d1dee0fe3",
+  "sourceManifestSha256": "e4c9f367da1e4a941fd541391561e933e619f363ee8fac295609a7b5a3ddc7d5"
+}

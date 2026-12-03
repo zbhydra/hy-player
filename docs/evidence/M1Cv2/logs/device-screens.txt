@@ -1,0 +1,8 @@
+127.0.0.1:5555 tablet 
+phyWidth=289, phyHeight=196 
+127.0.0.1:5557 phone 
+phyWidth=72, phyHeight=156 phyWidth=1080, phyHeight=2444 
+127.0.0.1:5559 phone 
+phyWidth=72, phyHeight=156 
+127.0.0.1:10001 phone 
+phyWidth=72, phyHeight=156 

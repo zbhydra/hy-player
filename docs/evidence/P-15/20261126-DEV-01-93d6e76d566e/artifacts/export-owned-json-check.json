@@ -1,0 +1,16 @@
+{
+  "at": "2026-11-26T12:21:08.377+08:00",
+  "fixtureSha256": "ea0262cbe938822c0b248c5c407b5edf95b578d6c5f144bd046b06c9cf3bb202",
+  "model": "emulator",
+  "fileName": "HyPlayer-bookmarks-P15-93d6e76d-20261126-keyboard-v7.json",
+  "bytes": 148,
+  "sha256": "ca139fab22b1f7b5addc4ee3e044b4dd91c41c47e35df28ce8f6d2469f3f0a22",
+  "jsonVersion": 1,
+  "itemCount": 1,
+  "ownedItemIdSha256": "d22e21eb798e573aca6fc8de17e04c7cf34dadff19da66da9a9bee85a6c2b7e4",
+  "ownedBookmark": {
+    "timeMs": 11875,
+    "note": "P15ownedKey20261126",
+    "createdAt": 1795666815457
+  }
+}

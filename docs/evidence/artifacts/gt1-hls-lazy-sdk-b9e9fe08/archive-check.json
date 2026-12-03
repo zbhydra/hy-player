@@ -1,0 +1,36 @@
+{
+  "review": "Independent pass for the observed local SDK trial scope",
+  "originalBuildArchive": {
+    "entriesChecked": 57,
+    "sha256": "eb3c450e726ad83fcddd02a1c7905dc0330b7edeb384a108b12684a80e18df20"
+  },
+  "originalSourceArchive": {
+    "entriesChecked": 45,
+    "sha256": "588363057fefa4ab687b9556127177c83451996f64fea2e05507caca4cec3c3a"
+  },
+  "originalDeviceArchive": {
+    "entriesChecked": 25,
+    "sha256": "5ac0629f820cd968ca3eee1f98ac41b9a33b3deb1a8f2819487ff6672d775c14",
+    "summarySha256": "4fd62c4a7edf0571b60499cc8f7ed7ebb1a981e106ab05615137b3ab0f44fd87"
+  },
+  "retainedPackages": {
+    "signed": ".tmp/gt1-hls-lazy-sdk-probe-20261124/gt1-hls-lazy-signed.hap",
+    "signedSha256": "b9e9fe0800c67c81ea885149e13649e916c8508229ee31c485fcc67a5cdc9cba",
+    "unsigned": ".tmp/gt1-hls-lazy-sdk-probe-20261124/gt1-hls-lazy-unsigned.hap",
+    "unsignedSha256": "a0d34847fe290d61a226a10997ae493d6d432d87e92cc4fb952aee5fef051aea",
+    "mainHostArchive": ".tmp/s12-pixelmap-main-20261123/s12-pixelmap-main-debug-signed.hap",
+    "mainSignedAssociation": "f303a4c9309a998ecc4e5e6806e8dcbf5044e36160c8b3b81ebd70e7f8b38ea5"
+  },
+  "positive": {
+    "lines": 105,
+    "visibleSyntheticFrame": 17,
+    "visibleSourceTime": "00:00:00.708",
+    "lastFinishToPreparedMs": 13811
+  },
+  "stop": {
+    "lines": 65,
+    "heldSdkRequestId": 4,
+    "sdkHeaderDataAndFinishEventsForHeldRequest": 0,
+    "hostObservedAfterPendingMs": 8951
+  }
+}

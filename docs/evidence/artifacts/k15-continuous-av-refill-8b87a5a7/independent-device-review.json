@@ -1,0 +1,285 @@
+{
+  "signedHapSha256": "8b87a5a748ba2dde1c236f4de34a79920fc238f8133233dba38236953b7b64d3",
+  "historicalIndependentSignatureSealSha256": "97d6d0352e56ebbc5dd034346fa93185775ad4e478050d5ad27ed1b1d11d5c3e",
+  "mainHostSignedSha256": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+  "firstBoot": {
+    "sealSha256": "32df305f2a437a7bde2ab11657e05fd6e4cf977c99cae49b637974fcb0692dda",
+    "membersVerified": 20,
+    "analyzerMatchesRecordedSummary": true,
+    "probeAndScopedPathsAbsent": true,
+    "stop": {
+      "officialStop": {
+        "rc": 0,
+        "stdout": "Stop emulator M0_Phone_Land successfully",
+        "stderr": ""
+      },
+      "officialM0IsRunning": false,
+      "observedAfterStop": [
+        "true",
+        "true",
+        "true",
+        "false"
+      ],
+      "targets": {
+        "rc": 0,
+        "stdout": "[Empty]",
+        "stderr": ""
+      },
+      "forwardings": {
+        "rc": 0,
+        "stdout": "[Empty]",
+        "stderr": ""
+      },
+      "retainedMainSignedAssociation": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+      "checkedAt": "2026-11-25T09:28:04.338+08:00"
+    },
+    "mainGuestMetadata": {
+      "identity": {
+        "bundleName": "com.hy.player",
+        "versionName": "1.0.0",
+        "versionCode": 1000000,
+        "debug": true
+      },
+      "installTime": 1794533925189,
+      "updateTime": 1795538865033,
+      "physicalInstalledSha256IfReadable": null
+    },
+    "launchError": 10106102,
+    "pidRecorded": null
+  },
+  "secondBoot": {
+    "sealSha256": "eb06e32500c6c5e0c591143ae8e835cd48670a114ed8737dab9792efd33b00a9",
+    "membersVerified": 26,
+    "analyzerMatchesRecordedSummary": true,
+    "probeAndScopedPathsAbsent": true,
+    "stop": {
+      "officialStop": {
+        "rc": 0,
+        "stdout": "Stop emulator M0_Phone_Land successfully",
+        "stderr": ""
+      },
+      "officialM0IsRunning": false,
+      "observedAfterStop": [
+        "true",
+        "true",
+        "false"
+      ],
+      "targets": {
+        "rc": 0,
+        "stdout": "[Empty]",
+        "stderr": ""
+      },
+      "forwardings": {
+        "rc": 0,
+        "stdout": "[Empty]",
+        "stderr": ""
+      },
+      "retainedMainSignedAssociation": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+      "checkedAt": "2026-11-25T09:33:19.672+08:00"
+    },
+    "mainGuestMetadata": {
+      "identity": {
+        "bundleName": "com.hy.player",
+        "versionName": "1.0.0",
+        "versionCode": 1000000,
+        "debug": true
+      },
+      "installTime": 1794533925189,
+      "updateTime": 1795538865033,
+      "physicalInstalledSha256IfReadable": null
+    },
+    "pidRecorded": 3122,
+    "rawLogSha256": "bbc62e795618951535223e5e469fafea7a548ba7fbd3983722b898e6cecc63f5",
+    "ui": {
+      "startTaps": [
+        {
+          "label": "Start playback",
+          "point": [
+            660,
+            1167
+          ],
+          "ack": "No Error",
+          "hostAt": "2026-11-25T09:33:04.670+08:00",
+          "hostDurationMs": 507
+        },
+        {
+          "label": "Start playback",
+          "point": [
+            660,
+            1167
+          ],
+          "ack": "No Error",
+          "hostAt": "2026-11-25T09:33:08.605+08:00",
+          "hostDurationMs": 465
+        }
+      ],
+      "userStopTapped": false,
+      "oneStopPollObservedTerminalState": true,
+      "terminalControlsCrops": [
+        {
+          "artifact": "natural-status/surface.png",
+          "sha256": "edb8d1e4722b295e305e31dc48ee02734996f18a2034342322585cb12cd7e115",
+          "bounds": [
+            84,
+            1003,
+            1237,
+            1395
+          ]
+        },
+        {
+          "artifact": "stop-status/surface.png",
+          "sha256": "edb8d1e4722b295e305e31dc48ee02734996f18a2034342322585cb12cd7e115",
+          "bounds": [
+            84,
+            1003,
+            1237,
+            1395
+          ]
+        }
+      ],
+      "fixtureDecodedMarkerOffline": {
+        "marker": 0,
+        "top": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bottom": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "runs": [
+      {
+        "run": 1,
+        "workerTid": 3270,
+        "captureFailure": "audio sample after image unavailable",
+        "outcome": 0,
+        "stopOrigin": "capture",
+        "stopNs": 87514891607,
+        "submitted": 1,
+        "captured": 0,
+        "bothMediaOwnersCleaned": true,
+        "clockNs": {
+          "run": 1,
+          "read_begin_ns": 87435992287,
+          "read_end_ns": 87436435101,
+          "wait_deadline_ns": 87511436277,
+          "before_raw_seq": 6,
+          "raw_seq": 22,
+          "raw_frame": 3552,
+          "raw_stamp_ns": 87432298735,
+          "raw_published_ns": 87511915369,
+          "raw_query_ns": 682116,
+          "raw_media_valid": 1,
+          "upper_valid": 0,
+          "upper_frame": -1,
+          "upper_stamp_ns": 0,
+          "tid": 3270,
+          "lastRawState": "published_after_wait",
+          "readDuration": 442814,
+          "waitDeadlineAfterReadEnd": 75001176,
+          "stampFromReadEnd": -4136366,
+          "publishFromReadEnd": 75480268,
+          "publishFromDeadline": 479092,
+          "publishFromStamp": 79616634
+        },
+        "clockAdvances": 2,
+        "initialPcmOriginUs": -21333,
+        "firstSilenceFrame": -1,
+        "lastMediaEndFrame": 13374,
+        "deliveredPcmFrames": 13374,
+        "interiorSilenceFrames": 0,
+        "maxTimestampQueryNs": 6502364,
+        "unknownMediaSamples": 0,
+        "packetsBeforeRendererStart": 7,
+        "audioPackets": 25,
+        "decodedPcmFrames": 25600,
+        "peakQueuedPcmFrames": 12000
+      },
+      {
+        "run": 2,
+        "workerTid": 3162,
+        "captureFailure": "audio sample after image unavailable",
+        "outcome": 0,
+        "stopOrigin": "capture",
+        "stopNs": 91211358522,
+        "submitted": 2,
+        "captured": 1,
+        "bothMediaOwnersCleaned": true,
+        "clockNs": {
+          "run": 2,
+          "read_begin_ns": 91135368638,
+          "read_end_ns": 91135397655,
+          "wait_deadline_ns": 91210398535,
+          "before_raw_seq": 35,
+          "raw_seq": 54,
+          "raw_frame": 8352,
+          "raw_stamp_ns": 91193622611,
+          "raw_published_ns": 91209015934,
+          "raw_query_ns": 756284,
+          "raw_media_valid": 0,
+          "upper_valid": 0,
+          "upper_frame": -1,
+          "upper_stamp_ns": 0,
+          "tid": 3162,
+          "lastRawState": "media_unmapped",
+          "readDuration": 29017,
+          "waitDeadlineAfterReadEnd": 75000880,
+          "stampFromReadEnd": 58224956,
+          "publishFromReadEnd": 73618279,
+          "publishFromDeadline": -1382601,
+          "publishFromStamp": 15393323
+        },
+        "clockAdvances": 9,
+        "initialPcmOriginUs": -21333,
+        "firstSilenceFrame": 6144,
+        "lastMediaEndFrame": 17832,
+        "deliveredPcmFrames": 15060,
+        "interiorSilenceFrames": 2772,
+        "maxTimestampQueryNs": 4487977,
+        "unknownMediaSamples": 16,
+        "packetsBeforeRendererStart": 6,
+        "audioPackets": 27,
+        "decodedPcmFrames": 27648,
+        "peakQueuedPcmFrames": 12000,
+        "nativeReceiverMarker": {
+          "run": 2,
+          "marker": 0,
+          "pts_us": 0,
+          "generation": 0,
+          "width": 320,
+          "height": 180,
+          "image_stamp_raw": 0,
+          "read_start_ns": 91055390791,
+          "read_end_ns": 91055424189,
+          "submitted_frame": 1632,
+          "submitted_stamp_ns": 91053467354,
+          "submitted_media_us": 12667,
+          "audio_before_frame": 1632,
+          "audio_before_stamp_ns": 91053467354,
+          "audio_after_frame": 2592,
+          "audio_after_stamp_ns": 91066720897,
+          "audio_origin_us": -21333,
+          "lag_lower_us": 12667,
+          "lag_upper_us": 32667,
+          "tid": 3162
+        },
+        "readyToCaptureStopNs": 140502050
+      }
+    ]
+  },
+  "hostTimestampDelayInjectionNs": 36000000,
+  "hostInjectionSourceSha256": "5082c35b7a218950748670618309030e3fa52bdb2d3469a48cce023131361a4d",
+  "completeNaturalAndUserStopDeviceAcceptance": false
+}

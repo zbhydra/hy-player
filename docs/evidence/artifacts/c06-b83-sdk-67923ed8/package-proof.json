@@ -1,0 +1,649 @@
+{
+  "debug": {
+    "package": {
+      "file": "hyplayer-c06-b83-debug-unsigned.hap",
+      "bytes": 25337931,
+      "sha256": "147bea48cac7b023ddeb11bb7f90c3e5034a22034bc131cf206f7a0170e4c769"
+    },
+    "referenceSha256": "9f706c30b58ca845374979a41f86eba19bf4fdd19a7cd3cf264deb771135842e",
+    "zipMembers": 36,
+    "changedMembers": [
+      "ets/modules.abc",
+      "ets/sourceMaps.map",
+      "libs/arm64-v8a/libcapability.so",
+      "libs/arm64-v8a/libsubtitlepgs.so",
+      "libs/x86_64/libcapability.so",
+      "libs/x86_64/libsubtitlepgs.so"
+    ],
+    "routeProfileSha256": "6b07c981c0da782a14d4e178ad51ba3493bd0dd729f7c50e51131dd1c208f82e",
+    "permissions": [
+      "ohos.permission.FILE_ACCESS_PERSIST",
+      "ohos.permission.GET_NETWORK_INFO",
+      "ohos.permission.INTERNET",
+      "ohos.permission.KEEP_BACKGROUND_RUNNING",
+      "ohos.permission.PRIVACY_WINDOW",
+      "ohos.permission.VIBRATE"
+    ],
+    "abiLibraries": {
+      "libs/arm64-v8a/libavcodec.so.63": {
+        "sha256": "a815889f964b6b9fe44a039cd08bd00b4015b7a949000bbe578f3c5370e45820",
+        "priorSha256": "a815889f964b6b9fe44a039cd08bd00b4015b7a949000bbe578f3c5370e45820",
+        "identical": true,
+        "onlyGnuBuildIdDiffers": false,
+        "buildId": null,
+        "priorBuildId": null
+      },
+      "libs/arm64-v8a/libavformat.so.63": {
+        "sha256": "d901737c3c3175729ca239b8fec33594313856cc82a34291116727dc9a6588a1",
+        "priorSha256": "d901737c3c3175729ca239b8fec33594313856cc82a34291116727dc9a6588a1",
+        "identical": true,
+        "onlyGnuBuildIdDiffers": false,
+        "buildId": null,
+        "priorBuildId": null
+      },
+      "libs/arm64-v8a/libavutil.so.61": {
+        "sha256": "3321f76b7e97ddd60ea61a8139d8a4226794d766692b866525eec02540401208",
+        "priorSha256": "3321f76b7e97ddd60ea61a8139d8a4226794d766692b866525eec02540401208",
+        "identical": true,
+        "onlyGnuBuildIdDiffers": false,
+        "buildId": null,
+        "priorBuildId": null
+      },
+      "libs/arm64-v8a/libcapability.so": {
+        "sha256": "41fad2c228ae5379536e1c37dd5c31262ecc97fed75e8ce8a891a7433bc71210",
+        "priorSha256": "bfc4786e8afad1348ea7fbfaa4ca577f55e5ebdf21e7a80d6165fc005aa9590f",
+        "identical": false,
+        "onlyGnuBuildIdDiffers": true,
+        "buildId": "ab9bc6df176b2a09884663c385add9d90026c940",
+        "priorBuildId": "45dcbcde80f1ab401df60a0df7108890c5d3eca1"
+      },
+      "libs/arm64-v8a/libsubtitlepgs.so": {
+        "sha256": "b914e6ece3716f50bdeb8af9ce2831e669c0a585436b410032a24a87df837f70",
+        "priorSha256": "5e9079ec13273e654e545ad3bb1815f785894d672be811afe90b66fe72d9d781",
+        "identical": false,
+        "onlyGnuBuildIdDiffers": true,
+        "buildId": "ddf60c4ac8da768381045284d732fa4ecc152b35",
+        "priorBuildId": "8c5a7fb9781236c02557728c2a58f60f939c17ac"
+      },
+      "libs/arm64-v8a/libswresample.so.7": {
+        "sha256": "6e82b13f93c4c54c32d39e483cb1afc8bbe2fad30ebe63558447d2f4d38e3356",
+        "priorSha256": "6e82b13f93c4c54c32d39e483cb1afc8bbe2fad30ebe63558447d2f4d38e3356",
+        "identical": true,
+        "onlyGnuBuildIdDiffers": false,
+        "buildId": null,
+        "priorBuildId": null
+      },
+      "libs/x86_64/libavcodec.so.63": {
+        "sha256": "47d51b6d540d664954da5de3e63dea5d47a0a2c580260646571d6bf1aa26ee61",
+        "priorSha256": "47d51b6d540d664954da5de3e63dea5d47a0a2c580260646571d6bf1aa26ee61",
+        "identical": true,
+        "onlyGnuBuildIdDiffers": false,
+        "buildId": null,
+        "priorBuildId": null
+      },
+      "libs/x86_64/libavformat.so.63": {
+        "sha256": "8e91ebfd0cb172466c8b2917afffce78266852834a2b6866a2fbd7599e20203b",
+        "priorSha256": "8e91ebfd0cb172466c8b2917afffce78266852834a2b6866a2fbd7599e20203b",
+        "identical": true,
+        "onlyGnuBuildIdDiffers": false,
+        "buildId": null,
+        "priorBuildId": null
+      },
+      "libs/x86_64/libavutil.so.61": {
+        "sha256": "0172b5e23e54625f803af9ae151a0769f18be0dcd193d667157920155bb97001",
+        "priorSha256": "0172b5e23e54625f803af9ae151a0769f18be0dcd193d667157920155bb97001",
+        "identical": true,
+        "onlyGnuBuildIdDiffers": false,
+        "buildId": null,
+        "priorBuildId": null
+      },
+      "libs/x86_64/libcapability.so": {
+        "sha256": "60ee29fc5571c6a6269a754eb7c01449411456d099e8e7f982875f390d1e0561",
+        "priorSha256": "c431cdbbb3c2aa61f1ceaa2bc31238bc51031adc6e7592c990eb55a1df882d1b",
+        "identical": false,
+        "onlyGnuBuildIdDiffers": true,
+        "buildId": "1fbf5ad4b1cb3cc99a3548fd79def3e7eaa8b3a0",
+        "priorBuildId": "db1c762d4cec9138829ee6de0b05f766136106b4"
+      },
+      "libs/x86_64/libsubtitlepgs.so": {
+        "sha256": "9ccb9874dfa9e7ed26a82271f9cf15db9ed2d17821f4891e49f0d200276b5363",
+        "priorSha256": "1ed9fad05bed46d5f687264ae4633c76d03da0dd6c80cbd5ceb82e4f341fb583",
+        "identical": false,
+        "onlyGnuBuildIdDiffers": true,
+        "buildId": "514684403f58f0cc99a6cf3c1214b81d6af434ed",
+        "priorBuildId": "d2bb77ab8089ec12df198efa12cd850f6209317b"
+      },
+      "libs/x86_64/libswresample.so.7": {
+        "sha256": "1e970938a61b34dacb83864c1adb24f1b39267238cb5f6ff0923c1cd0d166902",
+        "priorSha256": "1e970938a61b34dacb83864c1adb24f1b39267238cb5f6ff0923c1cd0d166902",
+        "identical": true,
+        "onlyGnuBuildIdDiffers": false,
+        "buildId": null,
+        "priorBuildId": null
+      }
+    },
+    "compiled": {
+      "abcSha256": "d703a614dd390dc0418e829e8d7473bb4ddf92797ce558a1ee975962a44f7fa4",
+      "referenceAbcSha256": "ce7a53d498fae421fd5e16d280b2714e8b49fc4215a5f955bc16f79dde2f36fb",
+      "compiledModules": 146,
+      "addedModules": [
+        "features.player.CastRecovery"
+      ],
+      "nativeAdapterPackaged": false,
+      "preexistingProbeModules": [
+        "pages.ProbePage",
+        "pages.SurfaceLeasePage"
+      ],
+      "productionCastStartStopInvocations": 0,
+      "checkedHls": {
+        "enabled": false,
+        "initializer": [
+          "ldfalse",
+          "\tsta v4",
+          "\tlda v4",
+          "\tstlexvar 0x0, 0x0"
+        ],
+        "disabledBranch": [
+          "ldlexvar 0x0, 0x0",
+          "\tthrow.undefinedifholewithname \"CHECKED_HLS_PLAYBACK_ENABLED\"",
+          "\tsta v5",
+          "\tcallruntime.isfalse 0x0",
+          "\tjnez jump_label_0"
+        ],
+        "resultLoad": [
+          "jump_label_0:",
+          "\tlda v5"
+        ]
+      },
+      "functions": {
+        "func_main_0": {
+          "function": "any &entry.src.main.ets.core.DebugBuild&.func_main_0(any a0, any a1, any a2) <static>",
+          "markers": [
+            "\"BuildProfile\"",
+            "\"BUILD_MODE_NAME\"",
+            "lda.str \"debug\"",
+            "stricteq",
+            "stmodulevar 0x0"
+          ],
+          "assembly": [
+            "mov v0, a0",
+            "\tmov v1, a1",
+            "\tmov v2, a2",
+            "\tldexternalmodulevar 0x0",
+            "\tthrow.undefinedifholewithname \"BuildProfile\"",
+            "\tsta v5",
+            "\tlda v5",
+            "\tldobjbyname 0x0, \"BUILD_MODE_NAME\"",
+            "\tsta v3",
+            "\tlda v3",
+            "\tsta v5",
+            "\tlda.str \"debug\"",
+            "\tstricteq 0x2, v5",
+            "\tstmodulevar 0x0",
+            "\tldundefined",
+            "\treturnundefined"
+          ]
+        },
+        "pushState": {
+          "function": "any &entry.src.main.ets.core.session.PlaybackSessionService&.#~@0>#pushState(any a0, any a1, any a2, any a3) <static>",
+          "markers": [
+            "\"pushPlaybackState\"",
+            "\"then\""
+          ]
+        },
+        "observeCastRoute": {
+          "function": "any &entry.src.main.ets.core.session.PlaybackSessionService&.#~@0>#observeCastRoute(any a0, any a1, any a2, any a3, any a4) <static>",
+          "markers": [
+            "asyncfunctionenter",
+            "\"DEBUG_DIAGNOSTICS_ENABLED\"",
+            "\"foreground\"",
+            "\"isActive\"",
+            "\"networkEpoch\"",
+            "\"foregroundSession\"",
+            "\"captureCastSource\"",
+            "\"sessionType\"",
+            "\"canIUse\"",
+            "\"getOutputDevice\"",
+            "asyncfunctionawaituncaught",
+            "callarg0",
+            "\"devices\"",
+            "local=%{public}d",
+            "remote=%{public}d"
+          ]
+        },
+        "begin": {
+          "function": "any &entry.src.main.ets.features.player.CastRecovery&.#~@2>#begin(any a0, any a1, any a2, any a3, any a4, any a5) <static>",
+          "markers": [
+            "\"waitForConnection\"",
+            "\"acquireMedia\"",
+            "\"pauseForCast\"",
+            "\"submitStart\""
+          ]
+        },
+        "waitForPlaying": {
+          "function": "any &entry.src.main.ets.features.player.CastRecovery&.#~@2>#waitForPlaying(any a0, any a1, any a2, any a3) <static>",
+          "markers": [
+            "\"startSubmitted\"",
+            "\"remotePlaying\"",
+            "\"matchesOutput\"",
+            "\"isPausedForCast\""
+          ]
+        },
+        "finish": {
+          "function": "any &entry.src.main.ets.features.player.CastRecovery&.#~@2>#finish(any a0, any a1, any a2, any a3, any a4) <static>",
+          "markers": [
+            "\"selection\"",
+            "\"start\"",
+            "\"confirmStopped\"",
+            "\"releaseResources\"",
+            "\"restore\""
+          ]
+        },
+        "handleCastStart": {
+          "function": "any &entry.src.main.ets.features.player.PlayerView&.#~@5>#handleCastStart(any a0, any a1, any a2, any a3, any a4) <static>",
+          "markers": [
+            "\"playerInputActive\"",
+            "\"captureCastSource\"",
+            "\"networkEpoch\"",
+            "\"castRecovery\"",
+            "\"begin\""
+          ]
+        },
+        "isPausedForCast": {
+          "function": "any &entry.src.main.ets.engine.PlayerController&.#~@3>#isPausedForCast(any a0, any a1, any a2) <static>",
+          "markers": [
+            "\"hasPendingNativePlay\"",
+            "\"avState\"",
+            "\"PAUSED\""
+          ]
+        },
+        "changeInlineMode": {
+          "function": "any &entry.src.main.ets.pages.Index&.#~@2>#changeInlineMode(any a0, any a1, any a2, any a3, any a4) <static>",
+          "markers": [
+            "\"captureInlineMotion\"",
+            "\"springMotion\"",
+            "\"REMOVED\"",
+            "\"inlineBoundsAnimation\""
+          ]
+        }
+      },
+      "observation": {
+        "buildProfileMode": "debug",
+        "flag": true,
+        "compiledCaller": "any &entry.src.main.ets.core.session.PlaybackSessionService&.#~@0>@9*#(any a0, any a1, any a2) <static>",
+        "compiledObserver": true,
+        "compiledGetOutputDevice": true,
+        "enabledPath": {
+          "result": "foreground-check",
+          "steps": [
+            "ldexternalmodulevar 0x3",
+            "throw.undefinedifholewithname \"DEBUG_DIAGNOSTICS_ENABLED\"",
+            "sta v9",
+            "callruntime.istrue 0x0",
+            "jnez jump_label_7",
+            "jump_label_7:",
+            "ldfalse",
+            "jump_label_8:",
+            "sta v8",
+            "callruntime.istrue 0x1",
+            "jnez jump_label_9",
+            "ldlexvar 0x0, 0x9",
+            "sta v9",
+            "lda v9",
+            "ldobjbyname 0x2, \"foreground\""
+          ]
+        },
+        "disabledPath": {
+          "result": "resolved-early",
+          "steps": [
+            "ldexternalmodulevar 0x3",
+            "throw.undefinedifholewithname \"DEBUG_DIAGNOSTICS_ENABLED\"",
+            "sta v9",
+            "callruntime.istrue 0x0",
+            "jnez jump_label_7",
+            "ldtrue",
+            "jmp jump_label_8",
+            "jump_label_8:",
+            "sta v8",
+            "callruntime.istrue 0x1",
+            "jnez jump_label_9",
+            "jump_label_9:",
+            "lda v8",
+            "jump_label_12:",
+            "callruntime.istrue 0x5",
+            "jnez jump_label_13",
+            "jump_label_13:",
+            "ldundefined",
+            "ldundefined",
+            "asyncfunctionresolve v7",
+            "return"
+          ]
+        },
+        "compiledProfileModeAssembly": [
+          "lda.str \"debug\""
+        ],
+        "gatePrefixSha256": "8b42cb297a507ce05193946814196c48313b083f332e76fc255b292877f39447"
+      }
+    }
+  },
+  "release": {
+    "package": {
+      "file": "hyplayer-c06-b83-release-unsigned.hap",
+      "bytes": 16484719,
+      "sha256": "67923ed8671a110aa76b6417db832fc041c515afec053ccb1d62e2c8f509a725"
+    },
+    "referenceSha256": "31b68a4638dad6d963ce965b5ccf2626d0920438a717c59fdc7e220ab2a192c5",
+    "zipMembers": 22,
+    "changedMembers": [
+      "ets/modules.abc"
+    ],
+    "routeProfileSha256": "df49978c08fad4dd4748545120ca1f6f1937f15f24771854c5cec3353739b2aa",
+    "permissions": [
+      "ohos.permission.FILE_ACCESS_PERSIST",
+      "ohos.permission.GET_NETWORK_INFO",
+      "ohos.permission.INTERNET",
+      "ohos.permission.KEEP_BACKGROUND_RUNNING",
+      "ohos.permission.PRIVACY_WINDOW",
+      "ohos.permission.VIBRATE"
+    ],
+    "abiLibraries": {
+      "libs/arm64-v8a/libavcodec.so.63": {
+        "sha256": "a815889f964b6b9fe44a039cd08bd00b4015b7a949000bbe578f3c5370e45820",
+        "priorSha256": "a815889f964b6b9fe44a039cd08bd00b4015b7a949000bbe578f3c5370e45820",
+        "identical": true,
+        "onlyGnuBuildIdDiffers": false,
+        "buildId": null,
+        "priorBuildId": null
+      },
+      "libs/arm64-v8a/libavformat.so.63": {
+        "sha256": "d901737c3c3175729ca239b8fec33594313856cc82a34291116727dc9a6588a1",
+        "priorSha256": "d901737c3c3175729ca239b8fec33594313856cc82a34291116727dc9a6588a1",
+        "identical": true,
+        "onlyGnuBuildIdDiffers": false,
+        "buildId": null,
+        "priorBuildId": null
+      },
+      "libs/arm64-v8a/libavutil.so.61": {
+        "sha256": "3321f76b7e97ddd60ea61a8139d8a4226794d766692b866525eec02540401208",
+        "priorSha256": "3321f76b7e97ddd60ea61a8139d8a4226794d766692b866525eec02540401208",
+        "identical": true,
+        "onlyGnuBuildIdDiffers": false,
+        "buildId": null,
+        "priorBuildId": null
+      },
+      "libs/arm64-v8a/libcapability.so": {
+        "sha256": "ead800f6ae9bedebed1c5a5d134fb2f9a76b76e657fa2c8b950e358cb1e2b4b1",
+        "priorSha256": "ead800f6ae9bedebed1c5a5d134fb2f9a76b76e657fa2c8b950e358cb1e2b4b1",
+        "identical": true,
+        "onlyGnuBuildIdDiffers": false,
+        "buildId": "d9aa23d58be81d2ebf1957b4f24cc288b1be3360",
+        "priorBuildId": "d9aa23d58be81d2ebf1957b4f24cc288b1be3360"
+      },
+      "libs/arm64-v8a/libsubtitlepgs.so": {
+        "sha256": "0fcc2a5c0546f68888c6b74708e2254be99bbbc979d5dd31864e69e92d314adb",
+        "priorSha256": "0fcc2a5c0546f68888c6b74708e2254be99bbbc979d5dd31864e69e92d314adb",
+        "identical": true,
+        "onlyGnuBuildIdDiffers": false,
+        "buildId": "3c9ba4ce8c55d8bd38fafe522c831a760c36bd1a",
+        "priorBuildId": "3c9ba4ce8c55d8bd38fafe522c831a760c36bd1a"
+      },
+      "libs/arm64-v8a/libswresample.so.7": {
+        "sha256": "6e82b13f93c4c54c32d39e483cb1afc8bbe2fad30ebe63558447d2f4d38e3356",
+        "priorSha256": "6e82b13f93c4c54c32d39e483cb1afc8bbe2fad30ebe63558447d2f4d38e3356",
+        "identical": true,
+        "onlyGnuBuildIdDiffers": false,
+        "buildId": null,
+        "priorBuildId": null
+      },
+      "libs/x86_64/libavcodec.so.63": {
+        "sha256": "47d51b6d540d664954da5de3e63dea5d47a0a2c580260646571d6bf1aa26ee61",
+        "priorSha256": "47d51b6d540d664954da5de3e63dea5d47a0a2c580260646571d6bf1aa26ee61",
+        "identical": true,
+        "onlyGnuBuildIdDiffers": false,
+        "buildId": null,
+        "priorBuildId": null
+      },
+      "libs/x86_64/libavformat.so.63": {
+        "sha256": "8e91ebfd0cb172466c8b2917afffce78266852834a2b6866a2fbd7599e20203b",
+        "priorSha256": "8e91ebfd0cb172466c8b2917afffce78266852834a2b6866a2fbd7599e20203b",
+        "identical": true,
+        "onlyGnuBuildIdDiffers": false,
+        "buildId": null,
+        "priorBuildId": null
+      },
+      "libs/x86_64/libavutil.so.61": {
+        "sha256": "0172b5e23e54625f803af9ae151a0769f18be0dcd193d667157920155bb97001",
+        "priorSha256": "0172b5e23e54625f803af9ae151a0769f18be0dcd193d667157920155bb97001",
+        "identical": true,
+        "onlyGnuBuildIdDiffers": false,
+        "buildId": null,
+        "priorBuildId": null
+      },
+      "libs/x86_64/libcapability.so": {
+        "sha256": "50f13a3057cd863badaed65851e827d751075337fdc9487527ae6a89d4a79587",
+        "priorSha256": "50f13a3057cd863badaed65851e827d751075337fdc9487527ae6a89d4a79587",
+        "identical": true,
+        "onlyGnuBuildIdDiffers": false,
+        "buildId": "096bc42b97f0136d6b2b050a29a6210b8c272ef3",
+        "priorBuildId": "096bc42b97f0136d6b2b050a29a6210b8c272ef3"
+      },
+      "libs/x86_64/libsubtitlepgs.so": {
+        "sha256": "8504400a279c364233697bf97e718218672e013ee6440d7234a0ebe589a96824",
+        "priorSha256": "8504400a279c364233697bf97e718218672e013ee6440d7234a0ebe589a96824",
+        "identical": true,
+        "onlyGnuBuildIdDiffers": false,
+        "buildId": "71ffda9c6905106a3eb5ca7db6ed4e689b9dcfc2",
+        "priorBuildId": "71ffda9c6905106a3eb5ca7db6ed4e689b9dcfc2"
+      },
+      "libs/x86_64/libswresample.so.7": {
+        "sha256": "1e970938a61b34dacb83864c1adb24f1b39267238cb5f6ff0923c1cd0d166902",
+        "priorSha256": "1e970938a61b34dacb83864c1adb24f1b39267238cb5f6ff0923c1cd0d166902",
+        "identical": true,
+        "onlyGnuBuildIdDiffers": false,
+        "buildId": null,
+        "priorBuildId": null
+      }
+    },
+    "compiled": {
+      "abcSha256": "dbae91f4e49d0f6af4f293b0c65c6109e138539bc790598ee78923d3b675db9c",
+      "referenceAbcSha256": "2cc0fd9ecde5c3a33b2ac3b02330acabf05f743e1568dd2ab66e2b90b3d38b2f",
+      "compiledModules": 144,
+      "addedModules": [
+        "features.player.CastRecovery"
+      ],
+      "nativeAdapterPackaged": false,
+      "preexistingProbeModules": [],
+      "productionCastStartStopInvocations": 0,
+      "checkedHls": {
+        "enabled": false,
+        "initializer": [
+          "ldfalse",
+          "\tstlexvar 0x0, 0x0"
+        ],
+        "disabledBranch": [
+          "ldlexvar 0x0, 0x0",
+          "\tsta v0",
+          "\tthrow.undefinedifholewithname \"CHECKED_HLS_PLAYBACK_ENABLED\"",
+          "\tlda v0",
+          "\tcallruntime.isfalse 0x0",
+          "\tjnez jump_label_0"
+        ],
+        "resultLoad": [
+          "jump_label_0:",
+          "\tlda v0"
+        ]
+      },
+      "functions": {
+        "func_main_0": {
+          "function": "any &entry.src.main.ets.core.DebugBuild&.func_main_0(any a0, any a1, any a2) <static>",
+          "markers": [
+            "\"BuildProfile\"",
+            "\"BUILD_MODE_NAME\"",
+            "lda.str \"debug\"",
+            "stricteq",
+            "stmodulevar 0x0"
+          ],
+          "assembly": [
+            "ldexternalmodulevar 0x0",
+            "\tsta v0",
+            "\tthrow.undefinedifholewithname \"BuildProfile\"",
+            "\tlda v0",
+            "\tldobjbyname 0x0, \"BUILD_MODE_NAME\"",
+            "\tsta v0",
+            "\tlda.str \"debug\"",
+            "\tstricteq 0x2, v0",
+            "\tstmodulevar 0x0",
+            "\treturnundefined"
+          ]
+        },
+        "pushState": {
+          "function": "any &entry.src.main.ets.core.session.PlaybackSessionService&.#~@0>#pushState(any a0, any a1, any a2, any a3) <static>",
+          "markers": [
+            "\"pushPlaybackState\"",
+            "\"then\""
+          ]
+        },
+        "observeCastRoute": {
+          "function": "any &entry.src.main.ets.core.session.PlaybackSessionService&.#~@0>#observeCastRoute(any a0, any a1, any a2, any a3, any a4) <static>",
+          "markers": [
+            "asyncfunctionenter",
+            "\"DEBUG_DIAGNOSTICS_ENABLED\"",
+            "\"foreground\"",
+            "\"isActive\"",
+            "\"networkEpoch\"",
+            "\"foregroundSession\"",
+            "\"captureCastSource\"",
+            "\"sessionType\"",
+            "\"canIUse\"",
+            "\"getOutputDevice\"",
+            "asyncfunctionawaituncaught",
+            "callarg0",
+            "\"devices\"",
+            "local=%{public}d",
+            "remote=%{public}d"
+          ]
+        },
+        "begin": {
+          "function": "any &entry.src.main.ets.features.player.CastRecovery&.#~@2>#begin(any a0, any a1, any a2, any a3, any a4, any a5) <static>",
+          "markers": [
+            "\"waitForConnection\"",
+            "\"acquireMedia\"",
+            "\"pauseForCast\"",
+            "\"submitStart\""
+          ]
+        },
+        "waitForPlaying": {
+          "function": "any &entry.src.main.ets.features.player.CastRecovery&.#~@2>#waitForPlaying(any a0, any a1, any a2, any a3) <static>",
+          "markers": [
+            "\"startSubmitted\"",
+            "\"remotePlaying\"",
+            "\"matchesOutput\"",
+            "\"isPausedForCast\""
+          ]
+        },
+        "finish": {
+          "function": "any &entry.src.main.ets.features.player.CastRecovery&.#~@2>#finish(any a0, any a1, any a2, any a3, any a4) <static>",
+          "markers": [
+            "\"selection\"",
+            "\"start\"",
+            "\"confirmStopped\"",
+            "\"releaseResources\"",
+            "\"restore\""
+          ]
+        },
+        "handleCastStart": {
+          "function": "any &entry.src.main.ets.features.player.PlayerView&.#~@5>#handleCastStart(any a0, any a1, any a2, any a3, any a4) <static>",
+          "markers": [
+            "\"playerInputActive\"",
+            "\"captureCastSource\"",
+            "\"networkEpoch\"",
+            "\"castRecovery\"",
+            "\"begin\""
+          ]
+        },
+        "isPausedForCast": {
+          "function": "any &entry.src.main.ets.engine.PlayerController&.#~@3>#isPausedForCast(any a0, any a1, any a2) <static>",
+          "markers": [
+            "\"hasPendingNativePlay\"",
+            "\"avState\"",
+            "\"PAUSED\""
+          ]
+        },
+        "changeInlineMode": {
+          "function": "any &entry.src.main.ets.pages.Index&.#~@2>#changeInlineMode(any a0, any a1, any a2, any a3, any a4) <static>",
+          "markers": [
+            "\"captureInlineMotion\"",
+            "\"springMotion\"",
+            "\"REMOVED\"",
+            "\"inlineBoundsAnimation\""
+          ]
+        }
+      },
+      "observation": {
+        "buildProfileMode": "release",
+        "flag": false,
+        "compiledCaller": "any &entry.src.main.ets.core.session.PlaybackSessionService&.#~@0>@9*#(any a0, any a1, any a2) <static>",
+        "compiledObserver": true,
+        "compiledGetOutputDevice": true,
+        "enabledPath": {
+          "result": "resolved-early",
+          "steps": [
+            "mov v1, v0",
+            "ldexternalmodulevar 0x3",
+            "sta v3",
+            "throw.undefinedifholewithname \"DEBUG_DIAGNOSTICS_ENABLED\"",
+            "lda v3",
+            "callruntime.istrue 0x0",
+            "jnez jump_label_5",
+            "ldtrue",
+            "sta v3",
+            "jmp jump_label_6",
+            "jump_label_6:",
+            "lda v3",
+            "callruntime.istrue 0x1",
+            "jnez jump_label_7",
+            "jump_label_7:",
+            "lda v3",
+            "callruntime.istrue 0x5",
+            "jnez jump_label_9",
+            "jump_label_9:",
+            "ldundefined",
+            "asyncfunctionresolve v0",
+            "return"
+          ]
+        },
+        "disabledPath": {
+          "result": "resolved-early",
+          "steps": [
+            "mov v1, v0",
+            "ldexternalmodulevar 0x3",
+            "sta v3",
+            "throw.undefinedifholewithname \"DEBUG_DIAGNOSTICS_ENABLED\"",
+            "lda v3",
+            "callruntime.istrue 0x0",
+            "jnez jump_label_5",
+            "ldtrue",
+            "sta v3",
+            "jmp jump_label_6",
+            "jump_label_6:",
+            "lda v3",
+            "callruntime.istrue 0x1",
+            "jnez jump_label_7",
+            "jump_label_7:",
+            "lda v3",
+            "callruntime.istrue 0x5",
+            "jnez jump_label_9",
+            "jump_label_9:",
+            "ldundefined",
+            "asyncfunctionresolve v0",
+            "return"
+          ]
+        },
+        "compiledProfileModeAssembly": [
+          "lda.str \"release\""
+        ],
+        "gatePrefixSha256": "01608e3342b8b345da956b660412846834744aba0a6f4b59e1033f86c3106c53"
+      }
+    }
+  }
+}

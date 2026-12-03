@@ -1,0 +1,459 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "lifecycles": [
+      {
+        "phase": "post-build"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "bom-ref": "hap:arm64-v8a",
+      "name": "com.hy.player",
+      "version": "1.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b28ab6685e0efc31d9f8b939472a3a8a7b893cfb4fa6637a97ab40ee0d3587f7"
+        }
+      ],
+      "properties": [
+        {
+          "name": "hyplayer:abi",
+          "value": "arm64-v8a"
+        },
+        {
+          "name": "hyplayer:scope",
+          "value": "Debug HAP native libraries"
+        },
+        {
+          "name": "hyplayer:sourceManifestSha256",
+          "value": "546e47722cd7bf491184b3bef72d62a1829b53a34c684ee7c3a6d06ff49b0198"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "ffmpeg:arm64-v8a",
+      "name": "FFmpeg",
+      "version": "9.0.2",
+      "purl": "pkg:generic/ffmpeg@9.0.2",
+      "licenses": [
+        {
+          "expression": "LGPL-2.1-or-later"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "source-distribution",
+          "url": "https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "hyplayer:abi",
+          "value": "arm64-v8a"
+        },
+        {
+          "name": "hyplayer:variant",
+          "value": "base"
+        },
+        {
+          "name": "hyplayer:supplierStatus",
+          "value": "Binary supplier not recorded"
+        },
+        {
+          "name": "hyplayer:configureFlags",
+          "value": "--target-os=linux --arch=aarch64 --cpu=armv8-a --enable-cross-compile --enable-shared --disable-static --disable-gpl --disable-nonfree --disable-autodetect --disable-network --disable-everything --enable-zlib --enable-demuxer=mov,matroska,avi,asf,flv,mpegps,mpegts,sup,vobsub,ogg,wav,flac,mp3,aac --enable-parser=h264,hevc,mpeg4video,mpegvideo,aac,ac3,dca,flac,opus,vorbis,mpegaudio --enable-bsf=h264_mp4toannexb,hevc_mp4toannexb,aac_adtstoasc --enable-decoder=h264,hevc,mpeg4,mpeg2video,vc1,wmv3,rv40,aac,ac3,eac3,dca,flac,opus,vorbis,mp3,pcm_s16le,pcm_s24le,pcm_s32le,pcm_f32le,pcm_alaw,pcm_mulaw,pgssub,dvdsub --enable-protocol=file,pipe --disable-programs --disable-doc --disable-debug --disable-avdevice --disable-avfilter --disable-hardcoded-tables '--extra-cflags=-O2 -fPIC -ffunction-sections -fdata-sections' '--extra-ldflags=-fuse-ld=lld --rtlib=compiler-rt -Wl,--gc-sections -Wl,-z,relro,-z,now -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384 -Wl,--enable-new-dtags -Wl,--exclude-libs,ALL' --cc=ohos-clang-arm64.sh"
+        }
+      ],
+      "components": [
+        {
+          "type": "file",
+          "bom-ref": "libs/arm64-v8a/libavcodec.so.63",
+          "name": "libavcodec.so.63",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "a815889f964b6b9fe44a039cd08bd00b4015b7a949000bbe578f3c5370e45820"
+            }
+          ],
+          "properties": [
+            {
+              "name": "hyplayer:path",
+              "value": "libs/arm64-v8a/libavcodec.so.63"
+            },
+            {
+              "name": "hyplayer:abi",
+              "value": "arm64-v8a"
+            },
+            {
+              "name": "hyplayer:sizeBytes",
+              "value": "3760304"
+            },
+            {
+              "name": "hyplayer:origin",
+              "value": "FFmpeg"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "libs/arm64-v8a/libavformat.so.63",
+          "name": "libavformat.so.63",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "d901737c3c3175729ca239b8fec33594313856cc82a34291116727dc9a6588a1"
+            }
+          ],
+          "properties": [
+            {
+              "name": "hyplayer:path",
+              "value": "libs/arm64-v8a/libavformat.so.63"
+            },
+            {
+              "name": "hyplayer:abi",
+              "value": "arm64-v8a"
+            },
+            {
+              "name": "hyplayer:sizeBytes",
+              "value": "600288"
+            },
+            {
+              "name": "hyplayer:origin",
+              "value": "FFmpeg"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "libs/arm64-v8a/libavutil.so.61",
+          "name": "libavutil.so.61",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "3321f76b7e97ddd60ea61a8139d8a4226794d766692b866525eec02540401208"
+            }
+          ],
+          "properties": [
+            {
+              "name": "hyplayer:path",
+              "value": "libs/arm64-v8a/libavutil.so.61"
+            },
+            {
+              "name": "hyplayer:abi",
+              "value": "arm64-v8a"
+            },
+            {
+              "name": "hyplayer:sizeBytes",
+              "value": "685176"
+            },
+            {
+              "name": "hyplayer:origin",
+              "value": "FFmpeg"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "libs/arm64-v8a/libswresample.so.7",
+          "name": "libswresample.so.7",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "6e82b13f93c4c54c32d39e483cb1afc8bbe2fad30ebe63558447d2f4d38e3356"
+            }
+          ],
+          "properties": [
+            {
+              "name": "hyplayer:path",
+              "value": "libs/arm64-v8a/libswresample.so.7"
+            },
+            {
+              "name": "hyplayer:abi",
+              "value": "arm64-v8a"
+            },
+            {
+              "name": "hyplayer:sizeBytes",
+              "value": "92056"
+            },
+            {
+              "name": "hyplayer:origin",
+              "value": "FFmpeg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "libs/arm64-v8a/libcapability.so",
+      "name": "libcapability.so",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e766cc7850e6897659d0be1a59810d662aa6e2cfb94ad116c887e675df62b238"
+        }
+      ],
+      "properties": [
+        {
+          "name": "hyplayer:path",
+          "value": "libs/arm64-v8a/libcapability.so"
+        },
+        {
+          "name": "hyplayer:abi",
+          "value": "arm64-v8a"
+        },
+        {
+          "name": "hyplayer:sizeBytes",
+          "value": "518320"
+        },
+        {
+          "name": "hyplayer:origin",
+          "value": "HyPlayer application source"
+        },
+        {
+          "name": "hyplayer:bindingPackageVersion",
+          "value": "1.0.0"
+        },
+        {
+          "name": "hyplayer:licenseStatus",
+          "value": "Application license not recorded"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "libs/arm64-v8a/libsubtitlepgs.so",
+      "name": "libsubtitlepgs.so",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "af9855f9de9a0d580d22efe523e36bc7eff9d19f83cc8c5a3467436c53ecafb2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "hyplayer:path",
+          "value": "libs/arm64-v8a/libsubtitlepgs.so"
+        },
+        {
+          "name": "hyplayer:abi",
+          "value": "arm64-v8a"
+        },
+        {
+          "name": "hyplayer:sizeBytes",
+          "value": "575928"
+        },
+        {
+          "name": "hyplayer:origin",
+          "value": "HyPlayer application source"
+        },
+        {
+          "name": "hyplayer:bindingPackageVersion",
+          "value": "1.0.0"
+        },
+        {
+          "name": "hyplayer:licenseStatus",
+          "value": "Application license not recorded"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "sdk:libace_napi.z.so",
+      "name": "libace_napi.z.so",
+      "properties": [
+        {
+          "name": "hyplayer:origin",
+          "value": "SDK external runtime"
+        },
+        {
+          "name": "hyplayer:bundled",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "sdk:libc.so",
+      "name": "libc.so",
+      "properties": [
+        {
+          "name": "hyplayer:origin",
+          "value": "SDK external runtime"
+        },
+        {
+          "name": "hyplayer:bundled",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "sdk:libdeviceinfo_ndk.z.so",
+      "name": "libdeviceinfo_ndk.z.so",
+      "properties": [
+        {
+          "name": "hyplayer:origin",
+          "value": "SDK external runtime"
+        },
+        {
+          "name": "hyplayer:bundled",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "sdk:libhilog_ndk.z.so",
+      "name": "libhilog_ndk.z.so",
+      "properties": [
+        {
+          "name": "hyplayer:origin",
+          "value": "SDK external runtime"
+        },
+        {
+          "name": "hyplayer:bundled",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "sdk:libnative_media_codecbase.so",
+      "name": "libnative_media_codecbase.so",
+      "properties": [
+        {
+          "name": "hyplayer:origin",
+          "value": "SDK external runtime"
+        },
+        {
+          "name": "hyplayer:bundled",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "sdk:libnative_media_core.so",
+      "name": "libnative_media_core.so",
+      "properties": [
+        {
+          "name": "hyplayer:origin",
+          "value": "SDK external runtime"
+        },
+        {
+          "name": "hyplayer:bundled",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "sdk:libz.so",
+      "name": "libz.so",
+      "properties": [
+        {
+          "name": "hyplayer:origin",
+          "value": "SDK external runtime"
+        },
+        {
+          "name": "hyplayer:bundled",
+          "value": "false"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "hap:arm64-v8a",
+      "dependsOn": [
+        "ffmpeg:arm64-v8a",
+        "libs/arm64-v8a/libcapability.so",
+        "libs/arm64-v8a/libsubtitlepgs.so"
+      ]
+    },
+    {
+      "ref": "ffmpeg:arm64-v8a",
+      "dependsOn": [
+        "libs/arm64-v8a/libavcodec.so.63",
+        "libs/arm64-v8a/libavformat.so.63",
+        "libs/arm64-v8a/libavutil.so.61",
+        "libs/arm64-v8a/libswresample.so.7"
+      ]
+    },
+    {
+      "ref": "libs/arm64-v8a/libavcodec.so.63",
+      "dependsOn": [
+        "libs/arm64-v8a/libswresample.so.7",
+        "libs/arm64-v8a/libavutil.so.61",
+        "sdk:libc.so"
+      ]
+    },
+    {
+      "ref": "libs/arm64-v8a/libavformat.so.63",
+      "dependsOn": [
+        "libs/arm64-v8a/libavcodec.so.63",
+        "libs/arm64-v8a/libavutil.so.61",
+        "sdk:libz.so",
+        "sdk:libc.so"
+      ]
+    },
+    {
+      "ref": "libs/arm64-v8a/libavutil.so.61",
+      "dependsOn": [
+        "sdk:libc.so"
+      ]
+    },
+    {
+      "ref": "libs/arm64-v8a/libcapability.so",
+      "dependsOn": [
+        "sdk:libace_napi.z.so",
+        "sdk:libhilog_ndk.z.so",
+        "sdk:libdeviceinfo_ndk.z.so",
+        "sdk:libnative_media_codecbase.so",
+        "sdk:libnative_media_core.so",
+        "sdk:libc.so"
+      ]
+    },
+    {
+      "ref": "libs/arm64-v8a/libsubtitlepgs.so",
+      "dependsOn": [
+        "libs/arm64-v8a/libavformat.so.63",
+        "libs/arm64-v8a/libavcodec.so.63",
+        "libs/arm64-v8a/libavutil.so.61",
+        "libs/arm64-v8a/libswresample.so.7",
+        "sdk:libace_napi.z.so",
+        "sdk:libc.so"
+      ]
+    },
+    {
+      "ref": "libs/arm64-v8a/libswresample.so.7",
+      "dependsOn": [
+        "libs/arm64-v8a/libavutil.so.61",
+        "sdk:libc.so"
+      ]
+    }
+  ],
+  "compositions": [
+    {
+      "aggregate": "incomplete",
+      "assemblies": [
+        "hap:arm64-v8a"
+      ]
+    }
+  ]
+}

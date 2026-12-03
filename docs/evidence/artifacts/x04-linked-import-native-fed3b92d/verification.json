@@ -1,0 +1,51 @@
+{
+  "signedHapSha256": "fed3b92da2325a2ae8cc9ee9609f665bf33399ac4c05a7025ab928803e7b192f",
+  "deviceSealSha256": "9ca91c1f4dd7bd2d768b823d25ed2d85844e51a375691f9e79cc1b8480dbfe79",
+  "sdkSealSha256": "34c6e5c7d14289fc555390699999bd45575a78ce360cc09e3308ae61cbbd4159",
+  "observations": {
+    "nativeNormalEntryPass": true,
+    "processes": [
+      3158,
+      3244,
+      3465
+    ],
+    "receipts": [
+      {
+        "time": "11-26 10:02:49.878",
+        "pid": 3158,
+        "step": 1,
+        "pass": 1,
+        "stage": 0,
+        "removed": 0,
+        "code": 0
+      },
+      {
+        "time": "11-26 10:02:55.525",
+        "pid": 3244,
+        "step": 2,
+        "pass": 1,
+        "stage": 0,
+        "removed": 0,
+        "code": 0
+      },
+      {
+        "time": "11-26 10:02:58.342",
+        "pid": 3244,
+        "step": 3,
+        "pass": 1,
+        "stage": 0,
+        "removed": 1,
+        "code": 0
+      },
+      {
+        "time": "11-26 10:03:03.761",
+        "pid": 3465,
+        "step": 2,
+        "pass": 1,
+        "stage": 0,
+        "removed": 1,
+        "code": 0
+      }
+    ]
+  }
+}

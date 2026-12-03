@@ -1,0 +1,115 @@
+diff --git a/entry/src/main/cpp/systemdemux/ContinuousAudio.cpp b/entry/src/main/cpp/systemdemux/ContinuousAudio.cpp
+--- a/entry/src/main/cpp/systemdemux/ContinuousAudio.cpp
++++ b/entry/src/main/cpp/systemdemux/ContinuousAudio.cpp
+@@ -29,6 +29,11 @@
+ constexpr PcmFormat ConvertedFormat{PcmStereoConverter::OutputRate, PcmStereoConverter::OutputChannels};
+ constexpr uint32_t AacLcFramesPerAccessUnit = 1'024;
+ constexpr size_t AacLcStereoPcmBytes = AacLcFramesPerAccessUnit * 2 * sizeof(int16_t);
++
++struct RecentAacBlock {
++    std::optional<int64_t> ptsUs;
++    std::array<uint8_t, AacLcStereoPcmBytes> bytes{};
++};
+ 
+ class PcmRing {
+ public:
+@@ -401,8 +406,8 @@
+     bool allowRepeatedTail = options.matchRepeatedAacLcTail && converter;
+     int64_t firstAacInputPts = 0;
+     uint32_t inputFlagsSeen = 0;
+-    bool recordedAacTail = false;
+-    std::array<uint8_t, AacLcStereoPcmBytes> lastDecodedAacBlock{};
++    std::array<RecentAacBlock, 2> recentAacBlocks{};
++    size_t nextTailBlock = 0;
+ 
+     while (!stop.Requested()) {
+         if (stop.Paused()) {
+@@ -465,7 +470,7 @@
+                                     const uint64_t precedingFrames =
+                                         static_cast<uint64_t>(result.inputPackets) * AacLcFramesPerAccessUnit;
+                                     // Only the complete, continuous input sequence can corroborate the decoded tail.
+-                                    allowRepeatedTail = (input.flags & ~AVCODEC_BUFFER_FLAGS_SYNC_FRAME) == 0 &&
++                                    allowRepeatedTail = (SubmittedAacFlags(input.flags) & ~AVCODEC_BUFFER_FLAGS_SYNC_FRAME) == 0 &&
+                                         (precedingFrames == 0 || NormalizePcmPts(precedingFrames, inputFormat.sampleRate,
+                                             firstAacInputPts, lastInputPts, ptsTolerance, verifiedPts));
+                                 }
+@@ -494,9 +499,12 @@
+                 const auto &expected = options.verifiedEnd;
+                 const bool verifiedFixtureTail = expected && result.inputPackets == expected->accessUnits &&
+                     result.decodedFrames == expected->pcmFrames;
+-                const bool pcmMatchesPrevious = recordedAacTail && output.bytes.size() == lastDecodedAacBlock.size() &&
+-                    std::equal(lastDecodedAacBlock.begin(), lastDecodedAacBlock.end(), output.bytes.begin());
+-                const bool exactRepeatedAacTail = allowRepeatedTail && recordedAacTail && firstPts == firstAacInputPts &&
++                const bool pcmMatchesPrevious = output.eos && output.bytes.size() == AacLcStereoPcmBytes &&
++                    std::any_of(recentAacBlocks.begin(), recentAacBlocks.end(), [&output](const auto &block) {
++                        return block.ptsUs == output.ptsUs &&
++                            std::equal(block.bytes.begin(), block.bytes.end(), output.bytes.begin());
++                    });
++                const bool exactRepeatedAacTail = allowRepeatedTail && firstPts == firstAacInputPts &&
+                     result.decodedFrames == static_cast<uint64_t>(result.inputPackets) * AacLcFramesPerAccessUnit &&
+                     pcmMatchesPrevious;
+                 if (output.eos && result.inputEos && output.flags == AVCODEC_BUFFER_FLAGS_EOS && output.frames > 0 &&
+@@ -518,7 +526,10 @@
+                                 options.onPtsDiscontinuity({
+                                     result.inputPackets, inputFlagsSeen, result.decodedFrames, result.inputEos, output.eos,
+                                     output.flags, output.frames, firstAacInputPts, lastInputPts, firstPts, lastOutputPts,
+-                                    rawPts, ptsTolerance, allowRepeatedTail, recordedAacTail, pcmMatchesPrevious,
++                                    rawPts, ptsTolerance, allowRepeatedTail,
++                                    std::any_of(recentAacBlocks.begin(), recentAacBlocks.end(),
++                                        [](const auto &block) { return block.ptsUs.has_value(); }),
++                                    pcmMatchesPrevious,
+                                 });
+                             }
+                             return validPts;
+@@ -527,10 +538,13 @@
+                     lastOutputPts = rawPts;
+                     result.decodedFrames += output.frames;
+                     if (allowRepeatedTail) {
+-                        recordedAacTail = output.bytes.size() == lastDecodedAacBlock.size();
+-                        if (recordedAacTail) {
+-                            std::copy(output.bytes.begin(), output.bytes.end(), lastDecodedAacBlock.begin());
++                        auto &block = recentAacBlocks[nextTailBlock];
++                        block.ptsUs.reset();
++                        if (output.bytes.size() == block.bytes.size()) {
++                            block.ptsUs = rawPts;
++                            std::copy(output.bytes.begin(), output.bytes.end(), block.bytes.begin());
+                         }
++                        nextTailBlock = (nextTailBlock + 1) % recentAacBlocks.size();
+                     }
+                 }
+                 if (output.eos && expected &&
+diff --git a/entry/src/main/cpp/systemdemux/AacPcmDecoder.cpp b/entry/src/main/cpp/systemdemux/AacPcmDecoder.cpp
+--- a/entry/src/main/cpp/systemdemux/AacPcmDecoder.cpp
++++ b/entry/src/main/cpp/systemdemux/AacPcmDecoder.cpp
+@@ -105,7 +105,7 @@
+     }
+ 
+     // These buffers carry media samples. Raw AAC configuration comes from Configure.
+-    const uint32_t flags = sample.flags & ~static_cast<uint32_t>(AVCODEC_BUFFER_FLAGS_CODEC_DATA);
++    const uint32_t flags = SubmittedAacFlags(sample.flags);
+     const OH_AVCodecBufferAttr attrs{sample.ptsUs, static_cast<int32_t>(sample.bytes.size()), 0, flags};
+     auto status = NativeStatus(OH_AVBuffer_SetBufferAttr(buffer, &attrs), "OH_AVBuffer_SetBufferAttr");
+     if (!status) {
+@@ -145,6 +145,11 @@
+         offset += frameBytes;
+     }
+     return {AacPacketKind::Adts, frames};
++}
++
++uint32_t SubmittedAacFlags(uint32_t sourceFlags) noexcept
++{
++    return sourceFlags & ~static_cast<uint32_t>(AVCODEC_BUFFER_FLAGS_CODEC_DATA);
+ }
+ 
+ const char *AacPacketKindName(AacPacketKind kind) noexcept
+diff --git a/entry/src/main/cpp/systemdemux/AacPcmDecoder.h b/entry/src/main/cpp/systemdemux/AacPcmDecoder.h
+--- a/entry/src/main/cpp/systemdemux/AacPcmDecoder.h
++++ b/entry/src/main/cpp/systemdemux/AacPcmDecoder.h
+@@ -25,6 +25,7 @@
+ AacPacketInfo InspectAacPacket(const Sample &sample) noexcept;
+ const char *AacPacketKindName(AacPacketKind kind) noexcept;
+ Status ValidateAacPacketFraming(AacPacketInfo packet, bool expectedAdts) noexcept;
++uint32_t SubmittedAacFlags(uint32_t sourceFlags) noexcept;
+ 
+ struct PcmFormat {
+     int32_t sampleRate = 0;

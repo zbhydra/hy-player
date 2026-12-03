@@ -1,0 +1,28 @@
+{
+  "seals": [
+    {
+      "sha256": "9337b2bc93c9dd7232eaf1df2d0d2e67daed16ceb1155c2c17293169f9badd65",
+      "members": 16
+    },
+    {
+      "sha256": "fec13d088f6cd31ca97a0cd7c0046a305109af07d1d685e0d466976304ad5002",
+      "members": 21
+    }
+  ],
+  "build": {
+    "sdk": "26.0.0.105",
+    "packages": {
+      "debug": {
+        "file": "hyplayer-c06-v07-native-adapter-debug-unsigned.hap",
+        "bytes": 24853653,
+        "sha256": "ada1e33c5e15664fd003af4e6e4021b8bee5b4cebc2aa034cc71feed4432cdc0"
+      },
+      "release": {
+        "file": "hyplayer-c06-v07-native-adapter-release-unsigned.hap",
+        "bytes": 16300327,
+        "sha256": "37752b4d31e38c75003f79c51f9f0cc18178bac0c664fa94cf5f371aa3acd52b"
+      }
+    }
+  },
+  "packageProofSha256": "0703b1d2fd6af98a6866e4f559bc3fc25a2b90ff6889354dd072e79576918e00"
+}

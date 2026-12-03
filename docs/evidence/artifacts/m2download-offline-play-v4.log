@@ -1,0 +1,3 @@
+L-19 offline playback (HAP 93b06ec2, device 10020)
+host_time=2026-11-15T11:45:57+0800
+fixture stopped; curl to http://127.0.0.1:18080/dav/chapter_demo.mp4 returned '000' (000 = no connection)

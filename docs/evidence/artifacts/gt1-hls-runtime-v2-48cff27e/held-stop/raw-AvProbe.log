@@ -1,0 +1,18 @@
+11-24 16:04:18.430  3623  3623 I A00000/AvProbe: SURFACE attach idLen=13 lease=runtime-probe epoch=3 fence=3 same=false
+11-24 16:04:18.446  3623  3623 I A00000/AvProbe: createAVPlayer ok state=idle surfaces=true
+11-24 16:04:18.447  3623  3623 I A00000/AvProbe: SURFACE apply deferred: state=idle epoch=3 lease=runtime-probe
+11-24 16:04:18.447  3623  3623 I A00000/AvProbe: RENDER clear reason=source-switch
+11-24 16:04:18.456  3623  3623 I A00000/AvProbe: PLAYER state idle -> preparing open hls
+11-24 16:04:18.456  3623  3623 I A00000/AvProbe: open source kind=hls
+11-24 16:04:18.458  3623  3623 I A00000/AvProbe: setMediaSource kind=hls
+11-24 16:04:18.460  3623  3623 I A00000/AvProbe: setMediaSource resolved state=idle
+11-24 16:04:18.469  3623  3623 I A00000/AvProbe: stateChange initialized reason=USER
+11-24 16:04:18.470  3623  3623 I A00000/AvProbe: audioRendererInfo usage=MOVIE rendererFlags=0
+11-24 16:04:18.470  3623  3623 I A00000/AvProbe: surfaceId bound state=initialized epoch=3 lease=runtime-probe
+11-24 16:04:18.471  3623  3623 I A00000/AvProbe: prepare() call
+11-24 16:04:19.849  3623  3623 I A00000/AvProbe: reset() call state=initialized
+11-24 16:04:19.849  3623  3623 I A00000/AvProbe: RENDER clear reason=reset
+11-24 16:04:19.851  3623  3623 I A00000/AvProbe: prepare() promise resolved state=initialized
+11-24 16:04:19.860  3623  3623 I A00000/AvProbe: stateChange idle reason=USER
+11-24 16:04:19.862  3623  3623 I A00000/AvProbe: PLAYER state preparing -> idle reset
+11-24 16:04:19.862  3623  3623 I A00000/AvProbe: reset() resolved state=idle

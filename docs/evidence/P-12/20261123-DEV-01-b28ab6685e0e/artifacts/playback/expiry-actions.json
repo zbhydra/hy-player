@@ -1,0 +1,53 @@
+{
+  "pid": "3173",
+  "at": "2026-11-23T17:40:28.561+08:00",
+  "entrySeek": {
+    "requestedMs": 18400,
+    "actualMs": 18458,
+    "line": "11-23 17:40:26.550  3173  3173 I A00000/AvProbe: seekDone requested=18400ms actual=18458ms state=paused"
+  },
+  "skipNode": {
+    "text": "跳过片尾",
+    "type": "Text",
+    "id": "",
+    "bounds": "[984,523][1141,569]",
+    "enabled": "true"
+  },
+  "skipTouch": [
+    1062,
+    546
+  ],
+  "undoTouched": false,
+  "samples": [
+    {
+      "elapsedSinceSkipInput": 1.223,
+      "visibleOwnedItem": "A",
+      "undoEnabled": true
+    },
+    {
+      "elapsedSinceSkipInput": 2.294,
+      "visibleOwnedItem": "A",
+      "undoEnabled": true
+    },
+    {
+      "elapsedSinceSkipInput": 3.534,
+      "visibleOwnedItem": "A",
+      "undoEnabled": true
+    },
+    {
+      "elapsedSinceSkipInput": 4.603,
+      "visibleOwnedItem": "A",
+      "undoEnabled": true
+    },
+    {
+      "elapsedSinceSkipInput": 5.651,
+      "visibleOwnedItem": "A",
+      "undoEnabled": true
+    },
+    {
+      "elapsedSinceSkipInput": 6.86,
+      "visibleOwnedItem": "B",
+      "undoEnabled": false
+    }
+  ]
+}

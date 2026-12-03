@@ -1,0 +1,2 @@
+9a2b4f3edd1f2c32ccaff9765560ca9a4a2deaaf507b93363c1ce0d5292c7ed2 *k15-av-sync-9a2b4f3e-signed.hap
+a6b1be0ac3c05afe77a4c46316af6bc5f41089ada601096951c0662cf323c160 *k15-av-sync-v3-excerpt.txt

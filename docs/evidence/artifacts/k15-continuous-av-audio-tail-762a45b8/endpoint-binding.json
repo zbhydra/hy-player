@@ -1,0 +1,35 @@
+{
+  "endpoint": "127.0.0.1:14151",
+  "launcherPid": 31560,
+  "instance": "M0_Phone_Land",
+  "checkedAt": "2026-11-25T12:15:43.882+08:00",
+  "runtimePort": "notset",
+  "namedInstancePortEvidence": [
+    {
+      "event": "qemu-bridge-listen",
+      "file": "qemu.log",
+      "at": "2026-11-25T12:12:27.004+08:00",
+      "logProcessOrThreadId": 712,
+      "port": 14151
+    }
+  ],
+  "windowsTcpOwner": {
+    "pid": 31560,
+    "name": "Emulator.exe",
+    "parentPid": 27468,
+    "isQemu": false,
+    "hasNamedM0ProfilePath": false,
+    "directChildOfLauncher": false,
+    "isExactNamedLauncher": true,
+    "commandContainsOwnedPort": true
+  },
+  "windowsPortStateRows": [
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 14151,
+      "OwningProcess": 31560,
+      "State": "Established"
+    }
+  ],
+  "boundBeforeAnyTargetCommand": true
+}

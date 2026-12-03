@@ -1,0 +1,122 @@
+[
+  {
+    "label": "共 2 项",
+    "bounds": [
+      307,
+      176,
+      429,
+      222
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "HyL13-1124-BOM",
+    "bounds": [
+      192,
+      844,
+      710,
+      914
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "共 2 项",
+    "bounds": [
+      192,
+      920,
+      295,
+      959
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "播放",
+    "bounds": [
+      573,
+      1135,
+      748,
+      1267
+    ],
+    "type": "Button",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "true",
+    "id": ""
+  },
+  {
+    "label": "视频, L13-1124-B, 0:04  ·  41.3 KB, 移出播放列表",
+    "bounds": [
+      48,
+      1291,
+      1272,
+      1531
+    ],
+    "type": "Column",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "true",
+    "id": ""
+  },
+  {
+    "label": "L13-1124-B",
+    "bounds": [
+      456,
+      1356,
+      966,
+      1412
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "视频, L13-1124-A, 0:06  ·  285 KB, 移出播放列表",
+    "bounds": [
+      48,
+      1555,
+      1272,
+      1795
+    ],
+    "type": "Column",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "true",
+    "id": ""
+  },
+  {
+    "label": "L13-1124-A",
+    "bounds": [
+      456,
+      1620,
+      966,
+      1676
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  }
+]

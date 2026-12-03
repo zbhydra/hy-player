@@ -1,0 +1,28 @@
+﻿{
+    "ListedDirectoriesRemoved":  [
+                                     {
+                                         "Relative":  "app\\.hvigor\\cache",
+                                         "Files":  5,
+                                         "LogicalBytes":  162651
+                                     },
+                                     {
+                                         "Relative":  "app\\entry\\build\\default\\cache",
+                                         "Files":  35,
+                                         "LogicalBytes":  624168
+                                     },
+                                     {
+                                         "Relative":  "app\\entry\\build\\default\\intermediates",
+                                         "Files":  67,
+                                         "LogicalBytes":  26610593
+                                     }
+                                 ],
+    "TotalLogicalBytes":  27397412,
+    "ArchiveManifestSha256":  "101c6ed1021850f5b80e5f44a7b08d4e4fca4d991d0e19445698aa5ad5032f60",
+    "ProtectedPathsPresentAfterCleanup":  [
+                                              "app/entry/.cxx",
+                                              "generated",
+                                              "app/entry/build/default/outputs/default/entry-default-unsigned.hap",
+                                              "s14-ass-probe-signed.hap",
+                                              "s14-ass-probe-unsigned.hap"
+                                          ]
+}

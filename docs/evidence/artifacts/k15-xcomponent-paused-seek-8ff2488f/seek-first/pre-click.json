@@ -1,0 +1,12 @@
+{
+  "status": "First frame paused",
+  "canvasBounds": [
+    48,
+    476,
+    1272,
+    1165
+  ],
+  "label": "Seek to 1050 ms",
+  "buttonBounds": "[281,1788][743,1908]",
+  "buttonEnabled": "true"
+}

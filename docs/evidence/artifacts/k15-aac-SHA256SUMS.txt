@@ -1,0 +1,5 @@
+7f72edac426421c8721dfae3d92f6537db2f23e490abdb2889981df227d2377e *k15-aac-sink-7f72edac-signed.hap
+c471f91e0f9a497a893cb6594123e50c459646a9d030bd95d4d4541f04c0f1b7 *k15-aac-decode-c471f91e-signed.hap
+b2b81b84b10eaef5667897bd14c7f40bd22f5c5b89c4ab5f443f2314590e1fa3 *k15-aac-probe-excerpt.txt
+ee852a1ea57c339f173d70edef90c21a86df52c8df803a7372d9f1e5a70984f8 *k15-aac-decode-ee852a1e-signed.hap
+33203a0a9b8d32a0ded1902a017e0cc0a8c1315e9db843698b0dd131aeda835e *k15-aac-decode-v5-excerpt.txt

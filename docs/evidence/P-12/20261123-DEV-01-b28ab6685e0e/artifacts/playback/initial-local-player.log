@@ -1,0 +1,6 @@
+11-23 17:37:03.811  3173  3173 I A00000/AvProbe: open source kind=fd
+11-23 17:37:03.818  3173  3173 I A00000/AvProbe: stateChange initialized reason=USER
+11-23 17:37:03.994  3173  3173 I A00000/AvProbe: stateChange prepared reason=USER
+11-23 17:37:03.994  3173  3173 I A00000/AvProbe: prepared duration=48000ms video=640x360
+11-23 17:37:04.021  3173  3173 I A00000/AvProbe: startRenderFrame (first frame handed to display module)
+11-23 17:37:04.058  3173  3173 I A00000/AvProbe: stateChange playing reason=USER

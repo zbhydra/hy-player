@@ -1,0 +1,8 @@
+{
+  "allowedChange": "Annotate two rethrown catch values as Error for ArkTS",
+  "strictPatchReproducedTwoFiles": true,
+  "sdkLoaderEmittedSameHostJavaScript": {
+    "entry/src/main/ets/engine/CheckedHlsTransport.ets": "5f31e6e14c03dc5283724b2b510fb45b75bf81ac15c0e134fdd9cffe79c75e96",
+    "entry/src/main/ets/features/privacy/NetworkConsentHttp.ets": "e0bc4e22b8f1ebb904b817549be7b93c3a966bd0c23cd8cd4f8c2ad919cb7b83"
+  }
+}

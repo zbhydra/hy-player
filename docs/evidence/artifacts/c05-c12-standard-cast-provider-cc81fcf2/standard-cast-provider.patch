@@ -1,0 +1,598 @@
+--- a/entry/src/main/ets/core/session/PlaybackSessionService.ets
++++ b/entry/src/main/ets/core/session/PlaybackSessionService.ets
+@@ -212,6 +212,15 @@
+     return bridge.getSession();
+   }
+ 
++  activeVideoSessionFor(controller: PlayerController): avSession.AVSession | undefined {
++    const bridge: AVSessionBridge | undefined = this.bridge;
++    if (!this.foreground || this.controller !== controller || bridge?.isActive() !== true) {
++      return undefined;
++    }
++    const session: avSession.AVSession | undefined = bridge.getSession();
++    return session?.sessionType === 'video' ? session : undefined;
++  }
++
+   /** UI handoff: keep the duck baseline in sync with the user's app volume. */
+   notifyUserVolume(volume: number): void {
+     this.userVolume = Math.max(0, Math.min(1, volume));
+--- a/entry/src/main/ets/features/player/CastLanAdmission.ets
++++ b/entry/src/main/ets/features/player/CastLanAdmission.ets
+@@ -319,6 +319,10 @@
+   }
+ 
+   // The future listener supplies netLost and link-change invalidation before rebinding.
++  verifyCurrentRoute(): Promise<boolean> {
++    return this.sameRoute();
++  }
++
+   close(): Promise<boolean> {
+     if (this.ending === undefined) {
+       const ownedServer: socket.TCPSocketServer | undefined = this.sessionMedia === undefined ? undefined : this.server;
+--- a/entry/src/main/ets/features/player/CastRecovery.ets
++++ b/entry/src/main/ets/features/player/CastRecovery.ets
+@@ -24,6 +24,7 @@
+ }
+ 
+ export interface CastController {
++  prepare?(itemId: number, mediaUri: string, positionMs: number): Promise<boolean>;
+   start(itemId: number, mediaUri: string, positionMs: number): Promise<void>;
+   // Observe SDK playbackStateChange with the state and activeItemId fields from the same event.
+   observePlayback(accept: (state: avSession.AVPlaybackState) => void): () => void;
+@@ -43,7 +44,7 @@
+ 
+ export interface CastPort {
+   session(): CastSession | undefined;
+-  acquireMedia(itemId: string): Promise<CastMedia | undefined>;
++  acquireMedia(itemId: string, target?: string, current?: () => boolean): Promise<CastMedia | undefined>;
+ }
+ 
+ export class CastLocalPlayback {
+@@ -75,6 +76,7 @@
+   local: CastLocalPlayback | undefined;
+   selection: Promise<boolean> | undefined;
+   start: Promise<void> | undefined;
++  preparation: Promise<boolean> | undefined;
+   finishing: Promise<CastResult> | undefined;
+   observing: Promise<CastResult> | undefined;
+   media: CastMedia | undefined;
+@@ -159,7 +161,8 @@
+       if (controller === undefined) {
+         return this.end(attempt, CastResult.UNAVAILABLE, timeoutMs);
+       }
+-      const media: CastMedia | undefined = await port.acquireMedia(local.itemId);
++      const media: CastMedia | undefined = await port.acquireMedia(local.itemId, attempt.target,
++        (): boolean => this.ownsAttempt(attempt));
+       if (!this.canStart(attempt)) {
+         media?.close();
+         return this.end(attempt, CastResult.CANCELLED, timeoutMs);
+@@ -167,6 +170,25 @@
+       attempt.media = media;
+       if (media === undefined || !media.isActive() || media.mediaUri.length === 0) {
+         return this.end(attempt, CastResult.UNAVAILABLE, timeoutMs);
++      }
++      if (controller.prepare !== undefined) {
++        const prepared: Promise<boolean> = Promise.resolve().then((): Promise<boolean> =>
++          this.canStart(attempt) ? controller.prepare?.(attempt.itemId, media.mediaUri,
++            local.controller.snapshot().positionMs) ?? Promise.resolve(false) : Promise.resolve(false));
++        attempt.preparation = prepared;
++        let timer: number = -1;
++        try {
++          const limit = new Promise<boolean>((resolve: (ok: boolean) => void): void => {
++            timer = setTimeout((): void => resolve(false), timeoutMs);
++          });
++          if (!await Promise.race([prepared, limit]) || !await this.matchesOutput(attempt)) {
++            return this.end(attempt, CastResult.FAILED, timeoutMs);
++          }
++        } finally {
++          if (timer !== -1) {
++            clearTimeout(timer);
++          }
++        }
+       }
+       attempt.pauseRequested = true;
+       if (!await local.controller.pauseForCast(() => this.canStart(attempt), timeoutMs)) {
+@@ -284,11 +306,14 @@
+     void this.releaseResources(attempt);
+   }
+ 
+-  private canStart(attempt: CastAttempt): boolean {
++  private ownsAttempt(attempt: CastAttempt): boolean {
+     return this.attempt === attempt && !attempt.sealed && attempt.local?.valid() === true &&
+       attempt.local.consent() &&
+-      attempt.port.session() === attempt.session &&
+-      (attempt.media === undefined || attempt.media.isActive());
++      attempt.port.session() === attempt.session;
++  }
++
++  private canStart(attempt: CastAttempt): boolean {
++    return this.ownsAttempt(attempt) && (attempt.media === undefined || attempt.media.isActive());
+   }
+ 
+   private async matchesOutput(attempt: CastAttempt): Promise<boolean> {
+@@ -303,6 +328,10 @@
+     if (!attempt.sealed) {
+       attempt.sealed = true;
+       attempt.reason = reason;
++      if (attempt.preparation !== undefined && !attempt.startSubmitted) {
++        attempt.media?.close();
++        attempt.media = undefined;
++      }
+     }
+     if (attempt.finishing === undefined) {
+       const finishing: Promise<CastResult> = this.finish(attempt, timeoutMs).finally((): void => {
+@@ -343,6 +372,7 @@
+   private async finish(attempt: CastAttempt, timeoutMs: number): Promise<CastResult> {
+     // Keep the original SDK completions even after a caller times out.
+     await attempt.selection?.catch((): boolean => false);
++    await attempt.preparation?.catch((): boolean => false);
+     await attempt.start?.catch((): void => {});
+     attempt.outputConfirmed = await this.confirmStopped(attempt);
+     if (!attempt.outputConfirmed) {
+--- a/entry/src/main/ets/features/player/NativeCastPort.ets
++++ b/entry/src/main/ets/features/player/NativeCastPort.ets
+@@ -39,14 +39,29 @@
+     this.current = current;
+   }
+ 
+-  async start(itemId: number, mediaUri: string, positionMs: number): Promise<void> {
+-    if (!this.current()) {
+-      throw new Error('Cast session changed');
+-    }
+-    const item: avSession.AVQueueItem = { itemId, description: {
++  private queueItem(itemId: number, mediaUri: string, positionMs: number): avSession.AVQueueItem {
++    return { itemId, description: {
+       assetId: 'hyplayer-cast-' + itemId, mediaType: 'video', mediaUri, startPosition: positionMs
+     } };
+-    return this.handle.start(item);
++  }
++
++  async prepare(itemId: number, mediaUri: string, positionMs: number): Promise<boolean> {
++    if (!this.current()) {
++      return false;
++    }
++    const item: avSession.AVQueueItem = this.queueItem(itemId, mediaUri, positionMs);
++    await this.handle.prepare(item);
++    const observed: avSession.AVQueueItem = await this.handle.getCurrentItem();
++    const state: avSession.AVPlaybackState = await this.handle.getAVPlaybackState();
++    return this.current() && observed?.itemId === itemId && observed.description?.assetId === item.description.assetId &&
++      state.state === avSession.PlaybackState.PLAYBACK_STATE_PREPARE;
++  }
++
++  async start(itemId: number, mediaUri: string, positionMs: number): Promise<void> {
++    if (!this.current()) {
++      throw new Error('Cast session changed');
++    }
++    return this.handle.start(this.queueItem(itemId, mediaUri, positionMs));
+   }
+ 
+   observePlayback(accept: (state: avSession.AVPlaybackState) => void): () => void {
+@@ -178,10 +193,11 @@
+ export class NativeCastPort implements CastPort {
+   private readonly binding: NativeCastSession;
+   private readonly current: () => boolean;
+-  private readonly grantMedia: (itemId: string) => Promise<CastMedia | undefined>;
++  private readonly grantMedia: (itemId: string, target: string, current: () => boolean) => Promise<CastMedia | undefined>;
+ 
+   constructor(session: avSession.AVSession, activeSession: () => avSession.AVSession | undefined,
+-    presentPicker: () => Promise<boolean>, grantMedia: (itemId: string) => Promise<CastMedia | undefined>) {
++    presentPicker: () => Promise<boolean>,
++    grantMedia: (itemId: string, target: string, current: () => boolean) => Promise<CastMedia | undefined>) {
+     this.current = (): boolean => activeSession() === session;
+     this.binding = new NativeCastSession(session, this.current, presentPicker);
+     this.grantMedia = grantMedia;
+@@ -191,7 +207,9 @@
+     return this.current() ? this.binding : undefined;
+   }
+ 
+-  acquireMedia(itemId: string): Promise<CastMedia | undefined> {
+-    return this.current() ? this.grantMedia(itemId) : Promise.resolve(undefined);
+-  }
+-}
++  acquireMedia(itemId: string, target: string = '', current: () => boolean = (): boolean => true):
++    Promise<CastMedia | undefined> {
++    const valid = (): boolean => this.current() && current();
++    return valid() ? this.grantMedia(itemId, target, valid) : Promise.resolve(undefined);
++  }
++}
+--- a/entry/src/main/ets/features/player/PlayerView.ets
++++ b/entry/src/main/ets/features/player/PlayerView.ets
+@@ -8,6 +8,10 @@
+ import { PrivacyConsentService } from '../privacy/PrivacyConsentService';
+ import { PrivacyLockService } from '../privacy/PrivacyLockService';
+ import { CastLocalPlayback, CastPort, CastResult } from './CastRecovery';
++import type { CastMedia } from './CastRecovery';
++import { avSession } from '@kit.AVSessionKit';
++import { NativeCastPort } from './NativeCastPort';
++import { openStandardCastMedia } from './StandardCastMedia';
+ import { NetworkConsentError } from '../privacy/NetworkConsentHttp';
+ import { AuthorizedHlsSelection } from '../share/AuthorizedHlsSelection';
+ import { fileIo as fs, picker } from '@kit.CoreFileKit';
+@@ -357,6 +361,8 @@
+   onIdle(_timeLeftInNano: number): void {}
+ }
+ 
++const STANDARD_CAST_ENABLED: boolean = false;
++
+ @Component
+ export struct PlayerView {
+   @StorageProp('appearance.amoled') private amoled: boolean = false;
+@@ -380,7 +386,7 @@
+   @State private retiringPlayback: boolean = false;
+   private admission: WindowPlaybackAdmission | undefined = undefined;
+   private owner: WindowPlaybackOwner | undefined = undefined;
+-  private castResult: CastResult = CastResult.UNAVAILABLE;
++  @State private castResult: CastResult = CastResult.UNAVAILABLE;
+   private inlineImmersiveDeferred: boolean = false;
+   private retiringController: PlayerController | undefined = undefined;
+   private inlineLibraryListener: (() => void) | undefined = undefined;
+@@ -768,7 +774,7 @@
+     return this.admission?.retire(this.owner) ?? Promise.resolve(true);
+   }
+ 
+-  async handleCastStart(port: CastPort, timeoutMs: number = CAST_RECOVERY_TIMEOUT_MS): Promise<CastResult> {
++  async handleCastStart(port?: CastPort, timeoutMs: number = CAST_RECOVERY_TIMEOUT_MS): Promise<CastResult> {
+     const admission: WindowPlaybackAdmission | undefined = this.admission;
+     const owner: WindowPlaybackOwner | undefined = this.owner;
+     const controller: PlayerController | undefined = this.controller;
+@@ -810,7 +816,48 @@
+           this.castResult = result;
+         }
+       });
+-    return admission.castRecovery.begin(port, local, timeoutMs);
++    const active = (): boolean => valid() && consent.isCurrent(epoch);
++    const selected: CastPort | undefined = port ?? this.standardCastPort(opened, owner, active, (): void => {
++      void admission.castRecovery.stop(owner, CAST_RECOVERY_TIMEOUT_MS);
++    });
++    return selected === undefined ? CastResult.UNAVAILABLE : admission.castRecovery.begin(selected, local, timeoutMs);
++  }
++
++  private standardCastPort(opened: OpenedPlaybackItem, owner: WindowPlaybackOwner, current: () => boolean,
++    lost: () => void): CastPort | undefined {
++    if (!STANDARD_CAST_ENABLED || !current() || !canIUse('SystemCapability.Multimedia.AVSession.AVCast')) {
++      return undefined;
++    }
++    const service: PlaybackSessionService = PlaybackSessionService.getInstance();
++    const controller: PlayerController | undefined = this.controller;
++    if (controller === undefined) {
++      return undefined;
++    }
++    const activeSession = (): avSession.AVSession | undefined =>
++      current() ? service.activeVideoSessionFor(controller) : undefined;
++    const session: avSession.AVSession | undefined = activeSession();
++    if (session === undefined || session.sessionType !== 'video') {
++      return undefined;
++    }
++    const context: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
++    return new NativeCastPort(session, activeSession, async (): Promise<boolean> => {
++      if (activeSession() !== session) {
++        return false;
++      }
++      await session.setExtras({ requireAbilityList: ['url-cast'] });
++      if (activeSession() !== session) {
++        return false;
++      }
++      const picker: avSession.AVCastPickerHelper = new avSession.AVCastPickerHelper(context);
++      await picker.select({ sessionType: 'video' });
++      return activeSession() === session;
++    }, (id: string, connectedDeviceId: string, ownsAttempt: () => boolean): Promise<CastMedia | undefined> => {
++      if (id !== opened.mediaItem.id || connectedDeviceId.length === 0) {
++        return Promise.resolve(undefined);
++      }
++      return openStandardCastMedia({ opened, owner, session, activeSession, connectedDeviceId,
++        current: (): boolean => ownsAttempt() && current(), lost });
++    });
+   }
+ 
+   handleCastStop(timeoutMs: number = CAST_RECOVERY_TIMEOUT_MS): Promise<CastResult> {
+@@ -9332,6 +9379,15 @@
+       this.osdButton('锁定', '锁定播放器触摸', this.locked, (): void => {
+         this.setLocked(true);
+       })
++      if (STANDARD_CAST_ENABLED && this.libraryOpened !== undefined) {
++        this.osdButton('投屏', '投屏或停止投屏', this.castResult === CastResult.STARTED, (): void => {
++          if (this.admission?.castRecovery.blocksLocalPlay === true) {
++            void this.handleCastStop();
++          } else {
++            void this.handleCastStart();
++          }
++        })
++      }
+     }
+     .width('100%')
+     .height(PlayerSizes.TOUCH_TARGET)
+--- /dev/null
++++ b/entry/src/main/ets/features/player/StandardCastMedia.ets
+@@ -0,0 +1,292 @@
++import { connection, socket } from '@kit.NetworkKit';
++import { fileIo as fs } from '@kit.CoreFileKit';
++import { cryptoFramework } from '@kit.CryptoArchitectureKit';
++import { util } from '@kit.ArkTS';
++import type { avSession } from '@kit.AVSessionKit';
++import type { BusinessError } from '@kit.BasicServicesKit';
++import type { OpenedPlaybackItem } from '../library/PlaybackHandoff';
++import { PlaylistFileIdentity } from '../library/PlaylistMediaFolder';
++import { CastMediaAuthority } from './CastMediaAuthority';
++import type { LocalCastMediaLease } from './CastMediaAuthority';
++import { CastMediaHttpSession, CastLocalVideo } from './CastMediaHttpSession';
++import type { CastHttpBinding } from './CastMediaHttpSession';
++import { CastLanAdmission } from './CastLanAdmission';
++import type { CastMedia } from './CastRecovery';
++
++const BIND_ATTEMPTS: number = 3;
++const START_TIMEOUT_MS: number = 5000;
++const DYNAMIC_PORT_BASE: number = 49152;
++const authority: CastMediaAuthority = new CastMediaAuthority();
++let nextEpoch: number = 0;
++
++export interface StandardCastRequest {
++  readonly opened: OpenedPlaybackItem;
++  readonly owner: Object;
++  readonly session: avSession.AVSession;
++  readonly activeSession: () => avSession.AVSession | undefined;
++  readonly connectedDeviceId: string;
++  readonly current: () => boolean;
++  readonly lost: () => void;
++}
++
++function kindFor(path: string): CastLocalVideo | undefined {
++  const lower: string = path.toLowerCase();
++  if (lower.endsWith('.mp4') || lower.endsWith('.m4v')) {
++    return CastLocalVideo.MP4;
++  }
++  if (lower.endsWith('.ts') || lower.endsWith('.m2ts')) {
++    return CastLocalVideo.TRANSPORT_STREAM;
++  }
++  return lower.endsWith('.mkv') ? CastLocalVideo.MATROSKA : undefined;
++}
++
++async function closeFile(file: fs.File): Promise<void> {
++  try {
++    await fs.close(file);
++  } catch (_error) {
++    // No descriptor or path is logged.
++  }
++}
++
++async function openIndependent(request: StandardCastRequest): Promise<fs.File | undefined> {
++  const original: OpenedPlaybackItem = request.opened;
++  const path: string = original.path;
++  let file: fs.File | undefined;
++  try {
++    const before: fs.Stat = fs.statSync(original.file.fd);
++    if (!request.current() || path.length === 0 || !before.isFile() || before.size !== original.size) {
++      return undefined;
++    }
++    const identity: PlaylistFileIdentity = new PlaylistFileIdentity(before);
++    file = await fs.open(path, fs.OpenMode.READ_ONLY | fs.OpenMode.NOFOLLOW | fs.OpenMode.NONBLOCK);
++    if (request.current() && identity.matches(fs.statSync(original.file.fd)) &&
++      identity.matches(fs.statSync(file.fd))) {
++      const result: fs.File = file;
++      file = undefined;
++      return result;
++    }
++  } catch (_error) {
++    // The current library file could no longer be opened.
++  } finally {
++    if (file !== undefined) {
++      await closeFile(file);
++    }
++  }
++  return undefined;
++}
++
++function randomPort(): number {
++  const raw: Uint8Array = cryptoFramework.createRandom().generateRandomSync(2).data;
++  if (raw.length !== 2) {
++    throw new Error('Unavailable dynamic port');
++  }
++  return DYNAMIC_PORT_BASE + ((raw[0] * 256 + raw[1]) & 0x3fff);
++}
++
++class CastDelivery implements CastMedia {
++  mediaUri: string = '';
++  private readonly request: StandardCastRequest;
++  private lease: LocalCastMediaLease | undefined;
++  private admission: CastLanAdmission | undefined;
++  private pendingServer: socket.TCPSocketServer | undefined;
++  private listener: connection.NetConnection | undefined;
++  private opening: Promise<boolean> = Promise.resolve(false);
++  private stopped: boolean = false;
++  private returned: boolean = false;
++  private closedLocally: boolean = false;
++  private failedClose: boolean = false;
++
++  constructor(request: StandardCastRequest) {
++    this.request = request;
++  }
++
++  async start(file: fs.File, kind: CastLocalVideo): Promise<CastMedia | undefined> {
++    const receiver: Object = new Object();
++    const epoch: number = ++nextEpoch;
++    let assetId: string;
++    try {
++      assetId = util.generateRandomUUID(true).replace(/-/g, '');
++    } catch (_error) {
++      await closeFile(file);
++      return undefined;
++    }
++    const current = (): boolean => {
++      try {
++        return !this.stopped && this.request.current() && this.request.activeSession() === this.request.session;
++      } catch (_error) {
++        return false;
++      }
++    };
++    const binding: CastHttpBinding = {
++      owner: this.request.owner, epoch, receiver, assetId, kind,
++      current: (owner: Object, revision: number, selected: Object): boolean =>
++        owner === this.request.owner && revision === epoch && selected === receiver && current()
++    };
++    const lease: LocalCastMediaLease | undefined = authority.grant({
++      approved: current(), owner: binding.owner, epoch, assetId, file,
++      current: (owner: Object, revision: number, selectedAsset: string): boolean =>
++        owner === binding.owner && revision === epoch && selectedAsset === assetId && current(),
++      stop: (): Promise<boolean> => this.stopTransport()
++    });
++    if (lease === undefined) {
++      await closeFile(file);
++      return undefined;
++    }
++    this.lease = lease;
++    const media: CastMediaHttpSession | undefined = CastMediaHttpSession.open(binding, lease);
++    if (media === undefined) {
++      this.close();
++      return undefined;
++    }
++    this.opening = this.bind(binding, media).catch((): boolean => false);
++    let timer: number = -1;
++    try {
++      const limit = new Promise<boolean>((resolve: (ready: boolean) => void): void => {
++        timer = setTimeout((): void => resolve(false), START_TIMEOUT_MS);
++      });
++      if (await Promise.race([this.opening, limit]) && this.isActive()) {
++        this.returned = true;
++        return this;
++      }
++    } catch (_error) {
++      // The listener still retires if startup fails before the deadline is armed.
++    } finally {
++      if (timer !== -1) {
++        clearTimeout(timer);
++      }
++    }
++    this.close();
++    return undefined;
++  }
++
++  private async bind(binding: CastHttpBinding, media: CastMediaHttpSession): Promise<boolean> {
++    const admission: CastLanAdmission | undefined = await CastLanAdmission.prepareCastPlus({
++      session: this.request.session, activeSession: this.request.activeSession,
++      connectedDeviceId: this.request.connectedDeviceId, binding
++    }, media);
++    this.admission = admission;
++    if (admission === undefined || !this.isActive() || !await this.watchNetwork(admission)) {
++      return false;
++    }
++    for (let attempt = 0; attempt < BIND_ATTEMPTS && this.isActive(); attempt++) {
++      const port: number = randomPort();
++      const server: socket.TCPSocketServer = socket.constructTCPSocketServerInstance();
++      this.pendingServer = server;
++      try {
++        await server.listen({ address: admission.listenAddress, port, family: 1 });
++      } catch (_error) {
++        if (!await this.closePendingServer()) {
++          return false;
++        }
++        continue;
++      }
++      if (!this.isActive() || !await admission.confirmBoundServer(server, port)) {
++        return false;
++      }
++      this.pendingServer = undefined;
++      if (!this.isActive()) {
++        return false;
++      }
++      server.on('connect', (client: socket.TCPSocketConnection): void => {
++        admission.accept(server, client, media);
++      });
++      server.on('error', (_error: BusinessError): void => {
++        this.lease?.close();
++      });
++      const target: string | undefined = media.requestTarget(binding.owner, binding.epoch, binding.receiver);
++      if (target === undefined || !this.isActive()) {
++        return false;
++      }
++      this.mediaUri = 'http://' + admission.listenAddress + ':' + port + target;
++      return true;
++    }
++    return false;
++  }
++
++  private async watchNetwork(admission: CastLanAdmission): Promise<boolean> {
++    const monitor: connection.NetConnection = connection.createNetConnection();
++    this.listener = monitor;
++    const changed = (): void => {
++      void admission.verifyCurrentRoute().then((active: boolean): void => {
++        if (!active) {
++          this.lease?.close();
++        }
++      }, (): void => this.lease?.close());
++    };
++    monitor.on('netLost', changed);
++    monitor.on('netCapabilitiesChange', (_event: connection.NetCapabilityInfo): void => changed());
++    monitor.on('netConnectionPropertiesChange', (_event: connection.NetConnectionPropertyInfo): void => changed());
++    const registered: boolean = await new Promise<boolean>((resolve: (ready: boolean) => void): void => {
++      monitor.register((error: BusinessError): void => resolve(error === undefined || error === null || error.code === 0));
++    });
++    return registered && this.isActive() && await admission.verifyCurrentRoute() && this.isActive();
++  }
++
++  private async closePendingServer(): Promise<boolean> {
++    const server: socket.TCPSocketServer | undefined = this.pendingServer;
++    this.pendingServer = undefined;
++    if (server === undefined) {
++      return !this.failedClose;
++    }
++    try {
++      await server.close();
++      return true;
++    } catch (_error) {
++      this.failedClose = true;
++      return false;
++    }
++  }
++
++  private async stopTransport(): Promise<boolean> {
++    this.stopped = true;
++    this.mediaUri = '';
++    if (this.returned && !this.closedLocally) {
++      try {
++        this.request.lost();
++      } catch (_error) {
++        // Delivery retirement still closes every owned resource.
++      }
++    }
++    const retirement: Promise<boolean> | undefined = this.admission?.close();
++    await this.opening;
++    const closed: boolean = await (retirement ?? this.admission?.close() ?? Promise.resolve(true));
++    const pendingClosed: boolean = await this.closePendingServer();
++    const listener: connection.NetConnection | undefined = this.listener;
++    this.listener = undefined;
++    if (listener === undefined) {
++      return closed && pendingClosed;
++    }
++    try {
++      const removed: boolean = await new Promise<boolean>((resolve: (ok: boolean) => void): void => {
++        listener.unregister((error: BusinessError): void =>
++          resolve(error === undefined || error === null || error.code === 0));
++      });
++      return removed && closed && pendingClosed;
++    } catch (_error) {
++      return false;
++    }
++  }
++
++  isActive(): boolean {
++    return !this.stopped && this.lease?.isActive() === true;
++  }
++
++  close(): void {
++    this.closedLocally = true;
++    this.stopped = true;
++    this.mediaUri = '';
++    this.lease?.close();
++  }
++}
++
++export async function openStandardCastMedia(request: StandardCastRequest): Promise<CastMedia | undefined> {
++  const kind: CastLocalVideo | undefined = kindFor(request.opened.path);
++  if (kind === undefined || !request.current()) {
++    return undefined;
++  }
++  const file: fs.File | undefined = await openIndependent(request);
++  if (file === undefined) {
++    return undefined;
++  }
++  return new CastDelivery(request).start(file, kind);
++}

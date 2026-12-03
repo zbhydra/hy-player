@@ -1,0 +1,8 @@
+K-15 API 26 standalone video probe v2, 2026-11-22
+19:23:24.972 stage=pause_surface_idle code=0 receiver_code=7600901 frames=5
+19:23:25.306 stage=resume_cadence code=0 media_span_us=666666 paused_us=240729 active_wall_us=667859
+19:23:25.814 stage=seek_drain code=0 gen=1 first_sync_input_us=1000000 first_present_us=1500000 last_present_us=1916666 frames=6 discarded=6 input_eos=1 output_eos=1
+19:23:25.985 file=baseline.mp4 mode=1 stage=expected_startup_timeout code=0
+19:23:26.262 file=baseline.mp4 mode=2 stage=stopped_without_drain code=0
+19:23:26.506 file=baseline.mp4 mode=3 stage=cancelled_without_drain code=0
+19:23:26.507 finish cases=4 passed=4 probe_version=2

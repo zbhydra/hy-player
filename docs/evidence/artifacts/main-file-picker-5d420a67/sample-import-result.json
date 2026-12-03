@@ -1,0 +1,21 @@
+{
+  "pid": 3980,
+  "fixtureSha256": "b02f03c4699c5ba77802bd4e96f72bf91abae91271a5f6e48bbfadaf6f286b51",
+  "ownRowProven": true,
+  "pickerCopyBatchStatusObserved": true,
+  "libraryCount": 5,
+  "exactRows": [
+    {
+      "text": "L13-1124-A",
+      "originalText": "L13-1124-A",
+      "description": "",
+      "type": "Text",
+      "bounds": "[456,900][1080,956]",
+      "enabled": "true",
+      "visible": "true",
+      "checked": "false",
+      "selected": "false",
+      "hostWindowId": "28"
+    }
+  ]
+}

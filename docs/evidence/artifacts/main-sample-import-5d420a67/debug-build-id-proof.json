@@ -1,0 +1,26 @@
+{
+  "libs/arm64-v8a/libcapability.so": {
+    "previousSha256": "4403c415fa06854883695d1b2b4f3ed2d9eb9d5e18c2541e92d8dae1a6d83995",
+    "currentSha256": "65700e775bfc4e7ae284095bd0d3fc52fb2dd212b1a013cdf99e09880e5a0304",
+    "bytes": 518320,
+    "changedOnlyIn20ByteGnuBuildId": true
+  },
+  "libs/arm64-v8a/libsubtitlepgs.so": {
+    "previousSha256": "9b3959d6dcb9e17698fde1c54e81bba3b9aaaea5fe595a780ace2eeb778aa90f",
+    "currentSha256": "4dca4c38fadab6edd440882f13703b218a5fb7175e4efdd6a65ec99aa0ab2ccf",
+    "bytes": 575928,
+    "changedOnlyIn20ByteGnuBuildId": true
+  },
+  "libs/x86_64/libcapability.so": {
+    "previousSha256": "8d2db69b0221e8463cb2a36424c78779f6794398201dc1da42eb629758906f77",
+    "currentSha256": "57f40a1eaace4a0d93505e335023e011341343b2ac59d1259af21e24107d4de4",
+    "bytes": 524424,
+    "changedOnlyIn20ByteGnuBuildId": true
+  },
+  "libs/x86_64/libsubtitlepgs.so": {
+    "previousSha256": "7f15d918572d94ec09872f68f8a4a1a435bf89ca0791e924532ba434b09dcad2",
+    "currentSha256": "1f145957bf13e7a2b281d6d1e276ded175f5e4da7d074102e442675312a3f63e",
+    "bytes": 592320,
+    "changedOnlyIn20ByteGnuBuildId": true
+  }
+}

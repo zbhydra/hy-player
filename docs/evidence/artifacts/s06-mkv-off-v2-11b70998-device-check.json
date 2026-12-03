@@ -1,0 +1,87 @@
+{
+  "date": "2026-11-23",
+  "environment": "API 26 x86_64 M0_Phone_Land emulator",
+  "build": {
+    "signed_hap_sha256": "11b70998cbd6731050183078bf1a76fdbcc0a047e4ad377b4fea2c1ad40cba78",
+    "unsigned_hap_sha256": "b32f6c80829200941df5978d11b37f40895d7ee8e0b9a39c0627203940eb2678",
+    "input_count": 2051,
+    "input_manifest_sha256": "34f341fabff8987db40a88f67d0c28942d48b47c3635c53450e25dd506aeac95",
+    "dev_eco_seconds": 19.127,
+    "reviewed_source_sha256": {
+      "entry/src/main/ets/pages/PlayerPage.ets": "5ca7400fbbbd7fb3cb04f103be20efd742cb6aa2f8fcddfc42b7a8851611e5e3",
+      "entry/src/main/resources/base/element/string.json": "d1d1a085ddd0201dec506698a8fff62ac67ef600d8dbfd1bc16ef525e42aadef",
+      "entry/src/main/resources/en_US/element/string.json": "e7192db8710a6dce79fa1da4daef4d2780fcc8b794253e1234d0fceb0e56b624",
+      "entry/src/main/resources/zh_Hant/element/string.json": "120cd202116851900ae6cf139cb5f5b25c651eeb5317bce613ce21934632f0dd"
+    },
+    "normal_debug_sdk_verified": true
+  },
+  "fixture": {
+    "sha256": "29944fdc140db76e4161c1969d09289bf70f72e0cf7a8c76e552e4ef84469d97",
+    "bytes": 1912374
+  },
+  "device_observations": {
+    "naturalPlaybackSeekCount": 0,
+    "fdOpenings": 1,
+    "initialCue": {
+      "burnedMs": 6292,
+      "burnedFrame": 151,
+      "visibleText": "S06 中文 3"
+    },
+    "hideSameFrame": {
+      "burnedMs": 6292,
+      "burnedFrame": 151,
+      "captionVisible": false,
+      "matchedVideoPixels": true,
+      "uiStatus": "内嵌字幕已在播放器中隐藏。"
+    },
+    "continuedWhileHidden": {
+      "cue4WindowMs": [
+        8000,
+        10750
+      ],
+      "samples": [
+        {
+          "burnedMs": 9083,
+          "frame": 218,
+          "state": "playing"
+        },
+        {
+          "burnedMs": 9542,
+          "frame": 229,
+          "state": "paused"
+        }
+      ],
+      "captionVisibleInSamples": false
+    },
+    "explicitReselection": {
+      "track": 3,
+      "naturalNextCueWindowMs": [
+        11500,
+        13000
+      ],
+      "burnedMs": 12250,
+      "burnedFrame": 294,
+      "visibleText": "S06 中文 5"
+    }
+  },
+  "same_playback_process": true,
+  "paused_comparison": {
+    "syntheticVideoWithoutControls": {
+      "equal": true,
+      "beforeSha256": "e41a4f549702684b7d4bed6934ce7f9fc8a40d202ebe457760d6d83216e6c5e5",
+      "afterSha256": "e41a4f549702684b7d4bed6934ce7f9fc8a40d202ebe457760d6d83216e6c5e5"
+    },
+    "pausedCaptionRegion": {
+      "equal": false,
+      "beforeSha256": "3f5fd405435d7738c184b00dd2d4114eaea019126321bdedabef6b3414dd2c82",
+      "afterSha256": "2de5b7623c637cdb79bd7ffdfe050bc28731a4016c34f681aeb0abc7aa1dd8aa"
+    }
+  },
+  "cue_crop_sha256": "97147b3972d7ebbbfc0990a76f8871a57d43da00ba2449427feb671e73f107cc",
+  "cleanup": {
+    "ownedFixtureRemoved": true,
+    "avdStopped": true,
+    "mainRetained": true
+  },
+  "scope": "Ordinary signed HAP. In-player hide and same-track reselection restore the observed local MKV subtitle. Native track shutdown, other containers, streaming and physical D remain pending."
+}

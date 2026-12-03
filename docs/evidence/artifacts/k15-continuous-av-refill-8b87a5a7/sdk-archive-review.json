@@ -1,0 +1,33 @@
+{
+  "artifactManifestSha256": "7e59c902521eef84570624292b0a4610bad89b5878d437e2ac8d662ef2fef328",
+  "sealedFiles": 25,
+  "retainedInputArchive": {
+    "bytes": 3942983,
+    "sha256": "fa28f852f0b1128276a9cfb7e1c044703747c1791b8d377a65760a660a144872"
+  },
+  "rehashVerifiedInputs": 20,
+  "nativeLinkReplay": {
+    "arm64-v8a": {
+      "replayedUnstripped": {
+        "bytes": 3965896,
+        "sha256": "119dc4b71ad9cdae15979483818152cafa8927ba3fa552a715c3467c914de968"
+      },
+      "strippedMatchesBothHaps": {
+        "bytes": 706888,
+        "sha256": "7b6441e5e51d3403b25201abcc899d40a6a199c9bab8fdb64cc284e7fca2f622"
+      }
+    },
+    "x86_64": {
+      "replayedUnstripped": {
+        "bytes": 3810192,
+        "sha256": "bdf779fa7ed53d368672a3ed5a2dab6d3cf2b5ee5c948214aad48b76ea5c95c5"
+      },
+      "strippedMatchesBothHaps": {
+        "bytes": 723272,
+        "sha256": "c3526be9d8f32be7966bbb92eaa1e4729f15223c553f3fc34351fb861a0c5f9a"
+      }
+    }
+  },
+  "authorCachesAbsent": true,
+  "ownedScratchRemoved": true
+}

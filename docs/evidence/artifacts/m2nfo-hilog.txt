@@ -1,0 +1,12 @@
+11-14 00:43:59.322 21650 21650 W A00000/NfoService: nfo rejected key=unsafe message=NFO contains DTD/ENTITY/XInclude
+11-14 00:44:36.815 21650 21650 W A00000/NfoService: nfo rejected key=encoding message=NFO is not valid UTF-8/UTF-16
+11-14 00:46:18.084 21650 21650 I A00000/NfoService: cover applied bytes=50988 ext=png replaced=true elapsed=44ms
+11-14 00:46:28.931 21650 21650 I A00000/NfoService: cover applied bytes=75077 ext=png replaced=true elapsed=99ms
+11-14 00:48:36.139 29255 29255 I A00000/NfoService: nfo applied bytes=329 fields=5 titleLen=14 year=2008 rating=78 genreCount=2 hasPlot=true hasUniqueId=true elapsed=19ms
+11-14 00:48:45.657 29255 29255 I A00000/NfoService: nfo applied bytes=343 fields=4 titleLen=14 year=2024 rating=75 genreCount=0 hasPlot=true hasUniqueId=true elapsed=13ms
+11-14 00:48:55.221 29255 29255 I A00000/NfoService: nfo applied bytes=329 fields=5 titleLen=14 year=2008 rating=78 genreCount=2 hasPlot=true hasUniqueId=true elapsed=8ms
+11-14 01:04:59.200 31355 31355 I A00000/NfoService: nfo applied bytes=736 fields=5 titleLen=4 year=2001 rating=93 genreCount=3 hasPlot=true hasUniqueId=true elapsed=23ms
+11-14 01:05:08.364 31355 31355 I A00000/NfoService: nfo applied bytes=332 fields=5 titleLen=14 year=2008 rating=78 genreCount=2 hasPlot=true hasUniqueId=true elapsed=14ms
+11-14 01:05:17.369 31355 31355 I A00000/NfoService: nfo applied bytes=244 fields=5 titleLen=5 year=2016 rating=84 genreCount=1 hasPlot=true hasUniqueId=false elapsed=13ms
+11-14 01:05:25.884 31355 31355 I A00000/NfoService: nfo applied bytes=5200 fields=3 titleLen=256 year=2022 rating=0 genreCount=0 hasPlot=true hasUniqueId=false elapsed=11ms
+11-14 01:05:34.888 31355 31355 I A00000/NfoService: nfo applied bytes=329 fields=5 titleLen=14 year=2008 rating=78 genreCount=2 hasPlot=true hasUniqueId=true elapsed=14ms

@@ -1,0 +1,16 @@
+{
+  "hostAt": "2026-11-25T16:06:20.348+08:00",
+  "point": [
+    948,
+    1244
+  ],
+  "node": {
+    "type": "Text",
+    "text": "删除",
+    "description": "",
+    "bounds": "[900,1216][997,1272]",
+    "visible": "true",
+    "enabled": "true"
+  },
+  "ack": "No Error"
+}

@@ -1,0 +1,88 @@
+{
+  "signedHapSha256": "d36c1ae53dde24e01cf060150328cce9757f5e622f597d37fb38a07e2b31f0d3",
+  "evidenceSeals": [
+    {
+      "sha256": "8d19d767b7d79dda3bb2a9568a5096bf572de7e04f1e341f37faadb2d1dd681b",
+      "members": 44
+    },
+    {
+      "sha256": "68dbb56480a790fbcc1e58ac58116b1655a3b4d8b9638b283e553b9a5018f336",
+      "members": 27
+    },
+    {
+      "sha256": "811bfcd851f1cf56db1a15c3d53afae926f82fa7d9870a2c12ef3e9b87686da8",
+      "members": 19
+    },
+    {
+      "sha256": "c33024272689e9c81328502a0dbecdabc4aa7d2d6ca689023833c1d70545fb71",
+      "members": 3
+    }
+  ],
+  "offlineNetwork": {
+    "method": "NetConnManager",
+    "defaultSupplierPresent": false,
+    "defaultNetworkConnected": false,
+    "defaultNetworkValidated": null
+  },
+  "picker": {
+    "pid": 3103,
+    "results": {
+      "pickerUiVisible": false,
+      "appearanceCallback": true,
+      "ordinarySystemBackAcknowledged": true
+    },
+    "records": [
+      {
+        "time": "11-26 09:09:35.655",
+        "message": "attempt=1 capability=available api=26"
+      },
+      {
+        "time": "11-26 09:09:35.713",
+        "message": "attempt=1 event=activated"
+      },
+      {
+        "time": "11-26 09:09:35.714",
+        "message": "attempt=1 output=before local=1 remote=0"
+      },
+      {
+        "time": "11-26 09:09:35.731",
+        "message": "attempt=1 event=select-ack"
+      },
+      {
+        "time": "11-26 09:09:35.955",
+        "message": "attempt=1 event=panel-appearing"
+      },
+      {
+        "time": "11-26 09:09:38.559",
+        "message": "attempt=1 event=panel-disappearing appeared=1"
+      },
+      {
+        "time": "11-26 09:09:38.559",
+        "message": "attempt=1 event=observer-removed"
+      },
+      {
+        "time": "11-26 09:09:38.561",
+        "message": "attempt=1 output=after local=1 remote=0"
+      },
+      {
+        "time": "11-26 09:09:38.563",
+        "message": "attempt=1 event=deactivated"
+      },
+      {
+        "time": "11-26 09:09:38.570",
+        "message": "attempt=1 event=destroyed"
+      }
+    ],
+    "offlineVerified": true,
+    "airplaneInitiallyEnabled": false,
+    "error": "Could not observe the original named airplane tile."
+  },
+  "networkRestoration": {
+    "connectedDefaultNetwork": true,
+    "neededTileTap": false
+  },
+  "rawSha256": {
+    "pickerLifecycle": "e2d9113e39634987d5ee2d4115832490a3e9ead704a213e440b1eb949bb82576",
+    "restoredNetwork": "66d77981ba46bb0ae1c2767f944a353842fca9dc22b0d03c8741d1b30fb9c791"
+  }
+}

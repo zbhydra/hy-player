@@ -1,0 +1,46 @@
+{
+  "signedPackage": {
+    "source": ".tmp/k15-continuous-audio-cancel-progress-sdk-20261124/k15-continuous-audio-cancel-progress-signed.hap",
+    "sha256": "053c1889a6ad0bcd8ee1da5795e6b4f0d079adce9378a0bed4c86faa6aa7b5e8"
+  },
+  "originalBuildManifest": {
+    "source": ".tmp/k15-continuous-audio-cancel-progress-sdk-20261124/SHA256SUMS",
+    "memberBase": ".tmp/k15-continuous-audio-cancel-progress-sdk-20261124",
+    "sha256": "f27c50e5f36c88258212d98ce1cb3cd43254ec2939b1cc5046fdadbb34c0de23",
+    "entries": 52
+  },
+  "originalSourceManifest": {
+    "source": ".tmp/k15-continuous-audio-cancel-progress-sdk-20261124/source.sha256",
+    "memberBase": ".tmp/k15-continuous-audio-cancel-progress-sdk-20261124/app",
+    "sha256": "0dd7633e069c033eea4228950165290a34281c49061b00e4a5b26134ed521af5",
+    "entries": 33
+  },
+  "reviewedChangeManifest": {
+    "source": ".tmp/k15-continuous-audio-cancel-progress-20261124/SHA256SUMS",
+    "memberBase": ".tmp/k15-continuous-audio-cancel-progress-20261124",
+    "sha256": "372d221a0a01957761e2dac3865afd9b92cbb206bb037e34f46e9b6398e1364f",
+    "entries": 7
+  },
+  "actualDeviceManifest": {
+    "source": ".tmp/k15-continuous-audio-cancel-progress-sdk-20261124/device/device-artifacts.sha256",
+    "memberBase": ".tmp/k15-continuous-audio-cancel-progress-sdk-20261124/device",
+    "sha256": "3b7670a85f4d6defb8c2a00e0390937883f1d1f7016f2435d31f9aafca19e8ab",
+    "entries": 32
+  },
+  "stopBeforeWatchdogSource": {
+    "source": ".tmp/k15-continuous-audio-cancel-progress-sdk-20261124/app/entry/src/main/cpp/ContinuousAudio.cpp",
+    "sha256": "d1cb36b62a902f4c6ebd21414d02c78e85f7c3c059e27c59f91f160e1be4844d"
+  },
+  "originalV2Checker": {
+    "path": "../k15-continuous-audio-bounded-c70627f3/checker/check_device_log.py",
+    "sha256": "42f25af5f5aaf0d58c01460720be30534ace7340920ae5ab8d1747fcffbd308d"
+  },
+  "prior42aDeviceSummary": {
+    "path": "../k15-continuous-audio-stop-42a8e940/device-evidence-summary.json",
+    "sha256": "e98e6c313b0be5cbf7b684a7ce2c73840458dffc297556f8a0c597014644bf03"
+  },
+  "historicalMainSignedHap": {
+    "source": ".tmp/k15-engine-a-release-main-20261124/hyplayer-release-join-debug-signed.hap",
+    "sha256": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b"
+  }
+}

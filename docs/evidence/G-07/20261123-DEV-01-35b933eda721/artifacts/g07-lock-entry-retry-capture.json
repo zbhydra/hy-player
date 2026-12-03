@@ -1,0 +1,17 @@
+{
+  "sampleStartedAt": "2026-11-23T14:03:14.840+08:00",
+  "sha256": "84a6bf8196abd57c1417b7c9b245d76ee3aee56e1f2c3dc594f27e5a7a56d1be",
+  "control": {
+    "text": "锁定",
+    "description": "",
+    "bounds": "[762,2004][900,2136]",
+    "enabled": "true",
+    "type": "Button"
+  },
+  "touch": [
+    831,
+    2070
+  ],
+  "signedHapSha256": "35B933EDA721989AED812058C375A2B8F0FB0689C5B2361C079484C2EB1A6B68",
+  "pid": "3276"
+}

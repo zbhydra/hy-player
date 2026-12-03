@@ -1,0 +1,15 @@
+{
+  "signedSha256": "2fbdcb392beb84cd1c68e4ad68af4a92225bb87e4fdffd12583d598ed57afd8e",
+  "signedBytes": 26274948,
+  "sdkVerifyAppPassed": true,
+  "sdkVerifyProfilePassed": true,
+  "sameProfileBytesAndCertChain": true,
+  "authorizedDebugDevices": 1,
+  "certificateSha256": "c8786c2f7995832244532be868b61abf3911dc3072e928e82530f6b4f713ce4d",
+  "profileSha256": "861bb815f4229249036540b39d94f69852534e06198ef3a8ec0782aa842b2e5b",
+  "sdkAddedPagesIndexSha256": "08ff2cd35c811f469f63917660d82809d2f3c88afc153f5c29fdb1f18034a6b2",
+  "officialPageIndexReproduced": true,
+  "unsignedSha256": "b46fcd397877e4411d33af600bf79116f7a448474c2a31a449c94b79028fc7c2",
+  "bundle": "com.hyplayer.k15avsync",
+  "debugSourceSha256": "b7ceaf571e48752e6e65da05c99a8bdeffb91d4fbd508df208e444949fe7400d"
+}

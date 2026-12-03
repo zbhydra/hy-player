@@ -1,0 +1,39 @@
+{
+  "signedPackage": {
+    "source": ".tmp/gt1-hls-authorized-entry-sdk-20261124/hls-openwith-signed.hap",
+    "sha256": "f879540e0fc81a1bf912f4d40d26c4d9d0e1d774ecbeef9b85f95a7dc1ef6cd9"
+  },
+  "originalBuildManifest": {
+    "source": ".tmp/gt1-hls-authorized-entry-sdk-20261124/SHA256SUMS",
+    "memberBase": ".tmp/gt1-hls-authorized-entry-sdk-20261124",
+    "sha256": "76bedc192784ee1679b878a9a47c2576f94cdba4ec9bf7afdd9048727470140c",
+    "entries": 18
+  },
+  "originalSourceManifest": {
+    "source": ".tmp/gt1-hls-authorized-entry-sdk-20261124/source.sha256",
+    "memberBase": ".tmp/gt1-hls-authorized-entry-sdk-20261124/probe",
+    "sha256": "3c54069a155aff70d5a3eaec8f1fce6d1bb2128c04bec0224f3ad627f4872591",
+    "entries": 196
+  },
+  "originalDeviceManifest": {
+    "source": ".tmp/gt1-hls-authorized-entry-sdk-20261124/device/device-artifacts.sha256",
+    "memberBase": ".tmp/gt1-hls-authorized-entry-sdk-20261124/device",
+    "sha256": "8ba85e4f021053ea2e31b91ea4787525b3a5468834193570a2b9f1c011fdf6c9",
+    "entries": 67
+  },
+  "originalHostV2Manifest": {
+    "source": ".tmp/gt1-hls-authorized-entry-v2-20261124/SHA256SUMS",
+    "memberBase": ".tmp/gt1-hls-authorized-entry-v2-20261124",
+    "sha256": "ff78faf2124a4d9f0272a5b01f3cf91c7894cbeeb3aaf6132378e5a2dbabf9fb",
+    "entries": 23
+  },
+  "identicalDialogCaptures": {
+    "archivedAs": "hls/dialog/surface.png",
+    "devicePaths": [
+      "cancel/dialog/surface.png",
+      "hls/dialog/surface.png",
+      "legacy/dialog/surface.png"
+    ],
+    "sha256": "ebfca36cc49b80c7fd48cf9b6dfde91b09370744d08a3f7162d7f6fb7d75f356"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "package": "a6c3f2b3c661511b0dff602af0c1a3d3b2560b5d58a296fe363b757a6b9afd6d",
+  "sdk_api": 26,
+  "synthetic_seek_requested_ms": 6471,
+  "synthetic_seek_actual_ms": 6471,
+  "opened_and_confirmed_system_picker": true,
+  "detailed_scope_selected": true,
+  "detailed_description_showed_summary_text": true,
+  "output_filename": "hyplayer-playback-diagnostics.zip",
+  "zip_at_validation": {
+    "format": "zip",
+    "bytes": 741,
+    "unpacked_bytes": 1010,
+    "sha256": "a510250c0b091d22c022d54f56dcba9b70dc6cc9c3b2f89e25e157eab1ac455d",
+    "decompressed_successfully": true,
+    "members": [
+      "manifest.json",
+      "device.json",
+      "playback.jsonl"
+    ],
+    "manifest_scope": "detailed",
+    "manifest_format": "zip",
+    "manifest_event_count": 10,
+    "device_sdk": 26,
+    "playback_jsonl_line_count": 11,
+    "playback_record_kinds": [
+      "seek_done",
+      "seek_request",
+      "state",
+      "summary"
+    ],
+    "sensitive_content_found": {
+      "known_fixture_title": false,
+      "raw_uri_or_path": false,
+      "private_raw_field": false
+    }
+  },
+  "zip_crc_at_validation": "passed",
+  "cleaned_test_item_and_downloads": true,
+  "emulator_stopped": true,
+  "later_preview_fix": {
+    "source_sha256": "5adb9032bec5243c4c8c95dcc333745306e407876caafc69b427aef735c86637",
+    "isolated_unsigned_hap_sha256": "8a90045fea83b8b9633ae15042a2c38bb90f7bcd658cbe332bb12fc5213af009",
+    "device_rerun": "pending"
+  }
+}

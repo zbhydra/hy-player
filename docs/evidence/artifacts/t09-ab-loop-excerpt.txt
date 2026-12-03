@@ -1,0 +1,4 @@
+T-09 API 26 English UI and A-B loop, 2026-11-22
+UI labels: More / Playback settings. A 0:01.6 and B 0:06.6.
+19:26:20.999 seekDone requested=1631 actual=1631 state=playing
+19:26:26.437 seekDone requested=1631 actual=1631 state=playing

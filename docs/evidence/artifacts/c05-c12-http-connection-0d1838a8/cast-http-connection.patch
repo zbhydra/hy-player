@@ -1,0 +1,342 @@
+--- /dev/null
++++ b/entry/src/main/ets/features/player/CastHttpConnection.ets
+@@ -0,0 +1,339 @@
++import { util } from '@kit.ArkTS';
++import type { socket } from '@kit.NetworkKit';
++import type { BusinessError } from '@kit.BasicServicesKit';
++import { parseHttpLength } from '../network/WebDavHttp';
++import type { CastHttpBody, CastHttpRequest, CastHttpResponse, CastMediaHttpSession } from './CastMediaHttpSession';
++
++const MAX_HEAD_BYTES: number = 8192;
++const MAX_REQUEST_LINE_BYTES: number = 4096;
++const MAX_FIELDS: number = 64;
++const MAX_TARGET_BYTES: number = 2048;
++const HEADER_TIMEOUT_MS: number = 5000;
++const REQUEST_TIMEOUT_MS: number = 60_000;
++const WRITE_TIMEOUT_MS: number = 30_000;
++const FIELD_NAME: RegExp = /^[!#$%&'*+.^_`|~0-9A-Za-z-]+$/;
++const REASONS: Map<number, string> = new Map<number, string>([
++  [200, 'OK'], [206, 'Partial Content'], [400, 'Bad Request'], [401, 'Unauthorized'],
++  [404, 'Not Found'], [405, 'Method Not Allowed'], [413, 'Content Too Large'],
++  [416, 'Range Not Satisfiable'], [429, 'Too Many Requests'], [503, 'Service Unavailable']
++]);
++const RESPONSE_FIELDS: string[] = [
++  'Content-Type', 'Content-Length', 'Content-Range', 'Accept-Ranges', 'Cache-Control',
++  'X-Content-Type-Options', 'Connection'
++];
++
++class CastHttpFrame {
++  readonly error: number;
++  readonly version: string;
++  readonly request: CastHttpRequest | undefined;
++
++  constructor(error: number, version: string = 'HTTP/1.1', request?: CastHttpRequest) {
++    this.error = error;
++    this.version = version;
++    this.request = request;
++  }
++}
++
++/** Accepts exactly one CRLF-delimited request header section. */
++class CastHttpHeadReader {
++  private readonly bytes: Uint8Array = new Uint8Array(MAX_HEAD_BYTES);
++  private size: number = 0;
++  private requestLineDone: boolean = false;
++
++  push(message: ArrayBuffer): CastHttpFrame | undefined {
++    const packet: Uint8Array = new Uint8Array(message);
++    for (let i = 0; i < packet.length; i++) {
++      if (this.size === MAX_HEAD_BYTES) {
++        return new CastHttpFrame(413);
++      }
++      const byte: number = packet[i];
++      const previous: number = this.size > 0 ? this.bytes[this.size - 1] : -1;
++      if ((byte === 10 && previous !== 13) || (previous === 13 && byte !== 10) ||
++        (byte !== 9 && byte !== 10 && byte !== 13 && (byte < 32 || byte > 126))) {
++        return new CastHttpFrame(400);
++      }
++      this.bytes[this.size++] = byte;
++      if (!this.requestLineDone) {
++        if (this.size > MAX_REQUEST_LINE_BYTES + 2) {
++          return new CastHttpFrame(413);
++        }
++        this.requestLineDone = byte === 10;
++      }
++      if (this.size >= 4 && byte === 10 && this.bytes[this.size - 3] === 10) {
++        const head: string = util.TextDecoder.create('utf-8', { fatal: true, ignoreBOM: true })
++          .decodeToString(this.bytes.subarray(0, this.size - 4));
++        return this.parse(head, i + 1 < packet.length);
++      }
++    }
++    return undefined;
++  }
++
++  clear(): void {
++    this.bytes.fill(0);
++    this.size = 0;
++  }
++
++  private parse(head: string, hasExtra: boolean): CastHttpFrame {
++    const lines: string[] = head.split('\r\n');
++    if (lines.length - 1 > MAX_FIELDS) {
++      return new CastHttpFrame(413);
++    }
++    const line: string[] = lines[0].split(' ');
++    if (line.length !== 3 || !FIELD_NAME.test(line[0]) || !line[1].startsWith('/') ||
++      /[^!-~]/.test(line[1]) || (line[2] !== 'HTTP/1.1' && line[2] !== 'HTTP/1.0')) {
++      return new CastHttpFrame(400);
++    }
++    const version: string = line[2];
++    if (line[1].length > MAX_TARGET_BYTES) {
++      return new CastHttpFrame(413, version);
++    }
++    const ranges: string[] = [];
++    let contentLength: string | undefined;
++    let ifRange: string | undefined;
++    let host: string | undefined;
++    for (let i = 1; i < lines.length; i++) {
++      const row: string = lines[i];
++      const colon: number = row.indexOf(':');
++      const name: string = row.substring(0, colon).toLowerCase();
++      if (colon <= 0 || !FIELD_NAME.test(name)) {
++        return new CastHttpFrame(400, version);
++      }
++      const value: string = row.substring(colon + 1).trim();
++      switch (name) {
++        case 'content-length':
++          if (contentLength !== undefined || !/^[0-9]+$/.test(value)) {
++            return new CastHttpFrame(400, version);
++          }
++          contentLength = value;
++          break;
++        case 'transfer-encoding':
++        case 'expect':
++          return new CastHttpFrame(400, version);
++        case 'host':
++          if (host !== undefined || value.length === 0 || /[,\t ]/.test(value)) {
++            return new CastHttpFrame(400, version);
++          }
++          host = value;
++          break;
++        case 'range':
++          ranges.push(value);
++          break;
++        case 'if-range':
++          if (ifRange !== undefined) {
++            return new CastHttpFrame(400, version);
++          }
++          ifRange = value;
++          break;
++        default:
++          break;
++      }
++    }
++    if (version === 'HTTP/1.1' && host === undefined) {
++      return new CastHttpFrame(400, version);
++    }
++    if (contentLength !== undefined && /[1-9]/.test(contentLength)) {
++      return new CastHttpFrame(413, version);
++    }
++    if (hasExtra) {
++      return new CastHttpFrame(400, version);
++    }
++    return new CastHttpFrame(0, version, {
++      method: line[0], target: line[1], ranges, ifRange, hasBody: false
++    });
++  }
++}
++
++function responseHead(version: string, status: number, headers: Map<string, string>): string {
++  const reason: string | undefined = REASONS.get(status);
++  if (reason === undefined || headers.get('Connection') !== 'close' ||
++    parseHttpLength(headers.get('Content-Length') ?? '') < 0) {
++    throw new Error('Invalid cast response');
++  }
++  let frame: string = version + ' ' + status + ' ' + reason + '\r\n';
++  for (const name of RESPONSE_FIELDS) {
++    const value: string | undefined = headers.get(name);
++    if (value !== undefined) {
++      if (value.length === 0 || value.length > 200 || /[^\x20-\x7e]/.test(value)) {
++        throw new Error('Invalid cast response field');
++      }
++      frame += name + ': ' + value + '\r\n';
++    }
++  }
++  return frame + '\r\n';
++}
++
++/** Owns one accepted socket. The listener supplies its independently verified peer binding. */
++export class CastHttpConnection {
++  private readonly connection: socket.TCPSocketConnection;
++  private readonly session: CastMediaHttpSession;
++  private readonly peerCurrent: () => boolean;
++  private readonly reader: CastHttpHeadReader = new CastHttpHeadReader();
++  private startedReply: boolean = false;
++  private ended: boolean = false;
++  private headerTimer: number = -1;
++  private totalTimer: number = -1;
++  private writeTimer: number = -1;
++  private body: CastHttpBody | undefined;
++  private retirement: Promise<boolean> | undefined;
++
++  private readonly message = (info: socket.SocketMessageInfo): void => {
++    this.receive(info.message);
++  };
++  private readonly peerClosed = (): void => {
++    void this.end(true);
++  };
++  private readonly failed = (_error: BusinessError): void => {
++    void this.close();
++  };
++
++  constructor(connection: socket.TCPSocketConnection, session: CastMediaHttpSession, peerCurrent: () => boolean) {
++    this.connection = connection;
++    this.session = session;
++    this.peerCurrent = peerCurrent;
++    if (!this.current()) {
++      void this.close();
++      return;
++    }
++    try {
++      this.headerTimer = setTimeout((): void => { void this.close(); }, HEADER_TIMEOUT_MS);
++      this.totalTimer = setTimeout((): void => { void this.close(); }, REQUEST_TIMEOUT_MS);
++      connection.on('close', this.peerClosed);
++      connection.on('error', this.failed);
++      connection.on('message', this.message);
++    } catch (_error) {
++      void this.close();
++    }
++  }
++
++  private current(): boolean {
++    try {
++      return !this.ended && this.peerCurrent() === true && !this.ended;
++    } catch (_error) {
++      return false;
++    }
++  }
++
++  private receive(message: ArrayBuffer): void {
++    if (this.ended || message.byteLength === 0) {
++      return;
++    }
++    if (!this.current() || this.startedReply) {
++      void this.close();
++      return;
++    }
++    try {
++      const frame: CastHttpFrame | undefined = this.reader.push(message);
++      if (frame === undefined) {
++        return;
++      }
++      this.startedReply = true;
++      this.reader.clear();
++      clearTimeout(this.headerTimer);
++      this.headerTimer = -1;
++      void Promise.resolve().then((): Promise<void> => this.reply(frame));
++    } catch (_error) {
++      void this.close();
++    }
++  }
++
++  private async reply(frame: CastHttpFrame): Promise<void> {
++    try {
++      if (!this.current()) {
++        return;
++      }
++      if (frame.request === undefined) {
++        const headers: Map<string, string> = new Map<string, string>([
++          ['Content-Length', '0'], ['Cache-Control', 'no-store'],
++          ['X-Content-Type-Options', 'nosniff'], ['Connection', 'close']
++        ]);
++        await this.send(responseHead(frame.version, frame.error, headers), (): boolean => true);
++        return;
++      }
++      const response: CastHttpResponse = this.session.handle(frame.request);
++      if (!this.current()) {
++        response.body?.close();
++        return;
++      }
++      this.body = response.body;
++      await this.send(responseHead(frame.version, response.status, response.headers), response.canSend);
++      if (this.body !== undefined) {
++        const length: number = parseHttpLength(response.headers.get('Content-Length') ?? '');
++        let sent: number = 0;
++        const complete: boolean = await this.body.writeTo(async (data: ArrayBuffer): Promise<void> => {
++          if (data.byteLength === 0 || data.byteLength > length - sent) {
++            throw new Error('Invalid cast response body');
++          }
++          await this.send(data, response.canSend);
++          sent += data.byteLength;
++        });
++        if (!complete || sent !== length) {
++          throw new Error('Incomplete cast response');
++        }
++      }
++    } catch (_error) {
++      // The connection closes without generating a second response after a partial write.
++    } finally {
++      void this.close();
++    }
++  }
++
++  private async send(data: string | ArrayBuffer, permitted: () => boolean): Promise<void> {
++    if (!this.current() || !permitted() || !this.current()) {
++      throw new Error('Cast socket retired');
++    }
++    this.writeTimer = setTimeout((): void => { void this.close(); }, WRITE_TIMEOUT_MS);
++    try {
++      await this.connection.send({ data: data });
++      if (!this.current() || !permitted()) {
++        throw new Error('Cast socket retired');
++      }
++    } finally {
++      if (this.writeTimer !== -1) {
++        clearTimeout(this.writeTimer);
++        this.writeTimer = -1;
++      }
++    }
++  }
++
++  close(): Promise<boolean> {
++    return this.end(false);
++  }
++
++  private end(peerAlreadyClosed: boolean): Promise<boolean> {
++    if (this.retirement === undefined) {
++      this.ended = true;
++      this.retirement = Promise.resolve().then((): Promise<boolean> => this.finish(peerAlreadyClosed));
++      this.reader.clear();
++      this.body?.close();
++      this.body = undefined;
++      for (const timer of [this.headerTimer, this.totalTimer, this.writeTimer]) {
++        if (timer !== -1) {
++          clearTimeout(timer);
++        }
++      }
++      this.headerTimer = -1;
++      this.totalTimer = -1;
++      this.writeTimer = -1;
++    }
++    return this.retirement;
++  }
++
++  private async finish(peerAlreadyClosed: boolean): Promise<boolean> {
++    try {
++      this.connection.off('message', this.message);
++      this.connection.off('error', this.failed);
++      this.connection.off('close', this.peerClosed);
++    } catch (_error) {
++      // Retired callbacks ignore any subsequent messages.
++    }
++    if (peerAlreadyClosed) {
++      return true;
++    }
++    try {
++      await this.connection.close();
++      return true;
++    } catch (_error) {
++      return false;
++    }
++  }
++}

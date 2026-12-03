@@ -1,0 +1,50 @@
+{
+  "kind": "stop",
+  "pid": 3101,
+  "mode": "hold-first",
+  "run": 2,
+  "signedHapSha256": "b9e9fe0800c67c81ea885149e13649e916c8508229ee31c485fcc67a5cdc9cba",
+  "rawHilogSha256": "51a62b8b7e69ecb8ef71952fe91fc2dc43e81ddab56c7a1cc2b728348c363c42",
+  "surface": null,
+  "surfaceCaptureError": null,
+  "observedPendingToProbeEndHostMs": 8951,
+  "observedPendingToStopClickHostMs": 832,
+  "eventCount": 65,
+  "terminal": [
+    {
+      "run": 2,
+      "mode": "hold-first",
+      "atMs": 1576,
+      "event": "stop",
+      "reason": "button",
+      "firstFrame": "false"
+    },
+    {
+      "run": 2,
+      "mode": "hold-first",
+      "atMs": 1588,
+      "event": "retired",
+      "networkAllowed": "false"
+    },
+    {
+      "run": 2,
+      "mode": "hold-first",
+      "atMs": 1589,
+      "event": "grantCleared",
+      "saved": "true"
+    },
+    {
+      "run": 2,
+      "mode": "hold-first",
+      "atMs": 1610,
+      "event": "release"
+    },
+    {
+      "run": 2,
+      "mode": "hold-first",
+      "atMs": 1611,
+      "event": "runClosed",
+      "playerCreated": "true"
+    }
+  ]
+}

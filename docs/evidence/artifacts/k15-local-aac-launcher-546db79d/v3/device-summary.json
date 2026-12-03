@@ -1,0 +1,10 @@
+{
+  "pid": 3229,
+  "launcherReachedProbePage": true,
+  "engineAFirstFrameBeforeHandoff": true,
+  "handoffAcknowledgedBeforeNativeReady": true,
+  "stablePausedPositionMs": 400,
+  "resumedPositionMs": 1200,
+  "nativeStopCleanupAcknowledged": true,
+  "engineAFirstFrameAfterNativeStop": true
+}

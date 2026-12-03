@@ -1,0 +1,716 @@
+{
+  "collectedAtUtc": "2026-11-23T14:10:00+00:00",
+  "cveProgram": {
+    "CVE-2026-95127": {
+      "checkedAtUtc": "2026-11-23T14:30:53+00:00",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-95127",
+      "method": "GET",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)>"
+    },
+    "CVE-2026-61626": {
+      "checkedAtUtc": "2026-11-23T14:10:00+00:00",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-61626",
+      "method": "GET",
+      "httpStatus": 200,
+      "responseSha256": "bf85f1b8b1bfac7fe22548a4aadf13bd220572e7e769fc25d524dda55893f0db",
+      "record": {
+        "cveId": "CVE-2026-61626",
+        "state": "PUBLISHED",
+        "assignerShortName": "GitHub_M",
+        "datePublished": "2026-10-30T14:52:21.006Z",
+        "dateUpdated": "2026-11-04T22:45:05.471Z",
+        "affected": [
+          {
+            "vendor": "libass",
+            "product": "libass",
+            "versions": [
+              {
+                "version": ">= 0.17.4, < 0.17.5",
+                "status": "affected"
+              }
+            ]
+          }
+        ],
+        "severity": [
+          "HIGH"
+        ]
+      }
+    },
+    "CVE-2026-61627": {
+      "checkedAtUtc": "2026-11-23T14:10:01+00:00",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-61627",
+      "method": "GET",
+      "httpStatus": 200,
+      "responseSha256": "b9fefc6f7832e1efaa86426b989d6360548802116a97c51a2b0c496b2fda1f6e",
+      "record": {
+        "cveId": "CVE-2026-61627",
+        "state": "PUBLISHED",
+        "assignerShortName": "GitHub_M",
+        "datePublished": "2026-10-30T14:55:45.500Z",
+        "dateUpdated": "2026-10-30T15:51:10.521Z",
+        "affected": [
+          {
+            "vendor": "libass",
+            "product": "libass",
+            "versions": [
+              {
+                "version": "< 0.17.5",
+                "status": "affected"
+              }
+            ]
+          }
+        ],
+        "severity": [
+          "HIGH"
+        ]
+      }
+    },
+    "CVE-2026-23865": {
+      "checkedAtUtc": "2026-11-23T14:10:01+00:00",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-23865",
+      "method": "GET",
+      "httpStatus": 200,
+      "responseSha256": "f54bc3e79be4347b45a8176dd74e58f665ecba0a4ed32638b3ceb90fca185bc6",
+      "record": {
+        "cveId": "CVE-2026-23865",
+        "state": "PUBLISHED",
+        "assignerShortName": "Meta",
+        "datePublished": "2026-03-02T16:09:42.079Z",
+        "dateUpdated": "2026-03-04T00:16:54.590Z",
+        "affected": [
+          {
+            "defaultStatus": "affected",
+            "product": "FreeType",
+            "vendor": "FreeType",
+            "versions": [
+              {
+                "lessThanOrEqual": "2.13.3",
+                "status": "affected",
+                "version": "2.13.2",
+                "versionType": "semver"
+              },
+              {
+                "lessThanOrEqual": "2.14.1",
+                "status": "affected",
+                "version": "2.14.0",
+                "versionType": "semver"
+              }
+            ]
+          }
+        ],
+        "severity": [
+          "MEDIUM"
+        ]
+      }
+    },
+    "CVE-2026-50811": {
+      "checkedAtUtc": "2026-11-23T14:30:53+00:00",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-50811",
+      "method": "GET",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)>"
+    },
+    "CVE-2026-95512": {
+      "checkedAtUtc": "2026-11-23T14:10:06+00:00",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-95512",
+      "method": "GET",
+      "httpStatus": 200,
+      "responseSha256": "6b21af600152e17af9a881bab1893e859c8f88fb784008bf7cc0276210020846",
+      "record": {
+        "cveId": "CVE-2026-95512",
+        "state": "PUBLISHED",
+        "assignerShortName": "redhat",
+        "datePublished": "2026-10-02T09:05:11.245Z",
+        "dateUpdated": "2026-11-06T02:13:57.273Z",
+        "affected": [
+          {
+            "vendor": "Red Hat",
+            "product": "Red Hat Hardened Images",
+            "collectionURL": "https://catalog.redhat.com/software/containers/",
+            "packageName": "freetype-main",
+            "defaultStatus": "affected",
+            "versions": [
+              {
+                "version": "2.14.3-2.1.hum1",
+                "lessThan": "*",
+                "versionType": "rpm",
+                "status": "unaffected"
+              }
+            ],
+            "cpes": [
+              "cpe:/a:redhat:hummingbird:1"
+            ]
+          },
+          {
+            "vendor": "Red Hat",
+            "product": "Red Hat build of OpenJDK 11 ELS",
+            "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+            "packageName": "java-11-openjdk",
+            "defaultStatus": "affected",
+            "cpes": [
+              "cpe:/a:redhat:openjdk_els:11"
+            ]
+          },
+          {
+            "vendor": "Red Hat",
+            "product": "Red Hat Enterprise Linux 10",
+            "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+            "packageName": "firefox",
+            "defaultStatus": "affected",
+            "cpes": [
+              "cpe:/a:redhat:enterprise_linux:10"
+            ]
+          },
+          {
+            "vendor": "Red Hat",
+            "product": "Red Hat Enterprise Linux 10",
+            "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+            "packageName": "freetype",
+            "defaultStatus": "affected",
+            "cpes": [
+              "cpe:/a:redhat:enterprise_linux:10"
+            ]
+          },
+          {
+            "vendor": "Red Hat",
+            "product": "Red Hat Enterprise Linux 10",
+            "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+            "packageName": "java-21-openjdk",
+            "defaultStatus": "affected",
+            "cpes": [
+              "cpe:/a:redhat:enterprise_linux:10"
+            ]
+          },
+          {
+            "vendor": "Red Hat",
+            "product": "Red Hat Enterprise Linux 10",
+            "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+            "packageName": "java-25-openjdk",
+            "defaultStatus": "affected",
+            "cpes": [
+              "cpe:/a:redhat:enterprise_linux:10"
+            ]
+          },
+          {
+            "vendor": "Red Hat",
+            "product": "Red Hat Enterprise Linux 10",
+            "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+            "packageName": "thunderbird",
+            "defaultStatus": "affected",
+            "cpes": [
+              "cpe:/a:redhat:enterprise_linux:10"
+            ]
+          },
+          {
+            "vendor": "Red Hat",
+            "product": "Red Hat Enterprise Linux 6",
+            "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+            "packageName": "freetype",
+            "defaultStatus": "unknown",
+            "cpes": [
+              "cpe:/o:redhat:rhel_els:6"
+            ]
+          },
+          {
+            "vendor": "Red Hat",
+            "product": "Red Hat Enterprise Linux 7",
+            "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+            "packageName": "firefox",
+            "defaultStatus": "affected",
+            "cpes": [
+              "cpe:/o:redhat:rhel_els:7"
+            ]
+          },
+          {
+            "vendor": "Red Hat",
+            "product": "Red Hat Enterprise Linux 7",
+            "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+            "packageName": "freetype",
+            "defaultStatus": "affected",
+            "cpes": [
+              "cpe:/o:redhat:rhel_els:7"
+            ]
+          },
+          {
+            "vendor": "Red Hat",
+            "product": "Red Hat Enterprise Linux 7",
+            "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+            "packageName": "java-1.8.0-openjdk",
+            "defaultStatus": "affected",
+            "cpes": [
+              "cpe:/o:redhat:rhel_els:7"
+            ]
+          },
+          {
+            "vendor": "Red Hat",
+            "product": "Red Hat Enterprise Linux 8",
+            "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+            "packageName": "firefox",
+            "defaultStatus": "affected",
+            "cpes": [
+              "cpe:/a:redhat:enterprise_linux:8"
+            ]
+          },
+          {
+            "vendor": "Red Hat",
+            "product": "Red Hat Enterprise Linux 8",
+            "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+            "packageName": "freetype",
+            "defaultStatus": "affected",
+            "cpes": [
+              "cpe:/a:redhat:enterprise_linux:8"
+            ]
+          },
+          {
+            "vendor": "Red Hat",
+            "product": "Red Hat Enterprise Linux 8",
+            "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+            "packageName": "java-17-openjdk",
+            "defaultStatus": "affected",
+            "cpes": [
+              "cpe:/a:redhat:enterprise_linux:8"
+            ]
+          },
+          {
+            "vendor": "Red Hat",
+            "product": "Red Hat Enterprise Linux 8",
+            "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+            "packageName": "java-1.8.0-openjdk",
+            "defaultStatus": "affected",
+            "cpes": [
+              "cpe:/a:redhat:enterprise_linux:8"
+            ]
+          },
+          {
+            "vendor": "Red Hat",
+            "product": "Red Hat Enterprise Linux 8",
+            "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+            "packageName": "java-21-openjdk",
+            "defaultStatus": "affected",
+            "cpes": [
+              "cpe:/a:redhat:enterprise_linux:8"
+            ]
+          },
+          {
+            "vendor": "Red Hat",
+            "product": "Red Hat Enterprise Linux 8",
+            "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+            "packageName": "mingw-freetype",
+            "defaultStatus": "affected",
+            "cpes": [
+              "cpe:/a:redhat:enterprise_linux:8"
+            ]
+          },
+          {
+            "vendor": "Red Hat",
+            "product": "Red Hat Enterprise Linux 8",
+            "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+            "packageName": "mozjs60",
+            "defaultStatus": "affected",
+            "cpes": [
+              "cpe:/a:redhat:enterprise_linux:8"
+            ]
+          },
+          {
+            "vendor": "Red Hat",
+            "product": "Red Hat Enterprise Linux 8",
+            "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+            "packageName": "thunderbird",
+            "defaultStatus": "affected",
+            "cpes": [
+              "cpe:/a:redhat:enterprise_linux:8"
+            ]
+          },
+          {
+            "vendor": "Red Hat",
+            "product": "Red Hat Enterprise Linux 9",
+            "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+            "packageName": "firefox",
+            "defaultStatus": "affected",
+            "cpes": [
+              "cpe:/a:redhat:enterprise_linux:9"
+            ]
+          },
+          {
+            "vendor": "Red Hat",
+            "product": "Red Hat Enterprise Linux 9",
+            "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+            "packageName": "freetype",
+            "defaultStatus": "affected",
+            "cpes": [
+              "cpe:/a:redhat:enterprise_linux:9"
+            ]
+          },
+          {
+            "vendor": "Red Hat",
+            "product": "Red Hat Enterprise Linux 9",
+            "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+            "packageName": "java-17-openjdk",
+            "defaultStatus": "affected",
+            "cpes": [
+              "cpe:/a:redhat:enterprise_linux:9"
+            ]
+          },
+          {
+            "vendor": "Red Hat",
+            "product": "Red Hat Enterprise Linux 9",
+            "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+            "packageName": "java-1.8.0-openjdk",
+            "defaultStatus": "affected",
+            "cpes": [
+              "cpe:/a:redhat:enterprise_linux:9"
+            ]
+          },
+          {
+            "vendor": "Red Hat",
+            "product": "Red Hat Enterprise Linux 9",
+            "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+            "packageName": "java-21-openjdk",
+            "defaultStatus": "affected",
+            "cpes": [
+              "cpe:/a:redhat:enterprise_linux:9"
+            ]
+          },
+          {
+            "vendor": "Red Hat",
+            "product": "Red Hat Enterprise Linux 9",
+            "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+            "packageName": "java-25-openjdk",
+            "defaultStatus": "affected",
+            "cpes": [
+              "cpe:/a:redhat:enterprise_linux:9"
+            ]
+          },
+          {
+            "vendor": "Red Hat",
+            "product": "Red Hat Enterprise Linux 9",
+            "collectionURL": "https://access.redhat.com/downloads/content/package-browser/",
+            "packageName": "thunderbird",
+            "defaultStatus": "affected",
+            "cpes": [
+              "cpe:/a:redhat:enterprise_linux:9"
+            ]
+          }
+        ],
+        "severity": [
+          "MEDIUM"
+        ]
+      }
+    },
+    "CVE-2025-27363": {
+      "checkedAtUtc": "2026-11-23T14:10:07+00:00",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2025-27363",
+      "method": "GET",
+      "httpStatus": 200,
+      "responseSha256": "44ed3224de78609311adda5180c01b03107f7a3e277f9ae9c70493b73516cef6",
+      "record": {
+        "cveId": "CVE-2025-27363",
+        "state": "PUBLISHED",
+        "assignerShortName": "facebook",
+        "datePublished": "2025-03-11T13:28:31.705Z",
+        "dateUpdated": "2026-04-19T22:08:52.695Z",
+        "affected": [
+          {
+            "defaultStatus": "unaffected",
+            "product": "FreeType",
+            "vendor": "FreeType",
+            "versions": [
+              {
+                "lessThanOrEqual": "2.13.0",
+                "status": "affected",
+                "version": "0.0.0",
+                "versionType": "semver"
+              }
+            ]
+          }
+        ],
+        "severity": [
+          "HIGH"
+        ]
+      }
+    },
+    "CVE-2026-113679": {
+      "checkedAtUtc": "2026-11-23T14:10:08+00:00",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-113679",
+      "method": "GET",
+      "httpStatus": 200,
+      "responseSha256": "1b01db521458aa94aed134ad672d514513c7fb2aec8a3e15d6675a5f769f2043",
+      "record": {
+        "cveId": "CVE-2026-113679",
+        "state": "PUBLISHED",
+        "assignerShortName": "VulnCheck",
+        "datePublished": "2026-10-20T15:40:40.379Z",
+        "dateUpdated": "2026-10-20T16:21:50.578Z",
+        "affected": [
+          {
+            "vendor": "harfbuzz",
+            "product": "harfbuzz",
+            "packageURL": "pkg:github/harfbuzz/harfbuzz",
+            "defaultStatus": "unaffected",
+            "versions": [
+              {
+                "version": "8.0.0",
+                "lessThanOrEqual": "14.6.0",
+                "status": "affected",
+                "versionType": "semver"
+              }
+            ],
+            "repo": "https://github.com/harfbuzz/harfbuzz"
+          }
+        ],
+        "severity": [
+          "HIGH",
+          "HIGH"
+        ]
+      }
+    },
+    "CVE-2026-113680": {
+      "checkedAtUtc": "2026-11-23T14:10:10+00:00",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-113680",
+      "method": "GET",
+      "httpStatus": 200,
+      "responseSha256": "5b03c84b41c2ad911222e0a9ff5c23fe1b3cd3095bc772db3c59306ca65239b8",
+      "record": {
+        "cveId": "CVE-2026-113680",
+        "state": "PUBLISHED",
+        "assignerShortName": "VulnCheck",
+        "datePublished": "2026-10-20T15:40:41.101Z",
+        "dateUpdated": "2026-10-21T15:54:08.462Z",
+        "affected": [
+          {
+            "vendor": "harfbuzz",
+            "product": "harfbuzz",
+            "packageURL": "pkg:github/harfbuzz/harfbuzz",
+            "defaultStatus": "unaffected",
+            "versions": [
+              {
+                "version": "8.0.0",
+                "lessThanOrEqual": "14.6.0",
+                "status": "affected",
+                "versionType": "semver"
+              }
+            ],
+            "repo": "https://github.com/harfbuzz/harfbuzz"
+          }
+        ],
+        "severity": [
+          "MEDIUM",
+          "MEDIUM"
+        ]
+      }
+    },
+    "CVE-2026-22693": {
+      "checkedAtUtc": "2026-11-23T14:10:12+00:00",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-22693",
+      "method": "GET",
+      "httpStatus": 200,
+      "responseSha256": "9f397dd309fdc13fe936503b8aa3195394534f1b46cdc1b9705e44ab86f7e6ad",
+      "record": {
+        "cveId": "CVE-2026-22693",
+        "state": "PUBLISHED",
+        "assignerShortName": "GitHub_M",
+        "datePublished": "2026-01-10T05:53:21.019Z",
+        "dateUpdated": "2026-01-12T16:47:17.715Z",
+        "affected": [
+          {
+            "vendor": "harfbuzz",
+            "product": "harfbuzz",
+            "versions": [
+              {
+                "version": "< 12.3.0",
+                "status": "affected"
+              }
+            ]
+          }
+        ],
+        "severity": [
+          "MEDIUM"
+        ]
+      }
+    },
+    "CVE-2024-56732": {
+      "checkedAtUtc": "2026-11-23T14:30:53+00:00",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2024-56732",
+      "method": "GET",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)>"
+    },
+    "CVE-2023-25193": {
+      "checkedAtUtc": "2026-11-23T14:10:14+00:00",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2023-25193",
+      "method": "GET",
+      "httpStatus": 200,
+      "responseSha256": "c4a5571a8b89ccbd9e29742f963ea4a54dd9a92ccdea2ebd785e2a66d3379264",
+      "record": {
+        "cveId": "CVE-2023-25193",
+        "state": "PUBLISHED",
+        "assignerShortName": "mitre",
+        "datePublished": "2023-02-04T00:00:00.000Z",
+        "dateUpdated": "2025-03-25T20:23:16.167Z",
+        "affected": [
+          {
+            "vendor": "n/a",
+            "product": "n/a",
+            "versions": [
+              {
+                "version": "n/a",
+                "status": "affected"
+              }
+            ]
+          }
+        ],
+        "severity": []
+      }
+    },
+    "CVE-2022-25308": {
+      "checkedAtUtc": "2026-11-23T14:10:14+00:00",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2022-25308",
+      "method": "GET",
+      "httpStatus": 200,
+      "responseSha256": "bea94fb77d68776be2c86d86002ef02263eb7b1c3cde5ab7ddc38f8113f68852",
+      "record": {
+        "cveId": "CVE-2022-25308",
+        "state": "PUBLISHED",
+        "assignerShortName": "redhat",
+        "datePublished": "2022-09-06T17:18:52.000Z",
+        "dateUpdated": "2024-08-03T04:36:06.972Z",
+        "affected": [
+          {
+            "product": "fribidi",
+            "vendor": "n/a",
+            "versions": [
+              {
+                "status": "affected",
+                "version": "Fixed in v1.0.12"
+              }
+            ]
+          }
+        ],
+        "severity": []
+      }
+    },
+    "CVE-2022-25309": {
+      "checkedAtUtc": "2026-11-23T14:30:58+00:00",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2022-25309",
+      "method": "GET",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)>"
+    },
+    "CVE-2022-25310": {
+      "checkedAtUtc": "2026-11-23T14:30:58+00:00",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2022-25310",
+      "method": "GET",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)>"
+    },
+    "CVE-2019-18397": {
+      "checkedAtUtc": "2026-11-23T14:30:59+00:00",
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2019-18397",
+      "method": "GET",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)>"
+    }
+  },
+  "nvdVersionQueries": {
+    "libass": {
+      "checkedAtUtc": "2026-11-23T14:30:53+00:00",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cpeName=cpe%3A2.3%3Aa%3Alibass%3Alibass%3A0.17.5%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A&isVulnerable=&resultsPerPage=100",
+      "method": "GET",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)>"
+    },
+    "freetype": {
+      "checkedAtUtc": "2026-11-23T14:10:08+00:00",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cpeName=cpe%3A2.3%3Aa%3Afreetype%3Afreetype%3A2.13.3%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A&isVulnerable=&resultsPerPage=100",
+      "method": "GET",
+      "httpStatus": 200,
+      "responseSha256": "14fd61ad9cdc0c6f9cfff5aba748c2ca704596a54d7fac7a9172b682dffb3cb7",
+      "totalResults": 1,
+      "records": [
+        {
+          "id": "CVE-2026-23865",
+          "vulnStatus": "Analyzed",
+          "published": "2026-03-02T17:16:32.100",
+          "lastModified": "2026-06-17T10:22:13.563",
+          "configurations": [
+            {
+              "nodes": [
+                {
+                  "operator": "OR",
+                  "negate": false,
+                  "cpeMatch": [
+                    {
+                      "vulnerable": true,
+                      "criteria": "cpe:2.3:a:freetype:freetype:*:*:*:*:*:*:*:*",
+                      "versionStartIncluding": "2.13.2",
+                      "versionEndIncluding": "2.13.3",
+                      "matchCriteriaId": "31E09E2F-28D3-440A-ADA4-D58EEF53733B"
+                    },
+                    {
+                      "vulnerable": true,
+                      "criteria": "cpe:2.3:a:freetype:freetype:*:*:*:*:*:*:*:*",
+                      "versionStartIncluding": "2.14.0",
+                      "versionEndIncluding": "2.14.1",
+                      "matchCriteriaId": "57620D53-213B-4593-BC11-37A948627473"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "harfbuzz": {
+      "checkedAtUtc": "2026-11-23T14:30:58+00:00",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cpeName=cpe%3A2.3%3Aa%3Aharfbuzz%3Aharfbuzz%3A10.4.0%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A&isVulnerable=&resultsPerPage=100",
+      "method": "GET",
+      "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)>"
+    },
+    "fribidi": {
+      "checkedAtUtc": "2026-11-23T14:31:04+00:00",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cpeName=cpe%3A2.3%3Aa%3Afribidi%3Afribidi%3A1.0.18%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A%3A%2A&isVulnerable=&resultsPerPage=100",
+      "method": "GET",
+      "error": "<urlopen error _ssl.c:1011: The handshake operation timed out>"
+    },
+    "dejavu-fonts": {
+      "checkedAtUtc": "2026-11-23T14:10:27+00:00",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=DejaVu+Fonts&keywordExactMatch=&resultsPerPage=100",
+      "method": "GET",
+      "httpStatus": 200,
+      "responseSha256": "dcf464d76cf1fa8b7e7204cb4ab2deaf1bb502509012db3c5d698a1613a190db",
+      "totalResults": 0,
+      "records": []
+    }
+  },
+  "osvGenericPurlQueries": {
+    "checkedAtUtc": "2026-11-23T14:30:53+00:00",
+    "url": "https://api.osv.dev/v1/querybatch",
+    "method": "POST",
+    "request": {
+      "queries": [
+        {
+          "package": {
+            "purl": "pkg:generic/libass@0.17.5"
+          }
+        },
+        {
+          "package": {
+            "purl": "pkg:generic/freetype@2.13.3"
+          }
+        },
+        {
+          "package": {
+            "purl": "pkg:generic/harfbuzz@10.4.0"
+          }
+        },
+        {
+          "package": {
+            "purl": "pkg:generic/fribidi@1.0.18"
+          }
+        },
+        {
+          "package": {
+            "purl": "pkg:generic/dejavu-fonts@2.37"
+          }
+        }
+      ]
+    },
+    "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)>"
+  },
+  "retryAtUtc": "2026-11-23T14:30:53+00:00"
+}

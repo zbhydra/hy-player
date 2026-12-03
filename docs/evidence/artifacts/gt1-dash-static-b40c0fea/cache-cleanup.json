@@ -1,0 +1,22 @@
+{
+  "removed": [
+    {
+      "path": "probe/.hvigor",
+      "bytes": 641043
+    },
+    {
+      "path": "probe/entry/build",
+      "bytes": 1923343
+    },
+    {
+      "path": "hvigor-user-probe",
+      "bytes": 17526431
+    },
+    {
+      "path": "isolated signing scratch",
+      "bytes": 402596
+    }
+  ],
+  "totalRegularFileBytesRemoved": 20493413,
+  "toolchainTargetsRetained": true
+}

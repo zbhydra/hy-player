@@ -1,0 +1,9 @@
+#EXTM3U
+#EXTINF:30,Chapter Demo
+chapter_demo.mp4
+#EXTINF:30,Missing
+missing.mp4
+#EXTINF:-1,Remote
+http://example.com/x.mp4
+#EXTINF:30,Traversal
+../../etc/passwd

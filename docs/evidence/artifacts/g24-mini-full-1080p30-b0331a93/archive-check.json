@@ -1,0 +1,193 @@
+{
+  "sourceManifests": {
+    ".tmp/g24-1080p30-device-v3-20261125/device-artifacts.sha256": {
+      "sha256": "de5a5bf68e46679bad92b5b35fb285ffc9582d761e60538de904af06b401a9db",
+      "items": 86
+    },
+    ".tmp/g24-1080p30-rotation-observed-v3-20261125/device-artifacts.sha256": {
+      "sha256": "01785eaa388e28f5c5dd4a8741888649d6151b7f2e22c395c6a07a5770dcd0ed",
+      "items": 85
+    },
+    ".tmp/g24-1080p30-rotation-final-device-v3-20261125/device-artifacts.sha256": {
+      "sha256": "02d872ae45d5e43237c4a141ac8063651f0fd4e27e4b3d75cfb76ac6c08fcadb",
+      "items": 63
+    },
+    ".tmp/g24-1080p30-rotation-device-v3-20261125/device-artifacts.sha256": {
+      "sha256": "5f835c2b9c866db3df95289346abbcf156540d224aee3f10cc38f74e925adfff",
+      "items": 16
+    },
+    ".tmp/g24-1080p30-rotation-recovery-device-v3-20261125/device-artifacts.sha256": {
+      "sha256": "2e4ed5c99884d766be72360d53fdb2a110157cb3e54dc4f028a3ae4ac64f5f5b",
+      "items": 21
+    },
+    ".tmp/g24-1080p30-picker-sdk-20261125/SHA256SUMS": {
+      "sha256": "17994fef3b93d8d3539eb079c5db12ff4a6cbe53380a6620321b65d8438198f8",
+      "items": 15
+    },
+    ".tmp/g24-1080p30-picker-sdk-audit-20261125/SHA256SUMS": {
+      "sha256": "843e1d8a2bc0284c76bb9c82bc50b7131a373cda304dbcf90268ebf04af48880",
+      "items": 1
+    }
+  },
+  "firstDeviceSummarySha256": "49fcb75c26dd2f75b49359872b97a1dd8093d77109305a3d0e65084b46c22510",
+  "repeatDeviceSummarySha256": "94d87f003d0805f64afd7e7407b93b49bdbab35057ff48f3a6604219c73a71e0",
+  "testedSignedMainSha256": "b0331a9353b70f51b66859957ea38500696bc4c1f1615ecad12f819298eeb1a1",
+  "systemSaveHelper": {
+    "path": ".tmp/g24-1080p30-picker-sdk-20261125/g24-1080p30-picker-debug-signed.hap",
+    "sha256": "0a03bbb60750a94363e38b482ff09d771ce8005b484d34fb1fcfd502ad917180",
+    "permissionCount": 0
+  },
+  "fixture": {
+    "sha256": "8233b6c95af4490689fc857200c59cdce5303248a82a88cc6ed71f1fd9c2ac5f",
+    "bytes": 6897104,
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "durationMs": 75000
+  },
+  "audioReviewSha256": "54bb21a4dd1653ddb1d037d5735dcce99af176e7b07a1d223639bd9fd04faf61",
+  "firstAppPid": 4355,
+  "repeatAppPid": 3711,
+  "pausedUiMs": [
+    42180,
+    42180,
+    42180
+  ],
+  "rotation": {
+    "attemptedMoreClicks": 2,
+    "pairedGuestTapIntervalsSeconds": [
+      3.482,
+      4.111
+    ],
+    "osdHidePlayingSeconds": 3,
+    "rotationObserved": false,
+    "perFrameBlackoutMeasured": false
+  },
+  "finalRollback": {
+    "sha256": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+    "guestUpdateTime": 1795589685010,
+    "guestHapSha256": null,
+    "restoredLibrary": {
+      "mediaCount": 4,
+      "playlistCount": 7,
+      "onlyLocal": true
+    },
+    "officialStopAt": "2026-11-25T14:55:33.382+08:00",
+    "ownedPortHasActiveListener": false
+  },
+  "protectedDocs": {
+    "docs/GATES.md": "2f36e9df4e1f885eca4a10e5b3b38a159796d95ff2d1ad06c7c2861b2cf4108b",
+    "docs/ROADMAP.md": "18318d391b708c58db4aec6f99649fc17438d0bbadb20ae84dede8c8402b89c0"
+  },
+  "oldTrackerRowSha256": "9a94a0cf1d8055c650d414b2f23a60eb7e03b448c8bac2e13410964429c9a696",
+  "copiedSources": {
+    "first/save-hy-g24-1080p30-20261125.json": {
+      "path": ".tmp/g24-1080p30-device-v3-20261125/save-hy-g24-1080p30-20261125.json",
+      "sha256": "438cf8c535a0baadc94173324ee81fc4a998cade92ad27cd9ecdebb0b2513eb2"
+    },
+    "first/picker-import-status.json": {
+      "path": ".tmp/g24-1080p30-device-v3-20261125/picker-import-status.json",
+      "sha256": "2dedc71e9289d44a61b33023fffa6f5328c45d14fe314e185a8547a700027cd5"
+    },
+    "first/raw-HYMETRIC.log": {
+      "path": ".tmp/g24-1080p30-device-v3-20261125/raw-HYMETRIC.log",
+      "sha256": "82b7577f868bcc08dc6d4ff29ff7c7db74d324e7e68d16466692c8e4aae39d0c"
+    },
+    "first/raw-PlayerPage.log": {
+      "path": ".tmp/g24-1080p30-device-v3-20261125/raw-PlayerPage.log",
+      "sha256": "9864643d918b4bdc28f254b8f5f2fba5edfd090a585758d03c6ff45f12c468dd"
+    },
+    "first/1080-paused-readings.json": {
+      "path": ".tmp/g24-1080p30-device-v3-20261125/1080-paused-readings.json",
+      "sha256": "a5559e7b1e9deb6a3a9d3181a51c897db8973d9b4405ec51b4d605a82664a982"
+    },
+    "first/process-audio.json": {
+      "path": ".tmp/g24-1080p30-device-v3-20261125/process-audio.json",
+      "sha256": "1f6daa835c7169d6d3c1e1a3c99cb28c364b5f4531a33e287d1a60e35b454834"
+    },
+    "first/process-audio-analysis.json": {
+      "path": ".tmp/g24-1080p30-device-v3-20261125/process-audio-analysis.json",
+      "sha256": "ee7a26b62b69f7b8b34d44ae637b8fd3606c13ce97530519e9524bfef2dd9d71"
+    },
+    "first/transition-host-qpc.json": {
+      "path": ".tmp/g24-1080p30-device-v3-20261125/transition-host-qpc.json",
+      "sha256": "ffc970a00d248a9bdf14442db43fa88ad9490846633e7d7139d589a63eb2e958"
+    },
+    "first/mini-close-release.json": {
+      "path": ".tmp/g24-1080p30-device-v3-20261125/mini-close-release.json",
+      "sha256": "72767fc52f30309f6682e2970544142f2862b1e09ec4bcb61076069f737dc3d6"
+    },
+    "first/runner-error.json": {
+      "path": ".tmp/g24-1080p30-device-v3-20261125/runner-error.json",
+      "sha256": "69d06a8baefc9526aa55e26315946948a5474b4ddcadcb4dcdc866af85ba92cf"
+    },
+    "repeat/1080-rotation-player-open.json": {
+      "path": ".tmp/g24-1080p30-rotation-observed-v3-20261125/1080-rotation-player-open.json",
+      "sha256": "f7ae5217e8f0a8b79912fb92f09f4d9723a5498b27aba9c08161c33d8f6c208b"
+    },
+    "repeat/landscape-more-clicks.json": {
+      "path": ".tmp/g24-1080p30-rotation-observed-v3-20261125/landscape-more-clicks.json",
+      "sha256": "0907f153222baa52b55ee157d07d3f0f850c8bad53852308922b82634a948c5d"
+    },
+    "repeat/landscape-controls-observed.json": {
+      "path": ".tmp/g24-1080p30-rotation-observed-v3-20261125/landscape-controls-observed.json",
+      "sha256": "1db012f44d2c56f2df43acf02f5ff4b0274d326dc6ed1c10a23dec26a65fc358"
+    },
+    "repeat/raw-PlayerPage.log": {
+      "path": ".tmp/g24-1080p30-rotation-observed-v3-20261125/raw-PlayerPage.log",
+      "sha256": "a441b158e1120b4c0cfd6cc373a1b1cd1a03865e50b0b7c17c1a0e626102a9b6"
+    },
+    "repeat/mini-close-release.json": {
+      "path": ".tmp/g24-1080p30-rotation-observed-v3-20261125/mini-close-release.json",
+      "sha256": "01d9f49eb26b141168488c35b6924dcacea3fe1bc2bb886c43123d0e8780945a"
+    },
+    "repeat/candidate-cleanup-library.json": {
+      "path": ".tmp/g24-1080p30-rotation-observed-v3-20261125/candidate-cleanup-library.json",
+      "sha256": "21659f30574fbba5bab3e6c5ad212d59da87bce55e452dd8542b450bb66f8de5"
+    },
+    "repeat/helper-and-document-clean.json": {
+      "path": ".tmp/g24-1080p30-rotation-observed-v3-20261125/helper-and-document-clean.json",
+      "sha256": "042ae755dd4ddd16d53882b61285dc85e99850a21c3fd38ddc93a716baf613c5"
+    },
+    "repeat/restored-main.json": {
+      "path": ".tmp/g24-1080p30-rotation-observed-v3-20261125/restored-main.json",
+      "sha256": "206ec07e51cb04494bb44e49e5bd979811a5512f9b5fa714114960ce898cea5d"
+    },
+    "repeat/stop-and-hdc.json": {
+      "path": ".tmp/g24-1080p30-rotation-observed-v3-20261125/stop-and-hdc.json",
+      "sha256": "5e6da5828a30ae65cc8ef892653c9d4f36676b0e2a20d04f3d20ca943d8ecc98"
+    },
+    "recovery/prior-cleanup-initial-row-state.json": {
+      "path": ".tmp/g24-1080p30-rotation-final-device-v3-20261125/prior-cleanup-initial-row-state.json",
+      "sha256": "fbabc2d7d1ca8f2bd90ca0bbaac168daa54c99dfffde164861c7a02f3e5559a9"
+    },
+    "recovery/prior-cleanup-recent-filter.json": {
+      "path": ".tmp/g24-1080p30-rotation-final-device-v3-20261125/prior-cleanup-recent-filter.json",
+      "sha256": "ec5c3b941e0536365f69b0abce9514ae1c9eac154dcd47ec8015bc8f9fedce26"
+    },
+    "recovery/prior-cleanup-owned-row-selection.json": {
+      "path": ".tmp/g24-1080p30-rotation-final-device-v3-20261125/prior-cleanup-owned-row-selection.json",
+      "sha256": "1d9ccb4021ecb1df28b0279bcae5248d0eaa94ba6730e139892504483cd3e983"
+    },
+    "recovery/prior-cleanup-library.json": {
+      "path": ".tmp/g24-1080p30-rotation-final-device-v3-20261125/prior-cleanup-library.json",
+      "sha256": "21659f30574fbba5bab3e6c5ad212d59da87bce55e452dd8542b450bb66f8de5"
+    },
+    "recovery/restored-main.json": {
+      "path": ".tmp/g24-1080p30-rotation-final-device-v3-20261125/restored-main.json",
+      "sha256": "11c5e3c3f50fb363ab7e9ac61d699e960dbd4aff2a0a406c098675a65e6f4b7d"
+    },
+    "helper-signed-package-proof.json": {
+      "path": ".tmp/g24-1080p30-picker-sdk-20261125/signed-package-proof.json",
+      "sha256": "8325b5d881b6ac5f3116381730dd1dbf244e0193a930f1b8809319c2bc107e52"
+    },
+    "earlier-preflight-stop.json": {
+      "path": ".tmp/g24-1080p30-rotation-device-v3-20261125/stop-and-hdc.json",
+      "sha256": "7d1fc07e985902f4700ceb70d77c1657947701dfb065c9eb0ff052d4f63c6a0d"
+    },
+    "earlier-recovery-stop.json": {
+      "path": ".tmp/g24-1080p30-rotation-recovery-device-v3-20261125/stop-and-hdc.json",
+      "sha256": "a77ee12e4dbbff4a53a3f3c6c9c5783574578fb2c44bc399cea2573782462b9e"
+    }
+  }
+}

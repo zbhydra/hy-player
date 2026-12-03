@@ -1,0 +1,19 @@
+{
+  "v2SourceManifestSha256": "c44bce70d543030ad017ecbbdcf3fba5fb0dfd6e002a07a316cb2dd11a59f9a0",
+  "v3SourceManifestSha256": "ce0d1f1a46bd5ca851c5d9da3ddadc5822ace705640a8e13cf0d940e196d7312",
+  "freetypeFixManifestSha256": "ef2a06e532fa5c1a530d49ed30e3ad9cb98b879c37959c4b4d0f3802ea66ba12",
+  "v2UnsignedSha256": "2cbc10d17b66af13e6d1c7cb306c5246d9a2de40cdf2d5f1403fa17d2553b029",
+  "v2SignedSha256": "9edea2a3f94b7af98dadc2b8d94cd0419c9f479318a7e92f272cab18888d36d4",
+  "sourceInputs": 51,
+  "unchangedSourceInputs": 49,
+  "replaced": {
+    "entry/src/main/cpp/thirdparty/arm64-v8a/libfreetype.so.6": {
+      "sourceBeforeSha256": "a02eaa7a843b42b3f9b3b5b55c0e453786c2edcda5013cae3725bcfdedb55fa1",
+      "sourceAfterSha256": "f6f078dafe39f4e0832eb44b424a51d03790a7b7d32f4f90ddc84a0b6e92a88f"
+    },
+    "entry/src/main/cpp/thirdparty/x86_64/libfreetype.so.6": {
+      "sourceBeforeSha256": "1774a74c851f6f29f5f689928428b6932e4464cbd40d7c845efcaaf615595b2a",
+      "sourceAfterSha256": "9848633b12aeca8d2a7ef0c4528a9eaf6bdf5617a75a8c46a4bd14a64e9be3f7"
+    }
+  }
+}

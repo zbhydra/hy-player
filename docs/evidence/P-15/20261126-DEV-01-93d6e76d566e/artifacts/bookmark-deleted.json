@@ -1,0 +1,20 @@
+{
+  "at": "2026-11-26T12:21:16.662+08:00",
+  "fixture": "sample_video_75s.mp4",
+  "deletedExactNote": "P15ownedKey20261126",
+  "confirmation": {
+    "text": "删除书签？",
+    "type": "Text",
+    "id": "",
+    "bounds": "[438,921][882,1063]",
+    "enabled": "true"
+  },
+  "emptyList": {
+    "text": "还没有书签",
+    "type": "Text",
+    "id": "",
+    "bounds": "[51,1863][1269,1953]",
+    "enabled": "true"
+  },
+  "emptyExportDisabled": true
+}

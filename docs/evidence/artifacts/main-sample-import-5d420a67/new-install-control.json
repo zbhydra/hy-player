@@ -1,0 +1,27 @@
+{
+  "before": {
+    "identity": {
+      "bundleName": "com.hy.player",
+      "versionName": "1.0.0",
+      "versionCode": 1000000,
+      "debug": true
+    },
+    "installTime": 1794533925189,
+    "updateTime": 1795531978674,
+    "physicalInstalledSha256IfReadable": null
+  },
+  "after": {
+    "identity": {
+      "bundleName": "com.hy.player",
+      "versionName": "1.0.0",
+      "versionCode": 1000000,
+      "debug": true
+    },
+    "installTime": 1794533925189,
+    "updateTime": 1795538865033,
+    "physicalInstalledSha256IfReadable": null
+  },
+  "actualInstallR": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+  "installReceiptSha256": "e79ae42c83caaa8f1fcdfcf8657f71197bcc5e1ca4c0760cdb34e6f7f4826fa2",
+  "ownBootPid": 35364
+}

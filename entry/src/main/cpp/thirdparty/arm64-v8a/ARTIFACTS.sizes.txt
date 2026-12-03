@@ -1,0 +1,16 @@
+   3760304  lib/libavcodec.so.63
+   3760304  lib/libavcodec.so.63.1.102
+    600288  lib/libavformat.so.63
+    600288  lib/libavformat.so.63.1.102
+    685176  lib/libavutil.so.61
+    685176  lib/libavutil.so.61.1.102
+   6138872  lib/libcurl.so.4
+   6138872  lib/libcurl.so.4.8.0
+    361576  lib/libsmb2.so.7
+    361576  lib/libsmb2.so.7.0.0
+     92056  lib/libswresample.so.7
+     92056  lib/libswresample.so.7.1.102
+   1025248  lib/libswscale.so.10
+   1025248  lib/libswscale.so.10.1.102
+  12555526  openssl/lib/libcrypto.a
+   2207306  openssl/lib/libssl.a

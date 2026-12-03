@@ -1,0 +1,136 @@
+11-24 20:32:29.119  3752  3752 I A00000/EntryAbility: [a92ab183dd0edd3, 3a4d68b, 31f15c7] Ability onNewWant
+11-24 20:32:29.121  3752  3752 I A00000/ExternalOpen: [a92ab183dd0edd3, 3a4d68b, 31f15c7] external open queued kind=network
+11-24 20:32:29.245  3752  3752 I A00000/HlsOpenProbe: [a92ab183dd0edd3, 3a3aa09, 2a546bb] event=dialog offer=1
+11-24 20:32:31.653  3752  3752 I A00000/HlsOpenProbe: event=decision choice=open_hls_vod
+11-24 20:32:31.685  3752  3752 I A00000/PlayerPage: KEEP-SCREEN preference=true
+11-24 20:32:31.691  3752  3752 I A00000/HlsOpenProbe: event=handoffConsumed
+11-24 20:32:31.734  3752  3752 I A00000/PlayerPage: PAGE onPageShow
+11-24 20:32:31.743  3752  3752 I A00000/PlayerPage: CHAPTER skipped remote source
+11-24 20:32:31.743  3752  3752 I A00000/AvProbe: setVideoScaleType stored: no player type=2
+11-24 20:32:31.743  3752  3752 I A00000/PlayerPage: ACTION video-fit=contain frame=360x800 video=0x0
+11-24 20:32:31.751  3752  3752 I A00000/PlayerPage: LEASE acquired acquire len=13 epoch=1
+11-24 20:32:31.751  3752  3752 I A00000/PlayerPage: SURFACE created len=13 lease=lease-1 epoch=1
+11-24 20:32:31.751  3752  3752 I A00000/AvProbe: SURFACE attach idLen=13 lease=lease-1 epoch=1 fence=1 same=false
+11-24 20:32:31.752  3752  3752 I A00000/PlayerPage: EVENT surface
+11-24 20:32:31.752  3752  3752 I A00000/PlayerPage: SURFACE created duplicate ignored len=13 epoch=1
+11-24 20:32:31.752  3752  3752 I A00000/PlayerPage: SURFACE changed len=13 rect=1080x2400
+11-24 20:32:31.752  3752  3752 I A00000/AvProbe: SURFACE attach idLen=13 lease=lease-1 epoch=1 fence=1 same=true
+11-24 20:32:31.752  3752  3752 I A00000/PlayerPage: EVENT surface
+11-24 20:32:31.759  3752  3752 I A00000/PlayerPage: ACTION source-switch
+11-24 20:32:31.775  3752  3752 I A00000/AvProbe: createAVPlayer ok state=idle surfaces=true
+11-24 20:32:31.776  3752  3752 I A00000/AvProbe: SURFACE apply deferred: state=idle epoch=1 lease=lease-1
+11-24 20:32:31.776  3752  3752 I A00000/AvProbe: RENDER clear reason=source-switch
+11-24 20:32:31.789  3752  3752 I A00000/AppleHlsPreview: run=1 ordinal=0 event=sdkDispatch
+11-24 20:32:31.791  3752  3752 I A00000/PlayerPage: WINDOW brightness=-1 followSystem=true
+11-24 20:32:31.813  3752  3752 I A00000/PlayerPage: AVOID safe top=39 bottom=28 left=12 right=12
+11-24 20:32:31.827  3752  3752 I A00000/PlayerPage: WINDOW ready 440x744
+11-24 20:32:31.827  3752  3752 I A00000/PlayerPage: WINDOW visibility=true
+11-24 20:32:31.858  3752  3752 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2232
+11-24 20:32:31.858  3752  3752 I A00000/AvProbe: SURFACE attach idLen=13 lease=lease-1 epoch=1 fence=1 same=true
+11-24 20:32:31.858  3752  3752 I A00000/AvProbe: SURFACE apply deferred: state=idle epoch=1 lease=lease-1
+11-24 20:32:31.918  3752  3752 I A00000/PlayerPage: AVOID safe top=24 bottom=16 left=12 right=12
+11-24 20:32:31.931  3752  3752 I A00000/PlayerPage: AVOID safe top=24 bottom=16 left=12 right=12
+11-24 20:32:32.882  3752  3752 I A00000/AppleHlsPreview: run=1 ordinal=0 event=sdkResponse status=200 actualBytes=6701 declaredBytes=6701 redirectMetadata=1 redirectCount=0
+11-24 20:32:32.883  3752  3752 I A00000/AppleHlsPreview: run=1 ordinal=0 event=sdkDestroy wasPending=0 returned=1
+11-24 20:32:32.883  3752  3752 I A00000/AppleHlsPreview: run=1 ordinal=0 event=bodyAccepted bytes=6701
+11-24 20:32:32.885  3752  3752 I A00000/AppleHlsPreview: run=1 ordinal=0 event=planReady segments=3
+11-24 20:32:32.886  3752  3752 I A00000/AvProbe: PLAYER state idle -> preparing open hls
+11-24 20:32:32.887  3752  3752 I A00000/AvProbe: open source kind=hls
+11-24 20:32:32.889  3752  3752 I A00000/AvProbe: setMediaSource kind=hls
+11-24 20:32:32.891  3752  3752 I A00000/AvProbe: setMediaSource resolved state=idle
+11-24 20:32:32.904  3752  3752 I A00000/AvProbe: stateChange initialized reason=USER
+11-24 20:32:32.906  3752  3752 I A00000/AvProbe: audioRendererInfo usage=MOVIE rendererFlags=0
+11-24 20:32:32.907  3752  3752 I A00000/AvProbe: surfaceId bound state=initialized epoch=1 lease=lease-1
+11-24 20:32:32.907  3752  3752 I A00000/PlayerPage: EVENT surface
+11-24 20:32:32.907  3752  3752 I A00000/AvProbe: prepare() call
+11-24 20:32:32.990  3752  3752 I A00000/AppleHlsPreview: run=1 ordinal=1 event=sdkDispatch
+11-24 20:32:34.017  3752  3752 I A00000/AppleHlsPreview: run=1 ordinal=1 event=sdkResponse status=200 actualBytes=291588 declaredBytes=291588 redirectMetadata=1 redirectCount=0
+11-24 20:32:34.017  3752  3752 I A00000/AppleHlsPreview: run=1 ordinal=1 event=sdkDestroy wasPending=0 returned=1
+11-24 20:32:34.019  3752  3752 I A00000/AppleHlsPreview: run=1 ordinal=1 event=bodyAccepted bytes=291588
+11-24 20:32:34.047  3752  3752 I A00000/AppleHlsPreview: run=1 ordinal=2 event=sdkDispatch
+11-24 20:32:34.916  3752  3752 I A00000/AvProbe: prepare() promise resolved state=initialized
+11-24 20:32:35.021  3752  3752 I A00000/AppleHlsPreview: run=1 ordinal=2 event=sdkResponse status=200 actualBytes=288204 declaredBytes=288204 redirectMetadata=1 redirectCount=0
+11-24 20:32:35.021  3752  3752 I A00000/AppleHlsPreview: run=1 ordinal=2 event=sdkDestroy wasPending=0 returned=1
+11-24 20:32:35.021  3752  3752 I A00000/AppleHlsPreview: run=1 ordinal=2 event=bodyAccepted bytes=288204
+11-24 20:32:35.040  3752  3752 I A00000/AppleHlsPreview: run=1 ordinal=3 event=sdkDispatch
+11-24 20:32:35.405  3752  3752 I A00000/AppleHlsPreview: run=1 ordinal=3 event=sdkResponse status=200 actualBytes=293280 declaredBytes=293280 redirectMetadata=1 redirectCount=0
+11-24 20:32:35.405  3752  3752 I A00000/AppleHlsPreview: run=1 ordinal=3 event=sdkDestroy wasPending=0 returned=1
+11-24 20:32:35.405  3752  3752 I A00000/AppleHlsPreview: run=1 ordinal=3 event=bodyAccepted bytes=293280
+11-24 20:32:44.191  3752  3752 I A00000/AvProbe: bufferingUpdate START value=0
+11-24 20:32:44.430  3752  3752 I A00000/AvProbe: bufferingUpdate START value=1
+11-24 20:32:44.431  3752  3752 I A00000/AvProbe: bufferingUpdate END value=1
+11-24 20:32:44.818  3752  3752 I A00000/AvProbe: bufferingUpdate END value=0
+11-24 20:32:44.823  3752  3752 I A00000/AvProbe: videoSizeChange 400x300
+11-24 20:32:44.830  3752  3752 I A00000/AvProbe: timeUpdate position=0ms duration=29930ms
+11-24 20:32:44.830  3752  3752 I A00000/AvProbe: stateChange prepared reason=USER
+11-24 20:32:44.830  3752  3752 I A00000/AvProbe: prepared duration=29930ms video=400x300
+11-24 20:32:44.835  3752  3752 I A00000/AvProbe: audioInterruptMode SHARE_MODE
+11-24 20:32:44.835  3752  3752 I A00000/AvProbe: videoScaleType=2
+11-24 20:32:44.835  3752  3752 I A00000/AvProbe: setPlaybackRate(1.0) reset for new source
+11-24 20:32:44.837  3752  3752 I A00000/AvProbe: PLAYER state preparing -> ready
+11-24 20:32:44.837  3752  3752 I A00000/AvProbe: play() call state=prepared reason=user
+11-24 20:32:44.839  3752  3752 I A00000/AvProbe: setVolume(1.00) call state=prepared
+11-24 20:32:44.863  3752  3752 I A00000/AvProbe: playbackRateDone rate=1
+11-24 20:32:44.868  3752  3752 I A00000/PlayerPage: EVENT speed=1
+11-24 20:32:44.907  3752  3752 I A00000/AvProbe: startRenderFrame (first frame handed to display module)
+11-24 20:32:44.908  3752  3752 I A00000/PlayerPage: EVENT first-frame
+11-24 20:32:45.092  3752  3752 I A00000/AvProbe: stateChange playing reason=USER
+11-24 20:32:45.092  3752  3752 I A00000/AvProbe: PLAYER state ready -> playing
+11-24 20:32:45.094  3752  3752 I A00000/PlayerPage: KEEP-SCREEN want=true playing=true enabled=true hidden=false windowVisible=true video=true
+11-24 20:32:45.099  3752  3752 I A00000/AvProbe: play() promise resolved state=playing
+11-24 20:32:45.105  3752  3752 I A00000/AvProbe: getTrackDescription count=2
+11-24 20:32:45.106  3752  3752 I A00000/PlayerPage: EVENT tracks count=2
+11-24 20:32:45.759  3752  3752 I A00000/AvProbe: timeUpdate position=1040ms duration=29930ms
+11-24 20:32:46.590  3752  3752 I A00000/PlayerPage: SUB PERF lookups=20 lookup avg=0.15ms max=2ms refresh avg=0.35ms max=2ms
+11-24 20:32:46.792  3752  3752 I A00000/AvProbe: timeUpdate position=2098ms duration=29930ms
+11-24 20:32:47.654  3752  3752 I A00000/AvProbe: timeUpdate position=3004ms duration=29930ms
+11-24 20:32:48.674  3752  3752 I A00000/AvProbe: timeUpdate position=4050ms duration=29930ms
+11-24 20:32:49.690  3752  3752 I A00000/AvProbe: timeUpdate position=5035ms duration=29930ms
+11-24 20:32:50.596  3752  3752 I A00000/AvProbe: timeUpdate position=6003ms duration=29930ms
+11-24 20:32:51.605  3752  3752 I A00000/PlayerPage: SUB PERF lookups=49 lookup avg=0.08ms max=1ms refresh avg=0.16ms max=1ms
+11-24 20:32:51.707  3752  3752 I A00000/AvProbe: timeUpdate position=7099ms duration=29930ms
+11-24 20:32:52.622  3752  3752 I A00000/AvProbe: timeUpdate position=8032ms duration=29930ms
+11-24 20:32:53.633  3752  3752 I A00000/AvProbe: timeUpdate position=9059ms duration=29930ms
+11-24 20:32:54.644  3752  3752 I A00000/AvProbe: timeUpdate position=10062ms duration=29930ms
+11-24 20:32:55.653  3752  3752 I A00000/AvProbe: timeUpdate position=11017ms duration=29930ms
+11-24 20:32:56.669  3752  3752 I A00000/PlayerPage: SUB PERF lookups=50 lookup avg=0.04ms max=1ms refresh avg=0.06ms max=1ms
+11-24 20:32:56.669  3752  3752 I A00000/AvProbe: timeUpdate position=12064ms duration=29930ms
+11-24 20:32:57.692  3752  3752 I A00000/AvProbe: timeUpdate position=13058ms duration=29930ms
+11-24 20:32:58.702  3752  3752 I A00000/AvProbe: timeUpdate position=14113ms duration=29930ms
+11-24 20:32:59.611  3752  3752 I A00000/AvProbe: timeUpdate position=15027ms duration=29930ms
+11-24 20:33:00.627  3752  3752 I A00000/AvProbe: timeUpdate position=16037ms duration=29930ms
+11-24 20:33:01.643  3752  3752 I A00000/AvProbe: timeUpdate position=17046ms duration=29930ms
+11-24 20:33:01.744  3752  3752 I A00000/PlayerPage: SUB PERF lookups=50 lookup avg=0.08ms max=1ms refresh avg=0.14ms max=2ms
+11-24 20:33:02.652  3752  3752 I A00000/AvProbe: timeUpdate position=18079ms duration=29930ms
+11-24 20:33:03.662  3752  3752 I A00000/AvProbe: timeUpdate position=19075ms duration=29930ms
+11-24 20:33:03.716  3752  3752 I A00000/AvProbe: bufferingUpdate CACHED_DURATION value=10543
+11-24 20:33:04.674  3752  3752 I A00000/AvProbe: timeUpdate position=20040ms duration=29930ms
+11-24 20:33:05.688  3752  3752 I A00000/AvProbe: timeUpdate position=21085ms duration=29930ms
+11-24 20:33:06.595  3752  3752 I A00000/AvProbe: timeUpdate position=22009ms duration=29930ms
+11-24 20:33:06.798  3752  3752 I A00000/PlayerPage: SUB PERF lookups=50 lookup avg=0.02ms max=1ms refresh avg=0.04ms max=1ms
+11-24 20:33:07.609  3752  3752 I A00000/AvProbe: timeUpdate position=23007ms duration=29930ms
+11-24 20:33:08.623  3752  3752 I A00000/AvProbe: timeUpdate position=24007ms duration=29930ms
+11-24 20:33:09.636  3752  3752 I A00000/AvProbe: timeUpdate position=25052ms duration=29930ms
+11-24 20:33:10.644  3752  3752 I A00000/AvProbe: timeUpdate position=26060ms duration=29930ms
+11-24 20:33:11.503  3752  3752 I A00000/AvProbe: timeUpdate position=27059ms duration=29930ms
+11-24 20:33:11.821  3752  3752 I A00000/PlayerPage: SUB PERF lookups=48 lookup avg=0.02ms max=1ms refresh avg=0.08ms max=1ms
+11-24 20:33:12.479  3752  3752 I A00000/AvProbe: timeUpdate position=28037ms duration=29930ms
+11-24 20:33:13.467  3752  3752 I A00000/AvProbe: timeUpdate position=29090ms duration=29930ms
+11-24 20:33:15.028  3752  3752 I A00000/AvProbe: stateChange completed reason=USER
+11-24 20:33:15.070  3752  3752 I A00000/AvProbe: completed position=29959ms
+11-24 20:33:15.070  3752  3752 I A00000/AvProbe: PLAYER state playing -> ended
+11-24 20:33:15.070  3752  3752 I A00000/PlayerPage: KEEP-SCREEN want=false playing=false enabled=true hidden=false windowVisible=true video=true
+11-24 20:33:15.072  3752  3752 I A00000/PlayerPage: EVENT ended
+11-24 20:33:16.044  3752  3752 I A00000/PlayerPage: PAGE onPageHide
+11-24 20:33:16.044  3752  3752 I A00000/AvProbe: PLAYER state ended -> idle source-transition
+11-24 20:33:16.044  3752  3752 I A00000/AvProbe: recreate AVPlayer for new source
+11-24 20:33:16.044  3752  3752 I A00000/AvProbe: RENDER clear reason=abandoned-seek
+11-24 20:33:16.406  3752  3752 I A00000/AvProbe: createAVPlayer ok state=idle surfaces=true
+11-24 20:33:16.406  3752  3752 I A00000/AvProbe: SURFACE apply deferred: state=idle epoch=1 lease=lease-1
+11-24 20:33:16.770  3752  3752 I A00000/AvProbe: PLAYER state idle -> releasing release-requested
+11-24 20:33:16.770  3752  3752 I A00000/AvProbe: release() requested; queued behind in-flight operations
+11-24 20:33:16.770  3752  3752 I A00000/AvProbe: release() call
+11-24 20:33:16.770  3752  3752 I A00000/AvProbe: RENDER clear reason=release
+11-24 20:33:16.793  3752  3752 I A00000/AvProbe: release() resolved attempt=0
+11-24 20:33:16.794  3752  3752 I A00000/AvProbe: PLAYER state releasing -> released release
+11-24 20:33:16.794  3752  3752 I A00000/PlayerPage: LEASE released release reason=pool-dispose epoch=1

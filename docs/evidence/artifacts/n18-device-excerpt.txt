@@ -1,0 +1,6 @@
+API 26 x86_64 M0_Phone_Land. SDK signed main HAP 954ac179 installed and Ability started.
+Hvigor build: 19.562 s. 143 source records, before/after manifests match.
+Network Diagnostics showed its current-network summary after temporary network consent.
+IP and DNS visibility on default / expand / collapse: false / true / false, for both fields.
+Settings confirmed local-only after recovery. Layouts removed. Emulator stop reported success.
+Device DNS resolution, HTTP HEAD, and saved JSON evidence were not obtained in this attempt.

@@ -1,0 +1,19 @@
+{
+  "pid": 25418,
+  "localOnly": true,
+  "networkStatus": [
+    {
+      "text": "网络未启用，可在设置中开启",
+      "bounds": "[48,496][673,552]",
+      "type": "Text",
+      "id": "",
+      "enabled": "true"
+    }
+  ],
+  "mainMetadata": {
+    "bundleName": "com.hy.player",
+    "versionName": "1.0.0",
+    "versionCode": 1000000,
+    "debug": true
+  }
+}

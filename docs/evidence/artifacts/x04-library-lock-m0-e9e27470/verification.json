@@ -1,0 +1,21 @@
+{
+  "signedHapSha256": "e9e2747001f433d5aa48b0d1676f3cc645527f5e27bcc4145e45f329d03e3788",
+  "deviceSealSha256": "2c15b4713116766d29045a430d0444f3f84f824eeb3715f4346164b16135aae7",
+  "observations": {
+    "passed": {
+      "ordinaryCreate": true,
+      "sampleAdded": true,
+      "protectedRedaction": true,
+      "coldWrongPinDenied": true,
+      "coldCorrectPinRead": true,
+      "explicitRemoval": true,
+      "coldPublicRead": true
+    },
+    "pids": [
+      3224,
+      4320,
+      4496
+    ],
+    "complete": true
+  }
+}

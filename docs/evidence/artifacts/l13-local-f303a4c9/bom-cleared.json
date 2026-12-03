@@ -1,0 +1,77 @@
+[
+  {
+    "label": "HyL13-1124-BOM",
+    "bounds": [
+      36,
+      247,
+      450,
+      303
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "已选 0 项",
+    "bounds": [
+      36,
+      822,
+      1067,
+      868
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "全选",
+    "bounds": [
+      1091,
+      779,
+      1284,
+      911
+    ],
+    "type": "Button",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "true",
+    "id": ""
+  },
+  {
+    "label": "取消",
+    "bounds": [
+      36,
+      1788,
+      648,
+      1920
+    ],
+    "type": "Button",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "true",
+    "id": ""
+  },
+  {
+    "label": "导入",
+    "bounds": [
+      672,
+      1788,
+      1284,
+      1920
+    ],
+    "type": "Button",
+    "enabled": "false",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  }
+]

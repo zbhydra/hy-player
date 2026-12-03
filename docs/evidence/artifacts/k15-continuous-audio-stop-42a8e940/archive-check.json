@@ -1,0 +1,46 @@
+{
+  "signedPackage": {
+    "source": ".tmp/k15-continuous-audio-stop-sdk-20261124/k15-continuous-audio-stop-signed.hap",
+    "sha256": "42a8e9408df091ae17bf3e3fa93bdd2547dc2f31e3acbeed44d95625fa77f4f4"
+  },
+  "originalBuildManifest": {
+    "source": ".tmp/k15-continuous-audio-stop-sdk-20261124/SHA256SUMS",
+    "memberBase": ".tmp/k15-continuous-audio-stop-sdk-20261124",
+    "sha256": "df94f1a70c0f8604e9def9793581741b220a63ff2f83c29e1a0e32ae48b57ec9",
+    "entries": 51
+  },
+  "originalSourceManifest": {
+    "source": ".tmp/k15-continuous-audio-stop-sdk-20261124/source.sha256",
+    "memberBase": ".tmp/k15-continuous-audio-stop-sdk-20261124/app",
+    "sha256": "389dc5bb7b47f6b9370215b7ee33c9d0fa8962715d8076bdd6297d150a0ac853",
+    "entries": 33
+  },
+  "originalDeviceManifest": {
+    "source": ".tmp/k15-continuous-audio-stop-sdk-20261124/device/device-artifacts.sha256",
+    "memberBase": ".tmp/k15-continuous-audio-stop-sdk-20261124/device",
+    "sha256": "e94f4ef0e30656edbd90e9f960ac2aa86cdf51d00a13881d14f0b04b7b5a922a",
+    "entries": 24
+  },
+  "sourceFilesForStopAndWatchdog": [
+    {
+      "source": ".tmp/k15-continuous-audio-stop-sdk-20261124/app/entry/src/main/cpp/ContinuousAudio.cpp",
+      "sha256": "772c011ff28a87c6ddf605004c9a8dff7daf0873f8eca40ad74eaf9ee712adff"
+    },
+    {
+      "source": ".tmp/k15-continuous-audio-stop-sdk-20261124/app/entry/src/main/cpp/ProbeNapi.cpp",
+      "sha256": "9e405536363e0c97d2009d7fd025c84a47e05ebdbea568210861e1ca994d3187"
+    }
+  ],
+  "existingV2Checker": {
+    "path": "../k15-continuous-audio-bounded-c70627f3/checker/check_device_log.py",
+    "sha256": "42f25af5f5aaf0d58c01460720be30534ace7340920ae5ab8d1747fcffbd308d"
+  },
+  "previousBoundedDeviceSummary": {
+    "path": "../k15-continuous-audio-bounded-c70627f3/device-evidence-summary.json",
+    "sha256": "81e0e18b9b6764b4f3392c628b27a4c0d81411e95bb8d033e99edec5fd75edf4"
+  },
+  "earlierHlsOnSameBoot": {
+    "path": "../gt1-hls-open-with-f879540e/device-evidence-summary.json",
+    "sha256": "f7979e15646603a705ab529a6df6c01117e318f074511a35c8ff5346acc5bf14"
+  }
+}

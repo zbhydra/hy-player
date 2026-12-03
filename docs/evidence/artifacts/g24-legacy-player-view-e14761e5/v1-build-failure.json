@@ -1,0 +1,65 @@
+{
+  "sdkNative": "26.0.0.105",
+  "sdkMetadataSha256": "3dbc4a06ffd3b1be6b45c3c346a7900ca42f8a81a5b0454dc7f5cc1e5a9509a8",
+  "approvalSeal": "0599e620541566307db34d87582e818ca985f9382029780e0e3ffa3dcae83375",
+  "mainBaseline": {
+    "files": 2069,
+    "sha256": "877fcbe00beb03429d42aa7365f1ae998a0d4970419366bce74deff78bbf0016"
+  },
+  "candidateSources": {
+    "files": 2070,
+    "sha256": "8104b0cf27606f4ba070c374866fc8572e04db2a65cde8294d1c160899f1fe6d",
+    "ownedSha256": "ddf044b2e9803c208a57db4a0997249a5b126ed458be49643e120895e2463adf"
+  },
+  "changedBuildSources": {
+    "entry/src/main/ets/pages/PlayerPage.ets": "af5f1779cd728c90d689b8e0c9cb97e64c359a7bf6af8b7cc902741c7aede71d",
+    "entry/src/main/ets/features/player/PlayerView.ets": "766fd0fe499bef7aea3f5f436a3319444ae987fe776339da9e488d61c3500b17"
+  },
+  "sdkEvents": [
+    {
+      "log": "ohpm.log",
+      "startedAt": "2026-11-25T12:22:18+08:00",
+      "seconds": 6.6,
+      "exitCode": 0
+    },
+    {
+      "log": "assembleHap-debug.log",
+      "startedAt": "2026-11-25T12:22:24+08:00",
+      "seconds": 146.519,
+      "exitCode": 4294967295
+    }
+  ],
+  "compilerDiagnostic": {
+    "task": "default@CompileArkTS",
+    "id": 10605038,
+    "rule": "arkts-no-untyped-obj-literals",
+    "file": "entry/src/main/ets/features/player/PlayerView.ets",
+    "line": 666,
+    "column": 44,
+    "log": "assembleHap-debug.log",
+    "logLine": 1225,
+    "logSha256": "0bed363fc85a02c4290bc7c172d032f6dd491e3ac983b177158c137957b7f209"
+  },
+  "debugHapBuilt": false,
+  "releaseStarted": false,
+  "protectedReferenceHaps": {
+    "hyplayer-sample-import-commit-debug-signed.hap": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+    "hyplayer-sample-import-commit-debug-unsigned.hap": "4c3df8760b90ce750779fd2bffd11cfd3767d50accfd6bd53c073621e8168a6d",
+    "hyplayer-sample-import-commit-release-unsigned.hap": "52a03ef730acf27d294afeba193e5e5b7741a100789252d677a3c4686249244f"
+  },
+  "removed": [
+    {
+      "directory": "sdk-project",
+      "files": 2240,
+      "bytes": 249957526,
+      "detachedJunctions": 2
+    },
+    {
+      "directory": "hvigor-user",
+      "files": 1077,
+      "bytes": 17526431,
+      "detachedJunctions": 2
+    }
+  ],
+  "completedAt": "2026-11-25T12:27:21+08:00"
+}

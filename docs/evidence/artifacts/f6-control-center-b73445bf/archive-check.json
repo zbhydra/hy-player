@@ -1,0 +1,151 @@
+{
+  "sourceManifests": [
+    {
+      "relativePath": ".tmp/g24-session-control-device-b734-20261125/device-artifacts.sha256",
+      "entries": 105,
+      "sha256": "339ef86d70e57fc9819ccb54eb466648a8ded391d134dbe103ca7a23eb77ff30"
+    },
+    {
+      "relativePath": ".tmp/g24-session-control-device-b734-20261125/control-center/device-artifacts.sha256",
+      "entries": 102,
+      "sha256": "f4c55968dd0f69a884409aaa39223f6ae6dba65691f0e6996d0542e205ea3a71"
+    },
+    {
+      "relativePath": ".tmp/g24-session-control-device-b734-20261125/play-confirmed/device-artifacts.sha256",
+      "entries": 107,
+      "sha256": "42ab7acc8e64f620eb8593937fed8fc677c7e54987655278957b4e5ce6d39bea"
+    }
+  ],
+  "candidate": {
+    "hap": ".tmp/g24-mini-full-sdk-v6-20261125/hyplayer-g24-mini-full-v6-debug-signed.hap",
+    "signedDebugSha256": "b73445bfd3324fed09ef7ad66c9abdd7d4beac75ab307a6fc9a8de35d60aadcb",
+    "signedDebugBytes": 24883038,
+    "sourceCount": 2071,
+    "sourceSha256": "c67451d7f2d3b13bd7b11c0d4122486fca5eb019c8db73680e444af094ffc7ff",
+    "sdkSealSha256": "43c0168b3dd8ff0f46bad25ee876e700865818c1b9357a37fcf0eff35ceb18a0",
+    "installedAssociation": "Host signed file and retaining install receipt with same guest app identity and new updateTime"
+  },
+  "fixture": {
+    "member": "resources/rawfile/sample_video_75s.mp4",
+    "sha256": "ea0262cbe938822c0b248c5c407b5edf95b578d6c5f144bd046b06c9cf3bb202",
+    "bytes": 1553304
+  },
+  "observationLayout": {
+    "pid": 3628,
+    "appWindow": 28,
+    "xComponentAccessibilityId": 956,
+    "systemWindow": 19,
+    "sourceHashes": {
+      "full-playing-layout.json": "9522359cfc346327f121d063833ed978b2a5a45d716cceb08a43553c01d8496b",
+      "mini-playing-layout.json": "23ef6e499b47c7df88df59b1615121149f63d27fc6d22d8ac060c4836e3324ef",
+      "mini-returned-layout.json": "f043329dcb57f3bf684b39d404cdc7b35fcbd1df4461eebfe247d04d0976bc6c",
+      "device-evidence-summary.json": "63363449685cb178fe72c259576f36fb3fd747758e85a326272ea33449a27274",
+      "system-play-result.json": "0515ac1a8820d5798e0eeb8455e595c40d754f0a33c5fe947d919367b4877999",
+      "mini-close-release.json": "58a61b9feadf3c745611d2553458af1ab84444197e64a6fe420ab0853babef60",
+      "session-after-close.json": "41edaa89767d6070eafd513e9e92d1b14066c11a2810982c9750e601ef16f2dc",
+      "helper-absent-after.json": "10a6272a31dae97d3b3a5937ada645416ffb3e4bd5bba634454ea1792f2885bb"
+    }
+  },
+  "copiedFiles": {
+    "package-preflight.json": {
+      "source": ".tmp/g24-session-control-device-b734-20261125/play-confirmed/package-preflight.json",
+      "sha256": "1c1b61b2c7a31c1974197adfb865805b55189288725c0b2c803c984ebb4b147e"
+    },
+    "candidate-installed.json": {
+      "source": ".tmp/g24-session-control-device-b734-20261125/play-confirmed/candidate-installed.json",
+      "sha256": "902d24b34a1f465f51ec461391e3bf0ae7d05de94e4c0fd5f5ff15e804c14f86"
+    },
+    "system-ui-before.json": {
+      "source": ".tmp/g24-session-control-device-b734-20261125/play-confirmed/system-ui-before.json",
+      "sha256": "0482973d9013e418a27c94817906078657f8cc2ef6b3b531d19ced37a574ee2f"
+    },
+    "system-ui-after-close.json": {
+      "source": ".tmp/g24-session-control-device-b734-20261125/play-confirmed/system-ui-after-close.json",
+      "sha256": "552cadde02096488b5a15646c49ceb15c99377e08057d66e1eebc7b40a27d5a4"
+    },
+    "own-card-control-options.json": {
+      "source": ".tmp/g24-session-control-device-b734-20261125/play-confirmed/own-card-control-options.json",
+      "sha256": "eab52820f7bd848e633b64ff56cd811882bd13d35e1928fedc5e2c25106295df"
+    },
+    "system-play-click.json": {
+      "source": ".tmp/g24-session-control-device-b734-20261125/play-confirmed/system-play-click.json",
+      "sha256": "2268d946fb53019fdc0f79eaa00b5a071fa6a7300af020bcafc9fd33f0cd228f"
+    },
+    "owned-system-card/surface.png": {
+      "source": ".tmp/g24-session-control-device-b734-20261125/play-confirmed/owned-system-card/surface.png",
+      "sha256": "ccdfab9ff0b3660f076bbaf5bfdaf30d4de5fd645f0a46618255435694b1dde3"
+    },
+    "session-paused.json": {
+      "source": ".tmp/g24-session-control-device-b734-20261125/play-confirmed/session-paused.json",
+      "sha256": "3b9ea37ab0d56ab0338690606831ce6f14c979fdd6f4e24b7b1dc9a83b76a787"
+    },
+    "close-observation.json": {
+      "source": ".tmp/g24-session-control-device-b734-20261125/play-confirmed/close-observation.json",
+      "sha256": "546d6e074d2e68019a2ea8628d0565ea829fbaa64f54e2ae6a11e92fc29f8216"
+    },
+    "event-phases/opening/raw-HYMETRIC.log": {
+      "source": ".tmp/g24-session-control-device-b734-20261125/play-confirmed/event-phases/opening/raw-HYMETRIC.log",
+      "sha256": "73f56141d5a395974bc35a9470682ccd087db8cd7f6b69fc0ab670c135f75bbc"
+    },
+    "event-phases/after-close-return/raw-HYMETRIC.log": {
+      "source": ".tmp/g24-session-control-device-b734-20261125/play-confirmed/event-phases/after-close-return/raw-HYMETRIC.log",
+      "sha256": "8f886a9be2f0d953fd6e39b0b178731121fab95b8751a2f3fc24cb4d4220c448"
+    },
+    "event-phases/after-close-return/raw-AvProbe.log": {
+      "source": ".tmp/g24-session-control-device-b734-20261125/play-confirmed/event-phases/after-close-return/raw-AvProbe.log",
+      "sha256": "ce8dd70c228d11debecdd9900da151c59a595fb878c85de15fc358810d7213f3"
+    },
+    "event-phases/after-close-return/raw-AVSessionBridge.log": {
+      "source": ".tmp/g24-session-control-device-b734-20261125/play-confirmed/event-phases/after-close-return/raw-AVSessionBridge.log",
+      "sha256": "404143ca0d6dca35187e237d57b0f081933fa4c63572502b591828f4361f0d9c"
+    },
+    "event-phases/after-close-return/raw-PlaybackSession.log": {
+      "source": ".tmp/g24-session-control-device-b734-20261125/play-confirmed/event-phases/after-close-return/raw-PlaybackSession.log",
+      "sha256": "7f7e856cd8e2e63eaf0f9fcaa86aa5943a914a1a8d3a846cd273fa4e7758024f"
+    },
+    "event-phases/after-close-return/raw-BackgroundTask.log": {
+      "source": ".tmp/g24-session-control-device-b734-20261125/play-confirmed/event-phases/after-close-return/raw-BackgroundTask.log",
+      "sha256": "3417d1b4066abcd9f54411a9168916695b85a8f32781ac4f1dc1139b97c54acb"
+    },
+    "event-phases/after-close-return/raw-PlayerPage.log": {
+      "source": ".tmp/g24-session-control-device-b734-20261125/play-confirmed/event-phases/after-close-return/raw-PlayerPage.log",
+      "sha256": "59b374e07957585a3e789011aecfd4aecd30de7b4a450d91d3e0f1d75c9e1d58"
+    },
+    "restored-main.json": {
+      "source": ".tmp/g24-session-control-device-b734-20261125/play-confirmed/restored-main.json",
+      "sha256": "213528778f12d44a7cb66d374e069073ee4bdf76284980b20399ec5e1ee20bbf"
+    },
+    "owned-sample-cleanup-library.json": {
+      "source": ".tmp/g24-session-control-device-b734-20261125/play-confirmed/owned-sample-cleanup-library.json",
+      "sha256": "21659f30574fbba5bab3e6c5ad212d59da87bce55e452dd8542b450bb66f8de5"
+    },
+    "owned-paths-clean.json": {
+      "source": ".tmp/g24-session-control-device-b734-20261125/play-confirmed/owned-paths-clean.json",
+      "sha256": "025f573abe354e66ae93b4b13d03de829ef19d2605d47d9f69313e5052540f34"
+    },
+    "stop-and-hdc.json": {
+      "source": ".tmp/g24-session-control-device-b734-20261125/play-confirmed/stop-and-hdc.json",
+      "sha256": "aa9785291d9dc8efb403bee4d28f45a3a20f365170a8c26b848b457f000ff748"
+    },
+    "screenrecorder-metadata.json": {
+      "source": ".tmp/g24-session-control-device-b734-20261125/play-confirmed/screenrecorder-metadata.json",
+      "sha256": "c675852716a753142d9dba29b980f8baadfe0f2f92907c02f52dc48e4c8ec343"
+    },
+    "prior/first-observation/session-paused.json": {
+      "source": ".tmp/g24-session-control-device-b734-20261125/session-paused.json",
+      "sha256": "a8df4007fa22a53920899dc2fe992c65d9e20b97ae88e102b2c5b1c4eac9e420"
+    },
+    "prior/first-observation/system-play-result.json": {
+      "source": ".tmp/g24-session-control-device-b734-20261125/system-play-result.json",
+      "sha256": "2a5c9891c1fe450e1ba6c756e9a03967eb272254e0d8c62b917b7c637b90b5b0"
+    },
+    "prior/control-center/verified-play-selection.json": {
+      "source": ".tmp/g24-session-control-device-b734-20261125/control-center/verified-play-selection.json",
+      "sha256": "1aae4533c3d9e522f53a28a99b53a24943315bc44fc3cad0001b07cca899f8fb"
+    },
+    "prior/control-center/system-play-result.json": {
+      "source": ".tmp/g24-session-control-device-b734-20261125/control-center/system-play-result.json",
+      "sha256": "baf96458d29de00588e027dce71e107ddbe1383f8d2744fe3ccdbc26eb006d52"
+    }
+  }
+}

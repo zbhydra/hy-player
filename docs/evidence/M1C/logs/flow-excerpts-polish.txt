@@ -1,0 +1,72 @@
+# M1-C final polish round (2026-11-12) - raw hilog excerpts
+# Devices: 5555 phone API26, 5557 tablet API26, 5559 foldable API26
+# Final build: entry/build/m1cfinal
+#   unsigned 3565ca4b9a1b0da1c8c1cc384553a9bbb61fa2eb58470ad578c7063c14800a56
+#   signed   7e04724713a7e5a69ce14426b61104af0d72188dfa8b70ada7c57e34d888abb1
+# Final HAP lines are verbatim from hdc shell hilog -x. Raw per-test files:
+#   m1cfinal-speed15.txt, m1cfinal-resume.txt, m1cfinal-dual.txt, m1cfinal-background.txt
+# The historical m1cpolish section is retained from the previous file; its
+# default-speed timestamp is corrected to the raw hilog value (04:32:55) and
+# its header hash is corrected to the m1cpolish clean-build hashes below.
+
+## Default speed 1.5x (5555, final HAP; setting applied in UI, then library playback)
+06:29:27.576 PlayerPage: LIBRARY request items=2 index=0 title=sample_long pathTail=dvqe1uni_sample_long.mp4
+06:29:27.655 PlayerPage: LIBRARY defaultSpeed pending=1.5
+06:29:27.656 PlayerController: open item id=mmwc5dvqe1uni start=0ms source=fd:41 off=0 len=1440514
+06:29:28.049 AvProbe: setPlaybackRate(1.0) reset for new source
+06:29:28.051 PlayerController: READY wantsPlay=true playIssued=false
+06:29:28.051 PlayerController: READY + wantsPlay => play
+06:29:28.053 PlayerPage: LIBRARY defaultSpeed applied=1.5
+06:29:28.054 AvProbe: setPlaybackRate(1.5) call state=prepared
+06:29:28.251 AvProbe: playbackRateDone rate=1.5
+# Then restored default speed to 1.0x via Settings > 默认倍速; layout dump shows 1.0x.
+
+## Resume (5555, final HAP; sample_long watched to 30.4s then reopened)
+06:41:22.766 PlayerController: open item id=mmwc5dvqe1uni start=30386ms source=fd:39 off=0 len=1440514
+06:41:23.134 AvProbe: seek(30386, SEEK_CLOSEST) from=0ms duration=72000ms reason=resume-position
+06:41:23.896 AvProbe: seekDone requested=30386ms actual=30386ms state=prepared
+
+## Dual subtitles (5555, final HAP; SRT primary + VTT secondary, 0:02)
+06:44:26.811 PlayerPage: ACTION toggle-play state=paused
+06:44:27.271 PlayerPage: SUB CUE primary="主字幕：SRT 解析、换行与描边显示正常。" secondary="Secondary subtitle: VTT NOTE, STYLE and cue sett…"
+
+## Background task 30s+ (5555, final HAP; Home while playing)
+06:44:52.906 PlaybackSession: app background
+06:44:57.372 PlaybackSession: heartbeat state=playing pos=30755ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+06:45:02.448 PlaybackSession: heartbeat state=playing pos=35817ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+06:45:07.513 PlaybackSession: heartbeat state=playing pos=40922ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+06:45:12.573 PlaybackSession: heartbeat state=playing pos=45966ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+06:45:17.633 PlaybackSession: heartbeat state=playing pos=51060ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+06:45:22.691 PlaybackSession: heartbeat state=playing pos=56061ms dur=72000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+
+## Previous m1cpolish build excerpts (2026-11-12; historical, superseded by final HAP above)
+# Build: entry/build/m1cpolish final clean build
+#   unsigned 7001c25c6e22ce29248084598085be4f1e750d9a6079927c8945a237551fa2f8
+#   signed   a4f6731a43810d7de6c930ed5abdcfa0c80751bb13d422540e8616eb01090fdb
+# The 04:32 default-speed excerpt predates the 04:58 control-bar width change and
+# the 05:35 clean rebuild; the 05:08-05:24 excerpts are from the same source line.
+# The previous file listed 05:32:55 for the default-speed block; raw hilog shows
+# 04:32:55 and that timestamp is corrected here.
+
+04:32:55.354 PlayerPage: LIBRARY request items=2 index=0 title=sample_long pathTail=dvqe1uni_sample_long.mp4
+04:32:55.452 PlayerPage: LIBRARY defaultSpeed pending=1.5
+04:32:55.945 AvProbe: setPlaybackRate(1.0) reset for new source
+04:32:55.948 PlayerController: READY wantsPlay=true playIssued=false
+04:32:55.951 PlayerPage: LIBRARY defaultSpeed applied=1.5
+04:32:55.953 AvProbe: setPlaybackRate(1.5) call state=prepared
+04:32:56.205 AvProbe: playbackRateDone rate=1.5
+
+# Resume (5557 tablet, sample_video_c watched ~32s then reopened)
+05:08:16.269 PlayerController: open item id=mmwcdc40eoi6 start=32327ms source=fd:46
+05:08:16.786 AvProbe: seek(32327, SEEK_CLOSEST) from=0ms duration=75000ms reason=resume-position
+05:08:17.063 AvProbe: seekDone requested=32327ms actual=32327ms state=prepared
+
+# Dual subtitles (5557 tablet, SRT primary + VTT secondary)
+05:15:22.064 PlayerPage: SUB CUE primary="第二句：双字幕上下排列，不应重叠。…" secondary="副字幕：VTT 时间轴与主字幕重叠显示。"
+
+# Dual subtitles (5559 foldable, SRT primary + VTT secondary)
+05:24:53.884 PlayerPage: SUB CUE primary="主字幕：SRT 解析、换行与描边显示正常。" secondary="Secondary subtitle: VTT NOTE, STYLE and cue sett…"
+
+# Background playback while capturing lock screen (5557 tablet)
+05:20:59.996 PlaybackSession: heartbeat state=playing pos=58521ms dur=75000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running
+05:21:05.095 PlaybackSession: heartbeat state=playing pos=63622ms dur=75000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=true task=running

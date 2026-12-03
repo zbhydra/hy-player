@@ -1,0 +1,84 @@
+TAP version 13
+# Subtest: socket byte fragmentation produces one 206 response and exactly the authorized file interval
+ok 1 - socket byte fragmentation produces one 206 response and exactly the authorized file interval
+  ---
+  type: 'test'
+  ...
+# Subtest: HTTP/1.0 HEAD has metadata and zero actual body, with no file read
+ok 2 - HTTP/1.0 HEAD has metadata and zero actual body, with no file read
+  ---
+  type: 'test'
+  ...
+# Subtest: duplicate Range survives wire parsing and is rejected by the actual request adapter
+ok 3 - duplicate Range survives wire parsing and is rejected by the actual request adapter
+  ---
+  type: 'test'
+  ...
+# Subtest: positive Content-Length with missing, partial or complete body never reaches media routing
+ok 4 - positive Content-Length with missing, partial or complete body never reaches media routing
+  ---
+  type: 'test'
+  ...
+# Subtest: zero Content-Length is accepted only without bytes beyond the head
+ok 5 - zero Content-Length is accepted only without bytes beyond the head
+  ---
+  type: 'test'
+  ...
+# Subtest: ambiguous content framing and folding fail before adapter invocation
+ok 6 - ambiguous content framing and folding fail before adapter invocation
+  ---
+  type: 'test'
+  ...
+# Subtest: malformed wire bytes and missing HTTP/1.1 Host have no decoded request
+ok 7 - malformed wire bytes and missing HTTP/1.1 Host have no decoded request
+  ---
+  type: 'test'
+  ...
+# Subtest: line, target, header count and byte limits reject without accumulating a large packet
+ok 8 - line, target, header count and byte limits reject without accumulating a large packet
+  ---
+  type: 'test'
+  ...
+# Subtest: pipelined request in the same or next event cannot dispatch a second request or write media
+ok 9 - pipelined request in the same or next event cannot dispatch a second request or write media
+  ---
+  type: 'test'
+  ...
+# Subtest: fragmented head disconnect and accepted-header timeout settle without submitting a response
+ok 10 - fragmented head disconnect and accepted-header timeout settle without submitting a response
+  ---
+  type: 'test'
+  ...
+# Subtest: missing or revoked peer binding rejects the socket before serving
+ok 11 - missing or revoked peer binding rejects the socket before serving
+  ---
+  type: 'test'
+  ...
+# Subtest: peer revocation during a reply cancels later media writes and keeps closure idempotent
+ok 12 - peer revocation during a reply cancels later media writes and keeps closure idempotent
+  ---
+  type: 'test'
+  ...
+# Subtest: late body bytes during a pending write abort the owned socket without a second response
+ok 13 - late body bytes during a pending write abort the owned socket without a second response
+  ---
+  type: 'test'
+  ...
+# Subtest: write and request deadlines close the socket while the SDK operation is pending
+ok 14 - write and request deadlines close the socket while the SDK operation is pending
+  ---
+  type: 'test'
+  ...
+# Subtest: write failure releases the body slot and a rejected SDK close is never acknowledged
+ok 15 - write failure releases the body slot and a rejected SDK close is never acknowledged
+  ---
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

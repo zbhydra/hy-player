@@ -1,0 +1,47 @@
+[
+  {
+    "name": "FreeType",
+    "filename": "freetype-VER-2-13-3.tar.gz",
+    "url": "https://codeload.github.com/freetype/freetype/tar.gz/refs/tags/VER-2-13-3",
+    "sha256": "bc5c898e4756d373e0d991bab053036c5eb2aa7c0d5c67e8662ddc6da40c4103",
+    "folder": "freetype-VER-2-13-3",
+    "subproject": "freetype"
+  },
+  {
+    "name": "HarfBuzz",
+    "filename": "harfbuzz-10.4.0.tar.xz",
+    "url": "https://github.com/harfbuzz/harfbuzz/releases/download/10.4.0/harfbuzz-10.4.0.tar.xz",
+    "sha256": "480b6d25014169300669aa1fc39fb356c142d5028324ea52b3a27648b9beaad8",
+    "folder": "harfbuzz-10.4.0",
+    "subproject": "harfbuzz"
+  },
+  {
+    "name": "FriBidi",
+    "filename": "fribidi-1.0.18.tar.xz",
+    "url": "https://github.com/fribidi/fribidi/releases/download/v1.0.18/fribidi-1.0.18.tar.xz",
+    "sha256": "1de5e8073d035388b71d0b2d452b1da1f8caeea8a7702997b401fe1b6250727f",
+    "folder": "fribidi-1.0.18",
+    "subproject": "fribidi"
+  },
+  {
+    "name": "libass",
+    "filename": "libass-0.17.5.tar.xz",
+    "url": "https://github.com/libass/libass/releases/download/0.17.5/libass-0.17.5.tar.xz",
+    "sha256": "2dca25c0e0c837ddf00b52011b3f82cac1e4ddd3ad018227806b0c2288864acc",
+    "folder": "libass-0.17.5",
+    "subproject": "libass"
+  },
+  {
+    "name": "DejaVu Sans fixture",
+    "filename": "dejavu-fonts-ttf-2.37.tar.bz2",
+    "url": "https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.tar.bz2",
+    "sha256": "fa9ca4d13871dd122f61258a80d01751d603b4d3ee14095d65453b4e846e17d7",
+    "folder": "dejavu-fonts-ttf-2.37"
+  },
+  {
+    "name": "Meson build tool",
+    "filename": "meson-1.7.2-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/e5/2b/46bda4ef5a7ae4135dbfe27fc0368c44e5a349a897a54fdf2cedb8dcb66e/meson-1.7.2-py3-none-any.whl",
+    "sha256": "82c6818dc81743c96de3a458f06175776ebfde4081195ea31ea6971838f25e38"
+  }
+]

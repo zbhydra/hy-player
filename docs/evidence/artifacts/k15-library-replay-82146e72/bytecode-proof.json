@@ -1,0 +1,22 @@
+{
+  "old74bc": {
+    "packageSha256": "74bcce6e836d110bd90cb5f2908a38e761cc9e753b2caf9d805dca3af0874209",
+    "abcSha256": "3e7647f6b0c9ce3f074869d1dcedf6fe24f7196fbcbe528b593a8e2ee59309cd",
+    "disassemblySha256": "7877e09dabec732bca2e41b3eac1ea720ec1ce31a1bd9de975984056d027842f",
+    "disassemblyBytes": 15195761
+  },
+  "newUnsigned": {
+    "packageSha256": "9c44eeccbdc8485b087c985f7cefd4e0e6e18e7c784f0295013cf44404b16014",
+    "abcSha256": "14afe1ed249c00b82c06037ee59f712829e2ced2dbc1476601120f443c948489",
+    "disassemblySha256": "8ee87f4ae0428206aac6f5de5065d63f181fc3ded4f17f653a56fc5abc3cf35b",
+    "disassemblyBytes": 15195838
+  },
+  "sampleHasFourExplicitArguments": true,
+  "samplePredicateCapturesImportServiceInstance": true,
+  "queuedWriteGuardByteIdentical": true,
+  "unsignedPayloadChangesComparedWith74bc": [
+    "ets/modules.abc",
+    "ets/sourceMaps.map"
+  ],
+  "removedReconstructableBytecodeBytes": 39276015
+}

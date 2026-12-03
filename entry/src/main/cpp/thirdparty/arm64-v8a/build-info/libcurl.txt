@@ -1,0 +1,11 @@
+component=libcurl
+version=8.23.0
+source_sha256=8dadd7d2536a314f982ad05a651b713f426bf7d02cc2c76cffb9796f2218e6c5
+license=curl (MIT-style)
+abi=arm64-v8a
+built_at_utc=2026-11-10T03:15:37Z
+sdk_native=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native
+sdk_metadata=26.0.0.105
+clang=OHOS (dev) clang version 15.0.4 (llvm-project 00dcd9ccdb860908f60ff11b32239084b0908a08)
+host_cc=gcc (GCC) 16.2.0
+configure_or_cmake=CMake + OHOS toolchain; BUILD_SHARED_LIBS=ON; CURL_USE_OPENSSL=ON with static OpenSSL 3.5.9; HTTP/HTTPS only (FTP/FILE/LDAP/TELNET/TFTP/MQTT/WEBSOCKETS/RTSP/DICT/GOPHER/IMAP/POP3/SMTP disabled); netrc disabled; zlib/brotli/zstd/nghttp2/ssh disabled; shared linker flags='-fuse-ld=lld --rtlib=compiler-rt -Wl,--gc-sections -Wl,-z,relro,-z,now -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384 -Wl,--enable-new-dtags -Wl,--exclude-libs,ALL'

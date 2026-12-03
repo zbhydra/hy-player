@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-23T17:42:16.419+08:00",
+  "pid": "3173",
+  "verifiedOneBOpen": true,
+  "skipSeekDone": "11-23 17:40:29.124  3173  3173 I A00000/AvProbe: seekDone requested=47800ms actual=47829ms state=playing",
+  "BOpen": "11-23 17:40:34.300  3173  3173 I A00000/AvProbe: open source kind=fd",
+  "BFD": "11-23 17:40:34.300  3173  3173 I A00000/AvProbe: set fdSrc offset=0 length=11236",
+  "BPrepared": "11-23 17:40:34.506  3173  3173 I A00000/AvProbe: prepared duration=6000ms video=1280x720",
+  "BFirstFrame": "11-23 17:40:34.540  3173  3173 I A00000/AvProbe: startRenderFrame (first frame handed to display module)",
+  "elapsedDeviceSeconds": 5.176,
+  "mainSignedSha256": "b28ab6685e0efc31d9f8b939472a3a8a7b893cfb4fa6637a97ab40ee0d3587f7"
+}

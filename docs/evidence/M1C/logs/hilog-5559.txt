@@ -1,0 +1,4 @@
+11-12 03:44:19.733  3287  3287 I A00000/EntryAbility: [a92ab1c59312439, 3ff0405, c3d8e8] Ability onForeground
+11-12 03:44:19.733  3287  3287 I A00000/PlaybackSession: [a92ab1c59312439, 3ff0405, c3d8e8] app foreground
+11-12 03:44:19.915  3287  3287 I A00000/PlayerPage: [a92ab1c59312439, 2fb7c6f, 3abbe06] WINDOW size=782x346 landscape
+11-12 03:44:28.290  3287  3287 I A00000/PlayerPage: WINDOW size=773x707 landscape

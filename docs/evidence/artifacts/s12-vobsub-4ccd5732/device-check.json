@@ -1,0 +1,279 @@
+{
+  "date": "2026-11-23",
+  "device": {
+    "name": "M0_Phone_Land",
+    "api": 26,
+    "abi": "x86_64",
+    "playerPid": 3836
+  },
+  "evidence": {
+    "deviceManifestSha256": "980f48ff3b7f4bed1495e6add2151f6d296a73b3c49d0a16b76b29f8bf14a3fe",
+    "verifiedEntries": 37,
+    "review": "independent playback_audit, package and ordinary player"
+  },
+  "main": {
+    "sourceInputs": 2062,
+    "sourceManifestSha256": "1b19a09675855e42d733f22e30492122032fe248b495c2450fc2bf5f49d5e442",
+    "sourceIdenticalBeforeAfterDebugAndRelease": true,
+    "artifacts": {
+      "s12-vobsub-main-debug-unsigned.hap": "94a8c3609463405862fa7dad0bf08b41d99b7d1ec274cac0632b0d04630f450a",
+      "s12-vobsub-main-debug-signed.hap": "4ccd5732a76191bee0b31c7842d6a92f209151af27d1309d3f41501548aa52b8",
+      "s12-vobsub-main-release-unsigned.hap": "fe9ee2541b0f81aed4356b8a44035fc9ca0e9674c1fc521cfce87e73674ee80c"
+    },
+    "officialDebugSigning": {
+      "identicalPayloads": 36,
+      "versionsBySection": {
+        "libs/": 12,
+        "resources/": 18,
+        "ets/": 2
+      },
+      "signerAdded": [
+        ".pages.info"
+      ],
+      "signedSha256": "4ccd5732a76191bee0b31c7842d6a92f209151af27d1309d3f41501548aa52b8"
+    },
+    "retainingInstallReceiptSha256": "b6635f8f14bff182311e7a276f11d32189b0dfa443dfcb38ffb151570417fbae"
+  },
+  "helper": {
+    "signedHapSha256": "4ce139c0feaf60ce77f32390e2099f0aa728c86f14af6e6d0d60afd05c6a12b4",
+    "permissions": [],
+    "officialSdkVerification": true,
+    "readBack": [
+      {
+        "role": "control",
+        "name": "pgs-control.mp4",
+        "bytes": 11236,
+        "sha256": "55fbee10723b3079df8c41a1c203ad0d0e12dd037dadfea470a3d00967083c8b",
+        "providerReadbackMatches": true
+      },
+      {
+        "role": "index",
+        "name": "tiles.idx",
+        "bytes": 317,
+        "sha256": "220cbe4c8e8db1feeeb3e237fecc849e210801763db75b8871638bd10bda4e49",
+        "providerReadbackMatches": true
+      },
+      {
+        "role": "pair",
+        "name": "tiles.sub",
+        "bytes": 4096,
+        "sha256": "46cd1c118d2ff8afd796efc1e511f2cf14b6a4d6b62de1a21a3118c96aac29bb",
+        "providerReadbackMatches": true
+      },
+      {
+        "role": "microdvd",
+        "name": "microdvd-control.sub",
+        "bytes": 34,
+        "sha256": "5ba7265160aa84bc20ce7bb052062c0230a1bb6524384b972858583e9e83b2a5",
+        "providerReadbackMatches": true
+      }
+    ]
+  },
+  "playback": {
+    "fileDescriptor": true,
+    "durationMs": 6000,
+    "video": [
+      1280,
+      720
+    ],
+    "pixelSamplingState": "paused"
+  },
+  "microDvd": {
+    "text": "MICRODVD CONTROL",
+    "retainedAfterCancelingTheSecondPicker": true,
+    "frames": [
+      {
+        "capture": "text-before-cancel",
+        "originalImageSha256": "8dc57a74e6283f29ec202bcbd1541c57e7ab6e49529777e2f35cc0a80ac6a5a7",
+        "sourceCrop": [
+          245,
+          1710,
+          1075,
+          1810
+        ],
+        "panelCrop": [
+          0,
+          0,
+          830,
+          100
+        ],
+        "requestedMs": 1450,
+        "actualMs": 1500
+      },
+      {
+        "capture": "text-after-cancel",
+        "originalImageSha256": "acd1eb3ec87fcb5c493d1835044bda09fc994e2bf3927d30808214480878d219",
+        "sourceCrop": [
+          245,
+          1710,
+          1075,
+          1810
+        ],
+        "panelCrop": [
+          838,
+          0,
+          1668,
+          100
+        ],
+        "requestedMs": 1450,
+        "actualMs": 1500
+      }
+    ]
+  },
+  "vobSub": {
+    "independentSystemGrants": [
+      "same-stem IDX",
+      "same-stem SUB"
+    ],
+    "fixturesDecodedWindowsMs": [
+      [
+        1000,
+        2501
+      ],
+      [
+        3250,
+        4751
+      ]
+    ],
+    "comparisonRoi": [
+      30,
+      1150,
+      330,
+      1460
+    ],
+    "clearMatchesGapInRoi": true,
+    "frames": [
+      {
+        "capture": "vobsub-first",
+        "originalImageSha256": "c7e177908cb44478bb91a5ad7947df82dbc1a6478972fd94230ba086347e0832",
+        "sourceCrop": [
+          60,
+          1285,
+          240,
+          1360
+        ],
+        "panelCrop": [
+          0,
+          0,
+          180,
+          75
+        ],
+        "changedPixelsAgainstGap": 292,
+        "screenBounds": [
+          88,
+          1302,
+          132,
+          1314
+        ],
+        "requestedMs": 1450,
+        "actualMs": 1450
+      },
+      {
+        "capture": "vobsub-gap",
+        "originalImageSha256": "5c1c3e2f3b81f8428b5f75b5b6d95c03f5d2d248584f7ce343e60c91f03fc33d",
+        "sourceCrop": [
+          60,
+          1285,
+          240,
+          1360
+        ],
+        "panelCrop": [
+          188,
+          0,
+          368,
+          75
+        ],
+        "changedPixelsAgainstGap": 0,
+        "screenBounds": null,
+        "requestedMs": 2842,
+        "actualMs": 2842
+      },
+      {
+        "capture": "vobsub-second",
+        "originalImageSha256": "2184b000527e5d97e7f6bc3a35e4f4335e107259d10314b4d9fe09b1795d3807",
+        "sourceCrop": [
+          60,
+          1285,
+          240,
+          1360
+        ],
+        "panelCrop": [
+          376,
+          0,
+          556,
+          75
+        ],
+        "changedPixelsAgainstGap": 302,
+        "screenBounds": [
+          176,
+          1333,
+          220,
+          1345
+        ],
+        "requestedMs": 3617,
+        "actualMs": 3666
+      },
+      {
+        "capture": "vobsub-backward",
+        "originalImageSha256": "c7e177908cb44478bb91a5ad7947df82dbc1a6478972fd94230ba086347e0832",
+        "sourceCrop": [
+          60,
+          1285,
+          240,
+          1360
+        ],
+        "panelCrop": [
+          564,
+          0,
+          744,
+          75
+        ],
+        "changedPixelsAgainstGap": 292,
+        "screenBounds": [
+          88,
+          1302,
+          132,
+          1314
+        ],
+        "requestedMs": 1450,
+        "actualMs": 1500
+      },
+      {
+        "capture": "vobsub-closed",
+        "originalImageSha256": "ee46acc6a812af35d2440faa3e14fab1e6d4e47b9c7b4282ec06eb112ec37cfc",
+        "sourceCrop": [
+          60,
+          1285,
+          240,
+          1360
+        ],
+        "panelCrop": [
+          752,
+          0,
+          932,
+          75
+        ],
+        "changedPixelsAgainstGap": 0,
+        "screenBounds": null
+      }
+    ]
+  },
+  "hostOnly": {
+    "afterSuccessfulOpenCacheNamesRemoved": true,
+    "existingDemuxerCanStillRead": true,
+    "exitLogSha256": "76b48599143bede21203a9b9f1d4c68d50997e4b1fd633a390200d90ad5f8746"
+  },
+  "cleanup": {
+    "mainRetained": true,
+    "helperAbsent": true,
+    "allFourFilesAbsent": true,
+    "ownedFolderAbsent": true,
+    "ownedLayoutRemoved": true,
+    "mainLibraryCount": 4,
+    "localOnly": true,
+    "retainedMainSignedHapSha256": "4ccd5732a76191bee0b31c7842d6a92f209151af27d1309d3f41501548aa52b8",
+    "M0Stopped": true,
+    "hdcTargetsEmpty": true,
+    "hdcForwardingsEmpty": true
+  }
+}

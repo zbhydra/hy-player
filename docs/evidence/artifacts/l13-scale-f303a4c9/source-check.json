@@ -1,0 +1,73 @@
+{
+  "scope": "Node host harness with mocked picker, file descriptors and UTF-8 conversion; real application parsing and preview model.",
+  "review": "Independent review passed the host scope.",
+  "originalReceipt": {
+    "manifestSha256": "b5344c7583f1895de013e1204cc2e056f1604a183f497d912c18e159b4703961",
+    "entrySha256": {
+      "README.md": "8861825f4bab37a99de21ce270b302c75e6f036c2734889c9ae84abed5ffbfd6",
+      "check-scale.cjs": "e8cf626891de0401980d09cfb21c9b54b186a00f2afdfb5a819c46e104d1bebf",
+      "host.log": "7631efc314594b1b368e9aba661ecaf8ff2ab6a89441efe85bd1cd0c46c0c215"
+    }
+  },
+  "archivedScriptRelocation": {
+    "originalSha256": "e8cf626891de0401980d09cfb21c9b54b186a00f2afdfb5a819c46e104d1bebf",
+    "archiveSha256": "b7d855210b55220bc011d0d542e1307dd466152b1504750bc7eccb380fa15590",
+    "onlyChange": "Changed the relative path from the archived script to the repository root."
+  },
+  "normalPackageSource": {
+    "signedMainSha256": "f303a4c9309a998ecc4e5e6806e8dcbf5044e36160c8b3b81ebd70e7f8b38ea5",
+    "sourceManifestSha256": "b220bb80724883ee9084747702d953318b533b6b12dfb8d81d93dce4fceb49e4",
+    "matchedLiveSourceSha256": {
+      "entry/src/main/ets/core/player/PlaylistUrl.ets": "e48e233543613cbda696aae8e2b9f409c92e29f5d042d27e1b6089f8f6967ca0",
+      "entry/src/main/ets/data/LibraryRepository.ets": "5cd038badfdb641f0f30e890f8af9d23d8a40c94d2ca9cf4f9161ab35f538128",
+      "entry/src/main/ets/data/SettingsRepository.ets": "8411cd77c010455eb5b3ec582fcd3f29fdefc282fd2baa67dfd30373601125c8",
+      "entry/src/main/ets/features/library/components/PosterDataSource.ets": "2916a4b74a9e9db72d986dc9d5dd41f8a27680d731a6f4d530915978e338f09f",
+      "entry/src/main/ets/features/library/Formatters.ets": "cfb957aadcd5329c1f6af390d00878477767373cc385674678b12a7296fb868d",
+      "entry/src/main/ets/features/library/PlaylistFileService.ets": "8db44566a03b7fd14ffacd9c4306bdd7098a6d4e2094b2223a1de02430ab901b",
+      "entry/src/main/ets/features/library/PlaylistImportPreview.ets": "8a36b3af50ce465dde2db746668e412c97453f6f767314a750784f2d6561bae6",
+      "entry/src/main/ets/features/library/PlaylistMediaFiles.ets": "ade47f5c22b68ab266193b2daecc06037c4dac98eb1b968949300e618ef712aa",
+      "entry/src/main/ets/features/library/PlaylistMediaFolder.ets": "828f424d655164c44b66775dcf32f8e205fa58b84d0a101c1dd9dcb5286f2350",
+      "entry/src/main/ets/pages/LibraryPage.ets": "0da76339ec5683373a5ccb31fa00a26978ce7d4f30af3e7694094c5b440787a4",
+      "entry/src/main/resources/base/element/string.json": "1e60784b68f1d78db9dc6d4890e246d9168ff76771bbbb866367b968d6c7c91a",
+      "entry/src/main/resources/en_US/element/string.json": "a5536ce2a03fce1a36a603e6a9f4d7fe5f68fca8e7f796b16beaa913fb528098",
+      "entry/src/main/resources/zh_Hant/element/string.json": "bbccaa695034c18dc5bf514fa6d1ae867b7b982dbc259c5c1568307c2e08fe0f"
+    }
+  },
+  "originalNode": "v24.1.0",
+  "measuredMatchingCases": [
+    {
+      "format": "m3u",
+      "bom": false,
+      "items": 10000,
+      "parseMatchMedianMs": 198.98,
+      "previewMedianMs": 12.02
+    },
+    {
+      "format": "m3u",
+      "bom": true,
+      "items": 10000,
+      "parseMatchMedianMs": 195.22,
+      "previewMedianMs": 13.08
+    },
+    {
+      "format": "pls",
+      "bom": false,
+      "items": 10000,
+      "parseMatchMedianMs": 198.66,
+      "previewMedianMs": 13.27
+    },
+    {
+      "format": "pls",
+      "bom": true,
+      "items": 10000,
+      "parseMatchMedianMs": 195.6,
+      "previewMedianMs": 12.68
+    }
+  ],
+  "mockedPickerAndDescriptorCounts": {
+    "picks": 40,
+    "opens": 40,
+    "reads": 40,
+    "closes": 40
+  }
+}

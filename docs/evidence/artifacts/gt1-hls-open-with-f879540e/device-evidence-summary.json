@@ -1,0 +1,226 @@
+{
+  "signedHapSha256": "f879540e0fc81a1bf912f4d40d26c4d9d0e1d774ecbeef9b85f95a7dc1ef6cd9",
+  "pid": 4415,
+  "device": {
+    "api": 26,
+    "abi": "x86_64"
+  },
+  "boot": {
+    "result": "official-target-and-guest-boot-ready",
+    "ownedHostPid": 36460,
+    "guestBootWindowSeconds": 900,
+    "postBootRegistrationWindowSeconds": 220,
+    "finalSecondsAfterStart": 210.4,
+    "lastState": {
+      "hDcTargets": "127.0.0.1:5555",
+      "bootCompleted": "true",
+      "launcherGuestBootComplete": true
+    },
+    "launcherBootComplete": {
+      "source": "Emulator.log",
+      "time": "2026-11-24T17:59:50.915+08:00",
+      "secondsAfterStart": 204.235,
+      "event": "guest-boot-complete"
+    }
+  },
+  "directedWant": "hyplayeropenprobe://open/play?url=https%3A%2F%2Fhls-fixture.invalid%2Fa%2Fmaster.m3u8&title=Local%20sample",
+  "privacyAuthorization": {
+    "actualTap": {
+      "label": "同意并启用网络",
+      "point": [
+        1055,
+        485
+      ],
+      "ack": "No Error",
+      "hostAt": "2026-11-24T18:04:48.078+08:00",
+      "hostDurationMs": 558
+    },
+    "before": {
+      "sha256": "59b2785e13c3f30c943c690ecc005f3bd3ee3bc742b82fa87974a6b71518c228",
+      "bounds": [
+        38,
+        155,
+        1282,
+        561
+      ],
+      "path": "consent/privacy-page/surface.png"
+    }
+  },
+  "cases": {
+    "cancel": {
+      "case": "cancel",
+      "receiptWindow": {
+        "hostRequestedAt": "2026-11-24T18:04:50.448+08:00",
+        "pid": 4415,
+        "action": "ohos.want.action.viewData",
+        "uri": "hyplayeropenprobe://open/play?url=https%3A%2F%2Fhls-fixture.invalid%2Fa%2Fmaster.m3u8&title=Local%20sample",
+        "directedBundle": "com.dynoai.hyplayer.hlsopenwithprobe",
+        "ability": "EntryAbility"
+      },
+      "dialog": "11-24 18:04:51.160  4415  4415 I A00000/HlsOpenProbe: [a92ab16142d9634, a80847, 32e3a65] event=dialog offer=1",
+      "decision": "11-24 18:04:56.305  4415  4415 I A00000/HlsOpenProbe: event=decision choice=cancel",
+      "actualTap": {
+        "label": "取消",
+        "point": [
+          414,
+          1171
+        ],
+        "ack": "No Error",
+        "hostAt": "2026-11-24T18:04:55.558+08:00",
+        "hostDurationMs": 650
+      },
+      "dialogImage": {
+        "sha256": "ebfca36cc49b80c7fd48cf9b6dfde91b09370744d08a3f7162d7f6fb7d75f356",
+        "bounds": [
+          168,
+          821,
+          1152,
+          1411
+        ],
+        "path": "cancel/dialog/surface.png"
+      },
+      "rawRecords": 4,
+      "rawSha256": "2527f32380954a76a1cfae083fddbd0acd3d37bf4dacb0504e4327b63223fa75",
+      "indexReturnImage": {
+        "sha256": "1b0608e42499041166661f0371f4ec3832a7a6790b75f7d9c204a9b91ca5a686",
+        "bounds": [
+          36,
+          141,
+          882,
+          2127
+        ],
+        "path": "cancel/returned-index/surface.png"
+      }
+    },
+    "hls": {
+      "case": "hls",
+      "receiptWindow": {
+        "hostRequestedAt": "2026-11-24T18:05:00.836+08:00",
+        "pid": 4415,
+        "action": "ohos.want.action.viewData",
+        "uri": "hyplayeropenprobe://open/play?url=https%3A%2F%2Fhls-fixture.invalid%2Fa%2Fmaster.m3u8&title=Local%20sample",
+        "directedBundle": "com.dynoai.hyplayer.hlsopenwithprobe",
+        "ability": "EntryAbility"
+      },
+      "dialog": "11-24 18:05:01.830  4415  4415 I A00000/HlsOpenProbe: [a92ab1614d61b40, 77350a, 208ed7d] event=dialog offer=1",
+      "decision": "11-24 18:05:05.385  4415  4415 I A00000/HlsOpenProbe: event=decision choice=open_hls_vod",
+      "actualTap": {
+        "label": "播放 HLS 点播",
+        "point": [
+          660,
+          1339
+        ],
+        "ack": "No Error",
+        "hostAt": "2026-11-24T18:05:04.862+08:00",
+        "hostDurationMs": 426
+      },
+      "dialogImage": {
+        "sha256": "ebfca36cc49b80c7fd48cf9b6dfde91b09370744d08a3f7162d7f6fb7d75f356",
+        "bounds": [
+          168,
+          821,
+          1152,
+          1411
+        ],
+        "path": "hls/dialog/surface.png"
+      },
+      "rawRecords": 109,
+      "rawSha256": "d18ed7b494b20e25b1e5762904af8ba1b54ca7dc1a4c4cc436b61ae95ee48f28",
+      "checkedHandoffs": 1,
+      "packagedResources": [
+        "master.m3u8",
+        "rendition.m3u8",
+        "segment-00.ts",
+        "segment-01.ts",
+        "segment-02.ts",
+        "segment-03.ts",
+        "segment-04.ts",
+        "segment-05.ts",
+        "segment-06.ts",
+        "segment-07.ts"
+      ],
+      "firstFrame": "11-24 18:05:19.065  4415  4415 I A00000/AvProbe: startRenderFrame (first frame handed to display module)",
+      "completed": "11-24 18:05:27.393  4415  4415 I A00000/AvProbe: stateChange completed reason=USER",
+      "release": "11-24 18:05:30.731  4415  4415 I A00000/AvProbe: release() resolved attempt=0",
+      "playingImage": {
+        "sha256": "bedea699b4a8f6decfb83fdf9446c65e739fe8375fcfac01e7d07be5fac7267f",
+        "bounds": [
+          0,
+          0,
+          1320,
+          2232
+        ],
+        "path": "hls/player/surface.png",
+        "fixtureVisualTimecodeMs": 2958,
+        "fixtureVisualFrameNumber": 71
+      }
+    },
+    "legacy": {
+      "case": "legacy",
+      "receiptWindow": {
+        "hostRequestedAt": "2026-11-24T18:05:34.485+08:00",
+        "pid": 4415,
+        "action": "ohos.want.action.viewData",
+        "uri": "hyplayeropenprobe://open/play?url=https%3A%2F%2Fhls-fixture.invalid%2Fa%2Fmaster.m3u8&title=Local%20sample",
+        "directedBundle": "com.dynoai.hyplayer.hlsopenwithprobe",
+        "ability": "EntryAbility"
+      },
+      "dialog": "11-24 18:05:35.489  4415  4415 I A00000/HlsOpenProbe: [a92ab1616f2620b, 9e9331, 203ec61] event=dialog offer=1",
+      "decision": "11-24 18:05:38.730  4415  4415 I A00000/HlsOpenProbe: event=decision choice=open",
+      "actualTap": {
+        "label": "打开",
+        "point": [
+          906,
+          1171
+        ],
+        "ack": "No Error",
+        "hostAt": "2026-11-24T18:05:38.180+08:00",
+        "hostDurationMs": 443
+      },
+      "dialogImage": {
+        "sha256": "ebfca36cc49b80c7fd48cf9b6dfde91b09370744d08a3f7162d7f6fb7d75f356",
+        "bounds": [
+          168,
+          821,
+          1152,
+          1411
+        ],
+        "path": "legacy/dialog/surface.png"
+      },
+      "rawRecords": 22,
+      "rawSha256": "6826408a50b13b7905f54d3895163d0b733c2f45cb51bdc0e84645cb864ff12d",
+      "localLegacyFirstHop": "11-24 18:05:38.846  4415  4415 I A00000/HlsOpenProbe: event=legacyOriginHeadOffline id=11",
+      "deviceError": "11-24 18:05:38.848  4415  4415 I A00000/AvProbe: PLAYER error code=5411003 category=RETRY stage=open",
+      "errorImage": {
+        "sha256": "34eb3b3a8bc650ab71e26ed72fc6f7074d857da3f5edb0cf863940c73b8c0c16",
+        "bounds": [
+          306,
+          908,
+          808,
+          1258
+        ],
+        "path": "legacy/error/surface.png"
+      },
+      "packagedReads": 0,
+      "checkedHandoffs": 0,
+      "mediaSourceAssignments": 0,
+      "firstFrames": 0
+    }
+  },
+  "initialLaunchReportedLockedScreen": true,
+  "officialRelaunchSucceeded": true,
+  "cleanup": {
+    "probeAbsent": true,
+    "layoutAbsent": true,
+    "temporarySurfaceAbsent": true,
+    "retainedMainSignedAssociation": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b",
+    "mainMetadataReadOnlyBeforeAfter": {
+      "bundleName": "com.hy.player",
+      "versionName": "1.0.0",
+      "versionCode": 1000000,
+      "debug": true
+    },
+    "mainMetadataReadOnlyMatches": true
+  },
+  "phaseHandoff": "M0 remained registered for the coordinator's next isolated trial decision."
+}

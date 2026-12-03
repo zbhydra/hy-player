@@ -1,0 +1,48 @@
+{
+  "bundle": "com.dynoai.hyplayer.hlsruntimesdkprobe",
+  "compileSdk": "26.0.0.105",
+  "minApi": 20,
+  "targetApi": 26,
+  "runtimeMinApi": 23,
+  "declaredPermissions": [],
+  "packagedNativeLibraries": [],
+  "appSourcesIdenticalToV1": true,
+  "manifestIdenticalToV1": true,
+  "bytecodeIdenticalToV1": true,
+  "bytecodeSha256": "b041357041f6f3d6acdce2f2848a78419dd3f3971cf97d15b095d163e1740198",
+  "resourceChange": [
+    "resources/rawfile/hls/master.m3u8"
+  ],
+  "rawFileSha256": {
+    "master.m3u8": "92fb7b5bf6fcf1fb52a33f3b411dbe35733daef9c39259d8de5e7ca48894911d",
+    "rendition.m3u8": "5968061e50653efde01acca97b63c5be283e2c3fd1dc9ce2d03180a56d4f4c7c",
+    "segment-00.ts": "a425427f5fadd33347676e023d1d877c7a3121f67717a704a395b3582c358f37",
+    "segment-01.ts": "00fc94a2a318b729c15e70adcb3939766fe2de03df90be848249e3b198ffa5b5",
+    "segment-02.ts": "c0a056843f5edfbf7ae3fa335d92d4aef446ec464b77b028a669ada32343c356",
+    "segment-03.ts": "30e60c610c38d21f17da8d0a64e9ac045c01352841e7d73f6dcdb838654735f5",
+    "segment-04.ts": "93030a919a877a562e757009256b65a8ecca24427a0f2305095046b00da898f7",
+    "segment-05.ts": "44f04931429b4d3eeaa8ebf291c8c5c5da3f89c2f9beb1f2e40bf72475b2b919",
+    "segment-06.ts": "ef04ff535ae040c2a8c5f20f63ba349023d36a6b3cb8d19fce0b79113e9091ff",
+    "segment-07.ts": "27926e80df1aec5b84449709a3f0fccc635c929d8b2c2547b6066adef8f8a83c"
+  },
+  "sha256": "48cff27eef69e43e4cbd44a47e2dfd8ea2c0ac4d818b069140e1cb5d0208d110",
+  "bytes": 1440193,
+  "sourceManifestSha256": "fe071b89712673a83888017e278ed37d56a43072779783e610c7fbe728c07cdb",
+  "preflightLogSha256": "38e23d3078d90b6b68270d2eb5f26d98db3ac1fb54ad4563ff0942e3bba6a199",
+  "originalMasterBytes": 94,
+  "correctedMasterBytes": 125,
+  "profile": {
+    "onePreviouslyAuthorizedM0": true,
+    "extraAclOrGrants": false,
+    "embeddedSha256": "3cd07802f33f6ba3c2850ae3918eb3d690315f9f898fc1c014c86c5004e4ca4b"
+  },
+  "unsignedSha256": "deafdb10c8285f5e3fa4cb814c7bb5cccbf5057c7092eb36d5e00229f2040733",
+  "officialSdkVerify": true,
+  "codecProofSha256": "6004d95c74d1d6251ef38566d44b39d5cc258ed95f4b4927c86159f86e5bbec7",
+  "offlineBuildEnvironment": {
+    "npm_config_offline": true,
+    "npm_config_audit": false,
+    "npm_config_fund": false,
+    "hvigorOffline": true
+  }
+}

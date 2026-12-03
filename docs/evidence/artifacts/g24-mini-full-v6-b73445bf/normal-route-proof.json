@@ -1,0 +1,194 @@
+{
+  "opening": {
+    "surfaceCreated": [
+      "11-25 16:05:11.886  3963  3963 I A00000/PlayerPage: SURFACE created len=13 lease=lease-1 epoch=1"
+    ],
+    "surfaceAccepted": [
+      "11-25 16:05:11.887  3963  3963 I A00000/PlayerController: surface attach accepted=true epoch=1 lease=lease-1",
+      "11-25 16:05:11.890  3963  3963 I A00000/PlayerController: surface attach accepted=true epoch=1 lease=lease-1",
+      "11-25 16:05:11.917  3963  3963 I A00000/PlayerController: surface attach accepted=true epoch=1 lease=lease-1",
+      "11-25 16:05:12.081  3963  3963 I A00000/PlayerController: surface attach accepted=true epoch=1 lease=lease-1",
+      "11-25 16:05:17.490  3963  3963 I A00000/PlayerController: surface attach accepted=true epoch=1 lease=lease-1",
+      "11-25 16:05:28.780  3963  3963 I A00000/PlayerController: surface attach accepted=true epoch=1 lease=lease-1",
+      "11-25 16:05:28.879  3963  3963 I A00000/PlayerController: surface attach accepted=true epoch=1 lease=lease-1",
+      "11-25 16:05:29.088  3963  3963 I A00000/PlayerController: surface attach accepted=true epoch=1 lease=lease-1",
+      "11-25 16:05:35.827  3963  3963 I A00000/PlayerController: surface attach accepted=true epoch=1 lease=lease-1",
+      "11-25 16:05:41.738  3963  3963 I A00000/PlayerController: surface attach accepted=true epoch=1 lease=lease-1",
+      "11-25 16:05:41.811  3963  3963 I A00000/PlayerController: surface attach accepted=true epoch=1 lease=lease-1",
+      "11-25 16:05:41.828  3963  3963 I A00000/PlayerController: surface attach accepted=true epoch=1 lease=lease-1",
+      "11-25 16:05:46.500  3963  3963 I A00000/PlayerController: surface attach accepted=true epoch=1 lease=lease-1"
+    ],
+    "surfaceBoundAtNativeCreate": [
+      "11-25 16:05:12.213  3963  3963 I A00000/AvProbe: createAVPlayer ok state=idle surfaces=true"
+    ],
+    "fdOpen": [
+      "11-25 16:05:12.216  3963  3963 I A00000/AvProbe: open source kind=fd"
+    ],
+    "prepare": [
+      "11-25 16:05:12.245  3963  3963 I A00000/AvProbe: prepare() call"
+    ],
+    "prepared320x180": [
+      "11-25 16:05:12.594  3963  3963 I A00000/AvProbe: prepared duration=75000ms video=320x180"
+    ],
+    "firstFrame": [
+      "11-25 16:05:12.707  3963  3963 I A00000/AvProbe: startRenderFrame (first frame handed to display module)"
+    ],
+    "firstFramePresented": [
+      "11-25 16:05:12.708  3963  3963 I A00000/PlayerPage: EVENT first-frame"
+    ],
+    "engineAOpen": [
+      "11-25 16:05:12.177  3963  3963 I A00000/HYMETRIC: HYMETRIC event=open_request gen=1 engine=A src=fd"
+    ]
+  },
+  "surfaceAcceptedBeforePrepareAndFirstFrame": true,
+  "oneOpenPrepareAndFirstFrame": true,
+  "sameWindowAndXComponentAcrossLayouts": true,
+  "layouts": {
+    "initial-full": {
+      "id": "",
+      "type": "XComponent",
+      "text": "",
+      "description": "",
+      "bounds": "[0,0][1320,2232]",
+      "visible": "true",
+      "enabled": "true",
+      "hostWindowId": "29",
+      "accessibilityId": "1221",
+      "className": null,
+      "selected": "false"
+    },
+    "first-mini": {
+      "id": "",
+      "type": "XComponent",
+      "text": "",
+      "description": "",
+      "bounds": "[324,1608][670,1872]",
+      "visible": "true",
+      "enabled": "true",
+      "hostWindowId": "29",
+      "accessibilityId": "1221",
+      "className": null,
+      "selected": "false"
+    },
+    "paused-full": {
+      "id": "",
+      "type": "XComponent",
+      "text": "",
+      "description": "",
+      "bounds": "[0,0][1320,2232]",
+      "visible": "true",
+      "enabled": "true",
+      "hostWindowId": "29",
+      "accessibilityId": "1221",
+      "className": null,
+      "selected": "false"
+    },
+    "after-pause-mini": {
+      "id": "",
+      "type": "XComponent",
+      "text": "",
+      "description": "",
+      "bounds": "[324,1608][670,1872]",
+      "visible": "true",
+      "enabled": "true",
+      "hostWindowId": "29",
+      "accessibilityId": "1221",
+      "className": null,
+      "selected": "false"
+    },
+    "playing-full": {
+      "id": "",
+      "type": "XComponent",
+      "text": "",
+      "description": "",
+      "bounds": "[0,0][1320,2232]",
+      "visible": "true",
+      "enabled": "true",
+      "hostWindowId": "29",
+      "accessibilityId": "1221",
+      "className": null,
+      "selected": "false"
+    },
+    "last-mini": {
+      "id": "",
+      "type": "XComponent",
+      "text": "",
+      "description": "",
+      "bounds": "[324,1608][670,1872]",
+      "visible": "true",
+      "enabled": "true",
+      "hostWindowId": "29",
+      "accessibilityId": "1221",
+      "className": null,
+      "selected": "false"
+    }
+  },
+  "windowStageEvents": {
+    "created": [
+      "11-25 16:04:30.253  3963  3963 I A00000/EntryAbility: Ability onWindowStageCreate"
+    ],
+    "destroyedBeforeRelease": []
+  },
+  "leaseAcquisitions": [
+    "11-25 16:05:11.886  3963  3963 I A00000/PlayerPage: LEASE acquired acquire len=13 epoch=1"
+  ],
+  "resizeEvents": [
+    "11-25 16:05:11.888  3963  3963 I A00000/PlayerPage: SURFACE changed len=13 rect=1080x2400",
+    "11-25 16:05:11.916  3963  3963 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2031",
+    "11-25 16:05:12.076  3963  3963 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2232",
+    "11-25 16:05:17.488  3963  3963 I A00000/PlayerPage: SURFACE changed len=13 rect=346x264",
+    "11-25 16:05:28.772  3963  3963 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2232",
+    "11-25 16:05:28.873  3963  3963 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2031",
+    "11-25 16:05:29.082  3963  3963 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2232",
+    "11-25 16:05:35.821  3963  3963 I A00000/PlayerPage: SURFACE changed len=13 rect=346x264",
+    "11-25 16:05:41.736  3963  3963 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2232",
+    "11-25 16:05:41.810  3963  3963 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2031",
+    "11-25 16:05:41.827  3963  3963 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2232",
+    "11-25 16:05:46.499  3963  3963 I A00000/PlayerPage: SURFACE changed len=13 rect=346x264"
+  ],
+  "destructionBeforeRelease": [],
+  "paused": {
+    "uiPositionMs": [
+      "10835.000000",
+      "10835.000000",
+      "10835.000000"
+    ],
+    "sameNonzeroPosition": true,
+    "nativePaused": "11-25 16:05:23.349  3963  3963 I A00000/AvProbe: stateChange paused reason=USER",
+    "sdkTransitionsAcrossExpand": [],
+    "pauseRetainedAcrossExpand": true
+  },
+  "resume": {
+    "pid": 3963,
+    "nativePlaying": "11-25 16:05:38.716  3963  3963 I A00000/AvProbe: stateChange playing reason=USER",
+    "nativeTimeBefore": [
+      10045,
+      "11-25 16:05:22.631  3963  3963 I A00000/AvProbe: timeUpdate position=10045ms duration=75000ms"
+    ],
+    "advanced": [
+      11048,
+      "11-25 16:05:38.826  3963  3963 I A00000/AvProbe: timeUpdate position=11048ms duration=75000ms"
+    ]
+  },
+  "release": {
+    "pid": 3963,
+    "sdk": "11-25 16:05:52.461  3963  3963 I A00000/AvProbe: release() resolved attempt=0",
+    "controller": "11-25 16:05:52.463  3963  3963 I A00000/PlayerPage: window playback controller release resolved",
+    "fileClose": "11-25 16:05:52.469  3963  3963 I A00000/PlayerPage: window playback fd close confirmed=true",
+    "sdkBeforeControllerAndFileInDeviceLog": true,
+    "miniGone": true,
+    "underlyingFilesControl": {
+      "id": "",
+      "type": "Text",
+      "text": "导入文件",
+      "description": "",
+      "bounds": "[90,395][1190,451]",
+      "visible": "true",
+      "enabled": "true",
+      "hostWindowId": "29",
+      "accessibilityId": "464",
+      "className": null,
+      "selected": "false"
+    }
+  }
+}

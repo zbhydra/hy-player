@@ -1,0 +1,27 @@
+{
+  "pid": 4415,
+  "hostObservedAt": "2026-11-24T18:04:50.164+08:00",
+  "nodes": [
+    {
+      "text": "媒体库",
+      "type": "Text",
+      "bounds": "[48,153][283,244]",
+      "enabled": "true",
+      "id": ""
+    },
+    {
+      "text": "媒体库还是空的",
+      "type": "Text",
+      "bounds": "[450,1213][870,1283]",
+      "enabled": "true",
+      "id": ""
+    },
+    {
+      "text": "媒体库",
+      "type": "Text",
+      "bounds": "[111,2073][220,2115]",
+      "enabled": "true",
+      "id": ""
+    }
+  ]
+}

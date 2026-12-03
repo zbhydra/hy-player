@@ -1,0 +1,47 @@
+{
+  "result": "blocked-before-install",
+  "signedHapSha256": "c70627f321a00b1d5570ed518ee32657361f80649cbb4ca4bc70f0ddbbb1798c",
+  "packageVerified": true,
+  "audioCases": {
+    "play-to-end": "not-run",
+    "stop-during-presentation": "not-run"
+  },
+  "ownedHostPid": 32612,
+  "bridge": {
+    "source": "qemu.log",
+    "time": "2026-11-24T16:41:43.731+08:00",
+    "secondsAfterStart": 301.111,
+    "event": "bridge-listen-5555"
+  },
+  "guestTimeline": {
+    "lastNamedKernelLogWriteObservedBeforeFinalRecheck": {
+      "wallTime": "2026-11-24T16:48:41.296+08:00",
+      "secondsAfterStart": 718.676
+    },
+    "launcherStillWaitingForGuestAtOfficialStop": {
+      "wallTime": "2026-11-24T16:51:38.117+08:00",
+      "secondsAfterStart": 895.497
+    },
+    "lastNamedKernelTimestampThroughOfficialStop": {
+      "wallTime": "2026-11-24T16:51:38.166+08:00",
+      "secondsAfterStart": 895.546
+    }
+  },
+  "firstObservationEndSeconds": 682.5,
+  "lastActiveSdkObservation": {
+    "hDcTargets": "[Empty]",
+    "bootCompleted": null,
+    "secondsAfterStart": 857.5,
+    "launcherGuestBootComplete": false
+  },
+  "readonlySourceLogs": [
+    "E:/Emulator/M0_Phone_Land/Log/Emulator.log",
+    "E:/Emulator/M0_Phone_Land/Log/qemu.log",
+    "E:/Emulator/M0_Phone_Land/Log/kernel.log"
+  ],
+  "bootDiagnosis": "A bridge listener was logged, and the launcher still awaited guest boot completion at official stop. There is no confirmed cause for delayed guest readiness.",
+  "previousMainSignedAssociation": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b",
+  "guestPackageInventoryAccessed": false,
+  "stopReceiptSha256": "9b16a05a132604283de69bd0283eea2243753d1e5941523d6ef1da95f6211674",
+  "officialStopVerified": true
+}

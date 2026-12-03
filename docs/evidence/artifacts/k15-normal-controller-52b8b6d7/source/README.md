@@ -1,0 +1,9 @@
+# Engine B local AAC through the library
+
+The library selection bar offers Engine B · AAC for one public local audio item when the optional native exports are present in a Debug build. Regular taps use Engine A. The existing import flow recognizes .mka as audio. The native choice is consumed for this open and is scoped to the original, non-private item, window and foreground session.
+
+The app borrows the exact whole-file descriptor already used by ordinary playback. It reads at most 64 KiB of Matroska headers from that descriptor, requires the explicit millisecond timescale and an unmodified single AAC audio track clock, and allows the constant CodecDelay offset. The device-proven native selection then validates AAC-LC 44.1 kHz stereo and converts to the 48 kHz sink. Other input or pre-output rejection uses the same descriptor with Engine A after retirement. [Matroska RFC 9559](https://www.rfc-editor.org/rfc/rfc9559.html)
+
+Native playback supplies the actual state and position. The controller waits for Engine A retirement and confirmed session suspension before starting B. Native close must acknowledge before any subsequent backend opens. Stop retains the descriptor for an explicit Engine A reopen. The native route is foreground-only at unity gain, with unsupported seek, speed and track changes gated. Playback progress can be observed throughout the supported route.
+
+Run `python prepare.py verify` and `node --disable-warning=ExperimentalWarning --test host.mjs` from this directory. The source replay verifies the 2,077-file Main baseline, exactly reuses the prior signed native implementations, and removes its worktree on exit. The optional CMake bridge is off in the base configuration. The ordinary Debug clone acceptance uses the external synthetic .mka imported through the usual document picker.

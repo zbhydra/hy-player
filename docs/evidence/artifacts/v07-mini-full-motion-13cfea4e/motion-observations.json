@@ -1,0 +1,497 @@
+{
+  "device": "M0_Phone_Land",
+  "pid": 3575,
+  "hostWindowId": 28,
+  "xComponentAccessibilityId": 1222,
+  "surfaceLease": {
+    "id": "lease-1",
+    "epoch": 1
+  },
+  "opening": {
+    "engineAOpen": "11-26 01:53:07.811  3575  3575 I A00000/HYMETRIC: HYMETRIC event=open_request gen=1 engine=A src=fd",
+    "fdOpen": "11-26 01:53:07.829  3575  3575 I A00000/AvProbe: open source kind=fd",
+    "prepare": "11-26 01:53:07.846  3575  3575 I A00000/AvProbe: prepare() call",
+    "prepared320x180": "11-26 01:53:08.023  3575  3575 I A00000/AvProbe: prepared duration=75000ms video=320x180",
+    "firstFrame": "11-26 01:53:08.075  3575  3575 I A00000/AvProbe: startRenderFrame (first frame handed to display module)"
+  },
+  "layoutEndpointsPx": {
+    "initial-full": [
+      1320,
+      2232
+    ],
+    "first-mini": [
+      346,
+      264
+    ],
+    "paused-full": [
+      1320,
+      2232
+    ],
+    "after-pause-mini": [
+      346,
+      264
+    ],
+    "playing-full": [
+      1320,
+      2232
+    ],
+    "last-mini": [
+      346,
+      264
+    ]
+  },
+  "transitionObservations": [
+    {
+      "phase": "first-mini",
+      "fallbackGuestTime": "01:53:13.587",
+      "fallbackElapsedMs": 351,
+      "interiorSurfaceSampleCount": 8,
+      "interiorSurfaceSamples": [
+        {
+          "guestTime": "01:53:13.292",
+          "sizePx": [
+            1180,
+            1998
+          ]
+        },
+        {
+          "guestTime": "01:53:13.324",
+          "sizePx": [
+            934,
+            1557
+          ]
+        },
+        {
+          "guestTime": "01:53:13.371",
+          "sizePx": [
+            717,
+            1129
+          ]
+        },
+        {
+          "guestTime": "01:53:13.403",
+          "sizePx": [
+            562,
+            793
+          ]
+        },
+        {
+          "guestTime": "01:53:13.434",
+          "sizePx": [
+            463,
+            560
+          ]
+        },
+        {
+          "guestTime": "01:53:13.469",
+          "sizePx": [
+            403,
+            413
+          ]
+        },
+        {
+          "guestTime": "01:53:13.499",
+          "sizePx": [
+            370,
+            328
+          ]
+        },
+        {
+          "guestTime": "01:53:13.532",
+          "sizePx": [
+            353,
+            283
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "paused-expand",
+      "fallbackGuestTime": "01:53:21.705",
+      "fallbackElapsedMs": 353,
+      "interiorSurfaceSampleCount": 8,
+      "interiorSurfaceSamples": [
+        {
+          "guestTime": "01:53:21.442",
+          "sizePx": [
+            526,
+            665
+          ]
+        },
+        {
+          "guestTime": "01:53:21.473",
+          "sizePx": [
+            733,
+            1070
+          ]
+        },
+        {
+          "guestTime": "01:53:21.507",
+          "sizePx": [
+            929,
+            1417
+          ]
+        },
+        {
+          "guestTime": "01:53:21.539",
+          "sizePx": [
+            1084,
+            1671
+          ]
+        },
+        {
+          "guestTime": "01:53:21.570",
+          "sizePx": [
+            1192,
+            1839
+          ]
+        },
+        {
+          "guestTime": "01:53:21.605",
+          "sizePx": [
+            1259,
+            1941
+          ]
+        },
+        {
+          "guestTime": "01:53:21.639",
+          "sizePx": [
+            1297,
+            1997
+          ]
+        },
+        {
+          "guestTime": "01:53:21.666",
+          "sizePx": [
+            1316,
+            2025
+          ]
+        }
+      ],
+      "fullWidthSamples": [
+        {
+          "guestTime": "01:53:21.698",
+          "sizePx": [
+            1320,
+            2031
+          ]
+        },
+        {
+          "guestTime": "01:53:21.759",
+          "sizePx": [
+            1320,
+            2232
+          ]
+        },
+        {
+          "guestTime": "01:53:21.806",
+          "sizePx": [
+            1320,
+            2031
+          ]
+        },
+        {
+          "guestTime": "01:53:21.902",
+          "sizePx": [
+            1320,
+            2232
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "after-pause-mini",
+      "fallbackGuestTime": "01:53:28.320",
+      "fallbackElapsedMs": 352,
+      "interiorSurfaceSampleCount": 9,
+      "interiorSurfaceSamples": [
+        {
+          "guestTime": "01:53:28.028",
+          "sizePx": [
+            1278,
+            2163
+          ]
+        },
+        {
+          "guestTime": "01:53:28.061",
+          "sizePx": [
+            1059,
+            1786
+          ]
+        },
+        {
+          "guestTime": "01:53:28.091",
+          "sizePx": [
+            819,
+            1335
+          ]
+        },
+        {
+          "guestTime": "01:53:28.127",
+          "sizePx": [
+            633,
+            950
+          ]
+        },
+        {
+          "guestTime": "01:53:28.155",
+          "sizePx": [
+            507,
+            666
+          ]
+        },
+        {
+          "guestTime": "01:53:28.186",
+          "sizePx": [
+            429,
+            478
+          ]
+        },
+        {
+          "guestTime": "01:53:28.220",
+          "sizePx": [
+            384,
+            364
+          ]
+        },
+        {
+          "guestTime": "01:53:28.255",
+          "sizePx": [
+            360,
+            302
+          ]
+        },
+        {
+          "guestTime": "01:53:28.288",
+          "sizePx": [
+            348,
+            271
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "playing-expand",
+      "fallbackGuestTime": "01:53:33.484",
+      "fallbackElapsedMs": 351,
+      "interiorSurfaceSampleCount": 8,
+      "interiorSurfaceSamples": [
+        {
+          "guestTime": "01:53:33.216",
+          "sizePx": [
+            437,
+            474
+          ]
+        },
+        {
+          "guestTime": "01:53:33.244",
+          "sizePx": [
+            628,
+            870
+          ]
+        },
+        {
+          "guestTime": "01:53:33.276",
+          "sizePx": [
+            835,
+            1254
+          ]
+        },
+        {
+          "guestTime": "01:53:33.309",
+          "sizePx": [
+            1013,
+            1556
+          ]
+        },
+        {
+          "guestTime": "01:53:33.341",
+          "sizePx": [
+            1144,
+            1765
+          ]
+        },
+        {
+          "guestTime": "01:53:33.372",
+          "sizePx": [
+            1230,
+            1897
+          ]
+        },
+        {
+          "guestTime": "01:53:33.416",
+          "sizePx": [
+            1281,
+            1974
+          ]
+        },
+        {
+          "guestTime": "01:53:33.438",
+          "sizePx": [
+            1308,
+            2014
+          ]
+        }
+      ],
+      "fullWidthSamples": [
+        {
+          "guestTime": "01:53:33.468",
+          "sizePx": [
+            1320,
+            2031
+          ]
+        },
+        {
+          "guestTime": "01:53:33.519",
+          "sizePx": [
+            1320,
+            2232
+          ]
+        },
+        {
+          "guestTime": "01:53:33.534",
+          "sizePx": [
+            1320,
+            2031
+          ]
+        },
+        {
+          "guestTime": "01:53:33.576",
+          "sizePx": [
+            1320,
+            2232
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "last-mini",
+      "fallbackGuestTime": "01:53:43.173",
+      "fallbackElapsedMs": 351,
+      "interiorSurfaceSampleCount": 9,
+      "interiorSurfaceSamples": [
+        {
+          "guestTime": "01:53:42.876",
+          "sizePx": [
+            1278,
+            2163
+          ]
+        },
+        {
+          "guestTime": "01:53:42.908",
+          "sizePx": [
+            1058,
+            1785
+          ]
+        },
+        {
+          "guestTime": "01:53:42.939",
+          "sizePx": [
+            818,
+            1334
+          ]
+        },
+        {
+          "guestTime": "01:53:42.987",
+          "sizePx": [
+            632,
+            948
+          ]
+        },
+        {
+          "guestTime": "01:53:43.019",
+          "sizePx": [
+            506,
+            664
+          ]
+        },
+        {
+          "guestTime": "01:53:43.051",
+          "sizePx": [
+            429,
+            477
+          ]
+        },
+        {
+          "guestTime": "01:53:43.085",
+          "sizePx": [
+            384,
+            364
+          ]
+        },
+        {
+          "guestTime": "01:53:43.114",
+          "sizePx": [
+            360,
+            302
+          ]
+        },
+        {
+          "guestTime": "01:53:43.147",
+          "sizePx": [
+            348,
+            271
+          ]
+        }
+      ]
+    }
+  ],
+  "terminalFinishLogCount": 0,
+  "pausePositionControlSamplesMs": [
+    9729,
+    9729,
+    9729
+  ],
+  "pausedAcrossExpansion": true,
+  "resumeConfirmedAtMediaPositionMs": 11007,
+  "outsideNetworkUiAccessible": true,
+  "foregroundReturnWithOriginalWindowAndXComponent": true,
+  "topStripEndpoints": {
+    "initial-full-top-strip": {
+      "path": ".tmp/v07-mini-full-motion-device-v2-20261126/initial-full-top-strip/surface.png",
+      "sha256": "9e825846c5f8924087cbf3f96b19540bdf4f2452ba526049008d686be6c306d1",
+      "cropBoundsPx": [
+        0,
+        0,
+        1320,
+        110
+      ]
+    },
+    "paused-full-top-strip": {
+      "path": ".tmp/v07-mini-full-motion-device-v2-20261126/paused-full-top-strip/surface.png",
+      "sha256": "9e825846c5f8924087cbf3f96b19540bdf4f2452ba526049008d686be6c306d1",
+      "cropBoundsPx": [
+        0,
+        0,
+        1320,
+        110
+      ]
+    },
+    "foreground-return-full-top-strip": {
+      "path": ".tmp/v07-mini-full-motion-device-v2-20261126/foreground-return-full-top-strip/surface.png",
+      "sha256": "9e825846c5f8924087cbf3f96b19540bdf4f2452ba526049008d686be6c306d1",
+      "cropBoundsPx": [
+        0,
+        0,
+        1320,
+        110
+      ]
+    },
+    "first-mini-local-network-top-strip": {
+      "path": ".tmp/v07-mini-full-motion-device-v2-20261126/first-mini-local-network-top-strip/surface.png",
+      "sha256": "685fe864d3b6a9c181aadb5599a150fb0b214ad93da239bc0b230e9f0c5b922f",
+      "cropBoundsPx": [
+        0,
+        0,
+        1320,
+        110
+      ]
+    }
+  },
+  "release": {
+    "sdk": "11-26 01:53:46.535  3575  3575 I A00000/AvProbe: release() resolved attempt=0",
+    "controller": "11-26 01:53:46.536  3575  3575 I A00000/PlayerPage: window playback controller release resolved",
+    "fileClose": "11-26 01:53:46.536  3575  3575 I A00000/PlayerPage: window playback fd close confirmed=true"
+  },
+  "leaseRelease": "11-26 01:53:46.536  3575  3575 I A00000/PlayerPage: LEASE released release reason=pool-dispose epoch=1"
+}

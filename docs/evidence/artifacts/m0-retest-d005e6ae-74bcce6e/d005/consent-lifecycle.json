@@ -1,0 +1,52 @@
+{
+  "pid": 4247,
+  "onlyLocalControlsBefore": [
+    {
+      "text": "网络未启用，可在设置中开启",
+      "bounds": "[90,728][1031,767]",
+      "type": "Text",
+      "id": "",
+      "enabled": "true"
+    },
+    {
+      "text": "启用",
+      "bounds": "[1055,650][1230,782]",
+      "type": "Button",
+      "id": "",
+      "enabled": "true"
+    }
+  ],
+  "hostAt": "2026-11-24T23:01:59.015+08:00",
+  "actualAppConsentOn": [
+    {
+      "text": "网络访问已启用",
+      "bounds": "[90,728][953,767]",
+      "type": "Text",
+      "id": "",
+      "enabled": "true"
+    },
+    {
+      "text": "关闭网络",
+      "bounds": "[977,650][1230,782]",
+      "type": "Button",
+      "id": "",
+      "enabled": "true"
+    }
+  ],
+  "restoredOnlyLocal": [
+    {
+      "text": "网络未启用，可在设置中开启",
+      "bounds": "[90,728][1031,767]",
+      "type": "Text",
+      "id": "",
+      "enabled": "true"
+    },
+    {
+      "text": "启用",
+      "bounds": "[1055,650][1230,782]",
+      "type": "Button",
+      "id": "",
+      "enabled": "true"
+    }
+  ]
+}

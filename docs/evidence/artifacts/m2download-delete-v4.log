@@ -1,0 +1,21 @@
+L-19 delete evidence (HAP 93b06ec2, device 10020)
+2026-11-15
+
+Before deleting completed big.mp4:
+- downloads tasks: big.mp4=completed, chapter_demo.mp4=completed, broken=failed(404), checksum=failed(checksum)
+- media/offline files: dlmwha0820gv7a.mp4 (big, 1,893,481 B), dlmwha08hi5qu9.mp4 (chapter_demo, 1,893,481 B)
+- library items: big, chapter_demo
+
+Delete action: Downloads page -> big.mp4 -> Delete -> confirmation dialog -> Delete.
+
+After:
+- downloads tasks: chapter_demo.mp4=completed, broken=failed, checksum=failed (big.mp4 removed)
+- media/offline files: only dlmwha08hi5qu9.mp4 (chapter_demo, 1,893,481 B)
+- library items: chapter_demo only
+
+Snapshots:
+- m2download-delete-before-downloads.json
+- m2download-delete-before-library.json
+- m2download-delete-after-downloads.json
+- m2download-delete-after-library.json
+- screenshots/M2/download/phone-download-deleted-v4.jpg

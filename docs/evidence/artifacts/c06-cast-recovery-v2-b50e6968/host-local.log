@@ -1,0 +1,14 @@
+✔ ordinary local pause waits for acknowledged state beyond the controller command promise (17.7719ms)
+✔ an SDK pause rejection is observable while the same local item keeps playing (2.4286ms)
+{"targetMs":11900,"landedMs":12032,"assignments":1,"epoch":3}
+✔ paused local FD keeps its source through a Surface replacement and verified seek (7.2116ms)
+✔ a cancelled seek acknowledgment returns false and does not issue playback or a new local FD (2.1024ms)
+✔ the current session STOP command is a native local stop (1.6266ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 163.7803

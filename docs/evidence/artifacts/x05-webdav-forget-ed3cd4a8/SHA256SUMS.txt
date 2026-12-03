@@ -1,0 +1,3 @@
+2f3ea78f3d58f614fa4e71bc407f44de3cfd11a1d035458fc8fbbd65a09fa93b  device-observation.json
+5d8ca668da7d89af7ad5cf8cc24bd1403fd4d86ca4db06f3d159be54c669ab9d  restoration.json
+799477e9a9ab1acfb7caeaf970ea2534e6d10673b6c90d52b706c659fefe274f  verification.json

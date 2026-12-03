@@ -1,0 +1,21 @@
+K-16 opt-in SMB AVIO demux review excerpts, 2026-11-22
+
+Host FFmpeg fixture
+Linked FFmpeg 9.0.2, libavformat 63.1.102, synthetic input 132029 bytes
+AVIO range reached offset 4294967333 and EOF at the declared end
+AVIO caps bytes, rejects premature EOF and returns distinct stall/cancel errors
+Video stream 0 first PTS 0, seek target 18432, landed 18432, time base 1/12288
+After video EOF, audio stream 1 resumed at PTS 23552, time base 1/48000
+Custom I/O performed 449 short reads and supplied 94737 bytes
+Fixed MOV input rejected text recognized as a playlist
+SMB file adapter supplied 156 range reads and landed video PTS 12288, then closed the file
+
+Independent deadline and poll checks
+SMB read reached its 20 ms deadline and closed the pending context after 21990 us
+poll timeout 50 ms
+poll timeout 19 ms
+SMB read reached its 20 ms deadline and closed the pending context after 33092 us
+
+SDK-linked libhyplayer_networkdemux.so SHA-256
+PASS networkdemux arm64-v8a 9567d7c43fe38ac2665926ec16903fcb63cabae69d3a46769d8848f042515a6f
+PASS networkdemux x86_64 ddfebb3e449d51dc7f0b6056c59e0c5da96c90e5c33b9aa66e305edf34be53fd

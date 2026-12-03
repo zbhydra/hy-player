@@ -1,0 +1,30 @@
+{
+  "pid": 5015,
+  "signedHapSha256": "e306f20b2e226788c63937c1b2da18cd285a31089d3b4cf785d3ab8ac6f7d8ef",
+  "startedAt": "2026-11-24T20:10:45.314+08:00",
+  "trials": [
+    {
+      "run": 1,
+      "button": "Play A",
+      "clickReceipt": "a-play-click.json",
+      "evidence": "11-24 20:11:12.817  5015  6362 I A00000/K15Continuity: run=1 stage=evidence mode=drain outcome=1 finish=1 input_packets=1126 packets_before_start=6 decoded_frames=1153024 delivered_frames=1153024 peak_queued_frames=12000 last_media_frame=1167846 renderer_frame=1168992 stamp_ns=459096408835 clock_advances=407 valid_clock_reads=5 media_clock_unavailable_reads=7409 silence_frames=28346 interior_gap=1 input_eos=1 output_eos=1 sdk_terminal_metadata=1 stop_ns=0 retired=1 retirement_pending=0",
+      "evidenceObservedHostAt": "2026-11-24T20:11:12.628+08:00",
+      "status": "Audio reached the end"
+    },
+    {
+      "run": 2,
+      "button": "Play B with 20 ms wait",
+      "clickReceipt": "b-play-click.json",
+      "evidence": "11-24 20:11:39.271  5015  6362 I A00000/K15Continuity: run=2 stage=evidence mode=drain outcome=1 finish=1 input_packets=1126 packets_before_start=6 decoded_frames=1153024 delivered_frames=1153024 peak_queued_frames=12000 last_media_frame=1155134 renderer_frame=1155552 stamp_ns=485693045133 clock_advances=397 valid_clock_reads=79 media_clock_unavailable_reads=7062 silence_frames=10514 interior_gap=1 input_eos=1 output_eos=1 sdk_terminal_metadata=1 stop_ns=0 retired=1 retirement_pending=0",
+      "evidenceObservedHostAt": "2026-11-24T20:11:39.085+08:00",
+      "status": "Audio reached the end"
+    }
+  ],
+  "captureCounts": {
+    "live": 174,
+    "ring": 174,
+    "merged": 174
+  },
+  "rawLogSha256": "ca6262eedd51a0c29c732ae20764b731731e1f30e65ad41176754d6e7c6a9536",
+  "endedAt": "2026-11-24T20:11:41.084+08:00"
+}

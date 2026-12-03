@@ -1,0 +1,175 @@
+11-12 06:41:04.461 11664 11664 I A00000/PlayerPage: LIBRARY request items=2 index=0 title=sample_long pathTail=dvqe1uni_sample_long.mp4
+11-12 06:41:04.481 11664 11664 I A00000/PlayerPage: PAGE onPageShow
+11-12 06:41:04.492 11664 11664 I A00000/PlayerPage: WINDOW brightness=-1 followSystem=true
+11-12 06:41:04.503 11664 11664 I A00000/PlayerPage: AVOID safe top=39 bottom=28 left=12 right=12
+11-12 06:41:04.504 11664 11664 I A00000/PlayerPage: WINDOW ready 366x809
+11-12 06:41:04.505 11664 11664 I A00000/AvProbe: setVideoScaleType stored: no player type=2
+11-12 06:41:04.506 11664 11664 I A00000/PlayerPage: ACTION video-fit=contain frame=366x809 video=0x0
+11-12 06:41:04.517 11664 11664 I A00000/PlayerPage: LEASE acquired acquire len=13 epoch=1
+11-12 06:41:04.517 11664 11664 I A00000/PlayerPage: SURFACE created len=13 lease=lease-1 epoch=1
+11-12 06:41:04.518 11664 11664 I A00000/AvProbe: SURFACE attach idLen=13 lease=lease-1 epoch=1 fence=1 same=false
+11-12 06:41:04.518 11664 11664 I A00000/PlayerPage: EVENT surface attach epoch=1
+11-12 06:41:04.518 11664 11664 I A00000/PlayerController: surface attach accepted=true epoch=1 lease=lease-1
+11-12 06:41:04.519 11664 11664 I A00000/PlayerPage: SURFACE created duplicate ignored len=13 epoch=1
+11-12 06:41:04.519 11664 11664 I A00000/PlayerPage: SURFACE changed len=13 rect=1280x2832
+11-12 06:41:04.519 11664 11664 I A00000/AvProbe: SURFACE attach idLen=13 lease=lease-1 epoch=1 fence=1 same=true
+11-12 06:41:04.520 11664 11664 I A00000/PlayerPage: EVENT surface attach epoch=1
+11-12 06:41:04.520 11664 11664 I A00000/PlayerController: surface attach accepted=true epoch=1 lease=lease-1
+11-12 06:41:04.529 11664 11664 I A00000/PlayerController: wantsPlay=true reason=open-item
+11-12 06:41:04.529 11664 11664 I A00000/PlayerController: open item id=mmwc5dvqe1uni start=0ms source=fd:39 off=0 len=1440514
+11-12 06:41:04.554 11664 11664 I A00000/AvProbe: createAVPlayer ok state=idle surfaces=true
+11-12 06:41:04.554 11664 11664 I A00000/PlayerController: engine state=idle reason=CREATED source=none
+11-12 06:41:04.554 11664 11664 I A00000/AvProbe: SURFACE apply deferred: state=idle epoch=1 lease=lease-1
+11-12 06:41:04.555 11664 11664 I A00000/AvProbe: RENDER clear reason=source-switch
+11-12 06:41:04.555 11664 11664 I A00000/PlayerController: render clear reason=source-switch
+11-12 06:41:04.555 11664 11664 I A00000/AvProbe: PLAYER state idle -> preparing open sample_long
+11-12 06:41:04.557 11664 11664 I A00000/AvProbe: open source: sample_long
+11-12 06:41:04.557 11664 11664 I A00000/AvProbe: set fdSrc fd=39 offset=0 length=1440514
+11-12 06:41:04.567 11664 11664 I A00000/AvProbe: stateChange initialized reason=USER
+11-12 06:41:04.567 11664 11664 I A00000/PlayerController: engine state=initialized reason=USER source=sample_long
+11-12 06:41:04.567 11664 11664 I A00000/AvProbe: audioRendererInfo usage=MOVIE rendererFlags=0
+11-12 06:41:04.568 11664 11664 I A00000/AvProbe: surfaceId bound state=initialized epoch=1 lease=lease-1
+11-12 06:41:04.568 11664 11664 I A00000/PlayerController: surface rebound epoch=1 state=initialized len=13
+11-12 06:41:04.568 11664 11664 I A00000/PlayerPage: EVENT surface bound state=initialized epoch=1
+11-12 06:41:04.568 11664 11664 I A00000/AvProbe: prepare() call
+11-12 06:41:04.627 11664 11664 I A00000/AvProbe: bufferingUpdate START value=0
+11-12 06:41:04.671 11664 11664 I A00000/PlayerPage: AVOID safe top=24 bottom=16 left=12 right=12
+11-12 06:41:04.696 11664 11664 I A00000/PlayerPage: AVOID safe top=24 bottom=16 left=12 right=12
+11-12 06:41:04.939 11664 11664 I A00000/AvProbe: bufferingUpdate END value=0
+11-12 06:41:04.941 11664 11664 I A00000/AvProbe: videoSizeChange 320x180
+11-12 06:41:04.941 11664 11664 I A00000/PlayerController: videoSize=320x180
+11-12 06:41:04.946 11664 11664 I A00000/AvProbe: timeUpdate position=0ms duration=72000ms
+11-12 06:41:04.946 11664 11664 I A00000/AvProbe: stateChange prepared reason=USER
+11-12 06:41:04.946 11664 11664 I A00000/PlayerController: engine state=prepared reason=USER source=sample_long
+11-12 06:41:04.947 11664 11664 I A00000/AvProbe: prepared duration=72000ms video=320x180
+11-12 06:41:04.947 11664 11664 I A00000/AvProbe: audioInterruptMode SHARE_MODE
+11-12 06:41:04.947 11664 11664 I A00000/AvProbe: videoScaleType=2
+11-12 06:41:04.949 11664 11664 I A00000/AvProbe: setPlaybackRate(1.0) reset for new source
+11-12 06:41:04.949 11664 11664 I A00000/PlayerController: videoSize=320x180
+11-12 06:41:04.950 11664 11664 I A00000/AvProbe: PLAYER state preparing -> ready
+11-12 06:41:04.950 11664 11664 I A00000/PlayerController: READY wantsPlay=true playIssued=false
+11-12 06:41:04.951 11664 11664 I A00000/PlayerController: READY + wantsPlay => play
+11-12 06:41:04.951 11664 11664 I A00000/AvProbe: play() call state=prepared reason=user
+11-12 06:41:04.953 11664 11664 I A00000/AvProbe: setVolume(1.00) call state=prepared
+11-12 06:41:04.963 11664 11664 I A00000/AvProbe: prepare() promise resolved state=prepared
+11-12 06:41:04.969 11664 11664 I A00000/AvProbe: playbackRateDone rate=1
+11-12 06:41:04.969 11664 11664 I A00000/PlayerController: rate=}f
+11-12 06:41:04.971 11664 11664 I A00000/PlayerPage: EVENT speed=1
+11-12 06:41:05.029 11664 11664 I A00000/AvProbe: startRenderFrame (first frame handed to display module)
+11-12 06:41:05.029 11664 11664 I A00000/PlayerController: first frame
+11-12 06:41:05.030 11664 11664 I A00000/PlayerPage: EVENT first-frame
+11-12 06:41:05.107 11664 11664 I A00000/AvProbe: stateChange playing reason=USER
+11-12 06:41:05.107 11664 11664 I A00000/PlayerController: engine state=playing reason=USER source=sample_long
+11-12 06:41:05.107 11664 11664 I A00000/AvProbe: PLAYER state ready -> playing
+11-12 06:41:05.118 11664 11664 I A00000/AvProbe: play() promise resolved state=playing
+11-12 06:41:05.182 11664 11664 I A00000/AvProbe: getTrackDescription count=2
+11-12 06:41:05.182 11664 11664 I A00000/AvProbe: track #0 video video/avc 320x180 *
+11-12 06:41:05.182 11664 11664 I A00000/AvProbe: track #1 audio audio/mp4a-latm lang=und *
+11-12 06:41:05.182 11664 11664 I A00000/PlayerController: tracks=2
+11-12 06:41:05.183 11664 11664 I A00000/PlayerPage: EVENT tracks count=2
+11-12 06:41:05.393 11664 11664 I A00000/PlayerPage: SUB CUE primary="主字幕：SRT 解析、换行与描边显示正常。" secondary="Secondary subtitle: VTT NOTE, STYLE and cue sett…"
+11-12 06:41:05.797 11664 11664 I A00000/AvProbe: timeUpdate position=1061ms duration=72000ms
+11-12 06:41:06.503 11664 11664 I A00000/PlayerPage: SUB PERF lookups=20 lookup avg=0.05ms max=1ms refresh avg=0.50ms max=1ms
+11-12 06:41:06.807 11664 11664 I A00000/AvProbe: timeUpdate position=2076ms duration=72000ms
+11-12 06:41:07.123 11664 11664 I A00000/PlayerPage: SUB CUE primary="" secondary="Secondary subtitle: VTT NOTE, STYLE and cue sett…"
+11-12 06:41:07.215 11664 11664 I A00000/PlayerPage: SUB CUE primary="第二句：双字幕上下排列，不应重叠。 This is the primary subtitle l…" secondary="Secondary subtitle: VTT NOTE, STYLE and cue sett…"
+11-12 06:41:07.316 11664 11664 I A00000/PlayerPage: SUB CUE primary="第二句：双字幕上下排列，不应重叠。 This is the primary subtitle l…" secondary=""
+11-12 06:41:07.417 11664 11664 I A00000/PlayerPage: SUB CUE primary="第二句：双字幕上下排列，不应重叠。 This is the primary subtitle l…" secondary="副字幕：VTT 时间轴与主字幕重叠显示。"
+11-12 06:41:07.730 11664 11664 I A00000/AvProbe: timeUpdate position=3014ms duration=72000ms
+11-12 06:41:08.746 11664 11664 I A00000/AvProbe: timeUpdate position=4025ms duration=72000ms
+11-12 06:41:09.356 11664 11664 I A00000/PlayerPage: ACTION seek 28676ms reason=slider
+11-12 06:41:09.365 11664 11664 I A00000/AvProbe: PLAYER state playing -> seeking seek target=28676 reason=user
+11-12 06:41:09.370 11664 11664 I A00000/AvProbe: seek(28676, SEEK_CLOSEST) from=4639ms duration=72000ms reason=user
+11-12 06:41:10.040 11664 11664 I A00000/AvProbe: timeUpdate position=28676ms duration=72000ms
+11-12 06:41:10.040 11664 11664 I A00000/AvProbe: PLAYER state seeking -> playing seek-done actual=28676ms
+11-12 06:41:10.042 11664 11664 I A00000/AvProbe: seekDone requested=28676ms actual=28676ms state=playing
+11-12 06:41:10.042 11664 11664 I A00000/PlayerController: seekDone requested=28676ms
+11-12 06:41:10.376 11664 11664 I A00000/AvProbe: timeUpdate position=29032ms duration=72000ms
+11-12 06:41:11.023 11664 11664 I A00000/PlayerPage: PAGE onPageHide
+11-12 06:41:11.397 11664 11664 I A00000/AvProbe: timeUpdate position=30037ms duration=72000ms
+11-12 06:41:11.600 11664 11664 I A00000/PlayerPage: SUB PERF lookups=44 lookup avg=0.07ms max=1ms refresh avg=0.55ms max=3ms
+11-12 06:41:11.717 11664 11664 I A00000/PlayerController: wantsPlay=false reason=controller-release
+11-12 06:41:11.717 11664 11664 I A00000/PlayerController: release requested
+11-12 06:41:11.718 11664 11664 I A00000/AvProbe: PLAYER state playing -> releasing release-requested
+11-12 06:41:11.718 11664 11664 I A00000/AvProbe: release() requested; queued behind in-flight operations
+11-12 06:41:11.719 11664 11664 I A00000/AvProbe: release() call
+11-12 06:41:11.719 11664 11664 I A00000/AvProbe: RENDER clear reason=release
+11-12 06:41:11.719 11664 11664 I A00000/PlayerController: render clear reason=release
+11-12 06:41:12.024 11664 11664 I A00000/AvProbe: release() resolved
+11-12 06:41:12.024 11664 11664 I A00000/AvProbe: PLAYER state releasing -> released release
+11-12 06:41:12.024 11664 11664 I A00000/PlayerController: engine state=released reason=USER source=sample_long
+11-12 06:41:12.025 11664 11664 I A00000/PlayerPage: LEASE released release reason=pool-dispose epoch=1
+11-12 06:41:22.701 11664 11664 I A00000/PlayerPage: LIBRARY request items=2 index=0 title=sample_long pathTail=dvqe1uni_sample_long.mp4
+11-12 06:41:22.719 11664 11664 I A00000/PlayerPage: PAGE onPageShow
+11-12 06:41:22.731 11664 11664 I A00000/PlayerPage: WINDOW brightness=-1 followSystem=true
+11-12 06:41:22.740 11664 11664 I A00000/PlayerPage: AVOID safe top=39 bottom=28 left=12 right=12
+11-12 06:41:22.740 11664 11664 I A00000/PlayerPage: WINDOW ready 366x809
+11-12 06:41:22.742 11664 11664 I A00000/AvProbe: setVideoScaleType stored: no player type=2
+11-12 06:41:22.743 11664 11664 I A00000/PlayerPage: ACTION video-fit=contain frame=366x809 video=0x0
+11-12 06:41:22.757 11664 11664 I A00000/PlayerPage: LEASE acquired acquire len=13 epoch=1
+11-12 06:41:22.757 11664 11664 I A00000/PlayerPage: SURFACE created len=13 lease=lease-1 epoch=1
+11-12 06:41:22.757 11664 11664 I A00000/AvProbe: SURFACE attach idLen=13 lease=lease-1 epoch=1 fence=1 same=false
+11-12 06:41:22.757 11664 11664 I A00000/PlayerPage: EVENT surface attach epoch=1
+11-12 06:41:22.758 11664 11664 I A00000/PlayerController: surface attach accepted=true epoch=1 lease=lease-1
+11-12 06:41:22.758 11664 11664 I A00000/PlayerPage: SURFACE created duplicate ignored len=13 epoch=1
+11-12 06:41:22.758 11664 11664 I A00000/PlayerPage: SURFACE changed len=13 rect=1280x2832
+11-12 06:41:22.758 11664 11664 I A00000/AvProbe: SURFACE attach idLen=13 lease=lease-1 epoch=1 fence=1 same=true
+11-12 06:41:22.758 11664 11664 I A00000/PlayerPage: EVENT surface attach epoch=1
+11-12 06:41:22.758 11664 11664 I A00000/PlayerController: surface attach accepted=true epoch=1 lease=lease-1
+11-12 06:41:22.766 11664 11664 I A00000/PlayerController: wantsPlay=true reason=open-item
+11-12 06:41:22.766 11664 11664 I A00000/PlayerController: open item id=mmwc5dvqe1uni start=30386ms source=fd:39 off=0 len=1440514
+11-12 06:41:22.785 11664 11664 I A00000/AvProbe: createAVPlayer ok state=idle surfaces=true
+11-12 06:41:22.785 11664 11664 I A00000/PlayerController: engine state=idle reason=CREATED source=none
+11-12 06:41:22.785 11664 11664 I A00000/AvProbe: SURFACE apply deferred: state=idle epoch=1 lease=lease-1
+11-12 06:41:22.785 11664 11664 I A00000/AvProbe: RENDER clear reason=source-switch
+11-12 06:41:22.785 11664 11664 I A00000/PlayerController: render clear reason=source-switch
+11-12 06:41:22.786 11664 11664 I A00000/AvProbe: PLAYER state idle -> preparing open sample_long
+11-12 06:41:22.788 11664 11664 I A00000/AvProbe: open source: sample_long
+11-12 06:41:22.789 11664 11664 I A00000/AvProbe: set fdSrc fd=39 offset=0 length=1440514
+11-12 06:41:22.823 11664 11664 I A00000/AvProbe: stateChange initialized reason=USER
+11-12 06:41:22.823 11664 11664 I A00000/PlayerController: engine state=initialized reason=USER source=sample_long
+11-12 06:41:22.824 11664 11664 I A00000/AvProbe: audioRendererInfo usage=MOVIE rendererFlags=0
+11-12 06:41:22.824 11664 11664 I A00000/AvProbe: surfaceId bound state=initialized epoch=1 lease=lease-1
+11-12 06:41:22.824 11664 11664 I A00000/PlayerController: surface rebound epoch=1 state=initialized len=13
+11-12 06:41:22.824 11664 11664 I A00000/PlayerPage: EVENT surface bound state=initialized epoch=1
+11-12 06:41:22.825 11664 11664 I A00000/AvProbe: prepare() call
+11-12 06:41:22.881 11664 11664 I A00000/PlayerPage: AVOID safe top=24 bottom=16 left=12 right=12
+11-12 06:41:22.881 11664 11664 I A00000/AvProbe: bufferingUpdate START value=0
+11-12 06:41:22.891 11664 11664 I A00000/PlayerPage: AVOID safe top=24 bottom=16 left=12 right=12
+11-12 06:41:23.123 11664 11664 I A00000/AvProbe: bufferingUpdate END value=0
+11-12 06:41:23.124 11664 11664 I A00000/AvProbe: videoSizeChange 320x180
+11-12 06:41:23.124 11664 11664 I A00000/PlayerController: videoSize=320x180
+11-12 06:41:23.126 11664 11664 I A00000/AvProbe: timeUpdate position=0ms duration=72000ms
+11-12 06:41:23.127 11664 11664 I A00000/AvProbe: stateChange prepared reason=USER
+11-12 06:41:23.127 11664 11664 I A00000/PlayerController: engine state=prepared reason=USER source=sample_long
+11-12 06:41:23.127 11664 11664 I A00000/AvProbe: prepared duration=72000ms video=320x180
+11-12 06:41:23.127 11664 11664 I A00000/AvProbe: audioInterruptMode SHARE_MODE
+11-12 06:41:23.127 11664 11664 I A00000/AvProbe: videoScaleType=2
+11-12 06:41:23.127 11664 11664 I A00000/AvProbe: setPlaybackRate(1.0) reset for new source
+11-12 06:41:23.127 11664 11664 I A00000/PlayerController: videoSize=320x180
+11-12 06:41:23.134 11664 11664 I A00000/AvProbe: seek(30386, SEEK_CLOSEST) from=0ms duration=72000ms reason=resume-position
+11-12 06:41:23.134 11664 11664 I A00000/AvProbe: prepare() promise resolved state=prepared
+11-12 06:41:23.135 11664 11664 I A00000/AvProbe: playbackRateDone rate=1
+11-12 06:41:23.135 11664 11664 I A00000/PlayerController: rate=}f
+11-12 06:41:23.136 11664 11664 I A00000/PlayerPage: EVENT speed=1
+11-12 06:41:23.259 11664 11664 I A00000/AvProbe: getTrackDescription count=2
+11-12 06:41:23.259 11664 11664 I A00000/AvProbe: track #0 video video/avc 320x180 *
+11-12 06:41:23.259 11664 11664 I A00000/AvProbe: track #1 audio audio/mp4a-latm lang=und *
+11-12 06:41:23.259 11664 11664 I A00000/PlayerController: tracks=2
+11-12 06:41:23.260 11664 11664 I A00000/PlayerPage: EVENT tracks count=2
+11-12 06:41:23.873 11664 11664 I A00000/AvProbe: timeUpdate position=30386ms duration=72000ms
+11-12 06:41:23.874 11664 11664 I A00000/AvProbe: PLAYER state preparing -> ready seek-done actual=30386ms
+11-12 06:41:23.874 11664 11664 I A00000/PlayerController: READY wantsPlay=true playIssued=false
+11-12 06:41:23.874 11664 11664 I A00000/PlayerController: READY + wantsPlay => play
+11-12 06:41:23.874 11664 11664 I A00000/AvProbe: play() call state=prepared reason=user
+11-12 06:41:23.879 11664 11664 I A00000/AvProbe: setVolume(1.00) call state=prepared
+11-12 06:41:23.896 11664 11664 I A00000/AvProbe: seekDone requested=30386ms actual=30386ms state=prepared
+11-12 06:41:23.896 11664 11664 I A00000/PlayerController: seekDone requested=30386ms
+11-12 06:41:23.943 11664 11664 I A00000/AvProbe: startRenderFrame (first frame handed to display module)
+11-12 06:41:23.943 11664 11664 I A00000/PlayerController: first frame
+11-12 06:41:23.943 11664 11664 I A00000/PlayerPage: EVENT first-frame
+11-12 06:41:23.983 11664 11664 I A00000/AvProbe: stateChange playing reason=USER
+11-12 06:41:23.983 11664 11664 I A00000/PlayerController: engine state=playing reason=USER source=sample_long
+11-12 06:41:23.983 11664 11664 I A00000/AvProbe: PLAYER state ready -> playing
+11-12 06:41:24.008 11664 11664 I A00000/AvProbe: play() promise resolved state=playing
+11-12 06:41:24.398 11664 11664 I A00000/AvProbe: timeUpdate position=31013ms duration=72000ms

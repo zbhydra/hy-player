@@ -1,0 +1,6 @@
+3ca41678b59d45fde47f9d49bde6a6ca7b951f751d31e902fa34ca5f3821bf29 *docs/evidence/artifacts/l18-3ca41678-signed.hap
+a025b000e4650229d6d0046fd1b3d61ac9eeff0a7bbf77df4b20c9dbb74bf03d *docs/evidence/artifacts/l18-3ca41678-unsigned.hap
+09a47a0857dd03a449c1a940d46bb8bd931fac076c4f474e9f682e117c871638 *docs/evidence/artifacts/l18-final-install.log
+a1f9e0964ce3b7fffed7337702a4b99586c225aa013c2a624c0fc4b8f9906c44 *docs/evidence/screenshots/M2/wifi/l18-running.jpg
+6eb3fcc75a1f1d3fc7169b6dcf8b6ec0e130f74e9d68a29581403a7b35006bc5 *docs/evidence/screenshots/M2/wifi/l18-settings-entry.jpg
+47ed8f80521c8105c434b3dd0713dacbfcaa0d11117522239530db5280776c07 *docs/evidence/screenshots/M2/wifi/l18-stopped.jpg

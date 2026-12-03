@@ -1,0 +1,8 @@
+11-24 15:20:10.985  4155  4155 I A00000/AvProbe: SURFACE attach idLen=13 lease=runtime-probe epoch=1 fence=1 same=false
+11-24 15:20:11.009  4155  4155 I A00000/AvProbe: createAVPlayer ok state=idle surfaces=true
+11-24 15:20:11.015  4155  4155 I A00000/AvProbe: SURFACE apply deferred: state=idle epoch=1 lease=runtime-probe
+11-24 15:20:11.015  4155  4155 I A00000/AvProbe: RENDER clear reason=source-switch
+11-24 15:20:11.026  4155  4155 I A00000/AvProbe: PLAYER error code=801 category=FALLBACK stage=open
+11-24 15:20:11.027  4155  4155 I A00000/AvProbe: PLAYER state idle -> error open-failed
+11-24 15:20:11.027  4155  4155 I A00000/AvProbe: RENDER clear reason=error
+11-24 15:20:11.027  4155  4155 I A00000/AvProbe: RENDER clear reason=error

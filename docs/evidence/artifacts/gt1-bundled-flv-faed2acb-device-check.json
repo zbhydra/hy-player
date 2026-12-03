@@ -1,0 +1,76 @@
+{
+  "date": "2026-11-23",
+  "environment": "API 26 x86_64 phone emulator",
+  "build": {
+    "bundle": "com.dynoai.hyplayer.flvinputprobe",
+    "signed_hap_sha256": "faed2acb0990275f80b1d2d03eba07427cb81383eadeeb3502a136f8b2f3b18a",
+    "unsigned_hap_sha256": "71d77872cad69d7d9e1bb01d5427ce66ff3fad5f6ce7c9133e16724b0ff732d9",
+    "source_manifest_sha256": "181ba82db6fd14d6b1786ed53c76ac675519880c34c4c4d6303d7336ac6327cf",
+    "requested_permissions": 0,
+    "native_libraries": 0
+  },
+  "fixture": {
+    "bytes": 207999,
+    "sha256": "46ea68f537cf410d7153d64c62bea6d6daf531c7ff576047687261acaba7be01",
+    "duration_seconds": 3.023,
+    "video": "H.264 320x180",
+    "audio": "AAC"
+  },
+  "initial_launch": {
+    "ability_start_acknowledged": false,
+    "package_cleanup_verified": true
+  },
+  "finite": {
+    "state_progression": [
+      "prepared",
+      "playing",
+      "completed"
+    ],
+    "first_frame": {
+      "reads": 5,
+      "bytes": 207999
+    },
+    "eof_completion": {
+      "firstFrame": true,
+      "reads": 5,
+      "bytes": 207999
+    },
+    "surface_crop_sha256": "f9d148808b17599ffac4b6671cbbae2dd781a54897ed94d3c6099389646d78e8",
+    "sample_burned_frame": 14,
+    "sample_burned_time_ms": 700
+  },
+  "stop": {
+    "stoppedVisible": true,
+    "secondStatus": [
+      "Stopped",
+      "Loader reads 5 · bytes 207999",
+      "First frame rendered"
+    ],
+    "completedAfterStop": false,
+    "playingBeforeStop": true
+  },
+  "replay": {
+    "state_progression": [
+      "initialized",
+      "prepared",
+      "playing",
+      "completed"
+    ],
+    "first_frame": {
+      "reads": 5,
+      "bytes": 207999
+    },
+    "eof_completion": {
+      "firstFrame": true,
+      "reads": 5,
+      "bytes": 207999
+    }
+  },
+  "cleanup": {
+    "probe_uninstalled": true,
+    "main_package_retained": true,
+    "test_emulator_stopped": true,
+    "hdc_targets_and_forwarding_empty": true
+  },
+  "scope": "Finite bundled offline loader probe. Authenticated HTTPS, live and HLS/DASH, backpressure and the G-T1 gate remain pending."
+}

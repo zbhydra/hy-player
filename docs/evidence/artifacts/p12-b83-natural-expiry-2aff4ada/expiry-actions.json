@@ -1,0 +1,49 @@
+{
+  "pid": "3049",
+  "at": "2026-11-26T18:58:25.760+08:00",
+  "entrySeek": null,
+  "skipNode": {
+    "text": "跳过片尾",
+    "type": "Text",
+    "id": "",
+    "bounds": "[984,523][1141,569]",
+    "enabled": "true"
+  },
+  "skipTouch": [
+    1062,
+    546
+  ],
+  "undoTouched": false,
+  "samples": [
+    {
+      "elapsedSinceSkipInput": 1.829,
+      "visibleOwnedItem": "A",
+      "undoEnabled": true
+    },
+    {
+      "elapsedSinceSkipInput": 3.119,
+      "visibleOwnedItem": "A",
+      "undoEnabled": true
+    },
+    {
+      "elapsedSinceSkipInput": 4.496,
+      "visibleOwnedItem": "A",
+      "undoEnabled": true
+    },
+    {
+      "elapsedSinceSkipInput": 6.09,
+      "visibleOwnedItem": "A",
+      "undoEnabled": true
+    },
+    {
+      "elapsedSinceSkipInput": 7.967,
+      "visibleOwnedItem": "B",
+      "undoEnabled": false
+    },
+    {
+      "elapsedSinceSkipInput": 9.68,
+      "visibleOwnedItem": "B",
+      "undoEnabled": false
+    }
+  ]
+}

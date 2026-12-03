@@ -1,0 +1,77 @@
+# L-20 backup/restore screenshots
+
+## Final build b9db68ba (E PASS_WITH_NOTES candidate)
+
+HAP signed `b9db68ba81a20a7eeb132dc8f39fa3f50183e7f2aea337265882a4a2c46e31b7` (8,517,347 B), unsigned `71d9731e31f141f812e4a3c75437fd898b0d2c9e6a063fe828dae19a869cd069` (8,424,534 B), source `d49a6cb12bdc6471a55a59e42ce3b9dbb1b22266f1167b615a61745e1e8cc572`. Device 127.0.0.1:10020, 1320x2232, API 26; install log `artifacts/l20c-install.log` (10020/10057/5555).
+
+Captured 2026-11-16 10:13–10:19.
+
+| File | Dimensions | Bytes | SHA-256 |
+|---|---:|---:|---|
+| l20c-bad.jpg | 1320x2232 | 156103 | `ae1a73272eb2e003078e30bea453f4125e990eebe6affb4ac603b1579e349bcf` |
+| l20c-export-done.jpg | 1320x2232 | 140726 | `dc5cc655a1f2a22c7754badb1a7c44daf366f8462ba7425362c8933029675f26` |
+| l20c-future.jpg | 1320x2232 | 154729 | `b2724d24205c474295338038ba3838cc2a83b974a6848815d0aaae5c4db57c49` |
+| l20c-overwrite-done.jpg | 1320x2232 | 153494 | `3b76f52d4fae050ed63d85202b090ee74c23d9396b0bb2b1768003bee56ccab0` |
+| l20c-overwrite-preview.jpg | 1320x2232 | 154668 | `fd9f8bbc9ea993d33c75699d01fd272194b4f78b7bfa0e088d572785492cd52e` |
+| l20c-reservedids-preview.jpg | 1320x2232 | 154686 | `1e298dd73aac4e82c8b5364d81b5241b95757592fd1215310e441823d01e9294` |
+| l20c-reservedids-result.jpg | 1320x2232 | 120146 | `46f8df21743efc7a7ad554b8c74d111f8788acaa6ec72603dd7fca9891372421` |
+| l20c-speed-changed.jpg | 1320x2232 | 142170 | `8eca5154f73228e5165e864a70e51996ab6788133c05a244d8a208f6b797454b` |
+| l20c-speed-restored.jpg | 1320x2232 | 142595 | `fd15abed3d4d17eb9b083f1b12e5fc9127c18c9c79aac985b62f1fb4bbcff909` |
+
+## Build 1eb0e758 (superseded)
+
+HAP signed `1eb0e758832061358e014426d141d118397b03ea0cfbae81cb7c47516fbecce3` (8,511,789 B), unsigned `2cc63c1c7a14a2f9206e13e328008afadf595a453f27f63b04294ac80af15a27` (8,419,399 B), source `928e2be99c4af44afc046aae769c04860cb8a8cff383acec366ea97446f6f39f`. Device 127.0.0.1:10020, 1320x2232, API 26; install log `artifacts/l20b-install.log` (10020/10057/5555).
+
+Captured 2026-11-16 09:40–09:58.
+
+| File | Dimensions | Bytes | SHA-256 |
+|---|---:|---:|---|
+| l20b-bad.jpg | 1320x2232 | 159788 | `f5369dd7383a90f085f3602d17b06e94a3ca3c68c5560e67b9ba90e2533dc17a` |
+| l20b-dupids-preview.jpg | 1320x2232 | 154935 | `771a49e457a0abfc43bbbfa01877dd9d909fde2fcec4325364d2da01f427b40a` |
+| l20b-dupids-result.jpg | 1320x2232 | 120430 | `411aa653d911a3e88cbbcf7bcdca6eb6f07f7ab50fec2ece02ba74f4c3a99157` |
+| l20b-empty.jpg | 1320x2232 | 160580 | `f7d49e3ad9489e17098712b32bb66c44e1ba0b5da7c196e0ce940353b760a16e` |
+| l20b-export-done.jpg | 1320x2232 | 155301 | `8681363534e1aab1a03f601e43b9e99b32be98bb3a02f467bdcb75d8b0c423fc` |
+| l20b-favorite-before.jpg | 1320x2232 | 119947 | `901739c4579f9ac44b4fde332f8d0e0a387f763559a6cc05df47fb042365624b` |
+| l20b-favorite-cleared.jpg | 1320x2232 | 119992 | `20ce617f4388c04ef078bbc8392894fcca8549dcb4a2973683df2deab365d624` |
+| l20b-future.jpg | 1320x2232 | 158495 | `c5e350aab954ac6105a44e12d985db84fb85995d35470247d62dc55523d7bd4d` |
+| l20b-manylists.jpg | 1320x2232 | 156924 | `cea80310f62b3badd23489983bf071d3b1475a8ad76f1c89c0c0e76471b1e228` |
+| l20b-oversize.jpg | 1320x2232 | 156928 | `c71eb53aca89fb1614b43d90bcd771552aca0be20c7ea2fe71f02ef60f6f52ec` |
+| l20b-overwrite-done.jpg | 1320x2232 | 152459 | `501d0ab0ddf151f43051ff2a156ebd15cdca1eaaf85c426c4110dadf3e917fb6` |
+| l20b-overwrite-preview.jpg | 1320x2232 | 155076 | `89e7de55653eb7d60542a2c399d5d64615f3828c3d132a4347a991cf7beac236` |
+| l20b-speed-changed.jpg | 1320x2232 | 142871 | `696bf88309eaf516c68c3ae205290d270e0f1ab06535633331daa430e7fcdd85` |
+| l20b-speed-restored.jpg | 1320x2232 | 142926 | `73a65bee29feef4d937b1f0b4e8bfeb3afd6cc224c4fb7bdc1a207af750ac2dc` |
+| l20b-toomany.jpg | 1320x2232 | 156869 | `fc58a8b88b4d8ed06a523f9c01c4537254521d2cbdbc16e998908c1bfee3a6f0` |
+
+## Build efcad49d (superseded)
+
+HAP signed `efcad49d5daa74a69eb7985f6aef560c4711c1d9f53d7b600eef8e47a00e29bf` (8,503,487 B), unsigned `e8da72c546fc324d56c657c7c6f4bb7b302e52c699b9a5e5c4f386cdccf9f2a1`, source `83c12eea6660669c99d47600e13ac42d01477137025ee97d78e2af3658066c9a`.
+
+Device: phone 127.0.0.1:10020, 1320x2232, API 26. Raw snapshot_display JPEGs.
+
+First batch 2026-11-15 20:36–22:18 (7 files); second batch 2026-11-16 09:04–09:22 (16 files).
+
+| File | Dimensions | Bytes | SHA-256 |
+|---|---:|---:|---|
+| l20-bad-file.jpg | 1320x2232 | 156957 | `c066067beef462705c4be63bafdeb45997f5acea2669da19821f81acdc3cadb4` |
+| l20-empty.jpg | 1320x2232 | 143895 | `f458570af66e2deedf74f4898778919d236468c32fabd57c867b21ca7af3da86` |
+| l20-export-done.jpg | 1320x2232 | 161043 | `24d98d058d1d9c360ae134c4f68ad6798502063e2bd02e53d8e33bb1e1ca3ad2` |
+| l20-export-picker.jpg | 1320x2232 | 87355 | `21f2c22d5773ba76fae0d45c5d7e46ab0aaccdb4f50c27b9bca18c26bcf71923` |
+| l20-favorite-before.jpg | 1320x2232 | 120056 | `c4da04751a7732bec323e97795ad44ae33a1194c3beecbc65bfd55a5121eb6c9` |
+| l20-favorite-cleared.jpg | 1320x2232 | 119728 | `87a744472644f7adb87be4861ab11ba044703b2d5d2a79d78570fe74ca44d020` |
+| l20-future-schema.jpg | 1320x2232 | 155575 | `577c683c269c9e91c4f2de967ca813d5949e3f51fca9ac886cba1a96f85df82a` |
+| l20-oversize.jpg | 1320x2232 | 140306 | `74da0c3e846e1b8d554ad3b24389e42b2714aa7c9442063c70b2073d36068fdb` |
+| l20-overwrite-done.jpg | 1320x2232 | 139454 | `db0751713d6f73f2b277806a833388ebee27a4a5f9b668007c662c1cc2b4f61a` |
+| l20-overwrite-preview.jpg | 1320x2232 | 141353 | `da6735d1f248598960de8560120f3d82b791e5bd1609d74b3b99c2e91e18a654` |
+| l20-playlist-created.jpg | 1320x2232 | 114959 | `f20606780cfe88c00cddbb01a0594f1e8087a7ec3d8dffa3a9cc1d09dc2b862c` |
+| l20-playlist-empty.jpg | 1320x2232 | 118489 | `800f81a5b3fa589cd8823a43947f96953079819c068a28d31fe43fee6b46c6c0` |
+| l20-playlist-item-added.jpg | 1320x2232 | 120524 | `bfcef51860d0cb2f435bf89c69ec707d41b9bbf9088b40571227497de7884b87` |
+| l20-playlist-restore-done.jpg | 1320x2232 | 139573 | `818ed1d34874435ef37a5a33477df16de4b10f84d80cf9cf5ee09c73a12d595e` |
+| l20-playlist-restored.jpg | 1320x2232 | 120517 | `cc8cc83db23d3d86656e83f32c7324837d0b83f07314970ac9db6d74911bff64` |
+| l20-private-library.jpg | 1320x2232 | 119825 | `197b98f60b1ca931b6ec5aa9844320d510d8cdf6ab0e1ab3b1c49db662aa702f` |
+| l20-restore-done.jpg | 1320x2232 | 159493 | `d0b7b727c7973ee5d9385af1443eb80e3096103fe2c17823f4255246388d6659` |
+| l20-restore-preview.jpg | 1320x2232 | 159565 | `21b1c94a68eccb023482ccf7dd1b42fa3167015e0e22a04d682337b1b8b5d05e` |
+| l20-settings-backup.jpg | 1320x2232 | 157113 | `c62382bfdd0d1597a96ba5903e1ba9ff51b2e0e3f94874e866bf0e291d7b23fb` |
+| l20-speed-changed.jpg | 1320x2232 | 143021 | `3a6e86ff02bc5fb3e420d70e5e029723f7134dcadfdd82a1dc4d3cd4cbcad30d` |
+| l20-speed-restored.jpg | 1320x2232 | 142715 | `9e5ff566b959a0215a9bcb14abb1cea607ab02a5238181b013394d01477e82da` |
+| l20-state-unchanged.jpg | 1320x2232 | 109097 | `9fbe4145778c58894fd67d12c75d085dad80902b75ce1146d10e9dc4b85ca753` |
+| l20-toomany.jpg | 1320x2232 | 140274 | `2606e20584539ed937af620c3f30067c07605a0ccce84532b528550b3acb3ce0` |

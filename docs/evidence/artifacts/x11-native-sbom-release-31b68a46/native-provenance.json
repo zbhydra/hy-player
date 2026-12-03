@@ -1,0 +1,987 @@
+{
+  "scope": "Native ELF inventory for the pinned unsigned Release HAP",
+  "inputs": {
+    "releaseHap": {
+      "path": ".tmp/v02-player-motion-haptics-sdk-20261126/hyplayer-v02-player-motion-haptics-release-unsigned.hap",
+      "sha256": "31b68a4638dad6d963ce965b5ccf2626d0920438a717c59fdc7e220ab2a192c5"
+    },
+    "buildSealSha256": "89738c9415eb9e2ba8c60ba5166b23aa162ff615623302eb71bd0d697ca3df4f",
+    "sourceManifest": {
+      "path": ".tmp/v02-player-motion-haptics-sdk-20261126/combined-source.sha256",
+      "sha256": "b83c4308d73177c0ad29ce3152c50aa5ec0772fedd286067c9da2b58fa22041c"
+    },
+    "priorNativeProvenanceSha256": "288aba8a68b710a56156ffaf8e5a10853cc5fc131f01f5cfe4612db5876eeea5",
+    "priorNativeSealSha256": "37bf270f862432f6314de2b283c64b9e9c064f146325ef5b37aa387badb7fd2d",
+    "k39ReceiptSha256": "615605d8fd50daf7df27a7489b490e1bb61fff733a8b4b9c972a7e306144f9df",
+    "appLinkReplaySealSha256": "c9858eecb2856e60eec6bff51986280ce76ef74930b8fa4fc5dc12b336e10c12",
+    "appLinkReplaySha256": "14bb55c0d61ee0ec8b98895ada3d87a0f32cc261415222b99e01c8aef25769ef",
+    "staticArchiveMembersSha256": "06efbfc102dbc8a65d586b9437f2d97e54d61b3d42aab848e698060d6a7caed6"
+  },
+  "zipEntryCount": 22,
+  "app": {
+    "bundleName": "com.hy.player",
+    "versionName": "1.0.0",
+    "versionCode": 1000000,
+    "debug": false,
+    "compileSdkVersion": "26.0.0.105",
+    "minAPIVersion": 60000020,
+    "targetAPIVersion": 260000026
+  },
+  "sdkToolchain": {
+    "sdkVersion": "26.0.0.105",
+    "appCxxLinkSetting": "c++_static",
+    "appCxxLinkSettingSource": {
+      "path": "entry/build-profile.json5",
+      "sha256": "980e29fb49753bcac3226712773b14ce57ffb616c1a918a9c37a8af57cb620f6"
+    },
+    "availableLlvmNotice": {
+      "sdkRelativePath": "llvm/NOTICE",
+      "sha256": "636907296da575ead84810f7caa8a3c804c4416b7ef8290e3ee103277195bc04"
+    },
+    "staticArchiveMemberAttribution": "verified byte-identical native outputs from prior link replay"
+  },
+  "abis": {
+    "arm64-v8a": {
+      "ffmpeg": {
+        "version": "9.0.2",
+        "sourceUrl": "https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz",
+        "source": {
+          "path": "entry/src/main/cpp/thirdparty/sources/ffmpeg-9.0.2.tar.xz",
+          "sha256": "8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e"
+        },
+        "license": "LGPL-2.1-or-later",
+        "licenseFiles": {
+          "entry/src/main/cpp/thirdparty/licenses/ffmpeg/COPYING.LGPLv2.1": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30",
+          "entry/src/main/cpp/thirdparty/licenses/ffmpeg/COPYING.LGPLv3": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
+          "entry/src/main/cpp/thirdparty/licenses/ffmpeg/LICENSE.md": "2e1d16c72fd74e12063776371da757322f8b77589386532f4fd8634bde7de1af"
+        },
+        "configureFlags": [
+          "--target-os=linux",
+          "--arch=aarch64",
+          "--cpu=armv8-a",
+          "--enable-cross-compile",
+          "--enable-shared",
+          "--disable-static",
+          "--disable-gpl",
+          "--disable-nonfree",
+          "--disable-autodetect",
+          "--disable-network",
+          "--disable-everything",
+          "--enable-zlib",
+          "--enable-demuxer=mov,matroska,avi,asf,flv,mpegps,mpegts,sup,vobsub,ogg,wav,flac,mp3,aac",
+          "--enable-parser=h264,hevc,mpeg4video,mpegvideo,aac,ac3,dca,flac,opus,vorbis,mpegaudio",
+          "--enable-bsf=h264_mp4toannexb,hevc_mp4toannexb,aac_adtstoasc",
+          "--enable-decoder=h264,hevc,mpeg4,mpeg2video,vc1,wmv3,rv40,aac,ac3,eac3,dca,flac,opus,vorbis,mp3,pcm_s16le,pcm_s24le,pcm_s32le,pcm_f32le,pcm_alaw,pcm_mulaw,pgssub,dvdsub",
+          "--enable-protocol=file,pipe",
+          "--disable-programs",
+          "--disable-doc",
+          "--disable-debug",
+          "--disable-avdevice",
+          "--disable-avfilter",
+          "--disable-hardcoded-tables",
+          "--extra-cflags=-O2 -fPIC -ffunction-sections -fdata-sections",
+          "--extra-ldflags=-fuse-ld=lld --rtlib=compiler-rt -Wl,--gc-sections -Wl,-z,relro,-z,now -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384 -Wl,--enable-new-dtags -Wl,--exclude-libs,ALL",
+          "--cc=ohos-clang-arm64.sh"
+        ],
+        "configuration": {
+          "CONFIG_GPL": "0",
+          "CONFIG_NONFREE": "0",
+          "CONFIG_VERSION3": "0",
+          "CONFIG_NETWORK": "0",
+          "CONFIG_SHARED": "1",
+          "CONFIG_STATIC": "0",
+          "CONFIG_LIBASS": "0",
+          "CONFIG_FILE_PROTOCOL": "1",
+          "CONFIG_PIPE_PROTOCOL": "1"
+        },
+        "configPins": {
+          "entry/src/main/cpp/thirdparty/arm64-v8a/build-info/ffmpeg.txt": "9901a76fce39a84180d18406534c58aedb98cf61458c5c7e78b2e65adee7fcd5",
+          "entry/src/main/cpp/thirdparty/arm64-v8a/build-info/ffmpeg/config.h": "4305943de6b5961e7ac197388fa710ace9d81db822e32bae4f280b87d1d8ee34",
+          "entry/src/main/cpp/thirdparty/arm64-v8a/build-info/ffmpeg/config_components.h": "07053ead50e3bb058f2b3c8bde19a7187a808f61f297a127a4655680185d5e38",
+          "entry/src/main/cpp/thirdparty/arm64-v8a/build-info/ffmpeg/config.mak": "d0efbc564fe03b33b7b3ceb595b6ddefec3ee5a071bb74357c8530a866312fec",
+          "entry/src/main/cpp/thirdparty/arm64-v8a/build-info/ffmpeg/config.log": "e61aa6e856debdb246b3cfcd9fe76b17976fe124d7f9fce18f3cc86d25c4b7cb"
+        },
+        "artifactManifest": {
+          "path": "entry/src/main/cpp/thirdparty/arm64-v8a/ARTIFACTS.sha256",
+          "sha256": "fe9d27f85518de0682d2723801e2ff4a906142501c38e749ae87c7152f0ced0c"
+        },
+        "clang": "OHOS (dev) clang version 15.0.4 (llvm-project 00dcd9ccdb860908f60ff11b32239084b0908a08)"
+      },
+      "bundledFiles": {
+        "libavcodec.so.63": {
+          "machine": "AArch64",
+          "soname": "libavcodec.so.63",
+          "needed": [
+            "libswresample.so.7",
+            "libavutil.so.61",
+            "libc.so"
+          ],
+          "path": "libs/arm64-v8a/libavcodec.so.63",
+          "bytes": 3760304,
+          "sha256": "a815889f964b6b9fe44a039cd08bd00b4015b7a949000bbe578f3c5370e45820",
+          "embeddedLicenseLabel": "LGPL version 2.1 or later"
+        },
+        "libavformat.so.63": {
+          "machine": "AArch64",
+          "soname": "libavformat.so.63",
+          "needed": [
+            "libavcodec.so.63",
+            "libavutil.so.61",
+            "libz.so",
+            "libc.so"
+          ],
+          "path": "libs/arm64-v8a/libavformat.so.63",
+          "bytes": 600288,
+          "sha256": "d901737c3c3175729ca239b8fec33594313856cc82a34291116727dc9a6588a1",
+          "embeddedLicenseLabel": "LGPL version 2.1 or later"
+        },
+        "libavutil.so.61": {
+          "machine": "AArch64",
+          "soname": "libavutil.so.61",
+          "needed": [
+            "libc.so"
+          ],
+          "path": "libs/arm64-v8a/libavutil.so.61",
+          "bytes": 685176,
+          "sha256": "3321f76b7e97ddd60ea61a8139d8a4226794d766692b866525eec02540401208",
+          "embeddedLicenseLabel": "LGPL version 2.1 or later"
+        },
+        "libcapability.so": {
+          "machine": "AArch64",
+          "soname": "libcapability.so",
+          "needed": [
+            "libace_napi.z.so",
+            "libhilog_ndk.z.so",
+            "libdeviceinfo_ndk.z.so",
+            "libnative_media_codecbase.so",
+            "libnative_media_core.so",
+            "libc.so"
+          ],
+          "gnuBuildId": "d9aa23d58be81d2ebf1957b4f24cc288b1be3360",
+          "path": "libs/arm64-v8a/libcapability.so",
+          "bytes": 396136,
+          "sha256": "ead800f6ae9bedebed1c5a5d134fb2f9a76b76e657fa2c8b950e358cb1e2b4b1",
+          "sourceManifestPins": {
+            "entry/src/main/cpp/capability/CMakeLists.txt": "7ea3b34a33e26b27942889be2031ff71ba21ac0fd6a2e38a8b6accc6a3e32666",
+            "entry/src/main/cpp/capability/capability_query.cpp": "6142740d14a001fc1bcb05b43abfa8f55f50d158afb2808d644d415c0c140f99",
+            "entry/src/main/cpp/capability/capability_query.h": "ef3b27f4829d510fbb9621583e5ab7d9964b29b743260c9f6d51d9a206a5a97e",
+            "entry/src/main/cpp/capability/napi_init.cpp": "90c5cfd8091b219e5b8ed475d5386d5919d1e80aceeaa31a8ec72a39d6c48ff2",
+            "entry/src/main/cpp/capability/types/libcapability/index.d.ts": "89a03814763d8ae87c1b77976bc3b8508bcc593b44fd79a5a00eb4aa52bca4a9",
+            "entry/src/main/cpp/capability/types/libcapability/oh-package.json5": "f4f48315c7090b97138e779dfe22f4a0a29f6934fc9b60a162b34dc794a623dd"
+          },
+          "bindingPackageVersion": "1.0.0",
+          "staticArchiveMembers": {
+            "llvm/lib/aarch64-linux-ohos/libunwind.a": [
+              "UnwindRegistersRestore.S.o",
+              "libunwind.cpp.o",
+              "UnwindRegistersSave.S.o",
+              "UnwindLevel1.c.o"
+            ],
+            "llvm/lib/aarch64-linux-ohos/libc++_static.a": [
+              "cxa_guard.cpp.o",
+              "cxa_exception_storage.cpp.o",
+              "cxa_demangle.cpp.o",
+              "cxa_default_handlers.cpp.o",
+              "cxa_handlers.cpp.o",
+              "stdlib_exception.cpp.o",
+              "stdlib_stdexcept.cpp.o",
+              "abort_message.cpp.o",
+              "fallback_malloc.cpp.o",
+              "stdlib_typeinfo.cpp.o",
+              "cxa_virtual.cpp.o",
+              "private_typeinfo.cpp.o",
+              "stdlib_new_delete.cpp.o",
+              "cxa_exception.cpp.o",
+              "cxa_personality.cpp.o",
+              "stdexcept.cpp.o",
+              "string.cpp.o"
+            ]
+          },
+          "linkedSdkStartupSections": {
+            "llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtbegin.o": {
+              "mapSections": {
+                ".text.__do_init": 116,
+                ".text.__do_fini": 196,
+                ".init_array": 8,
+                ".fini_array": 8,
+                ".data.__dso_handle": 8,
+                ".bss.__do_init.__initialized": 1,
+                ".bss.__do_init.__object": 64,
+                ".bss.__do_fini.__finalized": 1,
+                ".debug_info": 199,
+                ".debug_abbrev": 178,
+                ".debug_rnglists": 24,
+                ".debug_line": 236,
+                ".debug_str_offsets": 68,
+                ".debug_addr": 80,
+                ".debug_frame": 104
+              },
+              "nonzeroAddressSections": {
+                ".text.__do_init": 116,
+                ".text.__do_fini": 196,
+                ".init_array": 8,
+                ".fini_array": 8,
+                ".data.__dso_handle": 8,
+                ".bss.__do_init.__initialized": 1,
+                ".bss.__do_init.__object": 64,
+                ".bss.__do_fini.__finalized": 1
+              }
+            },
+            "llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtend.o": {
+              "mapSections": {
+                ".debug_info": 76,
+                ".debug_abbrev": 98,
+                ".debug_line": 92,
+                ".debug_str_offsets": 36,
+                ".debug_addr": 16
+              },
+              "nonzeroAddressSections": {}
+            },
+            "sysroot/usr/lib/aarch64-linux-ohos/crti.o": {
+              "mapSections": {
+                ".note.ohos.ident": 28,
+                ".init": 12,
+                ".fini": 12,
+                ".debug_info": 325,
+                ".debug_abbrev": 31,
+                ".debug_aranges": 64,
+                ".debug_rnglists": 33,
+                ".debug_line": 113
+              },
+              "nonzeroAddressSections": {
+                ".note.ohos.ident": 28,
+                ".init": 12,
+                ".fini": 12
+              }
+            },
+            "sysroot/usr/lib/aarch64-linux-ohos/crtn.o": {
+              "mapSections": {
+                ".eh_frame+0x14": 20,
+                ".eh_frame+0x28": 72,
+                ".text.__emutls_unregister_key": 8,
+                ".text.__on_dlclose_late": 28,
+                ".init": 8,
+                ".fini": 8,
+                ".fini_array.0": 8,
+                ".debug_info": 347,
+                ".debug_abbrev": 97,
+                ".debug_aranges": 64,
+                ".debug_rnglists": 56,
+                ".debug_line": 227,
+                ".debug_str_offsets": 28,
+                ".debug_addr": 24
+              },
+              "nonzeroAddressSections": {
+                ".eh_frame+0x14": 20,
+                ".eh_frame+0x28": 72,
+                ".text.__emutls_unregister_key": 8,
+                ".text.__on_dlclose_late": 28,
+                ".init": 8,
+                ".fini": 8,
+                ".fini_array.0": 8
+              }
+            }
+          },
+          "linkMapSha256": "776dd231a21c49206a634cc447313ee6cafcd6262ceb9c27263999b73287c94a",
+          "whyExtractSha256": "0f0778daa11a5ed2d25dd0d21b808c855758e7cd0c933ec539d1e03366995018"
+        },
+        "libsubtitlepgs.so": {
+          "machine": "AArch64",
+          "soname": "libsubtitlepgs.so",
+          "needed": [
+            "libavformat.so.63",
+            "libavcodec.so.63",
+            "libavutil.so.61",
+            "libswresample.so.7",
+            "libace_napi.z.so",
+            "libc.so"
+          ],
+          "gnuBuildId": "3c9ba4ce8c55d8bd38fafe522c831a760c36bd1a",
+          "path": "libs/arm64-v8a/libsubtitlepgs.so",
+          "bytes": 461240,
+          "sha256": "0fcc2a5c0546f68888c6b74708e2254be99bbbc979d5dd31864e69e92d314adb",
+          "sourceManifestPins": {
+            "entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp": "3ea8362da9accee93071560aa17be03325a6ff0f8def09c62932d4c7c39d24d0",
+            "entry/src/main/cpp/networkdemux/ReadOnlyAvio.h": "69d84b7e96cca414805e24e2f07ce25cc63a50074da8e5605b0866898f93f4f9",
+            "entry/src/main/cpp/subtitlepgs/CMakeLists.txt": "7982432b103f649a52859ed0a040fa466dba711d821049b58b9a7f4cc7e750e3",
+            "entry/src/main/cpp/subtitlepgs/PgsNapi.cpp": "8365bb0c867f32ed2cdd5dfa9824272900222169c26208afac9ba2fe4c9b9327",
+            "entry/src/main/cpp/subtitlepgs/PgsTrack.cpp": "bf3eaf37fe5beee76416a380856040ee8da3c2ad144d912fc2d5c76dfd55edfa",
+            "entry/src/main/cpp/subtitlepgs/PgsTrack.h": "fc7213b494e78426e69fed43dfd76c726a2f07950c55b73f33194a5adbb3e8e2",
+            "entry/src/main/cpp/subtitlepgs/VobSubPair.cpp": "72685e067d5413addbf171883f0db7b79dfd1560ed1f577e31917d63f2403401",
+            "entry/src/main/cpp/subtitlepgs/VobSubPair.h": "3c03dc76cc5265f3b58a4c31f3a9ced926f1e97991dd930caa2bb4e0fec7f398",
+            "entry/src/main/cpp/subtitlepgs/relro-padding.ld": "eaf4f62277223469aba8dd4843cc9cbe8fd4737288fc2c04b836811e3fe20cd6",
+            "entry/src/main/cpp/subtitlepgs/types/libsubtitlepgs/index.d.ts": "f484ab911e3af3dea29747e4248a2bf5dec2ba3da6203228a37d3d7837e62b3e",
+            "entry/src/main/cpp/subtitlepgs/types/libsubtitlepgs/oh-package.json5": "446723807c5c49f169a2692db934ebbc5e6c263c0a53cf1d65302ccbb2c240c1"
+          },
+          "bindingPackageVersion": "1.0.0",
+          "staticArchiveMembers": {
+            "llvm/lib/aarch64-linux-ohos/libunwind.a": [
+              "UnwindRegistersRestore.S.o",
+              "libunwind.cpp.o",
+              "UnwindRegistersSave.S.o",
+              "UnwindLevel1.c.o"
+            ],
+            "llvm/lib/aarch64-linux-ohos/libc++_static.a": [
+              "cxa_exception_storage.cpp.o",
+              "cxa_demangle.cpp.o",
+              "cxa_default_handlers.cpp.o",
+              "cxa_handlers.cpp.o",
+              "stdlib_exception.cpp.o",
+              "stdlib_stdexcept.cpp.o",
+              "abort_message.cpp.o",
+              "fallback_malloc.cpp.o",
+              "stdlib_typeinfo.cpp.o",
+              "cxa_virtual.cpp.o",
+              "private_typeinfo.cpp.o",
+              "stdlib_new_delete.cpp.o",
+              "cxa_exception.cpp.o",
+              "cxa_personality.cpp.o",
+              "chrono.cpp.o",
+              "memory.cpp.o",
+              "condition_variable_destructor.cpp.o",
+              "condition_variable.cpp.o",
+              "mutex.cpp.o",
+              "mutex_destructor.cpp.o",
+              "new.cpp.o",
+              "stdexcept.cpp.o",
+              "string.cpp.o",
+              "cxa_guard.cpp.o",
+              "system_error.cpp.o",
+              "exception.cpp.o",
+              "future.cpp.o",
+              "thread.cpp.o"
+            ]
+          },
+          "linkedSdkStartupSections": {
+            "llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtbegin.o": {
+              "mapSections": {
+                ".text.__do_init": 116,
+                ".text.__do_fini": 196,
+                ".init_array": 8,
+                ".fini_array": 8,
+                ".data.__dso_handle": 8,
+                ".bss.__do_init.__initialized": 1,
+                ".bss.__do_init.__object": 64,
+                ".bss.__do_fini.__finalized": 1,
+                ".debug_info": 199,
+                ".debug_abbrev": 178,
+                ".debug_rnglists": 24,
+                ".debug_line": 236,
+                ".debug_str_offsets": 68,
+                ".debug_addr": 80,
+                ".debug_frame": 104
+              },
+              "nonzeroAddressSections": {
+                ".text.__do_init": 116,
+                ".text.__do_fini": 196,
+                ".init_array": 8,
+                ".fini_array": 8,
+                ".data.__dso_handle": 8,
+                ".bss.__do_init.__initialized": 1,
+                ".bss.__do_init.__object": 64,
+                ".bss.__do_fini.__finalized": 1
+              }
+            },
+            "llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtend.o": {
+              "mapSections": {
+                ".debug_info": 76,
+                ".debug_abbrev": 98,
+                ".debug_line": 92,
+                ".debug_str_offsets": 36,
+                ".debug_addr": 16
+              },
+              "nonzeroAddressSections": {}
+            },
+            "sysroot/usr/lib/aarch64-linux-ohos/crti.o": {
+              "mapSections": {
+                ".note.ohos.ident": 28,
+                ".init": 12,
+                ".fini": 12,
+                ".debug_info": 325,
+                ".debug_abbrev": 31,
+                ".debug_aranges": 64,
+                ".debug_rnglists": 33,
+                ".debug_line": 113
+              },
+              "nonzeroAddressSections": {
+                ".note.ohos.ident": 28,
+                ".init": 12,
+                ".fini": 12
+              }
+            },
+            "sysroot/usr/lib/aarch64-linux-ohos/crtn.o": {
+              "mapSections": {
+                ".eh_frame+0x14": 20,
+                ".eh_frame+0x28": 72,
+                ".text.__emutls_unregister_key": 8,
+                ".text.__on_dlclose_late": 28,
+                ".init": 8,
+                ".fini": 8,
+                ".fini_array.0": 8,
+                ".debug_info": 347,
+                ".debug_abbrev": 97,
+                ".debug_aranges": 64,
+                ".debug_rnglists": 56,
+                ".debug_line": 227,
+                ".debug_str_offsets": 28,
+                ".debug_addr": 24
+              },
+              "nonzeroAddressSections": {
+                ".eh_frame+0x14": 20,
+                ".eh_frame+0x28": 72,
+                ".text.__emutls_unregister_key": 8,
+                ".text.__on_dlclose_late": 28,
+                ".init": 8,
+                ".fini": 8,
+                ".fini_array.0": 8
+              }
+            }
+          },
+          "linkMapSha256": "065b8e7ef81ec80773edd865d701a610214463860a0600a09f64d5b486bd5ce8",
+          "whyExtractSha256": "92ae29fb68737c51578293763cd3800dce4614c73b303e6eda235be8d5daac84"
+        },
+        "libswresample.so.7": {
+          "machine": "AArch64",
+          "soname": "libswresample.so.7",
+          "needed": [
+            "libavutil.so.61",
+            "libc.so"
+          ],
+          "path": "libs/arm64-v8a/libswresample.so.7",
+          "bytes": 92056,
+          "sha256": "6e82b13f93c4c54c32d39e483cb1afc8bbe2fad30ebe63558447d2f4d38e3356",
+          "embeddedLicenseLabel": "LGPL version 2.1 or later"
+        }
+      },
+      "sdkExternalStubs": {
+        "libace_napi.z.so": [
+          "sysroot/usr/lib/aarch64-linux-ohos/libace_napi.z.so"
+        ],
+        "libc.so": [
+          "sysroot/usr/lib/aarch64-linux-ohos/libc.so"
+        ],
+        "libdeviceinfo_ndk.z.so": [
+          "sysroot/usr/lib/aarch64-linux-ohos/libdeviceinfo_ndk.z.so"
+        ],
+        "libhilog_ndk.z.so": [
+          "sysroot/usr/lib/aarch64-linux-ohos/libhilog_ndk.z.so"
+        ],
+        "libnative_media_codecbase.so": [
+          "sysroot/usr/lib/aarch64-linux-ohos/libnative_media_codecbase.so"
+        ],
+        "libnative_media_core.so": [
+          "sysroot/usr/lib/aarch64-linux-ohos/libnative_media_core.so"
+        ],
+        "libz.so": [
+          "sysroot/usr/lib/aarch64-linux-ohos/libz.so"
+        ]
+      },
+      "staticSdkArchives": {
+        "llvm/lib/aarch64-linux-ohos/libunwind.a": {
+          "sha256": "36c3afeadfaab306eea0e8acff5cba213f30f6c76b5a196684aa108a05c42b1a",
+          "bytes": 295834
+        },
+        "llvm/lib/aarch64-linux-ohos/libc++_static.a": {
+          "sha256": "016cdf33701e874169734023eaecedea901df60af0530d555e609f6e5383ce5b",
+          "bytes": 10707806
+        }
+      },
+      "linkedSdkStartupObjects": {
+        "llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtbegin.o": {
+          "sha256": "e71299ccd36493ac83208d6b572a2af34867930d88f0897b84ffb0e299fb47b5",
+          "bytes": 7632
+        },
+        "llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtend.o": {
+          "sha256": "57947d3ba00d1992f8e594fff21b0f55bcd071e5e858d56b3027d913c193f03f",
+          "bytes": 3328
+        },
+        "sysroot/usr/lib/aarch64-linux-ohos/crti.o": {
+          "sha256": "acd36f459fa8ec56d01790ee5bbb5502fe2a5b16176c8b054ee0b00aea5e4fc7",
+          "bytes": 3208
+        },
+        "sysroot/usr/lib/aarch64-linux-ohos/crtn.o": {
+          "sha256": "44b9542e25012109ae5ad38b56889a2aa99f4690a4ea37795b1b769d43abe3e1",
+          "bytes": 6344
+        }
+      },
+      "trackedAdvisoryFeatureSwitches": {
+        "CONFIG_HLS_DEMUXER": 0,
+        "CONFIG_HLS_MUXER": 0,
+        "CONFIG_MBEDTLS": 0,
+        "CONFIG_NETWORK": 0,
+        "CONFIG_RTSP_DEMUXER": 0,
+        "CONFIG_RTSP_MUXER": 0,
+        "CONFIG_TLS_PROTOCOL": 0
+      }
+    },
+    "x86_64": {
+      "ffmpeg": {
+        "version": "9.0.2",
+        "sourceUrl": "https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz",
+        "source": {
+          "path": "entry/src/main/cpp/thirdparty/sources/ffmpeg-9.0.2.tar.xz",
+          "sha256": "8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e"
+        },
+        "license": "LGPL-2.1-or-later",
+        "licenseFiles": {
+          "entry/src/main/cpp/thirdparty/licenses/ffmpeg/COPYING.LGPLv2.1": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30",
+          "entry/src/main/cpp/thirdparty/licenses/ffmpeg/COPYING.LGPLv3": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
+          "entry/src/main/cpp/thirdparty/licenses/ffmpeg/LICENSE.md": "2e1d16c72fd74e12063776371da757322f8b77589386532f4fd8634bde7de1af"
+        },
+        "configureFlags": [
+          "--target-os=linux",
+          "--arch=x86_64",
+          "--cpu=x86-64",
+          "--enable-cross-compile",
+          "--enable-shared",
+          "--disable-static",
+          "--disable-gpl",
+          "--disable-nonfree",
+          "--disable-autodetect",
+          "--disable-network",
+          "--disable-everything",
+          "--enable-zlib",
+          "--enable-demuxer=mov,matroska,avi,asf,flv,mpegps,mpegts,sup,vobsub,ogg,wav,flac,mp3,aac",
+          "--enable-parser=h264,hevc,mpeg4video,mpegvideo,aac,ac3,dca,flac,opus,vorbis,mpegaudio",
+          "--enable-bsf=h264_mp4toannexb,hevc_mp4toannexb,aac_adtstoasc",
+          "--enable-decoder=h264,hevc,mpeg4,mpeg2video,vc1,wmv3,rv40,aac,ac3,eac3,dca,flac,opus,vorbis,mp3,pcm_s16le,pcm_s24le,pcm_s32le,pcm_f32le,pcm_alaw,pcm_mulaw,pgssub,dvdsub",
+          "--enable-protocol=file,pipe",
+          "--disable-programs",
+          "--disable-doc",
+          "--disable-debug",
+          "--disable-avdevice",
+          "--disable-avfilter",
+          "--disable-hardcoded-tables",
+          "--extra-cflags=-O2 -fPIC -ffunction-sections -fdata-sections",
+          "--extra-ldflags=-fuse-ld=lld --rtlib=compiler-rt -Wl,--gc-sections -Wl,-z,relro,-z,now -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384 -Wl,--enable-new-dtags -Wl,--exclude-libs,ALL",
+          "--cc=ohos-clang-x86_64.sh"
+        ],
+        "configuration": {
+          "CONFIG_GPL": "0",
+          "CONFIG_NONFREE": "0",
+          "CONFIG_VERSION3": "0",
+          "CONFIG_NETWORK": "0",
+          "CONFIG_SHARED": "1",
+          "CONFIG_STATIC": "0",
+          "CONFIG_LIBASS": "0",
+          "CONFIG_FILE_PROTOCOL": "1",
+          "CONFIG_PIPE_PROTOCOL": "1"
+        },
+        "configPins": {
+          "entry/src/main/cpp/thirdparty/x86_64/build-info/ffmpeg.txt": "67bfc6c2002563a46543e3790258bfc78ab746762c5cd94e0a2772e927857977",
+          "entry/src/main/cpp/thirdparty/x86_64/build-info/ffmpeg/config.h": "e831c9dad6b11ac0be0254b0010d5283215c6fbb379aa90e04daadeb1e6d4a19",
+          "entry/src/main/cpp/thirdparty/x86_64/build-info/ffmpeg/config_components.h": "07053ead50e3bb058f2b3c8bde19a7187a808f61f297a127a4655680185d5e38",
+          "entry/src/main/cpp/thirdparty/x86_64/build-info/ffmpeg/config.mak": "3d90cfaf78112d2f0ff1b2aaceabd7953180755c84af2da09754bb3b24a0882d",
+          "entry/src/main/cpp/thirdparty/x86_64/build-info/ffmpeg/config.log": "e2513305dda58c94127fc3250c55391de2f8d038f3b2c3f04c87a3a8afa55a11"
+        },
+        "artifactManifest": {
+          "path": "entry/src/main/cpp/thirdparty/x86_64/ARTIFACTS.sha256",
+          "sha256": "c3de97094d9c9b6b2cfcb40d6fa85f991d1306555cc11209d0bf1e60cbd2d3d3"
+        },
+        "clang": "OHOS (dev) clang version 15.0.4 (llvm-project 00dcd9ccdb860908f60ff11b32239084b0908a08)"
+      },
+      "bundledFiles": {
+        "libavcodec.so.63": {
+          "machine": "Advanced Micro Devices X86-64",
+          "soname": "libavcodec.so.63",
+          "needed": [
+            "libswresample.so.7",
+            "libavutil.so.61",
+            "libc.so"
+          ],
+          "path": "libs/x86_64/libavcodec.so.63",
+          "bytes": 5003368,
+          "sha256": "47d51b6d540d664954da5de3e63dea5d47a0a2c580260646571d6bf1aa26ee61",
+          "embeddedLicenseLabel": "LGPL version 2.1 or later"
+        },
+        "libavformat.so.63": {
+          "machine": "Advanced Micro Devices X86-64",
+          "soname": "libavformat.so.63",
+          "needed": [
+            "libavcodec.so.63",
+            "libavutil.so.61",
+            "libz.so",
+            "libc.so"
+          ],
+          "path": "libs/x86_64/libavformat.so.63",
+          "bytes": 630024,
+          "sha256": "8e91ebfd0cb172466c8b2917afffce78266852834a2b6866a2fbd7599e20203b",
+          "embeddedLicenseLabel": "LGPL version 2.1 or later"
+        },
+        "libavutil.so.61": {
+          "machine": "Advanced Micro Devices X86-64",
+          "soname": "libavutil.so.61",
+          "needed": [
+            "libc.so"
+          ],
+          "path": "libs/x86_64/libavutil.so.61",
+          "bytes": 836992,
+          "sha256": "0172b5e23e54625f803af9ae151a0769f18be0dcd193d667157920155bb97001",
+          "embeddedLicenseLabel": "LGPL version 2.1 or later"
+        },
+        "libcapability.so": {
+          "machine": "Advanced Micro Devices X86-64",
+          "soname": "libcapability.so",
+          "needed": [
+            "libace_napi.z.so",
+            "libhilog_ndk.z.so",
+            "libdeviceinfo_ndk.z.so",
+            "libnative_media_codecbase.so",
+            "libnative_media_core.so",
+            "libc.so"
+          ],
+          "gnuBuildId": "096bc42b97f0136d6b2b050a29a6210b8c272ef3",
+          "path": "libs/x86_64/libcapability.so",
+          "bytes": 406672,
+          "sha256": "50f13a3057cd863badaed65851e827d751075337fdc9487527ae6a89d4a79587",
+          "sourceManifestPins": {
+            "entry/src/main/cpp/capability/CMakeLists.txt": "7ea3b34a33e26b27942889be2031ff71ba21ac0fd6a2e38a8b6accc6a3e32666",
+            "entry/src/main/cpp/capability/capability_query.cpp": "6142740d14a001fc1bcb05b43abfa8f55f50d158afb2808d644d415c0c140f99",
+            "entry/src/main/cpp/capability/capability_query.h": "ef3b27f4829d510fbb9621583e5ab7d9964b29b743260c9f6d51d9a206a5a97e",
+            "entry/src/main/cpp/capability/napi_init.cpp": "90c5cfd8091b219e5b8ed475d5386d5919d1e80aceeaa31a8ec72a39d6c48ff2",
+            "entry/src/main/cpp/capability/types/libcapability/index.d.ts": "89a03814763d8ae87c1b77976bc3b8508bcc593b44fd79a5a00eb4aa52bca4a9",
+            "entry/src/main/cpp/capability/types/libcapability/oh-package.json5": "f4f48315c7090b97138e779dfe22f4a0a29f6934fc9b60a162b34dc794a623dd"
+          },
+          "bindingPackageVersion": "1.0.0",
+          "staticArchiveMembers": {
+            "llvm/lib/x86_64-linux-ohos/libunwind.a": [
+              "UnwindRegistersRestore.S.o",
+              "libunwind.cpp.o",
+              "UnwindRegistersSave.S.o",
+              "UnwindLevel1.c.o"
+            ],
+            "llvm/lib/x86_64-linux-ohos/libc++_static.a": [
+              "cxa_guard.cpp.o",
+              "cxa_exception_storage.cpp.o",
+              "cxa_demangle.cpp.o",
+              "cxa_default_handlers.cpp.o",
+              "cxa_handlers.cpp.o",
+              "stdlib_exception.cpp.o",
+              "stdlib_stdexcept.cpp.o",
+              "abort_message.cpp.o",
+              "fallback_malloc.cpp.o",
+              "stdlib_typeinfo.cpp.o",
+              "cxa_virtual.cpp.o",
+              "private_typeinfo.cpp.o",
+              "stdlib_new_delete.cpp.o",
+              "cxa_exception.cpp.o",
+              "cxa_personality.cpp.o",
+              "stdexcept.cpp.o",
+              "string.cpp.o"
+            ]
+          },
+          "linkedSdkStartupSections": {
+            "llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtbegin.o": {
+              "mapSections": {
+                ".text.__do_init": 71,
+                ".text.__do_fini": 125,
+                ".init_array": 8,
+                ".fini_array": 8,
+                ".data.__dso_handle": 8,
+                ".bss.__do_init.__initialized": 1,
+                ".bss.__do_init.__object": 64,
+                ".bss.__do_fini.__finalized": 1,
+                ".debug_info": 199,
+                ".debug_abbrev": 178,
+                ".debug_rnglists": 23,
+                ".debug_line": 170,
+                ".debug_str_offsets": 68,
+                ".debug_addr": 80,
+                ".debug_frame": 104
+              },
+              "nonzeroAddressSections": {
+                ".text.__do_init": 71,
+                ".text.__do_fini": 125,
+                ".init_array": 8,
+                ".fini_array": 8,
+                ".data.__dso_handle": 8,
+                ".bss.__do_init.__initialized": 1,
+                ".bss.__do_init.__object": 64,
+                ".bss.__do_fini.__finalized": 1
+              }
+            },
+            "llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtend.o": {
+              "mapSections": {
+                ".debug_info": 76,
+                ".debug_abbrev": 98,
+                ".debug_line": 92,
+                ".debug_str_offsets": 36,
+                ".debug_addr": 16
+              },
+              "nonzeroAddressSections": {}
+            },
+            "sysroot/usr/lib/x86_64-linux-ohos/crti.o": {
+              "mapSections": {
+                ".note.ohos.ident": 28,
+                ".init": 1,
+                ".fini": 1,
+                ".debug_info": 342,
+                ".debug_abbrev": 31,
+                ".debug_aranges": 64,
+                ".debug_rnglists": 33,
+                ".debug_line": 107
+              },
+              "nonzeroAddressSections": {
+                ".note.ohos.ident": 28,
+                ".init": 1,
+                ".fini": 1
+              }
+            },
+            "sysroot/usr/lib/x86_64-linux-ohos/crtn.o": {
+              "mapSections": {
+                ".eh_frame+0x18": 64,
+                ".text.__emutls_unregister_key": 6,
+                ".text.__on_dlclose_late": 11,
+                ".init": 2,
+                ".fini": 2,
+                ".fini_array.0": 8,
+                ".debug_info": 364,
+                ".debug_abbrev": 97,
+                ".debug_aranges": 64,
+                ".debug_rnglists": 56,
+                ".debug_line": 227,
+                ".debug_str_offsets": 28,
+                ".debug_addr": 24
+              },
+              "nonzeroAddressSections": {
+                ".eh_frame+0x18": 64,
+                ".text.__emutls_unregister_key": 6,
+                ".text.__on_dlclose_late": 11,
+                ".init": 2,
+                ".fini": 2,
+                ".fini_array.0": 8
+              }
+            }
+          },
+          "linkMapSha256": "cfae07db8e84f25dc7ffec2fc7fb37c1830ba1f2000a8c9609a88cb822a72a18",
+          "whyExtractSha256": "7c0e6bf5d82fe9e5eb663a9318153f66919c0ac5c21eaaa72b03e9ce1a986ca0"
+        },
+        "libsubtitlepgs.so": {
+          "machine": "Advanced Micro Devices X86-64",
+          "soname": "libsubtitlepgs.so",
+          "needed": [
+            "libavformat.so.63",
+            "libavcodec.so.63",
+            "libavutil.so.61",
+            "libswresample.so.7",
+            "libace_napi.z.so",
+            "libc.so"
+          ],
+          "gnuBuildId": "71ffda9c6905106a3eb5ca7db6ed4e689b9dcfc2",
+          "path": "libs/x86_64/libsubtitlepgs.so",
+          "bytes": 461248,
+          "sha256": "8504400a279c364233697bf97e718218672e013ee6440d7234a0ebe589a96824",
+          "sourceManifestPins": {
+            "entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp": "3ea8362da9accee93071560aa17be03325a6ff0f8def09c62932d4c7c39d24d0",
+            "entry/src/main/cpp/networkdemux/ReadOnlyAvio.h": "69d84b7e96cca414805e24e2f07ce25cc63a50074da8e5605b0866898f93f4f9",
+            "entry/src/main/cpp/subtitlepgs/CMakeLists.txt": "7982432b103f649a52859ed0a040fa466dba711d821049b58b9a7f4cc7e750e3",
+            "entry/src/main/cpp/subtitlepgs/PgsNapi.cpp": "8365bb0c867f32ed2cdd5dfa9824272900222169c26208afac9ba2fe4c9b9327",
+            "entry/src/main/cpp/subtitlepgs/PgsTrack.cpp": "bf3eaf37fe5beee76416a380856040ee8da3c2ad144d912fc2d5c76dfd55edfa",
+            "entry/src/main/cpp/subtitlepgs/PgsTrack.h": "fc7213b494e78426e69fed43dfd76c726a2f07950c55b73f33194a5adbb3e8e2",
+            "entry/src/main/cpp/subtitlepgs/VobSubPair.cpp": "72685e067d5413addbf171883f0db7b79dfd1560ed1f577e31917d63f2403401",
+            "entry/src/main/cpp/subtitlepgs/VobSubPair.h": "3c03dc76cc5265f3b58a4c31f3a9ced926f1e97991dd930caa2bb4e0fec7f398",
+            "entry/src/main/cpp/subtitlepgs/relro-padding.ld": "eaf4f62277223469aba8dd4843cc9cbe8fd4737288fc2c04b836811e3fe20cd6",
+            "entry/src/main/cpp/subtitlepgs/types/libsubtitlepgs/index.d.ts": "f484ab911e3af3dea29747e4248a2bf5dec2ba3da6203228a37d3d7837e62b3e",
+            "entry/src/main/cpp/subtitlepgs/types/libsubtitlepgs/oh-package.json5": "446723807c5c49f169a2692db934ebbc5e6c263c0a53cf1d65302ccbb2c240c1"
+          },
+          "bindingPackageVersion": "1.0.0",
+          "staticArchiveMembers": {
+            "llvm/lib/x86_64-linux-ohos/libunwind.a": [
+              "UnwindRegistersRestore.S.o",
+              "libunwind.cpp.o",
+              "UnwindRegistersSave.S.o",
+              "UnwindLevel1.c.o"
+            ],
+            "llvm/lib/x86_64-linux-ohos/libc++_static.a": [
+              "cxa_exception_storage.cpp.o",
+              "cxa_demangle.cpp.o",
+              "cxa_default_handlers.cpp.o",
+              "cxa_handlers.cpp.o",
+              "stdlib_exception.cpp.o",
+              "stdlib_stdexcept.cpp.o",
+              "abort_message.cpp.o",
+              "fallback_malloc.cpp.o",
+              "stdlib_typeinfo.cpp.o",
+              "cxa_virtual.cpp.o",
+              "private_typeinfo.cpp.o",
+              "stdlib_new_delete.cpp.o",
+              "cxa_exception.cpp.o",
+              "cxa_personality.cpp.o",
+              "chrono.cpp.o",
+              "memory.cpp.o",
+              "condition_variable_destructor.cpp.o",
+              "condition_variable.cpp.o",
+              "mutex.cpp.o",
+              "mutex_destructor.cpp.o",
+              "new.cpp.o",
+              "stdexcept.cpp.o",
+              "string.cpp.o",
+              "cxa_guard.cpp.o",
+              "system_error.cpp.o",
+              "exception.cpp.o",
+              "future.cpp.o",
+              "thread.cpp.o"
+            ]
+          },
+          "linkedSdkStartupSections": {
+            "llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtbegin.o": {
+              "mapSections": {
+                ".text.__do_init": 71,
+                ".text.__do_fini": 125,
+                ".init_array": 8,
+                ".fini_array": 8,
+                ".data.__dso_handle": 8,
+                ".bss.__do_init.__initialized": 1,
+                ".bss.__do_init.__object": 64,
+                ".bss.__do_fini.__finalized": 1,
+                ".debug_info": 199,
+                ".debug_abbrev": 178,
+                ".debug_rnglists": 23,
+                ".debug_line": 170,
+                ".debug_str_offsets": 68,
+                ".debug_addr": 80,
+                ".debug_frame": 104
+              },
+              "nonzeroAddressSections": {
+                ".text.__do_init": 71,
+                ".text.__do_fini": 125,
+                ".init_array": 8,
+                ".fini_array": 8,
+                ".data.__dso_handle": 8,
+                ".bss.__do_init.__initialized": 1,
+                ".bss.__do_init.__object": 64,
+                ".bss.__do_fini.__finalized": 1
+              }
+            },
+            "llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtend.o": {
+              "mapSections": {
+                ".debug_info": 76,
+                ".debug_abbrev": 98,
+                ".debug_line": 92,
+                ".debug_str_offsets": 36,
+                ".debug_addr": 16
+              },
+              "nonzeroAddressSections": {}
+            },
+            "sysroot/usr/lib/x86_64-linux-ohos/crti.o": {
+              "mapSections": {
+                ".note.ohos.ident": 28,
+                ".init": 1,
+                ".fini": 1,
+                ".debug_info": 342,
+                ".debug_abbrev": 31,
+                ".debug_aranges": 64,
+                ".debug_rnglists": 33,
+                ".debug_line": 107
+              },
+              "nonzeroAddressSections": {
+                ".note.ohos.ident": 28,
+                ".init": 1,
+                ".fini": 1
+              }
+            },
+            "sysroot/usr/lib/x86_64-linux-ohos/crtn.o": {
+              "mapSections": {
+                ".eh_frame+0x18": 64,
+                ".text.__emutls_unregister_key": 6,
+                ".text.__on_dlclose_late": 11,
+                ".init": 2,
+                ".fini": 2,
+                ".fini_array.0": 8,
+                ".debug_info": 364,
+                ".debug_abbrev": 97,
+                ".debug_aranges": 64,
+                ".debug_rnglists": 56,
+                ".debug_line": 227,
+                ".debug_str_offsets": 28,
+                ".debug_addr": 24
+              },
+              "nonzeroAddressSections": {
+                ".eh_frame+0x18": 64,
+                ".text.__emutls_unregister_key": 6,
+                ".text.__on_dlclose_late": 11,
+                ".init": 2,
+                ".fini": 2,
+                ".fini_array.0": 8
+              }
+            }
+          },
+          "linkMapSha256": "e4a301a025f31b1439bdd123be7e462a922baf5701ae6220d82c221f1c43a8f1",
+          "whyExtractSha256": "2d515b05e854e4199ca5e63b93440e7417a35cc363429a16349b89c4c24aec0d"
+        },
+        "libswresample.so.7": {
+          "machine": "Advanced Micro Devices X86-64",
+          "soname": "libswresample.so.7",
+          "needed": [
+            "libavutil.so.61",
+            "libc.so"
+          ],
+          "path": "libs/x86_64/libswresample.so.7",
+          "bytes": 135656,
+          "sha256": "1e970938a61b34dacb83864c1adb24f1b39267238cb5f6ff0923c1cd0d166902",
+          "embeddedLicenseLabel": "LGPL version 2.1 or later"
+        }
+      },
+      "sdkExternalStubs": {
+        "libace_napi.z.so": [
+          "sysroot/usr/lib/x86_64-linux-ohos/libace_napi.z.so"
+        ],
+        "libc.so": [
+          "sysroot/usr/lib/x86_64-linux-ohos/libc.so"
+        ],
+        "libdeviceinfo_ndk.z.so": [
+          "sysroot/usr/lib/x86_64-linux-ohos/libdeviceinfo_ndk.z.so"
+        ],
+        "libhilog_ndk.z.so": [
+          "sysroot/usr/lib/x86_64-linux-ohos/libhilog_ndk.z.so"
+        ],
+        "libnative_media_codecbase.so": [
+          "sysroot/usr/lib/x86_64-linux-ohos/libnative_media_codecbase.so"
+        ],
+        "libnative_media_core.so": [
+          "sysroot/usr/lib/x86_64-linux-ohos/libnative_media_core.so"
+        ],
+        "libz.so": [
+          "sysroot/usr/lib/x86_64-linux-ohos/libz.so"
+        ]
+      },
+      "staticSdkArchives": {
+        "llvm/lib/x86_64-linux-ohos/libunwind.a": {
+          "sha256": "a96d8685f7b4fcba2399d2f158a6d22a01830bb0dece5f91dc256567b1178e3e",
+          "bytes": 287500
+        },
+        "llvm/lib/x86_64-linux-ohos/libc++_static.a": {
+          "sha256": "b2018780e31cccd0a9bbbbb008bd5fa68d875aac1bec3842eb89deedaf534a48",
+          "bytes": 10552248
+        }
+      },
+      "linkedSdkStartupObjects": {
+        "llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtbegin.o": {
+          "sha256": "f053494359789a99cd64f709dba8dfd345fb2f831b1538462043e99cbbb3bb10",
+          "bytes": 6496
+        },
+        "llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtend.o": {
+          "sha256": "414e0b399d14b967ea4c844ef432149993616590387014638a6c873405d532fe",
+          "bytes": 2920
+        },
+        "sysroot/usr/lib/x86_64-linux-ohos/crti.o": {
+          "sha256": "29d0321f194b54e8ff23058d06c665a5fc1e8c863a557b4f5171ed4068de5e1f",
+          "bytes": 2808
+        },
+        "sysroot/usr/lib/x86_64-linux-ohos/crtn.o": {
+          "sha256": "708600077f3110973eeb02f2e34ad98993a3b5b539cea39b2ab86c5bd2c3317e",
+          "bytes": 5656
+        }
+      },
+      "trackedAdvisoryFeatureSwitches": {
+        "CONFIG_HLS_DEMUXER": 0,
+        "CONFIG_HLS_MUXER": 0,
+        "CONFIG_MBEDTLS": 0,
+        "CONFIG_NETWORK": 0,
+        "CONFIG_RTSP_DEMUXER": 0,
+        "CONFIG_RTSP_MUXER": 0,
+        "CONFIG_TLS_PROTOCOL": 0
+      }
+    }
+  }
+}

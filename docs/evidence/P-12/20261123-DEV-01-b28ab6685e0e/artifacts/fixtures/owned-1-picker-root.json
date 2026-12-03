@@ -1,0 +1,85 @@
+{
+  "at": "2026-11-23T17:36:12.787+08:00",
+  "exactName": "M0Fixture-9f73f4c8-S12-Control.mp4",
+  "visited": [
+    {
+      "option": "浏览",
+      "shown": [
+        {
+          "text": "最近",
+          "type": "Text",
+          "id": "",
+          "bounds": "[440,225][525,274]",
+          "enabled": "true"
+        },
+        {
+          "text": "浏览",
+          "type": "Text",
+          "id": "",
+          "bounds": "[796,225][881,274]",
+          "enabled": "true"
+        },
+        {
+          "text": "完成",
+          "type": "Text",
+          "id": "",
+          "bounds": "[1092,402][1236,450]",
+          "enabled": "true"
+        }
+      ]
+    },
+    {
+      "option": "我的手机",
+      "shown": [
+        {
+          "text": "最近",
+          "type": "Text",
+          "id": "",
+          "bounds": "[440,225][525,274]",
+          "enabled": "true"
+        },
+        {
+          "text": "浏览",
+          "type": "Text",
+          "id": "",
+          "bounds": "[796,225][881,274]",
+          "enabled": "true"
+        },
+        {
+          "text": "我的手机",
+          "type": "Text",
+          "id": "",
+          "bounds": "[204,705][397,771]",
+          "enabled": "true"
+        }
+      ]
+    },
+    {
+      "option": "Download",
+      "shown": [
+        {
+          "text": "我的手机",
+          "type": "Text",
+          "id": "top_title",
+          "bounds": "[186,223][426,293]",
+          "enabled": "true"
+        },
+        {
+          "text": "Download",
+          "type": "Text",
+          "id": "",
+          "bounds": "[717,874][914,931]",
+          "enabled": "true"
+        }
+      ]
+    }
+  ],
+  "fileRow": {
+    "text": "M0Fixture-9f73f4c8-S12-Control.mp4",
+    "type": "Text",
+    "id": "",
+    "bounds": "[358,1486][652,1543]",
+    "enabled": "true"
+  },
+  "selectionClicked": true
+}

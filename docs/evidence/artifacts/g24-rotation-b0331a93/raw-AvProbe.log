@@ -1,0 +1,15 @@
+11-25 15:49:11.623  3537  3537 I A00000/AvProbe: timeUpdate position=2034ms duration=75000ms
+11-25 15:49:12.628  3537  3537 I A00000/AvProbe: timeUpdate position=3062ms duration=75000ms
+11-25 15:49:13.547  3537  3537 I A00000/AvProbe: timeUpdate position=4026ms duration=75000ms
+11-25 15:49:14.177  3537  3537 I A00000/AvProbe: stateChange paused reason=USER
+11-25 15:49:14.178  3537  3537 I A00000/AvProbe: PLAYER state playing -> paused
+11-25 15:49:44.027  3537  3537 I A00000/AvProbe: play() call state=paused reason=user
+11-25 15:49:44.263  3537  3537 I A00000/AvProbe: stateChange playing reason=USER
+11-25 15:49:44.264  3537  3537 I A00000/AvProbe: PLAYER state paused -> playing
+11-25 15:49:44.599  3537  3537 I A00000/AvProbe: timeUpdate position=5221ms duration=75000ms
+11-25 15:49:45.409  3537  3537 I A00000/AvProbe: timeUpdate position=6058ms duration=75000ms
+11-25 15:49:46.427  3537  3537 I A00000/AvProbe: timeUpdate position=7054ms duration=75000ms
+11-25 15:49:46.525  3537  3537 I A00000/AvProbe: release() requested; queued behind in-flight operations
+11-25 15:49:46.526  3537  3537 I A00000/AvProbe: release() call
+11-25 15:49:47.144  3537  3537 I A00000/AvProbe: release() resolved attempt=0
+11-25 15:49:47.145  3537  3537 I A00000/AvProbe: PLAYER state releasing -> released release

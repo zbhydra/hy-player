@@ -1,0 +1,31 @@
+{
+  "pid": 3292,
+  "samePidAtEnd": true,
+  "signedHapSha256": "902a1383552de4a7377cac939f8932424c34be391fd7720e68c0761520412479",
+  "trigger": {
+    "event": {
+      "run": 1,
+      "atMs": 923,
+      "event": "sdkDispatch",
+      "role": "segment",
+      "index": "3",
+      "attempt": "3"
+    },
+    "rawLine": "11-24 13:18:14.898  3292  3292 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=923 event=sdkDispatch role=segment index=3 attempt=3",
+    "noticedAtHost": "2026-11-24T13:18:15.021+08:00",
+    "source": "live",
+    "hostReceiveToStopTouchMs": 0,
+    "stopTouchStartedAtHost": "2026-11-24T13:18:15.021+08:00",
+    "point": [
+      154,
+      1197
+    ],
+    "stopTouchReturnedAtHost": "2026-11-24T13:18:15.358+08:00"
+  },
+  "toolError": null,
+  "observedAfterTriggerHostMs": 32346,
+  "observedAfterConsentHostMs": 33593,
+  "observationEndAtHost": "2026-11-24T13:18:47.366+08:00",
+  "rawHilogSha256": "799fecdee15553eec84a44f400ba4ef72e0818b0333740bf65bcab4ed9c10cc6",
+  "eventCount": 79
+}

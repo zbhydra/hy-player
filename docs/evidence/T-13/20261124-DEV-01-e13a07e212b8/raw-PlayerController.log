@@ -1,0 +1,4 @@
+11-24 14:18:17.881 11797 11797 I A00000/PlayerController: seekDone id=1 requested=1524ms actual=1524ms
+11-24 14:18:25.953 11797 11797 I A00000/PlayerController: release requested
+11-24 14:18:37.621 11797 11797 I A00000/PlayerController: seekDone id=1 requested=1524ms actual=1524ms
+11-24 14:18:47.550 11797 11797 I A00000/PlayerController: release requested

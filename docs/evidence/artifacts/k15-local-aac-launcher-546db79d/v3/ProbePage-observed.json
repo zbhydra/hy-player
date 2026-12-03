@@ -1,0 +1,18 @@
+{
+  "pid": 3229,
+  "lines": [
+    "11-26 18:40:21.027  3229  3229 I A00000/ProbePage: ACTION local rawfile",
+    "11-26 18:40:23.119  3229  3229 I A00000/ProbePage: native local incumbent retired",
+    "11-26 18:40:23.140  3229  3229 I A00000/ProbePage: native local caller fd released",
+    "11-26 18:40:23.140  3229  3229 I A00000/ProbePage: native local state=ready-paused generation=1",
+    "11-26 18:40:24.521  3229  3229 I A00000/ProbePage: native local state=starting generation=1",
+    "11-26 18:40:24.763  3229  3229 I A00000/ProbePage: native local state=playing generation=1",
+    "11-26 18:40:25.371  3229  3229 I A00000/ProbePage: native local state=paused generation=1",
+    "11-26 18:40:27.866  3229  3229 I A00000/ProbePage: native local state=starting generation=1",
+    "11-26 18:40:28.012  3229  3229 I A00000/ProbePage: native local state=playing generation=1",
+    "11-26 18:40:28.722  3229  3229 I A00000/ProbePage: native local state=paused generation=1",
+    "11-26 18:40:30.124  3229  3229 I A00000/ProbePage: native local cleanup acknowledged",
+    "11-26 18:40:31.500  3229  3229 I A00000/ProbePage: ACTION local rawfile",
+    "11-26 18:40:33.535  3229  3229 I A00000/ProbePage: ACTION stop"
+  ]
+}

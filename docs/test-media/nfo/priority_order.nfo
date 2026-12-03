@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<movie>
+  <originaltitle>Wrong Original</originaltitle>
+  <title>Priority Title</title>
+  <outline>Wrong outline</outline>
+  <plot>Priority plot</plot>
+  <premiered>1999-01-01</premiered>
+  <year>2024</year>
+  <value>9.9</value>
+  <rating>7.5</rating>
+  <uniqueid type="tmdb">tmdb-42</uniqueid>
+</movie>

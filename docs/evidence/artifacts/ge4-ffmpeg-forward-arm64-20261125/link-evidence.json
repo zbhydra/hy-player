@@ -1,0 +1,4837 @@
+{
+  "kind": "fresh-arm64-v8a-ffmpeg-candidate",
+  "previousRelease": {
+    "path": ".tmp/main-sample-import-commit-sdk-20261125/hyplayer-sample-import-commit-release-unsigned.hap",
+    "bytes": 16165574,
+    "sha256": "52a03ef730acf27d294afeba193e5e5b7741a100789252d677a3c4686249244f"
+  },
+  "sdkVersion": "26.0.0.105",
+  "sdkNotices": {
+    "NOTICE.txt": {
+      "bytes": 1251589,
+      "sha256": "234ac32f4bd70a7ccdf16b38ad86fe54a99b42c298d88a56e5dd2c01b03cb435"
+    },
+    "llvm/NOTICE": {
+      "bytes": 165496,
+      "sha256": "636907296da575ead84810f7caa8a3c804c4416b7ef8290e3ee103277195bc04"
+    }
+  },
+  "configuration": {
+    "saved": {
+      "config.h": {
+        "bytes": 25889,
+        "sha256": "53d995075d8eba24e57f4af36a42970cbb3172eb2e44cc0fac61db4d9c2e863a"
+      },
+      "config_components.h": {
+        "bytes": 75690,
+        "sha256": "07053ead50e3bb058f2b3c8bde19a7187a808f61f297a127a4655680185d5e38"
+      },
+      "config.mak": {
+        "bytes": 91802,
+        "sha256": "184b97a2a4e184b59ad60d941f0ae480e04f389ac41b07c3683654da78f9b2f4"
+      },
+      "config.log": {
+        "bytes": 835984,
+        "sha256": "7e70c6c172ad38800b25af0000ef33a1a1107deec4e3af118fbe6688df5bdb8c"
+      }
+    },
+    "configurationArgv": [
+      "./configure",
+      "--prefix=/e/work/project/hy-player/.tmp/ge4-ffmpeg-forward-arm64-20261125/work/entry/src/main/cpp/thirdparty/arm64-v8a",
+      "--target-os=linux",
+      "--host-os=linux",
+      "--arch=aarch64",
+      "--cpu=armv8-a",
+      "--enable-cross-compile",
+      "--enable-pic",
+      "--enable-shared",
+      "--disable-static",
+      "--cc=/e/work/project/hy-player/.tmp/ge4-ffmpeg-forward-arm64-20261125/work/scripts/native/toolchain/ohos-clang-arm64.sh",
+      "--ar=/e/work/project/hy-player/.tmp/ge4-ffmpeg-forward-arm64-20261125/work/scripts/native/toolchain/ohos-ar.sh",
+      "--ranlib=/e/work/project/hy-player/.tmp/ge4-ffmpeg-forward-arm64-20261125/work/scripts/native/toolchain/ohos-ranlib.sh",
+      "--strip=/e/work/project/hy-player/.tmp/ge4-ffmpeg-forward-arm64-20261125/work/scripts/native/toolchain/ohos-strip.sh",
+      "--disable-gpl",
+      "--disable-nonfree",
+      "--disable-autodetect",
+      "--disable-network",
+      "--disable-everything",
+      "--enable-zlib",
+      "--enable-demuxer=mov,matroska,avi,asf,flv,mpegps,mpegts,sup,vobsub,ogg,wav,flac,mp3,aac",
+      "--enable-parser=h264,hevc,mpeg4video,mpegvideo,aac,ac3,dca,flac,opus,vorbis,mpegaudio",
+      "--enable-bsf=h264_mp4toannexb,hevc_mp4toannexb,aac_adtstoasc",
+      "--enable-decoder=h264,hevc,mpeg4,mpeg2video,vc1,wmv3,rv40,aac,ac3,eac3,dca,flac,opus,vorbis,mp3,pcm_s16le,pcm_s24le,pcm_s32le,pcm_f32le,pcm_alaw,pcm_mulaw,pgssub,dvdsub",
+      "--enable-protocol=file,pipe",
+      "--disable-programs",
+      "--disable-doc",
+      "--disable-debug",
+      "--disable-avdevice",
+      "--disable-avfilter",
+      "--disable-hardcoded-tables",
+      "--extra-cflags=-O2 -fPIC -ffunction-sections -fdata-sections",
+      "--extra-ldflags=-fuse-ld=lld --rtlib=compiler-rt -Wl,--gc-sections -Wl,-z,relro,-z,now -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384 -Wl,--enable-new-dtags -Wl,--exclude-libs,ALL"
+    ],
+    "configurationMatchesAfterPathNormalization": true,
+    "componentHeaderByteIdentical": true,
+    "configHeaderRemovedLines": [
+      "#define CONFIG_MANPAGES 1",
+      "#define HAVE_POD2MAN 1"
+    ],
+    "configHeaderAddedLines": [
+      "#define CONFIG_MANPAGES 0",
+      "#define HAVE_POD2MAN 0"
+    ],
+    "protocols": [
+      "file",
+      "pipe"
+    ]
+  },
+  "libraries": {
+    "libavcodec.so.63": {
+      "fresh": {
+        "bytes": 3760544,
+        "sha256": "8fb5fef559c7ef2a8a1ed202ccda0f9de0514f53d663001618307089331406d6"
+      },
+      "vendorBaseline": {
+        "bytes": 3760304,
+        "sha256": "a815889f964b6b9fe44a039cd08bd00b4015b7a949000bbe578f3c5370e45820"
+      },
+      "oldReleaseMember": {
+        "member": "libs/arm64-v8a/libavcodec.so.63",
+        "bytes": 3760304,
+        "sha256": "a815889f964b6b9fe44a039cd08bd00b4015b7a949000bbe578f3c5370e45820"
+      },
+      "sameBytesAsVendor": false,
+      "freshElf": {
+        "machine": "arm64-v8a",
+        "soname": "libavcodec.so.63",
+        "needed": [
+          "libswresample.so.7",
+          "libavutil.so.61",
+          "libc.so"
+        ],
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "load": [
+          {
+            "offset": 0,
+            "vaddr": 0,
+            "fileBytes": 631508,
+            "memoryBytes": 631508,
+            "flags": "R",
+            "align": 16384
+          },
+          {
+            "offset": 631508,
+            "vaddr": 647892,
+            "fileBytes": 3040876,
+            "memoryBytes": 3040876,
+            "flags": "R E",
+            "align": 16384
+          },
+          {
+            "offset": 3672384,
+            "vaddr": 3705152,
+            "fileBytes": 84504,
+            "memoryBytes": 84504,
+            "flags": "RW",
+            "align": 16384
+          },
+          {
+            "offset": 3756888,
+            "vaddr": 3806040,
+            "fileBytes": 1688,
+            "memoryBytes": 2458012,
+            "flags": "RW",
+            "align": 16384
+          }
+        ],
+        "relro": true,
+        "bindNow": true,
+        "nxStack": true
+      },
+      "oldElf": {
+        "machine": "arm64-v8a",
+        "soname": "libavcodec.so.63",
+        "needed": [
+          "libswresample.so.7",
+          "libavutil.so.61",
+          "libc.so"
+        ],
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "load": [
+          {
+            "offset": 0,
+            "vaddr": 0,
+            "fileBytes": 631284,
+            "memoryBytes": 631284,
+            "flags": "R",
+            "align": 16384
+          },
+          {
+            "offset": 631284,
+            "vaddr": 647668,
+            "fileBytes": 3040860,
+            "memoryBytes": 3040860,
+            "flags": "R E",
+            "align": 16384
+          },
+          {
+            "offset": 3672144,
+            "vaddr": 3704912,
+            "fileBytes": 84504,
+            "memoryBytes": 84504,
+            "flags": "RW",
+            "align": 16384
+          },
+          {
+            "offset": 3756648,
+            "vaddr": 3805800,
+            "fileBytes": 1688,
+            "memoryBytes": 2458012,
+            "flags": "RW",
+            "align": 16384
+          }
+        ],
+        "relro": true,
+        "bindNow": true,
+        "nxStack": true
+      },
+      "orderedNeededMatches": true,
+      "oldExportCount": 158,
+      "freshExportCount": 158,
+      "exportsOnlyInFresh": [],
+      "exportsOnlyInOld": []
+    },
+    "libavformat.so.63": {
+      "fresh": {
+        "bytes": 600512,
+        "sha256": "afe1ccbce165510fceda8c4b16fa3502c008aca81176ec9f4788366f9a478b1e"
+      },
+      "vendorBaseline": {
+        "bytes": 600288,
+        "sha256": "d901737c3c3175729ca239b8fec33594313856cc82a34291116727dc9a6588a1"
+      },
+      "oldReleaseMember": {
+        "member": "libs/arm64-v8a/libavformat.so.63",
+        "bytes": 600288,
+        "sha256": "d901737c3c3175729ca239b8fec33594313856cc82a34291116727dc9a6588a1"
+      },
+      "sameBytesAsVendor": false,
+      "freshElf": {
+        "machine": "arm64-v8a",
+        "soname": "libavformat.so.63",
+        "needed": [
+          "libavcodec.so.63",
+          "libavutil.so.61",
+          "libz.so",
+          "libc.so"
+        ],
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "load": [
+          {
+            "offset": 0,
+            "vaddr": 0,
+            "fileBytes": 156740,
+            "memoryBytes": 156740,
+            "flags": "R",
+            "align": 16384
+          },
+          {
+            "offset": 156740,
+            "vaddr": 173124,
+            "fileBytes": 406620,
+            "memoryBytes": 406620,
+            "flags": "R E",
+            "align": 16384
+          },
+          {
+            "offset": 563360,
+            "vaddr": 596128,
+            "fileBytes": 35176,
+            "memoryBytes": 35176,
+            "flags": "RW",
+            "align": 16384
+          },
+          {
+            "offset": 598536,
+            "vaddr": 647688,
+            "fileBytes": 8,
+            "memoryBytes": 105,
+            "flags": "RW",
+            "align": 16384
+          }
+        ],
+        "relro": true,
+        "bindNow": true,
+        "nxStack": true
+      },
+      "oldElf": {
+        "machine": "arm64-v8a",
+        "soname": "libavformat.so.63",
+        "needed": [
+          "libavcodec.so.63",
+          "libavutil.so.61",
+          "libz.so",
+          "libc.so"
+        ],
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "load": [
+          {
+            "offset": 0,
+            "vaddr": 0,
+            "fileBytes": 156516,
+            "memoryBytes": 156516,
+            "flags": "R",
+            "align": 16384
+          },
+          {
+            "offset": 156516,
+            "vaddr": 172900,
+            "fileBytes": 406620,
+            "memoryBytes": 406620,
+            "flags": "R E",
+            "align": 16384
+          },
+          {
+            "offset": 563136,
+            "vaddr": 595904,
+            "fileBytes": 35176,
+            "memoryBytes": 35176,
+            "flags": "RW",
+            "align": 16384
+          },
+          {
+            "offset": 598312,
+            "vaddr": 647464,
+            "fileBytes": 8,
+            "memoryBytes": 105,
+            "flags": "RW",
+            "align": 16384
+          }
+        ],
+        "relro": true,
+        "bindNow": true,
+        "nxStack": true
+      },
+      "orderedNeededMatches": true,
+      "oldExportCount": 156,
+      "freshExportCount": 156,
+      "exportsOnlyInFresh": [],
+      "exportsOnlyInOld": []
+    },
+    "libavutil.so.61": {
+      "fresh": {
+        "bytes": 685400,
+        "sha256": "b04f8245414b728f5181890dc1dd6cd0a2c1394a63c9cfc614dc3d3c01c9086f"
+      },
+      "vendorBaseline": {
+        "bytes": 685176,
+        "sha256": "3321f76b7e97ddd60ea61a8139d8a4226794d766692b866525eec02540401208"
+      },
+      "oldReleaseMember": {
+        "member": "libs/arm64-v8a/libavutil.so.61",
+        "bytes": 685176,
+        "sha256": "3321f76b7e97ddd60ea61a8139d8a4226794d766692b866525eec02540401208"
+      },
+      "sameBytesAsVendor": false,
+      "freshElf": {
+        "machine": "arm64-v8a",
+        "soname": "libavutil.so.61",
+        "needed": [
+          "libc.so"
+        ],
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "load": [
+          {
+            "offset": 0,
+            "vaddr": 0,
+            "fileBytes": 145196,
+            "memoryBytes": 145196,
+            "flags": "R",
+            "align": 16384
+          },
+          {
+            "offset": 145196,
+            "vaddr": 161580,
+            "fileBytes": 465364,
+            "memoryBytes": 465364,
+            "flags": "R E",
+            "align": 16384
+          },
+          {
+            "offset": 610560,
+            "vaddr": 643328,
+            "fileBytes": 72904,
+            "memoryBytes": 72904,
+            "flags": "RW",
+            "align": 16384
+          },
+          {
+            "offset": 683464,
+            "vaddr": 732616,
+            "fileBytes": 48,
+            "memoryBytes": 1109024,
+            "flags": "RW",
+            "align": 16384
+          }
+        ],
+        "relro": true,
+        "bindNow": true,
+        "nxStack": true
+      },
+      "oldElf": {
+        "machine": "arm64-v8a",
+        "soname": "libavutil.so.61",
+        "needed": [
+          "libc.so"
+        ],
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "load": [
+          {
+            "offset": 0,
+            "vaddr": 0,
+            "fileBytes": 144972,
+            "memoryBytes": 144972,
+            "flags": "R",
+            "align": 16384
+          },
+          {
+            "offset": 144972,
+            "vaddr": 161356,
+            "fileBytes": 465364,
+            "memoryBytes": 465364,
+            "flags": "R E",
+            "align": 16384
+          },
+          {
+            "offset": 610336,
+            "vaddr": 643104,
+            "fileBytes": 72904,
+            "memoryBytes": 72904,
+            "flags": "RW",
+            "align": 16384
+          },
+          {
+            "offset": 683240,
+            "vaddr": 732392,
+            "fileBytes": 48,
+            "memoryBytes": 1109024,
+            "flags": "RW",
+            "align": 16384
+          }
+        ],
+        "relro": true,
+        "bindNow": true,
+        "nxStack": true
+      },
+      "orderedNeededMatches": true,
+      "oldExportCount": 626,
+      "freshExportCount": 626,
+      "exportsOnlyInFresh": [],
+      "exportsOnlyInOld": []
+    },
+    "libswresample.so.7": {
+      "fresh": {
+        "bytes": 92280,
+        "sha256": "e07dc540d8bff4e1558b0d99a65da2f3c062de0ac65da21de702e0176f5940f2"
+      },
+      "vendorBaseline": {
+        "bytes": 92056,
+        "sha256": "6e82b13f93c4c54c32d39e483cb1afc8bbe2fad30ebe63558447d2f4d38e3356"
+      },
+      "oldReleaseMember": {
+        "member": "libs/arm64-v8a/libswresample.so.7",
+        "bytes": 92056,
+        "sha256": "6e82b13f93c4c54c32d39e483cb1afc8bbe2fad30ebe63558447d2f4d38e3356"
+      },
+      "sameBytesAsVendor": false,
+      "freshElf": {
+        "machine": "arm64-v8a",
+        "soname": "libswresample.so.7",
+        "needed": [
+          "libavutil.so.61",
+          "libc.so"
+        ],
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "load": [
+          {
+            "offset": 0,
+            "vaddr": 0,
+            "fileBytes": 20436,
+            "memoryBytes": 20436,
+            "flags": "R",
+            "align": 16384
+          },
+          {
+            "offset": 20436,
+            "vaddr": 36820,
+            "fileBytes": 62556,
+            "memoryBytes": 62556,
+            "flags": "R E",
+            "align": 16384
+          },
+          {
+            "offset": 82992,
+            "vaddr": 115760,
+            "fileBytes": 7312,
+            "memoryBytes": 7312,
+            "flags": "RW",
+            "align": 16384
+          },
+          {
+            "offset": 90304,
+            "vaddr": 139456,
+            "fileBytes": 8,
+            "memoryBytes": 81,
+            "flags": "RW",
+            "align": 16384
+          }
+        ],
+        "relro": true,
+        "bindNow": true,
+        "nxStack": true
+      },
+      "oldElf": {
+        "machine": "arm64-v8a",
+        "soname": "libswresample.so.7",
+        "needed": [
+          "libavutil.so.61",
+          "libc.so"
+        ],
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "load": [
+          {
+            "offset": 0,
+            "vaddr": 0,
+            "fileBytes": 20212,
+            "memoryBytes": 20212,
+            "flags": "R",
+            "align": 16384
+          },
+          {
+            "offset": 20212,
+            "vaddr": 36596,
+            "fileBytes": 62556,
+            "memoryBytes": 62556,
+            "flags": "R E",
+            "align": 16384
+          },
+          {
+            "offset": 82768,
+            "vaddr": 115536,
+            "fileBytes": 7312,
+            "memoryBytes": 7312,
+            "flags": "RW",
+            "align": 16384
+          },
+          {
+            "offset": 90080,
+            "vaddr": 139232,
+            "fileBytes": 8,
+            "memoryBytes": 81,
+            "flags": "RW",
+            "align": 16384
+          }
+        ],
+        "relro": true,
+        "bindNow": true,
+        "nxStack": true
+      },
+      "orderedNeededMatches": true,
+      "oldExportCount": 23,
+      "freshExportCount": 23,
+      "exportsOnlyInFresh": [],
+      "exportsOnlyInOld": []
+    },
+    "libswscale.so.10": {
+      "fresh": {
+        "bytes": 1025488,
+        "sha256": "6aa30495f72ef35ab3f789efb531fab99b781fb6e31cf90ba0f0fa2d346fce09"
+      },
+      "vendorBaseline": {
+        "bytes": 1025248,
+        "sha256": "37f371b667cd75d79f5e8f0435bd296cc558b9635485111342089ffce7c0dbaf"
+      },
+      "oldReleaseMember": null,
+      "sameBytesAsVendor": false,
+      "freshElf": {
+        "machine": "arm64-v8a",
+        "soname": "libswscale.so.10",
+        "needed": [
+          "libavutil.so.61",
+          "libc.so"
+        ],
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "load": [
+          {
+            "offset": 0,
+            "vaddr": 0,
+            "fileBytes": 75676,
+            "memoryBytes": 75676,
+            "flags": "R",
+            "align": 16384
+          },
+          {
+            "offset": 75676,
+            "vaddr": 92060,
+            "fileBytes": 914180,
+            "memoryBytes": 914180,
+            "flags": "R E",
+            "align": 16384
+          },
+          {
+            "offset": 989856,
+            "vaddr": 1022624,
+            "fileBytes": 33656,
+            "memoryBytes": 33656,
+            "flags": "RW",
+            "align": 16384
+          },
+          {
+            "offset": 1023512,
+            "vaddr": 1072664,
+            "fileBytes": 8,
+            "memoryBytes": 278928,
+            "flags": "RW",
+            "align": 16384
+          }
+        ],
+        "relro": true,
+        "bindNow": true,
+        "nxStack": true
+      },
+      "oldElf": {
+        "machine": "arm64-v8a",
+        "soname": "libswscale.so.10",
+        "needed": [
+          "libavutil.so.61",
+          "libc.so"
+        ],
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "load": [
+          {
+            "offset": 0,
+            "vaddr": 0,
+            "fileBytes": 75452,
+            "memoryBytes": 75452,
+            "flags": "R",
+            "align": 16384
+          },
+          {
+            "offset": 75452,
+            "vaddr": 91836,
+            "fileBytes": 914164,
+            "memoryBytes": 914164,
+            "flags": "R E",
+            "align": 16384
+          },
+          {
+            "offset": 989616,
+            "vaddr": 1022384,
+            "fileBytes": 33656,
+            "memoryBytes": 33656,
+            "flags": "RW",
+            "align": 16384
+          },
+          {
+            "offset": 1023272,
+            "vaddr": 1072424,
+            "fileBytes": 8,
+            "memoryBytes": 278928,
+            "flags": "RW",
+            "align": 16384
+          }
+        ],
+        "relro": true,
+        "bindNow": true,
+        "nxStack": true
+      },
+      "orderedNeededMatches": true,
+      "oldExportCount": 40,
+      "freshExportCount": 40,
+      "exportsOnlyInFresh": [],
+      "exportsOnlyInOld": []
+    }
+  },
+  "links": {
+    "libavcodec.so.63": {
+      "cwd": "E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-arm64-20261125/work/entry/src/main/cpp/thirdparty/_work/src/ffmpeg-9.0.2-arm64-v8a",
+      "driverInputArgv": [
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/clang.exe",
+        "--target=aarch64-linux-ohos",
+        "--sysroot=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot",
+        "-D__MUSL__",
+        "-shared",
+        "-Wl,-soname,libavcodec.so.63",
+        "-Wl,-Bsymbolic",
+        "-Wl,--version-script,libavcodec/libavcodec.ver",
+        "-Llibavcodec",
+        "-Llibavdevice",
+        "-Llibavfilter",
+        "-Llibavformat",
+        "-Llibavutil",
+        "-Llibswscale",
+        "-Llibswresample",
+        "-fuse-ld=lld",
+        "--rtlib=compiler-rt",
+        "-Wl,--gc-sections",
+        "-Wl,-z,relro,-z,now",
+        "-Wl,-z,max-page-size=16384",
+        "-Wl,-z,common-page-size=16384",
+        "-Wl,--enable-new-dtags",
+        "-Wl,--exclude-libs,ALL",
+        "-march=armv8-a",
+        "-Wl,--as-needed",
+        "-Wl,-z,noexecstack",
+        "-Wl,-rpath-link=:libswresample:libswscale:libavfilter:libavdevice:libavformat:libavcodec:libavutil",
+        "-Qunused-arguments",
+        "-Wl,-rpath,$ORIGIN",
+        "-Wl,--enable-new-dtags",
+        "-o",
+        "libavcodec/libavcodec.so.63",
+        "@libavcodec/libavcodec.so.63.objs",
+        "-lswresample",
+        "-lavutil",
+        "-pthread",
+        "-lm",
+        "-lz",
+        "-lm",
+        "-lm",
+        "-lz",
+        "-pthread"
+      ],
+      "actualLldArgv": [
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/ld.lld",
+        "--sysroot=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot",
+        "-EL",
+        "--fix-cortex-a53-843419",
+        "-z",
+        "now",
+        "-z",
+        "relro",
+        "-z",
+        "max-page-size=4096",
+        "--hash-style=gnu",
+        "--hash-style=both",
+        "--enable-new-dtags",
+        "--eh-frame-hdr",
+        "-m",
+        "aarch64linux",
+        "-shared",
+        "-o",
+        "libavcodec/libavcodec.so.63",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/crti.o",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtbegin.o",
+        "-Llibavcodec",
+        "-Llibavdevice",
+        "-Llibavfilter",
+        "-Llibavformat",
+        "-Llibavutil",
+        "-Llibswscale",
+        "-Llibswresample",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/",
+        "-soname",
+        "libavcodec.so.63",
+        "-Bsymbolic",
+        "--version-script",
+        "libavcodec/libavcodec.ver",
+        "--gc-sections",
+        "-z",
+        "relro",
+        "-z",
+        "now",
+        "-z",
+        "max-page-size=16384",
+        "-z",
+        "common-page-size=16384",
+        "--enable-new-dtags",
+        "--exclude-libs",
+        "ALL",
+        "--as-needed",
+        "-z",
+        "noexecstack",
+        "-rpath-link=:libswresample:libswscale:libavfilter:libavdevice:libavformat:libavcodec:libavutil",
+        "-rpath",
+        "$ORIGIN",
+        "--enable-new-dtags",
+        "libavcodec/aac/aacdec.o",
+        "libavcodec/aac/aacdec_ac.o",
+        "libavcodec/aac/aacdec_float.o",
+        "libavcodec/aac/aacdec_lpd.o",
+        "libavcodec/aac/aacdec_tab.o",
+        "libavcodec/aac/aacdec_usac.o",
+        "libavcodec/aac/aacdec_usac_mps212.o",
+        "libavcodec/aac_ac3_parser.o",
+        "libavcodec/aac_parser.o",
+        "libavcodec/aacps_common.o",
+        "libavcodec/aacps_float.o",
+        "libavcodec/aacpsdsp_float.o",
+        "libavcodec/aacsbr.o",
+        "libavcodec/aactab.o",
+        "libavcodec/aarch64/aacpsdsp_init_aarch64.o",
+        "libavcodec/aarch64/aacpsdsp_neon.o",
+        "libavcodec/aarch64/ac3dsp_init_aarch64.o",
+        "libavcodec/aarch64/ac3dsp_neon.o",
+        "libavcodec/aarch64/dcadsp_init_aarch64.o",
+        "libavcodec/aarch64/dcadsp_neon.o",
+        "libavcodec/aarch64/fdctdsp_init_aarch64.o",
+        "libavcodec/aarch64/fdctdsp_neon.o",
+        "libavcodec/aarch64/fmtconvert_init.o",
+        "libavcodec/aarch64/fmtconvert_neon.o",
+        "libavcodec/aarch64/h264chroma_init_aarch64.o",
+        "libavcodec/aarch64/h264cmc_neon.o",
+        "libavcodec/aarch64/h264dsp_init_aarch64.o",
+        "libavcodec/aarch64/h264dsp_neon.o",
+        "libavcodec/aarch64/h264idct_neon.o",
+        "libavcodec/aarch64/h264pred_init.o",
+        "libavcodec/aarch64/h264pred_neon.o",
+        "libavcodec/aarch64/h264qpel_init_aarch64.o",
+        "libavcodec/aarch64/h264qpel_neon.o",
+        "libavcodec/aarch64/h26x/epel_neon.o",
+        "libavcodec/aarch64/h26x/qpel_neon.o",
+        "libavcodec/aarch64/h26x/sao_neon.o",
+        "libavcodec/aarch64/hevcdsp_deblock_neon.o",
+        "libavcodec/aarch64/hevcdsp_dequant_neon.o",
+        "libavcodec/aarch64/hevcdsp_idct_neon.o",
+        "libavcodec/aarch64/hevcdsp_init_aarch64.o",
+        "libavcodec/aarch64/hevcpred_init_aarch64.o",
+        "libavcodec/aarch64/hevcpred_neon.o",
+        "libavcodec/aarch64/hpeldsp_init_aarch64.o",
+        "libavcodec/aarch64/hpeldsp_neon.o",
+        "libavcodec/aarch64/idctdsp_init_aarch64.o",
+        "libavcodec/aarch64/idctdsp_neon.o",
+        "libavcodec/aarch64/me_cmp_init_aarch64.o",
+        "libavcodec/aarch64/me_cmp_neon.o",
+        "libavcodec/aarch64/mpegaudiodsp_init.o",
+        "libavcodec/aarch64/mpegaudiodsp_neon.o",
+        "libavcodec/aarch64/opusdsp_init.o",
+        "libavcodec/aarch64/opusdsp_neon.o",
+        "libavcodec/aarch64/rv40dsp_init_aarch64.o",
+        "libavcodec/aarch64/sbrdsp_init_aarch64.o",
+        "libavcodec/aarch64/sbrdsp_neon.o",
+        "libavcodec/aarch64/simple_idct_neon.o",
+        "libavcodec/aarch64/synth_filter_init.o",
+        "libavcodec/aarch64/synth_filter_neon.o",
+        "libavcodec/aarch64/vc1dsp_init_aarch64.o",
+        "libavcodec/aarch64/vc1dsp_neon.o",
+        "libavcodec/aarch64/videodsp.o",
+        "libavcodec/aarch64/videodsp_init.o",
+        "libavcodec/aarch64/vorbisdsp_init.o",
+        "libavcodec/aarch64/vorbisdsp_neon.o",
+        "libavcodec/ac3.o",
+        "libavcodec/ac3_channel_layout_tab.o",
+        "libavcodec/ac3_parser.o",
+        "libavcodec/ac3dec_data.o",
+        "libavcodec/ac3dec_float.o",
+        "libavcodec/ac3dsp.o",
+        "libavcodec/ac3tab.o",
+        "libavcodec/adts_header.o",
+        "libavcodec/adts_parser.o",
+        "libavcodec/allcodecs.o",
+        "libavcodec/aom_film_grain.o",
+        "libavcodec/atsc_a53.o",
+        "libavcodec/avcodec.o",
+        "libavcodec/avdct.o",
+        "libavcodec/bitstream.o",
+        "libavcodec/bitstream_filters.o",
+        "libavcodec/blockdsp.o",
+        "libavcodec/bsf.o",
+        "libavcodec/bsf/aac_adtstoasc.o",
+        "libavcodec/bsf/h264_mp4toannexb.o",
+        "libavcodec/bsf/hevc_mp4toannexb.o",
+        "libavcodec/bswapdsp.o",
+        "libavcodec/cabac.o",
+        "libavcodec/cbrt_data.o",
+        "libavcodec/cbrt_tablegen_common.o",
+        "libavcodec/codec_desc.o",
+        "libavcodec/codec_par.o",
+        "libavcodec/d3d11va.o",
+        "libavcodec/dca.o",
+        "libavcodec/dca_core.o",
+        "libavcodec/dca_exss.o",
+        "libavcodec/dca_lbr.o",
+        "libavcodec/dca_parser.o",
+        "libavcodec/dca_sample_rate_tab.o",
+        "libavcodec/dca_xll.o",
+        "libavcodec/dcadata.o",
+        "libavcodec/dcadct.o",
+        "libavcodec/dcadec.o",
+        "libavcodec/dcadsp.o",
+        "libavcodec/dcahuff.o",
+        "libavcodec/dct32_fixed.o",
+        "libavcodec/dct32_float.o",
+        "libavcodec/decode.o",
+        "libavcodec/dirac.o",
+        "libavcodec/dovi_rpu.o",
+        "libavcodec/dovi_rpudec.o",
+        "libavcodec/dv_profile.o",
+        "libavcodec/dvdsub.o",
+        "libavcodec/dvdsubdec.o",
+        "libavcodec/dynamic_hdr_vivid.o",
+        "libavcodec/eac3_data.o",
+        "libavcodec/encode.o",
+        "libavcodec/error_resilience.o",
+        "libavcodec/exif.o",
+        "libavcodec/faandct.o",
+        "libavcodec/faanidct.o",
+        "libavcodec/fdctdsp.o",
+        "libavcodec/flac.o",
+        "libavcodec/flac_parser.o",
+        "libavcodec/flacdata.o",
+        "libavcodec/flacdec.o",
+        "libavcodec/flacdsp.o",
+        "libavcodec/fmtconvert.o",
+        "libavcodec/get_buffer.o",
+        "libavcodec/golomb.o",
+        "libavcodec/h263.o",
+        "libavcodec/h263data.o",
+        "libavcodec/h263dec.o",
+        "libavcodec/h263dsp.o",
+        "libavcodec/h2645_parse.o",
+        "libavcodec/h2645_sei.o",
+        "libavcodec/h2645_vui.o",
+        "libavcodec/h2645data.o",
+        "libavcodec/h264_cabac.o",
+        "libavcodec/h264_cavlc.o",
+        "libavcodec/h264_direct.o",
+        "libavcodec/h264_loopfilter.o",
+        "libavcodec/h264_mb.o",
+        "libavcodec/h264_parse.o",
+        "libavcodec/h264_parser.o",
+        "libavcodec/h264_picture.o",
+        "libavcodec/h264_ps.o",
+        "libavcodec/h264_refs.o",
+        "libavcodec/h264_sei.o",
+        "libavcodec/h264_slice.o",
+        "libavcodec/h264chroma.o",
+        "libavcodec/h264data.o",
+        "libavcodec/h264dec.o",
+        "libavcodec/h264dsp.o",
+        "libavcodec/h264idct.o",
+        "libavcodec/h264pred.o",
+        "libavcodec/h264qpel.o",
+        "libavcodec/h274.o",
+        "libavcodec/hevc/cabac.o",
+        "libavcodec/hevc/data.o",
+        "libavcodec/hevc/dsp.o",
+        "libavcodec/hevc/filter.o",
+        "libavcodec/hevc/hevcdec.o",
+        "libavcodec/hevc/mvs.o",
+        "libavcodec/hevc/parse.o",
+        "libavcodec/hevc/parser.o",
+        "libavcodec/hevc/pred.o",
+        "libavcodec/hevc/ps.o",
+        "libavcodec/hevc/refs.o",
+        "libavcodec/hevc/sei.o",
+        "libavcodec/hpeldsp.o",
+        "libavcodec/idctdsp.o",
+        "libavcodec/imgconvert.o",
+        "libavcodec/intrax8.o",
+        "libavcodec/intrax8dsp.o",
+        "libavcodec/ituh263dec.o",
+        "libavcodec/itut35.o",
+        "libavcodec/jfdctfst.o",
+        "libavcodec/jfdctint.o",
+        "libavcodec/jni.o",
+        "libavcodec/jrevdct.o",
+        "libavcodec/kbdwin.o",
+        "libavcodec/mathtables.o",
+        "libavcodec/me_cmp.o",
+        "libavcodec/mediacodec.o",
+        "libavcodec/mpeg12.o",
+        "libavcodec/mpeg12data.o",
+        "libavcodec/mpeg12dec.o",
+        "libavcodec/mpeg12framerate.o",
+        "libavcodec/mpeg4audio.o",
+        "libavcodec/mpeg4audio_sample_rates.o",
+        "libavcodec/mpeg4video.o",
+        "libavcodec/mpeg4video_parser.o",
+        "libavcodec/mpeg4videodec.o",
+        "libavcodec/mpeg4videodsp.o",
+        "libavcodec/mpeg_er.o",
+        "libavcodec/mpegaudio.o",
+        "libavcodec/mpegaudio_parser.o",
+        "libavcodec/mpegaudiodata.o",
+        "libavcodec/mpegaudiodec_common.o",
+        "libavcodec/mpegaudiodec_fixed.o",
+        "libavcodec/mpegaudiodecheader.o",
+        "libavcodec/mpegaudiodsp.o",
+        "libavcodec/mpegaudiodsp_data.o",
+        "libavcodec/mpegaudiodsp_fixed.o",
+        "libavcodec/mpegaudiodsp_float.o",
+        "libavcodec/mpegaudiotabs.o",
+        "libavcodec/mpegpicture.o",
+        "libavcodec/mpegutils.o",
+        "libavcodec/mpegvideo.o",
+        "libavcodec/mpegvideo_dec.o",
+        "libavcodec/mpegvideo_motion.o",
+        "libavcodec/mpegvideo_parser.o",
+        "libavcodec/mpegvideo_unquantize.o",
+        "libavcodec/mpegvideodata.o",
+        "libavcodec/msmpeg4_vc1_data.o",
+        "libavcodec/neon/mpegvideo.o",
+        "libavcodec/options.o",
+        "libavcodec/opus/celt.o",
+        "libavcodec/opus/dec.o",
+        "libavcodec/opus/dec_celt.o",
+        "libavcodec/opus/dsp.o",
+        "libavcodec/opus/frame_duration_tab.o",
+        "libavcodec/opus/parse.o",
+        "libavcodec/opus/parser.o",
+        "libavcodec/opus/pvq.o",
+        "libavcodec/opus/rc.o",
+        "libavcodec/opus/silk.o",
+        "libavcodec/opus/tab.o",
+        "libavcodec/packet.o",
+        "libavcodec/parser.o",
+        "libavcodec/parsers.o",
+        "libavcodec/pcm.o",
+        "libavcodec/pgssubdec.o",
+        "libavcodec/profiles.o",
+        "libavcodec/pthread.o",
+        "libavcodec/pthread_frame.o",
+        "libavcodec/pthread_slice.o",
+        "libavcodec/qpeldsp.o",
+        "libavcodec/qsv_api.o",
+        "libavcodec/raw.o",
+        "libavcodec/rl.o",
+        "libavcodec/rv34.o",
+        "libavcodec/rv34dsp.o",
+        "libavcodec/rv40.o",
+        "libavcodec/rv40dsp.o",
+        "libavcodec/sbrdsp.o",
+        "libavcodec/simple_idct.o",
+        "libavcodec/sinewin.o",
+        "libavcodec/startcode.o",
+        "libavcodec/synth_filter.o",
+        "libavcodec/threadprogress.o",
+        "libavcodec/tiff_common.o",
+        "libavcodec/to_upper4.o",
+        "libavcodec/utils.o",
+        "libavcodec/vc1.o",
+        "libavcodec/vc1_block.o",
+        "libavcodec/vc1_loopfilter.o",
+        "libavcodec/vc1_mc.o",
+        "libavcodec/vc1_pred.o",
+        "libavcodec/vc1data.o",
+        "libavcodec/vc1dec.o",
+        "libavcodec/vc1dsp.o",
+        "libavcodec/version.o",
+        "libavcodec/videodsp.o",
+        "libavcodec/vlc.o",
+        "libavcodec/vorbis.o",
+        "libavcodec/vorbis_data.o",
+        "libavcodec/vorbis_parser.o",
+        "libavcodec/vorbisdec.o",
+        "libavcodec/vorbisdsp.o",
+        "libavcodec/wmv2data.o",
+        "libavcodec/wmv2dsp.o",
+        "libavcodec/xiph.o",
+        "libavcodec/xvididct.o",
+        "libavcodec/float_scalarproduct.o",
+        "libavcodec/log2_tab.o",
+        "libavcodec/reverse.o",
+        "libavcodec/timecode_internal.o",
+        "-lswresample",
+        "-lavutil",
+        "-lm",
+        "-lz",
+        "-lm",
+        "-lm",
+        "-lz",
+        "--Map=E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-arm64-20261125/work/trace/libavcodec.so.63-4743.map",
+        "--why-extract=E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-arm64-20261125/work/trace/libavcodec.so.63-4743.why-extract.tsv",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+        "-l:libunwind.a",
+        "-lc",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+        "-l:libunwind.a",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtend.o",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/crtn.o"
+      ],
+      "orderedFileOperands": [
+        "$SDK_NATIVE/sysroot/usr/lib/aarch64-linux-ohos/crti.o",
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtbegin.o",
+        "libavcodec/libavcodec.ver",
+        "libavcodec/aac/aacdec.o",
+        "libavcodec/aac/aacdec_ac.o",
+        "libavcodec/aac/aacdec_float.o",
+        "libavcodec/aac/aacdec_lpd.o",
+        "libavcodec/aac/aacdec_tab.o",
+        "libavcodec/aac/aacdec_usac.o",
+        "libavcodec/aac/aacdec_usac_mps212.o",
+        "libavcodec/aac_ac3_parser.o",
+        "libavcodec/aac_parser.o",
+        "libavcodec/aacps_common.o",
+        "libavcodec/aacps_float.o",
+        "libavcodec/aacpsdsp_float.o",
+        "libavcodec/aacsbr.o",
+        "libavcodec/aactab.o",
+        "libavcodec/aarch64/aacpsdsp_init_aarch64.o",
+        "libavcodec/aarch64/aacpsdsp_neon.o",
+        "libavcodec/aarch64/ac3dsp_init_aarch64.o",
+        "libavcodec/aarch64/ac3dsp_neon.o",
+        "libavcodec/aarch64/dcadsp_init_aarch64.o",
+        "libavcodec/aarch64/dcadsp_neon.o",
+        "libavcodec/aarch64/fdctdsp_init_aarch64.o",
+        "libavcodec/aarch64/fdctdsp_neon.o",
+        "libavcodec/aarch64/fmtconvert_init.o",
+        "libavcodec/aarch64/fmtconvert_neon.o",
+        "libavcodec/aarch64/h264chroma_init_aarch64.o",
+        "libavcodec/aarch64/h264cmc_neon.o",
+        "libavcodec/aarch64/h264dsp_init_aarch64.o",
+        "libavcodec/aarch64/h264dsp_neon.o",
+        "libavcodec/aarch64/h264idct_neon.o",
+        "libavcodec/aarch64/h264pred_init.o",
+        "libavcodec/aarch64/h264pred_neon.o",
+        "libavcodec/aarch64/h264qpel_init_aarch64.o",
+        "libavcodec/aarch64/h264qpel_neon.o",
+        "libavcodec/aarch64/h26x/epel_neon.o",
+        "libavcodec/aarch64/h26x/qpel_neon.o",
+        "libavcodec/aarch64/h26x/sao_neon.o",
+        "libavcodec/aarch64/hevcdsp_deblock_neon.o",
+        "libavcodec/aarch64/hevcdsp_dequant_neon.o",
+        "libavcodec/aarch64/hevcdsp_idct_neon.o",
+        "libavcodec/aarch64/hevcdsp_init_aarch64.o",
+        "libavcodec/aarch64/hevcpred_init_aarch64.o",
+        "libavcodec/aarch64/hevcpred_neon.o",
+        "libavcodec/aarch64/hpeldsp_init_aarch64.o",
+        "libavcodec/aarch64/hpeldsp_neon.o",
+        "libavcodec/aarch64/idctdsp_init_aarch64.o",
+        "libavcodec/aarch64/idctdsp_neon.o",
+        "libavcodec/aarch64/me_cmp_init_aarch64.o",
+        "libavcodec/aarch64/me_cmp_neon.o",
+        "libavcodec/aarch64/mpegaudiodsp_init.o",
+        "libavcodec/aarch64/mpegaudiodsp_neon.o",
+        "libavcodec/aarch64/opusdsp_init.o",
+        "libavcodec/aarch64/opusdsp_neon.o",
+        "libavcodec/aarch64/rv40dsp_init_aarch64.o",
+        "libavcodec/aarch64/sbrdsp_init_aarch64.o",
+        "libavcodec/aarch64/sbrdsp_neon.o",
+        "libavcodec/aarch64/simple_idct_neon.o",
+        "libavcodec/aarch64/synth_filter_init.o",
+        "libavcodec/aarch64/synth_filter_neon.o",
+        "libavcodec/aarch64/vc1dsp_init_aarch64.o",
+        "libavcodec/aarch64/vc1dsp_neon.o",
+        "libavcodec/aarch64/videodsp.o",
+        "libavcodec/aarch64/videodsp_init.o",
+        "libavcodec/aarch64/vorbisdsp_init.o",
+        "libavcodec/aarch64/vorbisdsp_neon.o",
+        "libavcodec/ac3.o",
+        "libavcodec/ac3_channel_layout_tab.o",
+        "libavcodec/ac3_parser.o",
+        "libavcodec/ac3dec_data.o",
+        "libavcodec/ac3dec_float.o",
+        "libavcodec/ac3dsp.o",
+        "libavcodec/ac3tab.o",
+        "libavcodec/adts_header.o",
+        "libavcodec/adts_parser.o",
+        "libavcodec/allcodecs.o",
+        "libavcodec/aom_film_grain.o",
+        "libavcodec/atsc_a53.o",
+        "libavcodec/avcodec.o",
+        "libavcodec/avdct.o",
+        "libavcodec/bitstream.o",
+        "libavcodec/bitstream_filters.o",
+        "libavcodec/blockdsp.o",
+        "libavcodec/bsf.o",
+        "libavcodec/bsf/aac_adtstoasc.o",
+        "libavcodec/bsf/h264_mp4toannexb.o",
+        "libavcodec/bsf/hevc_mp4toannexb.o",
+        "libavcodec/bswapdsp.o",
+        "libavcodec/cabac.o",
+        "libavcodec/cbrt_data.o",
+        "libavcodec/cbrt_tablegen_common.o",
+        "libavcodec/codec_desc.o",
+        "libavcodec/codec_par.o",
+        "libavcodec/d3d11va.o",
+        "libavcodec/dca.o",
+        "libavcodec/dca_core.o",
+        "libavcodec/dca_exss.o",
+        "libavcodec/dca_lbr.o",
+        "libavcodec/dca_parser.o",
+        "libavcodec/dca_sample_rate_tab.o",
+        "libavcodec/dca_xll.o",
+        "libavcodec/dcadata.o",
+        "libavcodec/dcadct.o",
+        "libavcodec/dcadec.o",
+        "libavcodec/dcadsp.o",
+        "libavcodec/dcahuff.o",
+        "libavcodec/dct32_fixed.o",
+        "libavcodec/dct32_float.o",
+        "libavcodec/decode.o",
+        "libavcodec/dirac.o",
+        "libavcodec/dovi_rpu.o",
+        "libavcodec/dovi_rpudec.o",
+        "libavcodec/dv_profile.o",
+        "libavcodec/dvdsub.o",
+        "libavcodec/dvdsubdec.o",
+        "libavcodec/dynamic_hdr_vivid.o",
+        "libavcodec/eac3_data.o",
+        "libavcodec/encode.o",
+        "libavcodec/error_resilience.o",
+        "libavcodec/exif.o",
+        "libavcodec/faandct.o",
+        "libavcodec/faanidct.o",
+        "libavcodec/fdctdsp.o",
+        "libavcodec/flac.o",
+        "libavcodec/flac_parser.o",
+        "libavcodec/flacdata.o",
+        "libavcodec/flacdec.o",
+        "libavcodec/flacdsp.o",
+        "libavcodec/fmtconvert.o",
+        "libavcodec/get_buffer.o",
+        "libavcodec/golomb.o",
+        "libavcodec/h263.o",
+        "libavcodec/h263data.o",
+        "libavcodec/h263dec.o",
+        "libavcodec/h263dsp.o",
+        "libavcodec/h2645_parse.o",
+        "libavcodec/h2645_sei.o",
+        "libavcodec/h2645_vui.o",
+        "libavcodec/h2645data.o",
+        "libavcodec/h264_cabac.o",
+        "libavcodec/h264_cavlc.o",
+        "libavcodec/h264_direct.o",
+        "libavcodec/h264_loopfilter.o",
+        "libavcodec/h264_mb.o",
+        "libavcodec/h264_parse.o",
+        "libavcodec/h264_parser.o",
+        "libavcodec/h264_picture.o",
+        "libavcodec/h264_ps.o",
+        "libavcodec/h264_refs.o",
+        "libavcodec/h264_sei.o",
+        "libavcodec/h264_slice.o",
+        "libavcodec/h264chroma.o",
+        "libavcodec/h264data.o",
+        "libavcodec/h264dec.o",
+        "libavcodec/h264dsp.o",
+        "libavcodec/h264idct.o",
+        "libavcodec/h264pred.o",
+        "libavcodec/h264qpel.o",
+        "libavcodec/h274.o",
+        "libavcodec/hevc/cabac.o",
+        "libavcodec/hevc/data.o",
+        "libavcodec/hevc/dsp.o",
+        "libavcodec/hevc/filter.o",
+        "libavcodec/hevc/hevcdec.o",
+        "libavcodec/hevc/mvs.o",
+        "libavcodec/hevc/parse.o",
+        "libavcodec/hevc/parser.o",
+        "libavcodec/hevc/pred.o",
+        "libavcodec/hevc/ps.o",
+        "libavcodec/hevc/refs.o",
+        "libavcodec/hevc/sei.o",
+        "libavcodec/hpeldsp.o",
+        "libavcodec/idctdsp.o",
+        "libavcodec/imgconvert.o",
+        "libavcodec/intrax8.o",
+        "libavcodec/intrax8dsp.o",
+        "libavcodec/ituh263dec.o",
+        "libavcodec/itut35.o",
+        "libavcodec/jfdctfst.o",
+        "libavcodec/jfdctint.o",
+        "libavcodec/jni.o",
+        "libavcodec/jrevdct.o",
+        "libavcodec/kbdwin.o",
+        "libavcodec/mathtables.o",
+        "libavcodec/me_cmp.o",
+        "libavcodec/mediacodec.o",
+        "libavcodec/mpeg12.o",
+        "libavcodec/mpeg12data.o",
+        "libavcodec/mpeg12dec.o",
+        "libavcodec/mpeg12framerate.o",
+        "libavcodec/mpeg4audio.o",
+        "libavcodec/mpeg4audio_sample_rates.o",
+        "libavcodec/mpeg4video.o",
+        "libavcodec/mpeg4video_parser.o",
+        "libavcodec/mpeg4videodec.o",
+        "libavcodec/mpeg4videodsp.o",
+        "libavcodec/mpeg_er.o",
+        "libavcodec/mpegaudio.o",
+        "libavcodec/mpegaudio_parser.o",
+        "libavcodec/mpegaudiodata.o",
+        "libavcodec/mpegaudiodec_common.o",
+        "libavcodec/mpegaudiodec_fixed.o",
+        "libavcodec/mpegaudiodecheader.o",
+        "libavcodec/mpegaudiodsp.o",
+        "libavcodec/mpegaudiodsp_data.o",
+        "libavcodec/mpegaudiodsp_fixed.o",
+        "libavcodec/mpegaudiodsp_float.o",
+        "libavcodec/mpegaudiotabs.o",
+        "libavcodec/mpegpicture.o",
+        "libavcodec/mpegutils.o",
+        "libavcodec/mpegvideo.o",
+        "libavcodec/mpegvideo_dec.o",
+        "libavcodec/mpegvideo_motion.o",
+        "libavcodec/mpegvideo_parser.o",
+        "libavcodec/mpegvideo_unquantize.o",
+        "libavcodec/mpegvideodata.o",
+        "libavcodec/msmpeg4_vc1_data.o",
+        "libavcodec/neon/mpegvideo.o",
+        "libavcodec/options.o",
+        "libavcodec/opus/celt.o",
+        "libavcodec/opus/dec.o",
+        "libavcodec/opus/dec_celt.o",
+        "libavcodec/opus/dsp.o",
+        "libavcodec/opus/frame_duration_tab.o",
+        "libavcodec/opus/parse.o",
+        "libavcodec/opus/parser.o",
+        "libavcodec/opus/pvq.o",
+        "libavcodec/opus/rc.o",
+        "libavcodec/opus/silk.o",
+        "libavcodec/opus/tab.o",
+        "libavcodec/packet.o",
+        "libavcodec/parser.o",
+        "libavcodec/parsers.o",
+        "libavcodec/pcm.o",
+        "libavcodec/pgssubdec.o",
+        "libavcodec/profiles.o",
+        "libavcodec/pthread.o",
+        "libavcodec/pthread_frame.o",
+        "libavcodec/pthread_slice.o",
+        "libavcodec/qpeldsp.o",
+        "libavcodec/qsv_api.o",
+        "libavcodec/raw.o",
+        "libavcodec/rl.o",
+        "libavcodec/rv34.o",
+        "libavcodec/rv34dsp.o",
+        "libavcodec/rv40.o",
+        "libavcodec/rv40dsp.o",
+        "libavcodec/sbrdsp.o",
+        "libavcodec/simple_idct.o",
+        "libavcodec/sinewin.o",
+        "libavcodec/startcode.o",
+        "libavcodec/synth_filter.o",
+        "libavcodec/threadprogress.o",
+        "libavcodec/tiff_common.o",
+        "libavcodec/to_upper4.o",
+        "libavcodec/utils.o",
+        "libavcodec/vc1.o",
+        "libavcodec/vc1_block.o",
+        "libavcodec/vc1_loopfilter.o",
+        "libavcodec/vc1_mc.o",
+        "libavcodec/vc1_pred.o",
+        "libavcodec/vc1data.o",
+        "libavcodec/vc1dec.o",
+        "libavcodec/vc1dsp.o",
+        "libavcodec/version.o",
+        "libavcodec/videodsp.o",
+        "libavcodec/vlc.o",
+        "libavcodec/vorbis.o",
+        "libavcodec/vorbis_data.o",
+        "libavcodec/vorbis_parser.o",
+        "libavcodec/vorbisdec.o",
+        "libavcodec/vorbisdsp.o",
+        "libavcodec/wmv2data.o",
+        "libavcodec/wmv2dsp.o",
+        "libavcodec/xiph.o",
+        "libavcodec/xvididct.o",
+        "libavcodec/float_scalarproduct.o",
+        "libavcodec/log2_tab.o",
+        "libavcodec/reverse.o",
+        "libavcodec/timecode_internal.o",
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtend.o",
+        "$SDK_NATIVE/sysroot/usr/lib/aarch64-linux-ohos/crtn.o"
+      ],
+      "sdkFileOperands": {
+        "$SDK_NATIVE/sysroot/usr/lib/aarch64-linux-ohos/crti.o": {
+          "bytes": 3208,
+          "sha256": "acd36f459fa8ec56d01790ee5bbb5502fe2a5b16176c8b054ee0b00aea5e4fc7"
+        },
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtbegin.o": {
+          "bytes": 7632,
+          "sha256": "e71299ccd36493ac83208d6b572a2af34867930d88f0897b84ffb0e299fb47b5"
+        },
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a": {
+          "bytes": 1255214,
+          "sha256": "51c8cc8882e15cf1ab9acc04a10f89cd6f970a95eb744154f85c725a2276379a"
+        },
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtend.o": {
+          "bytes": 3328,
+          "sha256": "57947d3ba00d1992f8e594fff21b0f55bcd071e5e858d56b3027d913c193f03f"
+        },
+        "$SDK_NATIVE/sysroot/usr/lib/aarch64-linux-ohos/crtn.o": {
+          "bytes": 6344,
+          "sha256": "44b9542e25012109ae5ad38b56889a2aa99f4690a4ea37795b1b769d43abe3e1"
+        }
+      },
+      "sdkArchiveExtractions": [],
+      "versionScripts": {
+        "libavcodec/libavcodec.ver": {
+          "bytes": 129,
+          "sha256": "e0c3bd37f550d114af6f179d70aa8278bb204cc98628fa034abfe4c8d92882ff"
+        }
+      },
+      "rawTraces": {
+        "map": {
+          "bytes": 131550,
+          "sha256": "36089359feafb3dc46972e6f05bc28172c99da92ed5ffb57dda28a4d64daa00b",
+          "rawBytes": 1297215,
+          "rawSha256": "a0de63de83e9274b1895979f905955ed99af69004f200ff5a04cd37d1faa5607"
+        },
+        "why-extract.tsv": {
+          "bytes": 47,
+          "sha256": "614a4cb84aa7db882900fc968e4ee3ff8bb69c967b46f961560e2f075f361856",
+          "rawBytes": 27,
+          "rawSha256": "423dc776fbcc618bd65569f050fec1b7b54fdfaf21a3f2bd337d487706304b14"
+        }
+      },
+      "linkOutput": "libavcodec/libavcodec.so.63",
+      "linkedElf": {
+        "bytes": 4187896,
+        "sha256": "9f9c1a6a9a0d02b072dcee2d123afa6d92eb8d7a307caa11daf2c4980fd17ac7"
+      },
+      "installStripCommand": "/e/work/project/hy-player/.tmp/ge4-ffmpeg-forward-arm64-20261125/work/scripts/native/toolchain/ohos-strip.sh \"/e/work/project/hy-player/.tmp/ge4-ffmpeg-forward-arm64-20261125/work/entry/src/main/cpp/thirdparty/arm64-v8a/lib/libavcodec.so.63.1.102\"",
+      "replayedStripOutput": {
+        "bytes": 3760544,
+        "sha256": "8fb5fef559c7ef2a8a1ed202ccda0f9de0514f53d663001618307089331406d6"
+      }
+    },
+    "libavformat.so.63": {
+      "cwd": "E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-arm64-20261125/work/entry/src/main/cpp/thirdparty/_work/src/ffmpeg-9.0.2-arm64-v8a",
+      "driverInputArgv": [
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/clang.exe",
+        "--target=aarch64-linux-ohos",
+        "--sysroot=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot",
+        "-D__MUSL__",
+        "-shared",
+        "-Wl,-soname,libavformat.so.63",
+        "-Wl,-Bsymbolic",
+        "-Wl,--version-script,libavformat/libavformat.ver",
+        "-Llibavcodec",
+        "-Llibavdevice",
+        "-Llibavfilter",
+        "-Llibavformat",
+        "-Llibavutil",
+        "-Llibswscale",
+        "-Llibswresample",
+        "-fuse-ld=lld",
+        "--rtlib=compiler-rt",
+        "-Wl,--gc-sections",
+        "-Wl,-z,relro,-z,now",
+        "-Wl,-z,max-page-size=16384",
+        "-Wl,-z,common-page-size=16384",
+        "-Wl,--enable-new-dtags",
+        "-Wl,--exclude-libs,ALL",
+        "-march=armv8-a",
+        "-Wl,--as-needed",
+        "-Wl,-z,noexecstack",
+        "-Wl,-rpath-link=:libswresample:libswscale:libavfilter:libavdevice:libavformat:libavcodec:libavutil",
+        "-Qunused-arguments",
+        "-Wl,-rpath,$ORIGIN",
+        "-Wl,--enable-new-dtags",
+        "-o",
+        "libavformat/libavformat.so.63",
+        "@libavformat/libavformat.so.63.objs",
+        "-lavcodec",
+        "-lswresample",
+        "-lavutil",
+        "-lm",
+        "-lz",
+        "-pthread",
+        "-lm",
+        "-lz",
+        "-lm",
+        "-lm",
+        "-lz",
+        "-pthread"
+      ],
+      "actualLldArgv": [
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/ld.lld",
+        "--sysroot=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot",
+        "-EL",
+        "--fix-cortex-a53-843419",
+        "-z",
+        "now",
+        "-z",
+        "relro",
+        "-z",
+        "max-page-size=4096",
+        "--hash-style=gnu",
+        "--hash-style=both",
+        "--enable-new-dtags",
+        "--eh-frame-hdr",
+        "-m",
+        "aarch64linux",
+        "-shared",
+        "-o",
+        "libavformat/libavformat.so.63",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/crti.o",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtbegin.o",
+        "-Llibavcodec",
+        "-Llibavdevice",
+        "-Llibavfilter",
+        "-Llibavformat",
+        "-Llibavutil",
+        "-Llibswscale",
+        "-Llibswresample",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/",
+        "-soname",
+        "libavformat.so.63",
+        "-Bsymbolic",
+        "--version-script",
+        "libavformat/libavformat.ver",
+        "--gc-sections",
+        "-z",
+        "relro",
+        "-z",
+        "now",
+        "-z",
+        "max-page-size=16384",
+        "-z",
+        "common-page-size=16384",
+        "--enable-new-dtags",
+        "--exclude-libs",
+        "ALL",
+        "--as-needed",
+        "-z",
+        "noexecstack",
+        "-rpath-link=:libswresample:libswscale:libavfilter:libavdevice:libavformat:libavcodec:libavutil",
+        "-rpath",
+        "$ORIGIN",
+        "--enable-new-dtags",
+        "libavformat/aacdec.o",
+        "libavformat/allformats.o",
+        "libavformat/apetag.o",
+        "libavformat/asf.o",
+        "libavformat/asf_tags.o",
+        "libavformat/asfcrypt.o",
+        "libavformat/asfdec_f.o",
+        "libavformat/av1.o",
+        "libavformat/avformat.o",
+        "libavformat/avidec.o",
+        "libavformat/avio.o",
+        "libavformat/aviobuf.o",
+        "libavformat/avlanguage.o",
+        "libavformat/codecstring.o",
+        "libavformat/demux.o",
+        "libavformat/demux_utils.o",
+        "libavformat/dovi_isom.o",
+        "libavformat/dump.o",
+        "libavformat/dv.o",
+        "libavformat/dvdclut.o",
+        "libavformat/file.o",
+        "libavformat/flac_picture.o",
+        "libavformat/flacdec.o",
+        "libavformat/flvdec.o",
+        "libavformat/format.o",
+        "libavformat/iamf.o",
+        "libavformat/iamf_parse.o",
+        "libavformat/iamf_reader.o",
+        "libavformat/id3v1.o",
+        "libavformat/id3v2.o",
+        "libavformat/img2.o",
+        "libavformat/isom.o",
+        "libavformat/isom_tags.o",
+        "libavformat/lcevc.o",
+        "libavformat/matroska.o",
+        "libavformat/matroskadec.o",
+        "libavformat/metadata.o",
+        "libavformat/mov.o",
+        "libavformat/mov_chan.o",
+        "libavformat/mov_esds.o",
+        "libavformat/mp3dec.o",
+        "libavformat/mpeg.o",
+        "libavformat/mpegts.o",
+        "libavformat/mux.o",
+        "libavformat/mux_utils.o",
+        "libavformat/nal.o",
+        "libavformat/oggdec.o",
+        "libavformat/oggparsedirac.o",
+        "libavformat/oggparseflac.o",
+        "libavformat/oggparseogm.o",
+        "libavformat/oggparseopus.o",
+        "libavformat/oggparseskeleton.o",
+        "libavformat/oggparsespeex.o",
+        "libavformat/oggparsetheora.o",
+        "libavformat/oggparsevorbis.o",
+        "libavformat/oggparsevp8.o",
+        "libavformat/options.o",
+        "libavformat/os_support.o",
+        "libavformat/packet_list.o",
+        "libavformat/pcm.o",
+        "libavformat/protocols.o",
+        "libavformat/qtpalette.o",
+        "libavformat/rawdec.o",
+        "libavformat/replaygain.o",
+        "libavformat/riff.o",
+        "libavformat/riffdec.o",
+        "libavformat/rmsipr.o",
+        "libavformat/sdp.o",
+        "libavformat/seek.o",
+        "libavformat/subtitles.o",
+        "libavformat/supdec.o",
+        "libavformat/url.o",
+        "libavformat/urldecode.o",
+        "libavformat/utils.o",
+        "libavformat/version.o",
+        "libavformat/vorbiscomment.o",
+        "libavformat/vpcc.o",
+        "libavformat/wavdec.o",
+        "libavformat/ac3_channel_layout_tab.o",
+        "libavformat/h2645_parse.o",
+        "libavformat/lcevctab.o",
+        "libavformat/log2_tab.o",
+        "libavformat/mpeg4audio_sample_rates.o",
+        "libavformat/mpegaudiotabs.o",
+        "libavformat/to_upper4.o",
+        "-lavcodec",
+        "-lswresample",
+        "-lavutil",
+        "-lm",
+        "-lz",
+        "-lm",
+        "-lz",
+        "-lm",
+        "-lm",
+        "-lz",
+        "--Map=E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-arm64-20261125/work/trace/libavformat.so.63-4752.map",
+        "--why-extract=E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-arm64-20261125/work/trace/libavformat.so.63-4752.why-extract.tsv",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+        "-l:libunwind.a",
+        "-lc",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+        "-l:libunwind.a",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtend.o",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/crtn.o"
+      ],
+      "orderedFileOperands": [
+        "$SDK_NATIVE/sysroot/usr/lib/aarch64-linux-ohos/crti.o",
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtbegin.o",
+        "libavformat/libavformat.ver",
+        "libavformat/aacdec.o",
+        "libavformat/allformats.o",
+        "libavformat/apetag.o",
+        "libavformat/asf.o",
+        "libavformat/asf_tags.o",
+        "libavformat/asfcrypt.o",
+        "libavformat/asfdec_f.o",
+        "libavformat/av1.o",
+        "libavformat/avformat.o",
+        "libavformat/avidec.o",
+        "libavformat/avio.o",
+        "libavformat/aviobuf.o",
+        "libavformat/avlanguage.o",
+        "libavformat/codecstring.o",
+        "libavformat/demux.o",
+        "libavformat/demux_utils.o",
+        "libavformat/dovi_isom.o",
+        "libavformat/dump.o",
+        "libavformat/dv.o",
+        "libavformat/dvdclut.o",
+        "libavformat/file.o",
+        "libavformat/flac_picture.o",
+        "libavformat/flacdec.o",
+        "libavformat/flvdec.o",
+        "libavformat/format.o",
+        "libavformat/iamf.o",
+        "libavformat/iamf_parse.o",
+        "libavformat/iamf_reader.o",
+        "libavformat/id3v1.o",
+        "libavformat/id3v2.o",
+        "libavformat/img2.o",
+        "libavformat/isom.o",
+        "libavformat/isom_tags.o",
+        "libavformat/lcevc.o",
+        "libavformat/matroska.o",
+        "libavformat/matroskadec.o",
+        "libavformat/metadata.o",
+        "libavformat/mov.o",
+        "libavformat/mov_chan.o",
+        "libavformat/mov_esds.o",
+        "libavformat/mp3dec.o",
+        "libavformat/mpeg.o",
+        "libavformat/mpegts.o",
+        "libavformat/mux.o",
+        "libavformat/mux_utils.o",
+        "libavformat/nal.o",
+        "libavformat/oggdec.o",
+        "libavformat/oggparsedirac.o",
+        "libavformat/oggparseflac.o",
+        "libavformat/oggparseogm.o",
+        "libavformat/oggparseopus.o",
+        "libavformat/oggparseskeleton.o",
+        "libavformat/oggparsespeex.o",
+        "libavformat/oggparsetheora.o",
+        "libavformat/oggparsevorbis.o",
+        "libavformat/oggparsevp8.o",
+        "libavformat/options.o",
+        "libavformat/os_support.o",
+        "libavformat/packet_list.o",
+        "libavformat/pcm.o",
+        "libavformat/protocols.o",
+        "libavformat/qtpalette.o",
+        "libavformat/rawdec.o",
+        "libavformat/replaygain.o",
+        "libavformat/riff.o",
+        "libavformat/riffdec.o",
+        "libavformat/rmsipr.o",
+        "libavformat/sdp.o",
+        "libavformat/seek.o",
+        "libavformat/subtitles.o",
+        "libavformat/supdec.o",
+        "libavformat/url.o",
+        "libavformat/urldecode.o",
+        "libavformat/utils.o",
+        "libavformat/version.o",
+        "libavformat/vorbiscomment.o",
+        "libavformat/vpcc.o",
+        "libavformat/wavdec.o",
+        "libavformat/ac3_channel_layout_tab.o",
+        "libavformat/h2645_parse.o",
+        "libavformat/lcevctab.o",
+        "libavformat/log2_tab.o",
+        "libavformat/mpeg4audio_sample_rates.o",
+        "libavformat/mpegaudiotabs.o",
+        "libavformat/to_upper4.o",
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtend.o",
+        "$SDK_NATIVE/sysroot/usr/lib/aarch64-linux-ohos/crtn.o"
+      ],
+      "sdkFileOperands": {
+        "$SDK_NATIVE/sysroot/usr/lib/aarch64-linux-ohos/crti.o": {
+          "bytes": 3208,
+          "sha256": "acd36f459fa8ec56d01790ee5bbb5502fe2a5b16176c8b054ee0b00aea5e4fc7"
+        },
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtbegin.o": {
+          "bytes": 7632,
+          "sha256": "e71299ccd36493ac83208d6b572a2af34867930d88f0897b84ffb0e299fb47b5"
+        },
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a": {
+          "bytes": 1255214,
+          "sha256": "51c8cc8882e15cf1ab9acc04a10f89cd6f970a95eb744154f85c725a2276379a"
+        },
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtend.o": {
+          "bytes": 3328,
+          "sha256": "57947d3ba00d1992f8e594fff21b0f55bcd071e5e858d56b3027d913c193f03f"
+        },
+        "$SDK_NATIVE/sysroot/usr/lib/aarch64-linux-ohos/crtn.o": {
+          "bytes": 6344,
+          "sha256": "44b9542e25012109ae5ad38b56889a2aa99f4690a4ea37795b1b769d43abe3e1"
+        }
+      },
+      "sdkArchiveExtractions": [],
+      "versionScripts": {
+        "libavformat/libavformat.ver": {
+          "bytes": 67,
+          "sha256": "86a6bf45a8653edc32b25c5d6a45eff54301e18fc99e58225dc38245ed3f8863"
+        }
+      },
+      "rawTraces": {
+        "map": {
+          "bytes": 28819,
+          "sha256": "fa52ce45ced80ba336e48d9005341c76f76d42f580264d35ceec8b8066abec5f",
+          "rawBytes": 257783,
+          "rawSha256": "5712558967ca50ed4c43ae3e2ef3fa39efd6a93ba67be4092f638c8f402b7cf7"
+        },
+        "why-extract.tsv": {
+          "bytes": 47,
+          "sha256": "614a4cb84aa7db882900fc968e4ee3ff8bb69c967b46f961560e2f075f361856",
+          "rawBytes": 27,
+          "rawSha256": "423dc776fbcc618bd65569f050fec1b7b54fdfaf21a3f2bd337d487706304b14"
+        }
+      },
+      "linkOutput": "libavformat/libavformat.so.63",
+      "linkedElf": {
+        "bytes": 694912,
+        "sha256": "d1cbcafade56adcff17bb3f47b6a50a04eeafcf1e33f9d936166a8f4edad835d"
+      },
+      "installStripCommand": "/e/work/project/hy-player/.tmp/ge4-ffmpeg-forward-arm64-20261125/work/scripts/native/toolchain/ohos-strip.sh \"/e/work/project/hy-player/.tmp/ge4-ffmpeg-forward-arm64-20261125/work/entry/src/main/cpp/thirdparty/arm64-v8a/lib/libavformat.so.63.1.102\"",
+      "replayedStripOutput": {
+        "bytes": 600512,
+        "sha256": "afe1ccbce165510fceda8c4b16fa3502c008aca81176ec9f4788366f9a478b1e"
+      }
+    },
+    "libavutil.so.61": {
+      "cwd": "E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-arm64-20261125/work/entry/src/main/cpp/thirdparty/_work/src/ffmpeg-9.0.2-arm64-v8a",
+      "driverInputArgv": [
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/clang.exe",
+        "--target=aarch64-linux-ohos",
+        "--sysroot=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot",
+        "-D__MUSL__",
+        "-shared",
+        "-Wl,-soname,libavutil.so.61",
+        "-Wl,-Bsymbolic",
+        "-Wl,--version-script,libavutil/libavutil.ver",
+        "-Llibavcodec",
+        "-Llibavdevice",
+        "-Llibavfilter",
+        "-Llibavformat",
+        "-Llibavutil",
+        "-Llibswscale",
+        "-Llibswresample",
+        "-fuse-ld=lld",
+        "--rtlib=compiler-rt",
+        "-Wl,--gc-sections",
+        "-Wl,-z,relro,-z,now",
+        "-Wl,-z,max-page-size=16384",
+        "-Wl,-z,common-page-size=16384",
+        "-Wl,--enable-new-dtags",
+        "-Wl,--exclude-libs,ALL",
+        "-march=armv8-a",
+        "-Wl,--as-needed",
+        "-Wl,-z,noexecstack",
+        "-Wl,-rpath-link=:libswresample:libswscale:libavfilter:libavdevice:libavformat:libavcodec:libavutil",
+        "-Qunused-arguments",
+        "-Wl,-rpath,$ORIGIN",
+        "-Wl,--enable-new-dtags",
+        "-o",
+        "libavutil/libavutil.so.61",
+        "@libavutil/libavutil.so.61.objs",
+        "-lm",
+        "-lz",
+        "-pthread"
+      ],
+      "actualLldArgv": [
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/ld.lld",
+        "--sysroot=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot",
+        "-EL",
+        "--fix-cortex-a53-843419",
+        "-z",
+        "now",
+        "-z",
+        "relro",
+        "-z",
+        "max-page-size=4096",
+        "--hash-style=gnu",
+        "--hash-style=both",
+        "--enable-new-dtags",
+        "--eh-frame-hdr",
+        "-m",
+        "aarch64linux",
+        "-shared",
+        "-o",
+        "libavutil/libavutil.so.61",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/crti.o",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtbegin.o",
+        "-Llibavcodec",
+        "-Llibavdevice",
+        "-Llibavfilter",
+        "-Llibavformat",
+        "-Llibavutil",
+        "-Llibswscale",
+        "-Llibswresample",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/",
+        "-soname",
+        "libavutil.so.61",
+        "-Bsymbolic",
+        "--version-script",
+        "libavutil/libavutil.ver",
+        "--gc-sections",
+        "-z",
+        "relro",
+        "-z",
+        "now",
+        "-z",
+        "max-page-size=16384",
+        "-z",
+        "common-page-size=16384",
+        "--enable-new-dtags",
+        "--exclude-libs",
+        "ALL",
+        "--as-needed",
+        "-z",
+        "noexecstack",
+        "-rpath-link=:libswresample:libswscale:libavfilter:libavdevice:libavformat:libavcodec:libavutil",
+        "-rpath",
+        "$ORIGIN",
+        "--enable-new-dtags",
+        "libavutil/aarch64/cpu.o",
+        "libavutil/aarch64/cpu_sme.o",
+        "libavutil/aarch64/cpu_sve.o",
+        "libavutil/aarch64/crc.o",
+        "libavutil/aarch64/float_dsp_init.o",
+        "libavutil/aarch64/float_dsp_neon.o",
+        "libavutil/aarch64/tx_float_init.o",
+        "libavutil/aarch64/tx_float_neon.o",
+        "libavutil/adler32.o",
+        "libavutil/aes.o",
+        "libavutil/aes_ctr.o",
+        "libavutil/ambient_viewing_environment.o",
+        "libavutil/audio_fifo.o",
+        "libavutil/avsscanf.o",
+        "libavutil/avstring.o",
+        "libavutil/base64.o",
+        "libavutil/blowfish.o",
+        "libavutil/bprint.o",
+        "libavutil/buffer.o",
+        "libavutil/camellia.o",
+        "libavutil/cast5.o",
+        "libavutil/channel_layout.o",
+        "libavutil/container_fifo.o",
+        "libavutil/cpu.o",
+        "libavutil/crc.o",
+        "libavutil/csp.o",
+        "libavutil/des.o",
+        "libavutil/detection_bbox.o",
+        "libavutil/dict.o",
+        "libavutil/display.o",
+        "libavutil/dovi_meta.o",
+        "libavutil/downmix_info.o",
+        "libavutil/encryption_info.o",
+        "libavutil/error.o",
+        "libavutil/eval.o",
+        "libavutil/executor.o",
+        "libavutil/fifo.o",
+        "libavutil/file.o",
+        "libavutil/file_open.o",
+        "libavutil/film_grain_params.o",
+        "libavutil/fixed_dsp.o",
+        "libavutil/float_dsp.o",
+        "libavutil/float_scalarproduct.o",
+        "libavutil/frame.o",
+        "libavutil/hash.o",
+        "libavutil/hdr_dynamic_metadata.o",
+        "libavutil/hdr_dynamic_vivid_metadata.o",
+        "libavutil/hmac.o",
+        "libavutil/hwcontext.o",
+        "libavutil/hwcontext_stub.o",
+        "libavutil/iamf.o",
+        "libavutil/imgutils.o",
+        "libavutil/integer.o",
+        "libavutil/intmath.o",
+        "libavutil/lfg.o",
+        "libavutil/lls.o",
+        "libavutil/log.o",
+        "libavutil/log2_tab.o",
+        "libavutil/lzo.o",
+        "libavutil/mastering_display_metadata.o",
+        "libavutil/mathematics.o",
+        "libavutil/md5.o",
+        "libavutil/mem.o",
+        "libavutil/murmur3.o",
+        "libavutil/opt.o",
+        "libavutil/parseutils.o",
+        "libavutil/pixdesc.o",
+        "libavutil/pixelutils.o",
+        "libavutil/random_seed.o",
+        "libavutil/rational.o",
+        "libavutil/raw_color_params.o",
+        "libavutil/rc4.o",
+        "libavutil/refstruct.o",
+        "libavutil/reverse.o",
+        "libavutil/ripemd.o",
+        "libavutil/samplefmt.o",
+        "libavutil/sha.o",
+        "libavutil/sha512.o",
+        "libavutil/side_data.o",
+        "libavutil/slicethread.o",
+        "libavutil/spherical.o",
+        "libavutil/stereo3d.o",
+        "libavutil/tdrdi.o",
+        "libavutil/tea.o",
+        "libavutil/threadmessage.o",
+        "libavutil/time.o",
+        "libavutil/timecode.o",
+        "libavutil/timecode_internal.o",
+        "libavutil/timestamp.o",
+        "libavutil/tree.o",
+        "libavutil/twofish.o",
+        "libavutil/tx.o",
+        "libavutil/tx_double.o",
+        "libavutil/tx_float.o",
+        "libavutil/tx_int32.o",
+        "libavutil/utils.o",
+        "libavutil/uuid.o",
+        "libavutil/version.o",
+        "libavutil/video_enc_params.o",
+        "libavutil/video_hint.o",
+        "libavutil/xga_font_data.o",
+        "libavutil/xtea.o",
+        "-lm",
+        "-lz",
+        "--Map=E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-arm64-20261125/work/trace/libavutil.so.61-4714.map",
+        "--why-extract=E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-arm64-20261125/work/trace/libavutil.so.61-4714.why-extract.tsv",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+        "-l:libunwind.a",
+        "-lc",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+        "-l:libunwind.a",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtend.o",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/crtn.o"
+      ],
+      "orderedFileOperands": [
+        "$SDK_NATIVE/sysroot/usr/lib/aarch64-linux-ohos/crti.o",
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtbegin.o",
+        "libavutil/libavutil.ver",
+        "libavutil/aarch64/cpu.o",
+        "libavutil/aarch64/cpu_sme.o",
+        "libavutil/aarch64/cpu_sve.o",
+        "libavutil/aarch64/crc.o",
+        "libavutil/aarch64/float_dsp_init.o",
+        "libavutil/aarch64/float_dsp_neon.o",
+        "libavutil/aarch64/tx_float_init.o",
+        "libavutil/aarch64/tx_float_neon.o",
+        "libavutil/adler32.o",
+        "libavutil/aes.o",
+        "libavutil/aes_ctr.o",
+        "libavutil/ambient_viewing_environment.o",
+        "libavutil/audio_fifo.o",
+        "libavutil/avsscanf.o",
+        "libavutil/avstring.o",
+        "libavutil/base64.o",
+        "libavutil/blowfish.o",
+        "libavutil/bprint.o",
+        "libavutil/buffer.o",
+        "libavutil/camellia.o",
+        "libavutil/cast5.o",
+        "libavutil/channel_layout.o",
+        "libavutil/container_fifo.o",
+        "libavutil/cpu.o",
+        "libavutil/crc.o",
+        "libavutil/csp.o",
+        "libavutil/des.o",
+        "libavutil/detection_bbox.o",
+        "libavutil/dict.o",
+        "libavutil/display.o",
+        "libavutil/dovi_meta.o",
+        "libavutil/downmix_info.o",
+        "libavutil/encryption_info.o",
+        "libavutil/error.o",
+        "libavutil/eval.o",
+        "libavutil/executor.o",
+        "libavutil/fifo.o",
+        "libavutil/file.o",
+        "libavutil/file_open.o",
+        "libavutil/film_grain_params.o",
+        "libavutil/fixed_dsp.o",
+        "libavutil/float_dsp.o",
+        "libavutil/float_scalarproduct.o",
+        "libavutil/frame.o",
+        "libavutil/hash.o",
+        "libavutil/hdr_dynamic_metadata.o",
+        "libavutil/hdr_dynamic_vivid_metadata.o",
+        "libavutil/hmac.o",
+        "libavutil/hwcontext.o",
+        "libavutil/hwcontext_stub.o",
+        "libavutil/iamf.o",
+        "libavutil/imgutils.o",
+        "libavutil/integer.o",
+        "libavutil/intmath.o",
+        "libavutil/lfg.o",
+        "libavutil/lls.o",
+        "libavutil/log.o",
+        "libavutil/log2_tab.o",
+        "libavutil/lzo.o",
+        "libavutil/mastering_display_metadata.o",
+        "libavutil/mathematics.o",
+        "libavutil/md5.o",
+        "libavutil/mem.o",
+        "libavutil/murmur3.o",
+        "libavutil/opt.o",
+        "libavutil/parseutils.o",
+        "libavutil/pixdesc.o",
+        "libavutil/pixelutils.o",
+        "libavutil/random_seed.o",
+        "libavutil/rational.o",
+        "libavutil/raw_color_params.o",
+        "libavutil/rc4.o",
+        "libavutil/refstruct.o",
+        "libavutil/reverse.o",
+        "libavutil/ripemd.o",
+        "libavutil/samplefmt.o",
+        "libavutil/sha.o",
+        "libavutil/sha512.o",
+        "libavutil/side_data.o",
+        "libavutil/slicethread.o",
+        "libavutil/spherical.o",
+        "libavutil/stereo3d.o",
+        "libavutil/tdrdi.o",
+        "libavutil/tea.o",
+        "libavutil/threadmessage.o",
+        "libavutil/time.o",
+        "libavutil/timecode.o",
+        "libavutil/timecode_internal.o",
+        "libavutil/timestamp.o",
+        "libavutil/tree.o",
+        "libavutil/twofish.o",
+        "libavutil/tx.o",
+        "libavutil/tx_double.o",
+        "libavutil/tx_float.o",
+        "libavutil/tx_int32.o",
+        "libavutil/utils.o",
+        "libavutil/uuid.o",
+        "libavutil/version.o",
+        "libavutil/video_enc_params.o",
+        "libavutil/video_hint.o",
+        "libavutil/xga_font_data.o",
+        "libavutil/xtea.o",
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtend.o",
+        "$SDK_NATIVE/sysroot/usr/lib/aarch64-linux-ohos/crtn.o"
+      ],
+      "sdkFileOperands": {
+        "$SDK_NATIVE/sysroot/usr/lib/aarch64-linux-ohos/crti.o": {
+          "bytes": 3208,
+          "sha256": "acd36f459fa8ec56d01790ee5bbb5502fe2a5b16176c8b054ee0b00aea5e4fc7"
+        },
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtbegin.o": {
+          "bytes": 7632,
+          "sha256": "e71299ccd36493ac83208d6b572a2af34867930d88f0897b84ffb0e299fb47b5"
+        },
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a": {
+          "bytes": 1255214,
+          "sha256": "51c8cc8882e15cf1ab9acc04a10f89cd6f970a95eb744154f85c725a2276379a"
+        },
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtend.o": {
+          "bytes": 3328,
+          "sha256": "57947d3ba00d1992f8e594fff21b0f55bcd071e5e858d56b3027d913c193f03f"
+        },
+        "$SDK_NATIVE/sysroot/usr/lib/aarch64-linux-ohos/crtn.o": {
+          "bytes": 6344,
+          "sha256": "44b9542e25012109ae5ad38b56889a2aa99f4690a4ea37795b1b769d43abe3e1"
+        }
+      },
+      "sdkArchiveExtractions": [
+        {
+          "ordinal": 1,
+          "archive": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+          "member": "addtf3.c.o",
+          "reference": "libavutil/avsscanf.o",
+          "symbol": "__addtf3",
+          "bytes": 11376,
+          "sha256": "19a9d05bcbb091b57c1b4664f3d36be59d4a79139eaa2c3e2a09bde75996755f"
+        },
+        {
+          "ordinal": 2,
+          "archive": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+          "member": "floatunsitf.c.o",
+          "reference": "libavutil/avsscanf.o",
+          "symbol": "__floatunsitf",
+          "bytes": 4872,
+          "sha256": "3b317deb4221a7562cf3e4c29c2cbc8fc848876e0149101e65f47d38e8b61943"
+        },
+        {
+          "ordinal": 3,
+          "archive": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+          "member": "multf3.c.o",
+          "reference": "libavutil/avsscanf.o",
+          "symbol": "__multf3",
+          "bytes": 12440,
+          "sha256": "11abca5efb038e73ab9655ceb042a3f13fb492e7a239c601d038f93c386107a5"
+        },
+        {
+          "ordinal": 4,
+          "archive": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+          "member": "trunctfdf2.c.o",
+          "reference": "libavutil/avsscanf.o",
+          "symbol": "__trunctfdf2",
+          "bytes": 8960,
+          "sha256": "6698e6fd5eaaa6dd21879ae7a196867e9bc7da633c0b63935ba4b135ada31311"
+        },
+        {
+          "ordinal": 5,
+          "archive": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+          "member": "fp_mode.c.o",
+          "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a(addtf3.c.o)",
+          "symbol": "__fe_getround",
+          "bytes": 5224,
+          "sha256": "9ed655770cd8bb1bfb404ba66f1b0dd2c8f0eb7bc68417ec5c4f502f6eea9c5a"
+        }
+      ],
+      "versionScripts": {
+        "libavutil/libavutil.ver": {
+          "bytes": 65,
+          "sha256": "32b9cab166b145ff865475e1851d64a46844ee971a705fe16b914f8ce6cc35de"
+        }
+      },
+      "rawTraces": {
+        "map": {
+          "bytes": 43930,
+          "sha256": "54fab616c11cc8b722b25b905830aa709c23659d552cdb44418a646e08494423",
+          "rawBytes": 433387,
+          "rawSha256": "48666d1a2aac6cef19d15ffb356d40d23301ac7de66033ba3ff9c2a64b869e68"
+        },
+        "why-extract.tsv": {
+          "bytes": 244,
+          "sha256": "e0c52d12183b1250b533a770d3d89755728763cbf20343e460406d92c9c1467a",
+          "rawBytes": 1074,
+          "rawSha256": "28935f3d0279844b0ccac270ba5ca69596bcf68f582c45557befd751761ab5a8"
+        }
+      },
+      "linkOutput": "libavutil/libavutil.so.61",
+      "linkedElf": {
+        "bytes": 836424,
+        "sha256": "0a244c254e27ed155180a630079cf179c7b195d810ca947c82d6e961b4bdab6a"
+      },
+      "installStripCommand": "/e/work/project/hy-player/.tmp/ge4-ffmpeg-forward-arm64-20261125/work/scripts/native/toolchain/ohos-strip.sh \"/e/work/project/hy-player/.tmp/ge4-ffmpeg-forward-arm64-20261125/work/entry/src/main/cpp/thirdparty/arm64-v8a/lib/libavutil.so.61.1.102\"",
+      "replayedStripOutput": {
+        "bytes": 685400,
+        "sha256": "b04f8245414b728f5181890dc1dd6cd0a2c1394a63c9cfc614dc3d3c01c9086f"
+      }
+    },
+    "libswresample.so.7": {
+      "cwd": "E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-arm64-20261125/work/entry/src/main/cpp/thirdparty/_work/src/ffmpeg-9.0.2-arm64-v8a",
+      "driverInputArgv": [
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/clang.exe",
+        "--target=aarch64-linux-ohos",
+        "--sysroot=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot",
+        "-D__MUSL__",
+        "-shared",
+        "-Wl,-soname,libswresample.so.7",
+        "-Wl,-Bsymbolic",
+        "-Wl,--version-script,libswresample/libswresample.ver",
+        "-Llibavcodec",
+        "-Llibavdevice",
+        "-Llibavfilter",
+        "-Llibavformat",
+        "-Llibavutil",
+        "-Llibswscale",
+        "-Llibswresample",
+        "-fuse-ld=lld",
+        "--rtlib=compiler-rt",
+        "-Wl,--gc-sections",
+        "-Wl,-z,relro,-z,now",
+        "-Wl,-z,max-page-size=16384",
+        "-Wl,-z,common-page-size=16384",
+        "-Wl,--enable-new-dtags",
+        "-Wl,--exclude-libs,ALL",
+        "-march=armv8-a",
+        "-Wl,--as-needed",
+        "-Wl,-z,noexecstack",
+        "-Wl,-rpath-link=:libswresample:libswscale:libavfilter:libavdevice:libavformat:libavcodec:libavutil",
+        "-Qunused-arguments",
+        "-Wl,-rpath,$ORIGIN",
+        "-Wl,--enable-new-dtags",
+        "-o",
+        "libswresample/libswresample.so.7",
+        "@libswresample/libswresample.so.7.objs",
+        "-lavutil",
+        "-lavutil",
+        "-lm",
+        "-lm",
+        "-lz",
+        "-pthread",
+        "-lm",
+        "-lz",
+        "-pthread"
+      ],
+      "actualLldArgv": [
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/ld.lld",
+        "--sysroot=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot",
+        "-EL",
+        "--fix-cortex-a53-843419",
+        "-z",
+        "now",
+        "-z",
+        "relro",
+        "-z",
+        "max-page-size=4096",
+        "--hash-style=gnu",
+        "--hash-style=both",
+        "--enable-new-dtags",
+        "--eh-frame-hdr",
+        "-m",
+        "aarch64linux",
+        "-shared",
+        "-o",
+        "libswresample/libswresample.so.7",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/crti.o",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtbegin.o",
+        "-Llibavcodec",
+        "-Llibavdevice",
+        "-Llibavfilter",
+        "-Llibavformat",
+        "-Llibavutil",
+        "-Llibswscale",
+        "-Llibswresample",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/",
+        "-soname",
+        "libswresample.so.7",
+        "-Bsymbolic",
+        "--version-script",
+        "libswresample/libswresample.ver",
+        "--gc-sections",
+        "-z",
+        "relro",
+        "-z",
+        "now",
+        "-z",
+        "max-page-size=16384",
+        "-z",
+        "common-page-size=16384",
+        "--enable-new-dtags",
+        "--exclude-libs",
+        "ALL",
+        "--as-needed",
+        "-z",
+        "noexecstack",
+        "-rpath-link=:libswresample:libswscale:libavfilter:libavdevice:libavformat:libavcodec:libavutil",
+        "-rpath",
+        "$ORIGIN",
+        "--enable-new-dtags",
+        "libswresample/aarch64/audio_convert_init.o",
+        "libswresample/aarch64/audio_convert_neon.o",
+        "libswresample/aarch64/resample.o",
+        "libswresample/aarch64/resample_init.o",
+        "libswresample/audioconvert.o",
+        "libswresample/dither.o",
+        "libswresample/options.o",
+        "libswresample/rematrix.o",
+        "libswresample/resample.o",
+        "libswresample/resample_dsp.o",
+        "libswresample/swresample.o",
+        "libswresample/swresample_frame.o",
+        "libswresample/version.o",
+        "libswresample/log2_tab.o",
+        "-lavutil",
+        "-lavutil",
+        "-lm",
+        "-lm",
+        "-lz",
+        "-lm",
+        "-lz",
+        "--Map=E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-arm64-20261125/work/trace/libswresample.so.7-4731.map",
+        "--why-extract=E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-arm64-20261125/work/trace/libswresample.so.7-4731.why-extract.tsv",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+        "-l:libunwind.a",
+        "-lc",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+        "-l:libunwind.a",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtend.o",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/crtn.o"
+      ],
+      "orderedFileOperands": [
+        "$SDK_NATIVE/sysroot/usr/lib/aarch64-linux-ohos/crti.o",
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtbegin.o",
+        "libswresample/libswresample.ver",
+        "libswresample/aarch64/audio_convert_init.o",
+        "libswresample/aarch64/audio_convert_neon.o",
+        "libswresample/aarch64/resample.o",
+        "libswresample/aarch64/resample_init.o",
+        "libswresample/audioconvert.o",
+        "libswresample/dither.o",
+        "libswresample/options.o",
+        "libswresample/rematrix.o",
+        "libswresample/resample.o",
+        "libswresample/resample_dsp.o",
+        "libswresample/swresample.o",
+        "libswresample/swresample_frame.o",
+        "libswresample/version.o",
+        "libswresample/log2_tab.o",
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtend.o",
+        "$SDK_NATIVE/sysroot/usr/lib/aarch64-linux-ohos/crtn.o"
+      ],
+      "sdkFileOperands": {
+        "$SDK_NATIVE/sysroot/usr/lib/aarch64-linux-ohos/crti.o": {
+          "bytes": 3208,
+          "sha256": "acd36f459fa8ec56d01790ee5bbb5502fe2a5b16176c8b054ee0b00aea5e4fc7"
+        },
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtbegin.o": {
+          "bytes": 7632,
+          "sha256": "e71299ccd36493ac83208d6b572a2af34867930d88f0897b84ffb0e299fb47b5"
+        },
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a": {
+          "bytes": 1255214,
+          "sha256": "51c8cc8882e15cf1ab9acc04a10f89cd6f970a95eb744154f85c725a2276379a"
+        },
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtend.o": {
+          "bytes": 3328,
+          "sha256": "57947d3ba00d1992f8e594fff21b0f55bcd071e5e858d56b3027d913c193f03f"
+        },
+        "$SDK_NATIVE/sysroot/usr/lib/aarch64-linux-ohos/crtn.o": {
+          "bytes": 6344,
+          "sha256": "44b9542e25012109ae5ad38b56889a2aa99f4690a4ea37795b1b769d43abe3e1"
+        }
+      },
+      "sdkArchiveExtractions": [],
+      "versionScripts": {
+        "libswresample/libswresample.ver": {
+          "bytes": 92,
+          "sha256": "e03c8404ded25f3e5b4c0fce2797d14034c669dfe6e871640d81d6dd66373bdf"
+        }
+      },
+      "rawTraces": {
+        "map": {
+          "bytes": 6520,
+          "sha256": "efd00a7b518ecf9e024a74517d8d46f16a3ae079560cdf2d93606aa9a1cf2708",
+          "rawBytes": 62171,
+          "rawSha256": "75834c785250e45ae7afdb11c63bb1bff329531b9c1535318ae2cb2374d7b092"
+        },
+        "why-extract.tsv": {
+          "bytes": 47,
+          "sha256": "614a4cb84aa7db882900fc968e4ee3ff8bb69c967b46f961560e2f075f361856",
+          "rawBytes": 27,
+          "rawSha256": "423dc776fbcc618bd65569f050fec1b7b54fdfaf21a3f2bd337d487706304b14"
+        }
+      },
+      "linkOutput": "libswresample/libswresample.so.7",
+      "linkedElf": {
+        "bytes": 115160,
+        "sha256": "98e5e496c6535a5b175d3598b4af4379a24c97952ec83460934bcd2f95bbcbc1"
+      },
+      "installStripCommand": "/e/work/project/hy-player/.tmp/ge4-ffmpeg-forward-arm64-20261125/work/scripts/native/toolchain/ohos-strip.sh \"/e/work/project/hy-player/.tmp/ge4-ffmpeg-forward-arm64-20261125/work/entry/src/main/cpp/thirdparty/arm64-v8a/lib/libswresample.so.7.1.102\"",
+      "replayedStripOutput": {
+        "bytes": 92280,
+        "sha256": "e07dc540d8bff4e1558b0d99a65da2f3c062de0ac65da21de702e0176f5940f2"
+      }
+    },
+    "libswscale.so.10": {
+      "cwd": "E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-arm64-20261125/work/entry/src/main/cpp/thirdparty/_work/src/ffmpeg-9.0.2-arm64-v8a",
+      "driverInputArgv": [
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/clang.exe",
+        "--target=aarch64-linux-ohos",
+        "--sysroot=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot",
+        "-D__MUSL__",
+        "-shared",
+        "-Wl,-soname,libswscale.so.10",
+        "-Wl,-Bsymbolic",
+        "-Wl,--version-script,libswscale/libswscale.ver",
+        "-Llibavcodec",
+        "-Llibavdevice",
+        "-Llibavfilter",
+        "-Llibavformat",
+        "-Llibavutil",
+        "-Llibswscale",
+        "-Llibswresample",
+        "-fuse-ld=lld",
+        "--rtlib=compiler-rt",
+        "-Wl,--gc-sections",
+        "-Wl,-z,relro,-z,now",
+        "-Wl,-z,max-page-size=16384",
+        "-Wl,-z,common-page-size=16384",
+        "-Wl,--enable-new-dtags",
+        "-Wl,--exclude-libs,ALL",
+        "-march=armv8-a",
+        "-Wl,--as-needed",
+        "-Wl,-z,noexecstack",
+        "-Wl,-rpath-link=:libswresample:libswscale:libavfilter:libavdevice:libavformat:libavcodec:libavutil",
+        "-Qunused-arguments",
+        "-Wl,-rpath,$ORIGIN",
+        "-Wl,--enable-new-dtags",
+        "-o",
+        "libswscale/libswscale.so.10",
+        "@libswscale/libswscale.so.10.objs",
+        "-lavutil",
+        "-lm",
+        "-lm",
+        "-lz",
+        "-pthread"
+      ],
+      "actualLldArgv": [
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/ld.lld",
+        "--sysroot=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot",
+        "-EL",
+        "--fix-cortex-a53-843419",
+        "-z",
+        "now",
+        "-z",
+        "relro",
+        "-z",
+        "max-page-size=4096",
+        "--hash-style=gnu",
+        "--hash-style=both",
+        "--enable-new-dtags",
+        "--eh-frame-hdr",
+        "-m",
+        "aarch64linux",
+        "-shared",
+        "-o",
+        "libswscale/libswscale.so.10",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/crti.o",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtbegin.o",
+        "-Llibavcodec",
+        "-Llibavdevice",
+        "-Llibavfilter",
+        "-Llibavformat",
+        "-Llibavutil",
+        "-Llibswscale",
+        "-Llibswresample",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/",
+        "-soname",
+        "libswscale.so.10",
+        "-Bsymbolic",
+        "--version-script",
+        "libswscale/libswscale.ver",
+        "--gc-sections",
+        "-z",
+        "relro",
+        "-z",
+        "now",
+        "-z",
+        "max-page-size=16384",
+        "-z",
+        "common-page-size=16384",
+        "--enable-new-dtags",
+        "--exclude-libs",
+        "ALL",
+        "--as-needed",
+        "-z",
+        "noexecstack",
+        "-rpath-link=:libswresample:libswscale:libavfilter:libavdevice:libavformat:libavcodec:libavutil",
+        "-rpath",
+        "$ORIGIN",
+        "--enable-new-dtags",
+        "libswscale/aarch64/hscale.o",
+        "libswscale/aarch64/input.o",
+        "libswscale/aarch64/ops.o",
+        "libswscale/aarch64/ops_lookup.gen.o",
+        "libswscale/aarch64/ops_neon.gen.o",
+        "libswscale/aarch64/output.o",
+        "libswscale/aarch64/range_convert_neon.o",
+        "libswscale/aarch64/rgb2rgb.o",
+        "libswscale/aarch64/rgb2rgb_neon.o",
+        "libswscale/aarch64/swscale.o",
+        "libswscale/aarch64/swscale_unscaled.o",
+        "libswscale/aarch64/swscale_unscaled_neon.o",
+        "libswscale/aarch64/xyz2rgb_neon.o",
+        "libswscale/aarch64/yuv2rgb_neon.o",
+        "libswscale/alphablend.o",
+        "libswscale/cms.o",
+        "libswscale/csputils.o",
+        "libswscale/filters.o",
+        "libswscale/format.o",
+        "libswscale/framepool.o",
+        "libswscale/gamma.o",
+        "libswscale/graph.o",
+        "libswscale/hscale.o",
+        "libswscale/hscale_fast_bilinear.o",
+        "libswscale/input.o",
+        "libswscale/lut3d.o",
+        "libswscale/ops.o",
+        "libswscale/ops_chain.o",
+        "libswscale/ops_dispatch.o",
+        "libswscale/ops_memcpy.o",
+        "libswscale/ops_optimizer.o",
+        "libswscale/options.o",
+        "libswscale/output.o",
+        "libswscale/rational64.o",
+        "libswscale/rgb2rgb.o",
+        "libswscale/slice.o",
+        "libswscale/swscale.o",
+        "libswscale/swscale_unscaled.o",
+        "libswscale/uops.o",
+        "libswscale/uops_backend.o",
+        "libswscale/utils.o",
+        "libswscale/version.o",
+        "libswscale/vscale.o",
+        "libswscale/yuv2rgb.o",
+        "libswscale/half2float.o",
+        "libswscale/log2_tab.o",
+        "-lavutil",
+        "-lm",
+        "-lm",
+        "-lz",
+        "--Map=E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-arm64-20261125/work/trace/libswscale.so.10-4737.map",
+        "--why-extract=E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-arm64-20261125/work/trace/libswscale.so.10-4737.why-extract.tsv",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+        "-l:libunwind.a",
+        "-lc",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+        "-l:libunwind.a",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtend.o",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/crtn.o"
+      ],
+      "orderedFileOperands": [
+        "$SDK_NATIVE/sysroot/usr/lib/aarch64-linux-ohos/crti.o",
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtbegin.o",
+        "libswscale/libswscale.ver",
+        "libswscale/aarch64/hscale.o",
+        "libswscale/aarch64/input.o",
+        "libswscale/aarch64/ops.o",
+        "libswscale/aarch64/ops_lookup.gen.o",
+        "libswscale/aarch64/ops_neon.gen.o",
+        "libswscale/aarch64/output.o",
+        "libswscale/aarch64/range_convert_neon.o",
+        "libswscale/aarch64/rgb2rgb.o",
+        "libswscale/aarch64/rgb2rgb_neon.o",
+        "libswscale/aarch64/swscale.o",
+        "libswscale/aarch64/swscale_unscaled.o",
+        "libswscale/aarch64/swscale_unscaled_neon.o",
+        "libswscale/aarch64/xyz2rgb_neon.o",
+        "libswscale/aarch64/yuv2rgb_neon.o",
+        "libswscale/alphablend.o",
+        "libswscale/cms.o",
+        "libswscale/csputils.o",
+        "libswscale/filters.o",
+        "libswscale/format.o",
+        "libswscale/framepool.o",
+        "libswscale/gamma.o",
+        "libswscale/graph.o",
+        "libswscale/hscale.o",
+        "libswscale/hscale_fast_bilinear.o",
+        "libswscale/input.o",
+        "libswscale/lut3d.o",
+        "libswscale/ops.o",
+        "libswscale/ops_chain.o",
+        "libswscale/ops_dispatch.o",
+        "libswscale/ops_memcpy.o",
+        "libswscale/ops_optimizer.o",
+        "libswscale/options.o",
+        "libswscale/output.o",
+        "libswscale/rational64.o",
+        "libswscale/rgb2rgb.o",
+        "libswscale/slice.o",
+        "libswscale/swscale.o",
+        "libswscale/swscale_unscaled.o",
+        "libswscale/uops.o",
+        "libswscale/uops_backend.o",
+        "libswscale/utils.o",
+        "libswscale/version.o",
+        "libswscale/vscale.o",
+        "libswscale/yuv2rgb.o",
+        "libswscale/half2float.o",
+        "libswscale/log2_tab.o",
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtend.o",
+        "$SDK_NATIVE/sysroot/usr/lib/aarch64-linux-ohos/crtn.o"
+      ],
+      "sdkFileOperands": {
+        "$SDK_NATIVE/sysroot/usr/lib/aarch64-linux-ohos/crti.o": {
+          "bytes": 3208,
+          "sha256": "acd36f459fa8ec56d01790ee5bbb5502fe2a5b16176c8b054ee0b00aea5e4fc7"
+        },
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtbegin.o": {
+          "bytes": 7632,
+          "sha256": "e71299ccd36493ac83208d6b572a2af34867930d88f0897b84ffb0e299fb47b5"
+        },
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a": {
+          "bytes": 1255214,
+          "sha256": "51c8cc8882e15cf1ab9acc04a10f89cd6f970a95eb744154f85c725a2276379a"
+        },
+        "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtend.o": {
+          "bytes": 3328,
+          "sha256": "57947d3ba00d1992f8e594fff21b0f55bcd071e5e858d56b3027d913c193f03f"
+        },
+        "$SDK_NATIVE/sysroot/usr/lib/aarch64-linux-ohos/crtn.o": {
+          "bytes": 6344,
+          "sha256": "44b9542e25012109ae5ad38b56889a2aa99f4690a4ea37795b1b769d43abe3e1"
+        }
+      },
+      "sdkArchiveExtractions": [
+        {
+          "ordinal": 1,
+          "archive": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+          "member": "divti3.c.o",
+          "reference": "libswscale/rational64.o",
+          "symbol": "__divti3",
+          "bytes": 4800,
+          "sha256": "8e33b602f44fa60aaa8983233b976b9530ab7f4824bc1830d9a0e83c8e0b20a5"
+        },
+        {
+          "ordinal": 2,
+          "archive": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+          "member": "modti3.c.o",
+          "reference": "libswscale/rational64.o",
+          "symbol": "__modti3",
+          "bytes": 5064,
+          "sha256": "aa11b5dae15865169540548824a3b34de77628312cce238d2b00db46cb956bd0"
+        },
+        {
+          "ordinal": 3,
+          "archive": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+          "member": "udivmodti4.c.o",
+          "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a(divti3.c.o)",
+          "symbol": "__udivmodti4",
+          "bytes": 8120,
+          "sha256": "30aa42c86670796d02dc453e016b538951ff8c0fce77886c32fd3fc188d8bead"
+        },
+        {
+          "ordinal": 4,
+          "archive": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+          "member": "udivti3.c.o",
+          "reference": "libswscale/rational64.o",
+          "symbol": "__udivti3",
+          "bytes": 3880,
+          "sha256": "49278adf73af45cb18f7d15ea3ff25b1da0ca001c05de6af181fc97bb5892114"
+        }
+      ],
+      "versionScripts": {
+        "libswscale/libswscale.ver": {
+          "bytes": 87,
+          "sha256": "ce3dbb48d7432ba991d7280249f3b46e0564d8d8a0dfc6869babd167ab16ab46"
+        }
+      },
+      "rawTraces": {
+        "map": {
+          "bytes": 56903,
+          "sha256": "9c150e22e5b662a02d46738f2ba32e306099dc6bd927a7ed6d28cd69ebed5c89",
+          "rawBytes": 577820,
+          "rawSha256": "bbb379ae26384ff1519197255e7ce967819a79d818ade5fbf9431134ca52f160"
+        },
+        "why-extract.tsv": {
+          "bytes": 225,
+          "sha256": "23a8ffda0b2dca47b742a206ab8f6f0526e363df843541f9018b4b02d385a7d0",
+          "rawBytes": 890,
+          "rawSha256": "87bbf2d8d10b294020fad0982688d16aa5a7754da3ad593283acc33064edcb68"
+        }
+      },
+      "linkOutput": "libswscale/libswscale.so.10",
+      "linkedElf": {
+        "bytes": 1215960,
+        "sha256": "39aca888baf0d7b737c7b5d61f37c14e3e8e6d39c97f6851f9ef236565c8b56d"
+      },
+      "installStripCommand": "/e/work/project/hy-player/.tmp/ge4-ffmpeg-forward-arm64-20261125/work/scripts/native/toolchain/ohos-strip.sh \"/e/work/project/hy-player/.tmp/ge4-ffmpeg-forward-arm64-20261125/work/entry/src/main/cpp/thirdparty/arm64-v8a/lib/libswscale.so.10.1.102\"",
+      "replayedStripOutput": {
+        "bytes": 1025488,
+        "sha256": "6aa30495f72ef35ab3f789efb531fab99b781fb6e31cf90ba0f0fa2d346fce09"
+      }
+    }
+  },
+  "objects": {
+    "libavcodec/aac/aacdec.o": {
+      "bytes": 53448,
+      "sha256": "ed58556f9159debd1234e00bca56febbe909763722fed0bcc1afbe28bc05a8d6"
+    },
+    "libavcodec/aac/aacdec_ac.o": {
+      "bytes": 3832,
+      "sha256": "a3b0a1ec9d9f932c8921a01d7cca4b262fcc163c25024783afbc9eeca2646730"
+    },
+    "libavcodec/aac/aacdec_float.o": {
+      "bytes": 30168,
+      "sha256": "33397bc5211abee6817b47a426e73664511ac1dd919d8d328aff78ab41d3be53"
+    },
+    "libavcodec/aac/aacdec_lpd.o": {
+      "bytes": 2320,
+      "sha256": "3bd0fdea7fc7762b8b6859a0d21a69ac6444b021a8dc37485e6ae34e2a135139"
+    },
+    "libavcodec/aac/aacdec_tab.o": {
+      "bytes": 19552,
+      "sha256": "fad9c6eaf3a9ff15030b2be0f6f587f0e0419d1547d088ceabf9ba4848a80172"
+    },
+    "libavcodec/aac/aacdec_usac.o": {
+      "bytes": 38232,
+      "sha256": "fab9c3652c4bec2f031bf7bd78e99cb0ad654d48c5a0dd4464ea483fe048f629"
+    },
+    "libavcodec/aac/aacdec_usac_mps212.o": {
+      "bytes": 17824,
+      "sha256": "6cb66f191431c6ca88878768ae23eb9c550f6c06d1d182d9b4a6a24b00b3dca6"
+    },
+    "libavcodec/aac_ac3_parser.o": {
+      "bytes": 2344,
+      "sha256": "eb0aa1461c096fd87ecee6c5f6ec7bf904626271edef959e58d4840c1ad3ed02"
+    },
+    "libavcodec/aac_parser.o": {
+      "bytes": 1912,
+      "sha256": "cc8dee4c9dbbca8a831163230de4c03e89b804eed0689770503bcc38486720ba"
+    },
+    "libavcodec/aacps_common.o": {
+      "bytes": 9704,
+      "sha256": "584ff15e4f1c77488d94c6e62f1dae39247784fe125051a8bf4430d93d6ae388"
+    },
+    "libavcodec/aacps_float.o": {
+      "bytes": 22984,
+      "sha256": "5ec09d3089d399bc9bca4a051ca1041564f473cc73f622734ffb07f6249ed221"
+    },
+    "libavcodec/aacpsdsp_float.o": {
+      "bytes": 5128,
+      "sha256": "3d51e31b0fe8e607a6ac9c964d661e0c579e61d566bb04a57e6f139f0ac61976"
+    },
+    "libavcodec/aacsbr.o": {
+      "bytes": 50072,
+      "sha256": "7f54784bb271b6f99276b61a25ffb181e0697fb74363a701795f04434f84a1c6"
+    },
+    "libavcodec/aactab.o": {
+      "bytes": 81352,
+      "sha256": "7e7c7a8f6642ce82d4e4b98f414e3563ef993b85f6ed969eddf10719c45a37db"
+    },
+    "libavcodec/aarch64/aacpsdsp_init_aarch64.o": {
+      "bytes": 1640,
+      "sha256": "63f9629c3e326ec039222a8323555b8206dc2069d9c427fd92c948344e410f5c"
+    },
+    "libavcodec/aarch64/aacpsdsp_neon.o": {
+      "bytes": 1144,
+      "sha256": "5f0bb72b32e2060a01923edf25c2318d492ab92c081ad83c61c7971ca44acda2"
+    },
+    "libavcodec/aarch64/ac3dsp_init_aarch64.o": {
+      "bytes": 1656,
+      "sha256": "666cee63ff66b04d308d821defc3d8b4e68409b1fae43518266736d9099d8f2b"
+    },
+    "libavcodec/aarch64/ac3dsp_neon.o": {
+      "bytes": 1000,
+      "sha256": "9356808317a6d1f6565582efa6e14e94f4ca1619a5f8b77536204f637462f87e"
+    },
+    "libavcodec/aarch64/dcadsp_init_aarch64.o": {
+      "bytes": 1296,
+      "sha256": "51bed00fc69b5ac1e2f221421712b2927611849963f782d114ba3d535317783a"
+    },
+    "libavcodec/aarch64/dcadsp_neon.o": {
+      "bytes": 760,
+      "sha256": "365390763f70f400a58322877f3d0503cc6750156f46d2fca0197250a33e28ab"
+    },
+    "libavcodec/aarch64/fdctdsp_init_aarch64.o": {
+      "bytes": 1224,
+      "sha256": "a43315af7d0bc3d380507b907bd41468c00a9941bdad0f2dff22a97059cb908a"
+    },
+    "libavcodec/aarch64/fdctdsp_neon.o": {
+      "bytes": 1640,
+      "sha256": "550db772564e4f2edd7ef4251acc8dc0121e9454630c4b507816b71577ea24dc"
+    },
+    "libavcodec/aarch64/fmtconvert_init.o": {
+      "bytes": 1320,
+      "sha256": "0973a53dff6f91033249c95ae40d23adfa48a182667c3d9e5c071756d97214b3"
+    },
+    "libavcodec/aarch64/fmtconvert_neon.o": {
+      "bytes": 696,
+      "sha256": "ef4610740d1f470b9e005fc211785a9a5ae087c62507a0e291e50a63aa8adf77"
+    },
+    "libavcodec/aarch64/h264chroma_init_aarch64.o": {
+      "bytes": 1776,
+      "sha256": "d95166e59f8cf4e377ea1b1334dbbd9b74c2510d75b5ddda481ffb4da43a8866"
+    },
+    "libavcodec/aarch64/h264cmc_neon.o": {
+      "bytes": 7256,
+      "sha256": "50e5000bf735b0fdb0fe9f986cefbf69167a33b0e485be6004becdeb7878f66a"
+    },
+    "libavcodec/aarch64/h264dsp_init_aarch64.o": {
+      "bytes": 5112,
+      "sha256": "8cd70f845cc81e880926db87a3a8333d336833fb6dfc1fe3ad5d0ebf2eb3bd10"
+    },
+    "libavcodec/aarch64/h264dsp_neon.o": {
+      "bytes": 9728,
+      "sha256": "e874d0a4f4d0716dfad0ba8dfaf5f86724532f4b1d8cbe50129f7d06c0854307"
+    },
+    "libavcodec/aarch64/h264idct_neon.o": {
+      "bytes": 3256,
+      "sha256": "899dbeb037a83b4931e327fabc392caf9b334ccf7e26c1a28a325173a37bf077"
+    },
+    "libavcodec/aarch64/h264pred_init.o": {
+      "bytes": 4112,
+      "sha256": "24c27309de2d99e8743ec568b148da371a73c381874c4c4fc3c0b170aeb1f86a"
+    },
+    "libavcodec/aarch64/h264pred_neon.o": {
+      "bytes": 5448,
+      "sha256": "cd763cb3f351dd8b9232319b2f799656a43f24c3d6d7e6eed4e0e20d754755ba"
+    },
+    "libavcodec/aarch64/h264qpel_init_aarch64.o": {
+      "bytes": 12904,
+      "sha256": "a9fe58ad11d7ba3738d88725569b5ebbfb24041bce7a5c46881f812fb0184586"
+    },
+    "libavcodec/aarch64/h264qpel_neon.o": {
+      "bytes": 21024,
+      "sha256": "5ea3b34a568e9fda73abb8cb42ca61eb5adc6b7c689f6cf5e42a2950069d3469"
+    },
+    "libavcodec/aarch64/h26x/epel_neon.o": {
+      "bytes": 71592,
+      "sha256": "33ed7572fecfad3bda4cf85df0490fe3b06da79981fbcd33ce200b4d95cc5f57"
+    },
+    "libavcodec/aarch64/h26x/qpel_neon.o": {
+      "bytes": 97608,
+      "sha256": "32006860b79bd2106f54f17abaae79d7a39b35d378776dea4d06a960d4ae3783"
+    },
+    "libavcodec/aarch64/h26x/sao_neon.o": {
+      "bytes": 1496,
+      "sha256": "f4ff50b6fabecdc19d531c4651e9231c99d0b879458a6af3fa147b21e79c1f67"
+    },
+    "libavcodec/aarch64/hevcdsp_deblock_neon.o": {
+      "bytes": 6192,
+      "sha256": "f9039f83a4b9ebff6f0b436aa6978e5109c10397bb1f3f9860db8694fe92aea1"
+    },
+    "libavcodec/aarch64/hevcdsp_dequant_neon.o": {
+      "bytes": 2224,
+      "sha256": "b322c527be8accdbe19f1e4850828897c7bdcc82642e6eac302d3ee35afcf532"
+    },
+    "libavcodec/aarch64/hevcdsp_idct_neon.o": {
+      "bytes": 16152,
+      "sha256": "0f1603766132cb15806e4f0ff3c38e357c0227bcec0fcb0b316c7821ead94d35"
+    },
+    "libavcodec/aarch64/hevcdsp_init_aarch64.o": {
+      "bytes": 53280,
+      "sha256": "3804927a277cffb876da97e1f0f7e9b80e26f23821988cfb7565a58f2f071fff"
+    },
+    "libavcodec/aarch64/hevcpred_init_aarch64.o": {
+      "bytes": 4816,
+      "sha256": "6e7878df3a81b9c618c11070270d669c07ebb23a76b65f0b208c45543935031d"
+    },
+    "libavcodec/aarch64/hevcpred_neon.o": {
+      "bytes": 6560,
+      "sha256": "4bee172fdea5a5ee51cd399ea1febf5713919dd464179cd0e38658d3fff95c45"
+    },
+    "libavcodec/aarch64/hpeldsp_init_aarch64.o": {
+      "bytes": 3816,
+      "sha256": "9a39db4ac84a8282700fab51f4a64d4d0907aaef620c4a379a8b4988c4147cfe"
+    },
+    "libavcodec/aarch64/hpeldsp_neon.o": {
+      "bytes": 4512,
+      "sha256": "d1dfff0ccb2b10220581d4a6b15523053712528cd7533c6a7801749bd6b91de6"
+    },
+    "libavcodec/aarch64/idctdsp_init_aarch64.o": {
+      "bytes": 1800,
+      "sha256": "2b5dcd2aec6879c9a33d330c142476b24cbe90599e6871b6dceb3d7481206763"
+    },
+    "libavcodec/aarch64/idctdsp_neon.o": {
+      "bytes": 896,
+      "sha256": "50eb54d4da36f5c046343f0d4f1e91d5098d93b0894f8987c1e183e2758f9a79"
+    },
+    "libavcodec/aarch64/me_cmp_init_aarch64.o": {
+      "bytes": 4064,
+      "sha256": "379603257ce9420d3b81021e0d09c82f5a437ea411f2d8fd683ad1ca39f5fff0"
+    },
+    "libavcodec/aarch64/me_cmp_neon.o": {
+      "bytes": 5928,
+      "sha256": "836a993ebd9df102046ed17db40c7311f701e81162e2c3acdcec6977adf80527"
+    },
+    "libavcodec/aarch64/mpegaudiodsp_init.o": {
+      "bytes": 1312,
+      "sha256": "e491895b349b2010e21158871874c1159cf39e78e64fc2789bc4f8f35797d57e"
+    },
+    "libavcodec/aarch64/mpegaudiodsp_neon.o": {
+      "bytes": 1720,
+      "sha256": "5871ebb5e16f93ad5f5af921b889794c3272eaedd127fb791f84b61d82c8dacd"
+    },
+    "libavcodec/aarch64/opusdsp_init.o": {
+      "bytes": 1288,
+      "sha256": "4ea14a2fdeb642692f1d72f5873b803108c58b48ec30755712847fe305f102fd"
+    },
+    "libavcodec/aarch64/opusdsp_neon.o": {
+      "bytes": 696,
+      "sha256": "8ce10cc7f7be3f51c995ec9f07156140506cce706b810fb57cd9f87b6e453164"
+    },
+    "libavcodec/aarch64/rv40dsp_init_aarch64.o": {
+      "bytes": 1536,
+      "sha256": "8fb587ea3fee3cdacb0969675553a659a9968a5ee579925834e4c61d70ba3e12"
+    },
+    "libavcodec/aarch64/sbrdsp_init_aarch64.o": {
+      "bytes": 2600,
+      "sha256": "53f4bc0739d5e65cb72685c52e24cdf23589dbd51825ca85aa2b80465bc56121"
+    },
+    "libavcodec/aarch64/sbrdsp_neon.o": {
+      "bytes": 3680,
+      "sha256": "d77314ff4ddf8dfc1801b7ae0a7a980f6d383115255b1654c44f7d8e618960fb"
+    },
+    "libavcodec/aarch64/simple_idct_neon.o": {
+      "bytes": 3576,
+      "sha256": "649bfa57910b8d2828a7cbeb3923292b3f593e792504daadb4ac2b0511addd3d"
+    },
+    "libavcodec/aarch64/synth_filter_init.o": {
+      "bytes": 1200,
+      "sha256": "9d4875c12eaed6b010cb0cb25a7b74c0c04e84ac25dac307eb388bbfa5f8304f"
+    },
+    "libavcodec/aarch64/synth_filter_neon.o": {
+      "bytes": 808,
+      "sha256": "983f041c0770b8b86ad1d6e5c9f84620a0987098da1b8418919be8b089987ace"
+    },
+    "libavcodec/aarch64/vc1dsp_init_aarch64.o": {
+      "bytes": 4368,
+      "sha256": "9cfc9bb591bf4883ec12a6b2f3b78c0401851223054827231cbf0f990a6959ad"
+    },
+    "libavcodec/aarch64/vc1dsp_neon.o": {
+      "bytes": 6816,
+      "sha256": "82d88c01c46e50814eaeebc95da17b744ec8bb334d91ca1e6113be9859cce316"
+    },
+    "libavcodec/aarch64/videodsp.o": {
+      "bytes": 464,
+      "sha256": "55194c748b510ce690254955a4416b1b5849e4cc4f626f95593797fb912ed56e"
+    },
+    "libavcodec/aarch64/videodsp_init.o": {
+      "bytes": 1184,
+      "sha256": "af34d2dca8f1b9a155052762fab5d457513d945fbc3bd900b8ccdf5e4f075b63"
+    },
+    "libavcodec/aarch64/vorbisdsp_init.o": {
+      "bytes": 1200,
+      "sha256": "5cabecd6650a0fbacbb29a924a25bafd36ce3c6600a10a2500ed1d45900b57a8"
+    },
+    "libavcodec/aarch64/vorbisdsp_neon.o": {
+      "bytes": 696,
+      "sha256": "fef146c8a3ca84d13883c02f0eff943e2eea9dbfa0b7ad780df86cc3c826fc06"
+    },
+    "libavcodec/ac3.o": {
+      "bytes": 5544,
+      "sha256": "b7cf47256d998d05fb74aceaacecc11159a56514fc61ae642e48f3024b852dd7"
+    },
+    "libavcodec/ac3_channel_layout_tab.o": {
+      "bytes": 944,
+      "sha256": "078c4e458c0b21290de9bcb8c2fc1e5ccd830e490278d6519c2d7f568298f715"
+    },
+    "libavcodec/ac3_parser.o": {
+      "bytes": 10352,
+      "sha256": "d47eab8a39bdf1126f02126fa13aea56e9b62c7124731d4e0a07e3f3dc57a400"
+    },
+    "libavcodec/ac3dec_data.o": {
+      "bytes": 4728,
+      "sha256": "0735af36a462eb65bf60ec95481f9a84f5e93d4ac77682efeb2bdc0a94f35a78"
+    },
+    "libavcodec/ac3dec_float.o": {
+      "bytes": 47152,
+      "sha256": "64a122f938a5e357d3e30061d5c41360a7ff313732ae5262be585d22cb15977c"
+    },
+    "libavcodec/ac3dsp.o": {
+      "bytes": 9424,
+      "sha256": "0cab69ee90cbc2fceb64a91de775c82b93e296f2a5686d6d1eb761cb138af0e8"
+    },
+    "libavcodec/ac3tab.o": {
+      "bytes": 3952,
+      "sha256": "7ff66fd4447bf175aecd516c6ae5146b208c0bb7e196e2226f2609e08ecd0dcf"
+    },
+    "libavcodec/adts_header.o": {
+      "bytes": 1904,
+      "sha256": "b62cddd1d455ea2e1c105851ad5562d5ba5b78f53d9a4b6f4f2fc43925af339a"
+    },
+    "libavcodec/adts_parser.o": {
+      "bytes": 1656,
+      "sha256": "a2bf272d5e352ca6132d8ff20fc408fbaac819cfa711b64f262360a351a6d912"
+    },
+    "libavcodec/allcodecs.o": {
+      "bytes": 4648,
+      "sha256": "c81f5d4fcffca6acb3bbe79d11f55731151f0f169e0098cdad56824671fec73f"
+    },
+    "libavcodec/aom_film_grain.o": {
+      "bytes": 43592,
+      "sha256": "3c9c20428032b2bb2167e20898eec71fd928b0e14b23c81cacd52ae94f2969b5"
+    },
+    "libavcodec/atsc_a53.o": {
+      "bytes": 1904,
+      "sha256": "50970deedfbd0531cc8a1ccfbea3daf3698422d669c405e39b315183cd9a028b"
+    },
+    "libavcodec/avcodec.o": {
+      "bytes": 23536,
+      "sha256": "cfde43166cde8db667207b22c541e7d41aa92b7ab35a2bdc4d13ed7264380713"
+    },
+    "libavcodec/avdct.o": {
+      "bytes": 6472,
+      "sha256": "150cc5acabf4fa2de8860605b13163968fc2f76db2e5c4822a51099acd41bf21"
+    },
+    "libavcodec/bitstream.o": {
+      "bytes": 3952,
+      "sha256": "24e6f53cf266fc7b628019907653927353c841ee79bf1b03e063ede7a3f9e55a"
+    },
+    "libavcodec/bitstream_filters.o": {
+      "bytes": 2472,
+      "sha256": "7443f30bf3e00588b8fc2b656d73959dd912a596b5e3af38a4025e540a360f68"
+    },
+    "libavcodec/blockdsp.o": {
+      "bytes": 2104,
+      "sha256": "28751c9d1191b08d8d1660776b1d6406f7700e5f3ca4f6f6b772fcc4033e6428"
+    },
+    "libavcodec/bsf.o": {
+      "bytes": 14464,
+      "sha256": "f75c47d43958cf0e59a7ef277f5580d9c8fe108dfb50efdbacf6cdb006520f65"
+    },
+    "libavcodec/bsf/aac_adtstoasc.o": {
+      "bytes": 10448,
+      "sha256": "c4629f4265d628df56ecbd342fc99afb9a52ff800d0e72a50a5e01c1bc38baf1"
+    },
+    "libavcodec/bsf/h264_mp4toannexb.o": {
+      "bytes": 8040,
+      "sha256": "831d5f5f4f0fcb941ddaa38359f4df954e5410b9ada1fcdf2c37e82732250c36"
+    },
+    "libavcodec/bsf/hevc_mp4toannexb.o": {
+      "bytes": 4760,
+      "sha256": "acee5c79ec76e6c456934489e6f713905d02f7f0347127df87b4db4769bfe886"
+    },
+    "libavcodec/bswapdsp.o": {
+      "bytes": 1672,
+      "sha256": "72f148bbf16542d149bbb0ebd140fe7cdc15139fcfe2f815941bde658d63d2fe"
+    },
+    "libavcodec/cabac.o": {
+      "bytes": 2504,
+      "sha256": "478a1952b2eef3ff8382c24af38384550c3f4729e3095c6e96280c2c171ff23b"
+    },
+    "libavcodec/cbrt_data.o": {
+      "bytes": 1400,
+      "sha256": "feda0450d2864033d8ff61fd6d1205e0a619d609760d09813c6f45e75d3411c0"
+    },
+    "libavcodec/cbrt_tablegen_common.o": {
+      "bytes": 1360,
+      "sha256": "89eb2fe4abb29ef2f114217af47a4af43ad0792d34a02deba52f3ba638a18d0b"
+    },
+    "libavcodec/codec_desc.o": {
+      "bytes": 80208,
+      "sha256": "caf14908002f4a9e6aad88ccac38cdec7cbdd65519b12f12a07a33c72fba8073"
+    },
+    "libavcodec/codec_par.o": {
+      "bytes": 4880,
+      "sha256": "fbe3766b5ab30b4b762ec0ebeb4c8c63c56e648252d6ba60204fc9b94539eb12"
+    },
+    "libavcodec/d3d11va.o": {
+      "bytes": 920,
+      "sha256": "f76d27ccc9c0634197d549dc93a22fa761b1170d3bc9cc5af8d85a0b5ef952cd"
+    },
+    "libavcodec/dca.o": {
+      "bytes": 4968,
+      "sha256": "694cf6acdbe38e6273f65697635352751c67af8624ec3b27b59066239680553e"
+    },
+    "libavcodec/dca_core.o": {
+      "bytes": 55168,
+      "sha256": "dc1c5a9ed246a407e5224a338efc1551dbe75590abf02fee0c3a48c715a2a769"
+    },
+    "libavcodec/dca_exss.o": {
+      "bytes": 9016,
+      "sha256": "a7dcbb41aa4a31cb1d0889b61503b589643cc14b7bd029b3b811239f83347226"
+    },
+    "libavcodec/dca_lbr.o": {
+      "bytes": 44408,
+      "sha256": "b94bca769e9b262e8ca4505cd41c1593950be55aa7d32d4d6ed55bf985224b24"
+    },
+    "libavcodec/dca_parser.o": {
+      "bytes": 4848,
+      "sha256": "772d3b057cdf810cf4794fc29545f01e1d079f4d536cd0e2ec36af20a7555e83"
+    },
+    "libavcodec/dca_sample_rate_tab.o": {
+      "bytes": 984,
+      "sha256": "53c5784559fa4bbc5b628c0840076a6d986bb30dfcdf2a333a86161062592fc9"
+    },
+    "libavcodec/dca_xll.o": {
+      "bytes": 27160,
+      "sha256": "76291852f0f1ca69dc1e88f9802579c939fa700bf695c79848fb77e44b14dfa3"
+    },
+    "libavcodec/dcadata.o": {
+      "bytes": 102736,
+      "sha256": "a59a3c2970d5371a462534c443f01786402f48e295efc53cb3b5e798d7888c46"
+    },
+    "libavcodec/dcadct.o": {
+      "bytes": 26192,
+      "sha256": "04d3203d539e14b45b5029b58ae6610448c377f873ef1f36fa13fde9accabc19"
+    },
+    "libavcodec/dcadec.o": {
+      "bytes": 13376,
+      "sha256": "861636c4fea99071b15ee27a33d8b34cc9d166f52db2f25e1a74817be5df4f13"
+    },
+    "libavcodec/dcadsp.o": {
+      "bytes": 15528,
+      "sha256": "6a295cddc64b89495d178ec64af47ec8f56db8aa3abef80a56db98d785ff8956"
+    },
+    "libavcodec/dcahuff.o": {
+      "bytes": 13920,
+      "sha256": "b004b851a9d28e5f522e6437827a13d22338aedac87c409e1c81827170f91ea1"
+    },
+    "libavcodec/dct32_fixed.o": {
+      "bytes": 3408,
+      "sha256": "eaddafa3274aef60892b2fe34543b101fcce8bd5e4d3e5e1bcba3a3c89a8a34b"
+    },
+    "libavcodec/dct32_float.o": {
+      "bytes": 2904,
+      "sha256": "9d60b384d9d0e12f7a6ac3dc6e1b839651486170a3c99d65b492a8d8980bbadf"
+    },
+    "libavcodec/decode.o": {
+      "bytes": 44856,
+      "sha256": "e99123c6bb60035e44ef57f92bd7faa0495163ee198a68d8703b4afe88970d49"
+    },
+    "libavcodec/dirac.o": {
+      "bytes": 11888,
+      "sha256": "eff473f2415e394aecbb1fd02b0d7ad02062bc8f4e5bd950ba4516bdb95db125"
+    },
+    "libavcodec/dovi_rpu.o": {
+      "bytes": 3760,
+      "sha256": "2a433820003c05926924efda04340317aa8205cdc2d5a08db78fc3ec4e4302f0"
+    },
+    "libavcodec/dovi_rpudec.o": {
+      "bytes": 25440,
+      "sha256": "53655165c17f0ef30f242ecb87bcc41beeb8ed5494f756ac1ed9ec6c3c3f09a6"
+    },
+    "libavcodec/dv_profile.o": {
+      "bytes": 1368,
+      "sha256": "9a13917c358adfdbda0e1bbe5f80f5346eba5423dfcb0b280e785c0aa3c52829"
+    },
+    "libavcodec/dvdsub.o": {
+      "bytes": 2464,
+      "sha256": "ee558e9d71e18cdba40e3bf86d0ae42edd4ba9f69cb4f5f4e7f12134b996fb28"
+    },
+    "libavcodec/dvdsubdec.o": {
+      "bytes": 13968,
+      "sha256": "189cee912c106d763529748739c181b8905c15fd9dd52c5c1ca0a7981ee9693e"
+    },
+    "libavcodec/dynamic_hdr_vivid.o": {
+      "bytes": 3072,
+      "sha256": "5c262fcb73200b83c3c88bb106d88cec91d6edcb82de1c1c68652f36c7d8a5a8"
+    },
+    "libavcodec/eac3_data.o": {
+      "bytes": 15384,
+      "sha256": "0ed02f478066b76464dc4aaaf4d2e0280629b5d1b1316e2015fd51411fa0fafe"
+    },
+    "libavcodec/encode.o": {
+      "bytes": 22104,
+      "sha256": "6b1306cce09039f97f7fc31f2f8765f6c0aa3bc6f146f94eda1098ce67f94bb6"
+    },
+    "libavcodec/error_resilience.o": {
+      "bytes": 23208,
+      "sha256": "224cee1dc8f684d37f5351cc56c0976b8207189f5b67277b52a5b632ae5be83b"
+    },
+    "libavcodec/exif.o": {
+      "bytes": 38416,
+      "sha256": "700b5e4b19a45fb8c1b38849708fbcd3b93a5abf3e977db6482297c4631d87a7"
+    },
+    "libavcodec/faandct.o": {
+      "bytes": 4368,
+      "sha256": "76262821c571cefe349829e533f9c78948f8d37dd28801cfa3cfd4b64b42ef45"
+    },
+    "libavcodec/faanidct.o": {
+      "bytes": 10832,
+      "sha256": "69fc4df76c56ba63d3d12169bfe40ad296b47f3cf1cb0768d6be53c84e53543d"
+    },
+    "libavcodec/fdctdsp.o": {
+      "bytes": 1896,
+      "sha256": "b8b11ad27e1014b9722572e6198be303dc8d58fb7df30c756f1fe22e1647231f"
+    },
+    "libavcodec/flac.o": {
+      "bytes": 6360,
+      "sha256": "cdfd1690330f6dad0eb1ded86ea6bf0c5a557d9b00930e7294e64c318f51a289"
+    },
+    "libavcodec/flac_parser.o": {
+      "bytes": 14160,
+      "sha256": "24532b50d2c97956dd108d97f86fff54d5624316de30326e32b4323f48a64db2"
+    },
+    "libavcodec/flacdata.o": {
+      "bytes": 1192,
+      "sha256": "9ccb1f28804df4bfbf021f1106466943feeaababd4e2e5088eaaf890490323de"
+    },
+    "libavcodec/flacdec.o": {
+      "bytes": 19208,
+      "sha256": "5c8b69a7d4ff1cd24451f36078e0edbe47ca37c1f08c217bafe14bc229699254"
+    },
+    "libavcodec/flacdsp.o": {
+      "bytes": 11648,
+      "sha256": "9dea5b49ba563fb0bf48e0e392ca29f2ee68d439caccaaf3d2ea0b5e6eb75355"
+    },
+    "libavcodec/fmtconvert.o": {
+      "bytes": 1784,
+      "sha256": "82f110b0ee28fdaddfe325c58e804911331744bd14335873ca9c83592a13020e"
+    },
+    "libavcodec/get_buffer.o": {
+      "bytes": 6080,
+      "sha256": "38cfdc721cd1831c915e2ae0180f49a57121c335fd037b5736be332783b70b24"
+    },
+    "libavcodec/golomb.o": {
+      "bytes": 4792,
+      "sha256": "d906dca036cc47e3bfc31d37b7de9bb6845df2cb94bbebbe18d190b3f9dca928"
+    },
+    "libavcodec/h263.o": {
+      "bytes": 4456,
+      "sha256": "34645eb25df5f65b22ba388e771e9a3b350f6b4b845ac068fd5f7b730b2e41cf"
+    },
+    "libavcodec/h263data.o": {
+      "bytes": 6840,
+      "sha256": "63f81f42cbc19c04be6aee556f607d8599ff9091b44369d9d3a5f9cea5c40d44"
+    },
+    "libavcodec/h263dec.o": {
+      "bytes": 12456,
+      "sha256": "7371e297fee9afbc4aade43ef085dd8a1aa1e3fb63deecf39c1a1a60cba21bc5"
+    },
+    "libavcodec/h263dsp.o": {
+      "bytes": 2584,
+      "sha256": "4e0c73bd2865cddc1c7296d7b855f07d8fa1e7b717a6daa7205e170fc3467135"
+    },
+    "libavcodec/h2645_parse.o": {
+      "bytes": 20016,
+      "sha256": "71d541e1ff2acc946034feba8bb4a3624349131772e1320f8b0f3a91ec1446ca"
+    },
+    "libavcodec/h2645_sei.o": {
+      "bytes": 12224,
+      "sha256": "f836bbc549bf72cf2d5b111546385f1e55a11b4298484aa76653ad4fc30d366d"
+    },
+    "libavcodec/h2645_vui.o": {
+      "bytes": 3192,
+      "sha256": "565e641b01430c3aea268ce4a7a85e6215d2ac78411875af2d420ed36b46b1f5"
+    },
+    "libavcodec/h2645data.o": {
+      "bytes": 1048,
+      "sha256": "5c06cba43ab84e17505b3185ab459413ca1ed77fa6c6f637992602ff8eb65d55"
+    },
+    "libavcodec/h264_cabac.o": {
+      "bytes": 86392,
+      "sha256": "7cabddcf073247163f91c59b6c16a36b8f6ac1e26e5faf5065ed37fa8312f883"
+    },
+    "libavcodec/h264_cavlc.o": {
+      "bytes": 48008,
+      "sha256": "ca151a50ce72036ad6045df85561c011f897ace43336eeee0cc32a9ef0704546"
+    },
+    "libavcodec/h264_direct.o": {
+      "bytes": 14200,
+      "sha256": "01cb5907beeaececfa92bfba3a11e695d4c29a597d42c66b9a19176015c271e9"
+    },
+    "libavcodec/h264_loopfilter.o": {
+      "bytes": 50792,
+      "sha256": "e904e01add631ce9e539a3af44fffd19f6001a36b9c486cd24d3858db3e24f6a"
+    },
+    "libavcodec/h264_mb.o": {
+      "bytes": 93216,
+      "sha256": "a1c069dca78c80184e14811d27c6013e3a4c5526f938400e77247fb8e6fbed5e"
+    },
+    "libavcodec/h264_parse.o": {
+      "bytes": 12560,
+      "sha256": "5e9fc3f2f80223a0ee93757e88fcf4cd867118092a73aa832f17dd800f00644d"
+    },
+    "libavcodec/h264_parser.o": {
+      "bytes": 11152,
+      "sha256": "ab042bfefdf8103a32e30f3b933f3f77a3d41d24f9d7dbbb2788d031e39603f8"
+    },
+    "libavcodec/h264_picture.o": {
+      "bytes": 6296,
+      "sha256": "8c4f0f9fed05d397cb55c2638ef084950614c8679143426908aa967b4f52abf0"
+    },
+    "libavcodec/h264_ps.o": {
+      "bytes": 28128,
+      "sha256": "13b8b556f5dd3ded987d65fc5fadde228f5baa45706c5d379f4c70a21a1ef180"
+    },
+    "libavcodec/h264_refs.o": {
+      "bytes": 22064,
+      "sha256": "c87e8f5f3d242f9d11c5b3435450e98d187a44bb50cffd1e92e6c2010ace4745"
+    },
+    "libavcodec/h264_sei.o": {
+      "bytes": 8072,
+      "sha256": "c84eadd5d6d9bd401b847f834e5529d5efd8e28c8ea54ccf196e93b0ef2b2710"
+    },
+    "libavcodec/h264_slice.o": {
+      "bytes": 53176,
+      "sha256": "b51b90d5630545b31399041c30af30474b58a7b660ccee6769d00571ace0e082"
+    },
+    "libavcodec/h264chroma.o": {
+      "bytes": 14200,
+      "sha256": "5c820c819bb1926d56cc61a283d59d513137ceab037dbc73ae65bdc5eaae66f5"
+    },
+    "libavcodec/h264data.o": {
+      "bytes": 4432,
+      "sha256": "8a4ef1b6264dfaa12acc38397046945c46b738185cea065babb4a4780a617d30"
+    },
+    "libavcodec/h264dec.o": {
+      "bytes": 23952,
+      "sha256": "8eca48d58d687f5319f0af73e985845a11b1a82d37d3f7048e3bcf01c1cfd9e8"
+    },
+    "libavcodec/h264dsp.o": {
+      "bytes": 118472,
+      "sha256": "ab053aeb34c191e48fd309c0f486a323ff5073e9fd7c07369d8d427a3eff5d8f"
+    },
+    "libavcodec/h264idct.o": {
+      "bytes": 54728,
+      "sha256": "10254490f8cb74decf94d929fa52a2e219bc331342cc3937fa806f478a3ecfdb"
+    },
+    "libavcodec/h264pred.o": {
+      "bytes": 252144,
+      "sha256": "efa99c55d9386d52d4088b5614cbb43e68b26c8401f2b17d1843703d57d60929"
+    },
+    "libavcodec/h264qpel.o": {
+      "bytes": 628568,
+      "sha256": "86d81d85634051219487794d518b6c893447195ff3d828430df8869cc80cb7af"
+    },
+    "libavcodec/h274.o": {
+      "bytes": 23512,
+      "sha256": "72aa3bf6d14048f5e30a5ba165db06892c18be97c1d4af4ce65b5053197e40fe"
+    },
+    "libavcodec/hevc/cabac.o": {
+      "bytes": 42888,
+      "sha256": "23ca09c98c44f9dd89199a176e27fbfa2b5c04948bdca7eb54f5795b8bbf2ca5"
+    },
+    "libavcodec/hevc/data.o": {
+      "bytes": 1512,
+      "sha256": "d73470794020c024dbf37419f81a979d65aebb61cd4489f527dafd74fb203ecd"
+    },
+    "libavcodec/hevc/dsp.o": {
+      "bytes": 334360,
+      "sha256": "f7643db8af99a3af3bb402b88fcf85507d86b5cd4250f2c561ff1d7d041a2245"
+    },
+    "libavcodec/hevc/filter.o": {
+      "bytes": 16992,
+      "sha256": "fd0cf3defda58d8e0cac880f811c2e585a121e478696dfb88c123ac1c84a0df8"
+    },
+    "libavcodec/hevc/hevcdec.o": {
+      "bytes": 80328,
+      "sha256": "430684b3c4167fea76e74d577ade21e5313912b5e28c4ee860a4053ae6646af9"
+    },
+    "libavcodec/hevc/mvs.o": {
+      "bytes": 11592,
+      "sha256": "049ca0217699c4ce34b8ba11841732614bd55bb2f9866495fbd0834a495478bd"
+    },
+    "libavcodec/hevc/parse.o": {
+      "bytes": 3784,
+      "sha256": "f4879d08d3499c016b92e96d3fb3fa77e42d7147226d5594a6f8f54e25262630"
+    },
+    "libavcodec/hevc/parser.o": {
+      "bytes": 5528,
+      "sha256": "74707256ca36f5cc4332f3ca69dddb4e65f8f95fdccf82b842fdda85856f1055"
+    },
+    "libavcodec/hevc/pred.o": {
+      "bytes": 173768,
+      "sha256": "78ebe606d15aaf1ac3123436df3ba52b46dd4fb9d796da091793add9ace55b1b"
+    },
+    "libavcodec/hevc/ps.o": {
+      "bytes": 67304,
+      "sha256": "c183ffd24b301443debbc3e6b5d22cb68f65adbb8139bf9b5b02fc565fc5ba23"
+    },
+    "libavcodec/hevc/refs.o": {
+      "bytes": 19744,
+      "sha256": "e94da32507fd20987d22c6290aa3e65346a4d529dc1531cea5c2d1f11f060a6f"
+    },
+    "libavcodec/hevc/sei.o": {
+      "bytes": 8032,
+      "sha256": "65887948e0eb7c3f629a0852bfdba7f3a7e59c48f1504ff8b051a3165e18566f"
+    },
+    "libavcodec/hpeldsp.o": {
+      "bytes": 18232,
+      "sha256": "beaadc24df577011597778b42fa6708c8a1d9ea460b105e196242df215c21e8e"
+    },
+    "libavcodec/idctdsp.o": {
+      "bytes": 10872,
+      "sha256": "b7a0cb42b82867ebbc7ab77befeaf7176e46c1717c72bf3b84bdc9fc1ad956db"
+    },
+    "libavcodec/imgconvert.o": {
+      "bytes": 1256,
+      "sha256": "c021fdf964c13db6c5ad98234628e1698d163146720e103609d7b4cce15b1bc7"
+    },
+    "libavcodec/intrax8.o": {
+      "bytes": 18448,
+      "sha256": "763bbc2cb04e47373f6006150dae4e806c7f72b882dcc83912325ee25c820d62"
+    },
+    "libavcodec/intrax8dsp.o": {
+      "bytes": 12296,
+      "sha256": "d543315451b6f509e514bff059cf4a9d7a995b5e26d51758ec7c1f74dc87d086"
+    },
+    "libavcodec/ituh263dec.o": {
+      "bytes": 32536,
+      "sha256": "d97d03cef539ad0b23ccf4c6e6b731b2b5775ba08f09a20d297689bfde9da1d0"
+    },
+    "libavcodec/itut35.o": {
+      "bytes": 6384,
+      "sha256": "527ba0bc28a707aa0d101f5ba21b21a40a16a3bb29c766af5a9f80d7262b2285"
+    },
+    "libavcodec/jfdctfst.o": {
+      "bytes": 2248,
+      "sha256": "ad599085f6410f3134ba8b3bceb3b9e5800230d476c887198dc75cf1231e9823"
+    },
+    "libavcodec/jfdctint.o": {
+      "bytes": 4840,
+      "sha256": "ca4d841c1df070c3e0d160e52937b63d59aed82409503ef34172187ebe51d0e4"
+    },
+    "libavcodec/jni.o": {
+      "bytes": 1056,
+      "sha256": "ec4dd87690b5dc20f172e4019c5eaf1da5dbbc7744412f6d8fe7e5d75ce5ec02"
+    },
+    "libavcodec/jrevdct.o": {
+      "bytes": 8560,
+      "sha256": "bbd38e838f4761d8b7c01061cbf59c4c24d69cba6fd38298b1839aec0e07d679"
+    },
+    "libavcodec/kbdwin.o": {
+      "bytes": 2824,
+      "sha256": "a8d1ceca27b0d50920de03ae59c833794dbacdad7c71877c640edc2af165ee8d"
+    },
+    "libavcodec/mathtables.o": {
+      "bytes": 7480,
+      "sha256": "554e952b8102f4db7f805313f98d1f139f2dc3a84bb8334f671d170743b4be26"
+    },
+    "libavcodec/me_cmp.o": {
+      "bytes": 23784,
+      "sha256": "533fe0b140c592618d45845073db52be885b0af95ae6477c884f3f96a1c1a574"
+    },
+    "libavcodec/mediacodec.o": {
+      "bytes": 1560,
+      "sha256": "29570b85dbbc4794bd41415e98357fa3c714b0b877e806096c72d21ba19780da"
+    },
+    "libavcodec/mpeg12.o": {
+      "bytes": 7728,
+      "sha256": "1a8c841f9bd0ed306abe74531b93b245bd5d0e50f85b433c123a01ed08e15718"
+    },
+    "libavcodec/mpeg12data.o": {
+      "bytes": 5912,
+      "sha256": "672dc2e44f4e34375802050071cb4b742ee74b8e31dc4674d971e612abcbfbac"
+    },
+    "libavcodec/mpeg12dec.o": {
+      "bytes": 51424,
+      "sha256": "37ea8f16c5ad92c9b0110ab075e136de8eca8ad66389c2b3dab8e144900f168a"
+    },
+    "libavcodec/mpeg12framerate.o": {
+      "bytes": 2408,
+      "sha256": "3f1578e6129dd85660016eaca79d1067567d947e892dcfd5413c2d8f1a26f228"
+    },
+    "libavcodec/mpeg4audio.o": {
+      "bytes": 4416,
+      "sha256": "8c65d4891d4bef2b85292ec12239ae44c4ffce75f05bc8165284cfd74637b14e"
+    },
+    "libavcodec/mpeg4audio_sample_rates.o": {
+      "bytes": 992,
+      "sha256": "fb1fc89744a5f2911230bfd867dd2c6c25a6e6b758008c280b955bdb7a12d4df"
+    },
+    "libavcodec/mpeg4video.o": {
+      "bytes": 12736,
+      "sha256": "90f82b4c7f7dbba1e137312d7db9fdcf9a53de770beec2b29f9c35931ed4c3bc"
+    },
+    "libavcodec/mpeg4video_parser.o": {
+      "bytes": 2952,
+      "sha256": "bf7032261e452bac9c91fe788d7c55e7ca495742e7a629870391b82e091201dd"
+    },
+    "libavcodec/mpeg4videodec.o": {
+      "bytes": 89160,
+      "sha256": "551deaeceeb0f9742b037cc83180c76614c5cb9c7e40aaa396e6e6df739d20d0"
+    },
+    "libavcodec/mpeg4videodsp.o": {
+      "bytes": 2272,
+      "sha256": "fad69b99e2952aa339ad81c187cbc2e69297655b716ca31a779ce1fdaad83c88"
+    },
+    "libavcodec/mpeg_er.o": {
+      "bytes": 2608,
+      "sha256": "06cb3c448e5b83991a41972fea29893a115b10fdb1017b6c5a3823d525896424"
+    },
+    "libavcodec/mpegaudio.o": {
+      "bytes": 1008,
+      "sha256": "a3533f76f79071e15a003d0bf20c74222a24d750e72200b25493d91468316fc5"
+    },
+    "libavcodec/mpegaudio_parser.o": {
+      "bytes": 2688,
+      "sha256": "635f9a22d084d5ed4cc46d2e11c0266155239916083982a765d761dc8f19f3a3"
+    },
+    "libavcodec/mpegaudiodata.o": {
+      "bytes": 2840,
+      "sha256": "954befa9b95e7f6625c5520cfded997bc5a9b92cf9a208f3db47e8edcdf383b1"
+    },
+    "libavcodec/mpegaudiodec_common.o": {
+      "bytes": 11784,
+      "sha256": "15d164299645131d57c4bbc5183ae5a7092970453488ad35af93e1b11b4b50a7"
+    },
+    "libavcodec/mpegaudiodec_fixed.o": {
+      "bytes": 36176,
+      "sha256": "183d5dcc019f8d6a8dad15fe488f0509c012a847bf8d3ef9c32bb7744f2ab018"
+    },
+    "libavcodec/mpegaudiodecheader.o": {
+      "bytes": 2448,
+      "sha256": "75119db4c9fb6b7cd21837d8bf4e16502433dab4658674d86acc5393ffd145d4"
+    },
+    "libavcodec/mpegaudiodsp.o": {
+      "bytes": 3600,
+      "sha256": "c5bc243bd92864c95ffcd78ef4865bced5aa43dbf26d68d155c2e334fdc0761e"
+    },
+    "libavcodec/mpegaudiodsp_data.o": {
+      "bytes": 1936,
+      "sha256": "bc0aa1e677ec272075aefef6e97a9db177f1f6714ae6c82b1d3273fd7eaf93cd"
+    },
+    "libavcodec/mpegaudiodsp_fixed.o": {
+      "bytes": 6520,
+      "sha256": "c35564e1d9b278f33f125cd4724a496a3d230efa3dc687357b1f4f63c8aaebfe"
+    },
+    "libavcodec/mpegaudiodsp_float.o": {
+      "bytes": 5656,
+      "sha256": "4039453fd29ea04ba8e5f8aac8ce2167e267c0599fd005dcd7cde22950daf454"
+    },
+    "libavcodec/mpegaudiotabs.o": {
+      "bytes": 1232,
+      "sha256": "f2cc0b22944a8d93eb966ca486324857c3c687bb5bfa0a5232d19be89cf7a9f9"
+    },
+    "libavcodec/mpegpicture.o": {
+      "bytes": 6680,
+      "sha256": "ccaa0a2480eab16d0020b8d2909ed0b792aca53362293ec201273cad1fcc5b4e"
+    },
+    "libavcodec/mpegutils.o": {
+      "bytes": 6624,
+      "sha256": "24d31da5fbe17c8e592e06c3468a79f47b8f09522a0535e989573e5387109c53"
+    },
+    "libavcodec/mpegvideo.o": {
+      "bytes": 11024,
+      "sha256": "62fc0e027bcbe85913a6ddac6fa9b88e3efb521433d8ed6ddcf42d48dfa5ff81"
+    },
+    "libavcodec/mpegvideo_dec.o": {
+      "bytes": 27584,
+      "sha256": "d70cfafc5b17b06521ee13a67318659d92c8df0102994227e178311e92418c02"
+    },
+    "libavcodec/mpegvideo_motion.o": {
+      "bytes": 13184,
+      "sha256": "d136486af15c1d08f274822d502c7755f58fad9e70cadafcd38bdb50d4e3179b"
+    },
+    "libavcodec/mpegvideo_parser.o": {
+      "bytes": 4344,
+      "sha256": "76e7644e3cfbdfc39e5c8c18f150d19a6cc46c888a59ed6defa8dd2dfade9054"
+    },
+    "libavcodec/mpegvideo_unquantize.o": {
+      "bytes": 4392,
+      "sha256": "506bafaf78988a95fae1c6cb2e582a709d2f871094a2569fb7e8e6e205bb852c"
+    },
+    "libavcodec/mpegvideodata.o": {
+      "bytes": 1848,
+      "sha256": "e9036a961e3ec2a5b661c90da3e87cc99c52fc58d484f0bfc1d3fde0c96f7c15"
+    },
+    "libavcodec/msmpeg4_vc1_data.o": {
+      "bytes": 7968,
+      "sha256": "0e042ed5685ee682a33a67bb68abe0c4660df1a2bdb35f7f1c5825281c318830"
+    },
+    "libavcodec/neon/mpegvideo.o": {
+      "bytes": 1968,
+      "sha256": "b1e6a51071eb568be675a65d1cdfbeb5d9d4dd82cb2f6f787d5ce9c46ee347c3"
+    },
+    "libavcodec/options.o": {
+      "bytes": 64088,
+      "sha256": "a0c713bfa16ad1caf99622b97f1449e36005da897684fdcae055d54056dbd4f1"
+    },
+    "libavcodec/opus/celt.o": {
+      "bytes": 11176,
+      "sha256": "62463ae7ee0ce4846f950b94df6f3ff95fb5a034dac9770236660d15303280d4"
+    },
+    "libavcodec/opus/dec.o": {
+      "bytes": 17112,
+      "sha256": "65633ce074a7cb2c2eb2c615c44f66a9ecb248a8b6a6e38840ba3ed43cdd9f08"
+    },
+    "libavcodec/opus/dec_celt.o": {
+      "bytes": 13896,
+      "sha256": "5ee598e706bd184b89012502c7047564e9a5fb7463a73a14b2a2e472fb216359"
+    },
+    "libavcodec/opus/dsp.o": {
+      "bytes": 1664,
+      "sha256": "b73af0e60f877e2198ca892f73b14c676c5a53cf8c3d4bb0d7002fa8931c65d6"
+    },
+    "libavcodec/opus/frame_duration_tab.o": {
+      "bytes": 984,
+      "sha256": "1cbbaa6832b879dc5be12531b6cf8e6a0f6539d5a5b7e1ab1b75855d0b1b9a8b"
+    },
+    "libavcodec/opus/parse.o": {
+      "bytes": 7480,
+      "sha256": "9aebd5dde69c509f573abf06d6ac0d50de971d652892a9e4e01a7e4529152da9"
+    },
+    "libavcodec/opus/parser.o": {
+      "bytes": 3520,
+      "sha256": "231a891a09aaf9356aad9274445e333fc50473c902714ef7e24aa18f16ff6bea"
+    },
+    "libavcodec/opus/pvq.o": {
+      "bytes": 13200,
+      "sha256": "1f8347666c4ab14101a292eb46afbb47dee8c264a38a6e41976fbc3280faa3f3"
+    },
+    "libavcodec/opus/rc.o": {
+      "bytes": 14160,
+      "sha256": "8e10316638fb200a5bad194efbc738d7602bc1e8dac99b65f1f9ed21b657fe9f"
+    },
+    "libavcodec/opus/silk.o": {
+      "bytes": 25592,
+      "sha256": "287e6fa05d3ad504ea0739c69b9ad1da4ccf1c7b7ee3935b96a2f2439e9a3b24"
+    },
+    "libavcodec/opus/tab.o": {
+      "bytes": 31760,
+      "sha256": "879b5ad1632c2942190b591141d1e1108d13e4de1c4e42ed0d2f27101f9d396d"
+    },
+    "libavcodec/packet.o": {
+      "bytes": 21176,
+      "sha256": "26dc382d2f68a9c491f5c86a9227bd428151bd2625ad70feca46d849b9e045fa"
+    },
+    "libavcodec/parser.o": {
+      "bytes": 5944,
+      "sha256": "4bd1394cef8ece20a420a802f66c49efc8a29c3ba0fee498b8a36bdcbf90c2fd"
+    },
+    "libavcodec/parsers.o": {
+      "bytes": 2120,
+      "sha256": "ea80a7a0e75372876caf184de46e21095b0e001b87c69f12faa916773304ad15"
+    },
+    "libavcodec/pcm.o": {
+      "bytes": 12560,
+      "sha256": "58cde95c1be9a9f35dc74ea8b2b98f7bef97fb2de8689efc0842bb7ba20a56a8"
+    },
+    "libavcodec/pgssubdec.o": {
+      "bytes": 8568,
+      "sha256": "9c8214bef83f6ef466faa04d91d9136524741ebb87dd3194a9f3a9a0fd461715"
+    },
+    "libavcodec/profiles.o": {
+      "bytes": 11600,
+      "sha256": "94b8a37005aeff5394c54680a2cf0ba9409b2b5a7c4cfaa094468f9ca9f4ed48"
+    },
+    "libavcodec/pthread.o": {
+      "bytes": 3296,
+      "sha256": "cb26336bdd4c9bbac13b8c4fe7375f5949118d680b8109a26adfe02380945b8e"
+    },
+    "libavcodec/pthread_frame.o": {
+      "bytes": 21336,
+      "sha256": "9d51ffc2153eb115589a659d1fd3118a3ea9bcb7bc367bef87960c4bc9e4fa65"
+    },
+    "libavcodec/pthread_slice.o": {
+      "bytes": 3760,
+      "sha256": "46e71d2b073dbdadce007e90fab35af4db93678305f81192b83953334fb07aad"
+    },
+    "libavcodec/qpeldsp.o": {
+      "bytes": 188848,
+      "sha256": "46d5a8cb14c0b58d3b0e9c38c13316895ba5046bbcf91fc543b19df696d2e9e6"
+    },
+    "libavcodec/qsv_api.o": {
+      "bytes": 912,
+      "sha256": "54fc370195b0e658c3425bc54a8a413865db10b4657e1ee6f5322321567b65b4"
+    },
+    "libavcodec/raw.o": {
+      "bytes": 4312,
+      "sha256": "b57e3ca94418b891e0851feca0341ac4d49c5cddc29e34655fc31c3878b95ce3"
+    },
+    "libavcodec/rl.o": {
+      "bytes": 1960,
+      "sha256": "26d920853c652f704bfe411a706a771491bdd30cba3065f4ea1bbf581372a3d0"
+    },
+    "libavcodec/rv34.o": {
+      "bytes": 103776,
+      "sha256": "b6e2dda0fbedb427343052dfe2b4dec2edc1c1c8c5bacf91dd08a64ae377ae95"
+    },
+    "libavcodec/rv34dsp.o": {
+      "bytes": 3840,
+      "sha256": "2e87732e4b598c434aa49b5d15299c667b46986e4a05b8f676acaf97b5fd091e"
+    },
+    "libavcodec/rv40.o": {
+      "bytes": 21712,
+      "sha256": "e457e9446b8c09744991e4433808af732a55bb6a7266b77dd09a90f6f583a629"
+    },
+    "libavcodec/rv40dsp.o": {
+      "bytes": 51616,
+      "sha256": "12950776378b7a7f6c380295894bf0694f634ec3978bca5307852203d06b9f33"
+    },
+    "libavcodec/sbrdsp.o": {
+      "bytes": 12408,
+      "sha256": "00789509a54d8d0d82a91028834b5caef72b678b3a29a14f754240854c430538"
+    },
+    "libavcodec/simple_idct.o": {
+      "bytes": 25632,
+      "sha256": "f5d18ba311f5ff574b93a27b2b3fb6dee1d4f352504ae445bc625ad9ae283438"
+    },
+    "libavcodec/sinewin.o": {
+      "bytes": 10008,
+      "sha256": "0b29439a073b6fea8bbc8d243c37cfcd7f63e32fed804fab8f7a384615d573a7"
+    },
+    "libavcodec/startcode.o": {
+      "bytes": 1048,
+      "sha256": "9b211ca86dc26d03517b4261ea6b54412ab81d85fd788e9c52a0df4ac259d19e"
+    },
+    "libavcodec/synth_filter.o": {
+      "bytes": 9504,
+      "sha256": "ae9b24fdc3645f197543a8fada5b0d026eddd61d4f2ecc3f0e6b5f8ba83e2d5a"
+    },
+    "libavcodec/threadprogress.o": {
+      "bytes": 2656,
+      "sha256": "43fd5ba5f0caa731dc9badfcefebca904c0999769d196a98abb2d1508cda3c75"
+    },
+    "libavcodec/tiff_common.o": {
+      "bytes": 7536,
+      "sha256": "99943f36c47d84baba0ade0d2ec2bd1ce18ef44956992827a55b300b569b15a3"
+    },
+    "libavcodec/to_upper4.o": {
+      "bytes": 1000,
+      "sha256": "49ff3d5e9bae9583246ff1b4be289df968b72c692aebfaefa020bf72bae3574a"
+    },
+    "libavcodec/utils.o": {
+      "bytes": 22472,
+      "sha256": "1ea65f49abe3a2a057b70af1770ad7c2784fd7e563a8df00473a5beb5447ceb0"
+    },
+    "libavcodec/vc1.o": {
+      "bytes": 35528,
+      "sha256": "1aa3efc64fce5aedeb2c6a2b4011ff9581d57abef7cccee00a0469d49e714b37"
+    },
+    "libavcodec/vc1_block.o": {
+      "bytes": 84136,
+      "sha256": "5dbbddff77c142d053ef962658522d657d9cabd7c33f92b406fda089df8fa281"
+    },
+    "libavcodec/vc1_loopfilter.o": {
+      "bytes": 31608,
+      "sha256": "56e27510dceaf0fff4e99bad6aa859c145104cee7f3c5f766a2be12295658a45"
+    },
+    "libavcodec/vc1_mc.o": {
+      "bytes": 19776,
+      "sha256": "fe82385d3272221908b6abccff1214f2275b3b0087d16059646f74ac7359ee32"
+    },
+    "libavcodec/vc1_pred.o": {
+      "bytes": 14016,
+      "sha256": "062e114bbab0dcf0b32a26abc9938e1081db0daad0db9331ba1d1f9e3f67a410"
+    },
+    "libavcodec/vc1data.o": {
+      "bytes": 7744,
+      "sha256": "c878b325a7e80809c4a564e5772b4e42a0852ae9e88ad0702392469af3941113"
+    },
+    "libavcodec/vc1dec.o": {
+      "bytes": 56968,
+      "sha256": "517974826a64f0306e47af543ce0378fa0331579f0d9a172ae318375896d2905"
+    },
+    "libavcodec/vc1dsp.o": {
+      "bytes": 99344,
+      "sha256": "05ad57cb38fdfb3ab604f8113d80a9bbc02f2fabd8c363256436be421eda8945"
+    },
+    "libavcodec/version.o": {
+      "bytes": 3464,
+      "sha256": "f212600339f4cfcfebe0c1d21e5486d0f2683025f3960f00ebc584fd645ea40c"
+    },
+    "libavcodec/videodsp.o": {
+      "bytes": 3568,
+      "sha256": "740c4390389227dc348a862d11b04beb41d074b7eae89593665d7a65d31d8ede"
+    },
+    "libavcodec/vlc.o": {
+      "bytes": 14168,
+      "sha256": "50243ebeb42b3f82a47b99e0343c6a8ba08c0f5ce7564d7de69042055f0cb511"
+    },
+    "libavcodec/vorbis.o": {
+      "bytes": 5064,
+      "sha256": "45d35e71093de907fd52977ea64210ab094245b6e72278e87e602f09cab9bcfd"
+    },
+    "libavcodec/vorbis_data.o": {
+      "bytes": 36920,
+      "sha256": "e0af4350cdae1c5d851a7893c218cffb528b8b12ad05ff69389618a2d260f57e"
+    },
+    "libavcodec/vorbis_parser.o": {
+      "bytes": 7600,
+      "sha256": "efa8e240dec83fc2b37187e8b500aacea79e54d4061c9d26f5f0f6990a45c432"
+    },
+    "libavcodec/vorbisdec.o": {
+      "bytes": 40664,
+      "sha256": "9e6e352fd6bb2c63b5e2886ebe8d9a047f62a06434989f62ae13baf3585f15d1"
+    },
+    "libavcodec/vorbisdsp.o": {
+      "bytes": 1400,
+      "sha256": "638b9baa4e256785090075648066cd084ff80b8bb0d21e18d55328698de9dc19"
+    },
+    "libavcodec/wmv2data.o": {
+      "bytes": 1176,
+      "sha256": "2fb8e0c447a5561950f1327c95c5782c955c7bb936e1e8abac32444bcea4c47f"
+    },
+    "libavcodec/wmv2dsp.o": {
+      "bytes": 6080,
+      "sha256": "7f6faba1959f9682d855f282d67005168d1f4df3c8a849f6b5ebc00f3a7e5ab5"
+    },
+    "libavcodec/xiph.o": {
+      "bytes": 1312,
+      "sha256": "f80314f82b5f7370300c7afa39f5635b56ce74386369cfe93562996c87c90fd4"
+    },
+    "libavcodec/xvididct.o": {
+      "bytes": 5512,
+      "sha256": "4d836a027c00760ef265aab40d45899f17897187e3bf95251ce58205069e3fff"
+    },
+    "libavcodec/float_scalarproduct.o": {
+      "bytes": 1112,
+      "sha256": "126bd8b77ce0f6d52b6753e0f5111493f6c6642997bd15153a2bb3482e32eb51"
+    },
+    "libavcodec/log2_tab.o": {
+      "bytes": 1152,
+      "sha256": "a1d26f06559de127b04d196b4b9b4c574ea15a3ba0c8e1a5e7c657ee15b393c2"
+    },
+    "libavcodec/reverse.o": {
+      "bytes": 1152,
+      "sha256": "231a0b8b85b4e0f2c8743ba48339de2fa9870e21c2edc4d66419be548b2c5b7a"
+    },
+    "libavcodec/timecode_internal.o": {
+      "bytes": 1144,
+      "sha256": "8e21ea8aceb458ae6f1d6959eabf3f7796d599fd00c2ba1b4d1bbbd7911c24e7"
+    },
+    "libavformat/aacdec.o": {
+      "bytes": 5136,
+      "sha256": "281e3b8f7604fae29c7431a869dd51cb4a846e631d8a411ede13050bdfbec10b"
+    },
+    "libavformat/allformats.o": {
+      "bytes": 3224,
+      "sha256": "3422e7e0cf45fc75abaa573050dcb3b7621b03d9993bc998e772651c6789f371"
+    },
+    "libavformat/apetag.o": {
+      "bytes": 5616,
+      "sha256": "e8c5a51deef9e89780247003a26c2375d65e87a75dd81f155b617776b230d24c"
+    },
+    "libavformat/asf.o": {
+      "bytes": 5648,
+      "sha256": "5cfa29ea5f24ead2325f79e4cf7da6a8be6a05ffcb4643bd59798ff9f58660cb"
+    },
+    "libavformat/asf_tags.o": {
+      "bytes": 5896,
+      "sha256": "9e87e0d52558ecca758c070bed47f927ec2242bb707a313453ed942ec26fb206"
+    },
+    "libavformat/asfcrypt.o": {
+      "bytes": 2608,
+      "sha256": "6fd63ec1702dfc3420d87bf2f75086404511b28ee3f3976dd6f701a7208bc1c2"
+    },
+    "libavformat/asfdec_f.o": {
+      "bytes": 37504,
+      "sha256": "71acac0a7bb932093a70c07549c84aac017801fffa7973b5fb04c09b872e215a"
+    },
+    "libavformat/av1.o": {
+      "bytes": 7848,
+      "sha256": "1ac456e9bead19696f43d6dc9b04a3c42d9bebeb4d6a616720fb7b664b3dc675"
+    },
+    "libavformat/avformat.o": {
+      "bytes": 23432,
+      "sha256": "69d6263fecc70dc9db440213f051d274597ff8c22ff4ad81dd48c0ee1b0c8863"
+    },
+    "libavformat/avidec.o": {
+      "bytes": 42728,
+      "sha256": "b5961927104dbd520da7303b694acc5e723656a822fc95ebd89af29cbcc640a6"
+    },
+    "libavformat/avio.o": {
+      "bytes": 27680,
+      "sha256": "2a6d1d90fc75cd8e62ffe2af52d2cd4b853bd9d99e5d94c257fdcf492a025587"
+    },
+    "libavformat/aviobuf.o": {
+      "bytes": 42848,
+      "sha256": "856020906379426bc80e8be50523d810119921b3b5c89622c431cc5fe9ca5d9a"
+    },
+    "libavformat/avlanguage.o": {
+      "bytes": 7520,
+      "sha256": "bef8ea86583a20e6c618f99db2bf92ef3706f12d32b80cce3c577590159951f2"
+    },
+    "libavformat/codecstring.o": {
+      "bytes": 5344,
+      "sha256": "0a372f189436e859e1bb5c092d1648d090416830fd5faa5521bf3d29410d8334"
+    },
+    "libavformat/demux.o": {
+      "bytes": 61296,
+      "sha256": "351504e8ece00d484a3febc9a8a2af514e8e30e0fdf78c4a670309d163ae2a57"
+    },
+    "libavformat/demux_utils.o": {
+      "bytes": 8528,
+      "sha256": "c50b414a9f3164a0930209925ef5f7892dd4c34985d8fc3990f8a1c9111f03c9"
+    },
+    "libavformat/dovi_isom.o": {
+      "bytes": 2776,
+      "sha256": "1a40512b064db2c04329790cd71b57b24d4e490bfbbe00283c9cd56027f90722"
+    },
+    "libavformat/dump.o": {
+      "bytes": 39104,
+      "sha256": "5c38c07e44a608a10d221ec3acd84280954c1c8be10a6581c6bf5793cf0ba729"
+    },
+    "libavformat/dv.o": {
+      "bytes": 1216,
+      "sha256": "bd4c6b7a388e203e05005ba2b878d1b272eb41688f2eb3962d6b3fda095fcd0f"
+    },
+    "libavformat/dvdclut.o": {
+      "bytes": 3312,
+      "sha256": "30bc86b54b2e933eea82fd6af6bc15f359de1df0a21c17d2939e8d767301fdd5"
+    },
+    "libavformat/file.o": {
+      "bytes": 12232,
+      "sha256": "4cb83cd178b59c316bf9af7a38d3701cf765534422d8021382c2c3c2c3e3d4ea"
+    },
+    "libavformat/flac_picture.o": {
+      "bytes": 4352,
+      "sha256": "2dfdf169c548f1d655af60cea918112a7e2008bbce458ad14dff6d0d71a9f11d"
+    },
+    "libavformat/flacdec.o": {
+      "bytes": 7896,
+      "sha256": "6ecd3cdeb3a454833a63fe3e696fb206d9654566ed03514561b46bdfd393988b"
+    },
+    "libavformat/flvdec.o": {
+      "bytes": 42976,
+      "sha256": "e5ec0e7ea5e84d6d45f81fa350a6eba8318f60537e4569e36f4dfcc58878fa76"
+    },
+    "libavformat/format.o": {
+      "bytes": 8688,
+      "sha256": "8ea43f61ae47f0129edf7dd67e04d19dc3d0d07ece2d1d9d320ad3ea1354d709"
+    },
+    "libavformat/iamf.o": {
+      "bytes": 4392,
+      "sha256": "f9d43b93c01c3d55f1ef11d2b3c4b5a012a16a937767e8bac88bc076ab75dd9c"
+    },
+    "libavformat/iamf_parse.o": {
+      "bytes": 24392,
+      "sha256": "c3c284ba2ac58426b947c316df500ff931906ba370d5ada7b72e01c18b46f9d5"
+    },
+    "libavformat/iamf_reader.o": {
+      "bytes": 7232,
+      "sha256": "da51e979d80aaec6e378d8183fc45fd838eb4e3ba041ae33b152cce8c73a6bbe"
+    },
+    "libavformat/id3v1.o": {
+      "bytes": 11088,
+      "sha256": "3ba0ffde59b46ec8984a5a0b2deece3f45649f487553558c3c95b2add97c6f65"
+    },
+    "libavformat/id3v2.o": {
+      "bytes": 35176,
+      "sha256": "efd82704857c34f406937587357e121a8b0a59781f7ac279e6fd3d128e3084d8"
+    },
+    "libavformat/img2.o": {
+      "bytes": 2480,
+      "sha256": "1042485e800ad80f2aa22afad7aa066c7aa6c8bab07e53120a3d82acd987dfa2"
+    },
+    "libavformat/isom.o": {
+      "bytes": 10824,
+      "sha256": "ff7dbb5accc570acf5c15327fd844092e0d45d62420310afee4da3d4f1690ed8"
+    },
+    "libavformat/isom_tags.o": {
+      "bytes": 3992,
+      "sha256": "a5eb77e1cde8e63013ed7b7765c0d773438f2c76d94675317e7817a46063a867"
+    },
+    "libavformat/lcevc.o": {
+      "bytes": 6120,
+      "sha256": "d31cc6562ed8558016b6549a94d28938c43015af7b0e09a0de026072eb125a4a"
+    },
+    "libavformat/matroska.o": {
+      "bytes": 4928,
+      "sha256": "318070d42f0afe136f69fec3ffe3ada5e9f210055f37976864fc4f65fd81ae8a"
+    },
+    "libavformat/matroskadec.o": {
+      "bytes": 77880,
+      "sha256": "b1c59d9c19ed1950b7ba3b9da257180a11dad99dd6c1aeddbe90c4ce5f4b1513"
+    },
+    "libavformat/metadata.o": {
+      "bytes": 2432,
+      "sha256": "3b0981148c3fd704fd48da97e51391f916ad06350312661982a010563c77a810"
+    },
+    "libavformat/mov.o": {
+      "bytes": 249088,
+      "sha256": "f2806dd68fa3e29bf351add6200fca235a7a83d4a4c4ff83f86152400add6497"
+    },
+    "libavformat/mov_chan.o": {
+      "bytes": 17416,
+      "sha256": "f6755c0f4484b1ae5dbbe5ffa5200946a6c6df60618c1d0f119eb532668f3e08"
+    },
+    "libavformat/mov_esds.o": {
+      "bytes": 1496,
+      "sha256": "bac2d8d0e6a5541d46b6d21ccceb7e61496cc0d55d9b7014775d77d5c5ea08f3"
+    },
+    "libavformat/mp3dec.o": {
+      "bytes": 13080,
+      "sha256": "58d81d3b8ab41c9a5546e38556ee5780ca8d69876bc314e96aa2fb12b19933e9"
+    },
+    "libavformat/mpeg.o": {
+      "bytes": 21864,
+      "sha256": "cc5d04146e1f74c322f6384121a7ed9a7e58b8782865ed88de3719b2abbd7978"
+    },
+    "libavformat/mpegts.o": {
+      "bytes": 72232,
+      "sha256": "a83550af5e1f6167c0bd2f777dae430525d60d8e10d67d5be5f50b461b6533b7"
+    },
+    "libavformat/mux.o": {
+      "bytes": 29192,
+      "sha256": "7ecf4db8a39fa2702c6be02bcb717f96571dbdc55033ecf5388d500878893b24"
+    },
+    "libavformat/mux_utils.o": {
+      "bytes": 4440,
+      "sha256": "b2b1c0d789ece2d5f5082b79fa4db5e959be55174b280adb0ff2ff7bceaaad77"
+    },
+    "libavformat/nal.o": {
+      "bytes": 4776,
+      "sha256": "03dbf6aa68ca86162f48acb103f25550fd2bbeb3d48cd6ff3eed01cdeca6cd0c"
+    },
+    "libavformat/oggdec.o": {
+      "bytes": 21368,
+      "sha256": "3b5b4ff4fd0b7d137b3ec51ba4b1286e6002ba90cef5a91ef919240371efc477"
+    },
+    "libavformat/oggparsedirac.o": {
+      "bytes": 3592,
+      "sha256": "fd1265cf861108d22402c6d06f48f0e342c0bc501ceb64c0c2d346fd6e2ab5a6"
+    },
+    "libavformat/oggparseflac.o": {
+      "bytes": 4504,
+      "sha256": "a076135072983dd105cd79c8baa326656f8fa8c6e811efc24b5441dbb4540ad0"
+    },
+    "libavformat/oggparseogm.o": {
+      "bytes": 6304,
+      "sha256": "23d5146924ac2fecf946ddf17b39bceae2d2ee7ede2b27c95359af8bb29d4337"
+    },
+    "libavformat/oggparseopus.o": {
+      "bytes": 4656,
+      "sha256": "545600198352caa0e65afc2fece12ed5e0994d20b313af7c7bfdcbe348967f35"
+    },
+    "libavformat/oggparseskeleton.o": {
+      "bytes": 2608,
+      "sha256": "3b009792ec82da82ded68ad8c4a5d134409094bcd33921a90302a8bb1bd3c027"
+    },
+    "libavformat/oggparsespeex.o": {
+      "bytes": 4144,
+      "sha256": "611656261900fee36ad0e106aa68a113a28831e1c892c6e2f18a59565fe21191"
+    },
+    "libavformat/oggparsetheora.o": {
+      "bytes": 5088,
+      "sha256": "065b17b32ac087ba23604069579f0a16dc9c787fca6a1605f854227f6d037b04"
+    },
+    "libavformat/oggparsevorbis.o": {
+      "bytes": 12440,
+      "sha256": "b4044cd2ceb19d9fa2f2002729df461e3eb461db7b10a620162bc718cf59e656"
+    },
+    "libavformat/oggparsevp8.o": {
+      "bytes": 3376,
+      "sha256": "de075642a9cb3f03c09a77e64911e3975ed461d6eae463fd39cb02bbaef10ee4"
+    },
+    "libavformat/options.o": {
+      "bytes": 34856,
+      "sha256": "1a8bd7cf6bdee5576e154f4f0d4ea72b107e99d712243a664ac350d3d3e8cf8e"
+    },
+    "libavformat/os_support.o": {
+      "bytes": 760,
+      "sha256": "cbde0b64b1b27bbceedcddb5e2a1d3c79e0e7f6339dbe764b7d08d72abb8a826"
+    },
+    "libavformat/packet_list.o": {
+      "bytes": 2312,
+      "sha256": "a1791f6b622da5bd15f46e2c2650136c38a7f68c8bfcb60dc04922233532c2fa"
+    },
+    "libavformat/pcm.o": {
+      "bytes": 2632,
+      "sha256": "d6ddc126ff2d6cf4661f54b38b3915ab4921b2b122a91ab14685b8c3daa6d9d6"
+    },
+    "libavformat/protocols.o": {
+      "bytes": 3512,
+      "sha256": "394411f790fc792e3059c956566bedb00d26cee5836a7349e5e25bc10d7f17b6"
+    },
+    "libavformat/qtpalette.o": {
+      "bytes": 3912,
+      "sha256": "dd369d57aedd494accc47b682191e2b7d5ab7d270b28c053cb0b1e7b6e506d24"
+    },
+    "libavformat/rawdec.o": {
+      "bytes": 4536,
+      "sha256": "d7477cafc7e1c838c32378c7b3e589dbe393e2b5f197cd3ec39125cfd2b1b743"
+    },
+    "libavformat/replaygain.o": {
+      "bytes": 3704,
+      "sha256": "f7e6355c29ac48e0fdc939886e1ee38a71f51a0cb57d6bafbde500e0266ea246"
+    },
+    "libavformat/riff.o": {
+      "bytes": 8048,
+      "sha256": "7670e6256b843ee148c8da0aed519006da89d88952dffb7e13ec3330ddc3c743"
+    },
+    "libavformat/riffdec.o": {
+      "bytes": 9096,
+      "sha256": "e71079e79e4f82fe41ee3b3cdcc6a037aadd1a368b584d7153dca4dc6b6a9250"
+    },
+    "libavformat/rmsipr.o": {
+      "bytes": 1624,
+      "sha256": "9c63a94e8b5b2e31f3c93e28b41c86d0d1fb7996e01fc3e475db9137f8f440c4"
+    },
+    "libavformat/sdp.o": {
+      "bytes": 1048,
+      "sha256": "c81bbb139f756b968f599cab15cec366995d0ae9ac76fbc972092ddfb6b932e7"
+    },
+    "libavformat/seek.o": {
+      "bytes": 18904,
+      "sha256": "23a7b7951478c66f657a9dd4b46fa8f820d078cbe6f69ff0616710aba7ceac0d"
+    },
+    "libavformat/subtitles.o": {
+      "bytes": 13040,
+      "sha256": "d731b35d236127f307d7e30f39c8379c6af4d6a1bac36170cc857c28620faf8d"
+    },
+    "libavformat/supdec.o": {
+      "bytes": 3336,
+      "sha256": "9b3f696bafc5ce2ec3dedd0440cbe7bca08554a8c6264768194be5761f9eb66f"
+    },
+    "libavformat/url.o": {
+      "bytes": 6768,
+      "sha256": "d4cc567b4c332399d79e520e795edd05a2783506017f3b7fe482d837a2206919"
+    },
+    "libavformat/urldecode.o": {
+      "bytes": 2024,
+      "sha256": "498bb751906dd4dbe9df7c284cde4698268f533aeed8355be30cf4ac38eaaa23"
+    },
+    "libavformat/utils.o": {
+      "bytes": 18272,
+      "sha256": "026e05002c6855d709398f2c1d358604232d5f8bc95cef0cde7932595d0d52b8"
+    },
+    "libavformat/version.o": {
+      "bytes": 3464,
+      "sha256": "de9f990bc927624dbe35ea37e553877d5a78dfc8dcd13ab588d38840aaef592e"
+    },
+    "libavformat/vorbiscomment.o": {
+      "bytes": 4432,
+      "sha256": "90a152b955a289db6843a8c3b94d03ec093c355fce199f3e2c45585a8be34bb3"
+    },
+    "libavformat/vpcc.o": {
+      "bytes": 3672,
+      "sha256": "de0c925bbfed03fe60519983c07a33013d2aa47f67ed23f53afc2821002478f2"
+    },
+    "libavformat/wavdec.o": {
+      "bytes": 17992,
+      "sha256": "1f7954bd59329bdef3e47daef03d92951cf6ce17d9a9b6dad3ec584c3d726b41"
+    },
+    "libavformat/ac3_channel_layout_tab.o": {
+      "bytes": 944,
+      "sha256": "078c4e458c0b21290de9bcb8c2fc1e5ccd830e490278d6519c2d7f568298f715"
+    },
+    "libavformat/h2645_parse.o": {
+      "bytes": 20016,
+      "sha256": "1e1ca36881e0049072c975b5ce9e60dc2a62377801f709d27251823431b279eb"
+    },
+    "libavformat/lcevctab.o": {
+      "bytes": 1368,
+      "sha256": "44e9a88fc62acdcadad657e762a33abf13dcc17049d09904aea89f2a388fec84"
+    },
+    "libavformat/log2_tab.o": {
+      "bytes": 1152,
+      "sha256": "a1d26f06559de127b04d196b4b9b4c574ea15a3ba0c8e1a5e7c657ee15b393c2"
+    },
+    "libavformat/mpeg4audio_sample_rates.o": {
+      "bytes": 992,
+      "sha256": "fb1fc89744a5f2911230bfd867dd2c6c25a6e6b758008c280b955bdb7a12d4df"
+    },
+    "libavformat/mpegaudiotabs.o": {
+      "bytes": 1232,
+      "sha256": "f2cc0b22944a8d93eb966ca486324857c3c687bb5bfa0a5232d19be89cf7a9f9"
+    },
+    "libavformat/to_upper4.o": {
+      "bytes": 1000,
+      "sha256": "49ff3d5e9bae9583246ff1b4be289df968b72c692aebfaefa020bf72bae3574a"
+    },
+    "libavutil/aarch64/cpu.o": {
+      "bytes": 2048,
+      "sha256": "50e024555ad472e401ec0ca5b60f13040da5ac25e4c837da151811bb741b90c7"
+    },
+    "libavutil/aarch64/cpu_sme.o": {
+      "bytes": 464,
+      "sha256": "a643671a453d0b19a4ae2739fd02d7f6af2ec27a8e26063e3e35b7e59a410015"
+    },
+    "libavutil/aarch64/cpu_sve.o": {
+      "bytes": 456,
+      "sha256": "5e2ec9396eb805576efae20ef7ee43ff6d3fc9804e2f7e27cd9de7369a99d5e7"
+    },
+    "libavutil/aarch64/crc.o": {
+      "bytes": 2232,
+      "sha256": "7cbca8c325f94e4f795abdc8188816e9b983d6454df4222367c2169d67b62ac4"
+    },
+    "libavutil/aarch64/float_dsp_init.o": {
+      "bytes": 2064,
+      "sha256": "023046caff4dd179437a46d2bd3f28edd456a705d36bb2af632d2bfe0f1a4794"
+    },
+    "libavutil/aarch64/float_dsp_neon.o": {
+      "bytes": 1640,
+      "sha256": "e9be4ab85320ff2001906e7b16458bdb2178d1e4c450bf5c99b48eb71c91b138"
+    },
+    "libavutil/aarch64/tx_float_init.o": {
+      "bytes": 8680,
+      "sha256": "3b217df7d0c7fe4ee0cb1f2259fdf1e3676678d68a6599ec910dcee59d80b214"
+    },
+    "libavutil/aarch64/tx_float_neon.o": {
+      "bytes": 53752,
+      "sha256": "5da4a5ba5103a376d2c20b0f1bbdffb908cfd8a11a6c87158258cf71a8e38385"
+    },
+    "libavutil/adler32.o": {
+      "bytes": 1232,
+      "sha256": "920fe9cd1e873bede16955fc727d5ac6c43384008a2d3d549ffe59ef1b7cd309"
+    },
+    "libavutil/aes.o": {
+      "bytes": 7912,
+      "sha256": "a0b14871fc42fe8dbcadca346ce81d37c952b86646c14d633a035625217a90e1"
+    },
+    "libavutil/aes_ctr.o": {
+      "bytes": 3312,
+      "sha256": "a11c2ede79592eecb77dd0e02268edf43e94251c01796b1840b2ca7c86fecade"
+    },
+    "libavutil/ambient_viewing_environment.o": {
+      "bytes": 1832,
+      "sha256": "bc2600f221c972282032dc5e398a60f0859c1abc61f46ab1b227e432a55aa1f8"
+    },
+    "libavutil/audio_fifo.o": {
+      "bytes": 5776,
+      "sha256": "73ec66b8893fb6382cd1a3c582a94f9b20fdd6b230f3e722b7a8c2d49a7e74b6"
+    },
+    "libavutil/avsscanf.o": {
+      "bytes": 22776,
+      "sha256": "059e75ef767222968be2f6963ea4b322b9dadbb3701ea908ff63d0458de7658c"
+    },
+    "libavutil/avstring.o": {
+      "bytes": 11112,
+      "sha256": "881d1d7166b5c33a4c72e7f672a3f95a432dc64b23138cfddb0d7a6644de7555"
+    },
+    "libavutil/base64.o": {
+      "bytes": 3184,
+      "sha256": "8686b301794b4ae701ff2cd07649947d15bca6feb220a6fcb5b141e2596465d3"
+    },
+    "libavutil/blowfish.o": {
+      "bytes": 9344,
+      "sha256": "0260c3daeb6089bc7928bcc4bd814419688e5c9eaadbf440f5672a52db9c36b3"
+    },
+    "libavutil/bprint.o": {
+      "bytes": 9504,
+      "sha256": "07cdd0323845120b4cac9fd0937f255545e180762ed5bdb5a26d7375d4c57a50"
+    },
+    "libavutil/buffer.o": {
+      "bytes": 10576,
+      "sha256": "bc9d2c2924bffb9d5b9bbdcbd385f81ec35214d99b117084c0fb7ab6cc52811a"
+    },
+    "libavutil/camellia.o": {
+      "bytes": 14048,
+      "sha256": "884af62e5eda33f6794be0a7a64e35a10da767a6a14ab02d7acc1b919bff13c7"
+    },
+    "libavutil/cast5.o": {
+      "bytes": 17888,
+      "sha256": "cf549caf52033a47d51535187df9b7aa5db484ea608a62799fcfcbc791a26ba6"
+    },
+    "libavutil/channel_layout.o": {
+      "bytes": 28208,
+      "sha256": "760f7d156754cdc1cdf3ca08b0cf1c7c41ec2d08474c3f533f3660ca5d222a2f"
+    },
+    "libavutil/container_fifo.o": {
+      "bytes": 7640,
+      "sha256": "483acdbcadde886bd8603d184096789d01e7743124586fb611dcfe81276da0a8"
+    },
+    "libavutil/cpu.o": {
+      "bytes": 6632,
+      "sha256": "4d9edcde3b4c1a503cd62d12774e4a28058e43a750bc6df58fc282c216b8949f"
+    },
+    "libavutil/crc.o": {
+      "bytes": 15352,
+      "sha256": "2bdfa355e7b9ebd3783dce830977aab07bfd59f20c854b195922d11f79ed1589"
+    },
+    "libavutil/csp.o": {
+      "bytes": 38280,
+      "sha256": "5af2e0b4e2f20f4a5fd55ca9cc9d9b54e966044c2ad0d4ba5eae9af407813076"
+    },
+    "libavutil/des.o": {
+      "bytes": 7056,
+      "sha256": "53d67291045692abab4998061134345bfd3e2afc50d178308cad3a6e2f9167b9"
+    },
+    "libavutil/detection_bbox.o": {
+      "bytes": 2096,
+      "sha256": "4fcc19a96e2fd13db0d21aa319a83e261f54c898c11e6f6c96010376fe7de7c9"
+    },
+    "libavutil/dict.o": {
+      "bytes": 6688,
+      "sha256": "f7591bc86b5d2b69c16bd9721219db62e4a650020d59787ba3a09af02e612eb8"
+    },
+    "libavutil/display.o": {
+      "bytes": 2192,
+      "sha256": "9f48ac216108240aa90c7c7f016affae31faa3ef84e949d37ea97138263ef399"
+    },
+    "libavutil/dovi_meta.o": {
+      "bytes": 1856,
+      "sha256": "629f168acecda2b400765dfd3e0faba2c62f0b4d3203a423ed92d4e089122dbc"
+    },
+    "libavutil/downmix_info.o": {
+      "bytes": 1200,
+      "sha256": "c7f019f17b43619ab7a4ea91628e2c040a469e627dadc5722cfc98d61aec2acf"
+    },
+    "libavutil/encryption_info.o": {
+      "bytes": 6168,
+      "sha256": "857db6adb26516937e1751c6688610358cd2ee66a4e7afde3c18aad6f786270d"
+    },
+    "libavutil/error.o": {
+      "bytes": 3784,
+      "sha256": "d2b32d89b4d6b4ec540e63fe233a183c3d95c9a8b6077b1af382d9399477d023"
+    },
+    "libavutil/eval.o": {
+      "bytes": 25832,
+      "sha256": "cf168cca451f1b8c4cf88413fad569fa216c0e13076e5d7ea918efe514dc8db8"
+    },
+    "libavutil/executor.o": {
+      "bytes": 4280,
+      "sha256": "4247158d54558265a6e2ceacf9c9f48586d93c1e304149fb69f4761022d76a44"
+    },
+    "libavutil/fifo.o": {
+      "bytes": 7912,
+      "sha256": "c440a43e8238f80abecf79478a938e519ad2df54ae2788998e9ffd4f5c734dfb"
+    },
+    "libavutil/file.o": {
+      "bytes": 3120,
+      "sha256": "7b15d67924b676e0e9b549436db49c54d75d02b85b587091762b894bd11a079b"
+    },
+    "libavutil/file_open.o": {
+      "bytes": 3624,
+      "sha256": "88e0f3886d2f9c8ba3b3ab97c88d38eb6a7ccb19a6dd99b51436f107d9033b8b"
+    },
+    "libavutil/film_grain_params.o": {
+      "bytes": 2288,
+      "sha256": "a991901faf2509bbc56c654cf7f5754dd09039a93e49a5a19042624ef70db6e1"
+    },
+    "libavutil/fixed_dsp.o": {
+      "bytes": 4392,
+      "sha256": "5b6a34bbc7fccb68b81a69f341c14f68b40e8820324369158d02eed590a070d4"
+    },
+    "libavutil/float_dsp.o": {
+      "bytes": 5504,
+      "sha256": "1b376bb548dc4332c5b25af10c406ea5ae88dfe0683f924673e94b6c96a00dc6"
+    },
+    "libavutil/float_scalarproduct.o": {
+      "bytes": 1112,
+      "sha256": "126bd8b77ce0f6d52b6753e0f5111493f6c6642997bd15153a2bb3482e32eb51"
+    },
+    "libavutil/frame.o": {
+      "bytes": 16864,
+      "sha256": "214afde6cf67a45e5dbf6bcc197e6fa3f87e6b5cc5fca37a8d1666a8b77b3a4b"
+    },
+    "libavutil/hash.o": {
+      "bytes": 9704,
+      "sha256": "d6a2c1ebb729aebb063eb8dc453322830392325193b9766b2dc5af14e9a27097"
+    },
+    "libavutil/hdr_dynamic_metadata.o": {
+      "bytes": 24056,
+      "sha256": "e3a0d3b33dc964dbfeceae911b5fe10e47e2b7f206f9efb40c262f10a74da049"
+    },
+    "libavutil/hdr_dynamic_vivid_metadata.o": {
+      "bytes": 1512,
+      "sha256": "5616b6814c443d316ac79def0857591fbc9a150e1107d41d4649af9ca4702105"
+    },
+    "libavutil/hmac.o": {
+      "bytes": 9360,
+      "sha256": "8a0622bf5aa67f265f2d05028d80b769ea97722578befb877992c3a7625cc337"
+    },
+    "libavutil/hwcontext.o": {
+      "bytes": 15336,
+      "sha256": "c1c061bb213c681733a0e67993a8ac7145f587b512d0761f40f3c61fe49ca46b"
+    },
+    "libavutil/hwcontext_stub.o": {
+      "bytes": 1072,
+      "sha256": "68eecb182a042b94f49d29118531f4ee27e6fe34b0292c7c4f35e39b40549c82"
+    },
+    "libavutil/iamf.o": {
+      "bytes": 24296,
+      "sha256": "80459caa0c2caf8325a953364fe9a2e95643c1b117e366e7b9f09d846b186a4f"
+    },
+    "libavutil/imgutils.o": {
+      "bytes": 19728,
+      "sha256": "d9e4744e2b0502ca1e9df012d1cdfaa0c3219fa234cddd5b1cad7670ccc5ea2e"
+    },
+    "libavutil/integer.o": {
+      "bytes": 6592,
+      "sha256": "6f0c0fa438f6b8dc62ba6d5c771d5bafb2f092e39e4f60d2b049e657ac5f9af7"
+    },
+    "libavutil/intmath.o": {
+      "bytes": 1064,
+      "sha256": "5bd672a171e2a72aad25646ecdb02a28c8cff840e7b6b1b8b82110ecc0065ccb"
+    },
+    "libavutil/lfg.o": {
+      "bytes": 2080,
+      "sha256": "7513ed372e9d0671ab515993187555208e8b94618f6bb4da2004c2751b95f52c"
+    },
+    "libavutil/lls.o": {
+      "bytes": 3152,
+      "sha256": "559742dfc1a2d220f618907878b7f4ba552783d5aab4331ba0a544b12e462c85"
+    },
+    "libavutil/log.o": {
+      "bytes": 16064,
+      "sha256": "855f6b303bbe3a59ecc613e1b0c658efa761c3872d2d5730b30ef9297ecb343b"
+    },
+    "libavutil/log2_tab.o": {
+      "bytes": 1152,
+      "sha256": "a1d26f06559de127b04d196b4b9b4c574ea15a3ba0c8e1a5e7c657ee15b393c2"
+    },
+    "libavutil/lzo.o": {
+      "bytes": 2632,
+      "sha256": "ee1c07bf5b6b0960dec530e0b5618971963f64f812a33aff1623d379be7c5ed7"
+    },
+    "libavutil/mastering_display_metadata.o": {
+      "bytes": 3096,
+      "sha256": "169522761a0e3b43dc796a811f84ab7c0ea30fe2c18e0b6a6c39df1ef7a704c6"
+    },
+    "libavutil/mathematics.o": {
+      "bytes": 7456,
+      "sha256": "64bd412f20a70e0d6c86db67d19ce734c815a94a8b9f4248d3310b6ee01e760e"
+    },
+    "libavutil/md5.o": {
+      "bytes": 6680,
+      "sha256": "6fc30e4b0b1b52e4fa6e0f4ef13e73d655b689203699bfeb99e72393f05475fe"
+    },
+    "libavutil/mem.o": {
+      "bytes": 13160,
+      "sha256": "0309edd891cbf28d17738f5a66e8dceaf3071176c9b331bde2c8ae4b00fad1e0"
+    },
+    "libavutil/murmur3.o": {
+      "bytes": 2616,
+      "sha256": "2c6b599b45b327b6653baeb84b1bf28e741769972cffeaa59ddf4affe38d6c94"
+    },
+    "libavutil/opt.o": {
+      "bytes": 67584,
+      "sha256": "18924bb2a7695c385f2e751d9ef845002b8dd756d87915b81cecfb20a1d37436"
+    },
+    "libavutil/parseutils.o": {
+      "bytes": 24584,
+      "sha256": "4045a8cb202a5b4f6253777e12c2bec1fe101f2e015f2b4e47a172180cdccb4f"
+    },
+    "libavutil/pixdesc.o": {
+      "bytes": 69008,
+      "sha256": "2b39825752485e5a8f5d1c1bbaaa0a1471ab5ab5b3b190a3e253bf6f5af7ac20"
+    },
+    "libavutil/pixelutils.o": {
+      "bytes": 1320,
+      "sha256": "a056da4c35172c2051a243c943f5ce178db3f6f7c025c593c66cf8d58daa69b1"
+    },
+    "libavutil/random_seed.o": {
+      "bytes": 1320,
+      "sha256": "057d4902486eade384e7b324a6f2b2dbd8901d61b57f948e714bbe667ddff681"
+    },
+    "libavutil/rational.o": {
+      "bytes": 4992,
+      "sha256": "e51b3c6acc73c47a78c2721709e19f66c22c43f292f80d540a84ee38dd4eff1a"
+    },
+    "libavutil/raw_color_params.o": {
+      "bytes": 1488,
+      "sha256": "17f23c6745779d2ec42c47caa27e0ec2fc215d9d8a942e64fafbe7220d34a543"
+    },
+    "libavutil/rc4.o": {
+      "bytes": 2944,
+      "sha256": "5f0770b4f756286ca427b5f52ff4e510d19cbf7fe5decf9fc8112062ad91a34f"
+    },
+    "libavutil/refstruct.o": {
+      "bytes": 6304,
+      "sha256": "922926aee48647af81ff0a7096712374b82f741fffb5a5ac4ec4ab572c8782c1"
+    },
+    "libavutil/reverse.o": {
+      "bytes": 1152,
+      "sha256": "231a0b8b85b4e0f2c8743ba48339de2fa9870e21c2edc4d66419be548b2c5b7a"
+    },
+    "libavutil/ripemd.o": {
+      "bytes": 23136,
+      "sha256": "30801c77cdf065d203efb7751ef8c69e592876ca82f43ed0e85cf1b040c1106d"
+    },
+    "libavutil/samplefmt.o": {
+      "bytes": 9176,
+      "sha256": "4e6d502c6fd3406f5df18dbdb1bbaaeffb7421fe4089aeacb1d4a3bd09308d3d"
+    },
+    "libavutil/sha.o": {
+      "bytes": 15832,
+      "sha256": "1964b6a2ff6a46c3f9bbba27aec470cb75df55ab4b206b00faeb0740bff51fae"
+    },
+    "libavutil/sha512.o": {
+      "bytes": 16360,
+      "sha256": "249b1593a8f6a2eafbae5b762af0621b1158e06f7b38d100fd92ba6633885c52"
+    },
+    "libavutil/side_data.o": {
+      "bytes": 9864,
+      "sha256": "04a8341febe4e29663aa18fe7088d9cfedb38cd976f6ba629b4ec79a6d28bd0a"
+    },
+    "libavutil/slicethread.o": {
+      "bytes": 5536,
+      "sha256": "321d297fc3ed6bbf751ea2bb97437ca446acd35b06d41b20eb006868b10e9e30"
+    },
+    "libavutil/spherical.o": {
+      "bytes": 3632,
+      "sha256": "afec0fd8a397068227bada57158794bdde49a491192ce11eb81c863c07867829"
+    },
+    "libavutil/stereo3d.o": {
+      "bytes": 7296,
+      "sha256": "7b95f56fe7531f5c4aad94af0d4b9e4b344522c66b2697761a8f75af6cf01f47"
+    },
+    "libavutil/tdrdi.o": {
+      "bytes": 1288,
+      "sha256": "2e4730e1dca0e5bcfcf6e36c2521db5d5ac08ef841825d13347928b8c77bdeb7"
+    },
+    "libavutil/tea.o": {
+      "bytes": 2568,
+      "sha256": "f485fdedd2c85a36bf608bb23fb9ea9b3c43e2083540340a3fd9fe80df64ac59"
+    },
+    "libavutil/threadmessage.o": {
+      "bytes": 6344,
+      "sha256": "8030dfb8875c247676ce637c4c7f2ac89c4be003c4238c2f3e60954db16e7878"
+    },
+    "libavutil/time.o": {
+      "bytes": 2000,
+      "sha256": "a93367b10b4570c859ab77a18d6ce08447fe0373964296f9be23ea140d63604c"
+    },
+    "libavutil/timecode.o": {
+      "bytes": 7424,
+      "sha256": "56e937f68dfca63ad48a09f1add18043d6b49bb80cc2e6c50f881e21dea50afd"
+    },
+    "libavutil/timecode_internal.o": {
+      "bytes": 1144,
+      "sha256": "8e21ea8aceb458ae6f1d6959eabf3f7796d599fd00c2ba1b4d1bbbd7911c24e7"
+    },
+    "libavutil/timestamp.o": {
+      "bytes": 1664,
+      "sha256": "6fe5e0c51412dcd6a950ffdd3f095fa5af76d28dee6e93f9479a0bade6cedc5a"
+    },
+    "libavutil/tree.o": {
+      "bytes": 3256,
+      "sha256": "128aeef26bda669edf272a5a76505afff05cff3c54f3ae7601b7980944b77fde"
+    },
+    "libavutil/twofish.o": {
+      "bytes": 9120,
+      "sha256": "8fb547c4cfc5bdd1caf36f63196d2325e6eb9fad1af29cb679c54bff20f284a6"
+    },
+    "libavutil/tx.o": {
+      "bytes": 26488,
+      "sha256": "e160a3d33e81c08ec2592a95a280948aae4e154b357e036414851856338689b9"
+    },
+    "libavutil/tx_double.o": {
+      "bytes": 104856,
+      "sha256": "b814c599dfff3d22d7caa6198e88a33744253e970fac8a67bf99168a5a73b148"
+    },
+    "libavutil/tx_float.o": {
+      "bytes": 105808,
+      "sha256": "4d6df145aff3a2500a8bff76e857a6afda32f5e6a79971ae99367c0ae3755ef0"
+    },
+    "libavutil/tx_int32.o": {
+      "bytes": 110840,
+      "sha256": "ef096e13da107e5e63e36902571754a0f1c4221f1576b4894b6f64dc4dff5938"
+    },
+    "libavutil/utils.o": {
+      "bytes": 3952,
+      "sha256": "f2c2ede40b2f4065ec3a2cd93a1cec24b66a86e633ddb477ea787dbfc28f5c25"
+    },
+    "libavutil/uuid.o": {
+      "bytes": 3288,
+      "sha256": "204d458694a8ea2f487261a1215be7c683ba906625e5cae7390a47460dc15377"
+    },
+    "libavutil/version.o": {
+      "bytes": 3728,
+      "sha256": "78dfdf7ff1c97824b8054340b11580d31e6c4518e8be10e9e837502695c283e2"
+    },
+    "libavutil/video_enc_params.o": {
+      "bytes": 2120,
+      "sha256": "ce1fabe61b0bb075c49aa8f8ffe2d3b7c51ab3fb73d15fa41e213a6dd8f5e641"
+    },
+    "libavutil/video_hint.o": {
+      "bytes": 2088,
+      "sha256": "b9e2828f6a45d2d469fb3118d9de65f14adb6a4918c71e998c9b8457cb405095"
+    },
+    "libavutil/xga_font_data.o": {
+      "bytes": 7776,
+      "sha256": "3174c84950b2f24ff51d599367d2eb7c31963e29e684ece20e919336a21284d1"
+    },
+    "libavutil/xtea.o": {
+      "bytes": 6800,
+      "sha256": "2e48624b93e14a5c6e672efab64311c82b56ca8a26f53394321ba0ebe9620181"
+    },
+    "libswresample/aarch64/audio_convert_init.o": {
+      "bytes": 5072,
+      "sha256": "44956f6da90443673978b52315472e0faedaf3a50aca428320b7a39bb5d44c8f"
+    },
+    "libswresample/aarch64/audio_convert_neon.o": {
+      "bytes": 1928,
+      "sha256": "026bb6f08cf3e3ba9ec19638ed10c02031a5d35188b645fb0c3b62ed650f1300"
+    },
+    "libswresample/aarch64/resample.o": {
+      "bytes": 880,
+      "sha256": "7ab5b8e769961273c96cb1c829fca260d3271c643fc72670cf985b2f59f16f27"
+    },
+    "libswresample/aarch64/resample_init.o": {
+      "bytes": 3528,
+      "sha256": "98dfd598a733929262f98c486ef373817c34c966c7d18ed716196c19f6487e74"
+    },
+    "libswresample/audioconvert.o": {
+      "bytes": 21280,
+      "sha256": "b42e62972c88262e7438b58c603a8a5e7d41a45fb5e75ac577f4e09cc7556c16"
+    },
+    "libswresample/dither.o": {
+      "bytes": 13376,
+      "sha256": "efdbb12593a7b22399378852b140c552534732f2ed2773fe6fd36409f71397ad"
+    },
+    "libswresample/options.o": {
+      "bytes": 13416,
+      "sha256": "f6af01975ad08adb22fc1e89aecbd36306a0998f5c2afead33e1b357f26bdb68"
+    },
+    "libswresample/rematrix.o": {
+      "bytes": 36768,
+      "sha256": "97b5cb67212c30e7eff682a89c96683c185bceb48c564fd6f2587a6a6017a890"
+    },
+    "libswresample/resample.o": {
+      "bytes": 12544,
+      "sha256": "b14c867ad9e3e7b02779d8e84841966a1f92ce47733e61d8237c4804ed869819"
+    },
+    "libswresample/resample_dsp.o": {
+      "bytes": 10320,
+      "sha256": "d50c649d14096157c44e4b5b1a696365f0b6a040b4318bb70715248e5d1ba774"
+    },
+    "libswresample/swresample.o": {
+      "bytes": 30504,
+      "sha256": "354332418fa563f5fe4fa73cb311b44695612a444b12c5e6bd02fea2f716db5c"
+    },
+    "libswresample/swresample_frame.o": {
+      "bytes": 3824,
+      "sha256": "e406f786c5544f5fb524216ee00f5a6fffa3c41849aeddf2a0105069013e7206"
+    },
+    "libswresample/version.o": {
+      "bytes": 3464,
+      "sha256": "3d17e2278107aed768dff59b9c4685c6f6a18a67d0379d88fa0ba5b5c244e5a9"
+    },
+    "libswresample/log2_tab.o": {
+      "bytes": 1152,
+      "sha256": "a1d26f06559de127b04d196b4b9b4c574ea15a3ba0c8e1a5e7c657ee15b393c2"
+    },
+    "libswscale/aarch64/hscale.o": {
+      "bytes": 5296,
+      "sha256": "e482093533a29a6eb942114c21eb3f214d39b543cfe819fca07c2663feb2028c"
+    },
+    "libswscale/aarch64/input.o": {
+      "bytes": 4480,
+      "sha256": "2c5a75b6380932c3c7845e9c24b9f44fac9f8f528810a91be7f6528d851d87b0"
+    },
+    "libswscale/aarch64/ops.o": {
+      "bytes": 10416,
+      "sha256": "f3c58041c7dabbb8d3843da6ffa6ee43ddede6a74e5cbbc534effb20d09bff8a"
+    },
+    "libswscale/aarch64/ops_lookup.gen.o": {
+      "bytes": 60256,
+      "sha256": "9df5b6e052ab75845bce06c11be99486e3c163fd38fc0a056df1d098a00fe3e3"
+    },
+    "libswscale/aarch64/ops_neon.gen.o": {
+      "bytes": 40248,
+      "sha256": "8db081319c77c8f559bbdb990a21faaed02fe3530eb5addf4b51bda610a103ce"
+    },
+    "libswscale/aarch64/output.o": {
+      "bytes": 2280,
+      "sha256": "5a5a4c37e4b32ab79fbadaaa9fa862bff5695ebf023c473b5f4e4e955d77b7bb"
+    },
+    "libswscale/aarch64/range_convert_neon.o": {
+      "bytes": 1616,
+      "sha256": "4fef3ce3838fd88d0aa2b8c57c49d3ab7907f8073ee7957b337e3d39bf619bc7"
+    },
+    "libswscale/aarch64/rgb2rgb.o": {
+      "bytes": 5544,
+      "sha256": "a434672d5852c914fcde99a07e249e0368cb73660111388fb6b7a4ae2d1a2036"
+    },
+    "libswscale/aarch64/rgb2rgb_neon.o": {
+      "bytes": 6624,
+      "sha256": "632e819c71994c8d48bb51ad821918c2f6e9618215d5d1b722f0dad282a6efb2"
+    },
+    "libswscale/aarch64/swscale.o": {
+      "bytes": 19768,
+      "sha256": "b6357d4949e07d0b4c4a0c835619bf877cc4b5c6b50f5ff799ed78fe6a5d4257"
+    },
+    "libswscale/aarch64/swscale_unscaled.o": {
+      "bytes": 40872,
+      "sha256": "49587be558d7a11e95cad9087282e80b2bfc34cc709c8ca9a3e4dffcfd77818a"
+    },
+    "libswscale/aarch64/swscale_unscaled_neon.o": {
+      "bytes": 560,
+      "sha256": "61d9baf632468382d54b0893d3db6d759bb12d33111dba3d9587d9147fe1d0fb"
+    },
+    "libswscale/aarch64/xyz2rgb_neon.o": {
+      "bytes": 2712,
+      "sha256": "0eb3784b18a9b65aa5abdc22101b5145259610bf5e44a84eaf2133bcbcc8f680"
+    },
+    "libswscale/aarch64/yuv2rgb_neon.o": {
+      "bytes": 30848,
+      "sha256": "ce1cd2163d5820e10021e6665d4d323d78e851651e4780c3dfbfaeb2f3a21897"
+    },
+    "libswscale/alphablend.o": {
+      "bytes": 6288,
+      "sha256": "541a85f35b926a8c3cd907bfbeeb7b38d7c3d6e4a77b9557174cd84439a2c577"
+    },
+    "libswscale/cms.o": {
+      "bytes": 23600,
+      "sha256": "bfb3fb8a48d909790e9d21a2539ace50b6234d3cae78de4b6b1605af7aa48fa5"
+    },
+    "libswscale/csputils.o": {
+      "bytes": 12808,
+      "sha256": "566dc12aab5d0332c9ea6f18216cfcb31629bc8afa73114ec5b321fee48b6ced"
+    },
+    "libswscale/filters.o": {
+      "bytes": 7400,
+      "sha256": "67dedb121717a858d5ffc26883fcc5874cb9532848381a4ca532b45d8b4b714d"
+    },
+    "libswscale/format.o": {
+      "bytes": 36616,
+      "sha256": "f43de0183aa96a1f1b3159124da4ca6988fa74326bd84bd88733ce9775a8e403"
+    },
+    "libswscale/framepool.o": {
+      "bytes": 7024,
+      "sha256": "8b2da4d6b99e17d647b602a07c278b61847f1dc839be25f44cc77ac22f01c231"
+    },
+    "libswscale/gamma.o": {
+      "bytes": 1456,
+      "sha256": "56c428ba13910ae880eb4c26737c4744e3bd79b418932939b57ab18a31e675f2"
+    },
+    "libswscale/graph.o": {
+      "bytes": 27368,
+      "sha256": "e5f6f4344d8a30c243a9832800a1c791ba57e7e6e610cfedc9f25ea2ea289bd5"
+    },
+    "libswscale/hscale.o": {
+      "bytes": 6520,
+      "sha256": "eb28805a3f2cffa017f6be4f705845e8396ae911a67f4f9d63f9440dd42f4a14"
+    },
+    "libswscale/hscale_fast_bilinear.o": {
+      "bytes": 1400,
+      "sha256": "2f237e01f8a05635aba3d12e290ca2aec58b2310e8203b5472304239614651dd"
+    },
+    "libswscale/input.o": {
+      "bytes": 140440,
+      "sha256": "2af4fcf30a538a2c660beb4c75bfd6b9c81016ca2757e9152355b809e9bd059b"
+    },
+    "libswscale/lut3d.o": {
+      "bytes": 4736,
+      "sha256": "01ec6fc7e42e02ae9506b6228d4da5adb2d45222974ccbdcea402b32b1f7d212"
+    },
+    "libswscale/ops.o": {
+      "bytes": 39848,
+      "sha256": "9fdaada8afe2edaa1d72275e78436fea31db0ac6b06cb7b263992be45c6305bc"
+    },
+    "libswscale/ops_chain.o": {
+      "bytes": 7328,
+      "sha256": "c4c13ac42524a11029993065ceddbefb2bd40a54823922a8d2093e7196e5271c"
+    },
+    "libswscale/ops_dispatch.o": {
+      "bytes": 15360,
+      "sha256": "98dae4be66db43c39bf0da03da425c1cb8bb54f1536f26f907e4cd2f4cd0a553"
+    },
+    "libswscale/ops_memcpy.o": {
+      "bytes": 3896,
+      "sha256": "c7afd8b46b9c0e731e226f818126e885260d3232df766cf1187e110a2259fce6"
+    },
+    "libswscale/ops_optimizer.o": {
+      "bytes": 21472,
+      "sha256": "836c8e6826d94565773bc50daf3120abf7d6d365e34e9bb4d5a0c792e7a27874"
+    },
+    "libswscale/options.o": {
+      "bytes": 14304,
+      "sha256": "a06b27995e1faa3033a3b7bc7d7f78f51317b6d19129eca0981b56c49f5bb318"
+    },
+    "libswscale/output.o": {
+      "bytes": 389376,
+      "sha256": "538755b516f81833ad59f6301952964fbf2eb88dd93513bbf3d0d09088463d11"
+    },
+    "libswscale/rational64.o": {
+      "bytes": 5024,
+      "sha256": "ee9868effeccf94500fddc8f326dbd2c4389e00312de82babca9aae52a32ce7a"
+    },
+    "libswscale/rgb2rgb.o": {
+      "bytes": 53616,
+      "sha256": "0a057eea91bc338fde347219d9b43517f0cc34e005c28d696528ea309b952f5e"
+    },
+    "libswscale/slice.o": {
+      "bytes": 10352,
+      "sha256": "82d95713b9ed2e92a9489985c199b9dab505cbbed31fb93ad106984aae5da94e"
+    },
+    "libswscale/swscale.o": {
+      "bytes": 39616,
+      "sha256": "4fd49768fe1128720a2d11450e02538f06da82fa6e91c0cf105c5cdfca570773"
+    },
+    "libswscale/swscale_unscaled.o": {
+      "bytes": 166320,
+      "sha256": "c676b83cc3de12fac65adb16567fde51d2a31aaa903a1d330709d8294bc1dc7d"
+    },
+    "libswscale/uops.o": {
+      "bytes": 33520,
+      "sha256": "1000cd7c7458c2fa45ec680feb56e20d46a5c5c161ee4b1645979b19ee003212"
+    },
+    "libswscale/uops_backend.o": {
+      "bytes": 266816,
+      "sha256": "2ed4805fd3b6d5c33ea647a33763a27eb6906d2901523deda94054fb896dd741"
+    },
+    "libswscale/utils.o": {
+      "bytes": 52160,
+      "sha256": "6467d40ba7a42eccbb889e255bede14125bcdbb2c1bb3035822c1a461dfdaf58"
+    },
+    "libswscale/version.o": {
+      "bytes": 3296,
+      "sha256": "be5b57e0af38af3efe94658a0d1b6d88e4202cd8368483d5440a9703bf61506a"
+    },
+    "libswscale/vscale.o": {
+      "bytes": 7840,
+      "sha256": "c38a85e506191a011e4ca63ec185bd74cd8d666bff84429b5418eee8c5bef505"
+    },
+    "libswscale/yuv2rgb.o": {
+      "bytes": 79896,
+      "sha256": "70e9072ac98816920b55e6c7d12e49cd88ab4a80a85db1357cc4175977060b3f"
+    },
+    "libswscale/half2float.o": {
+      "bytes": 912,
+      "sha256": "27b57a8093a7ebf7dc39eec5f64a8d53a53858a5bc900538d4e33606565bf0b6"
+    },
+    "libswscale/log2_tab.o": {
+      "bytes": 1152,
+      "sha256": "a1d26f06559de127b04d196b4b9b4c574ea15a3ba0c8e1a5e7c657ee15b393c2"
+    }
+  },
+  "objectsArchive": {
+    "bytes": 3479057,
+    "sha256": "695a41746d18580f52b59b76ae6003993bf76406b7ef3665b63cd290921972aa"
+  },
+  "unstrippedArchive": {
+    "bytes": 2924925,
+    "sha256": "1a852b67ab46f92a146b89ce460375fc5bd0e8d2197e61c38a547c075aac1931"
+  },
+  "logs": {
+    "ffmpeg-arm64-v8a-build.log": {
+      "bytes": 17512,
+      "sha256": "93430539963ced8904a37a6ae50c4da9e4513fc5b6bea79d0f076c6d921518f1",
+      "rawBytes": 580779,
+      "rawSha256": "89aa53c44ba1ceee2dd95e76ff1407f0ccb64aef5674b43ed77d13f6f66c79c7"
+    },
+    "ffmpeg-arm64-v8a-configure.log": {
+      "bytes": 916,
+      "sha256": "47cc642ca96eda5ac8bfaee150a22a43222366fe39aaf46d975f6043dea04f66",
+      "rawBytes": 2762,
+      "rawSha256": "aa2fcf61575a091f94405bb56465394d06e5339d1401d18b5dab4330643c7d4d"
+    }
+  }
+}

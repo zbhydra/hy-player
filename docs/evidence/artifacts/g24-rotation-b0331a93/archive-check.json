@@ -1,0 +1,91 @@
+{
+  "deviceSealedInputs": {
+    "path": ".tmp/g24-rotation-direct-v3-20261125/row-confirmed/device-artifacts.sha256",
+    "sha256": "6e4c537da0700dd7dd45f43e647c5270b59b04bfa23cc750135ac8b0c3b7256e",
+    "items": 73
+  },
+  "originalDeviceSummarySha256": "2a014b71c5fe2723c9caec9e6c4b4b5fe21a71f921ce2cd568c0e6f1624de1aa",
+  "signedCandidateSha256": "b0331a9353b70f51b66859957ea38500696bc4c1f1615ecad12f819298eeb1a1",
+  "signedRollbackSha256": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+  "sdkSealSha256": "952a6253fa913a0e081d14d23e75a61e95a33dc4ed7bed6389d0a21202fadc4b",
+  "sdkAgreesWithPrior": "a399ad36fc6e47130bda45a8bf43a3e9c165c5f63b65804aa57df10aa2d5310e",
+  "fixtureSha256": "ea0262cbe938822c0b248c5c407b5edf95b578d6c5f144bd046b06c9cf3bb202",
+  "device": {
+    "pid": 3537,
+    "windowId": "28",
+    "xComponentAccessibilityId": "956",
+    "rotations": {
+      "landscape": {
+        "before": [
+          1320,
+          2232
+        ],
+        "after": [
+          2232,
+          1320
+        ],
+        "nativeAcknowledgment": "11-25 15:49:25.041  3537  3537 I A00000/PlayerPage: ORIENTATION applied=LANDSCAPE"
+      },
+      "portrait": {
+        "before": [
+          2232,
+          1320
+        ],
+        "after": [
+          1320,
+          2232
+        ],
+        "nativeAcknowledgment": "11-25 15:49:38.063  3537  3537 I A00000/PlayerPage: ORIENTATION applied=PORTRAIT"
+      }
+    },
+    "realTimePrepare": "11-25 15:49:09.481  3537  3537 I A00000/AvProbe: prepared duration=75000ms video=320x180",
+    "realTimeFirstFrame": "11-25 15:49:09.568  3537  3537 I A00000/AvProbe: startRenderFrame (first frame handed to display module)",
+    "firstAvailableFinalAvLog": "11-25 15:49:11.623  3537  3537 I A00000/AvProbe: timeUpdate position=2034ms duration=75000ms",
+    "rotationWindowOnly": true,
+    "playbackSamplesMs": [
+      4026,
+      5221,
+      7054
+    ],
+    "closeOrder": [
+      "11-25 15:49:47.144  3537  3537 I A00000/AvProbe: release() resolved attempt=0",
+      "11-25 15:49:47.145  3537  3537 I A00000/PlayerPage: window playback controller release resolved",
+      "11-25 15:49:47.152  3537  3537 I A00000/PlayerPage: window playback fd close confirmed=true",
+      "11-25 15:49:47.152  3537  3537 I A00000/PlayerPage: LEASE released release reason=pool-dispose epoch=1"
+    ]
+  },
+  "rollback": {
+    "pid": 5464,
+    "guestMetadataUpdateTime": 1795593023629,
+    "guestHapSha256": null,
+    "library": {
+      "mediaCount": 4,
+      "playlistCount": 7,
+      "onlyLocal": true
+    },
+    "officialStop": "2026-11-25T15:51:02.903+08:00",
+    "existingOfflineEntry": true,
+    "otherSessionsReconciled": true
+  },
+  "protectedDocs": {
+    "docs/GATES.md": "2f36e9df4e1f885eca4a10e5b3b38a159796d95ff2d1ad06c7c2861b2cf4108b",
+    "docs/ROADMAP.md": "18318d391b708c58db4aec6f99649fc17438d0bbadb20ae84dede8c8402b89c0"
+  },
+  "copiedSourceHashes": {
+    "direct-rotation-player-open.json": "2bc7dfb26524608e6b5f923da12fc7f555f2c22aad4a6064c4658d17b75e63de",
+    "before-paused-rotation.json": "b62505fcae573bbfd4430784032bc51ef9fbb037822e2e5a2188307d1afe8eb1",
+    "landscape-rotation-click.json": "e69e42dab436faefa147d8fa89a7b247df8de1ac6225e6f01c623ce80dd695df",
+    "landscape-rotation-result.json": "e73083f38fc596a08ec81a541222aa186a0bd773c54973669d942c5991f87d8c",
+    "portrait-rotation-click.json": "2d83e52b5abb5073f562ed38b94e09cf344a7defd5491d245cec96ddc697d568",
+    "portrait-rotation-result.json": "d0988ee958e2b84b8818664e58515a6d436b66b328bd26c46a6fc238a8592aa4",
+    "raw-PlayerPage.log": "5a9a35754f64d6c68a5ed4ba18e97bd59fa948037b44905dd07779edd19cf049",
+    "raw-AvProbe.log": "a2f0fd6fb933ec6cf28cc80b99d2bffe70c8838375b243aab6544184be94aa3e",
+    "resume-result.json": "6417f61735312e87495ea2b1fc7ccc2da6b165594e830c487ce32c0ca51a7dfd",
+    "mini-close-release.json": "57c16ce848bbd6887f5432280da5913a3567dc37da83346efe044079fe6b6652",
+    "candidate-cleanup-library.json": "21659f30574fbba5bab3e6c5ad212d59da87bce55e452dd8542b450bb66f8de5",
+    "restored-main.json": "e7a0b2225a16a596fc138469c7486a7fa3a937e99ee8cefa1d75933d55252fe4",
+    "helper-absent-after.json": "10a6272a31dae97d3b3a5937ada645416ffb3e4bd5bba634454ea1792f2885bb",
+    "owned-paths-clean.json": "d670d0f201d737c44c58b2286de1e094b8b1f4c21b95aa0c1e1f21d0c66b0e00",
+    "stop-and-hdc.json": "481b85d43fcc27177f7d20266e8ad35079579f6f161103409d0e259ebd418a3d"
+  }
+}

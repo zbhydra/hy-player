@@ -1,0 +1,22 @@
+{
+  "playing-mini": {
+    "startQpc100ns": 7547305195985,
+    "returnQpc100ns": 7547311558432,
+    "visibleStateQpc100ns": 7547328549046
+  },
+  "playing-expand": {
+    "startQpc100ns": 7547366688938,
+    "returnQpc100ns": 7547373047955,
+    "visibleStateQpc100ns": 7547388027245
+  },
+  "before-pause-mini": {
+    "startQpc100ns": 7547564831685,
+    "returnQpc100ns": 7547574355994,
+    "visibleStateQpc100ns": 7547593706872
+  },
+  "last-mini": {
+    "startQpc100ns": 7547689693798,
+    "returnQpc100ns": 7547694579092,
+    "visibleStateQpc100ns": 7547707495304
+  }
+}

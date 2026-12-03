@@ -1,0 +1,4 @@
+{"log": "ohpm.log", "startedAt": "2026-11-25T18:14:35+08:00", "seconds": 1.771, "exitCode": 0}
+{"log": "assembleHap-debug.log", "startedAt": "2026-11-25T18:14:37+08:00", "seconds": 86.944, "exitCode": 0}
+{"log": "clean-release.log", "startedAt": "2026-11-25T18:16:11+08:00", "seconds": 7.105, "exitCode": 0}
+{"log": "assembleHap-release.log", "startedAt": "2026-11-25T18:16:18+08:00", "seconds": 59.506, "exitCode": 0}

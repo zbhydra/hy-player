@@ -1,0 +1,42 @@
+{
+  "freetype": "2.13.3",
+  "archive": {
+    "file": "s14-libass-20261123/downloads/freetype-VER-2-13-3.tar.gz",
+    "sha256": "bc5c898e4756d373e0d991bab053036c5eb2aa7c0d5c67e8662ddc6da40c4103"
+  },
+  "meson": {
+    "file": "s14-libass-20261123/downloads/meson-1.7.2-py3-none-any.whl",
+    "sha256": "82c6818dc81743c96de3a458f06175776ebfde4081195ea31ea6971838f25e38"
+  },
+  "s14BuildRecipe": {
+    "file": "s14-libass-20261123/build-probe.py",
+    "sha256": "34169d7442a6f535ed7b747237410365255c55ea5cf1e5f7ec15e35dfd426b02"
+  },
+  "toolchain": "26.0.0.105",
+  "patches": [
+    {
+      "file": "patches/CVE-2026-23865-fc85a255.patch",
+      "sha256": "338e582061fb5cd62cc6e9227df2be0461d9e9fef4eb10f859032ae543d88ca8"
+    },
+    {
+      "file": "patches/CVE-2026-23865-follow-up-31db10d9.patch",
+      "sha256": "cb70d60d701a120ae0353684c4491e7dba824d6abb122980d8e1825e8e98000e"
+    },
+    {
+      "file": "patches/CVE-2026-95512-f3ca71c9.patch",
+      "sha256": "ae619a0bec3e80bc279b50e8b56d580942d9446b8636a6b01342c3b108aee134"
+    }
+  ],
+  "changedSources": {
+    "src/cid/cidload.c": {
+      "before": "ca5b9411a9f617db795a432cada72032e2fcf7c89947095f1697c8689963b2ab",
+      "after": "29bb98f73bfc74f971aa0ada1ea4ee796f961ea0c66545398343c89b5075eeb6"
+    },
+    "src/truetype/ttgxvar.c": {
+      "before": "2d59b2fd7102a77a58459131df709f386e309a5dc6e7a5e8051c37af85097722",
+      "after": "623ae7d92de8ecb95c5ee8001097614a6505cfbd5947d3f92a7fc71dd0818643"
+    }
+  },
+  "sourceFilesBefore": 734,
+  "sourceFilesAfter": 734
+}

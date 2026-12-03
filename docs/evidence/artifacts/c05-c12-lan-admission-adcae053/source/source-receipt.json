@@ -1,0 +1,27 @@
+{
+  "baseStageSealSha256": "5f8eaebfa2c5591241507bdc862c7ca4d9902e30628b42c4e88002549be4fd7f",
+  "baseSourceSha256": "952457563a645b120d4d9a6e007e1ec0e88bf8ffde268b69a484c2b4c6d3789b",
+  "sourceInputs": 2083,
+  "candidateSourceSha256": "adcae053787be48403665c6d8707216639402fec52f9c0dbddc172328902ac0c",
+  "patchSha256": "978cd7e2e03202132c1fb69cb96b3298d6eacffb403a11904d9d310ef96c2f38",
+  "scope": [
+    "entry/src/main/ets/features/player/CastHttpConnection.ets",
+    "entry/src/main/ets/features/player/CastLanAdmission.ets"
+  ],
+  "strictForwardAndReverse": true,
+  "hostPasses": {
+    "request": 15,
+    "authority": 15,
+    "cast": 27,
+    "adapter": 6,
+    "observation": 5,
+    "connection": 17,
+    "lan": 10
+  },
+  "controlledAdditionalCastPasses": 27,
+  "networkProofRequired": true,
+  "verifiedReceiverAddressSourceProvidedByCaller": true,
+  "noListenerCalled": true,
+  "runtimeReceiverIdentityVerified": false,
+  "sdkBuilt": false
+}

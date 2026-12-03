@@ -1,0 +1,127 @@
+{
+  "signedSha256": "f869d31942397e734bd08cef088050e0b5194161ab1e0172bc71293c0bd8edc1",
+  "bundle": "com.dynoai.hyplayer.x04playlistprobe",
+  "bytes": 176599,
+  "signedProfileCheckPreviouslyIndependentlyVerified": true,
+  "firstInstall": {
+    "seedV4": {
+      "pid": 3061,
+      "action": "seed_v4",
+      "outcome": "pass",
+      "stage": "verified",
+      "state": "public",
+      "version": 4,
+      "playlists": 2,
+      "policy": 0,
+      "placeholder": 0,
+      "otherMembers": 2,
+      "asset": "unchecked",
+      "result": "applied",
+      "code": 0
+    },
+    "confirmControlLocated": false,
+    "protectReceiptObserved": false
+  },
+  "secondInstall": {
+    "initialPid": 3110,
+    "coldPid": 3249,
+    "confirmedInputs": {
+      "confirm Protect": {
+        "at": "2026-11-25T21:58:44.639+08:00",
+        "ack": true,
+        "controlType": "Text",
+        "window": 28
+      },
+      "confirm Remove": {
+        "at": "2026-11-25T21:58:51.405+08:00",
+        "ack": true,
+        "controlType": "Text",
+        "window": 28
+      }
+    },
+    "publicAfterV4Import": {
+      "pid": 3110,
+      "action": "seed_v4",
+      "outcome": "pass",
+      "stage": "verified",
+      "state": "public",
+      "version": 4,
+      "playlists": 2,
+      "policy": 0,
+      "placeholder": 0,
+      "otherMembers": 2,
+      "asset": "unchecked",
+      "result": "applied",
+      "code": 0
+    },
+    "protected": {
+      "pid": 3110,
+      "action": "protect",
+      "outcome": "pass",
+      "stage": "verified",
+      "state": "protected",
+      "version": 4,
+      "playlists": 2,
+      "policy": 1,
+      "placeholder": 1,
+      "otherMembers": 2,
+      "asset": "present",
+      "result": "applied",
+      "code": 0
+    },
+    "coldProtected": {
+      "pid": 3249,
+      "action": "check",
+      "outcome": "pass",
+      "stage": "verified",
+      "state": "protected",
+      "version": 4,
+      "playlists": 2,
+      "policy": 1,
+      "placeholder": 1,
+      "otherMembers": 2,
+      "asset": "present",
+      "result": "unchecked",
+      "code": 0
+    },
+    "removeAttempt": {
+      "pid": 3249,
+      "action": "remove",
+      "outcome": "fail",
+      "stage": "apply",
+      "state": "protected",
+      "version": 4,
+      "playlists": 2,
+      "policy": 1,
+      "placeholder": 1,
+      "otherMembers": 2,
+      "asset": "present",
+      "result": "failed",
+      "code": 0
+    },
+    "removeFieldsDescribePreOperationState": true,
+    "postRemoveStateMeasured": false
+  },
+  "cleanup": {
+    "firstProbe": {
+      "ownProbeUninstalled": true,
+      "ownLayoutAbsent": true,
+      "mainReadOnlyMetadataMatched": true,
+      "originalMainHostSha256": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+      "mainUpdateTime": 1795609292019,
+      "m0StoppedAt": "2026-11-25T21:53:09.097+08:00",
+      "ownEndpointInactive": true,
+      "otherSessionsAndForwardingMatched": true
+    },
+    "secondProbe": {
+      "ownProbeUninstalled": true,
+      "ownLayoutAbsent": true,
+      "mainReadOnlyMetadataMatched": true,
+      "originalMainHostSha256": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+      "mainUpdateTime": 1795609292019,
+      "m0StoppedAt": "2026-11-25T21:59:04.587+08:00",
+      "ownEndpointInactive": true,
+      "otherSessionsAndForwardingMatched": true
+    }
+  }
+}

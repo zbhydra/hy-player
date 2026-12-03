@@ -1,0 +1,20 @@
+{
+  "baselineSha256": "b220bb80724883ee9084747702d953318b533b6b12dfb8d81d93dce4fceb49e4",
+  "resultSha256": "244c2d0dcda99c2856036c347e81d5300101c26fb5bfbd00ce2db6ceea9292b6",
+  "patchSha256": "81c39ece6bcedc79b8291fbc7e6eba53dde96068a503a33826a5c546887e21ed",
+  "approvalManifestSha256": "f9b9b15ee00b0997730f94392b8d7f36ca51c9e3ac32b6cf85bf6c6c04c26275",
+  "sourceCount": 2062,
+  "unchangedCount": 2060,
+  "updated": {
+    "entry/src/main/ets/engine/AvPlayerEngine.ets": {
+      "previousSha256": "a370f7a5d0421c3cd56191dac34eb105c9ef76979d30fc32daba9fb8378bc329",
+      "newSha256": "1bbc9140efdce964a4992cf0e916f04a01f423368efb0f421967292bb86a6b1c"
+    },
+    "entry/src/main/ets/engine/PlayerController.ets": {
+      "previousSha256": "3d7383969053563dda382e2b65d59fdf8d8f87e019df1c9fddf68bf84eb51581",
+      "newSha256": "8bd3fc3f2cdce85d0ff591450779fc23147e806e2f540a9748b490e40d8d385c"
+    }
+  },
+  "rollbackSignedHap": ".tmp/s12-pixelmap-main-20261123/s12-pixelmap-main-debug-signed.hap",
+  "rollbackSignedHapSha256": "f303a4c9309a998ecc4e5e6806e8dcbf5044e36160c8b3b81ebd70e7f8b38ea5"
+}

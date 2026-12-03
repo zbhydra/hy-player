@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-26",
+  "result": "REPEATED_PTS_WITH_DIFFERENT_PCM_REJECTED",
+  "signedHapSha256": "ff3646c80b52c48fce22c7c81c29fe81d61ffb98a4b211c344ed9499bcf11c4c",
+  "device": "M0_Phone_Land API 26 x86_64 emulator",
+  "sourceSeal": "ae814d922452310a9fcd94dab3d74412128b9094c22f31cf73ad6cfa917c3e80",
+  "sdkSeal": "a622f68f3dd4e98943d2e19b3de635853dae8ea3b56bd0f3d50aea2f7a4f237d",
+  "deviceSeal": "7431931d105d5b2de78e1184a0632e9db4362bf1b09a1c0bb09f0cb22172f0e5",
+  "verifiedMemberCounts": {
+    "source": 10,
+    "sdk": 23,
+    "device": 37
+  },
+  "nativeTraceFields": {
+    "packets": 88,
+    "input_flags": 10,
+    "decoded_frames": 90112,
+    "input_eos": 1,
+    "output_eos": 1,
+    "output_flags": 1,
+    "output_frames": 1024,
+    "input_first_us": -23000,
+    "input_last_us": 1997000,
+    "output_first_us": -23000,
+    "output_last_us": 1997000,
+    "output_pts_us": 1974000,
+    "tolerance_us": 1000,
+    "input_ledger": 1,
+    "previous_pcm_recorded": 1,
+    "same_pcm": 0
+  },
+  "sameTimestampPcmMatch": false,
+  "otherTimestampPcmMatchMeasured": false,
+  "controlPathPass": true,
+  "nativeNaturalEndPass": false,
+  "originalAppFingerprintEqual": true,
+  "cleanedRegenerableBytes": 365629941
+}

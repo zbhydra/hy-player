@@ -1,0 +1,78 @@
+{
+  "status": "verified",
+  "origin": "ordinary-single-item-stop",
+  "kind": "outro",
+  "pid": "3489",
+  "markedRangeMs": [
+    18211,
+    33254
+  ],
+  "seeks": [
+    {
+      "requestIndex": 12,
+      "requestedMs": 74800,
+      "fromMs": 20818,
+      "durationMs": 75000,
+      "reason": "verified",
+      "requestAt": "11-26 19:26:27.959",
+      "doneIndex": 15,
+      "callbackMs": 74800,
+      "positionMs": 74800,
+      "sdkState": "playing",
+      "doneAt": "11-26 19:26:28.158"
+    },
+    {
+      "requestIndex": 21,
+      "requestedMs": 0,
+      "fromMs": 74852,
+      "durationMs": 75000,
+      "reason": "verified",
+      "requestAt": "11-26 19:26:30.274",
+      "doneIndex": 25,
+      "callbackMs": 0,
+      "positionMs": 66,
+      "sdkState": "paused",
+      "doneAt": "11-26 19:26:30.376"
+    },
+    {
+      "requestIndex": 29,
+      "requestedMs": 20721,
+      "fromMs": 63,
+      "durationMs": 75000,
+      "reason": "verified",
+      "requestAt": "11-26 19:26:30.487",
+      "doneIndex": 32,
+      "callbackMs": 20721,
+      "positionMs": 20733,
+      "sdkState": "playing",
+      "doneAt": "11-26 19:26:30.714"
+    }
+  ],
+  "unmatchedSeekCallbacks": 0,
+  "originDeltaMs": 97,
+  "reason": "verified_restore_in_marked_range",
+  "compiledFixtureHapSha256": "2aff4ada2fb6db34089f1bd3224c5b0463819e5152e2c105ff08f7868d046612",
+  "actions": {
+    "pid": "3489",
+    "completionMode": "STOP",
+    "skipControl": {
+      "text": "跳过片尾",
+      "type": "Text",
+      "id": "",
+      "bounds": "[984,523][1141,569]",
+      "enabled": "true"
+    },
+    "undoAcknowledged": true,
+    "undoControl": {
+      "text": "撤销",
+      "type": "Text",
+      "id": "",
+      "bounds": "[1109,480][1260,612]",
+      "enabled": "true"
+    },
+    "elapsedToUndoStartSeconds": 2.372653100057505,
+    "elapsedToUndoAckSeconds": 2.7297611000249162,
+    "sameOwnedSourceAfterDeadline": true,
+    "postDeadlineElapsedSeconds": 7.880250000045635
+  }
+}

@@ -1,0 +1,4 @@
+L-19 resume diagnostic (HAP 93b06ec2, device 10020)
+2026-11-15 11:53:47 pause bytes=466944; 11:53:48 resume start base=0 total=1893481; server GET 200 (no Range/206).
+11-15 11:53:47.630 27886 27886 I A00000/DownloadService: stream paused id=dlmwhaupkbkcc bytes=466944
+11-15 11:53:48.864 27886 27886 I A00000/DownloadService: stream base id=dlmwhaupkbkcc base=0 total=1893481

@@ -1,0 +1,69 @@
+✔ picker cancellation preserves playing and cleans an owned connection even before Start (962.382ms)
+✔ start waits for true pause and rollback waits for true playing on the same FD and lease (578.9584ms)
+✔ unavailable controller and rejected Start preserve the expected local intent (526.594ms)
+✔ already submitted local Play drains before a fresh pause can allow cast Start (265.0823ms)
+✔ remote disconnect and consent withdrawal both recover a still-authorized original FD (511.9567ms)
+✔ an early disconnect cannot outrun Start or give a new Window owner automatic audio (496.0119ms)
+✔ a different current target and a stale 6600109 cannot discharge the old attempt (264.2791ms)
+✔ cast hold guards both Engine A play paths and Surface error recovery (278.7512ms)
+✔ rollback waits for a same-lease Surface rebound before it seeks (309.3812ms)
+✔ the ordinary AVSession STOP cancels a pending rollback seek and calls native local Stop (264.4629ms)
+✔ ordinary STOP is the last native action when a rollback Play is already pending (280.4989ms)
+{"scenario":"remote-start-deadline","verdict":"pending","mediaClosed":0,"controllerReleased":0,"remoteStopped":0,"nativePlays":1,"localState":"paused","blocksLocalPlay":true}
+✖ audit: an unanswered remote Start reaches its own deadline with no other user action (423.3486ms)
+{"scenario":"stop-after-rollback-timeout","verdict":"deferred","stoppedBeforeLocalPlaySettled":1,"localState":"playing","localStops":1,"localPlays":2,"remoteStopped":1}
+✖ audit: ordinary Stop remains last after recovery times out with submitted local Play (479.6955ms)
+{"scenario":"close-while-stop-waits","closed":true,"sdkReleases":1,"nativeState":"released","fdsClosed":1,"remainingRoutes":0,"remoteStopped":1}
+✔ audit: Close releases the original FD even while ordinary Stop awaits an unresolved rollback Play (283.4141ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 12
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6167.4222
+
+✖ failing tests:
+
+✖ audit: an unanswered remote Start reaches its own deadline with no other user action (423.3486ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      blocksLocalPlay: true,
+  +   controllerReleased: 0,
+  -   controllerReleased: 1,
+      localState: 'paused',
+  +   mediaClosed: 0,
+  -   mediaClosed: 1,
+      nativePlays: 1,
+      remoteStopped: 0,
+  +   verdict: 'pending'
+  -   verdict: 'deferred'
+    }
+  
+      at TestContext.eval (eval at <anonymous> (eval at <anonymous> (E:\work\project\hy-player\.tmp\c06-cast-recovery-host-slice-v2-20261125\host-cast-timing.cjs:12:3)), <anonymous>:618:14)
+      at async Test.run (node:internal/test_runner/test:1069:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:752:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: [Object],
+    operator: 'deepStrictEqual'
+  }
+
+✖ audit: ordinary Stop remains last after recovery times out with submitted local Play (479.6955ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.eval (eval at <anonymous> (eval at <anonymous> (E:\work\project\hy-player\.tmp\c06-cast-recovery-host-slice-v2-20261125\host-cast-timing.cjs:12:3)), <anonymous>:651:14)
+      at async Test.run (node:internal/test_runner/test:1069:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:752:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual'
+  }

@@ -1,0 +1,75 @@
+{
+  "merge": {
+    "baseSha256": "546e47722cd7bf491184b3bef72d62a1829b53a34c684ee7c3a6d06ff49b0198",
+    "resultSha256": "b220bb80724883ee9084747702d953318b533b6b12dfb8d81d93dce4fceb49e4",
+    "patchSha256": "0b7d4387dd6e8c061210fe4dc8919b27e68d8d81fadbf032617b3df33ab69afe",
+    "sourceCount": 2062,
+    "ownedPath": "entry/src/main/ets/features/subtitles/SubtitlePgs.ets",
+    "ownedPathSha256": "fc7f55ac15a201552f1840a2f94f09bea1fc3db2b69029f7caa1b0266a263a03",
+    "unchangedCount": 2061,
+    "strictExactReplay": true
+  },
+  "reviewFreezeSha256": "462b2b5f1baa537855592647bbc084fcecbe7c8f6a69de7ac571dbf7d84fdd43",
+  "frozenSourceAfterBothBuilds": "b220bb80724883ee9084747702d953318b533b6b12dfb8d81d93dce4fceb49e4",
+  "signedDebugRole": "Official SDK verify-app passed for the established single-device com.hy.player lab profile.",
+  "signedDebugCommonEntriesMatchUnsigned": true,
+  "signedPagesInfoIdenticalToPreviousDebugSha256": "8a245e19d1d9b1f5d350e97bdbe2737d13aac1d8c95a7b4c9bd00af0bc1afdae",
+  "releaseRole": "Unsigned release candidate",
+  "deviceRun": false,
+  "permissionsMatchPreviousSameMode": true,
+  "permissions": {
+    "debug-signed": {
+      "requestPermissions": [
+        "ohos.permission.INTERNET",
+        "ohos.permission.GET_NETWORK_INFO",
+        "ohos.permission.FILE_ACCESS_PERSIST",
+        "ohos.permission.KEEP_BACKGROUND_RUNNING",
+        "ohos.permission.PRIVACY_WINDOW",
+        "ohos.permission.VIBRATE"
+      ],
+      "definePermissions": []
+    },
+    "release-unsigned": {
+      "requestPermissions": [
+        "ohos.permission.INTERNET",
+        "ohos.permission.GET_NETWORK_INFO",
+        "ohos.permission.FILE_ACCESS_PERSIST",
+        "ohos.permission.KEEP_BACKGROUND_RUNNING",
+        "ohos.permission.PRIVACY_WINDOW",
+        "ohos.permission.VIBRATE"
+      ],
+      "definePermissions": []
+    }
+  },
+  "timings": [
+    "debug clean 2026-11-23T22:04:58.927+08:00 to 2026-11-23T22:05:10.439+08:00, 11.512s, exit 0",
+    "debug assembleHap 2026-11-23T22:05:10.440+08:00 to 2026-11-23T22:06:24.684+08:00, 74.243s, exit 0",
+    "release clean 2026-11-23T22:06:27.254+08:00 to 2026-11-23T22:06:36.172+08:00, 8.917s, exit 0",
+    "release assembleHap 2026-11-23T22:06:36.173+08:00 to 2026-11-23T22:07:44.220+08:00, 68.047s, exit 0"
+  ],
+  "rollbackDebug": {
+    "path": ".tmp/p12-v3-main-device-20261123/p12-v3-main-debug-signed.hap",
+    "sha256": "b28ab6685e0efc31d9f8b939472a3a8a7b893cfb4fa6637a97ab40ee0d3587f7"
+  },
+  "artifacts": {
+    "debug-unsigned": {
+      "path": ".tmp/s12-pixelmap-main-20261123/s12-pixelmap-main-debug-unsigned.hap",
+      "sha256": "5c0b6466d1b995ec57f5379299a25eb9d44781e4ae53002071d32e321103f3f1",
+      "bytes": 24321457
+    },
+    "debug-signed": {
+      "path": ".tmp/s12-pixelmap-main-20261123/s12-pixelmap-main-debug-signed.hap",
+      "sha256": "f303a4c9309a998ecc4e5e6806e8dcbf5044e36160c8b3b81ebd70e7f8b38ea5",
+      "bytes": 24595098
+    },
+    "release-unsigned": {
+      "path": ".tmp/s12-pixelmap-main-20261123/s12-pixelmap-main-release-unsigned.hap",
+      "sha256": "2e3b9c664f20490275c1ccf4719fe3cd10223fceb9c8992e4b92956158b18105",
+      "bytes": 16112044
+    }
+  },
+  "packageChecks": {
+    "debug": "acbd52f7a1649b8c6d2254f41349a2d789983ab5f105de610e2903e803b1fa1c",
+    "release": "7cab98dc8c4a1a0f582abc38393ceada30340ac00b582f09744c03c4f2e8a4d1"
+  }
+}

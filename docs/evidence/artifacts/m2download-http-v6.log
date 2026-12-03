@@ -1,0 +1,11 @@
+2026-11-15T13:51:59 "PROPFIND /dav/ HTTP/1.1" 207 -
+2026-11-15T13:52:27 "GET /dav/big.mp4 HTTP/1.1" 200 -
+2026-11-15T13:52:28 "GET /dav/chapter_demo.mp4 HTTP/1.1" 200 -
+2026-11-15T13:54:11 "GET /dav/pause.mp4?cap=6 HTTP/1.1" 200 -
+2026-11-15T13:55:51 "GET /dav/chapter_demo.mp4 HTTP/1.1" 200 -
+2026-11-15T13:59:26 code 404, message Not Found
+2026-11-15T13:59:26 "GET /dav/broken.mp4 HTTP/1.1" 404 -
+2026-11-15T14:00:07 code 404, message Not Found
+2026-11-15T14:00:07 "GET /dav/broken.mp4 HTTP/1.1" 404 -
+2026-11-15T14:03:22 "GET /dav/fast.mp4?ck=6 HTTP/1.1" 200 -
+2026-11-15T14:03:22 "GET /dav/fast.mp4?ck=6 HTTP/1.1" 200 -

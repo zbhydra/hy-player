@@ -1,0 +1,240 @@
+{
+  "deviceRegressionInstallRecommendation": "GO",
+  "archiveSha256": "feaf50287cc37b5865e8ecb139ce72a776ed738c23d49d1219690675b3c28d96",
+  "v1FailureArchiveSha256": "a6739a1f3b32abc8e1e940b85990619a64109d7114ecf45e6240f9a16e20ec0b",
+  "mainSourceSha256": "877fcbe00beb03429d42aa7365f1ae998a0d4970419366bce74deff78bbf0016",
+  "candidateSourceSha256": "4bd36b0006b401c4969de878c6a1560c9e23446db883742c79aacd515552946c",
+  "buildAndSourceVerification": {
+    "archiveMembers": 20,
+    "v1FailureArchiveMembers": 8,
+    "mainCount": 2069,
+    "candidateCount": 2070,
+    "sdkNative": "26.0.0.105",
+    "buildSuccessLogLines": {
+      "debug": [
+        1222,
+        1225,
+        1232
+      ],
+      "release": [
+        1175,
+        1180,
+        1187
+      ]
+    },
+    "buildEvents": [
+      {
+        "log": "ohpm.log",
+        "startedAt": "2026-11-25T12:37:33+08:00",
+        "seconds": 1.523,
+        "exitCode": 0
+      },
+      {
+        "log": "assembleHap-debug.log",
+        "startedAt": "2026-11-25T12:37:34+08:00",
+        "seconds": 48.656,
+        "exitCode": 0
+      },
+      {
+        "log": "clean-release.log",
+        "startedAt": "2026-11-25T12:38:27+08:00",
+        "seconds": 5.336,
+        "exitCode": 0
+      },
+      {
+        "log": "assembleHap-release.log",
+        "startedAt": "2026-11-25T12:38:33+08:00",
+        "seconds": 54.32,
+        "exitCode": 0
+      }
+    ],
+    "authorCacheAbsent": true
+  },
+  "officialSignatureVerification": {
+    "predecessor": {
+      "hap": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+      "bytes": 24765386,
+      "verifyAppExit": 0,
+      "verifyProfileExit": 0,
+      "bundle": "com.hy.player",
+      "profileType": "debug",
+      "deviceCount": 1,
+      "certificateSha256": "c8786c2f7995832244532be868b61abf3911dc3072e928e82530f6b4f713ce4d",
+      "profileSha256": "3eea99d1b2a1836db3558c1b04730d027aa73eb954f437b4f58033a7a128a25f"
+    },
+    "g24_v2": {
+      "hap": "e14761e53d440c05017eea3508790a609ad61fb68ae68a4f71735fbe82309310",
+      "bytes": 24766014,
+      "verifyAppExit": 0,
+      "verifyProfileExit": 0,
+      "bundle": "com.hy.player",
+      "profileType": "debug",
+      "deviceCount": 1,
+      "certificateSha256": "c8786c2f7995832244532be868b61abf3911dc3072e928e82530f6b4f713ce4d",
+      "profileSha256": "3eea99d1b2a1836db3558c1b04730d027aa73eb954f437b4f58033a7a128a25f"
+    },
+    "sameCertificateAndProfileBytes": true,
+    "verifiedTemporaryFilesRemoved": true
+  },
+  "hapPayloadVerification": {
+    "debug": {
+      "sha256": "0b8091e9604f7f8b44f7b8aee6c84f6cc38dc30b035cf85f69d44736cbf83580",
+      "baselineSha256": "4c3df8760b90ce750779fd2bffd11cfd3767d50accfd6bd53c073621e8168a6d",
+      "bytes": 24496211,
+      "unsignedMembers": 36,
+      "requests": [
+        "ohos.permission.FILE_ACCESS_PERSIST",
+        "ohos.permission.GET_NETWORK_INFO",
+        "ohos.permission.INTERNET",
+        "ohos.permission.KEEP_BACKGROUND_RUNNING",
+        "ohos.permission.PRIVACY_WINDOW",
+        "ohos.permission.VIBRATE"
+      ],
+      "abis": [
+        "arm64-v8a",
+        "x86_64"
+      ],
+      "allResourcesAndModuleMatched": true,
+      "runtimePageRoutes": [
+        "pages/CapabilityPage",
+        "pages/DownloadsPage",
+        "pages/HomePage",
+        "pages/Index",
+        "pages/NetworkDiagnosticsPage",
+        "pages/PlaybackDiagnosticsPage",
+        "pages/PlayerPage",
+        "pages/PrivacyLockPage",
+        "pages/ProbePage",
+        "pages/SettingsPage",
+        "pages/SurfaceLeasePage",
+        "pages/WifiTransferPage"
+      ],
+      "exactElfCount": 8,
+      "onlyBuildIdElfDifferences": {
+        "libs/arm64-v8a/libcapability.so": {
+          "old": "987c7c31985053c959d6173833a681a535409e1c",
+          "new": "17d12cbfe0694cdc1d6ec6089e491bb1d5981600",
+          "byteOffset": 724
+        },
+        "libs/arm64-v8a/libsubtitlepgs.so": {
+          "old": "05e0b076471cd4abb7afd71ee81a3376c4a0ff92",
+          "new": "762b4653334758baf2fded157de5fd67c99131af",
+          "byteOffset": 724
+        },
+        "libs/x86_64/libcapability.so": {
+          "old": "bffdd55f1025150e2178908fbf806811189f7e24",
+          "new": "8b51f9eb40e40b37e97a9f83f17da235bb2996f7",
+          "byteOffset": 724
+        },
+        "libs/x86_64/libsubtitlepgs.so": {
+          "old": "4cfa66d12d666062a443823e2b4358bff207552c",
+          "new": "5816d806f2eacd90ad9accdf013df5cbaac447f2",
+          "byteOffset": 724
+        }
+      },
+      "changedPayloads": [
+        "ets/modules.abc",
+        "ets/sourceMaps.map",
+        "libs/arm64-v8a/libcapability.so",
+        "libs/arm64-v8a/libsubtitlepgs.so",
+        "libs/x86_64/libcapability.so",
+        "libs/x86_64/libsubtitlepgs.so"
+      ],
+      "abcSha256": "94525d6c4cef68932bd18baa6c517c4f76a57e1aee2fc058253daf75efe20f13",
+      "baselineAbcSha256": "d461773cd99249305a54bb743566af0ea869d92fb4dee91505ae2c80afce7360",
+      "rawResourceCount": 14,
+      "sdkExtraSignedEntry": ".pages.info"
+    },
+    "release": {
+      "sha256": "8c9a4dddb1768123793e0cfb68f8a065a19e1acde5707a03ffd7fd4240b90e3c",
+      "baselineSha256": "52a03ef730acf27d294afeba193e5e5b7741a100789252d677a3c4686249244f",
+      "bytes": 16169678,
+      "unsignedMembers": 22,
+      "requests": [
+        "ohos.permission.FILE_ACCESS_PERSIST",
+        "ohos.permission.GET_NETWORK_INFO",
+        "ohos.permission.INTERNET",
+        "ohos.permission.KEEP_BACKGROUND_RUNNING",
+        "ohos.permission.PRIVACY_WINDOW",
+        "ohos.permission.VIBRATE"
+      ],
+      "abis": [
+        "arm64-v8a",
+        "x86_64"
+      ],
+      "allResourcesAndModuleMatched": true,
+      "runtimePageRoutes": [
+        "pages/CapabilityPage",
+        "pages/DownloadsPage",
+        "pages/HomePage",
+        "pages/Index",
+        "pages/NetworkDiagnosticsPage",
+        "pages/PlaybackDiagnosticsPage",
+        "pages/PlayerPage",
+        "pages/PrivacyLockPage",
+        "pages/SettingsPage",
+        "pages/WifiTransferPage"
+      ],
+      "exactElfCount": 12,
+      "onlyBuildIdElfDifferences": {},
+      "changedPayloads": [
+        "ets/modules.abc"
+      ],
+      "abcSha256": "50ab525456f229e49550c190ad933839cc58c68715f23ce530f7fcc9512954e1",
+      "baselineAbcSha256": "f82fd61ae0eb9ef4a6890169a5fcd065f94d428944fde3e05b89334958925e59",
+      "rawResourceCount": 1,
+      "sdkExtraSignedEntry": null
+    }
+  },
+  "compiledArkVerification": {
+    "debug": {
+      "abcSha256": "94525d6c4cef68932bd18baa6c517c4f76a57e1aee2fc058253daf75efe20f13",
+      "baselineAbcSha256": "d461773cd99249305a54bb743566af0ea869d92fb4dee91505ae2c80afce7360",
+      "indexFunctionBodiesExactlyEqual": 91,
+      "registeredWrapperBuildsSharedView": true,
+      "nominalLifecycleConstructorUsed": true,
+      "originalGetParamsAndSetupWindow": true,
+      "showHideBackForwarded": true,
+      "backLockAndSheetPriorityPresent": true,
+      "originalUnbindReleaseAndFdCallbacksPresent": true,
+      "probeBytecodeModules": [
+        "pages.ProbePage",
+        "pages.SurfaceLeasePage"
+      ],
+      "checkedHlsGuard": {
+        "lexicalFlag": false,
+        "returned": false,
+        "visitedInstructions": 18,
+        "takenFalseGuardBranches": [
+          "jump_label_0",
+          "jump_label_2"
+        ],
+        "transportAndCapabilityCallsReached": false
+      }
+    },
+    "release": {
+      "abcSha256": "50ab525456f229e49550c190ad933839cc58c68715f23ce530f7fcc9512954e1",
+      "baselineAbcSha256": "f82fd61ae0eb9ef4a6890169a5fcd065f94d428944fde3e05b89334958925e59",
+      "indexFunctionBodiesExactlyEqual": 91,
+      "registeredWrapperBuildsSharedView": true,
+      "nominalLifecycleConstructorUsed": true,
+      "originalGetParamsAndSetupWindow": true,
+      "showHideBackForwarded": true,
+      "backLockAndSheetPriorityPresent": true,
+      "originalUnbindReleaseAndFdCallbacksPresent": true,
+      "probeBytecodeModules": [],
+      "checkedHlsGuard": {
+        "lexicalFlag": false,
+        "returned": false,
+        "visitedInstructions": 13,
+        "takenFalseGuardBranches": [
+          "jump_label_0",
+          "jump_label_1"
+        ],
+        "transportAndCapabilityCallsReached": false
+      }
+    },
+    "disassemblyScratchRemoved": true
+  },
+  "deviceBehaviorEvaluated": false
+}

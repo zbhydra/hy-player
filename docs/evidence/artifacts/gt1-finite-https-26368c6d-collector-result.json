@@ -1,0 +1,63 @@
+{
+  "run": "gt1-https-1071ca755e99f700",
+  "startedAt": "2026-11-23T03:10:59.296514+00:00",
+  "evidenceMode": "E",
+  "build": {
+    "bundle": "com.dynoai.hyplayer.verifiedflvprobe",
+    "module": "entry",
+    "ability": "ProbeAbility",
+    "minApi": 20,
+    "targetApi": 26,
+    "sha256": "26368c6d28e32012e99af41cf579a58690632dd0bd1d5c00f0f1dc7a31e50b07",
+    "packageBytes": 150112,
+    "permissions": [
+      "ohos.permission.INTERNET"
+    ],
+    "packagedMediaEntries": 0,
+    "packagedNativeLibraries": 0,
+    "expectedResponseBytes": 1048576,
+    "expectedResponseSha256": "c2c446236e5756f5a2c96d6a360110bf8ccdac0b511a664031edb63dc30a0589"
+  },
+  "playAttempted": true,
+  "error": null,
+  "api": "26",
+  "abi": "x86_64",
+  "initialProbeAbsent": true,
+  "initialRdbProbeAbsent": true,
+  "probePid": 5198,
+  "baselineTagLines": 0,
+  "clickAcknowledged": true,
+  "elapsedFromClickSeconds": 19.31,
+  "terminalLabels": [
+    "Completed",
+    "Verified bytes 1048576",
+    "Loader reads 17 · bytes 1048576",
+    "First frame rendered"
+  ],
+  "native": {
+    "verifiedLogCount": 1,
+    "states": [
+      "prepared",
+      "playing",
+      "completed"
+    ],
+    "firstFrame": {
+      "readCalls": 17,
+      "bytes": 1048576
+    },
+    "completion": {
+      "firstFrame": true,
+      "readCalls": 17,
+      "bytes": 1048576
+    },
+    "sdkIssues": [],
+    "passed": false
+  },
+  "cleanup": {
+    "probeAbsent": true,
+    "rdbProbeAbsent": true,
+    "mainPresent": true,
+    "forwarding": "[Empty]"
+  },
+  "cleanupErrors": []
+}

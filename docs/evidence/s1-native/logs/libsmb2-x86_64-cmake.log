@@ -1,0 +1,75 @@
+-- The C compiler identification is Clang 15.0.4
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/clang.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Looking for arpa/inet.h
+-- Looking for arpa/inet.h - found
+-- Looking for dlfcn.h
+-- Looking for dlfcn.h - found
+-- Looking for fcntl.h
+-- Looking for fcntl.h - found
+-- Looking for inttypes.h
+-- Looking for inttypes.h - found
+-- Looking for netdb.h
+-- Looking for netdb.h - found
+-- Looking for netinet/in.h
+-- Looking for netinet/in.h - found
+-- Looking for include files sys/types.h, netinet/tcp.h
+-- Looking for include files sys/types.h, netinet/tcp.h - found
+-- Looking for poll.h
+-- Looking for poll.h - found
+-- Looking for stdint.h
+-- Looking for stdint.h - found
+-- Looking for stdio.h
+-- Looking for stdio.h - found
+-- Looking for stdlib.h
+-- Looking for stdlib.h - found
+-- Looking for strings.h
+-- Looking for strings.h - found
+-- Looking for string.h
+-- Looking for string.h - found
+-- Looking for sys/ioctl.h
+-- Looking for sys/ioctl.h - found
+-- Looking for sys/poll.h
+-- Looking for sys/poll.h - found
+-- Looking for sys/socket.h
+-- Looking for sys/socket.h - found
+-- Looking for sys/stat.h
+-- Looking for sys/stat.h - found
+-- Looking for sys/types.h
+-- Looking for sys/types.h - found
+-- Looking for sys/uio.h
+-- Looking for sys/uio.h - found
+-- Looking for sys/_iovec.h
+-- Looking for sys/_iovec.h - not found
+-- Looking for sys/time.h
+-- Looking for sys/time.h - found
+-- Looking for sys/unistd.h
+-- Looking for sys/unistd.h - not found
+-- Looking for sys/errno.h
+-- Looking for sys/errno.h - found
+-- Looking for time.h
+-- Looking for time.h - found
+-- Looking for unistd.h
+-- Looking for unistd.h - found
+-- Looking for errno.h
+-- Looking for errno.h - found
+-- Looking for stddef.h
+-- Looking for stddef.h - found
+-- Performing Test HAVE_SOCKADDR_LEN
+-- Performing Test HAVE_SOCKADDR_LEN - Failed
+-- Performing Test HAVE_SOCKADDR_STORAGE
+-- Performing Test HAVE_SOCKADDR_STORAGE - Success
+-- Performing Test HAVE_LINGER
+-- Performing Test HAVE_LINGER - Success
+-- Configuring done (35.1s)
+-- Generating done (0.1s)
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_INSTALL_LIBDIR
+
+
+-- Build files have been written to: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/_work/build/libsmb2-x86_64

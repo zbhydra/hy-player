@@ -1,0 +1,19 @@
+{
+  "pid": 3628,
+  "surface": "control-center",
+  "position": [
+    396,
+    761
+  ],
+  "ack": "No Error",
+  "target": {
+    "type": "Button",
+    "bounds": "[339,704][453,818]",
+    "id": "control_center_media_card_play_or_pause",
+    "hostWindowId": "19",
+    "accessibilityId": "2290",
+    "visible": "true",
+    "enabled": "true"
+  },
+  "hostAt": "2026-11-25T16:44:49.834+08:00"
+}

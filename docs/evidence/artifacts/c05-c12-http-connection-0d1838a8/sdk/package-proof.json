@@ -1,0 +1,95 @@
+{
+  "candidateSourceSha256": "0d1838a8cab242ce2cd41f994f29146fea56bac2d9ae0e2c393cd6c997686b2e",
+  "modes": {
+    "debug": {
+      "output": {
+        "file": "hyplayer-cast-http-connection-debug-unsigned.hap",
+        "bytes": 25338291,
+        "sha256": "3c1c3a2b41afbbed4ff459910ed903cf0a234d4482682483cbd7d379565f9799"
+      },
+      "baselinePackageSha256": "69a97da58026a1240ba836688bc485fcedfa0f1699a62c5ef1619b7ae242e20f",
+      "changedMembers": [
+        "libs/arm64-v8a/libcapability.so",
+        "libs/arm64-v8a/libsubtitlepgs.so",
+        "libs/x86_64/libcapability.so",
+        "libs/x86_64/libsubtitlepgs.so"
+      ],
+      "routeFingerprint": "6b07c981c0da782a14d4e178ad51ba3493bd0dd729f7c50e51131dd1c208f82e",
+      "permissions": [
+        "ohos.permission.FILE_ACCESS_PERSIST",
+        "ohos.permission.GET_NETWORK_INFO",
+        "ohos.permission.INTERNET",
+        "ohos.permission.KEEP_BACKGROUND_RUNNING",
+        "ohos.permission.PRIVACY_WINDOW",
+        "ohos.permission.VIBRATE"
+      ],
+      "observationGate": {
+        "result": "foreground-check",
+        "steps": [
+          "ldexternalmodulevar 0x3",
+          "throw.undefinedifholewithname \"DEBUG_DIAGNOSTICS_ENABLED\"",
+          "sta v9",
+          "callruntime.istrue 0x0",
+          "jnez jump_label_7",
+          "jump_label_7:",
+          "ldfalse",
+          "jump_label_8:",
+          "sta v8",
+          "callruntime.istrue 0x1",
+          "jnez jump_label_9",
+          "ldlexvar 0x0, 0x9",
+          "sta v9",
+          "lda v9",
+          "ldobjbyname 0x2, \"foreground\""
+        ]
+      },
+      "castHttpModulesLinked": false
+    },
+    "release": {
+      "output": {
+        "file": "hyplayer-cast-http-connection-release-unsigned.hap",
+        "bytes": 16484823,
+        "sha256": "6f531f9b1d134dee70cfb4d74eaaed68814263fbdd56955e412e8c9aadc1ff58"
+      },
+      "baselinePackageSha256": "76fd06136d851108d991de60d975122c9590ba9764beca2e3b500c5dc5dd854b",
+      "changedMembers": [],
+      "routeFingerprint": "df49978c08fad4dd4748545120ca1f6f1937f15f24771854c5cec3353739b2aa",
+      "permissions": [
+        "ohos.permission.FILE_ACCESS_PERSIST",
+        "ohos.permission.GET_NETWORK_INFO",
+        "ohos.permission.INTERNET",
+        "ohos.permission.KEEP_BACKGROUND_RUNNING",
+        "ohos.permission.PRIVACY_WINDOW",
+        "ohos.permission.VIBRATE"
+      ],
+      "observationGate": {
+        "result": "resolved-early",
+        "steps": [
+          "mov v1, v0",
+          "ldexternalmodulevar 0x3",
+          "sta v3",
+          "throw.undefinedifholewithname \"DEBUG_DIAGNOSTICS_ENABLED\"",
+          "lda v3",
+          "callruntime.istrue 0x0",
+          "jnez jump_label_5",
+          "ldtrue",
+          "sta v3",
+          "jmp jump_label_6",
+          "jump_label_6:",
+          "lda v3",
+          "callruntime.istrue 0x1",
+          "jnez jump_label_7",
+          "jump_label_7:",
+          "lda v3",
+          "callruntime.istrue 0x5",
+          "jnez jump_label_9",
+          "jump_label_9:",
+          "ldundefined",
+          "asyncfunctionresolve v0",
+          "return"
+        ]
+      },
+      "castHttpModulesLinked": false
+    }
+  }
+}

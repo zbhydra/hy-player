@@ -1,0 +1,14 @@
+{
+  "signedHapSha256": "3d179a258a96727ccc7efadc06c3ff0d65b61548b98d5478c9b4fafb661103fa",
+  "sdkSealSha256": "74aed73c61761529f7294ae19bd21fb7f43bb14a0f35dfa0da67104529801d5a",
+  "sourceSha256": "849ccb0dfe1b77ec21d5a6ea976d4cb199e26dfec0bbd76911d9bc6195717fb3",
+  "deviceSealSha256": "b73b61c3c2063d8d25b131ddf392a2dfb2222ae209de555e5c94b6e217ffee60",
+  "rawSha256": {
+    "spring-device-observations.json": "4b77b7219ff6ae46edae7c1af497ad706dc8f90277241fdcdd0a97c10e031080",
+    "normal-route-proof.json": "abb2c39a5f676f6f6cd0bc269350f589d92c3a379f5c00356a49beebd354684d",
+    "restored-main.json": "b22c5f9f5379b99e8bb14a2e25ad748d27ba1bb51802c9c21fecc4b37d6b38d2",
+    "stop-and-hdc.json": "0502bf12d053cee4a8b68096de0f9f81184193336339233920a4af73002fdf03",
+    "restored-preferences.json": "803b7730df32fe3acd30f533560b560ede94afd207e4e127a6853f7fe0792234",
+    "independent-package-review.json": "0c871bc2d7a6a1091aa936ca57eb35fb905d51fb9cade94865a09ba6dc302e69"
+  }
+}

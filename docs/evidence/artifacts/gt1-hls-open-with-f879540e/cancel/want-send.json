@@ -1,0 +1,8 @@
+{
+  "hostRequestedAt": "2026-11-24T18:04:50.448+08:00",
+  "pid": 4415,
+  "action": "ohos.want.action.viewData",
+  "uri": "hyplayeropenprobe://open/play?url=https%3A%2F%2Fhls-fixture.invalid%2Fa%2Fmaster.m3u8&title=Local%20sample",
+  "directedBundle": "com.dynoai.hyplayer.hlsopenwithprobe",
+  "ability": "EntryAbility"
+}

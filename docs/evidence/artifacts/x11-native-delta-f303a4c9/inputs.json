@@ -1,0 +1,22 @@
+{
+  "signedHap": {
+    "path": ".tmp/s12-pixelmap-main-20261123/s12-pixelmap-main-debug-signed.hap",
+    "sha256": "f303a4c9309a998ecc4e5e6806e8dcbf5044e36160c8b3b81ebd70e7f8b38ea5"
+  },
+  "unsignedHap": {
+    "path": ".tmp/s12-pixelmap-main-20261123/s12-pixelmap-main-debug-unsigned.hap",
+    "sha256": "5c0b6466d1b995ec57f5379299a25eb9d44781e4ae53002071d32e321103f3f1"
+  },
+  "sourceManifest": {
+    "path": ".tmp/s12-pixelmap-main-20261123/source-after-debug.sha256",
+    "sha256": "b220bb80724883ee9084747702d953318b533b6b12dfb8d81d93dce4fceb49e4"
+  },
+  "debugPackageProof": {
+    "path": ".tmp/s12-pixelmap-main-20261123/package-debug-proof.json",
+    "sha256": "acbd52f7a1649b8c6d2254f41349a2d789983ab5f105de610e2903e803b1fa1c"
+  },
+  "signVerification": {
+    "path": ".tmp/x11-f303-native-review-20261124/sign-verification-derived.txt",
+    "sha256": "6d4ba0e7465ec3ab035e39fae5b8421f8f2b991cbc2efad024c1bd8a9ebaca22"
+  }
+}

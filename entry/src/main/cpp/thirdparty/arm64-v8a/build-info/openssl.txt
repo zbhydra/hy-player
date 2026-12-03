@@ -1,0 +1,11 @@
+component=openssl
+version=3.5.9
+source_sha256=603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a
+license=Apache-2.0
+abi=arm64-v8a
+built_at_utc=2026-11-10T03:10:27Z
+sdk_native=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native
+sdk_metadata=26.0.0.105
+clang=OHOS (dev) clang version 15.0.4 (llvm-project 00dcd9ccdb860908f60ff11b32239084b0908a08)
+host_cc=gcc (GCC) 16.2.0
+configure_or_cmake=Configure linux-aarch64 no-shared no-tests no-apps no-docs no-afalgeng -fPIC -O2 -ffunction-sections -fdata-sections; CC=/e/work/project/hy-player/scripts/native/toolchain/ohos-clang-arm64.sh; AR=/e/work/project/hy-player/scripts/native/toolchain/ohos-ar.sh; RANLIB=/e/work/project/hy-player/scripts/native/toolchain/ohos-ranlib.sh

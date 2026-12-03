@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-23",
+  "device": {
+    "avd": "M0_Phone_Land",
+    "api": 26,
+    "abi": "x86_64"
+  },
+  "build": {
+    "bundle": {
+      "bundleName": "com.hy.player",
+      "debug": true,
+      "versionCode": 1000000,
+      "versionName": "1.0.0"
+    },
+    "module": "entry",
+    "dev_eco_seconds": 19.127,
+    "signed_hap_sha256": "11b70998cbd6731050183078bf1a76fdbcc0a047e4ad377b4fea2c1ad40cba78",
+    "unsigned_hap_sha256": "b32f6c80829200941df5978d11b37f40895d7ee8e0b9a39c0627203940eb2678",
+    "source_inputs": 2051,
+    "source_manifest_sha256": "34f341fabff8987db40a88f67d0c28942d48b47c3635c53450e25dd506aeac95",
+    "source_module_sha256": "654b6dc1ea6b2adc42d7c0a8b3ce7abcc8a75882eb864728b246d59d0730187a",
+    "zip_module_sha256": "f24ea144772a06a64f41d104faeac544171f2f09b92c61609b6bc344a2670414",
+    "sdk_signature_verification_log_sha256": "4dc40d767a5d8587cabce7f19554e036fd4703392dba4239502da0f189563b19",
+    "device_install_log_sha256": "c44b423141dd0e0901132c217ac5f1673d96a48fce65db2a0d3405414e73b045",
+    "build_artifacts_manifest_sha256": "bdd4307aa24fe6cffb43e20f8eb7766b573f60d40dafb0a7c9a4e7d9349aad86"
+  },
+  "association_source_sha256": "95f70f217063a9142169a754247d651c4abadeb46c39a9908c756e29d67ad01b",
+  "associated_files": [
+    {
+      "path": "vibrate-hap-module-redacted.json",
+      "sha256": "57eeff26a99bcc022e38dba8891b11271c914524878bd84c2d4ae89cde638a35",
+      "captured_at": "2026-11-23T12:02:11.4563364+08:00"
+    },
+    {
+      "path": "vibrate-bm-redacted.json",
+      "sha256": "e3b481b3a2dd7e39c9a51ab1119cf84fe2777896ecaf729e03d4ec15f0aabe44",
+      "captured_at": "2026-11-23T12:02:11.6386944+08:00"
+    }
+  ],
+  "permission": {
+    "name": "ohos.permission.VIBRATE",
+    "bm_requested_index": 5,
+    "bm_permission_state_raw": 0
+  },
+  "review": {
+    "role": "独立复核",
+    "agent": "playback_audit",
+    "status": "CLOSED",
+    "gate": "G-T9",
+    "scope": "M1-C reconciliation of signed HAP and retained API 26 emulator install."
+  },
+  "pending": [
+    "Physical vibration and related D criteria",
+    "Human Phase R sign-off"
+  ]
+}

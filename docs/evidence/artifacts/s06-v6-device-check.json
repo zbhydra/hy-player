@@ -1,0 +1,41 @@
+{
+  "package_sha256": "346b98af7a0facf3a1868f5912530444c43a402d52e8dc4678ed2437f951d760",
+  "sdk_api": 26,
+  "standalone_probe": true,
+  "abis": [
+    "arm64-v8a",
+    "x86_64"
+  ],
+  "sdk_preview_with_seeded_inputs": "passed",
+  "local_mp4_and_srt_picked_with_system_picker": true,
+  "sdk_video_size": [
+    640,
+    360
+  ],
+  "sdk_first_frame": true,
+  "playing": {
+    "anchor_ms": 6032,
+    "synthetic_text": "S06 FILE 3"
+  },
+  "paused_showing_controls": {
+    "anchor_ms": 6616,
+    "control_inset_vp": 142,
+    "subtitle_box_bottom_vp": 602,
+    "cleared_controls": true
+  },
+  "paused_hiding_controls": {
+    "anchor_ms": 6616,
+    "control_inset_vp": 34,
+    "subtitle_box_bottom_vp": 710,
+    "returned_to_normal_bottom_position": true
+  },
+  "gap": {
+    "anchor_ms": 7027,
+    "subtitle_overlay": false,
+    "subtitle_box": false
+  },
+  "owned_probe_and_files_removed": true,
+  "mappings_empty": true,
+  "hdc_targets_empty": true,
+  "emulator_stopped": true
+}

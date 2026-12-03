@@ -1,0 +1,59 @@
+TAP version 13
+# Subtest: only an independently supplied canonical private peer can start network selection
+ok 1 - only an independently supplied canonical private peer can start network selection
+  ---
+  type: 'test'
+  ...
+# Subtest: ambiguous network, cellular, absent consent, invalid peer subnet, and malformed local addresses fail closed
+ok 2 - ambiguous network, cellular, absent consent, invalid peer subnet, and malformed local addresses fail closed
+  ---
+  type: 'test'
+  ...
+# Subtest: Wi-Fi and Ethernet both confirm only the selected address and exact dynamic port
+ok 3 - Wi-Fi and Ethernet both confirm only the selected address and exact dynamic port
+  ---
+  type: 'test'
+  ...
+# Subtest: route or owner changes across SDK promises never produce an accepted binding
+ok 4 - route or owner changes across SDK promises never produce an accepted binding
+  ---
+  type: 'test'
+  ...
+# Subtest: socket verifies local destination before the first response and compares OS peer on every fragment
+ok 5 - socket verifies local destination before the first response and compares OS peer on every fragment
+  ---
+  type: 'test'
+  ...
+# Subtest: wrong peer, missing peer, mismatched server, or wrong socket destination never serves bytes
+ok 6 - wrong peer, missing peer, mismatched server, or wrong socket destination never serves bytes
+  ---
+  type: 'test'
+  ...
+# Subtest: changing remote port across fragments retires the socket before parsing the assembled header
+ok 7 - changing remote port across fragments retires the socket before parsing the assembled header
+  ---
+  type: 'test'
+  ...
+# Subtest: link change recheck invalidates the old admission and closes its already accepted peers
+ok 8 - link change recheck invalidates the old admission and closes its already accepted peers
+  ---
+  type: 'test'
+  ...
+# Subtest: consent revocation retires pending actual endpoint proof before it can write
+ok 9 - consent revocation retires pending actual endpoint proof before it can write
+  ---
+  type: 'test'
+  ...
+# Subtest: close keeps unacknowledged sockets in admission accounting and admits only sixteen tracked sockets
+ok 10 - close keeps unacknowledged sockets in admission accounting and admits only sixteen tracked sockets
+  ---
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

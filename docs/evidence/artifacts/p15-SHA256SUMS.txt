@@ -1,0 +1,7 @@
+3c67ce5fa468684f1dc5ecd253ff211610902858524dcac558853d7185896f0c *docs/evidence/artifacts/p15-3c67ce5f-signed.hap
+b180aabd107af1c5b9c9819ca7422025e38415df9622e8640802c976d30aab24 *docs/evidence/artifacts/p15-3c67ce5f-unsigned.hap
+a1c43e8dd6fe00a8723ba700636a3a6b378c276c66e9c9740728170b0bd22f84 *docs/evidence/artifacts/p15-install.log
+34d38821262687f29b73a82c6badef97428b72b5eaf882bbc07049fb1e77e019 *docs/evidence/artifacts/p15-bookmarks-export.json
+1a484be93c2dcc57dd0e2e1ec3e3be6f18c4c296dab87debb883634de225c549 *docs/evidence/screenshots/M2/bookmarks/p15-bookmarks.jpg
+08895a193301e03a4b19cf12a111052c168b29fe387d052aab5fe5af88986708 *docs/evidence/screenshots/M2/bookmarks/p15-delete-confirm.jpg
+9eef579e389d42e6c294cd2436645c0be3afdf04ceb39ab8f03ea643a58e7d5b *docs/evidence/screenshots/M2/bookmarks/p15-jump.jpg

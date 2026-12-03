@@ -1,0 +1,53 @@
+{
+  "bundle": "com.dynoai.hyplayer.k15localprobe",
+  "abi": "x86_64",
+  "compileSdkVersion": "26.0.0.105",
+  "compatibleApi": 20,
+  "targetApi": 26,
+  "permissions": [],
+  "abilities": [
+    "EntryAbility"
+  ],
+  "fixtureBytes": 56176,
+  "fixtureSha256": "647ead711d9384ef31cdcedd57faf6f1a2ef3eeb201e1683c83151feda942f28",
+  "native": {
+    "libs/x86_64/libavcodec.so.63": "47d51b6d540d664954da5de3e63dea5d47a0a2c580260646571d6bf1aa26ee61",
+    "libs/x86_64/libavformat.so.63": "8e91ebfd0cb172466c8b2917afffce78266852834a2b6866a2fbd7599e20203b",
+    "libs/x86_64/libavutil.so.61": "0172b5e23e54625f803af9ae151a0769f18be0dcd193d667157920155bb97001",
+    "libs/x86_64/libcapability.so": "47a212bc3b50d78fe44be37ac3ad4eca2699e395ba9fbf1d4e2529c7129b0495",
+    "libs/x86_64/libsubtitlepgs.so": "befc67fc50509fbd4b2cf282d58af913c00ef2079efe1ba6a4381cbc81bff396",
+    "libs/x86_64/libswresample.so.7": "1e970938a61b34dacb83864c1adb24f1b39267238cb5f6ff0923c1cd0d166902",
+    "libs/x86_64/libk15surface.so": "79a97ffd75fc4aca485122dffb28b233308be264ceec79f745ef69c7f6aed62f"
+  },
+  "bytecodeSha256": "14afe1ed249c00b82c06037ee59f712829e2ced2dbc1476601120f443c948489",
+  "baseSignedSha256": "b99dc40716b6e687b1d697ab8db72624544028072d567d68fc4fddc0fd9aa6b3",
+  "unsignedSha256": "9c44eeccbdc8485b087c985f7cefd4e0e6e18e7c784f0295013cf44404b16014",
+  "signedSha256": "82146e728b7daeda7619c41448f4d10c9d6cc4a79afaf51853905b802b765469",
+  "packageBytes": 19009872,
+  "sourceManifestSha256": "ac644fa10c844186ae020f416b02bee87e63c414e1253871fd81ec058d01913b",
+  "sourceInputs": 188,
+  "unsignedPayloadChangesComparedWithB99": [
+    "ets/modules.abc",
+    "ets/sourceMaps.map"
+  ],
+  "signedPayloadChangesComparedWithB99": [
+    "ets/modules.abc",
+    "ets/sourceMaps.map"
+  ],
+  "unsignedEntriesPreservedAfterSigning": 32,
+  "signerAddedMember": ".pages.info",
+  "certificateSha256": "c8786c2f7995832244532be868b61abf3911dc3072e928e82530f6b4f713ce4d",
+  "profileSha256": "75bbb38e339b88361464545e5e17252d57647d134bc2ff943f8b766d4db6e5e5",
+  "sameEmbeddedProfileBytes": true,
+  "authorizedDebugDevices": 1,
+  "x86_64ElfSharedObjects": 7,
+  "diagnosticFormatInBytecode": true,
+  "officialOperations": [
+    "b99:verify-app",
+    "b99:verify-profile",
+    "diagnostic:sign-app",
+    "diagnostic:verify-app",
+    "diagnostic:verify-profile"
+  ],
+  "verifiedAt": "2026-11-24T23:59:38+08:00"
+}

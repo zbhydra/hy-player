@@ -1,0 +1,8 @@
+Stable archive docs/evidence/artifacts/ge4-f303-delivery-materials-20261124 --check rc=0
+PASS: 2 HAPs, 24 ELF entry hashes, 8 pinned FFmpeg inputs, 24 app objects, 4 Release strip byte comparisons, 3 upstream license texts.
+Resolved all 19 local Markdown links including the K-37 heading. Module argument matches the original Release build.
+python -O rc=2 with an optimization diagnostic and no PASS.
+PYTHONOPTIMIZE=1 rc=2 with an optimization diagnostic and no PASS.
+Incomplete cache with intact Debug HAP rc=1 and explicit missing .tmp/s12-pixelmap-main-20261123/s12-pixelmap-main-release-unsigned.hap.
+Verified V1 manifest and confirmed that V2 changes only the x11 reference path in the delivery index.
+Removed both temporary snapshots. Original Debug HAP still matches its verified SHA-256.

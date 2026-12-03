@@ -1,0 +1,13 @@
+2026-11-13 18:28:04 post-install launch check (MSYS_NO_PATHCONV)
+=== 10055 ===
+start ability successfully.
+DumpLayout saved to:/data/local/tmp/postcheck.json
+FileTransfer finish, Size:114309, File count = 1, time:15ms rate:7620.60kB/s
+GridItem count: 6
+ListItem count: 0
+=== 10057 ===
+start ability successfully.
+DumpLayout saved to:/data/local/tmp/postcheck.json
+FileTransfer finish, Size:87934, File count = 1, time:60ms rate:1465.57kB/s
+GridItem count: 3
+ListItem count: 0

@@ -1,0 +1,454 @@
+{
+  "scope": "M0_Phone_Land API26 x86_64 with SDK-verified debug HAP and synthetic local H.264 test video",
+  "mainSignedSha256": "f303a4c9309a998ecc4e5e6806e8dcbf5044e36160c8b3b81ebd70e7f8b38ea5",
+  "priorMainSignedAssociation": "b28ab6685e0efc31d9f8b939472a3a8a7b893cfb4fa6637a97ab40ee0d3587f7",
+  "bundleMetadata": {
+    "bundleName": "com.hy.player",
+    "versionCode": 1000000,
+    "versionName": "1.0.0",
+    "debug": true
+  },
+  "installReference": "SDK install -r after successful host verify-app. Installed-file archive SHA was not available.",
+  "mainArchiveInstallReceipt": "main-install-r.log",
+  "sourceManifestSha256": "b220bb80724883ee9084747702d953318b533b6b12dfb8d81d93dce4fceb49e4",
+  "localMedia": {
+    "at": "2026-11-23T22:31:11.322+08:00",
+    "firstFrame": true,
+    "sourceKind": "fd",
+    "durationMs": 6000,
+    "video": [
+      1280,
+      720
+    ],
+    "fixtureSha256": "55fbee10723b3079df8c41a1c203ad0d0e12dd037dadfea470a3d00967083c8b",
+    "mainSignedSha256": "f303a4c9309a998ecc4e5e6806e8dcbf5044e36160c8b3b81ebd70e7f8b38ea5",
+    "mediaLibraryCount": 5,
+    "sdkPaused": true
+  },
+  "fixtures": {
+    "pgs": [
+      {
+        "name": "M0Fixture-9f73f4c8-S12-Control.mp4",
+        "path": "/storage/media/100/local/files/Docs/Download/M0Fixture-9f73f4c8/M0Fixture-9f73f4c8-S12-Control.mp4",
+        "bytes": 11236,
+        "sha256": "55fbee10723b3079df8c41a1c203ad0d0e12dd037dadfea470a3d00967083c8b",
+        "log": "11-23 22:24:03.848 10853 10853 I A00000/M0OwnedFixture: saved name=M0Fixture-9f73f4c8-S12-Control.mp4 bytes=11236 sha256=55fbee10723b3079df8c41a1c203ad0d0e12dd037dadfea470a3d00967083c8b"
+      },
+      {
+        "name": "M0Fixture-9f73f4c8-S12-Tiles.sup",
+        "path": "/storage/media/100/local/files/Docs/Download/M0Fixture-9f73f4c8/M0Fixture-9f73f4c8-S12-Tiles.sup",
+        "bytes": 578,
+        "sha256": "0eea4852eb8652c135bee71d7736d70887c8932cfa33671050f14dca34162b1f",
+        "log": "11-23 22:24:11.509 10853 10853 I A00000/M0OwnedFixture: saved name=M0Fixture-9f73f4c8-S12-Tiles.sup bytes=578 sha256=0eea4852eb8652c135bee71d7736d70887c8932cfa33671050f14dca34162b1f"
+      }
+    ],
+    "vob": [
+      {
+        "name": "M0VobSub-5c67bc96-Tiles.idx",
+        "path": "/storage/media/100/local/files/Docs/Download/M0VobSub-5c67bc96/M0VobSub-5c67bc96-Tiles.idx",
+        "bytes": 317,
+        "sha256": "220cbe4c8e8db1feeeb3e237fecc849e210801763db75b8871638bd10bda4e49",
+        "log": "11-23 22:41:56.785 22411 22411 I A00000/M0OwnedFixture: saved name=M0VobSub-5c67bc96-Tiles.idx bytes=317 sha256=220cbe4c8e8db1feeeb3e237fecc849e210801763db75b8871638bd10bda4e49"
+      },
+      {
+        "name": "M0VobSub-5c67bc96-Tiles.sub",
+        "path": "/storage/media/100/local/files/Docs/Download/M0VobSub-5c67bc96/M0VobSub-5c67bc96-Tiles.sub",
+        "bytes": 4096,
+        "sha256": "46cd1c118d2ff8afd796efc1e511f2cf14b6a4d6b62de1a21a3118c96aac29bb",
+        "log": "11-23 22:42:15.075 22411 22411 I A00000/M0OwnedFixture: saved name=M0VobSub-5c67bc96-Tiles.sub bytes=4096 sha256=46cd1c118d2ff8afd796efc1e511f2cf14b6a4d6b62de1a21a3118c96aac29bb"
+      }
+    ]
+  },
+  "pixels": {
+    "pgs": {
+      "screenRoi": [
+        38,
+        1095,
+        150,
+        1162
+      ],
+      "singlePremultiplyRgb": [
+        59,
+        97,
+        133
+      ],
+      "historicalDoublePremultiplyRgb": [
+        34,
+        58,
+        79
+      ],
+      "opaqueRgb": [
+        248,
+        214,
+        135
+      ],
+      "backwardMatchesFirst": true,
+      "clearMatchesGap": true,
+      "frames": [
+        {
+          "sample": "first",
+          "crop": "pgs/pgs-first-crop.png",
+          "cropSha256": "8b12bd89970dcc1ca617e7a96198621fd0783a713209a5d5df0773337e5fc130",
+          "dominantRgb": [
+            18,
+            37,
+            48
+          ],
+          "exactColors": {
+            "singlePremultiply": {
+              "exactPixels": 36,
+              "exact3x3Centers": 16
+            },
+            "doublePremultiply": {
+              "exactPixels": 0,
+              "exact3x3Centers": 0
+            },
+            "opaqueControl": {
+              "exactPixels": 32,
+              "exact3x3Centers": 10
+            }
+          },
+          "sdkRequestedMs": 1450,
+          "sdkActualMs": 1500,
+          "seekDone": "11-23 22:33:43.225 10725 10725 I A00000/AvProbe: seekDone requested=1450ms actual=1500ms state=paused"
+        },
+        {
+          "sample": "gap",
+          "crop": "pgs/pgs-gap-crop.png",
+          "cropSha256": "1499a2910e61ee246837c8343e296ed7985cef20dbac6668c6425d92472efa71",
+          "dominantRgb": [
+            18,
+            37,
+            48
+          ],
+          "exactColors": {
+            "singlePremultiply": {
+              "exactPixels": 0,
+              "exact3x3Centers": 0
+            },
+            "doublePremultiply": {
+              "exactPixels": 0,
+              "exact3x3Centers": 0
+            },
+            "opaqueControl": {
+              "exactPixels": 0,
+              "exact3x3Centers": 0
+            }
+          },
+          "sdkRequestedMs": 2842,
+          "sdkActualMs": 2842,
+          "seekDone": "11-23 22:53:01.993 10725 10725 I A00000/AvProbe: seekDone requested=2842ms actual=2842ms state=paused"
+        },
+        {
+          "sample": "second",
+          "crop": "pgs/pgs-second-crop.png",
+          "cropSha256": "83a3c0bc0b576309fc62bb408c69fc4c6e06f81c3d45089c6214d28da8dc5f42",
+          "dominantRgb": [
+            18,
+            37,
+            48
+          ],
+          "exactColors": {
+            "singlePremultiply": {
+              "exactPixels": 48,
+              "exact3x3Centers": 24
+            },
+            "doublePremultiply": {
+              "exactPixels": 0,
+              "exact3x3Centers": 0
+            },
+            "opaqueControl": {
+              "exactPixels": 20,
+              "exact3x3Centers": 4
+            }
+          },
+          "sdkRequestedMs": 3617,
+          "sdkActualMs": 3666,
+          "seekDone": "11-23 22:53:04.989 10725 10725 I A00000/AvProbe: seekDone requested=3617ms actual=3666ms state=paused"
+        },
+        {
+          "sample": "backward",
+          "crop": "pgs/pgs-backward-crop.png",
+          "cropSha256": "8b12bd89970dcc1ca617e7a96198621fd0783a713209a5d5df0773337e5fc130",
+          "dominantRgb": [
+            18,
+            37,
+            48
+          ],
+          "exactColors": {
+            "singlePremultiply": {
+              "exactPixels": 36,
+              "exact3x3Centers": 16
+            },
+            "doublePremultiply": {
+              "exactPixels": 0,
+              "exact3x3Centers": 0
+            },
+            "opaqueControl": {
+              "exactPixels": 32,
+              "exact3x3Centers": 10
+            }
+          },
+          "sdkRequestedMs": 1450,
+          "sdkActualMs": 1500,
+          "seekDone": "11-23 22:53:07.834 10725 10725 I A00000/AvProbe: seekDone requested=1450ms actual=1500ms state=paused"
+        },
+        {
+          "sample": "after-clear",
+          "crop": "pgs/pgs-after-clear-crop.png",
+          "cropSha256": "2b38e4fb251585c03f14efe04b4e3e7ab0e6ca55ba2387ce4252329e9dc4dae0",
+          "dominantRgb": [
+            18,
+            37,
+            48
+          ],
+          "exactColors": {
+            "singlePremultiply": {
+              "exactPixels": 0,
+              "exact3x3Centers": 0
+            },
+            "doublePremultiply": {
+              "exactPixels": 0,
+              "exact3x3Centers": 0
+            },
+            "opaqueControl": {
+              "exactPixels": 0,
+              "exact3x3Centers": 0
+            }
+          }
+        }
+      ]
+    },
+    "vob": {
+      "screenRoi": [
+        30,
+        1150,
+        330,
+        1460
+      ],
+      "singlePremultiplyRgb": [
+        38,
+        106,
+        141
+      ],
+      "historicalDoublePremultiplyRgb": [
+        24,
+        64,
+        85
+      ],
+      "opaqueRgb": [
+        254,
+        196,
+        83
+      ],
+      "backwardMatchesFirst": true,
+      "clearMatchesGap": true,
+      "frames": [
+        {
+          "sample": "first",
+          "crop": "vob/vob-first-before-new-seek-crop.png",
+          "cropSha256": "f741c870545b0a811be0518a949dcc40738e58b9a65f4c712fbb35d1d8b36694",
+          "dominantRgb": [
+            18,
+            37,
+            48
+          ],
+          "exactColors": {
+            "singlePremultiply": {
+              "exactPixels": 88,
+              "exact3x3Centers": 54
+            },
+            "doublePremultiply": {
+              "exactPixels": 0,
+              "exact3x3Centers": 0
+            },
+            "opaqueControl": {
+              "exactPixels": 56,
+              "exact3x3Centers": 22
+            }
+          },
+          "sameCurrentSliderAsPriorPgsSdkRequested": 1450,
+          "priorSdkActualMs": 1500,
+          "newSdkSeekInThisSample": false
+        },
+        {
+          "sample": "gap",
+          "crop": "vob/vob-gap-crop.png",
+          "cropSha256": "68686636b2e7dc199d8aeb71b80d022eedd2fc6ca92390e4d160802cffe260dd",
+          "dominantRgb": [
+            18,
+            37,
+            48
+          ],
+          "exactColors": {
+            "singlePremultiply": {
+              "exactPixels": 0,
+              "exact3x3Centers": 0
+            },
+            "doublePremultiply": {
+              "exactPixels": 0,
+              "exact3x3Centers": 0
+            },
+            "opaqueControl": {
+              "exactPixels": 0,
+              "exact3x3Centers": 0
+            }
+          },
+          "sdkRequestedMs": 2842,
+          "sdkActualMs": 2842,
+          "seekDone": "11-23 22:48:11.103 10725 10725 I A00000/AvProbe: seekDone requested=2842ms actual=2842ms state=paused"
+        },
+        {
+          "sample": "second",
+          "crop": "vob/vob-second-crop.png",
+          "cropSha256": "fecc815b25d17503cc65aee7e2399233c7cf9577ad4597618385d4f0fc3ff8db",
+          "dominantRgb": [
+            18,
+            37,
+            48
+          ],
+          "exactColors": {
+            "singlePremultiply": {
+              "exactPixels": 120,
+              "exact3x3Centers": 78
+            },
+            "doublePremultiply": {
+              "exactPixels": 0,
+              "exact3x3Centers": 0
+            },
+            "opaqueControl": {
+              "exactPixels": 32,
+              "exact3x3Centers": 10
+            }
+          },
+          "sdkRequestedMs": 3617,
+          "sdkActualMs": 3666,
+          "seekDone": "11-23 22:48:14.113 10725 10725 I A00000/AvProbe: seekDone requested=3617ms actual=3666ms state=paused"
+        },
+        {
+          "sample": "backward",
+          "crop": "vob/vob-backward-crop.png",
+          "cropSha256": "f741c870545b0a811be0518a949dcc40738e58b9a65f4c712fbb35d1d8b36694",
+          "dominantRgb": [
+            18,
+            37,
+            48
+          ],
+          "exactColors": {
+            "singlePremultiply": {
+              "exactPixels": 88,
+              "exact3x3Centers": 54
+            },
+            "doublePremultiply": {
+              "exactPixels": 0,
+              "exact3x3Centers": 0
+            },
+            "opaqueControl": {
+              "exactPixels": 56,
+              "exact3x3Centers": 22
+            }
+          },
+          "sdkRequestedMs": 1450,
+          "sdkActualMs": 1450,
+          "seekDone": "11-23 22:48:17.023 10725 10725 I A00000/AvProbe: seekDone requested=1450ms actual=1450ms state=paused"
+        },
+        {
+          "sample": "after-clear",
+          "crop": "vob/vob-after-clear-crop.png",
+          "cropSha256": "6faf1a9f85c2beaf02a098fab589a3fd9b7bc30d5ba191486cbafa283199b528",
+          "dominantRgb": [
+            18,
+            37,
+            48
+          ],
+          "exactColors": {
+            "singlePremultiply": {
+              "exactPixels": 0,
+              "exact3x3Centers": 0
+            },
+            "doublePremultiply": {
+              "exactPixels": 0,
+              "exact3x3Centers": 0
+            },
+            "opaqueControl": {
+              "exactPixels": 0,
+              "exact3x3Centers": 0
+            }
+          }
+        }
+      ]
+    }
+  },
+  "vobSubCancel": {
+    "requestedPositionUnchangedMs": 1450,
+    "sourceSdkActualMs": 1450,
+    "sameCropAsBackward": true,
+    "cropSha256": "1bf4315a63c45da74a18f6bfc787f834de6bc50dddc8c060f9d6c7aad230e6d7"
+  },
+  "restored": {
+    "ownRowAbsent": true,
+    "libraryCount": 4,
+    "localOnly": true,
+    "languageFollowsSystem": true,
+    "keepAwakeCheckedIfObserved": null,
+    "signedAssociationRetained": "f303a4c9309a998ecc4e5e6806e8dcbf5044e36160c8b3b81ebd70e7f8b38ea5"
+  },
+  "temporaryFilesCleaned": {
+    "ownedLayoutsRemoved": [
+      "/data/local/tmp/s12-f303-baseline-acceptance.json",
+      "/data/local/tmp/s12-f303-installed-acceptance.json",
+      "/data/local/tmp/s12-f303-pgs-acceptance.json",
+      "/data/local/tmp/s12-f303-vob-acceptance.json",
+      "/data/local/tmp/s12-f303-restored-acceptance.json"
+    ],
+    "ownFixtureExportBundleAbsent": true,
+    "retainedMainSignedAssociation": "f303a4c9309a998ecc4e5e6806e8dcbf5044e36160c8b3b81ebd70e7f8b38ea5",
+    "libraryCount": 4,
+    "ownFixtureFoldersAbsent": true
+  },
+  "stop": {
+    "at": "2026-11-23T23:09:56.095117+08:00",
+    "officialNamedStop": {
+      "rc": 0,
+      "stdout": "Stop emulator M0_Phone_Land successfully",
+      "stderr": ""
+    },
+    "officialNamedM0Running": false,
+    "observedAfterStop": [
+      "true",
+      "true",
+      "true",
+      "true",
+      "false"
+    ],
+    "targets": {
+      "rc": 0,
+      "stdout": "[Empty]",
+      "stderr": ""
+    },
+    "forwardings": {
+      "rc": 0,
+      "stdout": "[Empty]",
+      "stderr": ""
+    },
+    "retainedMainSignedAssociation": "f303a4c9309a998ecc4e5e6806e8dcbf5044e36160c8b3b81ebd70e7f8b38ea5"
+  },
+  "receiptSha256": {
+    "pixel-evidence.json": "92e55dbcb38b7fee06b6b721e9bc0c965f3a90532766aadf02406931b39c220c",
+    "main-install-r.log": "310e4e548f8393081b656fb7927c01d1a00d214bfe26d8a9d74252a57e8e3d23",
+    "baseline/main-baseline.json": "1eb1b5be83721c706c9d92a5b1bbe7515f65ba29445969e546be71fd26d8e2ab",
+    "installed/main-baseline.json": "b8a7053f95fdd3e210348735b669e3e9e87691f74e84b2b1b644e441ab71b297",
+    "pgs/s12-local-player.log": "114c22df4792f85a117bb18e798494f9f6caea15a1b880468ddc74df62b7b7d3",
+    "pgs/s12-local-play.json": "9f15ec76f278de0868f4fd2cb9322f9c7f29d67393c95f7a788a83c4d1834c5b",
+    "pgs/device-owned-files.json": "f5249c9d1a26e74f4f1e8bbda2d37be61ae2044263c0669d0e58947a20bc3088",
+    "vob/device-owned-files.json": "be28c0f1543140cac76e11b058aa4a3bee71821a2cb9e13d8a1613e52c9d91fd",
+    "pgs/pgs-authorized-picker.json": "3d7e3da2cf0fc10503dee91b380aa8d8634407dccc29939783fd7db6c667edd1",
+    "vob/pair-index-picker.json": "918c7957b978b2f226d15407068eafa80c60ebb976cae1c989c36a608e60c74a",
+    "vob/pair-data-picker.json": "2df0022c2b26ae607542586710c52569fe122208d24a7f3f6b51a5a877ab2196",
+    "vob/cancel-visible-receipt.json": "370c4d0c391329742a4be39cad84ab666e63d93c2e918972114a32149e38ff69",
+    "vob/clear-visible-receipt.json": "8a41d223ec336b3e4c68323750f3ecc365f8b7e3a2baf0469f5602cedac3c9ea",
+    "restored/main-restored.json": "bd89d6c7a4c8d652a2542d13d263d19bf5da7b9410669c9b4673e8062a85f6dd",
+    "cleanup-before-stop.json": "96acf33c2d37f76c2467d424bdc08f4f70866e6f15837ae35bc4c077885ace4c",
+    "stop-and-hdc.json": "b40a2e40b4250bab67f2655cd54ec098338f50484b57bdcb84b19602ff2eee99"
+  }
+}

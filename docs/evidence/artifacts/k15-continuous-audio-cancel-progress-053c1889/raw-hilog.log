@@ -1,0 +1,62 @@
+11-24 18:59:18.170  3663  3663 I A00000/K15Continuity: run=1 stage=owned_adts_range error=ok native=0 errno=0 operation=
+11-24 18:59:18.584  3663  4369 I A00000/K15Continuity: run=1 stage=first_packet fixture=adts track=0 rate=48000 channels=1 is_adts=1 asc_bytes=0 framing=adts adts_frames=1 pts_us=0 bytes=180 flags=10 reported_duration_us=24022083
+11-24 18:59:18.585  3663  4369 I A00000/K15Continuity: run=1 stage=adts_framing error=ok native=0 errno=0 operation=
+11-24 18:59:18.593  3663  4369 I A00000/K15Continuity: run=1 stage=adts_playback_open error=ok native=0 errno=0 operation=
+11-24 18:59:18.758  3663  4369 I A00000/K15Continuity: run=1 stage=renderer_start code=0 at_ns=198351858795
+11-24 18:59:18.759  3663  4369 I A00000/K15Continuity: run=1 stage=presentation frame=0 stamp_ns=198352354910 media_valid=1 media_pts_us=0
+11-24 18:59:18.773  3663  4369 I A00000/K15Continuity: run=1 stage=stop_wait frame=672 begin_ns=198367129812 budget_ms=10000 stamp_ns=198365865205 media_pts_us=14000
+11-24 18:59:23.113  3663  3663 I A00000/K15Continuity: run=1 stage=user_stop at_ns=202707185518 waiting=1
+11-24 18:59:23.113  3663  4369 I A00000/K15Continuity: run=1 stage=stop_wait_return signalled=1 end_ns=202707203420
+11-24 18:59:23.367  3663  4369 I A00000/K15Continuity: run=1 stage=renderer_stop code=0 at_ns=202960849611
+11-24 18:59:23.371  3663  4369 I A00000/K15Continuity: run=1 stage=renderer_release attempt=1 code=0 at_ns=202965052482
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_trace variant=bounded total_calls=66 fatal=0
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=1 call=configure code=0 timeout_us=-1 index=-1 has_attrs=0 pts_us=0 size=0 offset=0 flags=0
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=2 call=Prepare code=0 timeout_us=-1 index=-1 has_attrs=0 pts_us=0 size=0 offset=0 flags=0
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=3 call=Start code=0 timeout_us=-1 index=-1 has_attrs=0 pts_us=0 size=0 offset=0 flags=0
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=4 call=output_query code=5410006 timeout_us=0 index=-1 has_attrs=0 pts_us=0 size=0 offset=0 flags=0
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=5 call=input_query code=0 timeout_us=0 index=0 has_attrs=0 pts_us=0 size=0 offset=0 flags=0
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=6 call=input_push code=0 timeout_us=-1 index=0 has_attrs=1 pts_us=0 size=180 offset=0 flags=2
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=7 call=output_query code=5410006 timeout_us=5000 index=-1 has_attrs=0 pts_us=0 size=0 offset=0 flags=0
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=8 call=output_query code=5410006 timeout_us=0 index=-1 has_attrs=0 pts_us=0 size=0 offset=0 flags=0
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=9 call=input_query code=0 timeout_us=0 index=1 has_attrs=0 pts_us=0 size=0 offset=0 flags=0
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=10 call=input_push code=0 timeout_us=-1 index=1 has_attrs=1 pts_us=21333 size=205 offset=0 flags=2
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=11 call=output_query code=0 timeout_us=5000 index=0 has_attrs=0 pts_us=0 size=0 offset=0 flags=0
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=12 call=output_free code=0 timeout_us=-1 index=0 has_attrs=1 pts_us=0 size=2048 offset=0 flags=2
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=13 call=output_query code=0 timeout_us=0 index=1 has_attrs=0 pts_us=0 size=0 offset=0 flags=0
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=14 call=output_free code=0 timeout_us=-1 index=1 has_attrs=1 pts_us=21333 size=2048 offset=0 flags=2
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=15 call=output_query code=5410006 timeout_us=0 index=-1 has_attrs=0 pts_us=0 size=0 offset=0 flags=0
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=16 call=input_query code=0 timeout_us=0 index=2 has_attrs=0 pts_us=0 size=0 offset=0 flags=0
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=17 call=input_push code=0 timeout_us=-1 index=2 has_attrs=1 pts_us=42666 size=103 offset=0 flags=2
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=18 call=output_query code=0 timeout_us=5000 index=2 has_attrs=0 pts_us=0 size=0 offset=0 flags=0
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=19 call=output_free code=0 timeout_us=-1 index=2 has_attrs=1 pts_us=42666 size=2048 offset=0 flags=2
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=20 call=output_query code=5410006 timeout_us=0 index=-1 has_attrs=0 pts_us=0 size=0 offset=0 flags=0
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=21 call=input_query code=0 timeout_us=0 index=3 has_attrs=0 pts_us=0 size=0 offset=0 flags=0
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=22 call=input_push code=0 timeout_us=-1 index=3 has_attrs=1 pts_us=64000 size=153 offset=0 flags=2
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=23 call=output_query code=0 timeout_us=5000 index=3 has_attrs=0 pts_us=0 size=0 offset=0 flags=0
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=24 call=output_free code=0 timeout_us=-1 index=3 has_attrs=1 pts_us=64000 size=2048 offset=0 flags=2
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=25 call=output_query code=5410006 timeout_us=0 index=-1 has_attrs=0 pts_us=0 size=0 offset=0 flags=0
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=26 call=input_query code=0 timeout_us=0 index=4 has_attrs=0 pts_us=0 size=0 offset=0 flags=0
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=27 call=input_push code=0 timeout_us=-1 index=4 has_attrs=1 pts_us=85333 size=120 offset=0 flags=2
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=28 call=output_query code=0 timeout_us=5000 index=4 has_attrs=0 pts_us=0 size=0 offset=0 flags=0
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=29 call=output_free code=0 timeout_us=-1 index=4 has_attrs=1 pts_us=85333 size=2048 offset=0 flags=2
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=30 call=output_query code=5410006 timeout_us=0 index=-1 has_attrs=0 pts_us=0 size=0 offset=0 flags=0
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=31 call=input_query code=0 timeout_us=0 index=5 has_attrs=0 pts_us=0 size=0 offset=0 flags=0
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=32 call=input_push code=0 timeout_us=-1 index=5 has_attrs=1 pts_us=106666 size=135 offset=0 flags=2
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=33 call=output_query code=0 timeout_us=5000 index=5 has_attrs=0 pts_us=0 size=0 offset=0 flags=0
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=34 call=output_free code=0 timeout_us=-1 index=5 has_attrs=1 pts_us=106666 size=2048 offset=0 flags=2
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=35 call=output_query code=5410006 timeout_us=0 index=-1 has_attrs=0 pts_us=0 size=0 offset=0 flags=0
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=36 call=input_query code=0 timeout_us=0 index=6 has_attrs=0 pts_us=0 size=0 offset=0 flags=0
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=37 call=input_push code=0 timeout_us=-1 index=6 has_attrs=1 pts_us=128000 size=116 offset=0 flags=2
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=38 call=output_query code=0 timeout_us=5000 index=6 has_attrs=0 pts_us=0 size=0 offset=0 flags=0
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=39 call=output_free code=0 timeout_us=-1 index=6 has_attrs=1 pts_us=128000 size=2048 offset=0 flags=2
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=40 call=output_query code=5410006 timeout_us=0 index=-1 has_attrs=0 pts_us=0 size=0 offset=0 flags=0
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=41 call=input_query code=0 timeout_us=0 index=7 has_attrs=0 pts_us=0 size=0 offset=0 flags=0
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=42 call=input_push code=0 timeout_us=-1 index=7 has_attrs=1 pts_us=149333 size=123 offset=0 flags=2
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=43 call=output_query code=0 timeout_us=5000 index=7 has_attrs=0 pts_us=0 size=0 offset=0 flags=0
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=44 call=output_free code=0 timeout_us=-1 index=7 has_attrs=1 pts_us=149333 size=2048 offset=0 flags=2
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=45 call=output_query code=5410006 timeout_us=0 index=-1 has_attrs=0 pts_us=0 size=0 offset=0 flags=0
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=46 call=input_query code=0 timeout_us=0 index=8 has_attrs=0 pts_us=0 size=0 offset=0 flags=0
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=47 call=input_push code=0 timeout_us=-1 index=8 has_attrs=1 pts_us=170666 size=135 offset=0 flags=2
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=codec_call ordinal=48 call=output_query code=0 timeout_us=5000 index=8 has_attrs=0 pts_us=0 size=0 offset=0 flags=0
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=continuous_result error=ok native=0 errno=0 operation=
+11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=evidence mode=stop_wait outcome=2 finish=2 input_packets=12 packets_before_start=6 decoded_frames=12288 delivered_frames=12288 peak_queued_frames=6144 last_media_frame=15060 renderer_frame=672 stamp_ns=198365865205 clock_advances=1 valid_clock_reads=7 media_clock_unavailable_reads=0 silence_frames=228444 interior_gap=1 input_eos=0 output_eos=0 sdk_terminal_metadata=0 stop_ns=202707185518 retired=1 retirement_pending=0

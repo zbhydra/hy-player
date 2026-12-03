@@ -1,0 +1,26 @@
+{
+  "signedHapSha256": "42a8e9408df091ae17bf3e3fa93bdd2547dc2f31e3acbeed44d95625fa77f4f4",
+  "signedHapBytes": 1560145,
+  "sourceFilesVerified": 33,
+  "sourceManifestSha256": "389dc5bb7b47f6b9370215b7ee33c9d0fa8962715d8076bdd6297d150a0ac853",
+  "permissions": [],
+  "changedPackageMembers": [
+    "libs/arm64-v8a/libk15continuity.so",
+    "libs/x86_64/libk15continuity.so"
+  ],
+  "matchingBaseMemberCount": 10,
+  "fixtures": {
+    "resources/rawfile/tone.aac": "31e8448bb15c256d07ee71703fe3a1694bc69cf62274b2592d749b7b2104dcc2",
+    "resources/rawfile/tone-and-color.mp4": "0ca437f9730fdbc007274cd0944a1147195269a5d2e23091eae45bb81d0fa467"
+  },
+  "originalBoundedSignedHapSha256": "c70627f321a00b1d5570ed518ee32657361f80649cbb4ca4bc70f0ddbbb1798c",
+  "registeredHlsManifestSha256": "8ba85e4f021053ea2e31b91ea4787525b3a5468834193570a2b9f1c011fdf6c9",
+  "mainSignedAssociation": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b",
+  "mainMetadataReadOnlyExpected": {
+    "bundleName": "com.hy.player",
+    "versionName": "1.0.0",
+    "versionCode": 1000000,
+    "debug": true
+  },
+  "authorArchiveSha256": "df94f1a70c0f8604e9def9793581741b220a63ff2f83c29e1a0e32ae48b57ec9"
+}

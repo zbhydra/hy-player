@@ -1,0 +1,6 @@
+11-24 15:20:10.986  4155  4155 I A00000/Gt1HlsRuntime: run=1 event=sourceSelected held=false replaceRun=0 switch=false approved=true
+11-24 15:20:11.023  4155  4155 I A00000/Gt1HlsRuntime: run=1 event=fixtureRequest fixtureId=1 file=master.m3u8 delayMs=0
+11-24 15:20:11.023  4155  4155 I A00000/Gt1HlsRuntime: run=1 event=fixtureReply fixtureId=1 file=master.m3u8 bytes=94
+11-24 15:20:11.024  4155  4155 I A00000/Gt1HlsRuntime: run=1 event=fixtureDestroy fixtureId=1 file=master.m3u8 wasPending=false
+11-24 15:20:11.026  4155  4155 I A00000/Gt1HlsRuntime: run=1 event=playbackError code=801 stage=open
+11-24 15:20:11.029  4155  4155 I A00000/Gt1HlsRuntime: run=1 event=openFailed code=801

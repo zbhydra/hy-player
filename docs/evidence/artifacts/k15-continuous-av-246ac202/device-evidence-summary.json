@@ -1,0 +1,69 @@
+{
+  "signedHapSha256": "246ac20263dbd16be6a80167d424fcfc1ff61696cf28fc9748b4cfbca42cfeed",
+  "api26M0Pid": 4188,
+  "run": 1,
+  "naturalStartClick": {
+    "label": "Start playback",
+    "point": [
+      660,
+      1167
+    ],
+    "ack": "No Error",
+    "hostAt": "2026-11-25T01:54:53.940+08:00",
+    "hostDurationMs": 331
+  },
+  "begin": "11-25 01:54:54.303  4188  5150 I A00000/K15ContinuousAv: run=1 stage=begin pid=4188 begin_ns=274874915599",
+  "receiverOpened": "11-25 01:54:54.320  4188  5150 I A00000/K15ContinuousAv: run=1 stage=receiver_create code=0",
+  "fixtureCopy": "11-25 01:54:54.303  4188  5150 I A00000/K15ContinuousAv: run=1 stage=fixture_copy error=ok native=0 errno=0 operation=",
+  "captureFailure": "11-25 01:54:54.870  4188  5150 E A00000/K15ContinuousAv: run=1 stage=capture_failure error=timeout native=0 errno=0 operation=audio sample after image unavailable",
+  "terminalEvidence": "11-25 01:54:55.086  4188  5150 E A00000/K15ContinuousAv: run=1 stage=evidence outcome=0 stop_origin=capture stop_ns=275441872434 stop_accepted=1 captured=0 submitted=1 lag_upper_max_us=0 video_eos_in=0 video_eos_out=0 audio_eos_in=0 audio_eos_out=0 video_cancelled=1 audio_cancelled=1 observed_video_stop_ok=1 observed_audio_cleanup_ok=1 start_au=6 total_au=33 decoded_frames=33792 delivered_frames=21504 peak_ring=12000 media_end_frame=28796 unknown_media=35 missing_clock=0",
+  "finalRawAudioClock": "11-25 01:54:55.086  4188  5150 I A00000/K15ContinuousAv: run=1 stage=clock_final raw_frame=18912 raw_stamp_ns=275369408120 origin_us=-21333 advances=9",
+  "verifiedFrames": 0,
+  "upperLagMeasurementUs": null,
+  "audioRetire": "11-25 01:54:55.086  4188  5150 I A00000/K15ContinuousAv: run=1 stage=audio_return error=ok native=0 errno=0 operation=",
+  "videoRetire": "11-25 01:54:55.086  4188  5150 I A00000/K15ContinuousAv: run=1 stage=video_return error=ok native=0 errno=0 operation=",
+  "videoStop": "11-25 01:54:55.086  4188  5150 I A00000/K15ContinuousAv: run=1 stage=video_stop error=ok native=0 errno=0 operation=",
+  "visibleStopEnabledAtTerminal": false,
+  "userStopAttempted": false,
+  "probeFailureOrigin": "capture",
+  "scopedLogSha256": "4a339602032441ab2f07a5c53efd12c242659c72dcbe95f082cd18d419abad62",
+  "realStatusUiSha256": "edb8d1e4722b295e305e31dc48ee02734996f18a2034342322585cb12cd7e115",
+  "scopedCleanup": {
+    "probeAbsent": true,
+    "layoutAbsent": true,
+    "temporarySurfaceAbsent": true,
+    "retainedMainSignedAssociation": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+    "mainMetadataReadOnlyBeforeAfter": {
+      "bundleName": "com.hy.player",
+      "versionName": "1.0.0",
+      "versionCode": 1000000,
+      "debug": true
+    },
+    "mainMetadataReadOnlyMatches": true
+  },
+  "officialStop": {
+    "officialStop": {
+      "rc": 0,
+      "stdout": "Stop emulator M0_Phone_Land successfully",
+      "stderr": ""
+    },
+    "officialM0IsRunning": false,
+    "observedAfterStop": [
+      "true",
+      "true",
+      "false"
+    ],
+    "targets": {
+      "rc": 0,
+      "stdout": "[Empty]",
+      "stderr": ""
+    },
+    "forwardings": {
+      "rc": 0,
+      "stdout": "[Empty]",
+      "stderr": ""
+    },
+    "retainedMainSignedAssociation": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+    "checkedAt": "2026-11-25T01:55:58.900+08:00"
+  }
+}

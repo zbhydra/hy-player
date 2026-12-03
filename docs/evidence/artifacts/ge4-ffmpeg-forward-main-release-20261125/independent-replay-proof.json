@@ -1,0 +1,56 @@
+{
+  "releaseSha256": "f596758352bc77992ae65b66ce3c88d29fae481465c20841c29f24277d84c6d2",
+  "applicationObjects": 12,
+  "applicationObjectBytes": 477944,
+  "links": {
+    "libs/arm64-v8a/libcapability.so": {
+      "linked": {
+        "bytes": 2020888,
+        "sha256": "53074b779506554012a299e90728dccf20ea962ef23f982c75925ab5c329f54c"
+      },
+      "installed": {
+        "bytes": 396136,
+        "sha256": "ead800f6ae9bedebed1c5a5d134fb2f9a76b76e657fa2c8b950e358cb1e2b4b1"
+      },
+      "mapMatches": true,
+      "extractRows": 21
+    },
+    "libs/arm64-v8a/libsubtitlepgs.so": {
+      "linked": {
+        "bytes": 2479632,
+        "sha256": "05212adfddf1eafdba009ca545d0b169cc19672418dc68c7a9f140938416e27e"
+      },
+      "installed": {
+        "bytes": 461240,
+        "sha256": "0fcc2a5c0546f68888c6b74708e2254be99bbbc979d5dd31864e69e92d314adb"
+      },
+      "mapMatches": true,
+      "extractRows": 32
+    },
+    "libs/x86_64/libcapability.so": {
+      "linked": {
+        "bytes": 1929928,
+        "sha256": "5599ae0e23ffcb823e0eadb1cf356ae3436bda73326e1ef87a8174ce3a6369de"
+      },
+      "installed": {
+        "bytes": 406672,
+        "sha256": "50f13a3057cd863badaed65851e827d751075337fdc9487527ae6a89d4a79587"
+      },
+      "mapMatches": true,
+      "extractRows": 21
+    },
+    "libs/x86_64/libsubtitlepgs.so": {
+      "linked": {
+        "bytes": 2363848,
+        "sha256": "82a08b14b18c37629f28fc4cbe3f938782944ad91fd9253b5033a318d929fcec"
+      },
+      "installed": {
+        "bytes": 461248,
+        "sha256": "8504400a279c364233697bf97e718218672e013ee6440d7234a0ebe589a96824"
+      },
+      "mapMatches": true,
+      "extractRows": 32
+    }
+  },
+  "scratchRemoved": true
+}

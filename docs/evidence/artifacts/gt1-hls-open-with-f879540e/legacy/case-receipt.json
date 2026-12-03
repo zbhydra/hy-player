@@ -1,0 +1,40 @@
+{
+  "pid": 4415,
+  "signedHapSha256": "f879540e0fc81a1bf912f4d40d26c4d9d0e1d774ecbeef9b85f95a7dc1ef6cd9",
+  "case": "legacy",
+  "action": "ohos.want.action.viewData",
+  "fixedWant": "hyplayeropenprobe://open/play?url=https%3A%2F%2Fhls-fixture.invalid%2Fa%2Fmaster.m3u8&title=Local%20sample",
+  "newWant": "11-24 18:05:35.287  4415  4415 I A00000/EntryAbility: [a92ab1616f2620b, 2b9de10, 26ede16] Ability onNewWant",
+  "queued": "11-24 18:05:35.288  4415  4415 I A00000/ExternalOpen: [a92ab1616f2620b, 2b9de10, 26ede16] external open queued kind=network",
+  "dialog": "11-24 18:05:35.489  4415  4415 I A00000/HlsOpenProbe: [a92ab1616f2620b, 9e9331, 203ec61] event=dialog offer=1",
+  "dialogScreenshot": {
+    "file": "surface.png",
+    "bounds": [
+      168,
+      821,
+      1152,
+      1411
+    ],
+    "brightSaturatedPixelsAt64x36": 228,
+    "sha256": "ebfca36cc49b80c7fd48cf9b6dfde91b09370744d08a3f7162d7f6fb7d75f356"
+  },
+  "decision": "11-24 18:05:38.730  4415  4415 I A00000/HlsOpenProbe: event=decision choice=open",
+  "legacyOffline": "11-24 18:05:38.846  4415  4415 I A00000/HlsOpenProbe: event=legacyOriginHeadOffline id=11",
+  "error": "11-24 18:05:38.848  4415  4415 I A00000/AvProbe: PLAYER error code=5411003 category=RETRY stage=open",
+  "errorScreenshot": {
+    "file": "surface.png",
+    "bounds": [
+      306,
+      908,
+      808,
+      1258
+    ],
+    "brightSaturatedPixelsAt64x36": 555,
+    "sha256": "34eb3b3a8bc650ab71e26ed72fc6f7074d857da3f5edb0cf863940c73b8c0c16"
+  },
+  "released": "11-24 18:05:42.130  4415  4415 I A00000/AvProbe: release() resolved attempt=0",
+  "logs": {
+    "records": 22,
+    "sha256": "6826408a50b13b7905f54d3895163d0b733c2f45cb51bdc0e84645cb864ff12d"
+  }
+}

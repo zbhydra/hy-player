@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<movie>
+  <title>Big Buck Bunny</title>
+  <year>2008</year>
+  <plot>A large rabbit deals with three bullying rodents after they kill his butterfly friend.</plot>
+  <genre>Animation</genre>
+  <genre>Comedy</genre>
+  <rating>7.8</rating>
+  <uniqueid type="imdb">tt1254207</uniqueid>
+</movie>

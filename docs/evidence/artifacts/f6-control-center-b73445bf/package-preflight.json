@@ -1,0 +1,64 @@
+{
+  "sourceSha256": "c67451d7f2d3b13bd7b11c0d4122486fca5eb019c8db73680e444af094ffc7ff",
+  "sourceCount": 2071,
+  "beforeGuestMetadata": {
+    "identity": {
+      "bundleName": "com.hy.player",
+      "versionName": "1.0.0",
+      "versionCode": 1000000,
+      "debug": true
+    },
+    "installTime": 1794533925189,
+    "updateTime": 1795595938310,
+    "physicalInstalledSha256IfReadable": null
+  },
+  "latestControlSeal": "6e4c537da0700dd7dd45f43e647c5270b59b04bfa23cc750135ac8b0c3b7256e",
+  "latestControlStop": "2026-11-25T15:51:02.903+08:00",
+  "originalSha256": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+  "controlSha256": "e14761e53d440c05017eea3508790a609ad61fb68ae68a4f71735fbe82309310",
+  "controlMiniV3Sha256": "b0331a9353b70f51b66859957ea38500696bc4c1f1615ecad12f819298eeb1a1",
+  "fixtureSha256": "ea0262cbe938822c0b248c5c407b5edf95b578d6c5f144bd046b06c9cf3bb202",
+  "fixtureBytes": 1553304,
+  "transportTarget": "127.0.0.1:14151",
+  "candidateSha256": "b73445bfd3324fed09ef7ad66c9abdd7d4beac75ab307a6fc9a8de35d60aadcb",
+  "candidateBytes": 24883038,
+  "sdkSeal": "43c0168b3dd8ff0f46bad25ee876e700865818c1b9357a37fcf0eff35ceb18a0",
+  "sdkSealMembers": 26,
+  "lastV6DeviceSeal": "c3859d4cde8d2f5bad33ead08c798b17277f2fe2ce82b9c52becba94644f9375",
+  "lastV6Stop": "2026-11-25T16:07:14.815+08:00",
+  "source": "authorized built-in 75-second 320×180 library fixture",
+  "firstCardObservation": "339ef86d70e57fc9819ccb54eb466648a8ded391d134dbe103ca7a23eb77ff30",
+  "expectedSystemTitleNode": {
+    "type": "Text",
+    "bounds": "[204,588][588,637]",
+    "id": "MCC_Text_title",
+    "hostWindowId": "19",
+    "accessibilityId": "2459",
+    "visible": "true",
+    "enabled": "true",
+    "title": "示例视频（非 Picker）"
+  },
+  "priorControlCenterSeal": "f4c55968dd0f69a884409aaa39223f6ae6dba65691f0e6996d0542e205ea3a71",
+  "priorVerifiedPlayCrop": {
+    "file": "surface.png",
+    "bounds": [
+      204,
+      432,
+      588,
+      813
+    ],
+    "brightSaturatedPixelsAt64x36": 3,
+    "sha256": "c18aa23b39ee33340e77fff5bbdb07dcb8a0c74dac5bda47402193a9bc9c134a"
+  },
+  "previouslyObservedSystemPlayButton": {
+    "type": "Button",
+    "bounds": "[339,704][453,818]",
+    "id": "control_center_media_card_play_or_pause",
+    "hostWindowId": "19",
+    "accessibilityId": "2290",
+    "visible": "true",
+    "enabled": "true",
+    "clickable": "true",
+    "label": []
+  }
+}

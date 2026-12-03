@@ -1,0 +1,28 @@
+{
+  "signedHapSha256": "8ff2488fc7f8417f4fcf5987f109c5ef14ec6a328277225f3ccdf69d202cb254",
+  "pid": 3499,
+  "frame0": {
+    "layoutNs": 686313672040400,
+    "snapshotCallStartNs": 686313673535800,
+    "snapshotFinishedNs": 686314800031400
+  },
+  "frame13": {
+    "layoutNs": 686317300419700,
+    "snapshotCallStartNs": 686317303930600,
+    "snapshotFinishedNs": 686318429297600
+  },
+  "frame13Held": {
+    "layoutNs": 686319940439500,
+    "snapshotCallStartNs": 686319942057000,
+    "snapshotFinishedNs": 686320896197900
+  },
+  "samePausedPixels": true,
+  "frame23": {
+    "layoutNs": 686324203211400,
+    "snapshotCallStartNs": 686324204406200,
+    "snapshotFinishedNs": 686325176960900
+  },
+  "ordinaryStopAfterEos": true,
+  "rawHilogSha256": "67c4e42c0fffb1009c47f24ffb1c8ade2204114fce8f6c17c4b3a81be86ae351",
+  "scopedLogRows": 22
+}

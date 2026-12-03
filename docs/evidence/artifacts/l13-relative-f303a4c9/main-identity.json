@@ -1,0 +1,7 @@
+{
+  "bundle": "com.hy.player",
+  "sha256": "f303a4c9309a998ecc4e5e6806e8dcbf5044e36160c8b3b81ebd70e7f8b38ea5",
+  "targetApi": 26,
+  "archive": ".tmp/s12-pixelmap-main-20261123/s12-pixelmap-main-debug-signed.hap",
+  "retainedMain": true
+}

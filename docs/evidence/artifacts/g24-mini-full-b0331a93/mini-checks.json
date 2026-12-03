@@ -1,0 +1,60 @@
+{
+  "steps": {
+    "fullToMini": {
+      "observed": true
+    },
+    "outsideFilesTab": {
+      "observed": true
+    },
+    "miniPauseAndExpand": {
+      "observed": true
+    },
+    "collapseMiniPlayAndExpand": {
+      "observed": true
+    },
+    "lastCollapse": {
+      "observed": true
+    },
+    "miniClose": {
+      "observed": true
+    }
+  },
+  "continuity": {
+    "pid": 3715,
+    "entryStageCreates": [
+      "11-25 13:58:49.442  3715  3715 I A00000/EntryAbility: Ability onWindowStageCreate"
+    ],
+    "entryStageDestroys": [],
+    "openRequests": [
+      "11-25 13:59:28.730  3715  3715 I A00000/HYMETRIC: HYMETRIC event=open_request gen=1 engine=A src=fd"
+    ],
+    "prepared": [
+      "11-25 13:59:29.294  3715  3715 I A00000/AvProbe: prepared duration=75000ms video=320x180"
+    ],
+    "nativePrepareCalls": [
+      "11-25 13:59:28.817  3715  3715 I A00000/AvProbe: prepare() call"
+    ],
+    "firstFrames": [
+      "11-25 13:59:29.384  3715  3715 I A00000/AvProbe: startRenderFrame (first frame handed to display module)"
+    ],
+    "surfaceCreates": [
+      "11-25 13:59:28.506  3715  3715 I A00000/PlayerPage: SURFACE created len=13 lease=lease-1 epoch=1"
+    ],
+    "surfaceDestroysBeforeRelease": [],
+    "surfaceChanges": [
+      "11-25 13:59:28.508  3715  3715 I A00000/PlayerPage: SURFACE changed len=13 rect=1080x2400",
+      "11-25 13:59:28.537  3715  3715 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2031",
+      "11-25 13:59:28.621  3715  3715 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2232",
+      "11-25 13:59:33.896  3715  3715 I A00000/PlayerPage: SURFACE changed len=13 rect=346x264",
+      "11-25 13:59:43.839  3715  3715 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2232",
+      "11-25 13:59:43.915  3715  3715 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2031",
+      "11-25 13:59:44.126  3715  3715 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2232",
+      "11-25 13:59:49.456  3715  3715 I A00000/PlayerPage: SURFACE changed len=13 rect=346x264",
+      "11-25 13:59:55.166  3715  3715 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2232",
+      "11-25 13:59:55.286  3715  3715 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2031",
+      "11-25 13:59:55.322  3715  3715 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2232",
+      "11-25 13:59:58.553  3715  3715 I A00000/PlayerPage: SURFACE changed len=13 rect=346x264"
+    ],
+    "samePidAtEnd": true
+  }
+}

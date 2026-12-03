@@ -1,0 +1,54 @@
+{
+  "signedPackage": {
+    "source": ".tmp/k15-aac-first-output-sdk-20261124/k15-aac-first-output-signed.hap",
+    "sha256": "e306f20b2e226788c63937c1b2da18cd285a31089d3b4cf785d3ab8ac6f7d8ef"
+  },
+  "originalBuildManifest": {
+    "source": ".tmp/k15-aac-first-output-sdk-20261124/SHA256SUMS",
+    "memberBase": ".tmp/k15-aac-first-output-sdk-20261124",
+    "sha256": "54cd6bc30c49ac0a71103f3b1a932efebe31d18ddaab4303055166fba05d5b9f",
+    "entries": 55
+  },
+  "originalSourceManifest": {
+    "source": ".tmp/k15-aac-first-output-sdk-20261124/source.sha256",
+    "memberBase": ".tmp/k15-aac-first-output-sdk-20261124/app",
+    "sha256": "3ff016a57c03cd22ff2a373dd3e90d2799372a472443a0d6c226b77d181e5fc7",
+    "entries": 33
+  },
+  "approvedDiagnosticManifest": {
+    "source": ".tmp/k15-aac-first-output-diagnostic-20261124/SHA256SUMS",
+    "memberBase": ".tmp/k15-aac-first-output-diagnostic-20261124",
+    "sha256": "6fdb00148dba109540a186184a7a809b47e2046bd11ed2524971dc073793ca2f",
+    "entries": 42
+  },
+  "originalDeviceManifest": {
+    "source": ".tmp/k15-aac-first-output-sdk-20261124/device/device-artifacts.sha256",
+    "memberBase": ".tmp/k15-aac-first-output-sdk-20261124/device",
+    "sha256": "376bc060effd6ab815dbfd78907da9afa806b75493bac679fe1fcd00d8ee211c",
+    "entries": 39
+  },
+  "frozenDrainChecker": {
+    "path": "../k15-continuous-audio-bounded-c70627f3/checker/check_device_log.py",
+    "sha256": "42f25af5f5aaf0d58c01460720be30534ace7340920ae5ab8d1747fcffbd308d"
+  },
+  "sameTerminalImage": {
+    "archivedAs": "a-terminal/surface.png",
+    "devicePaths": [
+      "a-terminal/surface.png",
+      "b-terminal/surface.png"
+    ],
+    "sha256": "917d3a3d833e792d0d7d9e2c37922adcbbc620422d7340825c46087ccf6452dc"
+  },
+  "laterOfficialRetirement": {
+    "source": ".tmp/k15-aac-first-output-sdk-20261124/lane-retirement/stop-and-hdc.json",
+    "sha256": "b5f81d9f557cd415c54b1adb365f08f42e86ea67cbd6fdff71ccb2708515e3de"
+  },
+  "historicalMainSignedHap": {
+    "source": ".tmp/k15-engine-a-release-main-20261124/hyplayer-release-join-debug-signed.hap",
+    "sha256": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b"
+  },
+  "pairedCheckerDependency": {
+    "path": "k15-continuous-audio-check-v2-20261124/check_device_log.py",
+    "sha256": "42f25af5f5aaf0d58c01460720be30534ace7340920ae5ab8d1747fcffbd308d"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-26",
+  "result": "PASS_INDEPENDENT_HOST_REPLAY",
+  "sourceSeal": "46e8d4edfdeb3484322e007b4c43bf7db6ec1b1c0bef46ceb9f53b8de386c857",
+  "sourceMembers": 17,
+  "candidateSourceSha256": "cc81fcf252bff15ce6be5dc9fde9978098461ddc15e12c9205884bc944daa47a",
+  "hostChecks": {
+    "provider": 6,
+    "adapter": 8,
+    "cast": 30
+  },
+  "priorHostChecks": 105,
+  "ordinaryPlayerEntryLinkedInSource": true,
+  "defaultActivation": false,
+  "actualListenerAndCastReceiverEvidencePending": true,
+  "sdkPending": true
+}

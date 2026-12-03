@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-23T17:34:26.214+08:00",
+  "ownName": "M0Fixture-9f73f4c8-S13-Clock.mp4",
+  "destination": "/storage/media/100/local/files/Docs/Download/M0Fixture-9f73f4c8-S13-Clock.mp4",
+  "bytes": 10303009,
+  "sha256": "0aaca2b62892ed10c4fa399fd551b263ca35a9d05321f0c0a92416ce03143ea3",
+  "route": "System Save Picker to Download root",
+  "movedBySystemFileManager": false,
+  "sdkTrace": [
+    "11-23 17:34:25.377  3306  3306 I A00000/M0OwnedFixture: saved name=M0Fixture-9f73f4c8-S13-Clock.mp4 bytes=10303009 sha256=0aaca2b62892ed10c4fa399fd551b263ca35a9d05321f0c0a92416ce03143ea3"
+  ]
+}

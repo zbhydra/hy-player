@@ -1,0 +1,44 @@
+﻿{
+  "artifact": {
+    "signedSha256": "546db79d5fd5578e244886bdaa46e6956b432d3b0659f6a0e74c9cbbe37842e8",
+    "signedBytes": 26263939,
+    "sdkVerifyAppPassed": true,
+    "sdkVerifyProfilePassed": true,
+    "sameProfileBytesAndCertChain": true,
+    "authorizedDebugDevices": 1,
+    "certificateSha256": "c8786c2f7995832244532be868b61abf3911dc3072e928e82530f6b4f713ce4d",
+    "profileSha256": "861bb815f4229249036540b39d94f69852534e06198ef3a8ec0782aa842b2e5b",
+    "sdkAddedPagesIndexSha256": "6b4849db8652a95404b1f914214d7611963a72eaae5a5763beb74aacd585c869",
+    "officialPageIndexReproduced": true,
+    "unsignedSha256": "ae56a0181b33499a53740af525823d70c4e34923dcf70b3f616b237212219127",
+    "bundle": "com.hyplayer.k15avsync",
+    "debugSourceSha256": "329df7e08dd40ba7211f27d3bb606a77d4528e54b759ea323694b4a0402423a8"
+  },
+  "baseline": {
+    "metadata": {
+      "identity": {
+        "bundleName": "com.hy.player",
+        "versionName": "1.0.0",
+        "versionCode": 1000000,
+        "debug": true
+      },
+      "installTime": 1794533925189,
+      "updateTime": 1795687148389
+    },
+    "fingerprint": {
+      "core": {
+        "library.json": "9ffddd50dc1e5dc30d6d14a25a883142ed4be75e85e70011dc71007389e2e8aa",
+        "skip_segments.json": "d05f5306a8c1146be46d5b326fd08e40e2a4da93de4055752ebeb4b9b0d967c8"
+      },
+      "preferencesIfReadable": {
+        "settings": "2be7529f6fef33c1be1f1ab78bf40e34159a7734b4893afa4ad411daef723b96",
+        "settingsXml": null
+      },
+      "mediaCount": 5,
+      "playlistCount": 7
+    },
+    "exactReadOnlyMatch": true,
+    "sealedMainAssociationSha256": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340"
+  },
+  "sdkSeal": "2102b5344917ff77165264486c6db86b5eb12bfa0172b8f1c9e024e8dbebed9c"
+}

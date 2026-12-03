@@ -1,0 +1,26 @@
+{
+  "pid": 3050,
+  "lines": [
+    "11-26 19:29:46.701  3050  3050 I A00000/ProbePage: ACTION local rawfile",
+    "11-26 19:29:49.051  3050  3050 I A00000/ProbePage: native local incumbent retired",
+    "11-26 19:29:49.064  3050  3050 I A00000/ProbePage: native local caller fd released",
+    "11-26 19:29:49.065  3050  3050 I A00000/ProbePage: native local state=ready-paused generation=1",
+    "11-26 19:29:50.471  3050  3050 I A00000/ProbePage: native local state=starting generation=1",
+    "11-26 19:29:50.797  3050  3050 I A00000/ProbePage: native local state=playing generation=1",
+    "11-26 19:29:51.406  3050  3050 I A00000/ProbePage: native local state=paused generation=1",
+    "11-26 19:29:54.312  3050  3050 I A00000/ProbePage: native local state=starting generation=1",
+    "11-26 19:29:54.453  3050  3050 I A00000/ProbePage: native local state=playing generation=1",
+    "11-26 19:29:55.369  3050  3050 I A00000/ProbePage: native local state=paused generation=1",
+    "11-26 19:29:57.105  3050  3050 I A00000/ProbePage: native local cleanup acknowledged",
+    "11-26 19:29:58.983  3050  3050 I A00000/ProbePage: ACTION local rawfile",
+    "11-26 19:30:02.124  3050  3050 I A00000/ProbePage: ACTION stop",
+    "11-26 19:30:02.776  3050  3050 I A00000/ProbePage: native local incumbent retired",
+    "11-26 19:30:02.791  3050  3050 I A00000/ProbePage: native local caller fd released",
+    "11-26 19:30:02.791  3050  3050 I A00000/ProbePage: native local state=ready-paused generation=2",
+    "11-26 19:30:04.546  3050  3050 I A00000/ProbePage: native local state=starting generation=2",
+    "11-26 19:30:04.843  3050  3050 I A00000/ProbePage: native local state=playing generation=2",
+    "11-26 19:30:06.882  3050  3050 I A00000/ProbePage: native local state=failed generation=2",
+    "11-26 19:30:06.883  3050  3050 E A00000/ProbePage: native local playback code=10 native=0 errno=0 operation=noncontiguous PCM presentation time",
+    "11-26 19:30:08.508  3050  3050 I A00000/ProbePage: native local cleanup acknowledged"
+  ]
+}

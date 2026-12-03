@@ -1,0 +1,47 @@
+[
+  {
+    "label": "返回",
+    "bounds": [
+      90,
+      114,
+      271,
+      246
+    ],
+    "type": "Button",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "true",
+    "id": ""
+  },
+  {
+    "label": "L13-1124-A",
+    "bounds": [
+      295,
+      132,
+      1025,
+      188
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "0:01 / 0:06",
+    "bounds": [
+      102,
+      1761,
+      414,
+      1803
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  }
+]

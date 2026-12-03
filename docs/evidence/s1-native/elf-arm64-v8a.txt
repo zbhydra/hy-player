@@ -1,0 +1,397 @@
+# ELF report for arm64-v8a
+# generated: 2026-11-10T04:36:38Z
+# tool: LLVM (http://llvm.org/):
+
+================ libavcodec.so.63 ================
+-rw-r--r-- 1 Administrator None 3760304 Nov 10 11:57 /e/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/libavcodec.so.63
+---- -h ----
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  OS/ABI:                            UNIX - System V
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+---- -d (SONAME/NEEDED/RUNPATH/RPATH) ----
+  0x000000000000001d (RUNPATH)      Library runpath: [$ORIGIN]
+  0x0000000000000001 (NEEDED)       Shared library: [libswresample.so.7]
+  0x0000000000000001 (NEEDED)       Shared library: [libavutil.so.61]
+  0x0000000000000001 (NEEDED)       Shared library: [libc.so]
+  0x000000000000000e (SONAME)       Library soname: [libavcodec.so.63]
+---- -lW LOAD alignment ----
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x09a1f4 0x09a1f4 R   0x4000
+  LOAD           0x09a1f4 0x000000000009e1f4 0x000000000009e1f4 0x2e665c 0x2e665c R E 0x4000
+  LOAD           0x380850 0x0000000000388850 0x0000000000388850 0x014a18 0x014a18 RW  0x4000
+  LOAD           0x395268 0x00000000003a1268 0x00000000003a1268 0x000698 0x25819c RW  0x4000
+---- exported symbols (grep for known GPL codecs) ----
+(none)
+
+FILE=libavcodec.so.63
+  machine_expected=AArch64 machine_actual=AArch64 machine_ok=YES
+  soname=libavcodec.so.63
+  needed=libswresample.so.7,libavutil.so.61,libc.so
+  runpath=$ORIGIN
+  load_align_unique=0x4000 all_load_ge_16k=YES(>=0x4000)
+================ libavcodec.so.63.1.102 ================
+-rw-r--r-- 1 Administrator None 3760304 Nov 10 11:57 /e/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/libavcodec.so.63.1.102
+---- -h ----
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  OS/ABI:                            UNIX - System V
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+---- -d (SONAME/NEEDED/RUNPATH/RPATH) ----
+  0x000000000000001d (RUNPATH)      Library runpath: [$ORIGIN]
+  0x0000000000000001 (NEEDED)       Shared library: [libswresample.so.7]
+  0x0000000000000001 (NEEDED)       Shared library: [libavutil.so.61]
+  0x0000000000000001 (NEEDED)       Shared library: [libc.so]
+  0x000000000000000e (SONAME)       Library soname: [libavcodec.so.63]
+---- -lW LOAD alignment ----
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x09a1f4 0x09a1f4 R   0x4000
+  LOAD           0x09a1f4 0x000000000009e1f4 0x000000000009e1f4 0x2e665c 0x2e665c R E 0x4000
+  LOAD           0x380850 0x0000000000388850 0x0000000000388850 0x014a18 0x014a18 RW  0x4000
+  LOAD           0x395268 0x00000000003a1268 0x00000000003a1268 0x000698 0x25819c RW  0x4000
+---- exported symbols (grep for known GPL codecs) ----
+(none)
+
+FILE=libavcodec.so.63.1.102
+  machine_expected=AArch64 machine_actual=AArch64 machine_ok=YES
+  soname=libavcodec.so.63
+  needed=libswresample.so.7,libavutil.so.61,libc.so
+  runpath=$ORIGIN
+  load_align_unique=0x4000 all_load_ge_16k=YES(>=0x4000)
+================ libavformat.so.63 ================
+-rw-r--r-- 1 Administrator None 600288 Nov 10 11:57 /e/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/libavformat.so.63
+---- -h ----
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  OS/ABI:                            UNIX - System V
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+---- -d (SONAME/NEEDED/RUNPATH/RPATH) ----
+  0x000000000000001d (RUNPATH)      Library runpath: [$ORIGIN]
+  0x0000000000000001 (NEEDED)       Shared library: [libavcodec.so.63]
+  0x0000000000000001 (NEEDED)       Shared library: [libavutil.so.61]
+  0x0000000000000001 (NEEDED)       Shared library: [libz.so]
+  0x0000000000000001 (NEEDED)       Shared library: [libc.so]
+  0x000000000000000e (SONAME)       Library soname: [libavformat.so.63]
+---- -lW LOAD alignment ----
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x026364 0x026364 R   0x4000
+  LOAD           0x026364 0x000000000002a364 0x000000000002a364 0x06345c 0x06345c R E 0x4000
+  LOAD           0x0897c0 0x00000000000917c0 0x00000000000917c0 0x008968 0x008968 RW  0x4000
+  LOAD           0x092128 0x000000000009e128 0x000000000009e128 0x000008 0x000069 RW  0x4000
+---- exported symbols (grep for known GPL codecs) ----
+(none)
+
+FILE=libavformat.so.63
+  machine_expected=AArch64 machine_actual=AArch64 machine_ok=YES
+  soname=libavformat.so.63
+  needed=libavcodec.so.63,libavutil.so.61,libz.so,libc.so
+  runpath=$ORIGIN
+  load_align_unique=0x4000 all_load_ge_16k=YES(>=0x4000)
+================ libavformat.so.63.1.102 ================
+-rw-r--r-- 1 Administrator None 600288 Nov 10 11:57 /e/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/libavformat.so.63.1.102
+---- -h ----
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  OS/ABI:                            UNIX - System V
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+---- -d (SONAME/NEEDED/RUNPATH/RPATH) ----
+  0x000000000000001d (RUNPATH)      Library runpath: [$ORIGIN]
+  0x0000000000000001 (NEEDED)       Shared library: [libavcodec.so.63]
+  0x0000000000000001 (NEEDED)       Shared library: [libavutil.so.61]
+  0x0000000000000001 (NEEDED)       Shared library: [libz.so]
+  0x0000000000000001 (NEEDED)       Shared library: [libc.so]
+  0x000000000000000e (SONAME)       Library soname: [libavformat.so.63]
+---- -lW LOAD alignment ----
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x026364 0x026364 R   0x4000
+  LOAD           0x026364 0x000000000002a364 0x000000000002a364 0x06345c 0x06345c R E 0x4000
+  LOAD           0x0897c0 0x00000000000917c0 0x00000000000917c0 0x008968 0x008968 RW  0x4000
+  LOAD           0x092128 0x000000000009e128 0x000000000009e128 0x000008 0x000069 RW  0x4000
+---- exported symbols (grep for known GPL codecs) ----
+(none)
+
+FILE=libavformat.so.63.1.102
+  machine_expected=AArch64 machine_actual=AArch64 machine_ok=YES
+  soname=libavformat.so.63
+  needed=libavcodec.so.63,libavutil.so.61,libz.so,libc.so
+  runpath=$ORIGIN
+  load_align_unique=0x4000 all_load_ge_16k=YES(>=0x4000)
+================ libavutil.so.61 ================
+-rw-r--r-- 1 Administrator None 685176 Nov 10 11:57 /e/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/libavutil.so.61
+---- -h ----
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  OS/ABI:                            UNIX - System V
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+---- -d (SONAME/NEEDED/RUNPATH/RPATH) ----
+  0x000000000000001d (RUNPATH)      Library runpath: [$ORIGIN]
+  0x0000000000000001 (NEEDED)       Shared library: [libc.so]
+  0x000000000000000e (SONAME)       Library soname: [libavutil.so.61]
+---- -lW LOAD alignment ----
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x02364c 0x02364c R   0x4000
+  LOAD           0x02364c 0x000000000002764c 0x000000000002764c 0x0719d4 0x0719d4 R E 0x4000
+  LOAD           0x095020 0x000000000009d020 0x000000000009d020 0x011cc8 0x011cc8 RW  0x4000
+  LOAD           0x0a6ce8 0x00000000000b2ce8 0x00000000000b2ce8 0x000030 0x10ec20 RW  0x4000
+---- exported symbols (grep for known GPL codecs) ----
+(none)
+
+FILE=libavutil.so.61
+  machine_expected=AArch64 machine_actual=AArch64 machine_ok=YES
+  soname=libavutil.so.61
+  needed=libc.so
+  runpath=$ORIGIN
+  load_align_unique=0x4000 all_load_ge_16k=YES(>=0x4000)
+================ libavutil.so.61.1.102 ================
+-rw-r--r-- 1 Administrator None 685176 Nov 10 11:57 /e/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/libavutil.so.61.1.102
+---- -h ----
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  OS/ABI:                            UNIX - System V
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+---- -d (SONAME/NEEDED/RUNPATH/RPATH) ----
+  0x000000000000001d (RUNPATH)      Library runpath: [$ORIGIN]
+  0x0000000000000001 (NEEDED)       Shared library: [libc.so]
+  0x000000000000000e (SONAME)       Library soname: [libavutil.so.61]
+---- -lW LOAD alignment ----
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x02364c 0x02364c R   0x4000
+  LOAD           0x02364c 0x000000000002764c 0x000000000002764c 0x0719d4 0x0719d4 R E 0x4000
+  LOAD           0x095020 0x000000000009d020 0x000000000009d020 0x011cc8 0x011cc8 RW  0x4000
+  LOAD           0x0a6ce8 0x00000000000b2ce8 0x00000000000b2ce8 0x000030 0x10ec20 RW  0x4000
+---- exported symbols (grep for known GPL codecs) ----
+(none)
+
+FILE=libavutil.so.61.1.102
+  machine_expected=AArch64 machine_actual=AArch64 machine_ok=YES
+  soname=libavutil.so.61
+  needed=libc.so
+  runpath=$ORIGIN
+  load_align_unique=0x4000 all_load_ge_16k=YES(>=0x4000)
+================ libcurl.so.4 ================
+-rw-r--r-- 1 Administrator None 6138872 Nov 10 11:15 /e/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/libcurl.so.4
+---- -h ----
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  OS/ABI:                            UNIX - System V
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+---- -d (SONAME/NEEDED/RUNPATH/RPATH) ----
+  0x000000000000001d (RUNPATH)      Library runpath: [$ORIGIN]
+  0x0000000000000001 (NEEDED)       Shared library: [libdeviceinfo_ndk.z.so]
+  0x0000000000000001 (NEEDED)       Shared library: [libc.so]
+  0x000000000000000e (SONAME)       Library soname: [libcurl.so.4]
+---- -lW LOAD alignment ----
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x1c43d4 0x1c43d4 R   0x4000
+  LOAD           0x1c43d4 0x00000000001c83d4 0x00000000001c83d4 0x2772dc 0x2772dc R E 0x4000
+  LOAD           0x43b6b0 0x00000000004436b0 0x00000000004436b0 0x074a68 0x074a68 RW  0x4000
+  LOAD           0x4b0118 0x00000000004bc118 0x00000000004bc118 0x005f30 0x009138 RW  0x4000
+---- exported symbols (grep for known GPL codecs) ----
+(none)
+
+FILE=libcurl.so.4
+  machine_expected=AArch64 machine_actual=AArch64 machine_ok=YES
+  soname=libcurl.so.4
+  needed=libdeviceinfo_ndk.z.so,libc.so
+  runpath=$ORIGIN
+  load_align_unique=0x4000 all_load_ge_16k=YES(>=0x4000)
+================ libcurl.so.4.8.0 ================
+-rw-r--r-- 1 Administrator None 6138872 Nov 10 11:15 /e/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/libcurl.so.4.8.0
+---- -h ----
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  OS/ABI:                            UNIX - System V
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+---- -d (SONAME/NEEDED/RUNPATH/RPATH) ----
+  0x000000000000001d (RUNPATH)      Library runpath: [$ORIGIN]
+  0x0000000000000001 (NEEDED)       Shared library: [libdeviceinfo_ndk.z.so]
+  0x0000000000000001 (NEEDED)       Shared library: [libc.so]
+  0x000000000000000e (SONAME)       Library soname: [libcurl.so.4]
+---- -lW LOAD alignment ----
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x1c43d4 0x1c43d4 R   0x4000
+  LOAD           0x1c43d4 0x00000000001c83d4 0x00000000001c83d4 0x2772dc 0x2772dc R E 0x4000
+  LOAD           0x43b6b0 0x00000000004436b0 0x00000000004436b0 0x074a68 0x074a68 RW  0x4000
+  LOAD           0x4b0118 0x00000000004bc118 0x00000000004bc118 0x005f30 0x009138 RW  0x4000
+---- exported symbols (grep for known GPL codecs) ----
+(none)
+
+FILE=libcurl.so.4.8.0
+  machine_expected=AArch64 machine_actual=AArch64 machine_ok=YES
+  soname=libcurl.so.4
+  needed=libdeviceinfo_ndk.z.so,libc.so
+  runpath=$ORIGIN
+  load_align_unique=0x4000 all_load_ge_16k=YES(>=0x4000)
+================ libsmb2.so.1 ================
+-rw-r--r-- 1 Administrator None 331912 Nov 10 11:41 /e/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/libsmb2.so.1
+---- -h ----
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  OS/ABI:                            UNIX - System V
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+---- -d (SONAME/NEEDED/RUNPATH/RPATH) ----
+  0x000000000000001d (RUNPATH)      Library runpath: [$ORIGIN]
+  0x0000000000000001 (NEEDED)       Shared library: [libdeviceinfo_ndk.z.so]
+  0x0000000000000001 (NEEDED)       Shared library: [libc.so]
+  0x000000000000000e (SONAME)       Library soname: [libsmb2.so.1]
+---- -lW LOAD alignment ----
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x017d9c 0x017d9c R   0x4000
+  LOAD           0x017d9c 0x000000000001bd9c 0x000000000001bd9c 0x0293b4 0x0293b4 R E 0x4000
+  LOAD           0x041150 0x0000000000049150 0x0000000000049150 0x000df8 0x000df8 RW  0x4000
+  LOAD           0x041f48 0x000000000004df48 0x000000000004df48 0x0000b0 0x000118 RW  0x4000
+---- exported symbols (grep for known GPL codecs) ----
+(none)
+
+FILE=libsmb2.so.1
+  machine_expected=AArch64 machine_actual=AArch64 machine_ok=YES
+  soname=libsmb2.so.1
+  needed=libdeviceinfo_ndk.z.so,libc.so
+  runpath=$ORIGIN
+  load_align_unique=0x4000 all_load_ge_16k=YES(>=0x4000)
+================ libsmb2.so.6.1.0 ================
+-rw-r--r-- 1 Administrator None 331912 Nov 10 11:41 /e/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/libsmb2.so.6.1.0
+---- -h ----
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  OS/ABI:                            UNIX - System V
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+---- -d (SONAME/NEEDED/RUNPATH/RPATH) ----
+  0x000000000000001d (RUNPATH)      Library runpath: [$ORIGIN]
+  0x0000000000000001 (NEEDED)       Shared library: [libdeviceinfo_ndk.z.so]
+  0x0000000000000001 (NEEDED)       Shared library: [libc.so]
+  0x000000000000000e (SONAME)       Library soname: [libsmb2.so.1]
+---- -lW LOAD alignment ----
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x017d9c 0x017d9c R   0x4000
+  LOAD           0x017d9c 0x000000000001bd9c 0x000000000001bd9c 0x0293b4 0x0293b4 R E 0x4000
+  LOAD           0x041150 0x0000000000049150 0x0000000000049150 0x000df8 0x000df8 RW  0x4000
+  LOAD           0x041f48 0x000000000004df48 0x000000000004df48 0x0000b0 0x000118 RW  0x4000
+---- exported symbols (grep for known GPL codecs) ----
+(none)
+
+FILE=libsmb2.so.6.1.0
+  machine_expected=AArch64 machine_actual=AArch64 machine_ok=YES
+  soname=libsmb2.so.1
+  needed=libdeviceinfo_ndk.z.so,libc.so
+  runpath=$ORIGIN
+  load_align_unique=0x4000 all_load_ge_16k=YES(>=0x4000)
+================ libswresample.so.7 ================
+-rw-r--r-- 1 Administrator None 92056 Nov 10 11:57 /e/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/libswresample.so.7
+---- -h ----
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  OS/ABI:                            UNIX - System V
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+---- -d (SONAME/NEEDED/RUNPATH/RPATH) ----
+  0x000000000000001d (RUNPATH)      Library runpath: [$ORIGIN]
+  0x0000000000000001 (NEEDED)       Shared library: [libavutil.so.61]
+  0x0000000000000001 (NEEDED)       Shared library: [libc.so]
+  0x000000000000000e (SONAME)       Library soname: [libswresample.so.7]
+---- -lW LOAD alignment ----
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x004ef4 0x004ef4 R   0x4000
+  LOAD           0x004ef4 0x0000000000008ef4 0x0000000000008ef4 0x00f45c 0x00f45c R E 0x4000
+  LOAD           0x014350 0x000000000001c350 0x000000000001c350 0x001c90 0x001c90 RW  0x4000
+  LOAD           0x015fe0 0x0000000000021fe0 0x0000000000021fe0 0x000008 0x000051 RW  0x4000
+---- exported symbols (grep for known GPL codecs) ----
+(none)
+
+FILE=libswresample.so.7
+  machine_expected=AArch64 machine_actual=AArch64 machine_ok=YES
+  soname=libswresample.so.7
+  needed=libavutil.so.61,libc.so
+  runpath=$ORIGIN
+  load_align_unique=0x4000 all_load_ge_16k=YES(>=0x4000)
+================ libswresample.so.7.1.102 ================
+-rw-r--r-- 1 Administrator None 92056 Nov 10 11:57 /e/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/libswresample.so.7.1.102
+---- -h ----
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  OS/ABI:                            UNIX - System V
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+---- -d (SONAME/NEEDED/RUNPATH/RPATH) ----
+  0x000000000000001d (RUNPATH)      Library runpath: [$ORIGIN]
+  0x0000000000000001 (NEEDED)       Shared library: [libavutil.so.61]
+  0x0000000000000001 (NEEDED)       Shared library: [libc.so]
+  0x000000000000000e (SONAME)       Library soname: [libswresample.so.7]
+---- -lW LOAD alignment ----
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x004ef4 0x004ef4 R   0x4000
+  LOAD           0x004ef4 0x0000000000008ef4 0x0000000000008ef4 0x00f45c 0x00f45c R E 0x4000
+  LOAD           0x014350 0x000000000001c350 0x000000000001c350 0x001c90 0x001c90 RW  0x4000
+  LOAD           0x015fe0 0x0000000000021fe0 0x0000000000021fe0 0x000008 0x000051 RW  0x4000
+---- exported symbols (grep for known GPL codecs) ----
+(none)
+
+FILE=libswresample.so.7.1.102
+  machine_expected=AArch64 machine_actual=AArch64 machine_ok=YES
+  soname=libswresample.so.7
+  needed=libavutil.so.61,libc.so
+  runpath=$ORIGIN
+  load_align_unique=0x4000 all_load_ge_16k=YES(>=0x4000)
+================ libswscale.so.10 ================
+-rw-r--r-- 1 Administrator None 1025248 Nov 10 11:57 /e/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/libswscale.so.10
+---- -h ----
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  OS/ABI:                            UNIX - System V
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+---- -d (SONAME/NEEDED/RUNPATH/RPATH) ----
+  0x000000000000001d (RUNPATH)      Library runpath: [$ORIGIN]
+  0x0000000000000001 (NEEDED)       Shared library: [libavutil.so.61]
+  0x0000000000000001 (NEEDED)       Shared library: [libc.so]
+  0x000000000000000e (SONAME)       Library soname: [libswscale.so.10]
+---- -lW LOAD alignment ----
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x0126bc 0x0126bc R   0x4000
+  LOAD           0x0126bc 0x00000000000166bc 0x00000000000166bc 0x0df2f4 0x0df2f4 R E 0x4000
+  LOAD           0x0f19b0 0x00000000000f99b0 0x00000000000f99b0 0x008378 0x008378 RW  0x4000
+  LOAD           0x0f9d28 0x0000000000105d28 0x0000000000105d28 0x000008 0x044190 RW  0x4000
+---- exported symbols (grep for known GPL codecs) ----
+(none)
+
+FILE=libswscale.so.10
+  machine_expected=AArch64 machine_actual=AArch64 machine_ok=YES
+  soname=libswscale.so.10
+  needed=libavutil.so.61,libc.so
+  runpath=$ORIGIN
+  load_align_unique=0x4000 all_load_ge_16k=YES(>=0x4000)
+================ libswscale.so.10.1.102 ================
+-rw-r--r-- 1 Administrator None 1025248 Nov 10 11:57 /e/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib/libswscale.so.10.1.102
+---- -h ----
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  OS/ABI:                            UNIX - System V
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+---- -d (SONAME/NEEDED/RUNPATH/RPATH) ----
+  0x000000000000001d (RUNPATH)      Library runpath: [$ORIGIN]
+  0x0000000000000001 (NEEDED)       Shared library: [libavutil.so.61]
+  0x0000000000000001 (NEEDED)       Shared library: [libc.so]
+  0x000000000000000e (SONAME)       Library soname: [libswscale.so.10]
+---- -lW LOAD alignment ----
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x0126bc 0x0126bc R   0x4000
+  LOAD           0x0126bc 0x00000000000166bc 0x00000000000166bc 0x0df2f4 0x0df2f4 R E 0x4000
+  LOAD           0x0f19b0 0x00000000000f99b0 0x00000000000f99b0 0x008378 0x008378 RW  0x4000
+  LOAD           0x0f9d28 0x0000000000105d28 0x0000000000105d28 0x000008 0x044190 RW  0x4000
+---- exported symbols (grep for known GPL codecs) ----
+(none)
+
+FILE=libswscale.so.10.1.102
+  machine_expected=AArch64 machine_actual=AArch64 machine_ok=YES
+  soname=libswscale.so.10
+  needed=libavutil.so.61,libc.so
+  runpath=$ORIGIN
+  load_align_unique=0x4000 all_load_ge_16k=YES(>=0x4000)
+--- FFmpeg arm64-v8a license/network config (/e/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/build-info/ffmpeg/config.h) ---
+#define CONFIG_FREI0R 0
+#define CONFIG_LIBVIDSTAB 0
+#define CONFIG_LIBX264 0
+#define CONFIG_LIBX265 0
+#define CONFIG_GPL 0
+#define CONFIG_NONFREE 0
+#define CONFIG_VERSION3 0
+#define CONFIG_NETWORK 0
+configure line (config.mak):
+FFMPEG_CONFIGURATION=--prefix=/e/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a --target-os=linux --host-os=linux --arch=aarch64 --cpu=armv8-a --enable-cross-compile --enable-pic --enable-shared --disable-static --cc=/e/work/project/hy-player/scripts/native/toolchain/ohos-clang-arm64.sh --ar=/e/work/project/hy-player/scripts/native/toolchain/ohos-ar.sh --ranlib=/e/work/project/hy-player/scripts/native/toolchain/ohos-ranlib.sh --strip=/e/work/project/hy-player/scripts/native/toolchain/ohos-strip.sh --disable-gpl --disable-nonfree --disable-autodetect --disable-network --disable-everything --enable-zlib --enable-demuxer='mov,matroska,avi,asf,flv,mpegps,mpegts,sup,vobsub,ogg,wav,flac,mp3,aac' --enable-parser='h264,hevc,mpeg4video,mpegvideo,aac,ac3,dca,flac,opus,vorbis,mpegaudio' --enable-bsf='h264_mp4toannexb,hevc_mp4toannexb,aac_adtstoasc' --enable-decoder='h264,hevc,mpeg4,mpeg2video,vc1,wmv3,rv40,aac,ac3,eac3,dca,flac,opus,vorbis,mp3,pcm_s16le,pcm_s24le,pcm_s32le,pcm_f32le,pcm_alaw,pcm_mulaw,pgssub,dvdsub' --enable-protocol='file,pipe' --disable-programs --disable-doc --disable-debug --disable-avdevice --disable-avfilter --disable-hardcoded-tables --extra-cflags='-O2 -fPIC -ffunction-sections -fdata-sections' --extra-ldflags='-fuse-ld=lld --rtlib=compiler-rt -Wl,--gc-sections -Wl,-z,relro,-z,now -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384 -Wl,--enable-new-dtags -Wl,--exclude-libs,ALL'

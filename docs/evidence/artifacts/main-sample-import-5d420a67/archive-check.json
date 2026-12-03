@@ -1,0 +1,79 @@
+{
+  "signedDebug": {
+    "source": ".tmp/main-sample-import-commit-sdk-20261125/hyplayer-sample-import-commit-debug-signed.hap",
+    "sha256": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+    "bytes": 24765386
+  },
+  "unsignedRelease": {
+    "source": ".tmp/main-sample-import-commit-sdk-20261125/hyplayer-sample-import-commit-release-unsigned.hap",
+    "sha256": "52a03ef730acf27d294afeba193e5e5b7741a100789252d677a3c4686249244f",
+    "bytes": 16165574
+  },
+  "rollbackD005SignedPackage": {
+    "source": ".tmp/gt1-hls-main-closed-sdk-20261124/hyplayer-hls-closed-debug-signed.hap",
+    "sha256": "d005e6ae911af2adefddf45c1faaf58e539affa5e9ae23fc756d3d94a7732c53"
+  },
+  "rollbackE13SignedPackage": {
+    "source": ".tmp/k15-engine-a-release-main-20261124/hyplayer-release-join-debug-signed.hap",
+    "sha256": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b"
+  },
+  "originalSdkManifest": {
+    "source": ".tmp/main-sample-import-commit-sdk-20261125/SHA256SUMS",
+    "sha256": "7e0b487a639000e9533e936a6221155664c09b8d0452d56c773951673d4620c4",
+    "entries": 31,
+    "memberBase": ".tmp/main-sample-import-commit-sdk-20261125"
+  },
+  "originalD005SourceManifest": {
+    "source": ".tmp/main-sample-import-commit-sdk-20261125/d005-source.sha256",
+    "sha256": "048acdbc6f5f77f4722064ccf2d9e206cbbd45180d606c121a1f0e850b5c9846",
+    "entries": 2069
+  },
+  "actualMainSourceManifest": {
+    "source": ".tmp/main-sample-import-commit-sdk-20261125/candidate-source.sha256",
+    "sha256": "877fcbe00beb03429d42aa7365f1ae998a0d4970419366bce74deff78bbf0016",
+    "entries": 2069
+  },
+  "originalDeviceManifest": {
+    "source": ".tmp/main-sample-import-commit-sdk-20261125/device/device-artifacts.sha256",
+    "sha256": "31908f6cb4eecf809cdb880df91e66e511073b7a5e414219f0aa38a653cf6ec0",
+    "entries": 35,
+    "memberBase": ".tmp/main-sample-import-commit-sdk-20261125/device"
+  },
+  "rollbackImportSource": {
+    "source": ".tmp/main-sample-import-commit-sdk-20261125/before/entry/src/main/ets/features/library/ImportService.ets",
+    "sha256": "6814ccebc236248db22035c5202786556bda760c0a5e085ef650600bd31f54be"
+  },
+  "debugVideoFixture": {
+    "packageMember": "resources/rawfile/sample_video_75s.mp4",
+    "bytes": 1553304,
+    "sha256": "ea0262cbe938822c0b248c5c407b5edf95b578d6c5f144bd046b06c9cf3bb202"
+  },
+  "cleanupLogicalBytes": 309070563,
+  "copiedFrom": {
+    "bytecode-excerpts.txt": ".tmp/main-sample-import-commit-sdk-20261125/bytecode-excerpts.txt",
+    "cleanup.json": ".tmp/main-sample-import-commit-sdk-20261125/cleanup.json",
+    "debug-build-id-proof.json": ".tmp/main-sample-import-commit-sdk-20261125/debug-build-id-proof.json",
+    "device-evidence-summary.json": ".tmp/main-sample-import-commit-sdk-20261125/device/device-evidence-summary.json",
+    "library-baseline.json": ".tmp/main-sample-import-commit-sdk-20261125/device/library-baseline.json",
+    "library-restored.json": ".tmp/main-sample-import-commit-sdk-20261125/device/library-restored.json",
+    "main-host-regression.log": ".tmp/main-sample-import-commit-sdk-20261125/main-host-regression.log",
+    "main-install-r.log": ".tmp/main-sample-import-commit-sdk-20261125/device/main-install-r.log",
+    "main-sample-import-commit.patch": ".tmp/main-sample-import-commit-sdk-20261125/main-sample-import-commit.patch",
+    "new-install-control.json": ".tmp/main-sample-import-commit-sdk-20261125/device/new-install-control.json",
+    "own-sample-surface-receipt.json": ".tmp/main-sample-import-commit-sdk-20261125/device/own-sample-surface-receipt.json",
+    "own-sample-surface/surface.png": ".tmp/main-sample-import-commit-sdk-20261125/device/own-sample-surface/surface.png",
+    "owned-paths-clean.json": ".tmp/main-sample-import-commit-sdk-20261125/device/owned-paths-clean.json",
+    "package-proof.json": ".tmp/main-sample-import-commit-sdk-20261125/package-proof.json",
+    "raw-AvProbe.log": ".tmp/main-sample-import-commit-sdk-20261125/device/raw-AvProbe.log",
+    "raw-HYMETRIC.log": ".tmp/main-sample-import-commit-sdk-20261125/device/raw-HYMETRIC.log",
+    "sample-click.json": ".tmp/main-sample-import-commit-sdk-20261125/device/sample-click.json",
+    "sample-import-result.json": ".tmp/main-sample-import-commit-sdk-20261125/device/sample-import-result.json",
+    "sample-import-same-pid.log": ".tmp/main-sample-import-commit-sdk-20261125/device/sample-import-same-pid.log",
+    "sample-normal-release.json": ".tmp/main-sample-import-commit-sdk-20261125/device/sample-normal-release.json",
+    "sample-player-open.json": ".tmp/main-sample-import-commit-sdk-20261125/device/sample-player-open.json",
+    "sample-remove-intent.json": ".tmp/main-sample-import-commit-sdk-20261125/device/sample-remove-intent.json",
+    "signed-debug-proof.json": ".tmp/main-sample-import-commit-sdk-20261125/signed-debug-proof.json",
+    "source-delta.json": ".tmp/main-sample-import-commit-sdk-20261125/source-delta.json",
+    "stop-and-hdc.json": ".tmp/main-sample-import-commit-sdk-20261125/device/stop-and-hdc.json"
+  }
+}

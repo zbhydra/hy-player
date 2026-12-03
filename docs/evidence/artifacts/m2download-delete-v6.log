@@ -1,0 +1,27 @@
+L-19 delete evidence v6 (HAP be6e5221, device 10020)
+2026-11-15
+
+Before deleting completed big.mp4 (pulled from app sandbox):
+- downloads.json tasks (5): big.mp4=completed, chapter_demo.mp4=completed, pause=completed, broken=failed(404), fast=failed(checksum)
+- library.json items (3): chapter_demo, pause, big
+- media/offline files (3): chapter_demo (dlmwhf3xw39zaj.mp4, 1,893,481 B), pause (dlmwhf4vig2qlv.mp4, 1,893,481 B), big (1,893,481 B)
+
+Action: Downloads page -> big.mp4 -> 删除 -> confirmation dialog -> 删除.
+
+After:
+- downloads.json tasks (4): chapter_demo.mp4=completed, pause=completed, broken=failed, fast=failed (big removed)
+- library.json items (2): chapter_demo, pause
+- media/offline files (2): chapter_demo (dlmwhf3xw39zaj.mp4), pause (dlmwhf4vig2qlv.mp4); big removed
+
+Raw ls -l after delete:
+-rw-rw---- 1 20020063 20020063 1893481 2026-11-15 13:57 dlmwhf3xw39zaj.mp4
+-rw-rw---- 1 20020063 20020063 1893481 2026-11-15 13:56 dlmwhf4vig2qlv.mp4
+
+Artifacts:
+- m2download-v6-delete-before-downloads.json
+- m2download-v6-delete-before-library.json
+- m2download-v6-delete-after-downloads.json
+- m2download-v6-delete-after-library.json
+- m2download-v6-downloads-final.json
+- m2download-v6-library-final.json
+- screenshots/M2/download/phone-download-deleted-v6.jpg

@@ -1,0 +1,283 @@
+{
+  "deviceArchiveSha256": "5b57061f3b417b17ce8bf0f2b9dad4dcf25d02d45ff6b327be2c82a06e99178e",
+  "deviceArchiveMembers": 27,
+  "sdkArchiveSha256": "3b80b6fda0fbab98864f80fdd246027f497ff41d65c2934d38b5d0420fee769d",
+  "sdkArchiveMembers": 25,
+  "signedProbeSha256": "a358077a12fec6ebd85cd4738cbd53b2fd390f89444522951a1cf3e9e9c9861f",
+  "rawLogSha256": "eeb9483239d8354740def85b5d5a405f76ef2bc65128bdc34613a19fe1c97497",
+  "rawLogLines": 63,
+  "pid": 3044,
+  "startTap": {
+    "label": "Start playback",
+    "point": [
+      660,
+      1167
+    ],
+    "ack": "No Error",
+    "hostAt": "2026-11-25T11:25:26.900+08:00",
+    "hostDurationMs": 552
+  },
+  "capturedResult": {
+    "run": 1,
+    "imageMarkersChecked": 23,
+    "mappedLowerCount": 23,
+    "imageColumnNames": [
+      "marker",
+      "ptsUs",
+      "readDurationNs",
+      "deadlineAfterReadEndNs",
+      "lowerStampFromReadBeginNs",
+      "lowerPublishFromReadBeginNs"
+    ],
+    "images": [
+      [
+        0,
+        0,
+        61548,
+        75000393,
+        -2669008,
+        -2568272
+      ],
+      [
+        1,
+        83333,
+        12671,
+        75000205,
+        -3131776,
+        -3031040
+      ],
+      [
+        2,
+        166666,
+        16913,
+        75000324,
+        -1137263,
+        -1022217
+      ],
+      [
+        3,
+        250000,
+        20838,
+        75000321,
+        -1701632,
+        -1266553
+      ],
+      [
+        4,
+        333333,
+        372193,
+        75000818,
+        -758866,
+        -602516
+      ],
+      [
+        5,
+        416666,
+        33247,
+        75000342,
+        -1237488,
+        -1106005
+      ],
+      [
+        6,
+        500000,
+        35499,
+        75000365,
+        -926704,
+        -729807
+      ],
+      [
+        7,
+        583333,
+        32220,
+        75000311,
+        -768445,
+        -654835
+      ],
+      [
+        8,
+        666666,
+        37682,
+        75000408,
+        -826771,
+        -660957
+      ],
+      [
+        9,
+        750000,
+        30417,
+        75000345,
+        -1172823,
+        -1037131
+      ],
+      [
+        10,
+        833333,
+        30865,
+        75000291,
+        -977420,
+        -689598
+      ],
+      [
+        11,
+        916666,
+        30292,
+        75000295,
+        -665674,
+        -543893
+      ],
+      [
+        12,
+        1000000,
+        33884,
+        75000398,
+        -1069265,
+        -932155
+      ],
+      [
+        13,
+        1083333,
+        30558,
+        75000305,
+        -730036,
+        -607510
+      ],
+      [
+        14,
+        1166666,
+        187128,
+        75000397,
+        -518574,
+        -483438
+      ],
+      [
+        15,
+        1250000,
+        40081,
+        75000397,
+        -944543,
+        -831481
+      ],
+      [
+        16,
+        1333333,
+        36588,
+        75000377,
+        -992845,
+        -842604
+      ],
+      [
+        17,
+        1416666,
+        30606,
+        75000351,
+        -986348,
+        -855879
+      ],
+      [
+        18,
+        1500000,
+        31638,
+        75000301,
+        -773816,
+        -661141
+      ],
+      [
+        19,
+        1583333,
+        38052,
+        75000313,
+        -828684,
+        -145618
+      ],
+      [
+        20,
+        1666666,
+        31755,
+        75000303,
+        -867123,
+        -722979
+      ],
+      [
+        21,
+        1750000,
+        40339,
+        75000447,
+        -1302709,
+        -866619
+      ],
+      [
+        22,
+        1833333,
+        32196,
+        75000335,
+        -928390,
+        -788806
+      ]
+    ],
+    "upperPairState": "notEvaluated",
+    "observedMaximumLagUpperUs": null,
+    "legacyWindowFromReadEndNs": [
+      75000205,
+      75000818
+    ],
+    "terminalAudioClockCanScheduleThroughMediaUs": 2005333,
+    "lastTimestampFromMarker22DeadlineNs": 28112127,
+    "sourceError": "11-25 11:25:30.646  3044  3127 E A00000/K15ContinuousAv: run=1 stage=run_return error=invalid_state native=0 errno=0 operation=audio clock ended before video drain",
+    "nativeAudioAndVideo": "11-25 11:25:30.646  3044  3127 I A00000/K15ContinuousAv: run=1 stage=evidence outcome=0 stop_origin=none stop_ns=0 stop_accepted=0 captured=0 submitted=23 lag_upper_max_us=0 video_eos_in=1 video_eos_out=0 audio_eos_in=1 audio_eos_out=1 video_cancelled=1 audio_cancelled=0 observed_video_stop_ok=1 observed_audio_cleanup_ok=1 start_au=12 total_au=95 decoded_frames=97280 delivered_frames=97280 peak_ring=12000 media_end_frame=97280 unknown_media=0 missing_clock=0",
+    "nativeTailClock": "11-25 11:25:30.646  3044  3127 I A00000/K15ContinuousAv: run=1 stage=clock_final raw_frame=97632 raw_stamp_ns=79604386756 origin_us=-21333 advances=30",
+    "nativeBuffers": "11-25 11:25:30.646  3044  3127 I A00000/K15ContinuousAv: run=1 stage=audio_buffers first_silence_frame=97280 last_media_end_frame=97280 silence_frames=9712 timestamp_query_max_ns=6255883",
+    "nativeDiagnostic": "11-25 11:25:30.646  3044  3127 I A00000/K15ContinuousAv: run=1 stage=diagnostic completion_code=0 images=23 clock_events=589 paired=0 legacy_on_time=0 late=0 lag_upper_max_us=0 late_max_ns=0 failed_lag_upper_us=0 reason=\"pairing not evaluated\""
+  },
+  "sources": {
+    "unchangedFunctionsV4V5": {
+      "bool VerifiedAudioTail(": "574d2bce947cfdbd763a2b073ce4668be03d07202146424cc64928ad158b8eb1",
+      "void AudioLane(": "d06434d0751221f9abb7cf9e2f18fc01bc6e025e71cd4a4d1c09726c7c289e2d",
+      "Status PlayLanes(": "8659cb61d9611bf06d5799c2a77f335aec9fde22c73bbcea7b5e0459954a7c03"
+    },
+    "unchangedAudioImplementationSha256": "27fd7d4a4bf4c5e2c2ab3d9b191f77abf0135e0d74581aef7643c00eae94f7ca",
+    "pairingRequiresSuccessfulVideoDrain": true,
+    "ownSourceScratchCleared": true
+  },
+  "analyzerMatchesSealedSummary": true,
+  "mainSignedAssociation": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+  "guestMainMetadataEqualBeforeAfter": true,
+  "cleanup": {
+    "probeAbsent": true,
+    "layoutAbsent": true,
+    "temporarySurfaceAbsent": true,
+    "retainedMainSignedAssociation": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+    "mainMetadataReadOnlyBeforeAfter": {
+      "bundleName": "com.hy.player",
+      "versionName": "1.0.0",
+      "versionCode": 1000000,
+      "debug": true
+    },
+    "mainMetadataReadOnlyMatches": true
+  },
+  "officialStop": {
+    "officialStop": {
+      "rc": 0,
+      "stdout": "Stop emulator M0_Phone_Land successfully",
+      "stderr": ""
+    },
+    "officialM0IsRunning": false,
+    "observedAfterStop": [
+      "true",
+      "true",
+      "false"
+    ],
+    "targets": {
+      "rc": 0,
+      "stdout": "[Empty]",
+      "stderr": ""
+    },
+    "forwardings": {
+      "rc": 0,
+      "stdout": "[Empty]",
+      "stderr": ""
+    },
+    "retainedMainSignedAssociation": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+    "checkedAt": "2026-11-25T11:25:39.150+08:00"
+  }
+}

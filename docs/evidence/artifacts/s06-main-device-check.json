@@ -1,0 +1,51 @@
+{
+  "package_sha256": "a89651330d8a2e53749b46d63afb02515954d14334695ed2d0e21f56b9445111",
+  "sdk_api": 26,
+  "build_duration_ms": 22508,
+  "input_count": 2049,
+  "reviewed_merged_paths": 11,
+  "normal_system_picker_mp4_and_srt": true,
+  "mp4_duration_ms": 48000,
+  "sdk_dimensions": [
+    640,
+    360
+  ],
+  "native_fd": true,
+  "sdk_first_frame": true,
+  "paused_seek_requested_ms": 5858,
+  "paused_seek_actual_ms": 5916,
+  "playing_sdk_anchor_ms": 6444,
+  "playing_cue_visible": true,
+  "paused_position_ms": 6950,
+  "paused_caption_text_vertical_pixels_with_controls": [
+    1735,
+    1788
+  ],
+  "paused_caption_text_vertical_pixels_without_controls": [
+    2059,
+    2112
+  ],
+  "caption_displacement_pixels": 324,
+  "paused_gap_ms": 7820,
+  "gap_caption_absent": true,
+  "close_all_subtitles_verified": false,
+  "independent_host_review": {
+    "s06_focused_groups": 5,
+    "queue": 72,
+    "network": 8,
+    "performance": 14,
+    "playback_diagnostics_and_preview": "passed"
+  },
+  "isolated_packaging": {
+    "debug_s06_probe_route": false,
+    "release_s06_probe_route": false,
+    "release_legacy_probe_route": false
+  },
+  "cleanup": {
+    "only_local_confirmed": true,
+    "system_language_preserved": true,
+    "test_files_removed": true,
+    "target_and_forwarding_empty": true,
+    "emulator_stopped": true
+  }
+}

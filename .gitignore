@@ -1,0 +1,29 @@
+/node_modules
+/oh_modules
+/local.properties
+/.idea
+**/build
+/.hvigor
+.cxx
+/.clangd
+/.clang-format
+/.clang-tidy
+**/.test
+/.appanalyzer
+
+# Native third-party build workspace (generated; see scripts/native)
+/entry/src/main/cpp/thirdparty/_work/
+
+# Local tool state and emulator captures
+/.claude/
+/.ryugi/
+/.tmp/
+/tmp/
+/*.jpeg
+/l[0-9]*.json
+/l.json
+/layout*.json
+
+# Built install packages and device-local preference dumps
+*.hap
+/docs/evidence/artifacts/m2download-network-prefs*.backup

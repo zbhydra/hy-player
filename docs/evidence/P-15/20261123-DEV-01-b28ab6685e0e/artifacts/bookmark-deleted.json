@@ -1,0 +1,20 @@
+{
+  "at": "2026-11-23T18:17:12.154+08:00",
+  "fixture": "P15-M0-owned-clock-20261123.mp4",
+  "deletedExactNote": "P15-owned-note-20261123",
+  "confirmation": {
+    "text": "删除书签？",
+    "type": "Text",
+    "id": "",
+    "bounds": "[438,921][882,1063]",
+    "enabled": "true"
+  },
+  "emptyList": {
+    "text": "还没有书签",
+    "type": "Text",
+    "id": "",
+    "bounds": "[51,1863][1269,1953]",
+    "enabled": "true"
+  },
+  "emptyExportDisabled": true
+}

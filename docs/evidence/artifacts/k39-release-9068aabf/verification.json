@@ -1,0 +1,677 @@
+{
+  "hapSha256": "9068aabf3b383c8c713c9379594f4c44aeb99511d76ba7e9834f4ff472ff98e8",
+  "scope": "Exact unsigned production-bundle V09 Release host ELF metadata",
+  "llvmReadelfVersion": "LLVM 15.0.4",
+  "abiCounts": {
+    "arm64-v8a": 6,
+    "x86_64": 6
+  },
+  "sonameMatches": 12,
+  "loadAlignment16KiB": 12,
+  "deviceRuntimeTested": false,
+  "libraries": [
+    {
+      "path": "libs/arm64-v8a/libavcodec.so.63",
+      "machine": "AArch64",
+      "sha256": "a815889f964b6b9fe44a039cd08bd00b4015b7a949000bbe578f3c5370e45820",
+      "bytes": 3760304,
+      "soname": [
+        "libavcodec.so.63"
+      ],
+      "needed": [
+        "libswresample.so.7",
+        "libavutil.so.61",
+        "libc.so"
+      ],
+      "runpaths": [
+        [
+          "RUNPATH",
+          "$ORIGIN"
+        ]
+      ],
+      "loadSegments": [
+        {
+          "offset": 0,
+          "vaddr": 0,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 631284,
+          "vaddr": 647668,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 3672144,
+          "vaddr": 3704912,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 3756648,
+          "vaddr": 3805800,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        }
+      ],
+      "sonameMatches": true,
+      "congruent16KiB": true,
+      "packageDependencies": [
+        "libavutil.so.61",
+        "libswresample.so.7"
+      ],
+      "platformDependencyNames": [
+        "libc.so"
+      ]
+    },
+    {
+      "path": "libs/arm64-v8a/libavformat.so.63",
+      "machine": "AArch64",
+      "sha256": "d901737c3c3175729ca239b8fec33594313856cc82a34291116727dc9a6588a1",
+      "bytes": 600288,
+      "soname": [
+        "libavformat.so.63"
+      ],
+      "needed": [
+        "libavcodec.so.63",
+        "libavutil.so.61",
+        "libz.so",
+        "libc.so"
+      ],
+      "runpaths": [
+        [
+          "RUNPATH",
+          "$ORIGIN"
+        ]
+      ],
+      "loadSegments": [
+        {
+          "offset": 0,
+          "vaddr": 0,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 156516,
+          "vaddr": 172900,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 563136,
+          "vaddr": 595904,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 598312,
+          "vaddr": 647464,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        }
+      ],
+      "sonameMatches": true,
+      "congruent16KiB": true,
+      "packageDependencies": [
+        "libavcodec.so.63",
+        "libavutil.so.61"
+      ],
+      "platformDependencyNames": [
+        "libc.so",
+        "libz.so"
+      ]
+    },
+    {
+      "path": "libs/arm64-v8a/libavutil.so.61",
+      "machine": "AArch64",
+      "sha256": "3321f76b7e97ddd60ea61a8139d8a4226794d766692b866525eec02540401208",
+      "bytes": 685176,
+      "soname": [
+        "libavutil.so.61"
+      ],
+      "needed": [
+        "libc.so"
+      ],
+      "runpaths": [
+        [
+          "RUNPATH",
+          "$ORIGIN"
+        ]
+      ],
+      "loadSegments": [
+        {
+          "offset": 0,
+          "vaddr": 0,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 144972,
+          "vaddr": 161356,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 610336,
+          "vaddr": 643104,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 683240,
+          "vaddr": 732392,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        }
+      ],
+      "sonameMatches": true,
+      "congruent16KiB": true,
+      "packageDependencies": [],
+      "platformDependencyNames": [
+        "libc.so"
+      ]
+    },
+    {
+      "path": "libs/arm64-v8a/libcapability.so",
+      "machine": "AArch64",
+      "sha256": "ead800f6ae9bedebed1c5a5d134fb2f9a76b76e657fa2c8b950e358cb1e2b4b1",
+      "bytes": 396136,
+      "soname": [
+        "libcapability.so"
+      ],
+      "needed": [
+        "libace_napi.z.so",
+        "libhilog_ndk.z.so",
+        "libdeviceinfo_ndk.z.so",
+        "libnative_media_codecbase.so",
+        "libnative_media_core.so",
+        "libc.so"
+      ],
+      "runpaths": [],
+      "loadSegments": [
+        {
+          "offset": 0,
+          "vaddr": 0,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 150932,
+          "vaddr": 167316,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 377648,
+          "vaddr": 410416,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 394072,
+          "vaddr": 443224,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        }
+      ],
+      "sonameMatches": true,
+      "congruent16KiB": true,
+      "packageDependencies": [],
+      "platformDependencyNames": [
+        "libace_napi.z.so",
+        "libc.so",
+        "libdeviceinfo_ndk.z.so",
+        "libhilog_ndk.z.so",
+        "libnative_media_codecbase.so",
+        "libnative_media_core.so"
+      ]
+    },
+    {
+      "path": "libs/arm64-v8a/libsubtitlepgs.so",
+      "machine": "AArch64",
+      "sha256": "0fcc2a5c0546f68888c6b74708e2254be99bbbc979d5dd31864e69e92d314adb",
+      "bytes": 461240,
+      "soname": [
+        "libsubtitlepgs.so"
+      ],
+      "needed": [
+        "libavformat.so.63",
+        "libavcodec.so.63",
+        "libavutil.so.61",
+        "libswresample.so.7",
+        "libace_napi.z.so",
+        "libc.so"
+      ],
+      "runpaths": [
+        [
+          "RUNPATH",
+          "$ORIGIN"
+        ]
+      ],
+      "loadSegments": [
+        {
+          "offset": 0,
+          "vaddr": 0,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 186268,
+          "vaddr": 202652,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 432736,
+          "vaddr": 465504,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 458752,
+          "vaddr": 491520,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        }
+      ],
+      "sonameMatches": true,
+      "congruent16KiB": true,
+      "packageDependencies": [
+        "libavcodec.so.63",
+        "libavformat.so.63",
+        "libavutil.so.61",
+        "libswresample.so.7"
+      ],
+      "platformDependencyNames": [
+        "libace_napi.z.so",
+        "libc.so"
+      ]
+    },
+    {
+      "path": "libs/arm64-v8a/libswresample.so.7",
+      "machine": "AArch64",
+      "sha256": "6e82b13f93c4c54c32d39e483cb1afc8bbe2fad30ebe63558447d2f4d38e3356",
+      "bytes": 92056,
+      "soname": [
+        "libswresample.so.7"
+      ],
+      "needed": [
+        "libavutil.so.61",
+        "libc.so"
+      ],
+      "runpaths": [
+        [
+          "RUNPATH",
+          "$ORIGIN"
+        ]
+      ],
+      "loadSegments": [
+        {
+          "offset": 0,
+          "vaddr": 0,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 20212,
+          "vaddr": 36596,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 82768,
+          "vaddr": 115536,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 90080,
+          "vaddr": 139232,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        }
+      ],
+      "sonameMatches": true,
+      "congruent16KiB": true,
+      "packageDependencies": [
+        "libavutil.so.61"
+      ],
+      "platformDependencyNames": [
+        "libc.so"
+      ]
+    },
+    {
+      "path": "libs/x86_64/libavcodec.so.63",
+      "machine": "Advanced Micro Devices X86-64",
+      "sha256": "47d51b6d540d664954da5de3e63dea5d47a0a2c580260646571d6bf1aa26ee61",
+      "bytes": 5003368,
+      "soname": [
+        "libavcodec.so.63"
+      ],
+      "needed": [
+        "libswresample.so.7",
+        "libavutil.so.61",
+        "libc.so"
+      ],
+      "runpaths": [
+        [
+          "RUNPATH",
+          "$ORIGIN"
+        ]
+      ],
+      "loadSegments": [
+        {
+          "offset": 0,
+          "vaddr": 0,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 632492,
+          "vaddr": 648876,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 4922848,
+          "vaddr": 4955616,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 4999712,
+          "vaddr": 5048864,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        }
+      ],
+      "sonameMatches": true,
+      "congruent16KiB": true,
+      "packageDependencies": [
+        "libavutil.so.61",
+        "libswresample.so.7"
+      ],
+      "platformDependencyNames": [
+        "libc.so"
+      ]
+    },
+    {
+      "path": "libs/x86_64/libavformat.so.63",
+      "machine": "Advanced Micro Devices X86-64",
+      "sha256": "8e91ebfd0cb172466c8b2917afffce78266852834a2b6866a2fbd7599e20203b",
+      "bytes": 630024,
+      "soname": [
+        "libavformat.so.63"
+      ],
+      "needed": [
+        "libavcodec.so.63",
+        "libavutil.so.61",
+        "libz.so",
+        "libc.so"
+      ],
+      "runpaths": [
+        [
+          "RUNPATH",
+          "$ORIGIN"
+        ]
+      ],
+      "loadSegments": [
+        {
+          "offset": 0,
+          "vaddr": 0,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 158740,
+          "vaddr": 175124,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 593344,
+          "vaddr": 626112,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 628048,
+          "vaddr": 677200,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        }
+      ],
+      "sonameMatches": true,
+      "congruent16KiB": true,
+      "packageDependencies": [
+        "libavcodec.so.63",
+        "libavutil.so.61"
+      ],
+      "platformDependencyNames": [
+        "libc.so",
+        "libz.so"
+      ]
+    },
+    {
+      "path": "libs/x86_64/libavutil.so.61",
+      "machine": "Advanced Micro Devices X86-64",
+      "sha256": "0172b5e23e54625f803af9ae151a0769f18be0dcd193d667157920155bb97001",
+      "bytes": 836992,
+      "soname": [
+        "libavutil.so.61"
+      ],
+      "needed": [
+        "libc.so"
+      ],
+      "runpaths": [
+        [
+          "RUNPATH",
+          "$ORIGIN"
+        ]
+      ],
+      "loadSegments": [
+        {
+          "offset": 0,
+          "vaddr": 0,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 152956,
+          "vaddr": 169340,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 757056,
+          "vaddr": 789824,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 835056,
+          "vaddr": 884208,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        }
+      ],
+      "sonameMatches": true,
+      "congruent16KiB": true,
+      "packageDependencies": [],
+      "platformDependencyNames": [
+        "libc.so"
+      ]
+    },
+    {
+      "path": "libs/x86_64/libcapability.so",
+      "machine": "Advanced Micro Devices X86-64",
+      "sha256": "50f13a3057cd863badaed65851e827d751075337fdc9487527ae6a89d4a79587",
+      "bytes": 406672,
+      "soname": [
+        "libcapability.so"
+      ],
+      "needed": [
+        "libace_napi.z.so",
+        "libhilog_ndk.z.so",
+        "libdeviceinfo_ndk.z.so",
+        "libnative_media_codecbase.so",
+        "libnative_media_core.so",
+        "libc.so"
+      ],
+      "runpaths": [],
+      "loadSegments": [
+        {
+          "offset": 0,
+          "vaddr": 0,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 158304,
+          "vaddr": 174688,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 388272,
+          "vaddr": 421040,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 404608,
+          "vaddr": 453760,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        }
+      ],
+      "sonameMatches": true,
+      "congruent16KiB": true,
+      "packageDependencies": [],
+      "platformDependencyNames": [
+        "libace_napi.z.so",
+        "libc.so",
+        "libdeviceinfo_ndk.z.so",
+        "libhilog_ndk.z.so",
+        "libnative_media_codecbase.so",
+        "libnative_media_core.so"
+      ]
+    },
+    {
+      "path": "libs/x86_64/libsubtitlepgs.so",
+      "machine": "Advanced Micro Devices X86-64",
+      "sha256": "8504400a279c364233697bf97e718218672e013ee6440d7234a0ebe589a96824",
+      "bytes": 461248,
+      "soname": [
+        "libsubtitlepgs.so"
+      ],
+      "needed": [
+        "libavformat.so.63",
+        "libavcodec.so.63",
+        "libavutil.so.61",
+        "libswresample.so.7",
+        "libace_napi.z.so",
+        "libc.so"
+      ],
+      "runpaths": [
+        [
+          "RUNPATH",
+          "$ORIGIN"
+        ]
+      ],
+      "loadSegments": [
+        {
+          "offset": 0,
+          "vaddr": 0,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 194240,
+          "vaddr": 210624,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 439904,
+          "vaddr": 472672,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 458752,
+          "vaddr": 491520,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        }
+      ],
+      "sonameMatches": true,
+      "congruent16KiB": true,
+      "packageDependencies": [
+        "libavcodec.so.63",
+        "libavformat.so.63",
+        "libavutil.so.61",
+        "libswresample.so.7"
+      ],
+      "platformDependencyNames": [
+        "libace_napi.z.so",
+        "libc.so"
+      ]
+    },
+    {
+      "path": "libs/x86_64/libswresample.so.7",
+      "machine": "Advanced Micro Devices X86-64",
+      "sha256": "1e970938a61b34dacb83864c1adb24f1b39267238cb5f6ff0923c1cd0d166902",
+      "bytes": 135656,
+      "soname": [
+        "libswresample.so.7"
+      ],
+      "needed": [
+        "libavutil.so.61",
+        "libc.so"
+      ],
+      "runpaths": [
+        [
+          "RUNPATH",
+          "$ORIGIN"
+        ]
+      ],
+      "loadSegments": [
+        {
+          "offset": 0,
+          "vaddr": 0,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 20972,
+          "vaddr": 37356,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 126352,
+          "vaddr": 159120,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        },
+        {
+          "offset": 133680,
+          "vaddr": 182832,
+          "alignment": 16384,
+          "congruentAt16KiB": true
+        }
+      ],
+      "sonameMatches": true,
+      "congruent16KiB": true,
+      "packageDependencies": [
+        "libavutil.so.61"
+      ],
+      "platformDependencyNames": [
+        "libc.so"
+      ]
+    }
+  ],
+  "platformDependenciesVerifiedOnDevice": false
+}

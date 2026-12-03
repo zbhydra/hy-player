@@ -1,0 +1,22 @@
+{
+  "ownRecordRemoved": true,
+  "assetRemovalPrecedesRecordRemovalInSource": true,
+  "deviceAssetEnumerationPerformed": false,
+  "fixturePort": 8091,
+  "fixtureStopped": true,
+  "priorForwardingsVerified": true,
+  "ownGuestPathsRemoved": 2,
+  "restoredDebugSha256": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+  "restoredPid": 6436,
+  "restoredUpdateTime": 1795602336607,
+  "library": {
+    "mediaCount": 4,
+    "playlistCount": 7,
+    "onlyLocal": true
+  },
+  "originalExperimentalSetting": true,
+  "officialM0Stopped": true,
+  "stopReceiptAt": "2026-11-25T18:26:06.940+08:00",
+  "ownHdcOffline": true,
+  "otherSessionsMatched": true
+}

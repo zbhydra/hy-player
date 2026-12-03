@@ -1,0 +1,1159 @@
+{
+  "date": "2026-11-23",
+  "scope": "standalone signed S-14 v2 debug probe",
+  "signatureReceipt": {
+    "sdkAppVerified": true,
+    "sdkDebugProfileVerified": true,
+    "preexistingMembersByteIdentical": 31,
+    "addedMembers": [
+      ".pages.info"
+    ]
+  },
+  "identity": {
+    "bundleName": "com.hyplayer.s14assprobe",
+    "versionName": "1.0.0",
+    "versionCode": 1,
+    "compatibleApi": 20,
+    "targetApi": 26,
+    "permissions": []
+  },
+  "inputs": {
+    "signedHap": {
+      "path": ".tmp/s14-ass-bitmap-app-v2-20261123/s14-ass-probe-signed.hap",
+      "sha256": "9edea2a3f94b7af98dadc2b8d94cd0419c9f479318a7e92f272cab18888d36d4"
+    },
+    "unsignedHap": {
+      "path": ".tmp/s14-ass-bitmap-app-v2-20261123/s14-ass-probe-unsigned.hap",
+      "sha256": "2cbc10d17b66af13e6d1c7cb306c5246d9a2de40cdf2d5f1403fa17d2553b029"
+    },
+    "sourceManifest": {
+      "path": ".tmp/s14-ass-bitmap-app-v2-20261123/source.sha256",
+      "sha256": "c44bce70d543030ad017ecbbdcf3fba5fb0dfd6e002a07a316cb2dd11a59f9a0"
+    },
+    "signedReceipt": {
+      "path": ".tmp/s14-ass-bitmap-app-v2-20261123/signed-package.json",
+      "sha256": "11dafbcbc4ee7c0bca42c01c601e85ae7d54dacd0c682e08e6eaab258408e9e2"
+    },
+    "unsignedReceipt": {
+      "path": ".tmp/s14-ass-bitmap-app-v2-20261123/unsigned-package.json",
+      "sha256": "3008e84ee94cad8461e003622a3b8cda76342ba6a039d0e527fe02e3ec040239"
+    },
+    "sourceLock": {
+      "path": "docs/evidence/artifacts/s14-libass-source-lock.json",
+      "sha256": "e845a2abb07d3e2494cd413e4da25cb2cdd95051aa2a2ed6fdd03a40104f595f"
+    },
+    "sdkBuildLog": {
+      "path": ".tmp/s14-ass-bitmap-app-v2-20261123/sdk-debug.log",
+      "sha256": "87dd94da71c5e01ce93d45bd673e5cf09c39cc99efbc7c75bb43c7b50d4ceee9"
+    },
+    "runtimeAndBuild": {
+      "path": "docs/evidence/artifacts/s14-libass-runtime-check.json",
+      "sha256": "1cf310856c0cc4b984487b0d553f814ae601b4d78dc111f5a6591677bc89363d"
+    },
+    "exportsCheck": {
+      "path": "docs/evidence/artifacts/s14-libass-exports-check.json",
+      "sha256": "cf4fceb6d88016994c4c1ff7034a6adcc34166cc071a383fa94340cd452318de"
+    },
+    "exportsManifest": {
+      "path": ".tmp/s14-libass-exports-20261123/SHA256SUMS",
+      "sha256": "3b8a9e4263a0d8ef97c54c440d75714d958b392a89a3e42ffa0e9a6e136886f7"
+    },
+    "mesonRecipe": {
+      "path": ".tmp/s14-libass-20261123/meson.build",
+      "sha256": "de6f2e1c752400589c10135509634f60c661c2ad0474ce2cf48d805993ca80f6"
+    },
+    "sourcePreparation": {
+      "path": ".tmp/s14-libass-20261123/build-probe.py",
+      "sha256": "34169d7442a6f535ed7b747237410365255c55ea5cf1e5f7ec15e35dfd426b02"
+    },
+    "relroRebuild": {
+      "path": ".tmp/s14-libass-relro-20261123/build-relro-probe.py",
+      "sha256": "dd87486108eeb4e5a08e0598faca2569177e822ea0f9e747660cb05f696cd63e"
+    },
+    "relinkMap": {
+      "path": ".tmp/s14-libass-exports-20261123/libass.exports.map",
+      "sha256": "56c396b4a9ad65c613618ce82d1e4ffdee049c44cf57ea22b8b32382ed7fc922"
+    },
+    "libraryRelinkRecipe": {
+      "path": ".tmp/s14-libass-exports-20261123/relink.py",
+      "sha256": "7b0dcf2b8d1dda5d6cc1d1d38392019c83ef502548f77124c2aeeaf1fd195409"
+    },
+    "probeCMake": {
+      "path": ".tmp/s14-ass-bitmap-app-v2-20261123/app/entry/src/main/cpp/CMakeLists.txt",
+      "sha256": "7c1c2843e4cfb16643eed9b63365abd48c19f4335e05007165e7c01daa62173d"
+    },
+    "probeBuildProfile": {
+      "path": ".tmp/s14-ass-bitmap-app-v2-20261123/app/entry/build-profile.json5",
+      "sha256": "2285cc2d8db9c135a226144f38ab51af26a0a8fd770dd50007f114ef717d9237"
+    }
+  },
+  "sdk": {
+    "nativeSdkVersion": "26.0.0.105",
+    "clangVersion": "15.0.4",
+    "nativeNoticeSha256": "234ac32f4bd70a7ccdf16b38ad86fe54a99b42c298d88a56e5dd2c01b03cb435",
+    "llvmNoticeSha256": "636907296da575ead84810f7caa8a3c804c4416b7ef8290e3ee103277195bc04"
+  },
+  "sourceArchives": {
+    "freetype": {
+      "name": "FreeType",
+      "filename": "freetype-VER-2-13-3.tar.gz",
+      "url": "https://codeload.github.com/freetype/freetype/tar.gz/refs/tags/VER-2-13-3",
+      "sha256": "bc5c898e4756d373e0d991bab053036c5eb2aa7c0d5c67e8662ddc6da40c4103",
+      "folder": "freetype-VER-2-13-3",
+      "subproject": "freetype",
+      "archivePath": ".tmp/s14-libass-20261123/downloads/freetype-VER-2-13-3.tar.gz",
+      "matchedNoticeFiles": [
+        {
+          "path": "resources/rawfile/notices/freetype-LICENSE.txt",
+          "upstreamMember": "LICENSE.TXT",
+          "sha256": "2e3bbb7d7c5c396368dd0853a790ec29ce5b8647163dde42a0493fb0d6556b2b"
+        },
+        {
+          "path": "resources/rawfile/notices/freetype-FTL.txt",
+          "upstreamMember": "docs/FTL.TXT",
+          "sha256": "08c135755dd589039470f1fdbb400daaabaaa50d0b366d19cebff4d22986baa1"
+        },
+        {
+          "path": "resources/rawfile/notices/freetype-BDF.txt",
+          "upstreamMember": "src/bdf/README",
+          "sha256": "7984455e7e5a9faba3797c8bf095fbe10cc846316b7320aff8c58402e22b82fe"
+        },
+        {
+          "path": "resources/rawfile/notices/freetype-PCF.txt",
+          "upstreamMember": "src/pcf/README",
+          "sha256": "18d9782898d9eac04476e2f744678137b2a889689ed3e923e052fc396a86f86b"
+        }
+      ],
+      "checkedSourceFiles": [
+        {
+          "path": ".tmp/s14-libass-20261123/subprojects/freetype/src/truetype/ttgxvar.c",
+          "sha256": "2d59b2fd7102a77a58459131df709f386e309a5dc6e7a5e8051c37af85097722"
+        },
+        {
+          "path": ".tmp/s14-libass-20261123/subprojects/freetype/src/cid/cidload.c",
+          "sha256": "ca5b9411a9f617db795a432cada72032e2fcf7c89947095f1697c8689963b2ab"
+        }
+      ]
+    },
+    "harfbuzz": {
+      "name": "HarfBuzz",
+      "filename": "harfbuzz-10.4.0.tar.xz",
+      "url": "https://github.com/harfbuzz/harfbuzz/releases/download/10.4.0/harfbuzz-10.4.0.tar.xz",
+      "sha256": "480b6d25014169300669aa1fc39fb356c142d5028324ea52b3a27648b9beaad8",
+      "folder": "harfbuzz-10.4.0",
+      "subproject": "harfbuzz",
+      "archivePath": ".tmp/s14-libass-20261123/downloads/harfbuzz-10.4.0.tar.xz",
+      "matchedNoticeFiles": [
+        {
+          "path": "resources/rawfile/notices/harfbuzz-COPYING.txt",
+          "upstreamMember": "COPYING",
+          "sha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64"
+        },
+        {
+          "path": "resources/rawfile/notices/harfbuzz-MS-USE-COPYING.txt",
+          "upstreamMember": "src/ms-use/COPYING",
+          "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+        }
+      ],
+      "checkedSourceFiles": [
+        {
+          "path": ".tmp/s14-libass-20261123/subprojects/harfbuzz/src/hb-buffer.cc",
+          "sha256": "912be2c181eb35e8fe7f6ede99f1909cdffe17b719169ff75c244919e3a6309e"
+        },
+        {
+          "path": ".tmp/s14-libass-20261123/subprojects/harfbuzz/src/hb-ft.cc",
+          "sha256": "7e9f432498e3720bdbbbdef4bd3f3baf6502d6c96ab74380d2786d12cb536c76"
+        },
+        {
+          "path": ".tmp/s14-libass-20261123/subprojects/harfbuzz/src/hb-ot-cmap-table.hh",
+          "sha256": "b7639c373a1388a6fe9ca9d9c0f1eeedc16f840dc245f7a792d4627785dfa8aa"
+        },
+        {
+          "path": ".tmp/s14-libass-20261123/subprojects/harfbuzz/src/hb-ucd-table.hh",
+          "sha256": "af759067a4e14e75661befb6531f38c0ac17419776a3c1d1fa3e4a6943e9ad33"
+        },
+        {
+          "path": ".tmp/s14-libass-20261123/subprojects/harfbuzz/src/hb-ot-shaper-use-table.hh",
+          "sha256": "07c3268e54debd43b340f6aca1ac8ecf5dc15573ba1d85cbfab014d9f4d85d9d"
+        }
+      ]
+    },
+    "fribidi": {
+      "name": "FriBidi",
+      "filename": "fribidi-1.0.18.tar.xz",
+      "url": "https://github.com/fribidi/fribidi/releases/download/v1.0.18/fribidi-1.0.18.tar.xz",
+      "sha256": "1de5e8073d035388b71d0b2d452b1da1f8caeea8a7702997b401fe1b6250727f",
+      "folder": "fribidi-1.0.18",
+      "subproject": "fribidi",
+      "archivePath": ".tmp/s14-libass-20261123/downloads/fribidi-1.0.18.tar.xz",
+      "matchedNoticeFiles": [
+        {
+          "path": "resources/rawfile/notices/fribidi-COPYING.txt",
+          "upstreamMember": "COPYING",
+          "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95"
+        },
+        {
+          "path": "resources/rawfile/notices/fribidi-UCD-ReadMe.txt",
+          "upstreamMember": "gen.tab/unidata/ReadMe.txt",
+          "sha256": "b0ea442f29dee90584aacd3665a6e1ce87ffc917a4d31f34e1916d2d6f7f9205"
+        }
+      ],
+      "checkedSourceFiles": [
+        {
+          "path": ".tmp/s14-libass-20261123/subprojects/fribidi/lib/fribidi.c",
+          "sha256": "b8085c26cc13a2ac886855525de436daeb630c3b60b468a8c41d4aee15e6b0fe"
+        }
+      ]
+    },
+    "libass": {
+      "name": "libass",
+      "filename": "libass-0.17.5.tar.xz",
+      "url": "https://github.com/libass/libass/releases/download/0.17.5/libass-0.17.5.tar.xz",
+      "sha256": "2dca25c0e0c837ddf00b52011b3f82cac1e4ddd3ad018227806b0c2288864acc",
+      "folder": "libass-0.17.5",
+      "subproject": "libass",
+      "archivePath": ".tmp/s14-libass-20261123/downloads/libass-0.17.5.tar.xz",
+      "matchedNoticeFiles": [
+        {
+          "path": "resources/rawfile/notices/libass-COPYING.txt",
+          "upstreamMember": "COPYING",
+          "sha256": "f7e30699d02798351e7f839e3d3bfeb29ce65e44efa7735c225464c4fd7dfe9c"
+        }
+      ],
+      "checkedSourceFiles": [
+        {
+          "path": ".tmp/s14-libass-20261123/subprojects/libass/libass/ass_outline.c",
+          "sha256": "c1ca957be64f4b4dfbd0b025738cd0d94dd83fae80bfbe992dd096bceba11661"
+        },
+        {
+          "path": ".tmp/s14-libass-20261123/subprojects/libass/libass/ass_render.c",
+          "sha256": "20705ef4101c09080f4d27798bf6e04cce0fa40dbebd073c9c7480ca8ab36440"
+        },
+        {
+          "path": ".tmp/s14-libass-20261123/subprojects/libass/libass/ass_shaper.c",
+          "sha256": "29872fc346f9e2dd1be3e8e29d724d0fdacf21bfcc25adeba9751d25d3c99776"
+        }
+      ]
+    },
+    "dejavu": {
+      "name": "DejaVu Sans fixture",
+      "filename": "dejavu-fonts-ttf-2.37.tar.bz2",
+      "url": "https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.tar.bz2",
+      "sha256": "fa9ca4d13871dd122f61258a80d01751d603b4d3ee14095d65453b4e846e17d7",
+      "folder": "dejavu-fonts-ttf-2.37",
+      "archivePath": ".tmp/s14-libass-20261123/downloads/dejavu-fonts-ttf-2.37.tar.bz2",
+      "matchedNoticeFiles": [
+        {
+          "path": "resources/rawfile/dejavu-LICENSE.txt",
+          "upstreamMember": "LICENSE",
+          "sha256": "7a083b136e64d064794c3419751e5c7dd10d2f64c108fe5ba161eae5e5958a93"
+        }
+      ],
+      "checkedSourceFiles": []
+    },
+    "unicode": {
+      "name": "Unicode Character Database",
+      "version": {
+        "FriBidi": "18.0.0",
+        "HarfBuzz": "16.0.0"
+      },
+      "bundledLicenseSha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+      "url": "https://www.unicode.org/license.txt"
+    }
+  },
+  "nonDistributionBuildInputs": [
+    {
+      "name": "Meson build tool",
+      "filename": "meson-1.7.2-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/e5/2b/46bda4ef5a7ae4135dbfe27fc0368c44e5a349a897a54fdf2cedb8dcb66e/meson-1.7.2-py3-none-any.whl",
+      "sha256": "82c6818dc81743c96de3a458f06175776ebfde4081195ea31ea6971838f25e38",
+      "archivePath": ".tmp/s14-libass-20261123/downloads/meson-1.7.2-py3-none-any.whl"
+    }
+  ],
+  "members": {
+    ".pages.info": {
+      "length": 1056,
+      "sha256": "2caac290fc1b732f712d391c363845abd6916661d519c94a34a84a673fae6e2d"
+    },
+    "ets/modules.abc": {
+      "length": 53804,
+      "sha256": "c0581e6deff17ceb405c589c913ba29c7a24ab1e62cce48d139dc4c4ecd5a8e5"
+    },
+    "ets/sourceMaps.map": {
+      "length": 29548,
+      "sha256": "b57b53c3f6c749d762836ab7ef895a56b704f27c13aa1309196deb86f710d4f0"
+    },
+    "libs/arm64-v8a/libass.so.9": {
+      "length": 202784,
+      "sha256": "1120c582c04333749614b54224860b9ca70e70848ad6f85895c29d31b4ee269c"
+    },
+    "libs/arm64-v8a/libfreetype.so.6": {
+      "length": 749232,
+      "sha256": "a02eaa7a843b42b3f9b3b5b55c0e453786c2edcda5013cae3725bcfdedb55fa1"
+    },
+    "libs/arm64-v8a/libfribidi.so.0": {
+      "length": 129056,
+      "sha256": "94d736213f5c2ec392cc1afbd9724c23aa03a4d4c513ef6f36fc1b0b65f56a13"
+    },
+    "libs/arm64-v8a/libharfbuzz.so.0": {
+      "length": 1320320,
+      "sha256": "44e762094d56ac04e6ac933f76fdd08a329b06984b9c7433bfd9bbfb3a0d27a4"
+    },
+    "libs/arm64-v8a/libsubtitleass.so": {
+      "length": 1887184,
+      "sha256": "9bf28dc791de2e154d72bbe5a45a5aa05e88f7bd57976a4ccc929c5cb7bddcb6"
+    },
+    "libs/x86_64/libass.so.9": {
+      "length": 235384,
+      "sha256": "5b83427e0cce734c1470711f008c1c6321302aec69ad4a3f2441b18cb2340cf7"
+    },
+    "libs/x86_64/libfreetype.so.6": {
+      "length": 799672,
+      "sha256": "1774a74c851f6f29f5f689928428b6932e4464cbd40d7c845efcaaf615595b2a"
+    },
+    "libs/x86_64/libfribidi.so.0": {
+      "length": 129576,
+      "sha256": "e98b51f6a8304023bc18539f18637c0907db1a8c98f37bba0b9a6bede109ecf9"
+    },
+    "libs/x86_64/libharfbuzz.so.0": {
+      "length": 1316824,
+      "sha256": "9c4e54a3c61a9ce12188f08403e2fb8434dd422519ba6bcdd9b37b205661dbdc"
+    },
+    "libs/x86_64/libsubtitleass.so": {
+      "length": 1778792,
+      "sha256": "dea7d98e65e3231904b59c768dede3f9a7434d05fda57f73eab4ebbd7e611b51"
+    },
+    "module.json": {
+      "length": 1355,
+      "sha256": "86472da8b6fafcca41fb07dc94b8af3d5c109ba97faa090f09c4b5998b94ce27"
+    },
+    "pack.info": {
+      "length": 564,
+      "sha256": "b95272bd550c3cebed136579585922ad3ef722b030d3916ca36e596d3825aee7"
+    },
+    "pkgContextInfo.json": {
+      "length": 290,
+      "sha256": "71f743549b3c88b79aff7c53ce17bf873faa7d2136b08eb24a4aef4128e7a284"
+    },
+    "resources.index": {
+      "length": 576,
+      "sha256": "232a74b08c013c65238007d62234879d8aa5e03c55b2bf72a8c5e2184316b9de"
+    },
+    "resources/base/media/app_icon.png": {
+      "length": 15111,
+      "sha256": "4160553bceb84c45f36bc63eb5237b652078523b5af9757766bfbda8bb06d42d"
+    },
+    "resources/base/profile/main_pages.json": {
+      "length": 23,
+      "sha256": "93846868ae31b5507d3e0675b3a364dab27a9e2ea7edb2a39c9a2bb70846d1f6"
+    },
+    "resources/rawfile/DejaVuSans.ttf": {
+      "length": 757076,
+      "sha256": "7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954"
+    },
+    "resources/rawfile/dejavu-LICENSE.txt": {
+      "length": 8816,
+      "sha256": "7a083b136e64d064794c3419751e5c7dd10d2f64c108fe5ba161eae5e5958a93"
+    },
+    "resources/rawfile/moving.ass": {
+      "length": 621,
+      "sha256": "811450a192287455c0e607d3c99c2fa779df8dca80bec7aef17dc543efca2cec"
+    },
+    "resources/rawfile/notices/freetype-BDF.txt": {
+      "length": 5972,
+      "sha256": "7984455e7e5a9faba3797c8bf095fbe10cc846316b7320aff8c58402e22b82fe"
+    },
+    "resources/rawfile/notices/freetype-FTL.txt": {
+      "length": 6743,
+      "sha256": "08c135755dd589039470f1fdbb400daaabaaa50d0b366d19cebff4d22986baa1"
+    },
+    "resources/rawfile/notices/freetype-LICENSE.txt": {
+      "length": 2074,
+      "sha256": "2e3bbb7d7c5c396368dd0853a790ec29ce5b8647163dde42a0493fb0d6556b2b"
+    },
+    "resources/rawfile/notices/freetype-PCF.txt": {
+      "length": 3311,
+      "sha256": "18d9782898d9eac04476e2f744678137b2a889689ed3e923e052fc396a86f86b"
+    },
+    "resources/rawfile/notices/fribidi-COPYING.txt": {
+      "length": 26419,
+      "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95"
+    },
+    "resources/rawfile/notices/fribidi-UCD-ReadMe.txt": {
+      "length": 729,
+      "sha256": "b0ea442f29dee90584aacd3665a6e1ce87ffc917a4d31f34e1916d2d6f7f9205"
+    },
+    "resources/rawfile/notices/harfbuzz-COPYING.txt": {
+      "length": 1971,
+      "sha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64"
+    },
+    "resources/rawfile/notices/harfbuzz-MS-USE-COPYING.txt": {
+      "length": 1141,
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    "resources/rawfile/notices/libass-COPYING.txt": {
+      "length": 755,
+      "sha256": "f7e30699d02798351e7f839e3d3bfeb29ce65e44efa7735c225464c4fd7dfe9c"
+    },
+    "resources/rawfile/notices/unicode-data-LICENSE.txt": {
+      "length": 1995,
+      "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+    }
+  },
+  "abis": {
+    "arm64-v8a": {
+      "elf": {
+        "libass.so.9": {
+          "path": "libs/arm64-v8a/libass.so.9",
+          "length": 202784,
+          "sha256": "1120c582c04333749614b54224860b9ca70e70848ad6f85895c29d31b4ee269c",
+          "machine": "AArch64",
+          "soname": [
+            "libass.so.9"
+          ],
+          "needed": [
+            "libfreetype.so.6",
+            "libfribidi.so.0",
+            "libharfbuzz.so.0",
+            "libc.so"
+          ],
+          "runpath": [
+            "$ORIGIN"
+          ],
+          "loadAlignments": [
+            "0x4000",
+            "0x4000",
+            "0x4000",
+            "0x4000"
+          ],
+          "relro": true,
+          "bindNow": true,
+          "nonExecutableStack": true,
+          "gnuBuildId": null,
+          "selectedDefinedSymbols": {
+            "ass_read_memory": true,
+            "ass_render_frame": true,
+            "ass_outline_construct": true,
+            "FT_Get_Var_Design_Coordinates": false,
+            "TT_Get_Var_Design": false,
+            "tt_var_load_item_variation_store": false,
+            "cid_face_init": false,
+            "cid_read_subrs": false,
+            "hb_buffer_add_utf32": false,
+            "hb_buffer_set_message_func": false,
+            "hb_ft_get_glyph_h_advances": false,
+            "hb_cairo_glyphs_from_buffer": false,
+            "hb_subset_preprocess": false,
+            "hb_wasm_shape": false,
+            "_Unwind_Resume": false,
+            "__cxa_throw": false
+          },
+          "definedSdkCxxSymbols": 0,
+          "definedDynamicSymbols": [
+            "ass_add_font",
+            "ass_alloc_event",
+            "ass_alloc_style",
+            "ass_clear_fonts",
+            "ass_configure_prune",
+            "ass_flush_events",
+            "ass_fonts_update",
+            "ass_free",
+            "ass_free_event",
+            "ass_free_style",
+            "ass_free_track",
+            "ass_get_available_font_providers",
+            "ass_library_done",
+            "ass_library_init",
+            "ass_library_version",
+            "ass_malloc",
+            "ass_new_track",
+            "ass_process_chunk",
+            "ass_process_codec_private",
+            "ass_process_data",
+            "ass_process_force_style",
+            "ass_prune_events",
+            "ass_read_file",
+            "ass_read_memory",
+            "ass_read_styles",
+            "ass_render_frame",
+            "ass_renderer_done",
+            "ass_renderer_init",
+            "ass_set_aspect_ratio",
+            "ass_set_cache_limits",
+            "ass_set_check_readorder",
+            "ass_set_extract_fonts",
+            "ass_set_font_scale",
+            "ass_set_fonts",
+            "ass_set_fonts_dir",
+            "ass_set_frame_size",
+            "ass_set_hinting",
+            "ass_set_line_position",
+            "ass_set_line_spacing",
+            "ass_set_margins",
+            "ass_set_message_cb",
+            "ass_set_pixel_aspect",
+            "ass_set_selective_style_override",
+            "ass_set_selective_style_override_enabled",
+            "ass_set_shaper",
+            "ass_set_storage_size",
+            "ass_set_style_overrides",
+            "ass_set_use_margins",
+            "ass_step_sub",
+            "ass_track_set_feature"
+          ]
+        },
+        "libfreetype.so.6": {
+          "path": "libs/arm64-v8a/libfreetype.so.6",
+          "length": 749232,
+          "sha256": "a02eaa7a843b42b3f9b3b5b55c0e453786c2edcda5013cae3725bcfdedb55fa1",
+          "machine": "AArch64",
+          "soname": [
+            "libfreetype.so.6"
+          ],
+          "needed": [
+            "libc.so"
+          ],
+          "runpath": [],
+          "loadAlignments": [
+            "0x4000",
+            "0x4000",
+            "0x4000",
+            "0x4000"
+          ],
+          "relro": true,
+          "bindNow": true,
+          "nonExecutableStack": true,
+          "gnuBuildId": null,
+          "selectedDefinedSymbols": {
+            "ass_read_memory": false,
+            "ass_render_frame": false,
+            "ass_outline_construct": false,
+            "FT_Get_Var_Design_Coordinates": true,
+            "TT_Get_Var_Design": true,
+            "tt_var_load_item_variation_store": true,
+            "cid_face_init": true,
+            "cid_read_subrs": true,
+            "hb_buffer_add_utf32": false,
+            "hb_buffer_set_message_func": false,
+            "hb_ft_get_glyph_h_advances": false,
+            "hb_cairo_glyphs_from_buffer": false,
+            "hb_subset_preprocess": false,
+            "hb_wasm_shape": false,
+            "_Unwind_Resume": false,
+            "__cxa_throw": false
+          },
+          "definedSdkCxxSymbols": 0,
+          "definedDynamicSymbolCount": 221
+        },
+        "libfribidi.so.0": {
+          "path": "libs/arm64-v8a/libfribidi.so.0",
+          "length": 129056,
+          "sha256": "94d736213f5c2ec392cc1afbd9724c23aa03a4d4c513ef6f36fc1b0b65f56a13",
+          "machine": "AArch64",
+          "soname": [
+            "libfribidi.so.0"
+          ],
+          "needed": [
+            "libc.so"
+          ],
+          "runpath": [],
+          "loadAlignments": [
+            "0x4000",
+            "0x4000",
+            "0x4000",
+            "0x4000"
+          ],
+          "relro": true,
+          "bindNow": true,
+          "nonExecutableStack": true,
+          "gnuBuildId": null,
+          "selectedDefinedSymbols": {
+            "ass_read_memory": false,
+            "ass_render_frame": false,
+            "ass_outline_construct": false,
+            "FT_Get_Var_Design_Coordinates": false,
+            "TT_Get_Var_Design": false,
+            "tt_var_load_item_variation_store": false,
+            "cid_face_init": false,
+            "cid_read_subrs": false,
+            "hb_buffer_add_utf32": false,
+            "hb_buffer_set_message_func": false,
+            "hb_ft_get_glyph_h_advances": false,
+            "hb_cairo_glyphs_from_buffer": false,
+            "hb_subset_preprocess": false,
+            "hb_wasm_shape": false,
+            "_Unwind_Resume": false,
+            "__cxa_throw": false
+          },
+          "definedSdkCxxSymbols": 0,
+          "definedDynamicSymbolCount": 38
+        },
+        "libharfbuzz.so.0": {
+          "path": "libs/arm64-v8a/libharfbuzz.so.0",
+          "length": 1320320,
+          "sha256": "44e762094d56ac04e6ac933f76fdd08a329b06984b9c7433bfd9bbfb3a0d27a4",
+          "machine": "AArch64",
+          "soname": [
+            "libharfbuzz.so.0"
+          ],
+          "needed": [
+            "libfreetype.so.6",
+            "libc.so"
+          ],
+          "runpath": [
+            "$ORIGIN"
+          ],
+          "loadAlignments": [
+            "0x4000",
+            "0x4000",
+            "0x4000",
+            "0x4000"
+          ],
+          "relro": true,
+          "bindNow": true,
+          "nonExecutableStack": true,
+          "gnuBuildId": null,
+          "selectedDefinedSymbols": {
+            "ass_read_memory": false,
+            "ass_render_frame": false,
+            "ass_outline_construct": false,
+            "FT_Get_Var_Design_Coordinates": false,
+            "TT_Get_Var_Design": false,
+            "tt_var_load_item_variation_store": false,
+            "cid_face_init": false,
+            "cid_read_subrs": false,
+            "hb_buffer_add_utf32": true,
+            "hb_buffer_set_message_func": true,
+            "hb_ft_get_glyph_h_advances": true,
+            "hb_cairo_glyphs_from_buffer": false,
+            "hb_subset_preprocess": false,
+            "hb_wasm_shape": false,
+            "_Unwind_Resume": false,
+            "__cxa_throw": false
+          },
+          "definedSdkCxxSymbols": 0,
+          "definedDynamicSymbolCount": 508
+        },
+        "libsubtitleass.so": {
+          "path": "libs/arm64-v8a/libsubtitleass.so",
+          "length": 1887184,
+          "sha256": "9bf28dc791de2e154d72bbe5a45a5aa05e88f7bd57976a4ccc929c5cb7bddcb6",
+          "machine": "AArch64",
+          "soname": [
+            "libsubtitleass.so"
+          ],
+          "needed": [
+            "libdeviceinfo_ndk.z.so",
+            "libass.so.9",
+            "libfreetype.so.6",
+            "libharfbuzz.so.0",
+            "libfribidi.so.0",
+            "libace_napi.z.so",
+            "libc.so"
+          ],
+          "runpath": [
+            "$ORIGIN"
+          ],
+          "loadAlignments": [
+            "0x4000",
+            "0x4000",
+            "0x4000",
+            "0x4000"
+          ],
+          "relro": true,
+          "bindNow": true,
+          "nonExecutableStack": true,
+          "gnuBuildId": "d49c96cfa73cad9a1c824f63b2e388f8323b9987",
+          "selectedDefinedSymbols": {
+            "ass_read_memory": false,
+            "ass_render_frame": false,
+            "ass_outline_construct": false,
+            "FT_Get_Var_Design_Coordinates": false,
+            "TT_Get_Var_Design": false,
+            "tt_var_load_item_variation_store": false,
+            "cid_face_init": false,
+            "cid_read_subrs": false,
+            "hb_buffer_add_utf32": false,
+            "hb_buffer_set_message_func": false,
+            "hb_ft_get_glyph_h_advances": false,
+            "hb_cairo_glyphs_from_buffer": false,
+            "hb_subset_preprocess": false,
+            "hb_wasm_shape": false,
+            "_Unwind_Resume": true,
+            "__cxa_throw": true
+          },
+          "definedSdkCxxSymbols": 482,
+          "definedDynamicSymbolCount": 395
+        }
+      },
+      "configuration": {
+        "options": {
+          "debug": false,
+          "buildtype": "release",
+          "default_library": "shared",
+          "b_ndebug": "if-release",
+          "freetype:brotli": "disabled",
+          "freetype:bzip2": "disabled",
+          "freetype:png": "disabled",
+          "freetype:zlib": "disabled",
+          "freetype:harfbuzz": "disabled",
+          "harfbuzz:wasm": "disabled",
+          "harfbuzz:cairo": "disabled",
+          "harfbuzz:freetype": "enabled",
+          "fribidi:bin": false,
+          "libass:fontconfig": "disabled",
+          "libass:asm": "disabled"
+        },
+        "buildOptionsFile": {
+          "path": ".tmp/s14-libass-20261123/build/arm64-v8a/meson-info/intro-buildoptions.json",
+          "sha256": "fd7f66d3e1b7e2af591af0331c0cc90147840d9c2fb6fced9a27bfa04726cdb9"
+        },
+        "compileCommandsFile": {
+          "path": ".tmp/s14-libass-20261123/build/arm64-v8a/compile_commands.json",
+          "sha256": "d8f903141f761fe015bf6f7181da19a7a54a789613e84035354c4b141e78d6b6"
+        },
+        "selectedCompileUnits": {
+          "ass_render.c": [
+            "subprojects/libass/libass/libass.so.9.4.2.p/ass_render.c.o"
+          ],
+          "hb-buffer.cc": [
+            "subprojects/harfbuzz/src/libharfbuzz.so.0.61040.0.p/hb-buffer.cc.o"
+          ],
+          "hb-cairo.cc": [],
+          "hb-ft.cc": [
+            "subprojects/harfbuzz/src/libharfbuzz.so.0.61040.0.p/hb-ft.cc.o"
+          ],
+          "hb-ot-face.cc": [
+            "subprojects/harfbuzz/src/libharfbuzz.so.0.61040.0.p/hb-ot-face.cc.o"
+          ],
+          "hb-ot-shaper-use.cc": [
+            "subprojects/harfbuzz/src/libharfbuzz.so.0.61040.0.p/hb-ot-shaper-use.cc.o"
+          ],
+          "hb-subset.cc": [
+            "subprojects/harfbuzz/src/libharfbuzz-subset.so.0.61040.0.p/hb-subset.cc.o"
+          ],
+          "hb-wasm-shape.cc": [],
+          "truetype.c": [
+            "subprojects/freetype/libfreetype.so.6.20.2.p/src_truetype_truetype.c.o"
+          ],
+          "type1cid.c": [
+            "subprojects/freetype/libfreetype.so.6.20.2.p/src_cid_type1cid.c.o"
+          ]
+        },
+        "freeTypeOptionsFile": {
+          "path": ".tmp/s14-libass-20261123/build/arm64-v8a/subprojects/freetype/ftoption.h",
+          "sha256": "e5337d85fb82c1bafaa27d13cabf3a46532c2b365b3bb5ff1c71080c357448e7"
+        },
+        "freeTypeModulesFile": {
+          "path": ".tmp/s14-libass-20261123/build/arm64-v8a/subprojects/freetype/ftmodule.h",
+          "sha256": "7d94e3bb2ee638220139a5dd0573b05fce825e9a9af8b672eceafcc3f52da2ba"
+        },
+        "freeTypeGxVariationEnabled": true,
+        "freeTypeCidModule": true,
+        "freeTypeBdfPcfModules": true,
+        "harfBuzzConfig": {
+          "path": ".tmp/s14-libass-20261123/build/arm64-v8a/subprojects/harfbuzz/config.h",
+          "sha256": "5fde0ed73a9884af5b065322e6794f78a6c4b76e75f2707af0722407794e4ca9"
+        },
+        "friBidiConfig": {
+          "path": ".tmp/s14-libass-20261123/build/arm64-v8a/subprojects/fribidi/lib/fribidi-config.h",
+          "sha256": "6ecabc7ad2d28f820f3fc1a98a9f25df7d493639afd38f710c56420bb15434fb"
+        },
+        "libassConfig": {
+          "path": ".tmp/s14-libass-20261123/build/arm64-v8a/subprojects/libass/config.h",
+          "sha256": "9426daa1f286b68b8b7ef0aa9d37d2cb2770b83d44f1756276e42fb39a5d0424"
+        },
+        "wrapperNinjaFile": {
+          "path": ".tmp/s14-ass-bitmap-app-v2-20261123/app/entry/.cxx/default/default/debug/arm64-v8a/build.ninja",
+          "sha256": "adb03b33d642d9a9d0406cfc9070a4d3480f52f3edb4f13cd421a12e4e008353"
+        },
+        "wrapperLinkFlags": [
+          "LINK_FLAGS = --rtlib=compiler-rt -fuse-ld=lld -static-libstdc++ -Wl,--build-id=sha1 -Wl,--warn-shared-textrel -Wl,--fatal-warnings -lunwind -Wl,--no-undefined -Qunused-arguments -Wl,-z,noexecstack -ldeviceinfo_ndk.z   -Xlinker -T -Xlinker E:/work/project/hy-player/.tmp/s14-ass-bitmap-app-v2-20261123/app/entry/src/main/cpp/relro-padding.ld -Wl,-z,defs -Wl,-z,relro,-z,now -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384 -Wl,-z,noexecstack"
+        ],
+        "sdkStaticArchiveCandidates": {
+          "llvm/lib/aarch64-linux-ohos/libc++.a": "52e59afca841c33337dc4b95d3bde412961cda1ea19aeaf6ac7d4a2b84f6f78d",
+          "llvm/lib/aarch64-linux-ohos/libc++abi.a": "7af98e184102fab2db92147174a7b2d9ccc3d60dfa76b0080961d027e078c813",
+          "llvm/lib/aarch64-linux-ohos/libunwind.a": "36c3afeadfaab306eea0e8acff5cba213f30f6c76b5a196684aa108a05c42b1a",
+          "llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a": "51c8cc8882e15cf1ab9acc04a10f89cd6f970a95eb744154f85c725a2276379a"
+        }
+      }
+    },
+    "x86_64": {
+      "elf": {
+        "libass.so.9": {
+          "path": "libs/x86_64/libass.so.9",
+          "length": 235384,
+          "sha256": "5b83427e0cce734c1470711f008c1c6321302aec69ad4a3f2441b18cb2340cf7",
+          "machine": "Advanced Micro Devices X86-64",
+          "soname": [
+            "libass.so.9"
+          ],
+          "needed": [
+            "libfreetype.so.6",
+            "libfribidi.so.0",
+            "libharfbuzz.so.0",
+            "libc.so"
+          ],
+          "runpath": [
+            "$ORIGIN"
+          ],
+          "loadAlignments": [
+            "0x4000",
+            "0x4000",
+            "0x4000",
+            "0x4000"
+          ],
+          "relro": true,
+          "bindNow": true,
+          "nonExecutableStack": true,
+          "gnuBuildId": null,
+          "selectedDefinedSymbols": {
+            "ass_read_memory": true,
+            "ass_render_frame": true,
+            "ass_outline_construct": true,
+            "FT_Get_Var_Design_Coordinates": false,
+            "TT_Get_Var_Design": false,
+            "tt_var_load_item_variation_store": false,
+            "cid_face_init": false,
+            "cid_read_subrs": false,
+            "hb_buffer_add_utf32": false,
+            "hb_buffer_set_message_func": false,
+            "hb_ft_get_glyph_h_advances": false,
+            "hb_cairo_glyphs_from_buffer": false,
+            "hb_subset_preprocess": false,
+            "hb_wasm_shape": false,
+            "_Unwind_Resume": false,
+            "__cxa_throw": false
+          },
+          "definedSdkCxxSymbols": 0,
+          "definedDynamicSymbols": [
+            "ass_add_font",
+            "ass_alloc_event",
+            "ass_alloc_style",
+            "ass_clear_fonts",
+            "ass_configure_prune",
+            "ass_flush_events",
+            "ass_fonts_update",
+            "ass_free",
+            "ass_free_event",
+            "ass_free_style",
+            "ass_free_track",
+            "ass_get_available_font_providers",
+            "ass_library_done",
+            "ass_library_init",
+            "ass_library_version",
+            "ass_malloc",
+            "ass_new_track",
+            "ass_process_chunk",
+            "ass_process_codec_private",
+            "ass_process_data",
+            "ass_process_force_style",
+            "ass_prune_events",
+            "ass_read_file",
+            "ass_read_memory",
+            "ass_read_styles",
+            "ass_render_frame",
+            "ass_renderer_done",
+            "ass_renderer_init",
+            "ass_set_aspect_ratio",
+            "ass_set_cache_limits",
+            "ass_set_check_readorder",
+            "ass_set_extract_fonts",
+            "ass_set_font_scale",
+            "ass_set_fonts",
+            "ass_set_fonts_dir",
+            "ass_set_frame_size",
+            "ass_set_hinting",
+            "ass_set_line_position",
+            "ass_set_line_spacing",
+            "ass_set_margins",
+            "ass_set_message_cb",
+            "ass_set_pixel_aspect",
+            "ass_set_selective_style_override",
+            "ass_set_selective_style_override_enabled",
+            "ass_set_shaper",
+            "ass_set_storage_size",
+            "ass_set_style_overrides",
+            "ass_set_use_margins",
+            "ass_step_sub",
+            "ass_track_set_feature"
+          ]
+        },
+        "libfreetype.so.6": {
+          "path": "libs/x86_64/libfreetype.so.6",
+          "length": 799672,
+          "sha256": "1774a74c851f6f29f5f689928428b6932e4464cbd40d7c845efcaaf615595b2a",
+          "machine": "Advanced Micro Devices X86-64",
+          "soname": [
+            "libfreetype.so.6"
+          ],
+          "needed": [
+            "libc.so"
+          ],
+          "runpath": [],
+          "loadAlignments": [
+            "0x4000",
+            "0x4000",
+            "0x4000",
+            "0x4000"
+          ],
+          "relro": true,
+          "bindNow": true,
+          "nonExecutableStack": true,
+          "gnuBuildId": null,
+          "selectedDefinedSymbols": {
+            "ass_read_memory": false,
+            "ass_render_frame": false,
+            "ass_outline_construct": false,
+            "FT_Get_Var_Design_Coordinates": true,
+            "TT_Get_Var_Design": true,
+            "tt_var_load_item_variation_store": true,
+            "cid_face_init": true,
+            "cid_read_subrs": true,
+            "hb_buffer_add_utf32": false,
+            "hb_buffer_set_message_func": false,
+            "hb_ft_get_glyph_h_advances": false,
+            "hb_cairo_glyphs_from_buffer": false,
+            "hb_subset_preprocess": false,
+            "hb_wasm_shape": false,
+            "_Unwind_Resume": false,
+            "__cxa_throw": false
+          },
+          "definedSdkCxxSymbols": 0,
+          "definedDynamicSymbolCount": 221
+        },
+        "libfribidi.so.0": {
+          "path": "libs/x86_64/libfribidi.so.0",
+          "length": 129576,
+          "sha256": "e98b51f6a8304023bc18539f18637c0907db1a8c98f37bba0b9a6bede109ecf9",
+          "machine": "Advanced Micro Devices X86-64",
+          "soname": [
+            "libfribidi.so.0"
+          ],
+          "needed": [
+            "libc.so"
+          ],
+          "runpath": [],
+          "loadAlignments": [
+            "0x4000",
+            "0x4000",
+            "0x4000",
+            "0x4000"
+          ],
+          "relro": true,
+          "bindNow": true,
+          "nonExecutableStack": true,
+          "gnuBuildId": null,
+          "selectedDefinedSymbols": {
+            "ass_read_memory": false,
+            "ass_render_frame": false,
+            "ass_outline_construct": false,
+            "FT_Get_Var_Design_Coordinates": false,
+            "TT_Get_Var_Design": false,
+            "tt_var_load_item_variation_store": false,
+            "cid_face_init": false,
+            "cid_read_subrs": false,
+            "hb_buffer_add_utf32": false,
+            "hb_buffer_set_message_func": false,
+            "hb_ft_get_glyph_h_advances": false,
+            "hb_cairo_glyphs_from_buffer": false,
+            "hb_subset_preprocess": false,
+            "hb_wasm_shape": false,
+            "_Unwind_Resume": false,
+            "__cxa_throw": false
+          },
+          "definedSdkCxxSymbols": 0,
+          "definedDynamicSymbolCount": 38
+        },
+        "libharfbuzz.so.0": {
+          "path": "libs/x86_64/libharfbuzz.so.0",
+          "length": 1316824,
+          "sha256": "9c4e54a3c61a9ce12188f08403e2fb8434dd422519ba6bcdd9b37b205661dbdc",
+          "machine": "Advanced Micro Devices X86-64",
+          "soname": [
+            "libharfbuzz.so.0"
+          ],
+          "needed": [
+            "libfreetype.so.6",
+            "libc.so"
+          ],
+          "runpath": [
+            "$ORIGIN"
+          ],
+          "loadAlignments": [
+            "0x4000",
+            "0x4000",
+            "0x4000",
+            "0x4000"
+          ],
+          "relro": true,
+          "bindNow": true,
+          "nonExecutableStack": true,
+          "gnuBuildId": null,
+          "selectedDefinedSymbols": {
+            "ass_read_memory": false,
+            "ass_render_frame": false,
+            "ass_outline_construct": false,
+            "FT_Get_Var_Design_Coordinates": false,
+            "TT_Get_Var_Design": false,
+            "tt_var_load_item_variation_store": false,
+            "cid_face_init": false,
+            "cid_read_subrs": false,
+            "hb_buffer_add_utf32": true,
+            "hb_buffer_set_message_func": true,
+            "hb_ft_get_glyph_h_advances": true,
+            "hb_cairo_glyphs_from_buffer": false,
+            "hb_subset_preprocess": false,
+            "hb_wasm_shape": false,
+            "_Unwind_Resume": false,
+            "__cxa_throw": false
+          },
+          "definedSdkCxxSymbols": 0,
+          "definedDynamicSymbolCount": 508
+        },
+        "libsubtitleass.so": {
+          "path": "libs/x86_64/libsubtitleass.so",
+          "length": 1778792,
+          "sha256": "dea7d98e65e3231904b59c768dede3f9a7434d05fda57f73eab4ebbd7e611b51",
+          "machine": "Advanced Micro Devices X86-64",
+          "soname": [
+            "libsubtitleass.so"
+          ],
+          "needed": [
+            "libdeviceinfo_ndk.z.so",
+            "libass.so.9",
+            "libfreetype.so.6",
+            "libharfbuzz.so.0",
+            "libfribidi.so.0",
+            "libace_napi.z.so",
+            "libc.so"
+          ],
+          "runpath": [
+            "$ORIGIN"
+          ],
+          "loadAlignments": [
+            "0x4000",
+            "0x4000",
+            "0x4000",
+            "0x4000"
+          ],
+          "relro": true,
+          "bindNow": true,
+          "nonExecutableStack": true,
+          "gnuBuildId": "8dec86c2c6caa917c95cf11cef64efb027d165c1",
+          "selectedDefinedSymbols": {
+            "ass_read_memory": false,
+            "ass_render_frame": false,
+            "ass_outline_construct": false,
+            "FT_Get_Var_Design_Coordinates": false,
+            "TT_Get_Var_Design": false,
+            "tt_var_load_item_variation_store": false,
+            "cid_face_init": false,
+            "cid_read_subrs": false,
+            "hb_buffer_add_utf32": false,
+            "hb_buffer_set_message_func": false,
+            "hb_ft_get_glyph_h_advances": false,
+            "hb_cairo_glyphs_from_buffer": false,
+            "hb_subset_preprocess": false,
+            "hb_wasm_shape": false,
+            "_Unwind_Resume": true,
+            "__cxa_throw": true
+          },
+          "definedSdkCxxSymbols": 482,
+          "definedDynamicSymbolCount": 389
+        }
+      },
+      "configuration": {
+        "options": {
+          "debug": false,
+          "buildtype": "release",
+          "default_library": "shared",
+          "b_ndebug": "if-release",
+          "freetype:brotli": "disabled",
+          "freetype:bzip2": "disabled",
+          "freetype:png": "disabled",
+          "freetype:zlib": "disabled",
+          "freetype:harfbuzz": "disabled",
+          "harfbuzz:wasm": "disabled",
+          "harfbuzz:cairo": "disabled",
+          "harfbuzz:freetype": "enabled",
+          "fribidi:bin": false,
+          "libass:fontconfig": "disabled",
+          "libass:asm": "disabled"
+        },
+        "buildOptionsFile": {
+          "path": ".tmp/s14-libass-20261123/build/x86_64/meson-info/intro-buildoptions.json",
+          "sha256": "430e15b093607cb4c823f8dea4989b9a97e5db55810559eb2fd87947e0fd9ef0"
+        },
+        "compileCommandsFile": {
+          "path": ".tmp/s14-libass-20261123/build/x86_64/compile_commands.json",
+          "sha256": "9c2bc2e99e661437ef5d59498b2b7d2e910ebd1dccb6985e79c31a1e3a3fbe7f"
+        },
+        "selectedCompileUnits": {
+          "ass_render.c": [
+            "subprojects/libass/libass/libass.so.9.4.2.p/ass_render.c.o"
+          ],
+          "hb-buffer.cc": [
+            "subprojects/harfbuzz/src/libharfbuzz.so.0.61040.0.p/hb-buffer.cc.o"
+          ],
+          "hb-cairo.cc": [],
+          "hb-ft.cc": [
+            "subprojects/harfbuzz/src/libharfbuzz.so.0.61040.0.p/hb-ft.cc.o"
+          ],
+          "hb-ot-face.cc": [
+            "subprojects/harfbuzz/src/libharfbuzz.so.0.61040.0.p/hb-ot-face.cc.o"
+          ],
+          "hb-ot-shaper-use.cc": [
+            "subprojects/harfbuzz/src/libharfbuzz.so.0.61040.0.p/hb-ot-shaper-use.cc.o"
+          ],
+          "hb-subset.cc": [
+            "subprojects/harfbuzz/src/libharfbuzz-subset.so.0.61040.0.p/hb-subset.cc.o"
+          ],
+          "hb-wasm-shape.cc": [],
+          "truetype.c": [
+            "subprojects/freetype/libfreetype.so.6.20.2.p/src_truetype_truetype.c.o"
+          ],
+          "type1cid.c": [
+            "subprojects/freetype/libfreetype.so.6.20.2.p/src_cid_type1cid.c.o"
+          ]
+        },
+        "freeTypeOptionsFile": {
+          "path": ".tmp/s14-libass-20261123/build/x86_64/subprojects/freetype/ftoption.h",
+          "sha256": "e5337d85fb82c1bafaa27d13cabf3a46532c2b365b3bb5ff1c71080c357448e7"
+        },
+        "freeTypeModulesFile": {
+          "path": ".tmp/s14-libass-20261123/build/x86_64/subprojects/freetype/ftmodule.h",
+          "sha256": "7d94e3bb2ee638220139a5dd0573b05fce825e9a9af8b672eceafcc3f52da2ba"
+        },
+        "freeTypeGxVariationEnabled": true,
+        "freeTypeCidModule": true,
+        "freeTypeBdfPcfModules": true,
+        "harfBuzzConfig": {
+          "path": ".tmp/s14-libass-20261123/build/x86_64/subprojects/harfbuzz/config.h",
+          "sha256": "5fde0ed73a9884af5b065322e6794f78a6c4b76e75f2707af0722407794e4ca9"
+        },
+        "friBidiConfig": {
+          "path": ".tmp/s14-libass-20261123/build/x86_64/subprojects/fribidi/lib/fribidi-config.h",
+          "sha256": "6ecabc7ad2d28f820f3fc1a98a9f25df7d493639afd38f710c56420bb15434fb"
+        },
+        "libassConfig": {
+          "path": ".tmp/s14-libass-20261123/build/x86_64/subprojects/libass/config.h",
+          "sha256": "9426daa1f286b68b8b7ef0aa9d37d2cb2770b83d44f1756276e42fb39a5d0424"
+        },
+        "wrapperNinjaFile": {
+          "path": ".tmp/s14-ass-bitmap-app-v2-20261123/app/entry/.cxx/default/default/debug/x86_64/build.ninja",
+          "sha256": "8f9d4c931bca79392429b53923525ba24f4852b2f588c70842f4cbc5150f914a"
+        },
+        "wrapperLinkFlags": [
+          "LINK_FLAGS = --rtlib=compiler-rt -fuse-ld=lld -static-libstdc++ -Wl,--build-id=sha1 -Wl,--warn-shared-textrel -Wl,--fatal-warnings -lunwind -Wl,--no-undefined -Qunused-arguments -Wl,-z,noexecstack -ldeviceinfo_ndk.z   -Xlinker -T -Xlinker E:/work/project/hy-player/.tmp/s14-ass-bitmap-app-v2-20261123/app/entry/src/main/cpp/relro-padding.ld -Wl,-z,defs -Wl,-z,relro,-z,now -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384 -Wl,-z,noexecstack"
+        ],
+        "sdkStaticArchiveCandidates": {
+          "llvm/lib/x86_64-linux-ohos/libc++.a": "52e59afca841c33337dc4b95d3bde412961cda1ea19aeaf6ac7d4a2b84f6f78d",
+          "llvm/lib/x86_64-linux-ohos/libc++abi.a": "607f6d84ce0752957b95e6b9015da7c5c6186436e26cb002a7c25420ffbf7dda",
+          "llvm/lib/x86_64-linux-ohos/libunwind.a": "a96d8685f7b4fcba2399d2f158a6d22a01830bb0dece5f91dc256567b1178e3e",
+          "llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/libclang_rt.builtins.a": "9bd08450da8961ff98e3c796cb128edaa5d121fb0dda8a6e38bfddb3572e86c8"
+        }
+      }
+    }
+  }
+}

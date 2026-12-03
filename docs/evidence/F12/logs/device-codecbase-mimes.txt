@@ -1,0 +1,48 @@
+# Device libnative_media_codecbase.so MIME strings
+
+== target 5555
+86ef901ac99a014d6cd8054842d73da29de946d26c573c471ca27663b6781bf0 *entry/build/f12/tmp/codecbase.so
+video/av1
+video/avc
+video/cinepak
+video/dvvideo
+video/h263
+video/hevc
+video/mjpeg
+video/mp4v-es
+video/mpeg
+video/mpeg2
+video/msvideo1
+video/rawvideo
+video/rv30
+video/rv40
+video/vc1
+video/vp8
+video/vp9
+video/vvc
+video/wmv3
+video/wvc1
+
+== target 10001
+11e83bf49f3602e26a04ea3e45572626260d1f60f2ceaaa5433bfca9f52470e3 *entry/build/f12/tmp/codecbase24.so
+video/av1
+video/avc
+video/cinepak
+video/dvvideo
+video/h263
+video/hevc
+video/mjpeg
+video/mp4v-es
+video/mpeg
+video/mpeg2
+video/msvideo1
+video/rawvideo
+video/rv30
+video/rv40
+video/vc1
+video/vp8
+video/vp9
+video/vvc
+video/wmv3
+video/wvc1
+

@@ -1,0 +1,118 @@
+{
+  "at": "2026-11-24T22:58:28.463+08:00",
+  "exactName": "L13-1124-A.mp4",
+  "visited": [
+    {
+      "option": "浏览",
+      "shown": [
+        {
+          "text": "最近",
+          "type": "Text",
+          "id": "",
+          "bounds": "[440,225][525,274]",
+          "enabled": "true"
+        },
+        {
+          "text": "浏览",
+          "type": "Text",
+          "id": "",
+          "bounds": "[796,225][881,274]",
+          "enabled": "true"
+        },
+        {
+          "text": "完成",
+          "type": "Text",
+          "id": "",
+          "bounds": "[1092,402][1236,450]",
+          "enabled": "true"
+        }
+      ]
+    },
+    {
+      "option": "我的手机",
+      "shown": [
+        {
+          "text": "最近",
+          "type": "Text",
+          "id": "",
+          "bounds": "[440,225][525,274]",
+          "enabled": "true"
+        },
+        {
+          "text": "浏览",
+          "type": "Text",
+          "id": "",
+          "bounds": "[796,225][881,274]",
+          "enabled": "true"
+        },
+        {
+          "text": "我的手机",
+          "type": "Text",
+          "id": "",
+          "bounds": "[204,705][397,771]",
+          "enabled": "true"
+        }
+      ]
+    },
+    {
+      "option": "Download",
+      "shown": [
+        {
+          "text": "我的手机",
+          "type": "Text",
+          "id": "top_title",
+          "bounds": "[186,223][426,293]",
+          "enabled": "true"
+        },
+        {
+          "text": "Download",
+          "type": "Text",
+          "id": "",
+          "bounds": "[717,874][914,931]",
+          "enabled": "true"
+        }
+      ]
+    },
+    {
+      "option": "HyPlayer-ReleaseJoin-E13",
+      "shown": [
+        {
+          "text": "我的手机",
+          "type": "Text",
+          "id": "top_title",
+          "bounds": "[186,223][426,293]",
+          "enabled": "true"
+        },
+        {
+          "text": "我的手机",
+          "type": "Text",
+          "id": "",
+          "bounds": "[24,534][265,590]",
+          "enabled": "true"
+        },
+        {
+          "text": "Download",
+          "type": "Text",
+          "id": "",
+          "bounds": "[294,533][564,589]",
+          "enabled": "false"
+        },
+        {
+          "text": "HyPlayer-ReleaseJoin-E13",
+          "type": "Text",
+          "id": "",
+          "bounds": "[48,1840][342,1897]",
+          "enabled": "true"
+        }
+      ]
+    }
+  ],
+  "fileRow": {
+    "text": "L13-1124-A.mp4",
+    "type": "Text",
+    "id": "",
+    "bounds": "[48,1044][342,1101]",
+    "enabled": "true"
+  },
+  "selectionClicked": true
+}

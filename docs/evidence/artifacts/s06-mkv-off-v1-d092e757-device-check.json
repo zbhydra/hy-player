@@ -1,0 +1,91 @@
+{
+  "date": "2026-11-23",
+  "environment": "API 26 x86_64 M0_Phone_Land emulator",
+  "build": {
+    "signed_hap_sha256": "d092e757481ca6b3f64734ad7cc036c029559ebb1c846f7ee9fade62fc501a30",
+    "unsigned_hap_sha256": "de5b05884ccb505f727177596bc0d6c3c1e0af4629f9747e48214f08f455ce2e",
+    "ordinary_main_debug": true,
+    "input_count": 2051,
+    "source_manifest_sha256": "bf08b0c74cf556f0f3eb78aabb7fd3c99b926ffe8793d9e369b1d0946837b991",
+    "build_seconds": 18.117,
+    "reviewed_paths_sha256": {
+      "entry/src/main/ets/pages/PlayerPage.ets": "14e7e24fba64e971b54b132b9ae8615a81ace5284fed02d97b2a6db928424139",
+      "entry/src/main/resources/base/element/string.json": "21caa29ef9886526ad3558df1de03ad202c6d07da79fc9971366a81cc9b5a393",
+      "entry/src/main/resources/en_US/element/string.json": "efa0ed55ef0139209df318141f86e2996fa8e5ba4afe10d01992125967dd2024",
+      "entry/src/main/resources/zh_Hant/element/string.json": "eac1659a79a3c7abbab12914a8117be36497313bbc670017b1ccffc2c5f906e1"
+    }
+  },
+  "fixture": {
+    "bytes": 1912374,
+    "sha256": "29944fdc140db76e4161c1969d09289bf70f72e0cf7a8c76e552e4ef84469d97"
+  },
+  "observations": {
+    "naturalPlaybackSeekCount": 0,
+    "initialCue": {
+      "burnedMs": 6250,
+      "burnedFrame": 150,
+      "visibleText": "S06 中文 3"
+    },
+    "offSameFrame": {
+      "burnedMs": 6250,
+      "burnedFrame": 150,
+      "captionVisible": false,
+      "matchedVideoPixels": true,
+      "uiStatus": "内嵌字幕已在播放器中隐藏。系统未确认关闭该轨。"
+    },
+    "continuedWhileOff": {
+      "cue4WindowMs": [
+        8000,
+        10750
+      ],
+      "samples": [
+        {
+          "burnedMs": 9208,
+          "frame": 221,
+          "state": "playing"
+        },
+        {
+          "burnedMs": 9667,
+          "frame": 232,
+          "state": "paused"
+        }
+      ],
+      "captionVisibleInSamples": false
+    },
+    "explicitReselection": {
+      "selectedTrack": 3,
+      "checkedRow": true,
+      "captionVisibleInSamples": false,
+      "samples": [
+        [
+          12250,
+          294
+        ],
+        [
+          15083,
+          362
+        ]
+      ],
+      "panelStatus": "尚未收到该轨的字幕文本。可选择字幕文件。"
+    }
+  },
+  "paused_region_hashes": {
+    "syntheticVideoWithoutControls": {
+      "equal": true,
+      "beforeSha256": "115292a0a2d7092e6e5e2a69b43d435d6fb9439ef2596051a65c8e1252e37d4e",
+      "afterSha256": "115292a0a2d7092e6e5e2a69b43d435d6fb9439ef2596051a65c8e1252e37d4e"
+    },
+    "pausedCaptionRegion": {
+      "equal": false,
+      "beforeSha256": "3f5fd405435d7738c184b00dd2d4114eaea019126321bdedabef6b3414dd2c82",
+      "afterSha256": "2de5b7623c637cdb79bd7ffdfe050bc28731a4016c34f681aeb0abc7aa1dd8aa"
+    }
+  },
+  "crop_sha256": "c83f954ea36caefc646f8e96f0ca3664a13dbab3aad0744df7621dcd99d3aec6",
+  "cleanup": {
+    "ownedFixtureRemoved": true,
+    "avdStopped": true,
+    "mainRetained": true
+  },
+  "scope": "V1 actual ordinary main HAP. In-player hiding was observed in samples. Underlying track shutdown was unconfirmed. Explicit same-track reselection did not restore visible text in the two sampled cue windows."
+}

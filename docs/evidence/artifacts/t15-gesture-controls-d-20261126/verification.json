@@ -1,0 +1,57 @@
+{
+  "buildId": "12bc31ee27c69ad461bb9a14ef861e3ae2cfe9fe8552b0b44bb77ae918afe7cf",
+  "stageSeal": "25d7900eeb4915898d66038f04eddcc6df33de3c34f6abaea65c61c00a11183b",
+  "patchSha256": "68944d34d61fd13c7c17f3943e750341fc8a77d6ee79165de81dd6e315cc399e",
+  "oldCases": 304,
+  "cases": 320,
+  "addedOrSharedDeviceCaseScopes": [
+    "G-01",
+    "G-02",
+    "G-03",
+    "G-04",
+    "G-05",
+    "G-06",
+    "G-07",
+    "G-09",
+    "G-10",
+    "G-12",
+    "G-14",
+    "G-15",
+    "G-16",
+    "G-17",
+    "G-18",
+    "G-26",
+    "G-27"
+  ],
+  "remainingMissingDeviceCaseScopes": [
+    "K-01",
+    "K-03",
+    "K-04",
+    "K-08",
+    "K-10",
+    "K-14",
+    "K-26",
+    "L-05",
+    "N-01",
+    "N-06",
+    "S-01",
+    "S-09",
+    "T-01",
+    "T-08",
+    "T-12",
+    "X-01",
+    "X-07"
+  ],
+  "missingDeviceProfiles": 6,
+  "missingPerformanceResults": 8,
+  "currentBuildAcceptedResults": 0,
+  "m1A": "BLOCKED",
+  "before": [
+    "545b9cc13154251b30b36a980a75302079d43818bf45309be2ba10f56bf8ddfb",
+    "14c614ca7fe471f3c7d4e257b9d5ca65592c6e123c87a3e298696cd0fff78609"
+  ],
+  "after": [
+    "4f1753938ee109eaa6fbc3bfa348f23c74e9d56a6a85d7cafbfa20707636619f",
+    "eb6562c83da7e31c7ef784707ccdd84344791ac6eecf42582577d809858b1067"
+  ]
+}

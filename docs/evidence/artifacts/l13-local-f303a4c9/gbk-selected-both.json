@@ -1,0 +1,227 @@
+[
+  {
+    "label": "HyL13-1124-GBK",
+    "bounds": [
+      36,
+      247,
+      439,
+      303
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "匹配 2 项 · 不可用 1 项 · 网络 0 项 · 路径无效 0 项 · 重复 0 项",
+    "bounds": [
+      36,
+      327,
+      1284,
+      373
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "可一次选择多个音频或视频文件。无法按播放列表的相对路径匹配时，请在对应条目选取文件。",
+    "bounds": [
+      36,
+      553,
+      1284,
+      645
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "使用库内匹配",
+    "bounds": [
+      36,
+      825,
+      421,
+      957
+    ],
+    "type": "Button",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "true",
+    "id": ""
+  },
+  {
+    "label": "已选 2 项",
+    "bounds": [
+      36,
+      1024,
+      971,
+      1070
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "L13-1124-A.mp4",
+    "bounds": [
+      62,
+      1169,
+      194,
+      1301
+    ],
+    "type": "Checkbox",
+    "enabled": "true",
+    "checked": "true",
+    "selected": "false",
+    "clickable": "true",
+    "id": ""
+  },
+  {
+    "label": "L13-1124-A.mp4",
+    "bounds": [
+      232,
+      1149,
+      935,
+      1205
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "已关联 L13-1124-A.mp4",
+    "bounds": [
+      232,
+      1275,
+      935,
+      1321
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "L13-1124-Absent.mp4",
+    "bounds": [
+      62,
+      1351,
+      194,
+      1483
+    ],
+    "type": "Checkbox",
+    "enabled": "false",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "L13-1124-Absent.mp4",
+    "bounds": [
+      232,
+      1360,
+      935,
+      1416
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "nested/L13-1124-B.mp4",
+    "bounds": [
+      62,
+      1533,
+      194,
+      1665
+    ],
+    "type": "Checkbox",
+    "enabled": "true",
+    "checked": "true",
+    "selected": "false",
+    "clickable": "true",
+    "id": ""
+  },
+  {
+    "label": "nested/L13-1124-B.mp4",
+    "bounds": [
+      232,
+      1513,
+      935,
+      1569
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "已关联 L13-1124-B.mp4",
+    "bounds": [
+      232,
+      1639,
+      935,
+      1685
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "取消",
+    "bounds": [
+      36,
+      1788,
+      648,
+      1920
+    ],
+    "type": "Button",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "true",
+    "id": ""
+  },
+  {
+    "label": "复制并导入",
+    "bounds": [
+      672,
+      1788,
+      1284,
+      1920
+    ],
+    "type": "Button",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "true",
+    "id": ""
+  }
+]

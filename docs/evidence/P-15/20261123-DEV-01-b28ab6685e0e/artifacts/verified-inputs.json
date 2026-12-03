@@ -1,0 +1,34 @@
+{
+  "retainedBuild": {
+    "sourceInputCount": 2062,
+    "sourceManifestSha256": "546e47722cd7bf491184b3bef72d62a1829b53a34c684ee7c3a6d06ff49b0198",
+    "signedSha256": "b28ab6685e0efc31d9f8b939472a3a8a7b893cfb4fa6637a97ab40ee0d3587f7",
+    "signedArtifactPath": ".tmp/p12-v3-main-device-20261123/p12-v3-main-debug-signed.hap",
+    "installedBundle": {
+      "bundleName": "com.hy.player",
+      "versionCode": 1000000,
+      "versionName": "1.0.0",
+      "debug": true
+    },
+    "installedArchiveSha256": null,
+    "previousInstallReceipt": "artifacts/retained-build/main-install.log"
+  },
+  "fixture": {
+    "id": "HyPlayer-S13-S06-Clock.mp4",
+    "renamedOutputName": "P15-M0-owned-clock-20261123.mp4",
+    "bytes": 10303009,
+    "sha256": "0aaca2b62892ed10c4fa399fd551b263ca35a9d05321f0c0a92416ce03143ea3",
+    "durationSec": 48,
+    "width": 640,
+    "height": 360,
+    "signedExporterSha256": "160468911284053b68dcc169ee190cd96ef5fd562ee86f00f6116d930f442b96"
+  },
+  "exportEvidence": {
+    "retainedReceipt": "artifacts/export-owned-json-check.json",
+    "deviceObservedFileName": "HyPlayer-bookmarks-P15-20261123.json",
+    "deviceObservedBytes": 152,
+    "deviceObservedSha256": "88638465d27080cae86ee0b3647c33491d2274ac4e648c895e4dcf62ce203078",
+    "preservedExportPayload": false
+  },
+  "screenshotScope": "The crop shows the bookmark sheet and the current 0:35 position. The owned row text and timestamp were captured in the UI and jump receipts."
+}

@@ -1,0 +1,320 @@
+{
+  "pgs": {
+    "screenRoi": [
+      38,
+      1095,
+      150,
+      1162
+    ],
+    "singlePremultiplyRgb": [
+      59,
+      97,
+      133
+    ],
+    "historicalDoublePremultiplyRgb": [
+      34,
+      58,
+      79
+    ],
+    "opaqueRgb": [
+      248,
+      214,
+      135
+    ],
+    "backwardMatchesFirst": true,
+    "clearMatchesGap": true,
+    "frames": [
+      {
+        "sample": "first",
+        "crop": "pgs/pgs-first-crop.png",
+        "cropSha256": "8b12bd89970dcc1ca617e7a96198621fd0783a713209a5d5df0773337e5fc130",
+        "dominantRgb": [
+          18,
+          37,
+          48
+        ],
+        "exactColors": {
+          "singlePremultiply": {
+            "exactPixels": 36,
+            "exact3x3Centers": 16
+          },
+          "doublePremultiply": {
+            "exactPixels": 0,
+            "exact3x3Centers": 0
+          },
+          "opaqueControl": {
+            "exactPixels": 32,
+            "exact3x3Centers": 10
+          }
+        },
+        "sdkRequestedMs": 1450,
+        "sdkActualMs": 1500,
+        "seekDone": "11-23 22:33:43.225 10725 10725 I A00000/AvProbe: seekDone requested=1450ms actual=1500ms state=paused"
+      },
+      {
+        "sample": "gap",
+        "crop": "pgs/pgs-gap-crop.png",
+        "cropSha256": "1499a2910e61ee246837c8343e296ed7985cef20dbac6668c6425d92472efa71",
+        "dominantRgb": [
+          18,
+          37,
+          48
+        ],
+        "exactColors": {
+          "singlePremultiply": {
+            "exactPixels": 0,
+            "exact3x3Centers": 0
+          },
+          "doublePremultiply": {
+            "exactPixels": 0,
+            "exact3x3Centers": 0
+          },
+          "opaqueControl": {
+            "exactPixels": 0,
+            "exact3x3Centers": 0
+          }
+        },
+        "sdkRequestedMs": 2842,
+        "sdkActualMs": 2842,
+        "seekDone": "11-23 22:53:01.993 10725 10725 I A00000/AvProbe: seekDone requested=2842ms actual=2842ms state=paused"
+      },
+      {
+        "sample": "second",
+        "crop": "pgs/pgs-second-crop.png",
+        "cropSha256": "83a3c0bc0b576309fc62bb408c69fc4c6e06f81c3d45089c6214d28da8dc5f42",
+        "dominantRgb": [
+          18,
+          37,
+          48
+        ],
+        "exactColors": {
+          "singlePremultiply": {
+            "exactPixels": 48,
+            "exact3x3Centers": 24
+          },
+          "doublePremultiply": {
+            "exactPixels": 0,
+            "exact3x3Centers": 0
+          },
+          "opaqueControl": {
+            "exactPixels": 20,
+            "exact3x3Centers": 4
+          }
+        },
+        "sdkRequestedMs": 3617,
+        "sdkActualMs": 3666,
+        "seekDone": "11-23 22:53:04.989 10725 10725 I A00000/AvProbe: seekDone requested=3617ms actual=3666ms state=paused"
+      },
+      {
+        "sample": "backward",
+        "crop": "pgs/pgs-backward-crop.png",
+        "cropSha256": "8b12bd89970dcc1ca617e7a96198621fd0783a713209a5d5df0773337e5fc130",
+        "dominantRgb": [
+          18,
+          37,
+          48
+        ],
+        "exactColors": {
+          "singlePremultiply": {
+            "exactPixels": 36,
+            "exact3x3Centers": 16
+          },
+          "doublePremultiply": {
+            "exactPixels": 0,
+            "exact3x3Centers": 0
+          },
+          "opaqueControl": {
+            "exactPixels": 32,
+            "exact3x3Centers": 10
+          }
+        },
+        "sdkRequestedMs": 1450,
+        "sdkActualMs": 1500,
+        "seekDone": "11-23 22:53:07.834 10725 10725 I A00000/AvProbe: seekDone requested=1450ms actual=1500ms state=paused"
+      },
+      {
+        "sample": "after-clear",
+        "crop": "pgs/pgs-after-clear-crop.png",
+        "cropSha256": "2b38e4fb251585c03f14efe04b4e3e7ab0e6ca55ba2387ce4252329e9dc4dae0",
+        "dominantRgb": [
+          18,
+          37,
+          48
+        ],
+        "exactColors": {
+          "singlePremultiply": {
+            "exactPixels": 0,
+            "exact3x3Centers": 0
+          },
+          "doublePremultiply": {
+            "exactPixels": 0,
+            "exact3x3Centers": 0
+          },
+          "opaqueControl": {
+            "exactPixels": 0,
+            "exact3x3Centers": 0
+          }
+        }
+      }
+    ]
+  },
+  "vob": {
+    "screenRoi": [
+      30,
+      1150,
+      330,
+      1460
+    ],
+    "singlePremultiplyRgb": [
+      38,
+      106,
+      141
+    ],
+    "historicalDoublePremultiplyRgb": [
+      24,
+      64,
+      85
+    ],
+    "opaqueRgb": [
+      254,
+      196,
+      83
+    ],
+    "backwardMatchesFirst": true,
+    "clearMatchesGap": true,
+    "frames": [
+      {
+        "sample": "first",
+        "crop": "vob/vob-first-before-new-seek-crop.png",
+        "cropSha256": "f741c870545b0a811be0518a949dcc40738e58b9a65f4c712fbb35d1d8b36694",
+        "dominantRgb": [
+          18,
+          37,
+          48
+        ],
+        "exactColors": {
+          "singlePremultiply": {
+            "exactPixels": 88,
+            "exact3x3Centers": 54
+          },
+          "doublePremultiply": {
+            "exactPixels": 0,
+            "exact3x3Centers": 0
+          },
+          "opaqueControl": {
+            "exactPixels": 56,
+            "exact3x3Centers": 22
+          }
+        },
+        "sameCurrentSliderAsPriorPgsSdkRequested": 1450,
+        "priorSdkActualMs": 1500,
+        "newSdkSeekInThisSample": false
+      },
+      {
+        "sample": "gap",
+        "crop": "vob/vob-gap-crop.png",
+        "cropSha256": "68686636b2e7dc199d8aeb71b80d022eedd2fc6ca92390e4d160802cffe260dd",
+        "dominantRgb": [
+          18,
+          37,
+          48
+        ],
+        "exactColors": {
+          "singlePremultiply": {
+            "exactPixels": 0,
+            "exact3x3Centers": 0
+          },
+          "doublePremultiply": {
+            "exactPixels": 0,
+            "exact3x3Centers": 0
+          },
+          "opaqueControl": {
+            "exactPixels": 0,
+            "exact3x3Centers": 0
+          }
+        },
+        "sdkRequestedMs": 2842,
+        "sdkActualMs": 2842,
+        "seekDone": "11-23 22:48:11.103 10725 10725 I A00000/AvProbe: seekDone requested=2842ms actual=2842ms state=paused"
+      },
+      {
+        "sample": "second",
+        "crop": "vob/vob-second-crop.png",
+        "cropSha256": "fecc815b25d17503cc65aee7e2399233c7cf9577ad4597618385d4f0fc3ff8db",
+        "dominantRgb": [
+          18,
+          37,
+          48
+        ],
+        "exactColors": {
+          "singlePremultiply": {
+            "exactPixels": 120,
+            "exact3x3Centers": 78
+          },
+          "doublePremultiply": {
+            "exactPixels": 0,
+            "exact3x3Centers": 0
+          },
+          "opaqueControl": {
+            "exactPixels": 32,
+            "exact3x3Centers": 10
+          }
+        },
+        "sdkRequestedMs": 3617,
+        "sdkActualMs": 3666,
+        "seekDone": "11-23 22:48:14.113 10725 10725 I A00000/AvProbe: seekDone requested=3617ms actual=3666ms state=paused"
+      },
+      {
+        "sample": "backward",
+        "crop": "vob/vob-backward-crop.png",
+        "cropSha256": "f741c870545b0a811be0518a949dcc40738e58b9a65f4c712fbb35d1d8b36694",
+        "dominantRgb": [
+          18,
+          37,
+          48
+        ],
+        "exactColors": {
+          "singlePremultiply": {
+            "exactPixels": 88,
+            "exact3x3Centers": 54
+          },
+          "doublePremultiply": {
+            "exactPixels": 0,
+            "exact3x3Centers": 0
+          },
+          "opaqueControl": {
+            "exactPixels": 56,
+            "exact3x3Centers": 22
+          }
+        },
+        "sdkRequestedMs": 1450,
+        "sdkActualMs": 1450,
+        "seekDone": "11-23 22:48:17.023 10725 10725 I A00000/AvProbe: seekDone requested=1450ms actual=1450ms state=paused"
+      },
+      {
+        "sample": "after-clear",
+        "crop": "vob/vob-after-clear-crop.png",
+        "cropSha256": "6faf1a9f85c2beaf02a098fab589a3fd9b7bc30d5ba191486cbafa283199b528",
+        "dominantRgb": [
+          18,
+          37,
+          48
+        ],
+        "exactColors": {
+          "singlePremultiply": {
+            "exactPixels": 0,
+            "exact3x3Centers": 0
+          },
+          "doublePremultiply": {
+            "exactPixels": 0,
+            "exact3x3Centers": 0
+          },
+          "opaqueControl": {
+            "exactPixels": 0,
+            "exact3x3Centers": 0
+          }
+        }
+      }
+    ]
+  }
+}

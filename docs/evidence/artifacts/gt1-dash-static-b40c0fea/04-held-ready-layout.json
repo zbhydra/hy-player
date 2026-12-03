@@ -1,0 +1,27 @@
+{
+  "observedAt": "2026-11-24T17:29:45.523+08:00",
+  "pid": 8113,
+  "status": [
+    "First DASH segment pending"
+  ],
+  "surfaceBounds": [
+    54,
+    171,
+    1266,
+    853
+  ],
+  "controls": {
+    "Play rewritten DASH": {
+      "bounds": "[54,981][603,1101]",
+      "enabled": "false"
+    },
+    "Hold first DASH segment": {
+      "bounds": "[54,1137][706,1257]",
+      "enabled": "false"
+    },
+    "Stop": {
+      "bounds": "[54,1293][254,1413]",
+      "enabled": "true"
+    }
+  }
+}

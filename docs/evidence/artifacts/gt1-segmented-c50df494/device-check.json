@@ -1,0 +1,365 @@
+{
+  "date": "2026-11-23",
+  "kind": "standalone packaged finite segmented resource probe",
+  "device": {
+    "name": "M0_Phone_Land",
+    "api": 26,
+    "abi": "x86_64"
+  },
+  "probe": {
+    "bundle": "com.dynoai.hyplayer.segmentedresourceprobe",
+    "signedHapSha256": "c50df4944fabfb2ba50ef333d8494c1a0db9c3b716595532a70b35c04d08e281",
+    "unsignedHapSha256": "ab602cf9d426057ed3c14ac9d86ecbb8008f6edbd368ee3663cc1f6d117e447c",
+    "permissions": [],
+    "localDecodedFrames": {
+      "hlsAes128": 96,
+      "staticDash": 96
+    },
+    "hostReplayPassed": 4
+  },
+  "provenance": {
+    "sourceManifestSha256": "6a606a19d91688f726e78228e5524d4291023fc4c145eff05c51a621ba9e5057",
+    "sourceInputsVerified": 37,
+    "hostManifestSha256": "cf161c71b4ff127a0709a1e4dc12d9507d7e990d45df40803f3937f4bae5dbbb",
+    "hostArtifactsVerified": 18,
+    "deviceManifestSha256": "b5e17a50a2755b4c803b7dc7fb7063c434f84f45c1b99fcab9c8b06feb2cc3d3",
+    "deviceArtifactsVerified": 25
+  },
+  "trials": [
+    {
+      "trial": "hls",
+      "run": 1,
+      "pid": 3279,
+      "eventLogSha256": "a0b1516510df6cbdb1df93d5bb4f87c49cccbb29fac7461d53031fc546630c42",
+      "firstFrameCallbackMs": 2457,
+      "termination": "completed",
+      "terminationMs": 6376,
+      "resources": [
+        {
+          "name": "hls/master.m3u8",
+          "role": "master",
+          "packagedSha256": "b98a12d413725e71b6f3f67b6c7b10d668b427d52168d8343a8919e7a14549f1",
+          "acceptedInterval": [
+            0,
+            113
+          ],
+          "sdkAcceptedBytes": 113,
+          "finishCode": 0,
+          "closeAtMs": 180
+        },
+        {
+          "name": "hls/variant.m3u8",
+          "role": "variant",
+          "packagedSha256": "8e08ca826ce733d5280ac46e4005360785260da13462d0bd1c11dc5368f5c4b1",
+          "acceptedInterval": [
+            0,
+            346
+          ],
+          "sdkAcceptedBytes": 346,
+          "finishCode": 0,
+          "closeAtMs": 6453
+        },
+        {
+          "name": "hls/sample.key",
+          "role": "key",
+          "packagedSha256": "be45cb2605bf36bebde684841a28f0fd43c69850a3dce5fedba69928ee3a8991",
+          "acceptedInterval": [
+            0,
+            16
+          ],
+          "sdkAcceptedBytes": 16,
+          "finishCode": 0,
+          "closeAtMs": 6452
+        },
+        {
+          "name": "hls/segment-0.ts",
+          "role": "media",
+          "packagedSha256": "fb0293b4890a9d018af80060fa443d18b7b0ad2916055709f24936ce06f47e60",
+          "acceptedInterval": [
+            0,
+            28960
+          ],
+          "sdkAcceptedBytes": 28960,
+          "finishCode": 0,
+          "closeAtMs": 226
+        },
+        {
+          "name": "hls/segment-1.ts",
+          "role": "media",
+          "packagedSha256": "3d3268c5436db9b3322248effe6df5da88df06ada180f121b8e63057d81b4353",
+          "acceptedInterval": [
+            0,
+            29344
+          ],
+          "sdkAcceptedBytes": 29344,
+          "finishCode": 0,
+          "closeAtMs": 245
+        },
+        {
+          "name": "hls/segment-2.ts",
+          "role": "media",
+          "packagedSha256": "c11eb715294be029db443ce42c69dd50db3a5dd79763d44956b82ed14ad4c588",
+          "acceptedInterval": [
+            0,
+            32912
+          ],
+          "sdkAcceptedBytes": 32912,
+          "finishCode": 0,
+          "closeAtMs": 263
+        },
+        {
+          "name": "hls/segment-3.ts",
+          "role": "media",
+          "packagedSha256": "1c1fb799d4ad58f9f7a4cf190e2b4c402c7a05158a235141c1596c9843ad79fd",
+          "acceptedInterval": [
+            0,
+            34032
+          ],
+          "sdkAcceptedBytes": 34032,
+          "finishCode": 0,
+          "closeAtMs": 6454
+        }
+      ],
+      "acceptedBytes": 125723,
+      "surface": {
+        "file": "hls-surface.png",
+        "bounds": [
+          54,
+          171,
+          1266,
+          853
+        ],
+        "brightSaturatedPixelsAt64x36": 2169,
+        "sha256": "5ec7112aa0fe707fb384a0887e60108571476ef686f4dae2188d093596f36a37",
+        "videoDimensions": [
+          320,
+          180
+        ]
+      }
+    },
+    {
+      "trial": "dash",
+      "run": 2,
+      "pid": 3279,
+      "eventLogSha256": "da9db2b675973f0e000535c1af9464a70d548fb693959f8c56e9d685c8ef1e54",
+      "firstFrameCallbackMs": 250,
+      "termination": "completed",
+      "terminationMs": 4169,
+      "resources": [
+        {
+          "name": "dash/manifest.mpd",
+          "role": "mpd",
+          "packagedSha256": "07ff4f15b6ecd098b5126901460e45b4f1582768083e5d504b7a8727cd7ff5b4",
+          "acceptedInterval": [
+            0,
+            1075
+          ],
+          "sdkAcceptedBytes": 1075,
+          "finishCode": 0,
+          "closeAtMs": 4241
+        },
+        {
+          "name": "dash/init-0.m4s",
+          "role": "init",
+          "packagedSha256": "4dde41051bfb81392e15b8e3df2cd39ee02e89d6b83f4091f84acfa4666834f3",
+          "acceptedInterval": [
+            0,
+            806
+          ],
+          "sdkAcceptedBytes": 806,
+          "finishCode": 0,
+          "closeAtMs": 94
+        },
+        {
+          "name": "dash/segment-0-01.m4s",
+          "role": "media",
+          "packagedSha256": "4191256057964dd33b564e509c210f2ee4c18566a82215a1c09a626d132ecbc6",
+          "acceptedInterval": [
+            0,
+            24534
+          ],
+          "sdkAcceptedBytes": 24534,
+          "finishCode": 0,
+          "closeAtMs": 112
+        },
+        {
+          "name": "dash/segment-0-02.m4s",
+          "role": "media",
+          "packagedSha256": "05e15ac13dd6f941dd2ff1afd24eb52af6225ec7a6e0ba362bf4cf978d1bb667",
+          "acceptedInterval": [
+            0,
+            25451
+          ],
+          "sdkAcceptedBytes": 25451,
+          "finishCode": 0,
+          "closeAtMs": 133
+        },
+        {
+          "name": "dash/segment-0-03.m4s",
+          "role": "media",
+          "packagedSha256": "a73b964c1b5b79476ee51da962adfb4b771f83cad5c3ef082f4a1834f0387f8e",
+          "acceptedInterval": [
+            0,
+            28899
+          ],
+          "sdkAcceptedBytes": 28899,
+          "finishCode": 0,
+          "closeAtMs": 149
+        },
+        {
+          "name": "dash/segment-0-04.m4s",
+          "role": "media",
+          "packagedSha256": "cc4452e0a5123df5ba1f8540ef6e5744a97d88e34dca8c922cd43146bc225e73",
+          "acceptedInterval": [
+            0,
+            30183
+          ],
+          "sdkAcceptedBytes": 30183,
+          "finishCode": 0,
+          "closeAtMs": 4239
+        }
+      ],
+      "acceptedBytes": 110948,
+      "surface": {
+        "file": "dash-surface.png",
+        "bounds": [
+          54,
+          171,
+          1266,
+          853
+        ],
+        "brightSaturatedPixelsAt64x36": 2158,
+        "sha256": "e399f378ee19e727ef075457702d19df990d72d33a60a67bcaf692edea7e1f5f",
+        "videoDimensions": [
+          320,
+          180
+        ]
+      }
+    },
+    {
+      "trial": "hls-stop",
+      "run": 3,
+      "pid": 3279,
+      "eventLogSha256": "03b4fae0778f56178a4794b1dbd14f7f88f62c29e98b89b613d264777556e151",
+      "firstFrameCallbackMs": null,
+      "termination": "button",
+      "terminationMs": 1211,
+      "resources": [
+        {
+          "name": "hls/master.m3u8",
+          "role": "master",
+          "packagedSha256": "b98a12d413725e71b6f3f67b6c7b10d668b427d52168d8343a8919e7a14549f1",
+          "acceptedInterval": [
+            0,
+            113
+          ],
+          "sdkAcceptedBytes": 113,
+          "finishCode": 0,
+          "closeAtMs": 64
+        },
+        {
+          "name": "hls/variant.m3u8",
+          "role": "variant",
+          "packagedSha256": "8e08ca826ce733d5280ac46e4005360785260da13462d0bd1c11dc5368f5c4b1",
+          "acceptedInterval": [
+            0,
+            346
+          ],
+          "sdkAcceptedBytes": 346,
+          "finishCode": 0,
+          "closeAtMs": 1225
+        },
+        {
+          "name": "hls/sample.key",
+          "role": "key",
+          "packagedSha256": "be45cb2605bf36bebde684841a28f0fd43c69850a3dce5fedba69928ee3a8991",
+          "acceptedInterval": [
+            0,
+            16
+          ],
+          "sdkAcceptedBytes": 16,
+          "finishCode": 0,
+          "closeAtMs": 1223
+        },
+        {
+          "name": "hls/segment-0.ts",
+          "role": "media",
+          "packagedSha256": "fb0293b4890a9d018af80060fa443d18b7b0ad2916055709f24936ce06f47e60",
+          "acceptedInterval": [
+            0,
+            28960
+          ],
+          "sdkAcceptedBytes": 28960,
+          "finishCode": 0,
+          "closeAtMs": 124
+        },
+        {
+          "name": "hls/segment-1.ts",
+          "role": "media",
+          "packagedSha256": "3d3268c5436db9b3322248effe6df5da88df06ada180f121b8e63057d81b4353",
+          "acceptedInterval": [
+            0,
+            29344
+          ],
+          "sdkAcceptedBytes": 29344,
+          "finishCode": 0,
+          "closeAtMs": 146
+        },
+        {
+          "name": "hls/segment-2.ts",
+          "role": "media",
+          "packagedSha256": "c11eb715294be029db443ce42c69dd50db3a5dd79763d44956b82ed14ad4c588",
+          "acceptedInterval": [
+            0,
+            32912
+          ],
+          "sdkAcceptedBytes": 32912,
+          "finishCode": 0,
+          "closeAtMs": 163
+        },
+        {
+          "name": "hls/segment-3.ts",
+          "role": "media",
+          "packagedSha256": "1c1fb799d4ad58f9f7a4cf190e2b4c402c7a05158a235141c1596c9843ad79fd",
+          "acceptedInterval": [
+            0,
+            34032
+          ],
+          "sdkAcceptedBytes": 34032,
+          "finishCode": 0,
+          "closeAtMs": 1226
+        }
+      ],
+      "acceptedBytes": 125723,
+      "stop": {
+        "allBytesAcceptedByMs": 166,
+        "lastFinishMs": 179,
+        "releaseMs": 1220,
+        "nativeCloseMs": [
+          1223,
+          1225,
+          1226
+        ],
+        "laterDataOfferObserved": false,
+        "laterFirstFrameObserved": false,
+        "pendingDataAtButton": false
+      }
+    }
+  ],
+  "environmentObservation": {
+    "deviceTcpListenerForFixtureAddressObserved": false,
+    "hdcForwardingsEmpty": true
+  },
+  "cleanup": {
+    "ownedProbeAbsent": true,
+    "ownedLayoutAbsent": true,
+    "capturesAbsent": true,
+    "mediaTestPathAbsent": true,
+    "mainRetainedSha256Association": "b28ab6685e0efc31d9f8b939472a3a8a7b893cfb4fa6637a97ab40ee0d3587f7",
+    "mainMetadataMatchesBaseline": true,
+    "priorKnownMediaFilesStillAbsent": true,
+    "namedM0Stopped": true,
+    "hdcTargetsEmpty": true,
+    "hdcForwardingsEmpty": true
+  }
+}

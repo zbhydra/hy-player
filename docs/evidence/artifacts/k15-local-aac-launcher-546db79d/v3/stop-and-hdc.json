@@ -1,0 +1,58 @@
+{
+  "officialStop": {
+    "rc": 0,
+    "stdout": "Stop emulator M0_Phone_Land successfully",
+    "stderr": ""
+  },
+  "officialM0IsRunning": false,
+  "ownedEndpoint": "127.0.0.1:14151",
+  "ownListenerAbsent": true,
+  "ownHdcTargetAbsent": false,
+  "ownHdcTargetInactive": true,
+  "hdcAfter": {
+    "targets": [
+      {
+        "key": "127.0.0.1:10020",
+        "transport": [
+          "TCP",
+          "Offline"
+        ]
+      },
+      {
+        "key": "127.0.0.1:14151",
+        "transport": [
+          "TCP",
+          "Offline"
+        ]
+      },
+      {
+        "key": "127.0.0.1:5555",
+        "transport": [
+          "TCP",
+          "Connected"
+        ]
+      }
+    ],
+    "forwardingCount": 0,
+    "forwardingsSha256": "e3790ff16f72b93804edf069d7fd88bce04a6ab1eb22c7afd405394e359cfb3f"
+  },
+  "priorTargetsAndForwardingsMatch": true,
+  "otherInstanceStatusMatches": true,
+  "previousOtherInstanceStatus": {
+    "running": true,
+    "hotBoot": true,
+    "runtimePort": "notset",
+    "api": "26.0.0",
+    "instancePathMatchesOwnedName": null
+  },
+  "otherInstanceStatusAfter": {
+    "running": true,
+    "hotBoot": true,
+    "runtimePort": "notset",
+    "api": "26.0.0",
+    "instancePathMatchesOwnedName": null
+  },
+  "namedConfigSha256After": "15cc88f6bbaae137176bbbcfd7ca5d09f2b2816f6241ac448a13ac773d56b604",
+  "retainedMainSignedAssociation": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+  "checkedAt": "2026-11-26T18:40:51.160+08:00"
+}

@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-23",
+  "environment": "API 26 x86_64 phone emulator",
+  "locale": "zh",
+  "build": {
+    "signed_hap_sha256": "3e9b481425b38129538fb7da4983990892e0355b085672c9d0fb397a848ee81b",
+    "unsigned_hap_sha256": "c22b77535ea70d07d4c74e4529ebebddc42bd2659a0033d95da0ab35626e87c0",
+    "source_inputs": 2052,
+    "source_manifest_sha256": "7cea4c6fd9454a4bb8b59fc97a57bb1061b4bc8d01b3e41c72eac52d3e37281f",
+    "dev_eco_seconds": 20.716,
+    "verified_merged_locale_sha256": {
+      "entry/src/main/resources/base/element/string.json": "eb5edbd661dfb6b072a49029ef51bbe7e75cc404a3046d2bce9bfda9127392a8",
+      "entry/src/main/resources/en_US/element/string.json": "b7fb64c8d32cc019ca03d20e00431833e827d1833863c3daf014693d34fa7f7a",
+      "entry/src/main/resources/zh_Hant/element/string.json": "7fc48b9fde8d1f13d7be454d5731970a7a453addc4582d55227ac270bd271d47"
+    },
+    "build_artifacts_sha256": "d5a05d96bc989783c4df9cc9c310cce89c3bd5df6697d89029afab8a6a5a29be"
+  },
+  "settings_entry": {
+    "text": "查询 10 位 HEVC、4K、AV1",
+    "fully_visible": true,
+    "ui_tree_sha256": "6558ff9774b0733e56e3e9310373dbd7da3d926b20d18b34fac5c774c2b1c16d",
+    "crop_sha256": "01f9315a3af4d9df788fd6a23b651c82f947f585e1f3c6d30c1b310ea231f5c5"
+  },
+  "capability_query": {
+    "display": {
+      "4K": "支持 · 软解",
+      "4K60": "支持 · 软解",
+      "AV1": "未发现",
+      "10-bit HEVC": "未知",
+      "HDR": "未知"
+    },
+    "ui_tree_sha256": "2f68d15b8d9c90763831aa09222de5c97d6bfaeff19a19a5e00d20bed445f416",
+    "crop_sha256": "54eff71ca59fabcafc6a4962a3a1e8a2f89f2dd9b679fa81a15934c7f9536ada"
+  },
+  "cleanup": {
+    "main_retained": true,
+    "settings_restored": true,
+    "avd_stopped": true,
+    "hdc_targets_and_forwarding_empty": true
+  },
+  "scope": "Simplified Chinese UI and capability query on the tested emulator. Hardware decoding, HDR output, actual playback performance and other languages remain pending."
+}

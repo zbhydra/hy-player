@@ -1,0 +1,119 @@
+{
+  "source": {
+    "path": "entry/src/main/cpp/thirdparty/sources/ffmpeg-9.0.2.tar.xz",
+    "bytes": 12040788,
+    "sha256": "8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e"
+  },
+  "sdkVersion": "26.0.0.105",
+  "sdkMetadata": {
+    "path": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/oh-uni-package.json",
+    "bytes": 201,
+    "sha256": "3dbc4a06ffd3b1be6b45c3c346a7900ca42f8a81a5b0454dc7f5cc1e5a9509a8"
+  },
+  "tools": {
+    "msysBash": {
+      "path": "C:/tools/msys64/usr/bin/bash.exe",
+      "bytes": 2448614,
+      "sha256": "c33c40ebb006cdb5f0f651672d577fdf7c785f1141ba7ccdff9d6a1e32001417",
+      "version": "GNU bash, version 5.3.20(3)-release (x86_64-pc-cygwin)"
+    },
+    "msysMake": {
+      "path": "C:/tools/msys64/usr/bin/make.exe",
+      "bytes": 236000,
+      "sha256": "91b7e155590d59db22e5eb0a3ffeec6350149f70f9ed2c242d133e584eb72fee",
+      "version": "GNU Make 4.4.1"
+    },
+    "msysGcc": {
+      "path": "C:/tools/msys64/usr/bin/gcc.exe",
+      "bytes": 2309179,
+      "sha256": "6697acb5ad5d1a597b047a37ace1a5c0aabfd5854fd6f5f4c95d4e20892bde27",
+      "version": "gcc (GCC) 16.2.0"
+    },
+    "sdkClang": {
+      "path": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/clang.exe",
+      "bytes": 106704824,
+      "sha256": "84dcb0e46dcdae09858d13afbf8b1d92fb050257ea7b7d5f2ddb54d7b1a43e63",
+      "version": "OHOS (dev) clang version 15.0.4 (llvm-project 00dcd9ccdb860908f60ff11b32239084b0908a08)"
+    },
+    "sdkLld": {
+      "path": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/ld.lld.exe",
+      "bytes": 65278904,
+      "sha256": "3d7130fa2c0f9df5a527edce6711b61791da6a68618a8f6a7b9afc1ee7e4dace",
+      "version": "LLD 15.0.4 (compatible with GNU linkers)"
+    },
+    "sdkStrip": {
+      "path": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/llvm-strip.exe",
+      "bytes": 7083448,
+      "sha256": "627631289f473962667db6474ce1473bce56615d530a5e6dea245aea72744961",
+      "version": "llvm-strip, compatible with GNU strip"
+    },
+    "sdkReadelf": {
+      "path": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/llvm-readelf.exe",
+      "bytes": 9246648,
+      "sha256": "dbe01fbc443753bbde1dad7d6f7f3ca16f9c5b80549ec1b4169d26c9761615fc",
+      "version": "LLVM (http://llvm.org/):"
+    }
+  },
+  "originalScripts": {
+    "scripts/native/build-ffmpeg.sh": {
+      "bytes": 5675,
+      "sha256": "c93714bd1e05c6e8298d68cf096d72529fdc52f3d04b4ab2d3310e88509ca205"
+    },
+    "scripts/native/common.sh": {
+      "bytes": 11048,
+      "sha256": "b7f0bb90d8bc9f44dd2b513f8cf8dcfce4cf90824d7c0178220c2ba082b5c7a6"
+    },
+    "scripts/native/toolchain/ohos-ar.sh": {
+      "bytes": 254,
+      "sha256": "8cb03f765074844ae78729ed403c1e5a5779ab665ed69cbe958717eff4be9ab8"
+    },
+    "scripts/native/toolchain/ohos-clang-arm64.sh": {
+      "bytes": 403,
+      "sha256": "58124219416364627df921d0769380a3da5dd57bb3627204190b8b61c0186a5c"
+    },
+    "scripts/native/toolchain/ohos-clang-x86_64.sh": {
+      "bytes": 401,
+      "sha256": "907c1f1c6b57c371412e9101b7b0c639348aac6e2c08a8ae9bd5e234ad7c7ae8"
+    },
+    "scripts/native/toolchain/ohos-nm.sh": {
+      "bytes": 254,
+      "sha256": "70c8e6aa9a85d698027bc64e23912b3d5a18999d9ddd0b2b5b1a05b5f20a53e6"
+    },
+    "scripts/native/toolchain/ohos-ranlib.sh": {
+      "bytes": 262,
+      "sha256": "0b4ff35652d1515143c6ec9ad4d35f9de9a98a762f49c5e9e14b99ec8530559f"
+    },
+    "scripts/native/toolchain/ohos-strip.sh": {
+      "bytes": 260,
+      "sha256": "13641bd04f738ee9a9c8e53aa9cdddeff423513f4385b435a8c151e944d2aa4c"
+    }
+  },
+  "privateCompiler": {
+    "bytes": 1707,
+    "sha256": "e9dd5a134a369b8557e908e16207083c4e72fa674a640d2da1eee2f7978dc2aa"
+  },
+  "traceWrapper": {
+    "bytes": 1288,
+    "sha256": "85610792a7eac82949987979b8ce844f51c111629727869df7ef08c0ff432c44"
+  },
+  "workingDirectory": "E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-arm64-20261125/work",
+  "argv": [
+    "C:\\tools\\msys64\\usr\\bin\\bash.exe",
+    "--noprofile",
+    "--norc",
+    "E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-arm64-20261125/work/scripts/native/build-ffmpeg.sh",
+    "--abi",
+    "arm64-v8a",
+    "--jobs",
+    "4"
+  ],
+  "buildEnvironment": {
+    "HYP_OHOS_SDK_NATIVE": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native",
+    "HYP_FFMPEG_SKIP_FETCH": "1",
+    "V": "1"
+  },
+  "started": "2026-11-25T02:07:56+08:00",
+  "elapsedSeconds": 537.637,
+  "exitCode": 0,
+  "finished": "2026-11-25T02:16:54+08:00"
+}

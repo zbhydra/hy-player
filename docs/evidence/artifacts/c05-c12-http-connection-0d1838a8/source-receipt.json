@@ -1,0 +1,25 @@
+{
+  "baseStageSealSha256": "aa96f6b90555c304be07e716308d4d32c41e4b77a3b7dcee0158aeff907addcb",
+  "baseSourceSha256": "373d4cbee4240cd526336440bcad031f88865f9cc32e4638a276a8f3596b9dbc",
+  "candidateSourceSha256": "0d1838a8cab242ce2cd41f994f29146fea56bac2d9ae0e2c393cd6c997686b2e",
+  "patchSha256": "6a02ed75dc2e713441385924ee5bc9a4b8e87d35b8c07b7206dbc1cf410057a2",
+  "sourceInputs": 2082,
+  "scope": [
+    "entry/src/main/ets/features/player/CastHttpConnection.ets"
+  ],
+  "strictForwardAndReverse": true,
+  "hostPasses": {
+    "request": 15,
+    "authority": 15,
+    "cast": 27,
+    "adapter": 6,
+    "observation": 5,
+    "connection": 15
+  },
+  "controlledAdditionalCastPasses": 27,
+  "roadmapShippingGatesRechecked": true,
+  "socketEntryUsesRealApi": true,
+  "platformSocketExecutionVerified": false,
+  "listenerAttachedToProduct": false,
+  "peerPolicyVerified": false
+}

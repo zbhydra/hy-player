@@ -1,0 +1,7 @@
+Removed app/.hvigor
+Removed app/entry/.cxx
+Removed app/entry/build
+Removed app/entry/oh_modules
+Removed app/oh_modules
+Removed hvigor-user
+All 33 source inputs verified after cleanup.

@@ -1,0 +1,186 @@
+{
+  "date": "2026-11-23",
+  "device": {
+    "name": "M0_Phone_Land",
+    "api": 26,
+    "abi": "x86_64",
+    "probePid": 3344
+  },
+  "probe": {
+    "bundle": "com.dynoai.hyplayer.hlssessionprobe",
+    "signedSha256": "07eb3c20e261f6ae7beb8be63ccf0c4aa5dc98ca946338dd44fe6421aac916ad",
+    "unsignedSha256": "e43e55141e61a9fac423ad215fd65ebada1829cfaa86ceda1a612842a98ed064",
+    "permissions": [],
+    "packagedHlsResources": 7,
+    "packagedBytesBeforeRuntimeRewrite": 125723
+  },
+  "provenance": {
+    "sourceManifestSha256": "64f5c97fb5b7139b86e1b3bde3bafb5c807418f6dc61728d17620b391509bb3f",
+    "sourceFilesVerified": 38,
+    "hostArtifactManifestSha256": "e9af97975283cd015440fbfb655f45837d087ac63a5b55c5e6c714f1c5d11696",
+    "hostArtifactsVerified": 50,
+    "deviceManifestSha256": "35710e8216f8ba1bb9c0a1b171ef3fb535bafecd03b9fac8a9780f07f372728b",
+    "deviceArtifactsVerified": 22,
+    "playLogSha256": "e54b04e03baf71cd4dbd4ed784455f45ed1924fe144f787223d4debf478a90af",
+    "holdLogSha256": "5839c0784b62332d4cc9066e2fd89fb8a930906eca8b7f58a5395dc7bee29888"
+  },
+  "hostPlan": {
+    "manifestSha256": "b2c025402a6e51b561bb04a54800804ce36fe9ce1beb9608424576733d2f982b",
+    "verifiedTests": 9,
+    "rewriteFramesMatched": 96,
+    "frameDigestSha256": "2dc5a15108257ea344d44c6be96a6360c13c9a8757a4f8a273fff12f13744800"
+  },
+  "play": {
+    "run": 1,
+    "arkTsSyntheticPlanReadyMs": 10,
+    "completeResourceCount": 7,
+    "acceptedBytes": 125686,
+    "resources": [
+      {
+        "resource": "hls/master.m3u8",
+        "role": "master",
+        "rewrittenInArkTs": true,
+        "acceptedInterval": [
+          0,
+          108
+        ],
+        "acceptedBytes": 108,
+        "finishCode": 0,
+        "nativeCloseMs": 162
+      },
+      {
+        "resource": "hls/variant.m3u8",
+        "role": "variant",
+        "rewrittenInArkTs": true,
+        "acceptedInterval": [
+          0,
+          314
+        ],
+        "acceptedBytes": 314,
+        "finishCode": 0,
+        "nativeCloseMs": 6539
+      },
+      {
+        "resource": "hls/sample.key",
+        "role": "key",
+        "rewrittenInArkTs": false,
+        "acceptedInterval": [
+          0,
+          16
+        ],
+        "acceptedBytes": 16,
+        "finishCode": 0,
+        "nativeCloseMs": 6538
+      },
+      {
+        "resource": "hls/segment-0.ts",
+        "role": "media",
+        "rewrittenInArkTs": false,
+        "acceptedInterval": [
+          0,
+          28960
+        ],
+        "acceptedBytes": 28960,
+        "finishCode": 0,
+        "nativeCloseMs": 207
+      },
+      {
+        "resource": "hls/segment-1.ts",
+        "role": "media",
+        "rewrittenInArkTs": false,
+        "acceptedInterval": [
+          0,
+          29344
+        ],
+        "acceptedBytes": 29344,
+        "finishCode": 0,
+        "nativeCloseMs": 222
+      },
+      {
+        "resource": "hls/segment-2.ts",
+        "role": "media",
+        "rewrittenInArkTs": false,
+        "acceptedInterval": [
+          0,
+          32912
+        ],
+        "acceptedBytes": 32912,
+        "finishCode": 0,
+        "nativeCloseMs": 237
+      },
+      {
+        "resource": "hls/segment-3.ts",
+        "role": "media",
+        "rewrittenInArkTs": false,
+        "acceptedInterval": [
+          0,
+          34032
+        ],
+        "acceptedBytes": 34032,
+        "finishCode": 0,
+        "nativeCloseMs": 6541
+      }
+    ],
+    "firstFrameMs": 2544,
+    "video": [
+      320,
+      180
+    ],
+    "completedMs": 6465,
+    "releasedMs": 6530,
+    "surface": {
+      "path": "play-surface.png",
+      "sha256": "e399f378ee19e727ef075457702d19df990d72d33a60a67bcaf692edea7e1f5f",
+      "capturePosPx": [
+        54,
+        171,
+        1266,
+        853
+      ],
+      "sameSourceFrameAsPreviousDash": 13,
+      "samePixelsAsPreviousDashCapture": true
+    }
+  },
+  "stopHoldingFirstLocalSegment": {
+    "run": 2,
+    "distinctSyntheticSession": true,
+    "delayedAtMs": 116,
+    "delayMs": 8000,
+    "stopMs": 1234,
+    "cancellationMs": 1235,
+    "nativeFirstSegmentCloseMs": 1238,
+    "nativeFirstSegmentCloseFinishStatus": -1,
+    "firstSegmentAcceptedBytes": 0,
+    "playerReleaseMs": 1242,
+    "lateOpensRejected": 10,
+    "lateReadRejectedAtMs": 1250,
+    "observedThroughOriginalHoldDeadline": true,
+    "postStopOfferOrFrameObserved": false,
+    "resourceCloseRolesObserved": [
+      "master",
+      "first TS"
+    ],
+    "otherNativeCloseRolesUnobserved": [
+      "variant",
+      "key"
+    ]
+  },
+  "listenerObservation": {
+    "fixtureTcpListenerCount": 0
+  },
+  "cleanup": {
+    "probeAbsent": true,
+    "exactTestPathsAbsent": true,
+    "mainPriorSignedAssociation": "b28ab6685e0efc31d9f8b939472a3a8a7b893cfb4fa6637a97ab40ee0d3587f7",
+    "mainMetadata": {
+      "bundleName": "com.hy.player",
+      "versionName": "1.0.0",
+      "versionCode": 1000000,
+      "debug": true
+    },
+    "mainMetadataReadOnly": true,
+    "namedM0Stopped": true,
+    "hdcTargetsEmpty": true,
+    "hdcForwardingsEmpty": true
+  }
+}

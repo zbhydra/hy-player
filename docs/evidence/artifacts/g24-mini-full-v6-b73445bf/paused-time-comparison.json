@@ -1,0 +1,95 @@
+{
+  "pid": 3963,
+  "pauseButtonLabelBefore": null,
+  "pauseButtonLabelAfter": null,
+  "nativePaused": "11-25 16:05:23.349  3963  3963 I A00000/AvProbe: stateChange paused reason=USER",
+  "miniPositionNodesTwice": [
+    [
+      {
+        "id": "",
+        "type": "Progress",
+        "text": "10835.000000",
+        "description": "",
+        "bounds": "[694,1688][1260,1694]",
+        "visible": "true",
+        "enabled": "true",
+        "hostWindowId": "29",
+        "accessibilityId": "1291",
+        "className": null,
+        "selected": "false"
+      }
+    ],
+    [
+      {
+        "id": "",
+        "type": "Progress",
+        "text": "10835.000000",
+        "description": "",
+        "bounds": "[694,1688][1260,1694]",
+        "visible": "true",
+        "enabled": "true",
+        "hostWindowId": "29",
+        "accessibilityId": "1291",
+        "className": null,
+        "selected": "false"
+      }
+    ]
+  ],
+  "pausedFullPositionNodes": [
+    {
+      "id": "",
+      "type": "Text",
+      "text": "0:10 / 1:15",
+      "description": "",
+      "bounds": "[102,1917][414,1959]",
+      "visible": "true",
+      "enabled": "true",
+      "hostWindowId": "29",
+      "accessibilityId": "1332",
+      "className": null,
+      "selected": "false"
+    },
+    {
+      "id": "",
+      "type": "Slider",
+      "text": "10835.000000",
+      "description": "0:10 / 1:15",
+      "bounds": "[438,1872][1218,2004]",
+      "visible": "true",
+      "enabled": "true",
+      "hostWindowId": "29",
+      "accessibilityId": "1334",
+      "className": null,
+      "selected": "false"
+    }
+  ],
+  "sameNonzeroDisplayedSecond": false,
+  "pauseRetainedAcrossExpand": true,
+  "lastNativeTimeBeforeExpand": [
+    10045,
+    "11-25 16:05:22.631  3963  3963 I A00000/AvProbe: timeUpdate position=10045ms duration=75000ms"
+  ],
+  "newSdkEvents": [],
+  "miniVideoCrop": {
+    "file": "surface.png",
+    "bounds": [
+      324,
+      1608,
+      670,
+      1872
+    ],
+    "brightSaturatedPixelsAt64x36": 1570,
+    "sha256": "d5f66e867d89acb0444b24f703f41022d845fa9dc8bda984d1bdfc95bdc4d176"
+  },
+  "fullVideoCrop": {
+    "file": "surface.png",
+    "bounds": [
+      0,
+      0,
+      1320,
+      2232
+    ],
+    "brightSaturatedPixelsAt64x36": 733,
+    "sha256": "fee86a784bf2123f5d8aae72a040e4c4204484538893d336e2b294ddd8bbf754"
+  }
+}

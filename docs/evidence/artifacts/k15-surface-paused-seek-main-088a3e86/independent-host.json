@@ -1,0 +1,50 @@
+{
+  "beforeOwnershipControl": "Called Play immediately after Seek in CheckConsumedRenderFailure to reach the original render path.",
+  "temporaryOutputsRemoved": true,
+  "replay": [
+    {
+      "case": "before",
+      "source": ".tmp/k15-surface-paused-seek-main-20261124/before/SurfaceVideoSession.cpp",
+      "sourceSha256": "4ac62a9166fc220907be8d20a884e5d55553654b080c70f206ffddca9a5034b5",
+      "harnessSha256": "8c40d9c536660d404d2f9c9f5e6fee973282b2016adcdbd6c9bd44734b30b0fe",
+      "checks": {
+        "--render-failure": {
+          "returnCode": 0,
+          "stdout": "Consumed render failure: extra Free calls=0, confirmed frames=0."
+        },
+        "--witness": {
+          "returnCode": 4,
+          "stdout": "8 paused polls: 0 frames. Play renders generation 1 at 420000 us after 3 discards."
+        }
+      }
+    },
+    {
+      "case": "v1",
+      "source": ".tmp/k15-surface-paused-seek-20261124/SurfaceVideoSession.cpp",
+      "sourceSha256": "f6f37ca51327377db40b32d5c93cb9c7ab08bc210ee4e7f99f0217b87ac68dab",
+      "harnessSha256": "edaff0ac54f0c36f77007cb8e50d329303bcb1ccc7983e884bd6a9db5771cf6d",
+      "checks": {
+        "--render-failure": {
+          "returnCode": 6,
+          "stdout": "Consumed render failure: extra Free calls=1, confirmed frames=0."
+        }
+      }
+    },
+    {
+      "case": "main-v2",
+      "source": "entry/src/main/cpp/systemdemux/SurfaceVideoSession.cpp",
+      "sourceSha256": "088a3e861f15ea3f26fc20cec6507b354048dc946500f9d82b72225b0a3328fd",
+      "harnessSha256": "edaff0ac54f0c36f77007cb8e50d329303bcb1ccc7983e884bd6a9db5771cf6d",
+      "checks": {
+        "--render-failure": {
+          "returnCode": 0,
+          "stdout": "Consumed render failure: extra Free calls=0, confirmed frames=0."
+        },
+        "--witness": {
+          "returnCode": 0,
+          "stdout": "Paused seek renders exactly one generation 1 frame at 420000 us after 3 discards."
+        }
+      }
+    }
+  ]
+}

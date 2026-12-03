@@ -1,0 +1,85 @@
+{
+  "originalBuildManifest": {
+    "entriesChecked": 19,
+    "sha256": "93add3ca5fdfc65b17eab7cace27f5b090a34fd3c51b423b7df7cae4c54d9c37"
+  },
+  "originalDeviceManifest": {
+    "entriesChecked": 132,
+    "sha256": "ff46d59a31f47c48b1d89f58cc858537ed3741569263d056361a39f0e2f4f45b"
+  },
+  "installReceipt": {
+    "sha256": "310e4e548f8393081b656fb7927c01d1a00d214bfe26d8a9d74252a57e8e3d23",
+    "mode": "SDK install -r",
+    "result": "install bundle successfully.",
+    "installedArchiveSha256": null
+  },
+  "review": "playback_audit independently approved the archived device scope",
+  "captureReceipts": {
+    "pgs": {
+      "first": {
+        "originalScreenSha256": "68e83c7eb0afc050862d3319b5b2f4a689997d44742a328478a27c6985a5a7e8",
+        "at": "2026-11-23T22:33:45.653+08:00",
+        "action": "11-23 22:33:43.036 10725 10725 I A00000/PlayerPage: ACTION seek 1450ms reason=slider"
+      },
+      "gap": {
+        "originalScreenSha256": "4c3829a1c02c5ecb5a05c37d1992a110c52494f46fc50f5fce3512869cca3cab",
+        "at": "2026-11-23T22:53:03.099+08:00",
+        "action": "11-23 22:53:01.826 10725 10725 I A00000/PlayerPage: ACTION seek 2842ms reason=slider"
+      },
+      "second": {
+        "originalScreenSha256": "df61909fc3e622dc14e4203cf2cf276aec95b5bf0fb7cb3bad9f768e50d6376b",
+        "at": "2026-11-23T22:53:05.745+08:00",
+        "action": "11-23 22:53:04.886 10725 10725 I A00000/PlayerPage: ACTION seek 3617ms reason=slider"
+      },
+      "backward": {
+        "originalScreenSha256": "68e83c7eb0afc050862d3319b5b2f4a689997d44742a328478a27c6985a5a7e8",
+        "at": "2026-11-23T22:53:08.753+08:00",
+        "action": "11-23 22:53:07.601 10725 10725 I A00000/PlayerPage: ACTION seek 1450ms reason=slider"
+      },
+      "after-clear": {
+        "confirmedAt": "2026-11-23T22:53:15.098+08:00"
+      }
+    },
+    "vob": {
+      "first": {
+        "originalScreenSha256": "aa507769cd602c7785085718ee603a1ba396cd574d5459ba480d2f1f814fd73c"
+      },
+      "gap": {
+        "originalScreenSha256": "4c3829a1c02c5ecb5a05c37d1992a110c52494f46fc50f5fce3512869cca3cab",
+        "at": "2026-11-23T22:48:12.037+08:00",
+        "action": "11-23 22:48:10.919 10725 10725 I A00000/PlayerPage: ACTION seek 2842ms reason=slider"
+      },
+      "second": {
+        "originalScreenSha256": "e38d21cfd6b2ed35f51791e73ef2b255862bf29505f4828f26157abed6b630ef",
+        "at": "2026-11-23T22:48:14.992+08:00",
+        "action": "11-23 22:48:13.959 10725 10725 I A00000/PlayerPage: ACTION seek 3617ms reason=slider"
+      },
+      "backward": {
+        "originalScreenSha256": "559325f2a416d25da13acca19c2072ac0eecc8752d14906c50af727f8bf4cda0",
+        "at": "2026-11-23T22:48:17.942+08:00",
+        "action": "11-23 22:48:16.894 10725 10725 I A00000/PlayerPage: ACTION seek 1450ms reason=slider"
+      },
+      "after-clear": {
+        "confirmedAt": "2026-11-23T22:50:01.291+08:00"
+      }
+    }
+  },
+  "pgsReselectedAt": "2026-11-23T22:52:57.037+08:00",
+  "vobSubSecondPickerCancel": {
+    "requestedPositionUnchangedMs": 1450,
+    "sourceSdkActualMs": 1450,
+    "sameCropAsBackward": true,
+    "cropSha256": "1bf4315a63c45da74a18f6bfc787f834de6bc50dddc8c060f9d6c7aad230e6d7",
+    "trackBefore": {
+      "at": "2026-11-23T22:49:44.182+08:00",
+      "name": "M0VobSub-5c67bc96-Tiles.idx",
+      "format": "VobSub"
+    },
+    "trackAfter": {
+      "at": "2026-11-23T22:49:51.451+08:00",
+      "name": "M0VobSub-5c67bc96-Tiles.idx",
+      "format": "VobSub"
+    },
+    "crop": "vob/vob-after-cancel-crop.png"
+  }
+}

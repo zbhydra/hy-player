@@ -1,0 +1,3 @@
+b601241ddab771c533b4efbfb75d4abb347644ee393450aaf21052e8210b6140 *p13-b601241d-unsigned.hap
+source_sha256=b3c613d27c9716897c80e79870fec532ae2173af98191327061a3e53314808f3
+signed_hap=NONE (OHOS_SIGN_KEYSTORE_PWD unavailable; P-13 not device-verified)

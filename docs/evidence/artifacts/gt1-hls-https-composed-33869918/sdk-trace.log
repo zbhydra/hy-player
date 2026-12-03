@@ -1,0 +1,30 @@
+11-23 21:43:08.596  4570  4570 I A00000/Gt1HlsHttps: run=1 mode=hls-https atMs=1 event=start
+11-23 21:43:08.647  4570  4570 I A00000/Gt1HlsHttps: run=1 mode=hls-https atMs=51 event=granted epoch=0
+11-23 21:43:08.652  4570  4570 I A00000/Gt1HlsHttps: run=1 mode=hls-https atMs=56 event=planReady root=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/root.m3u8
+11-23 21:43:08.728  4570  4570 I A00000/Gt1HlsHttps: run=1 mode=hls-https atMs=132 event=state state=initialized
+11-23 21:43:08.860  4570  4570 I A00000/Gt1HlsHttps: run=1 mode=hls-https atMs=264 event=open id=1 role=media-playlist resource=probe/root.m3u8 url=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/root.m3u8 size=137 form=exact
+11-23 21:43:08.861  4570  4570 I A00000/Gt1HlsHttps: run=1 mode=hls-https atMs=265 event=read id=1 role=media-playlist resource=probe/root.m3u8 offset=0 length=-1
+11-23 21:43:08.862  4570  4570 I A00000/Gt1HlsHttps: run=1 mode=hls-https atMs=267 event=header id=1 role=media-playlist resource=probe/root.m3u8 length=137 mime=application/vnd.apple.mpegurl
+11-23 21:43:08.863  4570  4570 I A00000/Gt1HlsHttps: run=1 mode=hls-https atMs=267 event=offer id=1 role=media-playlist resource=probe/root.m3u8 offset=0 bytes=137
+11-23 21:43:08.864  4570  4570 I A00000/Gt1HlsHttps: run=1 mode=hls-https atMs=268 event=data id=1 role=media-playlist resource=probe/root.m3u8 offset=0 result=137 acceptedTotal=137
+11-23 21:43:08.891  4570  4570 I A00000/Gt1HlsHttps: run=1 mode=hls-https atMs=296 event=finish id=1 role=media-playlist resource=probe/root.m3u8 status=0 acceptedTotal=137
+11-23 21:43:08.892  4570  4570 I A00000/Gt1HlsHttps: run=1 mode=hls-https atMs=296 event=open id=2 role=mpegts resource=probe/segment.ts url=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/r1.ts size=291588 form=exact
+11-23 21:43:08.893  4570  4570 I A00000/Gt1HlsHttps: run=1 mode=hls-https atMs=297 event=read id=2 role=mpegts resource=probe/segment.ts offset=0 length=-1
+11-23 21:43:08.894  4570  4570 I A00000/Gt1HlsHttps: run=1 mode=hls-https atMs=298 event=header id=2 role=mpegts resource=probe/segment.ts length=291588 mime=video/mp2t
+11-23 21:43:08.894  4570  4570 I A00000/Gt1HlsHttps: run=1 mode=hls-https atMs=298 event=leafReadStart role=mpegts expectedBytes=291588 method=GET
+11-23 21:43:09.228  4570  4570 I A00000/Gt1HlsHttps: run=1 mode=hls-https atMs=632 event=leafAccepted gateStatus=200 role=mpegts mime=video/mp2t bytes=291588 sha256=8a19a92c6846d7aec855d386df4a9ee8a12acbe068eff59f7c5955cfc3058e39
+11-23 21:43:09.229  4570  4570 I A00000/Gt1HlsHttps: run=1 mode=hls-https atMs=633 event=offer id=2 role=mpegts resource=probe/segment.ts offset=0 bytes=291588
+11-23 21:43:09.231  4570  4570 I A00000/Gt1HlsHttps: run=1 mode=hls-https atMs=635 event=data id=2 role=mpegts resource=probe/segment.ts offset=0 result=291588 acceptedTotal=291588
+11-23 21:43:09.242  4570  4570 I A00000/Gt1HlsHttps: run=1 mode=hls-https atMs=647 event=finish id=2 role=mpegts resource=probe/segment.ts status=0 acceptedTotal=291588
+11-23 21:43:24.626  4570  4570 I A00000/Gt1HlsHttps: run=1 mode=hls-https atMs=16030 event=state state=prepared
+11-23 21:43:24.626  4570  4570 I A00000/Gt1HlsHttps: run=1 mode=hls-https atMs=16030 event=prepared durationMs=9976 video=400x300
+11-23 21:43:24.756  4570  4570 I A00000/Gt1HlsHttps: run=1 mode=hls-https atMs=16161 event=firstFrame video=400x300
+11-23 21:43:25.272  4570  4570 I A00000/Gt1HlsHttps: run=1 mode=hls-https atMs=16677 event=state state=playing
+11-23 21:43:35.017  4570  4570 I A00000/Gt1HlsHttps: run=1 mode=hls-https atMs=26421 event=state state=completed
+11-23 21:43:35.017  4570  4570 I A00000/Gt1HlsHttps: run=1 mode=hls-https atMs=26422 event=stop reason=completed firstFrame=true
+11-23 21:43:35.017  4570  4570 I A00000/Gt1HlsHttps: run=1 mode=hls-https atMs=26422 event=delegateStopped opens=2 pendingClose=2
+11-23 21:43:35.037  4570  4570 I A00000/Gt1HlsHttps: run=1 mode=hls-https atMs=26442 event=retired networkAllowed=false
+11-23 21:43:35.039  4570  4570 I A00000/Gt1HlsHttps: run=1 mode=hls-https atMs=26443 event=grantCleared saved=true
+11-23 21:43:35.427  4570  4570 I A00000/Gt1HlsHttps: run=1 mode=hls-https atMs=26831 event=release
+11-23 21:43:35.498  4570  4570 I A00000/Gt1HlsHttps: run=1 mode=hls-https atMs=26903 event=close id=1 role=media-playlist resource=probe/root.m3u8 reads=1 acceptedTotal=137 finishStatus=0 active=false
+11-23 21:43:35.501  4570  4570 I A00000/Gt1HlsHttps: run=1 mode=hls-https atMs=26905 event=close id=2 role=mpegts resource=probe/segment.ts reads=1 acceptedTotal=291588 finishStatus=0 active=false

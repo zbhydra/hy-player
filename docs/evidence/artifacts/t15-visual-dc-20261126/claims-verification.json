@@ -1,0 +1,51 @@
+{
+  "matrixSha256": "709c8965be8e11da76847bae8a36d782eacc230aa91e0910e7a9bac6a9098142",
+  "claimsPreimageSha256": "0c95f447441f1eb25377b1b66a5648e30c43204418731612dc8cd48b1a7cbbbc",
+  "claimsSha256": "6396deefcbd8ad08f22128c2b2840920959b1861275681fa8bd88106c7305f46",
+  "changedInternalScopes": {
+    "V-01/D": [
+      "TC-V01-002D"
+    ],
+    "V-01/C": [
+      "TC-V01-003C"
+    ],
+    "V-02/D": [
+      "TC-T04-104",
+      "TC-V02-002D"
+    ],
+    "V-02/C": [
+      "TC-V02-003C"
+    ],
+    "V-03/D": [
+      "TC-V03-002D"
+    ],
+    "V-03/C": [
+      "TC-V03-003C"
+    ],
+    "V-04/D": [
+      "TC-V04-002D"
+    ],
+    "V-04/C": [
+      "TC-V04-003C"
+    ],
+    "V-05/D": [
+      "TC-V05-002D"
+    ],
+    "V-05/C": [
+      "TC-V05-003C"
+    ],
+    "V-09/D": [
+      "TC-V09-002D"
+    ],
+    "V-09/C": [
+      "TC-V09-003C"
+    ],
+    "V-13/D": [
+      "TC-V13-002D"
+    ],
+    "V-13/C": [
+      "TC-V13-003C"
+    ]
+  },
+  "statusFieldsUnchanged": true
+}

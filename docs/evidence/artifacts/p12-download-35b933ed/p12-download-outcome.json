@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-23T14:29:38.794+08:00",
+  "ownedName": "HyPlayer-P12-W3-Sintel-20261123.mp4",
+  "state": "paused",
+  "visibleProgressBytes": 0,
+  "reason": "连接非计费 Wi-Fi 后继续",
+  "checksumCompleted": false,
+  "testLibraryItemCreated": false,
+  "playerAssertionsRun": false,
+  "capture": "owned-download-paused.png",
+  "captureSha256": "10d6e0a0c8eb3d0ad65df501d34e65a777e3f0307dc167ac543e56f09c2bace3"
+}

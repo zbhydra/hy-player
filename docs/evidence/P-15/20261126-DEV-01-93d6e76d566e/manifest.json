@@ -1,0 +1,122 @@
+{
+  "schema": "hyplayer-evidence/v1",
+  "caseId": "TC-P15-001",
+  "featureIds": [
+    "P-15"
+  ],
+  "level": "E",
+  "status": "PASS",
+  "buildId": "93d6e76d566e3a5db962f403abc1bdb261b0a9d4efcf101e09d3e2b8b140f08f",
+  "bundleVersion": "1.0.0",
+  "bundleVersionCode": 1000000,
+  "buildInputsSha256": "32dec6a84756a52d4a693aae291c7675db1718faf4700e6ef68fbc5cb29cc2a8",
+  "deviceId": "DEV-01",
+  "device": {
+    "source": "emulator",
+    "productModel": "DevEco Emulator M0_Phone_Land",
+    "deviceType": "phone",
+    "sdkApiVersion": 26,
+    "chipset": "x86_64"
+  },
+  "asset": {
+    "id": "sample_video_75s.mp4",
+    "sha256": "ea0262cbe938822c0b248c5c407b5edf95b578d6c5f144bd046b06c9cf3bb202",
+    "durationSec": 75
+  },
+  "networkProfile": "none",
+  "case": {
+    "name": "书签增删/列表/导出",
+    "expected": "时间点/备注正确；与续播区分"
+  },
+  "result": {
+    "assertions": [
+      {
+        "name": "Created a bookmark with the exact note at 11875 ms",
+        "passed": true
+      },
+      {
+        "name": "Cold resume landed at 33958 ms and bookmark seek returned to 11875 ms",
+        "passed": true
+      },
+      {
+        "name": "System picker saved JSON with the exact bookmark time and note",
+        "passed": true
+      },
+      {
+        "name": "Explicit deletion emptied the bookmark list and disabled export",
+        "passed": true
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "type": "report",
+      "path": "artifacts/package-preflight.json",
+      "sha256": "3fcd985f885e7407fad63ed54f2e426b3e5654d9ea849705da9df560e5eec048"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/candidate-installed.json",
+      "sha256": "6567e953fcc7075bf7402181bd7e73ce4514dc4158064dce1a38d826248b3116"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/keyboard-dismissal.json",
+      "sha256": "8dc0b09077cd234e9e291c8e67f8b4d33123aa99bd45c82b241e5ceb839f1437"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/bookmark-added.json",
+      "sha256": "7613157eb4c068dbf00271af71c0a1a7ce612e90b3ddadc98ae98942c84c7ade"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/resume-after-cold.json",
+      "sha256": "23ade242cdcc1f78c31a0c1a4bb283dc42744ca2d255a22edb40b33c07cd28ea"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/bookmark-jump.json",
+      "sha256": "10ae699482196e1ebdc97e7d39fde2925ffe7dfda8fdd8562e8de834b26e07b6"
+    },
+    {
+      "type": "log",
+      "path": "artifacts/bookmark-jump-av.log",
+      "sha256": "8aed0164bad79d19332b562485b7b1467380fe56d3e360636d5d6ea513f730c0"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/export-owned-json-check.json",
+      "sha256": "1efbdb999f8e19ce681540d101f38c6495f70982c4004039c82ccb104c020b7f"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/bookmark-deleted.json",
+      "sha256": "23b09dc44fabc7a8f212fdf8c8c039ab2c73d48ea9d715e4f67a7bcbc77391a0"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/raw-case-result.json",
+      "sha256": "e7bf13cc4179ffc68a34dd9669850bff29b29f8bc060defe538790bcd0749b49"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/owned-paths-clean.json",
+      "sha256": "f8f148d3562da757e07a694a0fa36700ed0030d713f4b378c58fbe87d1b269ad"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/restored-main.json",
+      "sha256": "1d5492c8f15c49dae002bd4e3dc36032f948d1cbbe9f2e1703a658e9a9d4019e"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/stop-and-hdc.json",
+      "sha256": "829081ee57febe179df5e8666db26fa8673283ad437e2e03de76490fad5b0197"
+    }
+  ],
+  "executor": "playlist_entry (M0 device run)",
+  "date": "2026-11-26T12:21:08.377+08:00",
+  "reviewer": "Codex (independent device artifact review)",
+  "redactionVersion": "r1"
+}

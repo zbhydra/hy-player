@@ -1,0 +1,16 @@
+{
+  "inputHashes": {
+    "ets/api/@ohos.file.fs.d.ts": "e8909d61d6724cb99ce5450d22b757516bd0b901789b3e77aa6365eb345bd3d3",
+    "ets/api/@ohos.systemDateTime.d.ts": "3d19ca3e48600f917efff80ce20172bbba44a8ac93f8a1990bd94402836af70e"
+  },
+  "fileApiDeclarationMarkers": [
+    "declare function lseek(fd: number, offset: number, whence?: WhenceType): number;",
+    "Start position of the file to read (current **filePointer** plus **offset**)",
+    "declare function read(fd: number, buffer: ArrayBuffer, options?: ReadOptions): Promise<number>;",
+    "declare function statSync(file: string | number): Stat;",
+    "declare function close(file: number | File): Promise<void>;"
+  ],
+  "offsetPolicy": "Exclusive FD, seek to exact byte position then read without ReadOptions.offset",
+  "closePolicy": "Await close of owned File after stop acknowledgement and in-flight read settlement",
+  "provenPlatformRuntimeBehavior": false
+}

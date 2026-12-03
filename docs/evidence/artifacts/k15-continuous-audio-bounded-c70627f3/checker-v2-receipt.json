@@ -1,0 +1,18 @@
+[
+  {
+    "mode": "drain",
+    "pid": 4728,
+    "run": 1,
+    "returncode": 0,
+    "stdout": "{\n  \"pid\": 4728,\n  \"run\": 1,\n  \"logSha256\": \"bd44d727ece95c991f3446107dcd7f88da7843bb14ffcbe9a5a6b0a5568e57ef\",\n  \"probe\": {\n    \"mode\": \"drain\",\n    \"outcome\": \"1\",\n    \"finish\": \"1\",\n    \"input_packets\": \"1126\",\n    \"packets_before_start\": \"7\",\n    \"decoded_frames\": \"1153024\",\n    \"delivered_frames\": \"1153024\",\n    \"peak_queued_frames\": \"12000\",\n    \"last_media_frame\": \"1162726\",\n    \"renderer_frame\": \"1167072\",\n    \"stamp_ns\": \"753563328354\",\n    \"clock_advances\": \"428\",\n    \"valid_clock_reads\": \"9\",\n    \"media_clock_unavailable_reads\": \"6706\",\n    \"silence_frames\": \"23888\",\n    \"interior_gap\": \"1\",\n    \"input_eos\": \"1\",\n    \"output_eos\": \"1\",\n    \"sdk_terminal_metadata\": \"1\",\n    \"stop_ns\": \"0\",\n    \"retired\": \"1\",\n    \"retirement_pending\": \"0\"\n  },\n  \"firstAdtsPacket\": {\n    \"fixture\": \"adts\",\n    \"track\": \"0\",\n    \"rate\": \"48000\",\n    \"channels\": \"1\",\n    \"is_adts\": \"1\",\n    \"asc_bytes\": \"0\",\n    \"framing\": \"adts\",\n    \"adts_frames\": \"1\",\n    \"pts_us\": \"0\",\n    \"bytes\": \"180\",\n    \"flags\": \"10\",\n    \"reported_duration_us\": \"24022083\"\n  },\n  \"mp4TrackObservation\": [\n    {\n      \"fixture\": \"mp4\",\n      \"track\": \"1\",\n      \"rate\": \"48000\",\n      \"channels\": \"1\",\n      \"is_adts\": \"1\",\n      \"asc_bytes\": \"5\",\n      \"framing\": \"no_adts_sync\",\n      \"adts_frames\": \"0\",\n      \"pts_us\": \"-21333\",\n      \"bytes\": \"173\",\n      \"flags\": \"26\",\n      \"reported_duration_us\": \"24000000\"\n    }\n  ]\n}",
+    "stderr": ""
+  },
+  {
+    "mode": "stop_wait",
+    "pid": 4728,
+    "run": 2,
+    "returncode": 2,
+    "stdout": "",
+    "stderr": "usage: check_device_log.py [-h] [--pid PID] [--run RUN]\n                           [--ui-receipt UI_RECEIPT]\n                           {drain,stop_wait} log\ncheck_device_log.py: error: Probe reported stop_wait outcome=0."
+  }
+]

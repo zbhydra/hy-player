@@ -1,0 +1,172 @@
+{
+  "pid": 3540,
+  "phases": {
+    "first-mini": {
+      "callbackElapsedMs": 494,
+      "finishElapsedMs": 495,
+      "layoutSamples": 9,
+      "nativeIntermediateSizesPx": [
+        [
+          348,
+          271
+        ],
+        [
+          360,
+          301
+        ],
+        [
+          384,
+          364
+        ],
+        [
+          429,
+          477
+        ],
+        [
+          507,
+          664
+        ],
+        [
+          632,
+          948
+        ],
+        [
+          818,
+          1334
+        ],
+        [
+          1058,
+          1785
+        ],
+        [
+          1278,
+          2163
+        ]
+      ],
+      "fromPx": [
+        1320,
+        2232
+      ],
+      "toPx": [
+        346,
+        264
+      ]
+    },
+    "paused-expand": {
+      "callbackElapsedMs": 479,
+      "finishElapsedMs": 479,
+      "layoutSamples": 15,
+      "nativeIntermediateSizesPx": [
+        [
+          372,
+          326
+        ],
+        [
+          526,
+          665
+        ],
+        [
+          733,
+          1070
+        ],
+        [
+          929,
+          1417
+        ],
+        [
+          1084,
+          1671
+        ],
+        [
+          1192,
+          1839
+        ],
+        [
+          1259,
+          1941
+        ],
+        [
+          1297,
+          1997
+        ],
+        [
+          1316,
+          2025
+        ]
+      ],
+      "fromPx": [
+        346,
+        264
+      ],
+      "toPx": [
+        1320,
+        2232
+      ]
+    },
+    "last-mini": {
+      "callbackElapsedMs": 488,
+      "finishElapsedMs": 489,
+      "layoutSamples": 15,
+      "nativeIntermediateSizesPx": [
+        [
+          348,
+          271
+        ],
+        [
+          360,
+          301
+        ],
+        [
+          384,
+          364
+        ],
+        [
+          429,
+          477
+        ],
+        [
+          506,
+          664
+        ],
+        [
+          632,
+          948
+        ],
+        [
+          818,
+          1334
+        ],
+        [
+          1058,
+          1785
+        ],
+        [
+          1278,
+          2163
+        ]
+      ],
+      "fromPx": [
+        1320,
+        2232
+      ],
+      "toPx": [
+        346,
+        264
+      ]
+    }
+  },
+  "sameWindowAndXComponent": true,
+  "oneOpenPrepareAndFirstFrame": true,
+  "pauseUiMs": 9582,
+  "intermediateComposedFramesObserved": false,
+  "restoredInstallTime": 1794533925189,
+  "restoredUpdateTime": 1795632238679,
+  "libraryState": {
+    "mediaCount": 4,
+    "playlistCount": 7,
+    "onlyLocal": true
+  },
+  "namedStopCheckedAt": "2026-11-26T02:44:45.959+08:00",
+  "otherTargetsAndInstancesMatch": true,
+  "ownedListenerAbsentAndHdcInactive": true
+}

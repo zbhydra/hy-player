@@ -1,0 +1,16 @@
+{
+  "at": "2026-11-23T18:15:24.223+08:00",
+  "fixtureSha256": "0aaca2b62892ed10c4fa399fd551b263ca35a9d05321f0c0a92416ce03143ea3",
+  "model": "emulator",
+  "fileName": "HyPlayer-bookmarks-P15-20261123.json",
+  "bytes": 152,
+  "sha256": "88638465d27080cae86ee0b3647c33491d2274ac4e648c895e4dcf62ce203078",
+  "jsonVersion": 1,
+  "itemCount": 1,
+  "ownedItemIdSha256": "c55a804a0892c01ad51f31aa22e72e19c6825c3ab1be89028fc907128c756f5f",
+  "ownedBookmark": {
+    "timeMs": 11933,
+    "note": "P15-owned-note-20261123",
+    "createdAt": 1795428245003
+  }
+}

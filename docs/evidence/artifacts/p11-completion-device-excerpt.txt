@@ -1,0 +1,19 @@
+2026-11-23 API 26 x86_64 M0_Phone_Land, 4565f332 signed main HAP.
+SDK verify, install -r and Ability start succeeded. Build 20.518 s.
+Preferred completion action before test and after restoration/restart: Stop on end frame.
+Sequential mode, synthetic 9 s A and 8 s B. B opens automatically 245 ms after A completes.
+01:41:08.694 A: open source kind=fd
+01:41:08.886 A: prepared duration=9000ms
+01:41:09.048 A: startRenderFrame
+01:41:09.081 A: stateChange playing
+01:41:16.283 A: stateChange completed
+01:41:16.528 B: open source kind=fd
+01:41:16.702 B: prepared duration=8000ms
+01:41:16.853 B: startRenderFrame
+01:41:16.912 B: stateChange playing
+01:41:22.382 B: stateChange completed
+After B completes, UI remains at 0:08 / 0:08 with Next disabled.
+Ask mode: UI showed 5 s countdown for A. Cancelled; after >5.2 s A retained its end card at 0:09 / 0:09.
+Ask SDK log: A FD opened once with one first frame and one completion, no subsequent source.
+Independent host run: 43 passed, zero failed.
+Removed one test playlist, two synthetic items/files and temporary layout data. Emulator stopped.

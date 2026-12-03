@@ -1,0 +1,25 @@
+{
+  "mainSourceSha256": "b83c4308d73177c0ad29ce3152c50aa5ec0772fedd286067c9da2b58fa22041c",
+  "sealedC06SourceSha256": "3dbcdd38877fe8d8c74368e74f7845c0c97be1077eff5762cb98c11fbf8b5693",
+  "sealedC06SourceStageSealSha256": "7359a3778de31133a4b77d9311d799b25656dff4da67c718ef9d83ba9c9797dd",
+  "candidateSourceSha256": "0e1c58be184adba73c44ed78a1f951413f916963dbfd76f34ec6de70f34306cd",
+  "patchSha256": "f7c4713f67b0790f4b31892823cb3487c5c1218c972ca2bbfc0d129ec5b9a414",
+  "sourceInputs": 2080,
+  "patchPaths": [
+    "entry/src/main/ets/features/player/CastMediaAuthority.ets",
+    "entry/src/main/ets/features/player/CastRecovery.ets"
+  ],
+  "strictForwardAndReverse": true,
+  "researchSpecSha256": {
+    "docs/research/09-cast-background-pip.md": "249270f1404bb9162fcd5cf0cf335bce11d9565f3724e7ac6dd0fe45ef009310",
+    "docs/research/93-security-threat-model.md": "a957bb74e19e2a62243c2e7245af894c5604897c94f0c1af7568e6eda983a6b4"
+  },
+  "hostPasses": {
+    "authority": 15,
+    "cast": 27,
+    "adapter": 6,
+    "observation": 5
+  },
+  "sdkOrDeviceRun": false,
+  "listenerActivated": false
+}

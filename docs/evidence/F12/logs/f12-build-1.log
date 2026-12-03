@@ -1,0 +1,636 @@
+> hvigor [32mFinished :entry:default@PreBuild... after 289 ms [39m
+> hvigor [32mFinished :entry:default@CreateModuleInfo... after 2 ms [39m
+> hvigor [32mUP-TO-DATE :entry:default@GenerateMetadata...  [39m
+> hvigor [32mFinished :entry:default@ConfigureCmake... after 58 ms [39m
+> hvigor [32mUP-TO-DATE :entry:default@MergeProfile...  [39m
+> hvigor [32mUP-TO-DATE :entry:default@CreateBuildProfile...  [39m
+> hvigor [32mFinished :entry:default@PreCheckSyscap... after 2 ms [39m
+> hvigor [32mFinished :entry:default@GeneratePkgSdkInfo... after 7 ms [39m
+> hvigor [32mFinished :entry:default@ProcessIntegratedHsp... after 2 ms [39m
+> hvigor [32mUP-TO-DATE :entry:default@MakePackInfo...  [39m
+> hvigor [32mFinished :entry:default@SyscapTransform... after 40 ms [39m
+> hvigor [32mFinished :entry:default@BuildNativeWithCmake... after 4 s 770 ms [39m
+> hvigor [32mFinished :entry:default@GeneratePkgContextInfo... after 44 ms [39m
+> hvigor [32mUP-TO-DATE :entry:default@ProcessProfile...  [39m
+> hvigor [32mFinished :entry:default@ProcessRouterMap... after 6 ms [39m
+> hvigor [32mFinished :entry:default@ProcessShareConfig... after 5 ms [39m
+> hvigor [32mFinished :entry:default@ProcessStartupConfig... after 5 ms [39m
+> hvigor [32mUP-TO-DATE :entry:default@ProcessResource...  [39m
+> hvigor [32mFinished :entry:default@GenerateLoaderJson... after 25 ms [39m
+> hvigor [32mFinished :entry:default@CompileResource... after 473 ms [39m
+> hvigor [32mFinished :entry:default@BuildJS... after 13 ms [39m
+> hvigor [33mWARN: When performing compilation for the x86_64 architecture:
+[33mclang++: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument][33m[39m
+[33mclang++: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument][33m[39m
+[33mE:/work/project/hy-player/entry/src/main/cpp/capability/capability_query.cpp:439:13: warning: unused function 'Join' [-Wunused-function][33m[39m
+[33mstd::string Join(const std::vector<std::string> &values, const char *separator)[33m[39m
+[33m            ^[33m[39m
+[33m1 warning generated.[33m[39m
+[39m
+> hvigor [33mWARN: When performing compilation for the arm64-v8a architecture:
+[33mclang++: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument][33m[39m
+[33mclang++: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument][33m[39m
+[33mE:/work/project/hy-player/entry/src/main/cpp/capability/capability_query.cpp:439:13: warning: unused function 'Join' [-Wunused-function][33m[39m
+[33mstd::string Join(const std::vector<std::string> &values, const char *separator)[33m[39m
+[33m            ^[33m[39m
+[33m1 warning generated.[33m[39m
+[39m
+> hvigor [32mFinished :entry:default@BuildNativeWithNinja... after 4 s 400 ms [39m
+> hvigor [32mFinished :entry:default@ProcessLibs... after 94 ms [39m
+> hvigor [32mFinished :entry:default@DoNativeStrip... after 227 ms [39m
+> hvigor [32mFinished :entry:default@CacheNativeLibs... after 20 ms [39m
+> hvigor [33mWARN: [33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/MediaSourceResolver.ets:110:12
+ The system capacity of this api 'media' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/MediaSourceResolver.ets:110:18
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:96:55
+ The system capacity of this api 'media' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:256:45
+ The system capacity of this api 'media' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:256:51
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:396:20
+ The system capacity of this api 'media' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:399:20
+ The system capacity of this api 'media' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:511:16
+ The system capacity of this api 'audio' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:579:30
+ The system capacity of this api 'audio' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:632:22
+ The system capacity of this api 'media' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:641:29
+ The system capacity of this api 'media' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:653:29
+ The system capacity of this api 'media' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:660:29
+ The system capacity of this api 'media' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:674:28
+ The system capacity of this api 'audio' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:675:29
+ The system capacity of this api 'audio' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:676:27
+ The system capacity of this api 'audio' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:679:32
+ The system capacity of this api 'audio' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:686:35
+ The system capacity of this api 'audio' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:687:29
+ The system capacity of this api 'audio' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:817:47
+ The system capacity of this api 'media' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:818:50
+ The system capacity of this api 'media' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:819:47
+ The system capacity of this api 'media' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:820:51
+ The system capacity of this api 'media' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:821:47
+ The system capacity of this api 'media' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:822:47
+ The system capacity of this api 'media' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:823:48
+ The system capacity of this api 'media' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:826:49
+ The system capacity of this api 'media' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:830:35
+ The system capacity of this api 'media' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:832:52
+ The system capacity of this api 'media' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:833:54
+ The system capacity of this api 'media' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:834:53
+ The system capacity of this api 'media' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:835:49
+ The system capacity of this api 'media' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:836:55
+ The system capacity of this api 'media' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:836:81
+ The 'MD_KEY_ORIGINAL_WIDTH' API is supported since SDK version 21. However, the current compatible SDK version is 6.0.0(20).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:837:56
+ The system capacity of this api 'media' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:837:82
+ The 'MD_KEY_ORIGINAL_HEIGHT' API is supported since SDK version 21. However, the current compatible SDK version is 6.0.0(20).
+ It is recommended to use apiAvailable to safeguard API compatibility.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:846:22
+ The system capacity of this api 'media' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:849:22
+ The system capacity of this api 'media' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:852:22
+ The system capacity of this api 'media' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:975:15
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:1155:41
+ The system capacity of this api 'media' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/engine/AvPlayerEngine.ets:1563:22
+ The system capacity of this api 'media' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/core/session/AVSessionBridge.ets:132:13
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/core/session/AVSessionBridge.ets:135:13
+ This API is unavailable to 2in1(earlier than API level 23).
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/core/session/AVSessionBridge.ets:135:13
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/core/session/AVSessionBridge.ets:138:13
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/core/session/AVSessionBridge.ets:141:13
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/core/session/AVSessionBridge.ets:144:13
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/core/session/AVSessionBridge.ets:147:13
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/core/session/AVSessionBridge.ets:150:13
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/core/session/AVSessionBridge.ets:153:13
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/core/session/AVSessionBridge.ets:294:21
+ This API is unavailable to 2in1(earlier than API level 23).
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/core/session/BackgroundTaskController.ets:166:46
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/core/session/SessionProbe.ets:193:77
+ This API is unavailable to 2in1(earlier than API level 23).
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/core/session/SessionProbe.ets:211:35
+ This API is unavailable to 2in1(earlier than API level 23).
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/core/session/SessionProbe.ets:261:35
+ This API is unavailable to 2in1(earlier than API level 23).
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/data/LibraryRepository.ets:332:23
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/data/LibraryRepository.ets:333:16
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/data/LibraryRepository.ets:334:16
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/data/LibraryRepository.ets:337:18
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/data/LibraryRepository.ets:353:16
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/library/PlaybackHandoff.ets:100:20
+ 'pushUrl' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/library/PlaybackHandoff.ets:178:36
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/library/MetadataService.ets:113:60
+ The system capacity of this api 'media' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/library/MetadataService.ets:178:25
+ The system capacity of this api 'media' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/library/MetadataService.ets:182:66
+ The system capacity of this api 'media' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/share/ExternalOpenParser.ets:102:44
+ 'searchParams' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/share/ExternalOpenParser.ets:102:57
+ 'get' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/share/ExternalOpenParser.ets:157:49
+ 'searchParams' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/share/ExternalOpenParser.ets:157:62
+ 'get' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/share/ExternalOpenService.ets:294:50
+ 'getState' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/share/ExternalOpenService.ets:300:22
+ 'replaceUrl' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/share/ExternalOpenService.ets:302:22
+ 'pushUrl' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/share/ExternalOpenService.ets:377:37
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/share/ExternalOpenService.ets:385:40
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/share/ExternalOpenService.ets:400:40
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/share/ExternalOpenService.ets:402:18
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/share/ExternalOpenService.ets:404:16
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/privacy/PrivacyLockService.ets:365:60
+ The system capacity of this api 'createRandom' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/privacy/PrivacyLockService.ets:365:60
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/privacy/PrivacyLockService.ets:365:75
+ The system capacity of this api 'generateRandomSync' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/privacy/PrivacyLockService.ets:365:75
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/privacy/PrivacyLockService.ets:371:54
+ The system capacity of this api 'createKdf' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/privacy/PrivacyLockService.ets:371:54
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/privacy/PrivacyLockService.ets:379:57
+ The system capacity of this api 'generateSecret' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/privacy/PrivacyLockService.ets:379:57
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/privacy/LockNavigator.ets:40:40
+ 'name' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/library/ImportService.ets:79:52
+ The system capacity of this api 'createMd' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/library/ImportService.ets:81:14
+ The system capacity of this api 'update' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/library/ImportService.ets:82:55
+ The system capacity of this api 'digest' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/library/ImportService.ets:368:38
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/library/ImportService.ets:388:16
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/library/ImportService.ets:390:23
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/library/ImportService.ets:592:37
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/library/ImportService.ets:600:40
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/library/FilesView.ets:38:46
+ 'getContext' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/library/FilesView.ets:56:9
+ 'animateTo' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/library/FilesView.ets:191:18
+ 'showToast' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/library/FilesView.ets:191:18
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/network/NetworkPlayback.ets:126:20
+ 'pushUrl' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/network/NetworkPlayback.ets:157:20
+ 'pushUrl' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/network/NetworkView.ets:82:46
+ 'getContext' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/network/NetworkView.ets:90:18
+ 'showToast' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/network/NetworkView.ets:90:18
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/network/NetworkView.ets:144:5
+ 'AlertDialog' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/network/NetworkView.ets:144:17
+ 'show' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/network/NetworkView.ets:331:5
+ 'AlertDialog' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/network/NetworkView.ets:331:17
+ 'show' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/LibraryPage.ets:71:46
+ 'getContext' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/LibraryPage.ets:91:9
+ 'animateTo' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/LibraryPage.ets:216:18
+ 'showToast' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/LibraryPage.ets:216:18
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/LibraryPage.ets:289:46
+ 'getContext' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/LibraryPage.ets:419:5
+ 'AlertDialog' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/LibraryPage.ets:419:17
+ 'show' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/LibraryPage.ets:441:5
+ 'AlertDialog' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/LibraryPage.ets:441:17
+ 'show' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/LibraryPage.ets:464:5
+ 'AlertDialog' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/LibraryPage.ets:464:17
+ 'show' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/settings/OrientationService.ets:15:45
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/settings/OrientationService.ets:18:15
+ This API is unavailable to 2in1.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/settings/OrientationService.ets:18:15
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/SettingsPage.ets:61:46
+ 'getContext' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/SettingsPage.ets:85:7
+ 'animateTo' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/SettingsPage.ets:236:18
+ 'showToast' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/SettingsPage.ets:236:18
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/SettingsPage.ets:258:5
+ 'AlertDialog' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/SettingsPage.ets:258:17
+ 'show' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/SettingsPage.ets:935:26
+ 'pushUrl' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/HomePage.ets:41:46
+ 'getContext' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/HomePage.ets:96:29
+ 'px2vp' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/HomePage.ets:97:30
+ 'px2vp' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/Index.ets:31:20
+ 'getContext' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/Index.ets:96:18
+ 'showToast' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/Index.ets:96:18
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/player/PlaybackExtras.ets:714:33
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/player/PlaybackExtras.ets:725:35
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/subtitles/SubtitleFileLoader.ets:29:30
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/subtitles/SubtitleFileLoader.ets:31:32
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/subtitles/SubtitleFileLoader.ets:55:63
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/subtitles/SubtitleFileLoader.ets:90:31
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/subtitles/SubtitlePreferences.ets:119:48
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/subtitles/SubtitlePreferences.ets:125:48
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/features/subtitles/SubtitlePreferences.ets:131:48
+ Function may throw exceptions. Special handling is required.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/PlayerPage.ets:407:46
+ 'getContext' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/PlayerPage.ets:459:11
+ This API is unavailable to 2in1.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/PlayerPage.ets:462:11
+ This API is unavailable to 2in1.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/PlayerPage.ets:465:11
+ This API is unavailable to 2in1.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/PlayerPage.ets:468:11
+ This API is unavailable to 2in1.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/PlayerPage.ets:699:9
+ The system capacity of this api 'media' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/PlayerPage.ets:700:9
+ The system capacity of this api 'media' is not supported on all devices
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/PlayerPage.ets:762:60
+ 'getParams' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/PlayerPage.ets:857:9
+ This API is unavailable to 2in1.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/PlayerPage.ets:860:9
+ This API is unavailable to 2in1.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/PlayerPage.ets:863:9
+ This API is unavailable to 2in1.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/PlayerPage.ets:866:9
+ This API is unavailable to 2in1.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/PlayerPage.ets:1020:48
+ 'getContext' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/PlayerPage.ets:1036:9
+ This API is unavailable to 2in1.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/PlayerPage.ets:1398:5
+ 'animateTo' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/PlayerPage.ets:1416:5
+ 'animateTo' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/PlayerPage.ets:1470:7
+ 'animateTo' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/PlayerPage.ets:1485:7
+ 'animateTo' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/PlayerPage.ets:2132:7
+ 'animateTo' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/PlayerPage.ets:2152:5
+ 'animateTo' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/PlayerPage.ets:2375:5
+ 'animateTo' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/PlayerPage.ets:2391:5
+ 'animateTo' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/PlayerPage.ets:2405:12
+ 'back' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/PrivacyLockPage.ets:29:20
+ 'getContext' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/PrivacyLockPage.ets:34:14
+ 'back' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/PrivacyLockPage.ets:67:38
+ 'getLength' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/PrivacyLockPage.ets:72:14
+ 'back' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/PrivacyLockPage.ets:76:14
+ 'clear' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/PrivacyLockPage.ets:77:14
+ 'replaceUrl' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/PrivacyLockPage.ets:83:14
+ 'back' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/PrivacyLockPage.ets:167:5
+ 'animateTo' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/ProbePage.ets:200:48
+ 'getContext' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/ProbePage.ets:335:48
+ 'getContext' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/ProbePage.ets:439:20
+ 'back' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/SurfaceLeasePage.ets:255:48
+ 'getContext' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/SurfaceLeasePage.ets:300:48
+ 'getContext' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/SurfaceLeasePage.ets:370:50
+ 'getContext' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/SurfaceLeasePage.ets:508:50
+ 'getContext' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/SurfaceLeasePage.ets:514:17
+ This API is unavailable to 2in1.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/SurfaceLeasePage.ets:531:48
+ 'getContext' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/SurfaceLeasePage.ets:574:48
+ 'getContext' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/SurfaceLeasePage.ets:605:48
+ 'getContext' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/SurfaceLeasePage.ets:606:21
+ This API is unavailable to 2in1.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/SurfaceLeasePage.ets:684:48
+ 'getContext' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/SurfaceLeasePage.ets:971:20
+ 'back' has been deprecated.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/core/capability/CodecCapability.ets:1:30
+ Currently module for 'libcapability.so' is not verified. If you're importing napi, its verification will be enabled in later SDK version. Please make sure the corresponding .d.ts file is provided and the napis are correctly declared.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/core/capability/CodecCapability.ets:2:72
+ Currently module for 'libcapability.so' is not verified. If you're importing napi, its verification will be enabled in later SDK version. Please make sure the corresponding .d.ts file is provided and the napis are correctly declared.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/CapabilityPage.ets:5:87
+ Currently module for 'libcapability.so' is not verified. If you're importing napi, its verification will be enabled in later SDK version. Please make sure the corresponding .d.ts file is provided and the napis are correctly declared.
+[39m[39m
+[33mWARN: [33m[33mArkTS:WARN File: E:/work/project/hy-player/entry/src/main/ets/pages/CapabilityPage.ets:148:18
+ 'back' has been deprecated.
+[39m[39m
+[39m
+> hvigor [32mFinished :entry:default@CompileArkTS... after 18 s 96 ms [39m
+> hvigor [32mFinished :entry:default@GeneratePkgModuleJson... after 7 ms [39m
+> hvigor [32mFinished :entry:default@ProcessCompiledResources... after 1 ms [39m
+> hvigor [32mFinished :entry:default@PackageHap... after 991 ms [39m
+> hvigor [32mFinished :entry:default@PackingCheck... after 9 ms [39m
+> hvigor [33mWARN: Will skip sign 'hos_hap'. No signingConfigs profile is configured in current project.
+             If needed, configure the signingConfigs in E:\work\project\hy-player\build-profile.json5.[39m
+> hvigor [32mFinished :entry:default@SignHap... after 5 ms [39m
+> hvigor [32mFinished :entry:default@CollectDebugSymbol... after 2 ms [39m
+> hvigor [32mFinished :entry:assembleHap... after 1 ms [39m
+> hvigor [32mBUILD SUCCESSFUL in 38 s 315 ms [39m
+
+33 tasks in total: 27 executed, 6 up-to-date

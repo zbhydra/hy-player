@@ -1,0 +1,115 @@
+{
+  "deviceSeal": {
+    "path": ".tmp/v07-mini-full-motion-device-v2-20261126/device-artifacts.sha256",
+    "sha256": "c3f3ce40260515d8277eb06ff75b1137629e121fa13f25bcab55fb2e435566d4",
+    "verifiedMembers": 135
+  },
+  "sdkSeal": {
+    "path": ".tmp/v07-mini-full-motion-sdk-v2-20261126/SHA256SUMS",
+    "sha256": "2d8214667cee0140abc455b4e667989b4851a5421f83cbd6e706616f9b91419f",
+    "verifiedMembers": 29
+  },
+  "sourceSeal": {
+    "path": ".tmp/v07-mini-full-motion-v2-20261126/SHA256SUMS",
+    "sha256": "2d33457fbe77349d612123894d9efc11c543e0f4538bf3617c6baf79877d3569",
+    "verifiedMembers": 19
+  },
+  "sourceGuardAuditSeal": {
+    "path": ".tmp/v07-mini-full-motion-audit-20261126/SHA256SUMS",
+    "sha256": "2483897d3d287315b5887fc5ec5b6c2e80dd0a3b39a2227250952a13df8b51c6",
+    "verifiedMembers": 4
+  },
+  "deviceSummary": {
+    "path": ".tmp/v07-mini-full-motion-device-v2-20261126/device-evidence-summary.json",
+    "sha256": "b2ec072b0d5bc12c273fc17d2883dc0e0fbf8d1c3eefe351f1e9c8f474c02d37"
+  },
+  "inputManifest": {
+    "path": ".tmp/v07-mini-full-motion-v2-20261126/candidate-source.sha256",
+    "sha256": "5792264d27593aad83797d3aa8c9af52e3d568c12fb38758abcff63ed060be5f",
+    "files": 2072,
+    "baseManifestSha256": "2848d87b153e2a10145a4845b7444262997329b2859cfdeba299c78adf2c4da0"
+  },
+  "hostSignedHap": {
+    "path": ".tmp/v07-mini-full-motion-sdk-v2-20261126/hyplayer-v07-motion-v2-debug-signed.hap",
+    "sha256": "13cfea4e999f3ddbbee9e95c6909fa974e0fde2851bf14ca9483c6b5a03ab2f2",
+    "bytes": 25040394
+  },
+  "officialSdk": "26.0.0.105",
+  "signingReceipt": {
+    "path": ".tmp/v07-mini-full-motion-sdk-v2-20261126/signed-debug-proof.json",
+    "sha256": "a6fe4246dfa229f5c98729078f0592d3da00c86f600cac08081e9aba0414948f"
+  },
+  "fixture": {
+    "zipMember": "resources/rawfile/sample_video_75s.mp4",
+    "sha256": "ea0262cbe938822c0b248c5c407b5edf95b578d6c5f144bd046b06c9cf3bb202",
+    "durationMs": 75000,
+    "videoSize": [
+      320,
+      180
+    ]
+  },
+  "motionLog": {
+    "path": ".tmp/v07-mini-full-motion-device-v2-20261126/raw-Index.log",
+    "sha256": "fec21bf0e8e8ac48c5fc8458e1f2d017afa6a6daa90d341cc64651a5f1cda4d4",
+    "archivedAs": "motion-fallback.log"
+  },
+  "surfaceLog": {
+    "path": ".tmp/v07-mini-full-motion-device-v2-20261126/raw-PlayerPage.log",
+    "sha256": "e3631939a7f63d9e716e50168c8f5e918d97b5e7d2aec3396e3b7e65ad0a6fd9"
+  },
+  "explicitActions": {
+    "path": ".tmp/v07-mini-full-motion-device-v2-20261126/motion-actions.json",
+    "sha256": "837d4fdb0119f5b4c80db6d4b3ba3b758d73f45dbbe5d5c2ae67a1fdd0be36a7"
+  },
+  "normalRoute": {
+    "path": ".tmp/v07-mini-full-motion-device-v2-20261126/normal-route-proof.json",
+    "sha256": "df6bc8268c8b0df6d94c65d867c87a5f9a09d0eea5defdc52a093fd7478911ae"
+  },
+  "targetFrameGateSource": {
+    "path": ".tmp/v07-mini-full-motion-v2-20261126/overlay/entry/src/main/ets/pages/Index.ets",
+    "sha256": "9f7a54a9c7f4e44747bd3874f6521b5b1c62c4d8e761175b00365e39aeb8292a"
+  },
+  "rawPauseReceipt": {
+    "path": ".tmp/v07-mini-full-motion-device-v2-20261126/paused-time-comparison.json",
+    "sha256": "b72482b2667e179ca1f006accc0df01ec89a2e07112fcd378940dc3245c87763"
+  },
+  "rawForegroundEvents": {
+    "path": ".tmp/v07-mini-full-motion-device-v2-20261126/raw-EntryAbility.log",
+    "sha256": "1c78d25fb005a9ce644d905790bdb4a8a7196eb3d18bda44787e96f20a15bd2c"
+  },
+  "sdkCleanup": {
+    "path": ".tmp/v07-mini-full-motion-sdk-v2-20261126/cleanup-proof.json",
+    "sha256": "0fd03d5d624302af6243b884a03fd317c832ae648d037cca24d132e98aec60de",
+    "regenerableBytesRemoved": 310718598,
+    "filesRemoved": 3821,
+    "detachedJunctions": 6
+  },
+  "deviceRestore": {
+    "path": ".tmp/v07-mini-full-motion-device-v2-20261126/restored-main.json",
+    "sha256": "cf2423e7575f68a8cdcc399835a5c58f90bdcdc2d5d64cf8815675c497d41aa3",
+    "originalHostSignedHap": {
+      "path": ".tmp/main-sample-import-commit-sdk-20261125/hyplayer-sample-import-commit-debug-signed.hap",
+      "sha256": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340"
+    },
+    "installTime": 1794533925189,
+    "updateTime": 1795629261756,
+    "library": {
+      "mediaCount": 4,
+      "playlistCount": 7,
+      "onlyLocal": true
+    },
+    "keepQueue": false,
+    "reduceMotion": false,
+    "ownedSampleAbsent": true,
+    "ownedPathsAbsent": 2
+  },
+  "stop": {
+    "path": ".tmp/v07-mini-full-motion-device-v2-20261126/stop-and-hdc.json",
+    "sha256": "24e9c7fd7e17d280ae956b36a49e1e8ffa85dd518bf5e4e118ec8f993d0ebbda",
+    "checkedAt": "2026-11-26T01:55:10.741+08:00",
+    "running": false,
+    "ownedListenerAbsent": true,
+    "ownedHdcTargetInactive": true,
+    "otherSessionsAndForwardingsMatch": true
+  }
+}

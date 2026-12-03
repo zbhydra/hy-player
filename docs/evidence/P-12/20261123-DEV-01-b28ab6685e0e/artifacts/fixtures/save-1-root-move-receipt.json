@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-23T17:34:20.588+08:00",
+  "ownName": "M0Fixture-9f73f4c8-S12-Control.mp4",
+  "destination": "/storage/media/100/local/files/Docs/Download/M0Fixture-9f73f4c8-S12-Control.mp4",
+  "bytes": 11236,
+  "sha256": "55fbee10723b3079df8c41a1c203ad0d0e12dd037dadfea470a3d00967083c8b",
+  "route": "System Save Picker to Download root",
+  "movedBySystemFileManager": false,
+  "sdkTrace": [
+    "11-23 17:34:19.784  3306  3306 I A00000/M0OwnedFixture: saved name=M0Fixture-9f73f4c8-S12-Control.mp4 bytes=11236 sha256=55fbee10723b3079df8c41a1c203ad0d0e12dd037dadfea470a3d00967083c8b"
+  ]
+}

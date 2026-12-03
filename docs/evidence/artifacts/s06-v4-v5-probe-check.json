@@ -1,0 +1,33 @@
+{
+  "sdk_api": 26,
+  "standalone_probe": true,
+  "v4_dash": {
+    "package_sha256": "ed3843e8671350c86aece6cae9b7143fb351c6434bcd0a4b32a1e685fca98f6c",
+    "bytes": 10837214,
+    "video_size": [
+      0,
+      0
+    ],
+    "first_track_confirmed": 2,
+    "timed_cue_callbacks": 16,
+    "second_track_confirmation_failed": 3,
+    "recovered_track_confirmed": 2,
+    "external_srt_picked": true,
+    "external_srt_overlay_observed": false
+  },
+  "v5_local_mp4_and_srt": {
+    "package_sha256": "c73c69287d624e78e4e17e9b2031b0e13461f8bf2a28c68e6ce84bd8cda96c6b",
+    "video_size": [
+      640,
+      360
+    ],
+    "sdk_first_frame": true,
+    "playing_anchor_ms": 6062,
+    "playing_visual_text": "S06 FILE 3",
+    "paused_anchor_ms": 6793,
+    "paused_text_overlapped_by_toolbar": true,
+    "gap_anchor_ms": 7095,
+    "gap_text_observed": false,
+    "standalone_probe_uninstalled": true
+  }
+}

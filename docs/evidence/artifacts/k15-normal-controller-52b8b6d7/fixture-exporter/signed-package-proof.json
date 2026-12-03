@@ -1,0 +1,16 @@
+{
+  "bundle": "com.dynoai.hyplayer.l13fixtureexport",
+  "file": "k15-picker-debug-signed.hap",
+  "bytes": 107145,
+  "sha256": "96bc85995ea5bb94b47b21c55ff9b38e8e4b3bfaaab41c575c65994f3e1edacd",
+  "unsignedSha256": "15e0b5293f269eabe366ceeccd6b2b8d75c7fb14876727a8564d77b2e9bd9d0a",
+  "templateSha256": "ce7f6a14a7f5a4aaae6f098bcc6fed394e0c94c58d88df0e68338f2fd212e46d",
+  "mainControlSha256": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+  "embeddedProfileSha256": "eb4b629c72058335fb96aba3652c959e0e03a4757b968bd90d9e547a0d862b2b",
+  "certificateChainSha256": "c8786c2f7995832244532be868b61abf3911dc3072e928e82530f6b4f713ce4d",
+  "sameProfileAsCe7f": true,
+  "sameCertificateAndSingleDeviceAsMain": true,
+  "verifyApp": true,
+  "verifyProfile": true,
+  "identicalUnsignedPayloads": 9
+}

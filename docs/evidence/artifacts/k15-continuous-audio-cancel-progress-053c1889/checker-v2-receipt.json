@@ -1,0 +1,8 @@
+{
+  "mode": "stop_wait",
+  "pid": 3663,
+  "run": 1,
+  "returncode": 0,
+  "stdout": "{\n  \"pid\": 3663,\n  \"run\": 1,\n  \"logSha256\": \"eeebcb050b8f51d477ff781a0ad503870826ef689de14b8a7001bd89124975ec\",\n  \"probe\": {\n    \"mode\": \"stop_wait\",\n    \"outcome\": \"2\",\n    \"finish\": \"2\",\n    \"input_packets\": \"12\",\n    \"packets_before_start\": \"6\",\n    \"decoded_frames\": \"12288\",\n    \"delivered_frames\": \"12288\",\n    \"peak_queued_frames\": \"6144\",\n    \"last_media_frame\": \"15060\",\n    \"renderer_frame\": \"672\",\n    \"stamp_ns\": \"198365865205\",\n    \"clock_advances\": \"1\",\n    \"valid_clock_reads\": \"7\",\n    \"media_clock_unavailable_reads\": \"0\",\n    \"silence_frames\": \"228444\",\n    \"interior_gap\": \"1\",\n    \"input_eos\": \"0\",\n    \"output_eos\": \"0\",\n    \"sdk_terminal_metadata\": \"0\",\n    \"stop_ns\": \"202707185518\",\n    \"retired\": \"1\",\n    \"retirement_pending\": \"0\"\n  },\n  \"firstAdtsPacket\": {\n    \"fixture\": \"adts\",\n    \"track\": \"0\",\n    \"rate\": \"48000\",\n    \"channels\": \"1\",\n    \"is_adts\": \"1\",\n    \"asc_bytes\": \"0\",\n    \"framing\": \"adts\",\n    \"adts_frames\": \"1\",\n    \"pts_us\": \"0\",\n    \"bytes\": \"180\",\n    \"flags\": \"10\",\n    \"reported_duration_us\": \"24022083\"\n  },\n  \"mp4TrackObservation\": [],\n  \"nativeStopRequestNs\": 202707185518,\n  \"uiStop\": {\n    \"button\": \"stop-playback\",\n    \"point\": [\n      660,\n      1419\n    ],\n    \"ack\": \"No Error\",\n    \"observedAtHost\": \"2026-11-24T18:59:24.270+08:00\"\n  }\n}",
+  "stderr": ""
+}

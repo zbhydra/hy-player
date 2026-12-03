@@ -1,0 +1,14 @@
+{
+  "at": "2026-11-23T18:03:48.583+08:00",
+  "firstFrame": true,
+  "sourceKind": "fd",
+  "durationMs": 48000,
+  "video": [
+    640,
+    360
+  ],
+  "fixtureSha256": "0aaca2b62892ed10c4fa399fd551b263ca35a9d05321f0c0a92416ce03143ea3",
+  "mainSignedSha256": "b28ab6685e0efc31d9f8b939472a3a8a7b893cfb4fa6637a97ab40ee0d3587f7",
+  "mediaLibraryCount": 5,
+  "sdkPaused": true
+}

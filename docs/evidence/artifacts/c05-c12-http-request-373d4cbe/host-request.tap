@@ -1,0 +1,84 @@
+TAP version 13
+# Subtest: 128-bit crypto is independently minted, canonical outside asset ID, and owns the grant once
+ok 1 - 128-bit crypto is independently minted, canonical outside asset ID, and owns the grant once
+  ---
+  type: 'test'
+  ...
+# Subtest: malformed, throwing, or asset-shaped RNG output fails closed without claiming the FD
+ok 2 - malformed, throwing, or asset-shaped RNG output fails closed without claiming the FD
+  ---
+  type: 'test'
+  ...
+# Subtest: only the exact token reaches route validation and responses never echo credentials
+ok 3 - only the exact token reaches route validation and responses never echo credentials
+  ---
+  type: 'test'
+  ...
+# Subtest: bounded path parsing rejects traversal, encoded separators, control bytes and proxy-form targets
+ok 4 - bounded path parsing rejects traversal, encoded separators, control bytes and proxy-form targets
+  ---
+  type: 'test'
+  ...
+# Subtest: only GET or HEAD with empty bodies can receive the media response
+ok 5 - only GET or HEAD with empty bodies can receive the media response
+  ---
+  type: 'test'
+  ...
+# Subtest: range replies stream the exact approved FD bytes for standard, open and suffix requests
+ok 6 - range replies stream the exact approved FD bytes for standard, open and suffix requests
+  ---
+  type: 'test'
+  ...
+# Subtest: unsatisfiable Range keeps 416 for malformed values, overflow and duplicate fields
+ok 7 - unsatisfiable Range keeps 416 for malformed values, overflow and duplicate fields
+  ---
+  type: 'test'
+  ...
+# Subtest: unmatched If-Range with a valid single Range falls back to a bounded full stream
+ok 8 - unmatched If-Range with a valid single Range falls back to a bounded full stream
+  ---
+  type: 'test'
+  ...
+# Subtest: 4 GiB+ seek, strict 8 MiB Range and 256 KiB sink chunks stay bounded
+ok 9 - 4 GiB+ seek, strict 8 MiB Range and 256 KiB sink chunks stay bounded
+  ---
+  type: 'test'
+  ...
+# Subtest: large open-ended GET returns a truthful 206 window and the next open-ended GET reaches EOF
+ok 10 - large open-ended GET returns a truthful 206 window and the next open-ended GET reaches EOF
+  ---
+  type: 'test'
+  ...
+# Subtest: no-Range GET streams a file larger than one write chunk without buffering it all
+ok 11 - no-Range GET streams a file larger than one write chunk without buffering it all
+  ---
+  type: 'test'
+  ...
+# Subtest: limits active response bodies to four and serializes reads over one held descriptor
+ok 12 - limits active response bodies to four and serializes reads over one held descriptor
+  ---
+  type: 'test'
+  ...
+# Subtest: receiver or epoch replacement invalidates staged headers, queued data and the old token
+ok 13 - receiver or epoch replacement invalidates staged headers, queued data and the old token
+  ---
+  type: 'test'
+  ...
+# Subtest: settled previous source cannot affect the replacement scope or replay its token
+ok 14 - settled previous source cannot affect the replacement scope or replay its token
+  ---
+  type: 'test'
+  ...
+# Subtest: expired lease and failed writer cannot deliver another chunk
+ok 15 - expired lease and failed writer cannot deliver another chunk
+  ---
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

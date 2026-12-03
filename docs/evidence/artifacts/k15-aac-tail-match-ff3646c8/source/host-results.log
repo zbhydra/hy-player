@@ -1,0 +1,27 @@
+local-gates passed
+local-av passed
+local-close-unstarted passed
+local-natural passed
+local-pause-resume passed
+local-close-paused passed
+local-release-failure passed
+local-tail-duplicate passed
+local-tail-penultimate passed
+local-tail-different operation=noncontiguous PCM presentation time
+local-tail-different passed
+local-tail-impossible-pts operation=noncontiguous PCM presentation time
+local-tail-impossible-pts passed
+local-tail-submitted-flags operation=noncontiguous PCM presentation time
+local-tail-submitted-flags passed
+local-tail-output-flags operation=noncontiguous PCM presentation time
+local-tail-output-flags passed
+local-tail-ledger-gap operation=noncontiguous PCM presentation time
+local-tail-ledger-gap passed
+mkv status=0 operation= finish=1 packets=88 start_packets=6 frames=90112 peak_queued_frames=12000 delivered=98082 last_media_frame=98082 renderer_frame=98304 clock_advances=192 lost_media_clock=0 last_media_pts=2020375 silence=1758 pcm_hashes_equal=0 input_retries=11 input_eos=1 output_eos=1 sdk_terminal_metadata=0 retired=renderer.stop,renderer.release,decoder.stop,decoder.destroy,demux.close,
+exact status=0 operation= finish=1 packets=88 start_packets=6 frames=90112 peak_queued_frames=12000 delivered=98082 last_media_frame=98082 renderer_frame=98304 clock_advances=192 lost_media_clock=0 last_media_pts=2020375 silence=1758 pcm_hashes_equal=0 input_retries=11 input_eos=1 output_eos=1 sdk_terminal_metadata=0 retired=renderer.stop,renderer.release,decoder.stop,decoder.destroy,demux.close,
+empty status=0 operation= finish=1 packets=88 start_packets=6 frames=90112 peak_queued_frames=12000 delivered=98082 last_media_frame=98082 renderer_frame=98304 clock_advances=192 lost_media_clock=0 last_media_pts=2020375 silence=1758 pcm_hashes_equal=0 input_retries=11 input_eos=1 output_eos=1 sdk_terminal_metadata=0 retired=renderer.stop,renderer.release,decoder.stop,decoder.destroy,demux.close,
+seek-jump status=10 operation=noncontiguous PCM presentation time finish=0 packets=33 start_packets=6 frames=32768 peak_queued_frames=12000 delivered=24576 last_media_frame=24576 renderer_frame=23040 clock_advances=45 lost_media_clock=0 last_media_pts=457000 silence=0 pcm_hashes_equal=0 input_retries=4 input_eos=0 output_eos=0 sdk_terminal_metadata=0 retired=renderer.stop,renderer.release,decoder.stop,decoder.destroy,demux.close,
+seek-generation status=3 operation=AAC access unit generation or EOS finish=0 packets=32 start_packets=6 frames=32768 peak_queued_frames=12000 delivered=24064 last_media_frame=24064 renderer_frame=22528 clock_advances=44 lost_media_clock=0 last_media_pts=446333 silence=0 pcm_hashes_equal=0 input_retries=3 input_eos=0 output_eos=0 sdk_terminal_metadata=0 retired=renderer.stop,renderer.release,decoder.stop,decoder.destroy,demux.close,
+stop status=0 operation= finish=2 packets=18 start_packets=6 frames=18432 peak_queued_frames=12000 delivered=8192 last_media_frame=8192 renderer_frame=6656 clock_advances=13 lost_media_clock=0 last_media_pts=115666 silence=0 pcm_hashes_equal=0 input_retries=2 input_eos=0 output_eos=0 sdk_terminal_metadata=0 retired=renderer.stop,renderer.release,decoder.stop,decoder.destroy,demux.close,
+S-04 host demux checks passed
+21 passed

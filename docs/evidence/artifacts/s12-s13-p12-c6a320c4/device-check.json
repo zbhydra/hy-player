@@ -1,0 +1,259 @@
+{
+  "date": "2026-11-23",
+  "device": {
+    "name": "M0_Phone_Land",
+    "api": 26,
+    "abi": "x86_64"
+  },
+  "stageEvidence": {
+    "manifestSha256": "9b0aa220f4a5226b2ebafa7c565d71bdd56841aca51f3935eaa393a785b8d181",
+    "verifiedFiles": 29
+  },
+  "main": {
+    "signedHapSha256": "c6a320c4d3e35e9655521f839035d2fd22a866dc715e06f0ed8c55ec96c6cc3a",
+    "sourceManifestSha256": "170e711cfcb27f5a16d4602b85d427a2b3be1f18ed620b7b25474f47ff6c47de",
+    "sourceInputs": 2060,
+    "association": "Prior signed install receipt, retained bundle and installed metadata"
+  },
+  "fixtureHelper": {
+    "signedHapSha256": "160468911284053b68dcc169ee190cd96ef5fd562ee86f00f6116d930f442b96",
+    "separateBundle": "com.dynoai.hyplayer.ownedfixtureexport",
+    "route": "System Save, system File Manager move, Main media and subtitle pickers",
+    "verifiedFiles": [
+      {
+        "name": "HyPlayer-S12-Control.mp4",
+        "bytes": 11236,
+        "sha256": "55fbee10723b3079df8c41a1c203ad0d0e12dd037dadfea470a3d00967083c8b",
+        "providerReadbackMatches": true
+      },
+      {
+        "name": "HyPlayer-S12-Tiles.sup",
+        "bytes": 578,
+        "sha256": "0eea4852eb8652c135bee71d7736d70887c8932cfa33671050f14dca34162b1f",
+        "providerReadbackMatches": true
+      },
+      {
+        "name": "HyPlayer-S13-S06-Clock.mp4",
+        "bytes": 10303009,
+        "sha256": "0aaca2b62892ed10c4fa399fd551b263ca35a9d05321f0c0a92416ce03143ea3",
+        "providerReadbackMatches": true
+      },
+      {
+        "name": "HyPlayer-S13-Window.ttml",
+        "bytes": 274,
+        "sha256": "88bc06e4cd0008dd29bcf1ef3382f5ce2625c01d9f5784c0d6d0f8cbe0770a6e",
+        "providerReadbackMatches": true
+      }
+    ]
+  },
+  "s12": {
+    "src": "local fd",
+    "durationMs": 6000,
+    "size": [
+      1280,
+      720
+    ],
+    "visibleSequence": [
+      "first rectangle",
+      "blank",
+      "second rectangle"
+    ],
+    "state": "paused",
+    "capturePanel": "s12-pgs-samples.png",
+    "frames": [
+      {
+        "variant": "first",
+        "requestedMs": 1450,
+        "actualMs": 1450,
+        "originalImageSha256": "80847bfadd8b693dc7d1b7804610fb742ab21e1c279544dc08b37391879d642f",
+        "crop": [
+          38,
+          1095,
+          150,
+          1162
+        ],
+        "changedPixelsAgainstGap": 92,
+        "screenBounds": [
+          50,
+          1116,
+          75,
+          1124
+        ],
+        "panelCrop": [
+          0,
+          0,
+          112,
+          67
+        ]
+      },
+      {
+        "variant": "gap",
+        "requestedMs": 2842,
+        "actualMs": 2842,
+        "originalImageSha256": "9d1b40a664b66066cb00061b4d129fb9f888757bd4a25876bb28d194ece04d10",
+        "crop": [
+          38,
+          1095,
+          150,
+          1162
+        ],
+        "changedPixelsAgainstGap": 0,
+        "screenBounds": null,
+        "panelCrop": [
+          120,
+          0,
+          232,
+          67
+        ]
+      },
+      {
+        "variant": "second",
+        "requestedMs": 3617,
+        "actualMs": 3666,
+        "originalImageSha256": "a1aaf7bc041f6cba87ed0817d46b38a622a20326b497d9d02ae4673318a57930",
+        "crop": [
+          38,
+          1095,
+          150,
+          1162
+        ],
+        "changedPixelsAgainstGap": 92,
+        "screenBounds": [
+          99,
+          1137,
+          124,
+          1145
+        ],
+        "panelCrop": [
+          240,
+          0,
+          352,
+          67
+        ]
+      }
+    ]
+  },
+  "s13": {
+    "src": "local fd",
+    "durationMs": 48000,
+    "size": [
+      640,
+      360
+    ],
+    "visibleSequence": [
+      [
+        "Window & lamp",
+        "Second line"
+      ],
+      "blank"
+    ],
+    "state": "paused",
+    "capturePanel": "s13-ttml-samples.png",
+    "frames": [
+      {
+        "variant": "active",
+        "requestedMs": 1200,
+        "actualMs": 1250,
+        "originalImageSha256": "64a8716af2c8ccba5bf79ddfee57ec08ab42280a980a9e8785ac10d6404b6660",
+        "crop": [
+          370,
+          1610,
+          950,
+          1825
+        ],
+        "nearWhiteGlyphPixels": 12045,
+        "panelCrop": [
+          0,
+          0,
+          580,
+          215
+        ]
+      },
+      {
+        "variant": "blank",
+        "requestedMs": 2000,
+        "actualMs": 2041,
+        "originalImageSha256": "be3343664b4c4cb207d9edd6e16b01d4a647b6f20bd26da4d312813d73206c2b",
+        "crop": [
+          370,
+          1610,
+          950,
+          1825
+        ],
+        "nearWhiteGlyphPixels": 0,
+        "panelCrop": [
+          588,
+          0,
+          1168,
+          215
+        ]
+      }
+    ],
+    "fixtureFirstCue": {
+      "beginMs": 1000,
+      "endMs": 5000,
+      "durMs": 750,
+      "expectedEarlierEndMs": 1750
+    },
+    "burnInTimesMs": [
+      1208,
+      2000
+    ]
+  },
+  "p12": {
+    "videoDurationMs": 48000,
+    "markedRangesMs": {
+      "intro": [
+        4125,
+        9583
+      ],
+      "outro": [
+        19800,
+        25458
+      ]
+    },
+    "sameEntryRetainedBothAfterColdStart": true,
+    "intro": {
+      "secondsToUndoTap": 1.443,
+      "skip": {
+        "requestedMs": 9533,
+        "actualMs": 9541
+      },
+      "undo": {
+        "requestedMs": 5275,
+        "actualMs": 5291
+      }
+    },
+    "outro": {
+      "secondsToUndoTap": 1.449,
+      "actualSkipMs": 47800,
+      "completed": true,
+      "observedReplayStart": {
+        "requestedMs": 0,
+        "actualMs": 41
+      },
+      "collectorStopsAtSeekDoneCount": 2,
+      "laterScopedRingEntries": 0,
+      "finalPositionVerified": false,
+      "log": "p12-outro-device.log"
+    },
+    "independentHostReplay": {
+      "log": "p12-outro-host.log",
+      "sourceManifestSha256": "170e711cfcb27f5a16d4602b85d427a2b3be1f18ed620b7b25474f47ff6c47de"
+    }
+  },
+  "cleanup": {
+    "fourOwnedFixturesAbsent": true,
+    "onlyOwnedEmptyFolderAbsent": true,
+    "layoutDumpAbsent": true,
+    "newHelperUninstalled": true,
+    "mainPresent": true,
+    "libraryCount": 4,
+    "localOnly": true,
+    "namedM0Stopped": true,
+    "hdcTargetsEmpty": true,
+    "hdcForwardingEmpty": true,
+    "ownSkipMarksCleared": true,
+    "skipPreferenceRestored": true
+  }
+}

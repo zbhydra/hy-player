@@ -1,0 +1,37 @@
+{
+  "sourceSha256": "b83c4308d73177c0ad29ce3152c50aa5ec0772fedd286067c9da2b58fa22041c",
+  "productionReferenceSha256": "28abf1bb2fbebd261ba7e9e70dc84fbd127d00c60e4f51f51bba7562326f47f0",
+  "isolatedTestPackageSha256": "2aff4ada2fb6db34089f1bd3224c5b0463819e5152e2c105ff08f7868d046612",
+  "isolatedCloneSeal": "2c6f6c9bf029592859035ed848424f85f7796c916137e50570b963a52035c7f3",
+  "restoredOriginalMetadata": {
+    "identity": {
+      "bundleName": "com.hy.player",
+      "versionName": "1.0.0",
+      "versionCode": 1000000,
+      "debug": true
+    },
+    "installTime": 1794533925189,
+    "updateTime": 1795687148389
+  },
+  "originalFingerprint": {
+    "core": {
+      "library.json": "9ffddd50dc1e5dc30d6d14a25a883142ed4be75e85e70011dc71007389e2e8aa",
+      "skip_segments.json": "d05f5306a8c1146be46d5b326fd08e40e2a4da93de4055752ebeb4b9b0d967c8"
+    },
+    "preferencesIfReadable": {
+      "settings": "2be7529f6fef33c1be1f1ab78bf40e34159a7734b4893afa4ad411daef723b96",
+      "settingsXml": null
+    },
+    "mediaCount": 5,
+    "playlistCount": 7
+  },
+  "priorMainSmokeSeal": "c9124529cad49fe0ba5b293b083ecd2f9cc0e52a3472e5eb6f00d439ab0a9c0b",
+  "priorP12DeviceSeal": "f8edc9158d21c0d618c7ce3147e15f0e9172b36f532de7b1186d436f042363a1",
+  "expectedFixtures": [
+    "ea0262cbe938822c0b248c5c407b5edf95b578d6c5f144bd046b06c9cf3bb202",
+    "6307453c2a824d610d653cd95f6c87bba73bc261e4cb31ab0acaa259c9c15074"
+  ],
+  "usesSlider": false,
+  "priorLaunchRaceSeal": "3e1a6e5bac0ad9717970c91106451c297d04bae2b8faad494e9f8b0fa3ca5fe5",
+  "previousExpiryCollectionSeal": "d9652786efe88422b2751b22f29c18f363f0d356d0fb8d9e9860825a1e1b0694"
+}

@@ -1,0 +1,256 @@
+{
+  "scope": "S-14 v3 standalone SDK acceptance on M0_Phone_Land API26 x86_64",
+  "signedHapSha256": "98be25b08995ff5bb25af5d5ab71960ce730cb31e9039262c6a127aa32041f64",
+  "sourceManifestSha256": "ce0d1f1a46bd5ca851c5d9da3ddadc5822ace705640a8e13cf0d940e196d7312",
+  "packageArchiveManifestSha256": "101c6ed1021850f5b80e5f44a7b08d4e4fca4d991d0e19445698aa5ad5032f60",
+  "api": 26,
+  "runtimeAbi": "x86_64",
+  "bootReadyAfterSeconds": 71.9,
+  "runtimeAttribution": "Fresh SDK installation of the verified signed package, device ABI, and same-PID NAPI render events.",
+  "packagedFreeTypeSha256": {
+    "arm64-v8a": "f6f078dafe39f4e0832eb44b424a51d03790a7b7d32f4f90ddc84a0b6e92a88f",
+    "x86_64": "9848633b12aeca8d2a7ef0c4528a9eaf6bdf5617a75a8c46a4bd14a64e9be3f7"
+  },
+  "arm64Evidence": "packaged bytes and host ELF verification",
+  "readBackFromDevice": "SDK log and cropped compositor image data",
+  "entry": {
+    "pid": 3407,
+    "arktsTid": 3407,
+    "nativeWorkerTids": [
+      3600
+    ],
+    "alphaTransfer": {
+      "buffered/opaque": {
+        "source": "203,71,19,255",
+        "actual": "203,71,19,255"
+      },
+      "buffered/straight_half_alpha": {
+        "source": "180,96,44,128",
+        "actual": "90,48,22,128"
+      },
+      "buffered/premultiplied_half_alpha": {
+        "source": "90,48,22,128",
+        "actual": "45,24,11,128"
+      },
+      "raw_write/opaque": {
+        "source": "203,71,19,255",
+        "actual": "203,71,19,255"
+      },
+      "raw_write/straight_half_alpha": {
+        "source": "180,96,44,128",
+        "actual": "180,96,44,128"
+      },
+      "raw_write/premultiplied_half_alpha": {
+        "source": "90,48,22,128",
+        "actual": "90,48,22,128"
+      }
+    },
+    "sdkSuitePassed": 8,
+    "expected": 8,
+    "600ms": {
+      "nativeCrcHex": "7f786563",
+      "readbackCrcHex": "7f786563",
+      "differentBytes": 0,
+      "format": 3,
+      "alpha": 2,
+      "stride": 432,
+      "bytes": 18144
+    },
+    "staleReplies": 2,
+    "entryHilogSha256": "028ed9cc6c2cde4d5fe47832c82e3a05e53bbfcbd196736c7d2adaea412b4958",
+    "signedHapSha256": "98be25b08995ff5bb25af5d5ab71960ce730cb31e9039262c6a127aa32041f64",
+    "deviceRuntimeAbi": "x86_64",
+    "packagedFreeTypeSha256FromSignedInput": "9848633b12aeca8d2a7ef0c4528a9eaf6bdf5617a75a8c46a4bd14a64e9be3f7"
+  },
+  "uiFrames": [
+    {
+      "id": "suite-600",
+      "actualButton": null,
+      "sampleLabel": "600 ms · 320 × 180",
+      "status": "8 checks passed",
+      "canvasSize": [
+        1224,
+        689
+      ],
+      "pixelsDifferentFromBackground": 24916,
+      "pixelExtentInCanvas": [
+        249,
+        218,
+        622,
+        327
+      ],
+      "pngSha256": "5e7c2eb6ec969fb46ca3faeee53e1db60d3d2c9c8c1f46dabc1af4689cd3f804",
+      "croppedPng": "ui/suite-600/surface.png",
+      "matchingV2Png": true
+    },
+    {
+      "id": "tap-1150",
+      "actualButton": "1150 ms",
+      "sampleLabel": "1150 ms · 320 × 180",
+      "status": "8 checks passed",
+      "canvasSize": [
+        1224,
+        689
+      ],
+      "pixelsDifferentFromBackground": 24673,
+      "pixelExtentInCanvas": [
+        390,
+        314,
+        763,
+        419
+      ],
+      "pngSha256": "885ebf5048fab9e4fe8e4b39c96c728c9bd83ba418c128949ca0477f7a3f75cb",
+      "croppedPng": "ui/tap-1150/surface.png",
+      "matchingV2Png": true
+    },
+    {
+      "id": "back-to-600",
+      "actualButton": "600 ms",
+      "sampleLabel": "600 ms · 320 × 180",
+      "status": "8 checks passed",
+      "canvasSize": [
+        1224,
+        689
+      ],
+      "pixelsDifferentFromBackground": 24916,
+      "pixelExtentInCanvas": [
+        249,
+        218,
+        622,
+        327
+      ],
+      "pngSha256": "5e7c2eb6ec969fb46ca3faeee53e1db60d3d2c9c8c1f46dabc1af4689cd3f804",
+      "croppedPng": "ui/back-to-600/surface.png",
+      "matchingV2Png": true
+    },
+    {
+      "id": "tap-gap",
+      "actualButton": "Gap",
+      "sampleLabel": "1950 ms · clear",
+      "status": "8 checks passed",
+      "canvasSize": [
+        1224,
+        689
+      ],
+      "pixelsDifferentFromBackground": 0,
+      "pixelExtentInCanvas": null,
+      "pngSha256": "bc6ae380e31604c3ae651386215acafa19a2b8060c9956cf5547f62d11215287",
+      "croppedPng": "ui/tap-gap/surface.png",
+      "matchingV2Png": true
+    },
+    {
+      "id": "tap-resize",
+      "actualButton": "Resize",
+      "sampleLabel": "600 ms · 640 × 360",
+      "status": "8 checks passed",
+      "canvasSize": [
+        1224,
+        689
+      ],
+      "pixelsDifferentFromBackground": 22821,
+      "pixelExtentInCanvas": [
+        249,
+        220,
+        619,
+        324
+      ],
+      "pngSha256": "276ccddaabf3b82fda8b2708d3bccd489d8dec8112d63f2f08d11aaaffe435de",
+      "croppedPng": "ui/tap-resize/surface.png",
+      "matchingV2Png": true
+    },
+    {
+      "id": "tap-stop",
+      "actualButton": "Stop",
+      "sampleLabel": "",
+      "status": "Stopped",
+      "canvasSize": [
+        1224,
+        689
+      ],
+      "pixelsDifferentFromBackground": 0,
+      "pixelExtentInCanvas": null,
+      "pngSha256": "bc6ae380e31604c3ae651386215acafa19a2b8060c9956cf5547f62d11215287",
+      "croppedPng": "ui/tap-stop/surface.png",
+      "matchingV2Png": true
+    }
+  ],
+  "manualStopNativeReceipt": "11-24 10:30:59.435  3407  3600 I A00000/S14AssProbe: worker id=21 command=2 ok=1 closed=1",
+  "cleanup": {
+    "probeAbsent": true,
+    "uninstallReceipt": "[Info]App uninstall path: msg:uninstall bundle successfully. \n\nAppMod finish",
+    "layoutAbsent": true,
+    "sampleAbsent": true,
+    "retainedMainSignedAssociation": "f303a4c9309a998ecc4e5e6806e8dcbf5044e36160c8b3b81ebd70e7f8b38ea5",
+    "mainMetadataReadOnlyBeforeAfter": {
+      "bundleName": "com.hy.player",
+      "versionName": "1.0.0",
+      "versionCode": 1000000,
+      "debug": true
+    },
+    "mainMetadataReadOnlyMatches": true
+  },
+  "stop": {
+    "officialStop": {
+      "rc": 0,
+      "stdout": "Stop emulator M0_Phone_Land successfully",
+      "stderr": ""
+    },
+    "officialM0IsRunning": false,
+    "observedAfterStop": [
+      "true",
+      "true",
+      "true",
+      "true",
+      "false"
+    ],
+    "targets": {
+      "rc": 0,
+      "stdout": "[Empty]",
+      "stderr": ""
+    },
+    "forwardings": {
+      "rc": 0,
+      "stdout": "[Empty]",
+      "stderr": ""
+    },
+    "retainedMainSignedAssociation": "f303a4c9309a998ecc4e5e6806e8dcbf5044e36160c8b3b81ebd70e7f8b38ea5",
+    "checkedAt": "2026-11-24T10:31:54.146+08:00"
+  },
+  "buildCacheCleanup": {
+    "ListedDirectoriesRemoved": [
+      {
+        "Relative": "app\\.hvigor\\cache",
+        "Files": 5,
+        "LogicalBytes": 162651
+      },
+      {
+        "Relative": "app\\entry\\build\\default\\cache",
+        "Files": 35,
+        "LogicalBytes": 624168
+      },
+      {
+        "Relative": "app\\entry\\build\\default\\intermediates",
+        "Files": 67,
+        "LogicalBytes": 26610593
+      }
+    ],
+    "TotalLogicalBytes": 27397412,
+    "ArchiveManifestSha256": "101c6ed1021850f5b80e5f44a7b08d4e4fca4d991d0e19445698aa5ad5032f60",
+    "ProtectedPathsPresentAfterCleanup": [
+      "app/entry/.cxx",
+      "generated",
+      "app/entry/build/default/outputs/default/entry-default-unsigned.hap",
+      "s14-ass-probe-signed.hap",
+      "s14-ass-probe-unsigned.hap"
+    ]
+  },
+  "receipts": {
+    "entry-first-run-hilog.log": "028ed9cc6c2cde4d5fe47832c82e3a05e53bbfcbd196736c7d2adaea412b4958",
+    "manual-stop-hilog.log": "16df54546b6d23094754c966128ade671a338b8d8c4138196c43ef60fc835da2",
+    "ui/observations.json": "ab9d5c8cb9adff371f485c87f64f3b8058350549e8f307bea1f041491a94936b",
+    "probe-install.log": "297ffa0ac07137c8db623f31b2f935a0fcd257409d4d2926bd71ee65ba56da15",
+    "cleanup-before-stop.json": "4c57e246d9170e3c7daa284d934d4c3fab79cdea0c53a30b8fdb766e314f0dce",
+    "stop-and-hdc.json": "fec1431c1f94ff6d17bb764d10523dfe245e920803d0663b23566c651566b50e",
+    "archive-after-cleanup.log": "502f6542d83685c636a5775263b703ecb8990b3c87a98458451281009e01fb56"
+  }
+}

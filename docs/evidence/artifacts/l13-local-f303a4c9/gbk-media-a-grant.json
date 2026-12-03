@@ -1,0 +1,92 @@
+[
+  {
+    "label": "L13-1124-A.mp4",
+    "bounds": [
+      62,
+      1167,
+      194,
+      1299
+    ],
+    "type": "Checkbox",
+    "enabled": "false",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "L13-1124-A.mp4",
+    "bounds": [
+      232,
+      1176,
+      935,
+      1232
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "Download",
+    "bounds": [
+      294,
+      533,
+      564,
+      589
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "true",
+    "id": ""
+  },
+  {
+    "label": "HyL13-1124",
+    "bounds": [
+      593,
+      533,
+      917,
+      589
+    ],
+    "type": "Text",
+    "enabled": "false",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "nested",
+    "bounds": [
+      129,
+      1044,
+      262,
+      1101
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "L13-1124-A.mp4",
+    "bounds": [
+      358,
+      1044,
+      652,
+      1101
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  }
+]

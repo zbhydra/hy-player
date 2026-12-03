@@ -1,0 +1,14 @@
+2026-11-23 API 26 x86_64 phone emulator. SDK verified and installed f8bd6615. Build 35.906 s.
+Follow system was selected at baseline. Traditional Chinese Settings updated before manual relaunch.
+baseline-system-settings: 跟随系统, 设置, 语言, 外观
+immediate-hant-settings: 設定, 語言, 外觀
+hant-cold-library: 媒體庫, 檔案
+hant-cold-files: 匯入檔案
+hant-after-restart: 繁體中文, 設定, 語言
+system-cold-library: 媒体库, 文件
+system-cold-files: 导入文件
+system-after-restart: 跟随系统, 设置, 语言, 外观
+A cold launch retained Traditional Chinese. Switching back to Follow system and cold launching restored Simplified Chinese.
+HAP resource qualifiers: base, en_US, zh-Hant, dark.
+Host localization checks validated 1097 strings per locale and format arguments. Host regression passed 59 cases.
+Language failure paths covered preference flush rollback and restoring the original language after a failed library commit.

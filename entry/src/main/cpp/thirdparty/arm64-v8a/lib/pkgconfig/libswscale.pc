@@ -1,0 +1,14 @@
+prefix=/e/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a
+exec_prefix=${prefix}
+libdir=/e/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/lib
+includedir=/e/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a/include
+
+Name: libswscale
+Description: FFmpeg image rescaling library
+Version: 10.1.102
+Requires: 
+Requires.private: libavutil >= 61.1.102
+Conflicts:
+Libs: -L${libdir}  -lswscale 
+Libs.private: -lm
+Cflags: -I${includedir}

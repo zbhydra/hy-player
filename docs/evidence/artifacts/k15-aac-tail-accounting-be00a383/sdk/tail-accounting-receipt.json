@@ -1,0 +1,13 @@
+{
+  "sourceSeal": "50d718732ed222607c112d69b68fad3d636892b74eefd9608c6d23d16af879e1",
+  "previousSdkSeal": "a622f68f3dd4e98943d2e19b3de635853dae8ea3b56bd0f3d50aea2f7a4f237d",
+  "patchSha256": "eec13696a7e605765bd8393e9705ef25b5cea68fc13f7290abbc2e970179f462",
+  "files": [
+    "entry/src/main/cpp/systemdemux/ContinuousAudio.cpp",
+    "entry/src/main/cpp/systemdemux/ContinuousAudio.h",
+    "entry/src/main/cpp/systemdemux/LocalAudioPlayback.cpp"
+  ],
+  "exactOneOutputPerSubmittedAccessUnit": true,
+  "preservesAdvancingEosPcm": true,
+  "recentTimestampWindow": 2
+}

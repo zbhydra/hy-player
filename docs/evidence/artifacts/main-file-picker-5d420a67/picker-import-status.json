@@ -1,0 +1,15 @@
+{
+  "pid": 3980,
+  "status": {
+    "text": "完成 1 · 失败 0 · 跳过 0",
+    "originalText": "完成 1 · 失败 0 · 跳过 0",
+    "description": "",
+    "type": "Text",
+    "bounds": "[877,1939][1227,1956]",
+    "enabled": "true",
+    "visible": "true",
+    "checked": "false",
+    "selected": "false",
+    "hostWindowId": "28"
+  }
+}

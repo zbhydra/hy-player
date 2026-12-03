@@ -1,0 +1,136 @@
+diff --git a/entry/src/main/cpp/systemdemux/ContinuousAudio.cpp b/entry/src/main/cpp/systemdemux/ContinuousAudio.cpp
+--- a/entry/src/main/cpp/systemdemux/ContinuousAudio.cpp
++++ b/entry/src/main/cpp/systemdemux/ContinuousAudio.cpp
+@@ -400,6 +400,7 @@
+     std::optional<Clock::time_point> tailDeadline;
+     bool allowRepeatedTail = options.matchRepeatedAacLcTail && converter;
+     int64_t firstAacInputPts = 0;
++    uint32_t inputFlagsSeen = 0;
+     bool recordedAacTail = false;
+     std::array<uint8_t, AacLcStereoPcmBytes> lastDecodedAacBlock{};
+ 
+@@ -455,6 +456,7 @@
+                             pendingInput = false;
+                             result.inputEos = input.EndOfStream();
+                             if (!result.inputEos) {
++                                inputFlagsSeen |= input.flags;
+                                 if (allowRepeatedTail) {
+                                     if (result.inputPackets == 0) {
+                                         firstAacInputPts = input.ptsUs;
+@@ -492,10 +494,11 @@
+                 const auto &expected = options.verifiedEnd;
+                 const bool verifiedFixtureTail = expected && result.inputPackets == expected->accessUnits &&
+                     result.decodedFrames == expected->pcmFrames;
++                const bool pcmMatchesPrevious = recordedAacTail && output.bytes.size() == lastDecodedAacBlock.size() &&
++                    std::equal(lastDecodedAacBlock.begin(), lastDecodedAacBlock.end(), output.bytes.begin());
+                 const bool exactRepeatedAacTail = allowRepeatedTail && recordedAacTail && firstPts == firstAacInputPts &&
+                     result.decodedFrames == static_cast<uint64_t>(result.inputPackets) * AacLcFramesPerAccessUnit &&
+-                    output.bytes.size() == lastDecodedAacBlock.size() &&
+-                    std::equal(lastDecodedAacBlock.begin(), lastDecodedAacBlock.end(), output.bytes.begin());
++                    pcmMatchesPrevious;
+                 if (output.eos && result.inputEos && output.flags == AVCODEC_BUFFER_FLAGS_EOS && output.frames > 0 &&
+                     result.decodedFrames != 0 && lastOutputPts == lastInputPts && output.ptsUs <= lastOutputPts &&
+                     (verifiedFixtureTail || exactRepeatedAacTail)) {
+@@ -511,6 +514,13 @@
+                         const auto validPts = NormalizePcmPts(result.decodedFrames, inputFormat.sampleRate, firstPts,
+                                                               lastOutputPts, ptsTolerance, output.ptsUs);
+                         if (!validPts) {
++                            if (options.onPtsDiscontinuity) {
++                                options.onPtsDiscontinuity({
++                                    result.inputPackets, inputFlagsSeen, result.decodedFrames, result.inputEos, output.eos,
++                                    output.flags, output.frames, firstAacInputPts, lastInputPts, firstPts, lastOutputPts,
++                                    rawPts, ptsTolerance, allowRepeatedTail, recordedAacTail, pcmMatchesPrevious,
++                                });
++                            }
+                             return validPts;
+                         }
+                     }
+diff --git a/entry/src/main/cpp/systemdemux/ContinuousAudio.h b/entry/src/main/cpp/systemdemux/ContinuousAudio.h
+--- a/entry/src/main/cpp/systemdemux/ContinuousAudio.h
++++ b/entry/src/main/cpp/systemdemux/ContinuousAudio.h
+@@ -81,6 +81,25 @@
+ 
+ enum class AudioPtsPrecision { Microseconds, Milliseconds };
+ 
++struct AudioPtsDiscontinuity {
++    uint32_t inputPackets;
++    uint32_t inputFlagsSeen;
++    uint64_t decodedFrames;
++    bool inputEos;
++    bool outputEos;
++    uint32_t outputFlags;
++    uint32_t outputFrames;
++    int64_t firstInputPtsUs;
++    int64_t lastInputPtsUs;
++    int64_t firstOutputPtsUs;
++    int64_t lastOutputPtsUs;
++    int64_t outputPtsUs;
++    int64_t toleranceUs;
++    bool inputLedgerContinuous;
++    bool previousBlockRecorded;
++    bool pcmMatchesPrevious;
++};
++
+ struct ContinuousAudioOptions {
+     bool fillRingBeforeStart = false;
+     std::optional<VerifiedAudioEnd> verifiedEnd;
+@@ -96,6 +115,7 @@
+     bool requestFast = true;
+     AudioPauseObserver onPaused = nullptr;
+     bool matchRepeatedAacLcTail = false;
++    void (*onPtsDiscontinuity)(const AudioPtsDiscontinuity &) noexcept = nullptr;
+ };
+ 
+ // Run on the decode worker with an already selected local AAC track. The caller
+diff --git a/entry/src/main/cpp/systemdemux/LocalAudioPlayback.cpp b/entry/src/main/cpp/systemdemux/LocalAudioPlayback.cpp
+--- a/entry/src/main/cpp/systemdemux/LocalAudioPlayback.cpp
++++ b/entry/src/main/cpp/systemdemux/LocalAudioPlayback.cpp
+@@ -1,5 +1,6 @@
+ #include "LocalAudioPlayback.h"
+ 
++#include <hilog/log.h>
+ #include <multimedia/player_framework/native_avcodec_base.h>
+ 
+ #include <algorithm>
+@@ -36,6 +37,21 @@
+ bool Final(LocalAudioState state) noexcept
+ {
+     return state == LocalAudioState::Closed || state == LocalAudioState::Ended || state == LocalAudioState::Failed;
++}
++
++void ReportPtsDiscontinuity(const AudioPtsDiscontinuity &data) noexcept
++{
++    OH_LOG_Print(LOG_APP, LOG_ERROR, 0, "NativeLocalAudio",
++        "PCM discontinuity packets=%{public}u input_flags=%{public}u decoded_frames=%{public}llu "
++        "input_eos=%{public}d output_eos=%{public}d output_flags=%{public}u output_frames=%{public}u "
++        "input_first_us=%{public}lld input_last_us=%{public}lld output_first_us=%{public}lld "
++        "output_last_us=%{public}lld output_pts_us=%{public}lld tolerance_us=%{public}lld "
++        "input_ledger=%{public}d previous_pcm_recorded=%{public}d same_pcm=%{public}d",
++        data.inputPackets, data.inputFlagsSeen, static_cast<unsigned long long>(data.decodedFrames),
++        data.inputEos, data.outputEos, data.outputFlags, data.outputFrames, static_cast<long long>(data.firstInputPtsUs),
++        static_cast<long long>(data.lastInputPtsUs), static_cast<long long>(data.firstOutputPtsUs),
++        static_cast<long long>(data.lastOutputPtsUs), static_cast<long long>(data.outputPtsUs),
++        static_cast<long long>(data.toleranceUs), data.inputLedgerContinuous, data.previousBlockRecorded, data.pcmMatchesPrevious);
+ }
+ 
+ } // namespace
+@@ -210,6 +226,7 @@
+     options.requestFast = false;
+     // A verified AAC-LC ASC with frameLengthFlag clear establishes 1024 samples per complete access unit.
+     options.matchRepeatedAacLcTail = IsStereoLcConfig(config_.audioSpecificConfig);
++    options.onPtsDiscontinuity = ReportPtsDiscontinuity;
+     ContinuousAudioResult result;
+     // Each owned demuxer starts at media generation zero. admission.generation
+     // identifies the route externally and never substitutes for decoder generations.
+diff --git a/entry/src/main/cpp/systemdemux/CMakeLists.txt b/entry/src/main/cpp/systemdemux/CMakeLists.txt
+--- a/entry/src/main/cpp/systemdemux/CMakeLists.txt
++++ b/entry/src/main/cpp/systemdemux/CMakeLists.txt
+@@ -28,7 +28,7 @@
+ if(HY_SYSTEMDEMUX_BUILD_LOCAL_AAC)
+     add_library(hyplayer_local_aac STATIC LocalAudioPlayback.cpp ContinuousAudio.cpp PcmStereoConverter.cpp)
+     target_compile_options(hyplayer_local_aac PRIVATE -Wall -Wextra -Werror=unguarded-availability)
+-    target_link_libraries(hyplayer_local_aac PUBLIC hyplayer_aac_pcm libohaudio.so)
++    target_link_libraries(hyplayer_local_aac PUBLIC hyplayer_aac_pcm libohaudio.so libhilog_ndk.z.so)
+     set_target_properties(hyplayer_local_aac PROPERTIES CXX_EXTENSIONS OFF POSITION_INDEPENDENT_CODE ON)
+ endif()
+ if(HY_SYSTEMDEMUX_BUILD_PROBE)

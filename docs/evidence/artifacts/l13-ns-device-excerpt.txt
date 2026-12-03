@@ -1,0 +1,6 @@
+L-13 and T-09 API 26 shared application package, 2026-11-22
+FILE picker, one synthetic item. Initial selected count 0. Selected and imported 1.
+21:45:12.754 startRenderFrame. Playback position 0:01 / 0:06.
+Controlled loopback GET returned HTTP 404.
+English error UI: Playback failed. Media not found (HTTP 404). Retry.
+Network and language settings restored.

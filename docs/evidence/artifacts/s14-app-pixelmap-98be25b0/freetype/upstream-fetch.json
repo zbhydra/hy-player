@@ -1,0 +1,35 @@
+[
+  {
+    "name": "CVE-2026-23865",
+    "commit": "fc85a255849229c024c8e65f536fe1875d84841c",
+    "url": "https://github.com/freetype/freetype/commit/fc85a255849229c024c8e65f536fe1875d84841c.patch",
+    "resolvedUrl": "https://github.com/freetype/freetype/commit/fc85a255849229c024c8e65f536fe1875d84841c.patch",
+    "path": "src/truetype/ttgxvar.c",
+    "bytes": 1677,
+    "sha256": "338e582061fb5cd62cc6e9227df2be0461d9e9fef4eb10f859032ae543d88ca8",
+    "file": "patches/CVE-2026-23865-fc85a255.patch",
+    "priorAttempts": []
+  },
+  {
+    "name": "CVE-2026-23865-follow-up",
+    "commit": "31db10d922e9a16c45d240cbdbdd73fe61f4ea7f",
+    "url": "https://github.com/freetype/freetype/commit/31db10d922e9a16c45d240cbdbdd73fe61f4ea7f.patch",
+    "resolvedUrl": "https://github.com/freetype/freetype/commit/31db10d922e9a16c45d240cbdbdd73fe61f4ea7f.patch",
+    "path": "src/truetype/ttgxvar.c",
+    "bytes": 1890,
+    "sha256": "cb70d60d701a120ae0353684c4491e7dba824d6abb122980d8e1825e8e98000e",
+    "file": "patches/CVE-2026-23865-follow-up-31db10d9.patch",
+    "priorAttempts": []
+  },
+  {
+    "name": "CVE-2026-95512",
+    "commit": "f3ca71c9900fe860849b3163a6e2c1e765b291d9",
+    "url": "https://github.com/freetype/freetype/commit/f3ca71c9900fe860849b3163a6e2c1e765b291d9.patch",
+    "resolvedUrl": "https://github.com/freetype/freetype/commit/f3ca71c9900fe860849b3163a6e2c1e765b291d9.patch",
+    "path": "src/cid/cidload.c",
+    "bytes": 1310,
+    "sha256": "ae619a0bec3e80bc279b50e8b56d580942d9446b8636a6b01342c3b108aee134",
+    "file": "patches/CVE-2026-95512-f3ca71c9.patch",
+    "priorAttempts": []
+  }
+]

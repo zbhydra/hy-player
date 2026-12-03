@@ -1,0 +1,184 @@
+{
+  "status": "blocked-before-install",
+  "onDeviceProbeInstalled": false,
+  "signedHapSha256": "1ba81054b0cb0dbf25cedef61ee967c5879063c75af21b9660099dd45fd1785a",
+  "artifactFilesVerified": 75,
+  "sourceFilesVerified": 61,
+  "inputFixturesVerified": 10,
+  "blocker": "Named M0 did not register an HDC transport during two official cold boots.",
+  "bootAttempts": [
+    {
+      "ownedHostPid": 32548,
+      "officialStart": {
+        "PId": 32548,
+        "At": "2026-11-24T14:36:53.1828205+08:00",
+        "Command": "Emulator.exe -start M0_Phone_Land -bootMode coldboot -noWindow",
+        "InitiallyReportedTargets": "[Empty]",
+        "InitiallyReportedForwardings": "[Empty]"
+      },
+      "pollObservations": [
+        {
+          "secondsAfterStart": 325.1,
+          "hDcTargets": "[Empty]",
+          "bootCompleted": null
+        },
+        {
+          "secondsAfterStart": 331.2,
+          "hDcTargets": "[Empty]",
+          "bootCompleted": null
+        },
+        {
+          "secondsAfterStart": 337.5,
+          "hDcTargets": "[Empty]",
+          "bootCompleted": null
+        },
+        {
+          "secondsAfterStart": 343.6,
+          "hDcTargets": "[Empty]",
+          "bootCompleted": null
+        },
+        {
+          "secondsAfterStart": 349.5,
+          "hDcTargets": "[Empty]",
+          "bootCompleted": null
+        },
+        {
+          "secondsAfterStart": 361.2,
+          "hDcTargets": "[Empty]",
+          "bootCompleted": null
+        }
+      ],
+      "finalRegistrationCheck": {
+        "at": "2026-11-24T14:45:50.2224713+08:00",
+        "ownedHostPid": 32548,
+        "hdcTargets": "[Empty]",
+        "loopbackControlListenerObserved": false,
+        "recordSource": "host CLI inventory before the first official stop"
+      },
+      "finalCheckSecondsAfterStart": 537.0,
+      "officialShutdown": {
+        "officialStop": {
+          "rc": 0,
+          "stdout": "Stop emulator M0_Phone_Land successfully",
+          "stderr": ""
+        },
+        "officialM0IsRunning": false,
+        "observedAfterStop": [
+          "true",
+          "false"
+        ],
+        "targets": {
+          "rc": 0,
+          "stdout": "[Empty]",
+          "stderr": ""
+        },
+        "forwardings": {
+          "rc": 0,
+          "stdout": "[Empty]",
+          "stderr": ""
+        },
+        "retainedMainSignedAssociation": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b",
+        "checkedAt": "2026-11-24T14:47:07.993+08:00"
+      }
+    },
+    {
+      "ownedHostPid": 35400,
+      "officialStart": {
+        "PId": 35400,
+        "At": "2026-11-24T14:47:55.1083905+08:00",
+        "Command": "Emulator.exe -start M0_Phone_Land -bootMode coldboot -noWindow",
+        "InitiallyReportedTargets": "[Empty]",
+        "InitiallyReportedForwardings": "[Empty]",
+        "PriorOfficialBootFailedToRegister": true
+      },
+      "pollObservations": [
+        {
+          "secondsAfterStart": 31.7,
+          "hDcTargets": "[Empty]",
+          "bootCompleted": null
+        },
+        {
+          "secondsAfterStart": 64.0,
+          "hDcTargets": "[Empty]",
+          "bootCompleted": null
+        },
+        {
+          "secondsAfterStart": 125.7,
+          "hDcTargets": "[Empty]",
+          "bootCompleted": null
+        },
+        {
+          "secondsAfterStart": 180.4,
+          "hDcTargets": "[Empty]",
+          "bootCompleted": null
+        },
+        {
+          "secondsAfterStart": 241.3,
+          "hDcTargets": "[Empty]",
+          "bootCompleted": null
+        },
+        {
+          "secondsAfterStart": 304.8,
+          "hDcTargets": "[Empty]",
+          "bootCompleted": null
+        },
+        {
+          "secondsAfterStart": 362.8,
+          "hDcTargets": "[Empty]",
+          "bootCompleted": null
+        }
+      ],
+      "finalRegistrationCheck": {
+        "at": "2026-11-24T14:54:38.2416957+08:00",
+        "namedIsRunning": "true",
+        "ownedHostPid": 35400,
+        "ownedProcessCpuSeconds": 913.578125,
+        "hdcTargets": "[Empty]",
+        "loopbackControlListenerObserved": false,
+        "launcher": "Windows Hypervisor Platform accelerator is operational"
+      },
+      "finalCheckSecondsAfterStart": 403.1,
+      "officialShutdown": {
+        "officialStop": {
+          "rc": 0,
+          "stdout": "Stop emulator M0_Phone_Land successfully",
+          "stderr": ""
+        },
+        "officialM0IsRunning": false,
+        "observedAfterStop": [
+          "true",
+          "true",
+          "true",
+          "false"
+        ],
+        "targets": {
+          "rc": 0,
+          "stdout": "[Empty]",
+          "stderr": ""
+        },
+        "forwardings": {
+          "rc": 0,
+          "stdout": "[Empty]",
+          "stderr": ""
+        },
+        "retainedMainSignedAssociation": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b",
+        "checkedAt": "2026-11-24T14:55:47.459+08:00"
+      }
+    }
+  ],
+  "mainPreviouslyVerifiedSignedAssociation": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b",
+  "newMainMetadataObservationAvailable": false,
+  "deviceCases": {
+    "natural": "not-run",
+    "seek": "not-run",
+    "held-stop": "not-run",
+    "held-switch": "not-run",
+    "release-twice": "not-run"
+  },
+  "offlineCaptureHarness": "capture_trials.py",
+  "generatedCachesAlreadyAbsent": [
+    "probe/.hvigor",
+    "probe/entry/build",
+    "hvigor-user-probe"
+  ]
+}

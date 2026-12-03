@@ -1,0 +1,42 @@
+.tmp/k15-continuous-av-sdk-20261125/wrapper/ProbeNapi.cpp
+SHA-256 0132866b6912d1a1f7ae5a182e1c1a848de48b2b28b41027725af2bb55785e78
+
+ 136 Status VerifyCapture(Capture &capture, OH_ImageNative *image, const SurfaceFrame &frame,
+ 137                      const PresentedAudio &submitted, const std::optional<PresentedAudio> &lower,
+ 138                      int64_t startNs, int64_t finishNs)
+ 139 {
+ 140     if (!lower || !RawMediaPositionUs(*lower)) {
+ 141         return {Error::TryAgain, "audio sample before image unavailable"};
+ 142     }
+ 143     // Wait for an actual timestamp at or after this acquisition, inside a
+ 144     // bounded capture window. An old timestamp cannot serve as the upper bound.
+ 145     const auto deadline = Clock::now() + 75ms;
+ 146     std::optional<PresentedAudio> upper;
+ 147     while (!capture.request.intent.Stopping() && Clock::now() < deadline) {
+ 148         auto current = playback.LatestMediaClock();
+ 149         if (current && current->timestampNs >= finishNs && RawMediaPositionUs(*current)) {
+ 150             upper = current;
+ 151             break;
+ 152         }
+ 153         std::this_thread::sleep_for(2ms);
+ 154     }
+ 155     if (!upper) {
+ 156         return {Error::Timeout, "audio sample after image unavailable"};
+ 157     }
+ 185     Image_ErrorCode receiveCode = IMAGE_UNKNOWN_ERROR;
+ 186     do {
+ 187         if (capture.request.intent.Stopping()) {
+ 188             return {Error::Closed, "image capture interrupted"};
+ 189         }
+ 190         const auto lower = playback.LatestMediaClock();
+ 191         OH_ImageNative *raw = nullptr;
+ 192         const auto startNs = MonotonicTimeNs();
+ 193         receiveCode = OH_ImageReceiverNative_ReadNextImage(&capture.receiver, &raw);
+ 194         const auto finishNs = MonotonicTimeNs();
+ 195         const std::unique_ptr<OH_ImageNative, decltype(&OH_ImageNative_Release)> image(raw, OH_ImageNative_Release);
+ 196         if (receiveCode == IMAGE_SUCCESS && image) {
+ 197             return VerifyCapture(capture, image.get(), frame, submitted, lower, startNs, finishNs);
+ 198         }
+ 199         std::this_thread::sleep_for(2ms);
+ 200     } while (Clock::now() < deadline);
+ 201     return {Error::Timeout, "wait for ImageReceiver frame", receiveCode};

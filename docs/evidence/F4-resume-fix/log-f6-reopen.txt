@@ -1,0 +1,40 @@
+11-12 01:03:29.891  8211  8211 I A00000/F6Probe: [a92ab19fe1c92bb, 2bb5ac3, 2fa5b5c] handle command=start
+11-12 01:03:29.892  8211  8211 I A00000/F6Probe: [a92ab19fe1c92bb, 1b72c1b, 3fe48ae] probe controller created and bound
+11-12 01:03:29.897  8211  8211 I A00000/PlayerController: [a92ab19fe1c92bb, 1f6546d, 1b72c1b] open item id=f6-probe-rawfile:sample_audio_90s.mp3 start=0ms source=rawfile:sample_audio_90s.mp3
+11-12 01:03:29.939  8211  8211 I A00000/AvProbe: [a92ab19fe1c92bb, 130ef67, 28204f2] createAVPlayer ok state=idle surfaces=false
+11-12 01:03:29.941  8211  8211 I A00000/AvProbe: [a92ab19fe1c92bb, 49325e, 33db6ed] PLAYER state idle -> preparing open F6 local probe
+11-12 01:03:29.943  8211  8211 I A00000/AvProbe: [a92ab19fe1c92bb, 49325e, 33db6ed] set fdSrc fd=39 offset=3418880 length=720604
+11-12 01:03:29.944  8211  8211 I A00000/F6Probe: [a92ab19fe1c92bb, 38df758, 3d104bc] probe open requested source=rawfile:sample_audio_90s.mp3
+11-12 01:03:30.055  8211  8211 I A00000/AvProbe: prepared duration=90044ms video=0x0
+11-12 01:03:30.056  8211  8211 I A00000/AvProbe: PLAYER state preparing -> ready
+11-12 01:03:30.151  8211  8211 I A00000/AvProbe: PLAYER state ready -> playing
+11-12 01:03:30.742  8211  8211 I A00000/F6Probe: service session=active state=playing pos=565ms dur=90044ms speed=1 tracks=1 audio=true userPaused=false focus=none task=running bg=false ducked=false mutedByFocus=false userVolume=1.00 lastCommand=none sessionError= taskError=
+11-12 01:03:30.742  8211  8211 I A00000/F6Probe: player state=playing pos=565ms dur=90044ms speed=1.00 tracks=1 userPaused=false focus=none
+11-12 01:03:30.754  8211  8211 I A00000/F6Probe: session state=2 pos=0ms speed=1.00 title=F6 session probe asset=hy-c0a17a6d
+11-12 01:03:33.259  8211  8211 I A00000/F6Probe: session valid commands=play,pause,stop,seek,setSpeed
+11-12 01:03:33.265  8211  8211 I A00000/F6Probe: session command sent command=seek parameter=30000
+11-12 01:03:33.265  8211  8211 I A00000/AvProbe: PLAYER state playing -> seeking seek target=30000 reason=user
+11-12 01:03:33.380  8211  8211 I A00000/AvProbe: PLAYER state seeking -> playing seek-done actual=30000ms
+11-12 01:03:33.381  8211  8211 I A00000/AvProbe: seekDone requested=30000ms actual=30041ms state=playing
+11-12 01:03:33.381  8211  8211 I A00000/PlayerController: seekDone requested=30000ms
+11-12 01:03:33.767  8211  8211 I A00000/F6Probe: service session=active state=playing pos=30373ms dur=90044ms speed=1 tracks=1 audio=true userPaused=false focus=none task=running bg=false ducked=false mutedByFocus=false userVolume=1.00 lastCommand=seek:30000 sessionError= taskError=
+11-12 01:03:33.767  8211  8211 I A00000/F6Probe: player state=playing pos=30373ms dur=90044ms speed=1.00 tracks=1 userPaused=false focus=none
+11-12 01:03:33.771  8211  8211 I A00000/F6Probe: session state=2 pos=30000ms speed=1.00 title=F6 session probe asset=hy-c0a17a6d
+11-12 01:03:39.353  8211  8211 I A00000/F6Probe: [a92ab19feb444aa, 41c0ca, 192371d] handle command=start
+11-12 01:03:39.354  8211  8211 I A00000/PlayerController: [a92ab19feb444aa, 1e38c1c, 3fccfc5] open item id=f6-probe-rawfile:sample_audio_90s.mp3 start=35908ms source=rawfile:sample_audio_90s.mp3
+11-12 01:03:39.355  8211  8211 I A00000/AvProbe: [a92ab19feb444aa, 3442fec, 2a5a24b] reset() before new source, state=playing
+11-12 01:03:39.481  8211  8211 I A00000/AvProbe: [a92ab19feb444aa, 3fd9956, 3a9ccbf] reset() resolved state=idle
+11-12 01:03:39.481  8211  8211 I A00000/AvProbe: [a92ab19feb444aa, 3fd9956, 3a9ccbf] PLAYER state playing -> idle reset-for-source
+11-12 01:03:39.485  8211  8211 I A00000/AvProbe: [a92ab19feb444aa, 235ee86, 2b71937] PLAYER state idle -> preparing open F6 local probe
+11-12 01:03:39.489  8211  8211 I A00000/AvProbe: [a92ab19feb444aa, 235ee86, 2b71937] set fdSrc fd=39 offset=3418880 length=720604
+11-12 01:03:39.489  8211  8211 I A00000/F6Probe: [a92ab19feb444aa, 6136bf, 2fab791] probe open requested source=rawfile:sample_audio_90s.mp3
+11-12 01:03:39.588  8211  8211 I A00000/AvProbe: prepared duration=90044ms video=0x0
+11-12 01:03:39.590  8211  8211 I A00000/AvProbe: seek(35908, SEEK_CLOSEST) from=0ms duration=90044ms reason=resume-position
+11-12 01:03:39.590  8211  8211 I A00000/HYMETRIC: HYMETRIC event=seek_request gen=2 target_ms=35908 reason=resume-position
+11-12 01:03:39.614  8211  8211 I A00000/AvProbe: PLAYER state preparing -> ready seek-done actual=35908ms
+11-12 01:03:39.626  8211  8211 I A00000/AvProbe: seekDone requested=35908ms actual=35908ms state=prepared
+11-12 01:03:39.626  8211  8211 I A00000/PlayerController: seekDone requested=35908ms
+11-12 01:03:39.689  8211  8211 I A00000/AvProbe: PLAYER state ready -> playing
+11-12 01:03:40.290  8211  8211 I A00000/F6Probe: service session=active state=playing pos=36441ms dur=90044ms speed=1 tracks=1 audio=true userPaused=false focus=none task=running bg=false ducked=false mutedByFocus=false userVolume=1.00 lastCommand=seek:30000 sessionError= taskError=
+11-12 01:03:40.290  8211  8211 I A00000/F6Probe: player state=playing pos=36441ms dur=90044ms speed=1.00 tracks=1 userPaused=false focus=none
+11-12 01:03:40.294  8211  8211 I A00000/F6Probe: session state=2 pos=35908ms speed=1.00 title=F6 session probe asset=hy-c0a17a6d

@@ -1,0 +1,1 @@
+2a158aa7e7418fb3ad5f3182ad00bc69206cf5c7f10fccdcf0947b23c5554b75 *entry/build/m1cv2/entry-default-signed.hap

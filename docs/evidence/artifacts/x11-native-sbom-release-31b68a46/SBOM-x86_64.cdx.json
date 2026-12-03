@@ -1,0 +1,647 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "lifecycles": [
+      {
+        "phase": "post-build"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "bom-ref": "hap:x86_64",
+      "name": "com.hy.player",
+      "version": "1.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "31b68a4638dad6d963ce965b5ccf2626d0920438a717c59fdc7e220ab2a192c5"
+        }
+      ],
+      "properties": [
+        {
+          "name": "hyplayer:abi",
+          "value": "x86_64"
+        },
+        {
+          "name": "hyplayer:scope",
+          "value": "Unsigned Release HAP native libraries"
+        },
+        {
+          "name": "hyplayer:sourceManifestSha256",
+          "value": "b83c4308d73177c0ad29ce3152c50aa5ec0772fedd286067c9da2b58fa22041c"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "ffmpeg:x86_64",
+      "name": "FFmpeg",
+      "version": "9.0.2",
+      "purl": "pkg:generic/ffmpeg@9.0.2",
+      "licenses": [
+        {
+          "expression": "LGPL-2.1-or-later"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "source-distribution",
+          "url": "https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e"
+            }
+          ]
+        }
+      ],
+      "properties": [
+        {
+          "name": "hyplayer:abi",
+          "value": "x86_64"
+        },
+        {
+          "name": "hyplayer:variant",
+          "value": "base"
+        },
+        {
+          "name": "hyplayer:supplierStatus",
+          "value": "Binary supplier not recorded"
+        },
+        {
+          "name": "hyplayer:configureFlags",
+          "value": "--target-os=linux --arch=x86_64 --cpu=x86-64 --enable-cross-compile --enable-shared --disable-static --disable-gpl --disable-nonfree --disable-autodetect --disable-network --disable-everything --enable-zlib --enable-demuxer=mov,matroska,avi,asf,flv,mpegps,mpegts,sup,vobsub,ogg,wav,flac,mp3,aac --enable-parser=h264,hevc,mpeg4video,mpegvideo,aac,ac3,dca,flac,opus,vorbis,mpegaudio --enable-bsf=h264_mp4toannexb,hevc_mp4toannexb,aac_adtstoasc --enable-decoder=h264,hevc,mpeg4,mpeg2video,vc1,wmv3,rv40,aac,ac3,eac3,dca,flac,opus,vorbis,mp3,pcm_s16le,pcm_s24le,pcm_s32le,pcm_f32le,pcm_alaw,pcm_mulaw,pgssub,dvdsub --enable-protocol=file,pipe --disable-programs --disable-doc --disable-debug --disable-avdevice --disable-avfilter --disable-hardcoded-tables '--extra-cflags=-O2 -fPIC -ffunction-sections -fdata-sections' '--extra-ldflags=-fuse-ld=lld --rtlib=compiler-rt -Wl,--gc-sections -Wl,-z,relro,-z,now -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384 -Wl,--enable-new-dtags -Wl,--exclude-libs,ALL' --cc=ohos-clang-x86_64.sh"
+        }
+      ],
+      "components": [
+        {
+          "type": "file",
+          "bom-ref": "libs/x86_64/libavcodec.so.63",
+          "name": "libavcodec.so.63",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "47d51b6d540d664954da5de3e63dea5d47a0a2c580260646571d6bf1aa26ee61"
+            }
+          ],
+          "properties": [
+            {
+              "name": "hyplayer:path",
+              "value": "libs/x86_64/libavcodec.so.63"
+            },
+            {
+              "name": "hyplayer:abi",
+              "value": "x86_64"
+            },
+            {
+              "name": "hyplayer:sizeBytes",
+              "value": "5003368"
+            },
+            {
+              "name": "hyplayer:origin",
+              "value": "FFmpeg"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "libs/x86_64/libavformat.so.63",
+          "name": "libavformat.so.63",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "8e91ebfd0cb172466c8b2917afffce78266852834a2b6866a2fbd7599e20203b"
+            }
+          ],
+          "properties": [
+            {
+              "name": "hyplayer:path",
+              "value": "libs/x86_64/libavformat.so.63"
+            },
+            {
+              "name": "hyplayer:abi",
+              "value": "x86_64"
+            },
+            {
+              "name": "hyplayer:sizeBytes",
+              "value": "630024"
+            },
+            {
+              "name": "hyplayer:origin",
+              "value": "FFmpeg"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "libs/x86_64/libavutil.so.61",
+          "name": "libavutil.so.61",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "0172b5e23e54625f803af9ae151a0769f18be0dcd193d667157920155bb97001"
+            }
+          ],
+          "properties": [
+            {
+              "name": "hyplayer:path",
+              "value": "libs/x86_64/libavutil.so.61"
+            },
+            {
+              "name": "hyplayer:abi",
+              "value": "x86_64"
+            },
+            {
+              "name": "hyplayer:sizeBytes",
+              "value": "836992"
+            },
+            {
+              "name": "hyplayer:origin",
+              "value": "FFmpeg"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "bom-ref": "libs/x86_64/libswresample.so.7",
+          "name": "libswresample.so.7",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "1e970938a61b34dacb83864c1adb24f1b39267238cb5f6ff0923c1cd0d166902"
+            }
+          ],
+          "properties": [
+            {
+              "name": "hyplayer:path",
+              "value": "libs/x86_64/libswresample.so.7"
+            },
+            {
+              "name": "hyplayer:abi",
+              "value": "x86_64"
+            },
+            {
+              "name": "hyplayer:sizeBytes",
+              "value": "135656"
+            },
+            {
+              "name": "hyplayer:origin",
+              "value": "FFmpeg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "libs/x86_64/libcapability.so",
+      "name": "libcapability.so",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "50f13a3057cd863badaed65851e827d751075337fdc9487527ae6a89d4a79587"
+        }
+      ],
+      "properties": [
+        {
+          "name": "hyplayer:path",
+          "value": "libs/x86_64/libcapability.so"
+        },
+        {
+          "name": "hyplayer:abi",
+          "value": "x86_64"
+        },
+        {
+          "name": "hyplayer:sizeBytes",
+          "value": "406672"
+        },
+        {
+          "name": "hyplayer:origin",
+          "value": "HyPlayer application source"
+        },
+        {
+          "name": "hyplayer:bindingPackageVersion",
+          "value": "1.0.0"
+        },
+        {
+          "name": "hyplayer:licenseStatus",
+          "value": "Application license not recorded"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "libs/x86_64/libsubtitlepgs.so",
+      "name": "libsubtitlepgs.so",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8504400a279c364233697bf97e718218672e013ee6440d7234a0ebe589a96824"
+        }
+      ],
+      "properties": [
+        {
+          "name": "hyplayer:path",
+          "value": "libs/x86_64/libsubtitlepgs.so"
+        },
+        {
+          "name": "hyplayer:abi",
+          "value": "x86_64"
+        },
+        {
+          "name": "hyplayer:sizeBytes",
+          "value": "461248"
+        },
+        {
+          "name": "hyplayer:origin",
+          "value": "HyPlayer application source"
+        },
+        {
+          "name": "hyplayer:bindingPackageVersion",
+          "value": "1.0.0"
+        },
+        {
+          "name": "hyplayer:licenseStatus",
+          "value": "Application license not recorded"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "sdk:libace_napi.z.so",
+      "name": "libace_napi.z.so",
+      "properties": [
+        {
+          "name": "hyplayer:origin",
+          "value": "SDK external runtime"
+        },
+        {
+          "name": "hyplayer:bundled",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "sdk:libc.so",
+      "name": "libc.so",
+      "properties": [
+        {
+          "name": "hyplayer:origin",
+          "value": "SDK external runtime"
+        },
+        {
+          "name": "hyplayer:bundled",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "sdk:libdeviceinfo_ndk.z.so",
+      "name": "libdeviceinfo_ndk.z.so",
+      "properties": [
+        {
+          "name": "hyplayer:origin",
+          "value": "SDK external runtime"
+        },
+        {
+          "name": "hyplayer:bundled",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "sdk:libhilog_ndk.z.so",
+      "name": "libhilog_ndk.z.so",
+      "properties": [
+        {
+          "name": "hyplayer:origin",
+          "value": "SDK external runtime"
+        },
+        {
+          "name": "hyplayer:bundled",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "sdk:libnative_media_codecbase.so",
+      "name": "libnative_media_codecbase.so",
+      "properties": [
+        {
+          "name": "hyplayer:origin",
+          "value": "SDK external runtime"
+        },
+        {
+          "name": "hyplayer:bundled",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "sdk:libnative_media_core.so",
+      "name": "libnative_media_core.so",
+      "properties": [
+        {
+          "name": "hyplayer:origin",
+          "value": "SDK external runtime"
+        },
+        {
+          "name": "hyplayer:bundled",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "sdk:libz.so",
+      "name": "libz.so",
+      "properties": [
+        {
+          "name": "hyplayer:origin",
+          "value": "SDK external runtime"
+        },
+        {
+          "name": "hyplayer:bundled",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "libc++_static.a",
+      "bom-ref": "static:llvm/lib/x86_64-linux-ohos/libc++_static.a",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b2018780e31cccd0a9bbbbb008bd5fa68d875aac1bec3842eb89deedaf534a48"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0 WITH LLVM-exception"
+        }
+      ],
+      "properties": [
+        {
+          "name": "hyplayer:origin",
+          "value": "DevEco SDK"
+        },
+        {
+          "name": "hyplayer:linkage",
+          "value": "static"
+        },
+        {
+          "name": "hyplayer:sdkVersion",
+          "value": "26.0.0.105"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "libunwind.a",
+      "bom-ref": "static:llvm/lib/x86_64-linux-ohos/libunwind.a",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a96d8685f7b4fcba2399d2f158a6d22a01830bb0dece5f91dc256567b1178e3e"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0 WITH LLVM-exception"
+        }
+      ],
+      "properties": [
+        {
+          "name": "hyplayer:origin",
+          "value": "DevEco SDK"
+        },
+        {
+          "name": "hyplayer:linkage",
+          "value": "static"
+        },
+        {
+          "name": "hyplayer:sdkVersion",
+          "value": "26.0.0.105"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "clang_rt.crtbegin.o",
+      "bom-ref": "startup:llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtbegin.o",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f053494359789a99cd64f709dba8dfd345fb2f831b1538462043e99cbbb3bb10"
+        }
+      ],
+      "properties": [
+        {
+          "name": "hyplayer:origin",
+          "value": "DevEco SDK"
+        },
+        {
+          "name": "hyplayer:linkage",
+          "value": "startup object"
+        },
+        {
+          "name": "hyplayer:bundled",
+          "value": "false"
+        },
+        {
+          "name": "hyplayer:sdkVersion",
+          "value": "26.0.0.105"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "clang_rt.crtend.o",
+      "bom-ref": "startup:llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtend.o",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "414e0b399d14b967ea4c844ef432149993616590387014638a6c873405d532fe"
+        }
+      ],
+      "properties": [
+        {
+          "name": "hyplayer:origin",
+          "value": "DevEco SDK"
+        },
+        {
+          "name": "hyplayer:linkage",
+          "value": "startup object"
+        },
+        {
+          "name": "hyplayer:bundled",
+          "value": "false"
+        },
+        {
+          "name": "hyplayer:sdkVersion",
+          "value": "26.0.0.105"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "crti.o",
+      "bom-ref": "startup:sysroot/usr/lib/x86_64-linux-ohos/crti.o",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "29d0321f194b54e8ff23058d06c665a5fc1e8c863a557b4f5171ed4068de5e1f"
+        }
+      ],
+      "properties": [
+        {
+          "name": "hyplayer:origin",
+          "value": "DevEco SDK"
+        },
+        {
+          "name": "hyplayer:linkage",
+          "value": "startup object"
+        },
+        {
+          "name": "hyplayer:bundled",
+          "value": "false"
+        },
+        {
+          "name": "hyplayer:sdkVersion",
+          "value": "26.0.0.105"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "crtn.o",
+      "bom-ref": "startup:sysroot/usr/lib/x86_64-linux-ohos/crtn.o",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "708600077f3110973eeb02f2e34ad98993a3b5b539cea39b2ab86c5bd2c3317e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "hyplayer:origin",
+          "value": "DevEco SDK"
+        },
+        {
+          "name": "hyplayer:linkage",
+          "value": "startup object"
+        },
+        {
+          "name": "hyplayer:bundled",
+          "value": "false"
+        },
+        {
+          "name": "hyplayer:sdkVersion",
+          "value": "26.0.0.105"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "hap:x86_64",
+      "dependsOn": [
+        "ffmpeg:x86_64",
+        "libs/x86_64/libcapability.so",
+        "libs/x86_64/libsubtitlepgs.so"
+      ]
+    },
+    {
+      "ref": "ffmpeg:x86_64",
+      "dependsOn": [
+        "libs/x86_64/libavcodec.so.63",
+        "libs/x86_64/libavformat.so.63",
+        "libs/x86_64/libavutil.so.61",
+        "libs/x86_64/libswresample.so.7"
+      ]
+    },
+    {
+      "ref": "libs/x86_64/libavcodec.so.63",
+      "dependsOn": [
+        "libs/x86_64/libswresample.so.7",
+        "libs/x86_64/libavutil.so.61",
+        "sdk:libc.so"
+      ]
+    },
+    {
+      "ref": "libs/x86_64/libavformat.so.63",
+      "dependsOn": [
+        "libs/x86_64/libavcodec.so.63",
+        "libs/x86_64/libavutil.so.61",
+        "sdk:libz.so",
+        "sdk:libc.so"
+      ]
+    },
+    {
+      "ref": "libs/x86_64/libavutil.so.61",
+      "dependsOn": [
+        "sdk:libc.so"
+      ]
+    },
+    {
+      "ref": "libs/x86_64/libcapability.so",
+      "dependsOn": [
+        "sdk:libace_napi.z.so",
+        "sdk:libhilog_ndk.z.so",
+        "sdk:libdeviceinfo_ndk.z.so",
+        "sdk:libnative_media_codecbase.so",
+        "sdk:libnative_media_core.so",
+        "sdk:libc.so",
+        "static:llvm/lib/x86_64-linux-ohos/libc++_static.a",
+        "static:llvm/lib/x86_64-linux-ohos/libunwind.a",
+        "startup:llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtbegin.o",
+        "startup:llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtend.o",
+        "startup:sysroot/usr/lib/x86_64-linux-ohos/crti.o",
+        "startup:sysroot/usr/lib/x86_64-linux-ohos/crtn.o"
+      ]
+    },
+    {
+      "ref": "libs/x86_64/libsubtitlepgs.so",
+      "dependsOn": [
+        "libs/x86_64/libavformat.so.63",
+        "libs/x86_64/libavcodec.so.63",
+        "libs/x86_64/libavutil.so.61",
+        "libs/x86_64/libswresample.so.7",
+        "sdk:libace_napi.z.so",
+        "sdk:libc.so",
+        "static:llvm/lib/x86_64-linux-ohos/libc++_static.a",
+        "static:llvm/lib/x86_64-linux-ohos/libunwind.a",
+        "startup:llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtbegin.o",
+        "startup:llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtend.o",
+        "startup:sysroot/usr/lib/x86_64-linux-ohos/crti.o",
+        "startup:sysroot/usr/lib/x86_64-linux-ohos/crtn.o"
+      ]
+    },
+    {
+      "ref": "libs/x86_64/libswresample.so.7",
+      "dependsOn": [
+        "libs/x86_64/libavutil.so.61",
+        "sdk:libc.so"
+      ]
+    }
+  ],
+  "compositions": [
+    {
+      "aggregate": "incomplete",
+      "assemblies": [
+        "hap:x86_64"
+      ]
+    }
+  ]
+}

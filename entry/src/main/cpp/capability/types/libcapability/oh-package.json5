@@ -1,0 +1,6 @@
+{
+  "name": "libcapability.so",
+  "types": "./index.d.ts",
+  "version": "1.0.0",
+  "description": "HyPlayer F12 video decoder capability NAPI types."
+}

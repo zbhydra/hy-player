@@ -1,0 +1,20 @@
+{
+  "association": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+  "guestBundleMetadata": {
+    "identity": {
+      "bundleName": "com.hy.player",
+      "versionName": "1.0.0",
+      "versionCode": 1000000,
+      "debug": true
+    },
+    "installTime": 1794533925189,
+    "updateTime": 1795538865033,
+    "physicalInstalledSha256IfReadable": null
+  },
+  "ownedM0Pid": 36292,
+  "probeInitiallyAbsent": true,
+  "scopedPathsInitiallyAbsent": [
+    "/data/local/tmp/k15-av-246ac202-ui.json",
+    "/data/local/tmp/k15-av-246ac202-status.png"
+  ]
+}

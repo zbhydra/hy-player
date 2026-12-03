@@ -1,0 +1,26 @@
+{
+  "officialStop": {
+    "rc": 0,
+    "stdout": "Stop emulator M0_Phone_Land successfully",
+    "stderr": ""
+  },
+  "officialM0IsRunning": false,
+  "observedAfterStop": [
+    "true",
+    "true",
+    "true",
+    "false"
+  ],
+  "targets": {
+    "rc": 0,
+    "stdout": "[Empty]",
+    "stderr": ""
+  },
+  "forwardings": {
+    "rc": 0,
+    "stdout": "[Empty]",
+    "stderr": ""
+  },
+  "retainedMainSignedAssociation": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b",
+  "checkedAt": "2026-11-24T17:31:03.344+08:00"
+}

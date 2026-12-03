@@ -1,0 +1,20 @@
+{
+  "removed": [
+    {
+      "directory": "sdk-project",
+      "files": 2655,
+      "bytes": 282267429,
+      "detachedJunctions": 4
+    },
+    {
+      "directory": "hvigor-user",
+      "files": 1077,
+      "bytes": 17526431,
+      "detachedJunctions": 2
+    }
+  ],
+  "mainSourceSha256": "877fcbe00beb03429d42aa7365f1ae998a0d4970419366bce74deff78bbf0016",
+  "priorAnchorsVerified": 6,
+  "hapSha256": "f596758352bc77992ae65b66ce3c88d29fae481465c20841c29f24277d84c6d2",
+  "completedAt": "2026-11-25T02:52:15+08:00"
+}

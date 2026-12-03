@@ -1,0 +1,13 @@
+WEBVTT
+
+NOTE 副字幕示例；NOTE/STYLE/REGION 块不渲染。
+
+STYLE
+::cue { color: #FFD54A; }
+
+cue-1
+00:00:00.300 --> 00:00:02.500 align:center line:92%
+Secondary subtitle: VTT NOTE, STYLE and cue settings are ignored safely.
+
+00:00:02.600 --> 00:00:04.950 align:center
+副字幕：VTT 时间轴与主字幕重叠显示。

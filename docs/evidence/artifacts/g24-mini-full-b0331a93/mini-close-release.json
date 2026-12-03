@@ -1,0 +1,21 @@
+{
+  "pid": 3715,
+  "sdk": "11-25 14:00:04.153  3715  3715 I A00000/AvProbe: release() resolved attempt=0",
+  "controller": "11-25 14:00:04.154  3715  3715 I A00000/PlayerPage: window playback controller release resolved",
+  "fileClose": "11-25 14:00:04.159  3715  3715 I A00000/PlayerPage: window playback fd close confirmed=true",
+  "sdkBeforeControllerAndFileInDeviceLog": true,
+  "miniGone": true,
+  "underlyingFilesControl": {
+    "id": "",
+    "type": "Text",
+    "text": "导入文件",
+    "description": "",
+    "bounds": "[90,395][1190,451]",
+    "visible": "true",
+    "enabled": "true",
+    "hostWindowId": "28",
+    "accessibilityId": "464",
+    "className": null,
+    "selected": "false"
+  }
+}

@@ -1,0 +1,84 @@
+TAP version 13
+# Subtest: admission rejects missing approval, stale current owner, path-like asset, and invalid epochs
+ok 1 - admission rejects missing approval, stale current owner, path-like asset, and invalid epochs
+  ---
+  type: 'test'
+  ...
+# Subtest: file data comes from the held fd with exact absolute offset
+ok 2 - file data comes from the held fd with exact absolute offset
+  ---
+  type: 'test'
+  ...
+# Subtest: wrong asset and invalid ranges never seek or renew the timer
+ok 3 - wrong asset and invalid ranges never seek or renew the timer
+  ---
+  type: 'test'
+  ...
+# Subtest: exact idle boundary rejects reads even when timer delivery is delayed
+ok 4 - exact idle boundary rejects reads even when timer delivery is delayed
+  ---
+  type: 'test'
+  ...
+# Subtest: successful byte reads renew idle but never extend the two-hour cap
+ok 5 - successful byte reads renew idle but never extend the two-hour cap
+  ---
+  type: 'test'
+  ...
+# Subtest: under 8 MiB the numeric bounds accommodate offsets above 4 GiB
+ok 6 - under 8 MiB the numeric bounds accommodate offsets above 4 GiB
+  ---
+  type: 'test'
+  ...
+# Subtest: lease keeps its fd open while a read and stop acknowledgement are pending
+ok 7 - lease keeps its fd open while a read and stop acknowledgement are pending
+  ---
+  type: 'test'
+  ...
+# Subtest: one read owns the position and a rejected parallel read never moves it
+ok 8 - one read owns the position and a rejected parallel read never moves it
+  ---
+  type: 'test'
+  ...
+# Subtest: revoked approval is rechecked after a read and triggers the same retirement
+ok 9 - revoked approval is rechecked after a read and triggers the same retirement
+  ---
+  type: 'test'
+  ...
+# Subtest: stale owner or epoch cannot retire the new grant and old approval cannot be replayed
+ok 10 - stale owner or epoch cannot retire the new grant and old approval cannot be replayed
+  ---
+  type: 'test'
+  ...
+# Subtest: unconfirmed stop closes the fd once and forbids replacement
+ok 11 - unconfirmed stop closes the fd once and forbids replacement
+  ---
+  type: 'test'
+  ...
+# Subtest: fd close failure counts as missing acknowledgement and never retries a borrowed fd number
+ok 12 - fd close failure counts as missing acknowledgement and never retries a borrowed fd number
+  ---
+  type: 'test'
+  ...
+# Subtest: short read retires and discards partial bytes
+ok 13 - short read retires and discards partial bytes
+  ---
+  type: 'test'
+  ...
+# Subtest: a backward or unavailable monotonic clock fails closed
+ok 14 - a backward or unavailable monotonic clock fails closed
+  ---
+  type: 'test'
+  ...
+# Subtest: retirement rejects a queued read before touching the fd
+ok 15 - retirement rejects a queued read before touching the fd
+  ---
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

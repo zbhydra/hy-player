@@ -1,0 +1,13 @@
+2026-11-23 API 26 x86_64 phone emulator, 64211ce9 signed main HAP. SDK verify / install succeeded. Build 18.619 s.
+Three synthetic clips imported with the system picker. Normal M3U preview selected three items.
+B started with its own FD and first frame. B was paused for panel interaction.
+Queue before move: A, B, C; B current; C next.
+A moved down. Queue after move: B, A, C; B still current; A next.
+C selected from the panel.
+02:36:30.697 C: open source kind=fd
+02:36:30.925 C: startRenderFrame
+02:36:30.959 C: stateChange playing
+Original playlist after queue edit: A, B, C. Download M3U SHA-256 unchanged.
+M3U SHA-256 before and after: a102e894ea727cc2cafefd1c9aa09bf4688a2bf423b2026565e15c44d893fba5
+Main host regression: 49 passed, zero failed.
+Removed one test playlist, three synthetic media items, and four Download files. Emulator stopped.

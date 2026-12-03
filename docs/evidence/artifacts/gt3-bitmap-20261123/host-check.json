@@ -1,0 +1,134 @@
+{
+  "date": "2026-11-23",
+  "scope": "Pinned host decode of three synthetic fixtures and dual ABI probe linking. SDK device decode, physical arm64, S-12 renderer integration and release license review remain pending.",
+  "original_stage": {
+    "manifest_sha256": "585214ac90834115aaef95221720b2ae11dd806e56a098227a94ac931877d639",
+    "verified_files": 19,
+    "vendor_receipt_sha256": "d5024e4d6fc32f8eec393b32c85571f2407970f23bb3f3b255fcb810333dad6c"
+  },
+  "fixtures": {
+    "license": "CC0-1.0",
+    "generator": "make_fixtures.py",
+    "generated_bytes_reproduced": true,
+    "data": [
+      {
+        "name": "fixtures/tiles.sup",
+        "bytes": 578,
+        "sha256": "0eea4852eb8652c135bee71d7736d70887c8932cfa33671050f14dca34162b1f"
+      },
+      {
+        "name": "fixtures/tiles.idx",
+        "bytes": 317,
+        "sha256": "220cbe4c8e8db1feeeb3e237fecc849e210801763db75b8871638bd10bda4e49"
+      },
+      {
+        "name": "fixtures/tiles.sub",
+        "bytes": 4096,
+        "sha256": "46cd1c118d2ff8afd796efc1e511f2cf14b6a4d6b62de1a21a3118c96aac29bb"
+      }
+    ]
+  },
+  "review": {
+    "role": "independent playback review",
+    "reviewer": "playback_audit",
+    "regenerated_fixture_count": 3,
+    "pinned_host_decodes_passed": 2
+  },
+  "host": {
+    "ffmpeg_version": "9.0.2",
+    "source_sha256": "8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e",
+    "decoder_cases_passed": 2,
+    "log_sha256": "29c3b007be7d39c647bd21519c2c7f2b926a82d5e80dbc7ce5bd477fbfd5b365",
+    "rerun_matches": true,
+    "packet_counts": {
+      "sup": 14,
+      "vobsub": 2
+    },
+    "events": [
+      {
+        "demuxer": "sup",
+        "packet_pts_us": 1000000,
+        "subtitle_pts_us": 1000000,
+        "end_offset_ms": 4294967295,
+        "rectangles": 1,
+        "x": 48,
+        "y": 360,
+        "width": 24,
+        "height": 8,
+        "transparent": 114,
+        "partial": 42,
+        "opaque": 36,
+        "pixels_fnv1a": "7ebacb7e76a5fe89"
+      },
+      {
+        "demuxer": "sup",
+        "packet_pts_us": 2500000,
+        "subtitle_pts_us": 2500000,
+        "end_offset_ms": 4294967295,
+        "rectangles": 0
+      },
+      {
+        "demuxer": "sup",
+        "packet_pts_us": 3250000,
+        "subtitle_pts_us": 3250000,
+        "end_offset_ms": 4294967295,
+        "rectangles": 1,
+        "x": 96,
+        "y": 380,
+        "width": 24,
+        "height": 8,
+        "transparent": 114,
+        "partial": 54,
+        "opaque": 24,
+        "pixels_fnv1a": "8b5a559eca0b28f9"
+      },
+      {
+        "demuxer": "sup",
+        "packet_pts_us": 4750000,
+        "subtitle_pts_us": 4750000,
+        "end_offset_ms": 4294967295,
+        "rectangles": 0
+      },
+      {
+        "demuxer": "vobsub",
+        "packet_pts_us": 1000000,
+        "subtitle_pts_us": 1000000,
+        "end_offset_ms": 1501,
+        "rectangles": 1,
+        "x": 48,
+        "y": 360,
+        "width": 24,
+        "height": 8,
+        "transparent": 114,
+        "partial": 42,
+        "opaque": 36,
+        "pixels_fnv1a": "3f6c1e14a823dfd1"
+      },
+      {
+        "demuxer": "vobsub",
+        "packet_pts_us": 3250000,
+        "subtitle_pts_us": 3250000,
+        "end_offset_ms": 1501,
+        "rectangles": 1,
+        "x": 96,
+        "y": 380,
+        "width": 24,
+        "height": 8,
+        "transparent": 114,
+        "partial": 54,
+        "opaque": 24,
+        "pixels_fnv1a": "b74d394a54531621"
+      }
+    ]
+  },
+  "cross_link": {
+    "sdk_min_api": 20,
+    "device_execution": false,
+    "device_link_log_sha256": "adba07c16da44c58c72189f3586ebd46c43aef5172caee10f545e016713f36aa",
+    "probe_sha256": {
+      "arm64-v8a": "02bc751db46b775ede4c0ea40b98b35023e9e7c2f0b66215b26ca44adb5cd636",
+      "x86_64": "324843ae8af76232dd7d5c53a3c2b376d434636439bd781ab7422b142e3a2882"
+    },
+    "load_alignment_bytes": 16384
+  }
+}

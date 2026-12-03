@@ -1,0 +1,19 @@
+{
+  "originalSigning": {
+    "publicSdkSigningGuideRetrieved": true,
+    "sdkSignAppSucceeded": true,
+    "sdkVerifyAppSucceeded": true,
+    "copyWrapperTimedOut": true
+  },
+  "localRecovery": {
+    "reusedOriginalSignedBytes": true,
+    "resigned": false,
+    "sdkVerifyAppSucceeded": true,
+    "embeddedProfileVerified": true,
+    "sdkDebugCertificateMatched": true
+  },
+  "replaySigner": {
+    "credentialSource": "existing local environment",
+    "automaticDocFetch": false
+  }
+}

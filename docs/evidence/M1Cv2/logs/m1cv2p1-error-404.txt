@@ -1,0 +1,19 @@
+M1Cv2p1 404 error-card evidence (phone 10020, 2026-11-13)
+Flow: Library -> chapter_demo -> More -> 404 source; waited 2s; snapshot_display.
+UI dump after 2s:
+Column	(0, 0, 1320, 2232)	text='播放失败, 媒体资源不存在（404）, 请检查片源或网络后重试, 重试, 返回'	acc=''	id=''
+Text	(528, 897, 792, 974)	text='播放失败'	acc=''	id=''
+Text	(419, 1010, 901, 1063)	text='媒体资源不存在（404）'	acc=''	id=''
+Text	(479, 1099, 842, 1138)	text='请检查片源或网络后重试'	acc=''	id=''
+
+AvProbe/PlayerController log excerpt:
+11-13 13:33:29.860   682   682 I A00000/AvProbe: ERROR stage=prepare code=5400102 message=failed to prepare, avplayer enter error status, please check error callback messages!
+11-13 13:33:29.861   682   682 E A00000/PlayerController: engine error code=5400102 message=failed to prepare, avplayer enter error status, please check error callback messages!
+11-13 13:33:29.861   682   682 I A00000/HYMETRIC: HYMETRIC event=error gen=2 code=5400102 stage=prepare category=FATAL count=1
+11-13 13:33:29.861   682   682 E A00000/PlayerController: engine error code=5400102 message=failed to prepare, avplayer enter error status, please check error callback messages!
+11-13 13:33:29.862   682   682 I A00000/HYMETRIC: HYMETRIC event=error gen=2 code=5411007 stage=prepare category=USER_ACTION count=2
+11-13 13:33:29.862   682   682 I A00000/AvProbe: on(error) code=5411007 stage=prepare message=IO Resource Not Found: IO error, IO resource not found, requestError: true, errorType: server error, errorCode: 404, contentType: HTTP_MEDIA_DATA, maskUrl: https://media.w3.org/***/s2-missing-probe.mp4-
+11-13 13:33:29.862   682   682 E A00000/PlayerController: engine error code=5411007 message=IO Resource Not Found: IO error, IO resource not found, requestError: true, errorType: server error, errorCode: 404, contentType: HTTP_MEDIA_DATA, maskUrl: https://media.w3.org/***/s2-missing-probe.mp4-
+11-13 13:33:29.863   682   682 I A00000/PlayerPage: EVENT error code=5411007
+
+Note: on this run the native OnErrorCb (5411007) was logged before the prepare() rejection (5400102), but the engine error listener ran after it; the final snapshot.error is the concrete 5411007 and the card stays concrete after 2s. PlayerPage also retains the concrete-event fallback. The engine guard covers the inverse order (concrete error first, generic 5400102 within 5s) and logs 'generic error suppressed' when it applies.

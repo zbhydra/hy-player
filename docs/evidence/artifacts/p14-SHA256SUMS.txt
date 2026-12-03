@@ -1,0 +1,3 @@
+a19483682ceb3efd93f81777fb1e66987bea949b8a2c3263833457db671b1140 *p14-a1948368-unsigned.hap
+source_sha256=03a49f424ea47c8a1b65ef1daa8a21215c0ae4c5bb93b00dfdef8698ee303447
+signed_hap=NONE (OHOS_SIGN_KEYSTORE_PWD unavailable; P-14 not device-verified)

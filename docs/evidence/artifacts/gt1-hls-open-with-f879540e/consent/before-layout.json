@@ -1,0 +1,20 @@
+{
+  "pid": 4415,
+  "hostObservedAt": "2026-11-24T18:04:45.707+08:00",
+  "nodes": [
+    {
+      "text": "网络访问",
+      "type": "Text",
+      "bounds": "[48,165][241,221]",
+      "enabled": "true",
+      "id": ""
+    },
+    {
+      "text": "同意并启用网络",
+      "type": "Button",
+      "bounds": "[839,419][1272,551]",
+      "enabled": "true",
+      "id": ""
+    }
+  ]
+}

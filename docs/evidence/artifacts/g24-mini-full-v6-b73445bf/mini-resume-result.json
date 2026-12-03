@@ -1,0 +1,12 @@
+{
+  "pid": 3963,
+  "nativePlaying": "11-25 16:05:38.716  3963  3963 I A00000/AvProbe: stateChange playing reason=USER",
+  "nativeTimeBefore": [
+    10045,
+    "11-25 16:05:22.631  3963  3963 I A00000/AvProbe: timeUpdate position=10045ms duration=75000ms"
+  ],
+  "advanced": [
+    11048,
+    "11-25 16:05:38.826  3963  3963 I A00000/AvProbe: timeUpdate position=11048ms duration=75000ms"
+  ]
+}

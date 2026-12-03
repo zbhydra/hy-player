@@ -1,0 +1,6 @@
+11-12 17:13:05.042 13773 13773 I A00000/PrivacyLock: lock loaded enabled=true failCount=0
+11-12 17:13:05.675 13773 13773 I A00000/PrivacyWindow: window privacy mode=on
+11-12 17:13:05.675  2461  2461 I A04200/WINDOW: SCBSceneSession: onPrivacyModeChange id:161, isPrivacyWindow: true
+11-12 17:13:06.101 13773 13773 I A00000/PrivacyLockPage: lock page shown
+11-12 17:13:06.511 13773 13773 I A00000/PrivacyWindow: privacy mode=on
+11-12 17:13:06.515 13773 13773 I A00000/PrivacyWindow: privacy mode=on

@@ -1,0 +1,288 @@
+{
+  "pid": 3980,
+  "steps": [
+    {
+      "route": [
+        "浏览",
+        "Browse"
+      ],
+      "visible": [
+        {
+          "text": "最近",
+          "originalText": "最近",
+          "description": "",
+          "type": "Text",
+          "bounds": "[440,225][525,274]",
+          "enabled": "true",
+          "visible": "true",
+          "checked": "false",
+          "selected": "false",
+          "hostWindowId": "28"
+        },
+        {
+          "text": "浏览",
+          "originalText": "浏览",
+          "description": "",
+          "type": "Text",
+          "bounds": "[796,225][881,274]",
+          "enabled": "true",
+          "visible": "true",
+          "checked": "false",
+          "selected": "false",
+          "hostWindowId": "28"
+        },
+        {
+          "text": "没有文件",
+          "originalText": "没有文件",
+          "description": "",
+          "type": "Text",
+          "bounds": "[576,1267][745,1316]",
+          "enabled": "true",
+          "visible": "true",
+          "checked": "false",
+          "selected": "false",
+          "hostWindowId": "28"
+        },
+        {
+          "text": "完成",
+          "originalText": "完成",
+          "description": "",
+          "type": "Text",
+          "bounds": "[1092,1959][1236,2007]",
+          "enabled": "true",
+          "visible": "true",
+          "checked": "false",
+          "selected": "false",
+          "hostWindowId": "28"
+        }
+      ],
+      "click": {
+        "node": {
+          "text": "浏览",
+          "originalText": "浏览",
+          "description": "",
+          "type": "Text",
+          "bounds": "[796,225][881,274]",
+          "enabled": "true",
+          "visible": "true",
+          "checked": "false",
+          "selected": "false",
+          "hostWindowId": "28"
+        },
+        "point": [
+          838,
+          249
+        ],
+        "hostAt": "2026-11-25T11:06:08.966+08:00",
+        "ack": "No Error"
+      }
+    },
+    {
+      "route": [
+        "我的手机",
+        "My phone",
+        "This device"
+      ],
+      "visible": [
+        {
+          "text": "最近",
+          "originalText": "最近",
+          "description": "",
+          "type": "Text",
+          "bounds": "[440,225][525,274]",
+          "enabled": "true",
+          "visible": "true",
+          "checked": "false",
+          "selected": "false",
+          "hostWindowId": "28"
+        },
+        {
+          "text": "浏览",
+          "originalText": "浏览",
+          "description": "",
+          "type": "Text",
+          "bounds": "[796,225][881,274]",
+          "enabled": "true",
+          "visible": "true",
+          "checked": "false",
+          "selected": "false",
+          "hostWindowId": "28"
+        },
+        {
+          "text": "我的手机",
+          "originalText": "我的手机",
+          "description": "",
+          "type": "Text",
+          "bounds": "[204,705][397,771]",
+          "enabled": "true",
+          "visible": "true",
+          "checked": "false",
+          "selected": "false",
+          "hostWindowId": "28"
+        }
+      ],
+      "click": {
+        "node": {
+          "text": "我的手机",
+          "originalText": "我的手机",
+          "description": "",
+          "type": "Text",
+          "bounds": "[204,705][397,771]",
+          "enabled": "true",
+          "visible": "true",
+          "checked": "false",
+          "selected": "false",
+          "hostWindowId": "28"
+        },
+        "point": [
+          300,
+          738
+        ],
+        "hostAt": "2026-11-25T11:06:10.482+08:00",
+        "ack": "No Error"
+      }
+    },
+    {
+      "route": [
+        "Download",
+        "下载"
+      ],
+      "visible": [
+        {
+          "text": "我的手机",
+          "originalText": "我的手机",
+          "description": "",
+          "type": "Text",
+          "bounds": "[186,223][426,293]",
+          "enabled": "true",
+          "visible": "true",
+          "checked": "false",
+          "selected": "false",
+          "hostWindowId": "28"
+        },
+        {
+          "text": "Download",
+          "originalText": "Download",
+          "description": "",
+          "type": "Text",
+          "bounds": "[717,874][914,931]",
+          "enabled": "true",
+          "visible": "true",
+          "checked": "false",
+          "selected": "false",
+          "hostWindowId": "28"
+        }
+      ],
+      "click": {
+        "node": {
+          "text": "Download",
+          "originalText": "Download",
+          "description": "",
+          "type": "Text",
+          "bounds": "[717,874][914,931]",
+          "enabled": "true",
+          "visible": "true",
+          "checked": "false",
+          "selected": "false",
+          "hostWindowId": "28"
+        },
+        "point": [
+          815,
+          902
+        ],
+        "hostAt": "2026-11-25T11:06:11.915+08:00",
+        "ack": "No Error"
+      }
+    },
+    {
+      "route": [
+        "HyK15-Save-20261125"
+      ],
+      "visible": [
+        {
+          "text": "我的手机",
+          "originalText": "我的手机",
+          "description": "",
+          "type": "Text",
+          "bounds": "[186,223][426,293]",
+          "enabled": "true",
+          "visible": "true",
+          "checked": "false",
+          "selected": "false",
+          "hostWindowId": "28"
+        },
+        {
+          "text": "我的手机",
+          "originalText": "我的手机",
+          "description": "",
+          "type": "Text",
+          "bounds": "[24,534][265,590]",
+          "enabled": "true",
+          "visible": "true",
+          "checked": "false",
+          "selected": "false",
+          "hostWindowId": "28"
+        },
+        {
+          "text": "Download",
+          "originalText": "Download",
+          "description": "",
+          "type": "Text",
+          "bounds": "[294,533][564,589]",
+          "enabled": "false",
+          "visible": "true",
+          "checked": "false",
+          "selected": "false",
+          "hostWindowId": "28"
+        },
+        {
+          "text": "HyK15-Save-20261125",
+          "originalText": "HyK15-Save-20261125",
+          "description": "",
+          "type": "Text",
+          "bounds": "[48,1840][342,1897]",
+          "enabled": "true",
+          "visible": "true",
+          "checked": "false",
+          "selected": "false",
+          "hostWindowId": "28"
+        }
+      ],
+      "click": {
+        "node": {
+          "text": "HyK15-Save-20261125",
+          "originalText": "HyK15-Save-20261125",
+          "description": "",
+          "type": "Text",
+          "bounds": "[48,823][342,880]",
+          "enabled": "true",
+          "visible": "true",
+          "checked": "false",
+          "selected": "false",
+          "hostWindowId": "28"
+        },
+        "point": [
+          195,
+          851
+        ],
+        "hostAt": "2026-11-25T11:06:15.554+08:00",
+        "ack": "No Error"
+      }
+    }
+  ],
+  "ownedFolderHeader": [],
+  "matchingVisibleRows": [
+    {
+      "text": "L13-1124-A.mp4",
+      "originalText": "L13-1124-A.mp4",
+      "description": "",
+      "type": "Text",
+      "bounds": "[48,899][342,956]",
+      "enabled": "true",
+      "visible": "true",
+      "checked": "false",
+      "selected": "false",
+      "hostWindowId": "28"
+    }
+  ]
+}

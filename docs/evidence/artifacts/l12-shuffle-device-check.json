@@ -1,0 +1,49 @@
+{
+  "sdk_api": 26,
+  "package_sha256": "eca86403f91ca0f768183c5b4787ec26f0bdf5332335b98bb09bf1d801dcdc35",
+  "build_duration_ms": 27837,
+  "current_retained_without_reopen": true,
+  "initial_previous_enabled": false,
+  "played_first_round": [
+    "B",
+    "C",
+    "A"
+  ],
+  "following_round_preview": "B",
+  "following_round_started": false,
+  "round_boundary_next_enabled": true,
+  "previous_restored": "C",
+  "forward_history_preview": "A",
+  "playlist_order_after": [
+    "A",
+    "B",
+    "C"
+  ],
+  "m3u_sha256_preserved": true,
+  "new_session": "sequential, current B, next C",
+  "sdk_fd_trace": {
+    "next_c": {
+      "fd_assigned": "05:07:44.986",
+      "first_frame": "05:07:45.160",
+      "playing": "05:07:45.218"
+    },
+    "next_a": {
+      "fd_assigned": "05:07:53.965",
+      "first_frame": "05:07:54.161",
+      "playing": "05:07:54.200"
+    },
+    "previous_c": {
+      "fd_assigned": "05:08:03.304",
+      "first_frame": "05:08:03.734",
+      "playing": "05:08:03.762"
+    },
+    "reopen_b": {
+      "fd_assigned": "05:08:13.843",
+      "first_frame": "05:08:14.325",
+      "playing": "05:08:14.351"
+    }
+  },
+  "host_tests_passed": 72,
+  "owned_media_and_m3u_removed": true,
+  "emulator_stopped": true
+}

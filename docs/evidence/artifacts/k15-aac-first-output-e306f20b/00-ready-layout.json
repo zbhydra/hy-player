@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-24T20:10:46.831+08:00",
+  "pid": 5015,
+  "status": "Ready",
+  "statusBounds": "[592,835][729,891]",
+  "controls": {
+    "Play A": {
+      "id": "play-end",
+      "bounds": "[544,939][777,1059]",
+      "enabled": "true"
+    },
+    "Play B with 20 ms wait": {
+      "id": "play-end-b",
+      "bounds": "[362,1107][958,1227]",
+      "enabled": "true"
+    }
+  }
+}

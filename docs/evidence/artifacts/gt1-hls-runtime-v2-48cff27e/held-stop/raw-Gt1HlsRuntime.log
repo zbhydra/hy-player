@@ -1,0 +1,13 @@
+11-24 16:04:18.430  3623  3623 I A00000/Gt1HlsRuntime: run=3 event=sourceSelected held=true replaceRun=0 switch=false approved=true
+11-24 16:04:18.447  3623  3623 I A00000/Gt1HlsRuntime: run=3 event=fixtureRequest fixtureId=24 file=master.m3u8 delayMs=0
+11-24 16:04:18.448  3623  3623 I A00000/Gt1HlsRuntime: run=3 event=fixtureReply fixtureId=24 file=master.m3u8 bytes=125
+11-24 16:04:18.448  3623  3623 I A00000/Gt1HlsRuntime: run=3 event=fixtureDestroy fixtureId=24 file=master.m3u8 wasPending=false
+11-24 16:04:18.449  3623  3623 I A00000/Gt1HlsRuntime: run=3 event=fixtureRequest fixtureId=25 file=rendition.m3u8 delayMs=0
+11-24 16:04:18.452  3623  3623 I A00000/Gt1HlsRuntime: run=3 event=fixtureReply fixtureId=25 file=rendition.m3u8 bytes=397
+11-24 16:04:18.452  3623  3623 I A00000/Gt1HlsRuntime: run=3 event=fixtureDestroy fixtureId=25 file=rendition.m3u8 wasPending=false
+11-24 16:04:18.460  3623  3623 I A00000/Gt1HlsRuntime: run=3 event=openSettled current=true
+11-24 16:04:18.531  3623  3623 I A00000/Gt1HlsRuntime: run=3 event=fixtureRequest fixtureId=26 file=segment-00.ts delayMs=8000
+11-24 16:04:19.848  3623  3623 I A00000/Gt1HlsRuntime: run=3 event=stopRequest
+11-24 16:04:19.849  3623  3623 I A00000/Gt1HlsRuntime: run=3 event=fixtureDestroy fixtureId=26 file=segment-00.ts wasPending=true
+11-24 16:04:19.862  3623  3623 I A00000/Gt1HlsRuntime: run=3 event=stopAck state=idle
+11-24 16:04:19.862  3623  3623 I A00000/Gt1HlsRuntime: run=3 event=fixtureGrantRetired

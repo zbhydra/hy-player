@@ -1,0 +1,183 @@
+{
+  "sourceManifests": {
+    ".tmp/g24-mini-full-device-v3-20261125/device-artifacts.sha256": {
+      "sha256": "aeaa1c3d93b3fce11be3af851063d6a362b3b9f672537091c1b875c819974bac",
+      "items": 67
+    },
+    ".tmp/g24-mini-full-device-v3-20261125/v3-observation.sha256": {
+      "sha256": "6148a2a7d3102bc5b583e525c9ec955b0cc905b5c1b752786f452e90066dec6c",
+      "items": 3
+    },
+    ".tmp/g24-mini-full-sdk-v3-20261125/SHA256SUMS": {
+      "sha256": "952a6253fa913a0e081d14d23e75a61e95a33dc4ed7bed6389d0a21202fadc4b",
+      "items": 24
+    },
+    ".tmp/g24-mini-full-sdk-v3-audit-20261125/SHA256SUMS": {
+      "sha256": "0268025495a4f9e16bcdd7c3eb7b32556e7da7275f5d969576ac53efab58ea9e",
+      "items": 1
+    },
+    ".tmp/g24-mini-full-integration-v3-20261125/SHA256SUMS": {
+      "sha256": "25786d300f732818d82f06be2526af6b780b0b7f208f229130b75838c5fb18ea",
+      "items": 19
+    }
+  },
+  "combinedSourceManifest": {
+    "path": ".tmp/g24-mini-full-integration-v3-20261125/combined-source.sha256",
+    "sha256": "d2caca36dae5e417d924875fe25437d6c8e99374d476b4889e55934852d55fca",
+    "items": 2071
+  },
+  "packages": {
+    "debugSigned": {
+      "path": ".tmp/g24-mini-full-sdk-v3-20261125/hyplayer-g24-mini-full-v3-debug-signed.hap",
+      "sha256": "b0331a9353b70f51b66859957ea38500696bc4c1f1615ecad12f819298eeb1a1",
+      "bytes": 24856674
+    },
+    "debugUnsigned": {
+      "path": ".tmp/g24-mini-full-sdk-v3-20261125/hyplayer-g24-mini-full-v3-debug-unsigned.hap",
+      "sha256": "b037ad4fb4c50c35e324aab92206dd4de790964ec840313eaa5e172c37672c70",
+      "bytes": 24583436
+    },
+    "releaseUnsigned": {
+      "path": ".tmp/g24-mini-full-sdk-v3-20261125/hyplayer-g24-mini-full-v3-release-unsigned.hap",
+      "sha256": "7a670b52c95c0d5496b185911a12e7da342618c4f450313dc8071c62bb1b05fc",
+      "bytes": 16200997
+    },
+    "originalReference": {
+      "path": ".tmp/main-sample-import-commit-sdk-20261125/hyplayer-sample-import-commit-debug-signed.hap",
+      "sha256": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+      "bytes": 24765386
+    },
+    "oldFullscreenReference": {
+      "path": ".tmp/g24-player-view-sdk-v2-20261125/hyplayer-g24-player-view-v2-debug-signed.hap",
+      "sha256": "e14761e53d440c05017eea3508790a609ad61fb68ae68a4f71735fbe82309310",
+      "bytes": 24766014
+    }
+  },
+  "deviceSummarySha256": "675ae79ca6b4045994b185306ed43c2fc4019ce11dca09863a6dc2054eb53831",
+  "fixture": {
+    "sha256": "ea0262cbe938822c0b248c5c407b5edf95b578d6c5f144bd046b06c9cf3bb202",
+    "bytes": 1553304,
+    "video": {
+      "width": 320,
+      "height": 180,
+      "r_frame_rate": "15/1",
+      "avg_frame_rate": "15/1"
+    }
+  },
+  "devicePlayback": {
+    "pid": 3715,
+    "hostWindowId": "28",
+    "xComponentAccessibilityId": "1221",
+    "effectiveSurfaceCreations": 1,
+    "ignoredDuplicateSurfaceCallback": 1,
+    "lease": "lease-1",
+    "epoch": 1,
+    "engine": "A",
+    "sourceKind": "fd",
+    "generation": 1,
+    "pausedPositionsMs": [
+      9951,
+      9951,
+      9951
+    ],
+    "originalSecondsComparison": false,
+    "positionsAfterPlayingAckMs": [
+      11028,
+      21025
+    ],
+    "layouts": {
+      "initial-full-layout.json": "[0,0][1320,2232]",
+      "first-mini-layout.json": "[324,1608][670,1872]",
+      "after-pause-mini-layout.json": "[324,1608][670,1872]",
+      "paused-full-layout.json": "[0,0][1320,2232]",
+      "playing-full-layout.json": "[0,0][1320,2232]",
+      "last-mini-layout.json": "[324,1608][670,1872]"
+    },
+    "actualInstallReceiptSha256": "c8351041e25e3864be8354e284296577c103984c2b8c301667428c8da14ab038",
+    "actualRollbackReceiptSha256": "e79ae42c83caaa8f1fcdfcf8657f71197bcc5e1ca4c0760cdb34e6f7f4826fa2"
+  },
+  "scope": {
+    "officialStopAt": "2026-11-25T14:01:32.013+08:00",
+    "existingEndpointOffline": true,
+    "ownListenerAbsent": true,
+    "guestInstalledSha256": null,
+    "rollbackUpdateTime": 1795586443527,
+    "restoredLibrary": {
+      "mediaCount": 4,
+      "playlistCount": 7,
+      "onlyLocal": true
+    }
+  },
+  "protectedDocuments": {
+    "docs/GATES.md": "2f36e9df4e1f885eca4a10e5b3b38a159796d95ff2d1ad06c7c2861b2cf4108b",
+    "docs/ROADMAP.md": "18318d391b708c58db4aec6f99649fc17438d0bbadb20ae84dede8c8402b89c0",
+    "docs/evidence/G24-legacy-player-view-20261125.md": "e8566dc0beb108b9e3e97efe37998bb70fbf3d0cd22fa16ccd733193fdf76389"
+  },
+  "unchangedLegacyTrackerRowSha256": "9a94a0cf1d8055c650d414b2f23a60eb7e03b448c8bac2e13410964429c9a696",
+  "copiedSources": {
+    "candidate-installed.json": {
+      "path": ".tmp/g24-mini-full-device-v3-20261125/candidate-installed.json",
+      "sha256": "c1d4e5556bcd55a14aa7871205a0dc0d291e8b983429cf19737e69dfb5b90543"
+    },
+    "restored-main.json": {
+      "path": ".tmp/g24-mini-full-device-v3-20261125/restored-main.json",
+      "sha256": "ca892bf27e24ff331bbbacf233f4bc07995c27d74f4ea2929bbfa4d047ee84a9"
+    },
+    "mini-checks.json": {
+      "path": ".tmp/g24-mini-full-device-v3-20261125/mini-checks.json",
+      "sha256": "4f36f917ffc22cf27e43bb38ef9f4e4fad89e78474456b2d3449149169530c3e"
+    },
+    "outside-tab-result.json": {
+      "path": ".tmp/g24-mini-full-device-v3-20261125/outside-tab-result.json",
+      "sha256": "b95912e791ab5326835c961abd830337d75039763720f94f40641ad97cd2f79d"
+    },
+    "paused-time-comparison.json": {
+      "path": ".tmp/g24-mini-full-device-v3-20261125/paused-time-comparison.json",
+      "sha256": "1948cde8095dfe8dac756dd7aabb59a8bd8e672dfdfef8c110a512619a25b78c"
+    },
+    "paused-reading-check.json": {
+      "path": ".tmp/g24-mini-full-device-v3-20261125/paused-reading-check.json",
+      "sha256": "f9f4cf85265e9e3a9bda0e7fe84350e1b568d6f5203dd0201d12eb4efb4ff621"
+    },
+    "mini-close-release.json": {
+      "path": ".tmp/g24-mini-full-device-v3-20261125/mini-close-release.json",
+      "sha256": "bb57e06bee74f8a7cc0d2415d0f4ce271d96ad61c690cd8d923fc9d290fe2780"
+    },
+    "paused-mini-video/surface.png": {
+      "path": ".tmp/g24-mini-full-device-v3-20261125/paused-mini-video/surface.png",
+      "sha256": "9cb0d78ad08a3cbc77738620afcba87e0fa190fc724c727a4f74d31a7d79fbd5"
+    },
+    "paused-full-video/surface.png": {
+      "path": ".tmp/g24-mini-full-device-v3-20261125/paused-full-video/surface.png",
+      "sha256": "d7e1eb8df589c96c8bd93859615c70110ed3198a4159372a5cc75786abdccca2"
+    },
+    "raw-HYMETRIC.log": {
+      "path": ".tmp/g24-mini-full-device-v3-20261125/raw-HYMETRIC.log",
+      "sha256": "7f44620c50bd29658d5f3d73fe873ea956bbb4c03c9df4ac6f0dd39f9fc2d213"
+    },
+    "raw-AvProbe.log": {
+      "path": ".tmp/g24-mini-full-device-v3-20261125/raw-AvProbe.log",
+      "sha256": "e030ad97f82751e6328c9ff2a6a38190659faf9f7fde2bec2dffe9e6821b148d"
+    },
+    "raw-PlayerPage.log": {
+      "path": ".tmp/g24-mini-full-device-v3-20261125/raw-PlayerPage.log",
+      "sha256": "dd05d9446fb82fde7159ab360a1470951c0ea3d1033cd0aaf1fb56cd8d1976d9"
+    },
+    "raw-EntryAbility.log": {
+      "path": ".tmp/g24-mini-full-device-v3-20261125/raw-EntryAbility.log",
+      "sha256": "530a6157f7efd551e0810ea053bb785997589dea78561fe9f568f97c4a3c24fd"
+    },
+    "library-restored.json": {
+      "path": ".tmp/g24-mini-full-device-v3-20261125/library-restored.json",
+      "sha256": "ce99232a453bcd01004e5e1b7f9b263d63baa637809c4a23ef70f31c3c204450"
+    },
+    "stop-and-hdc.json": {
+      "path": ".tmp/g24-mini-full-device-v3-20261125/stop-and-hdc.json",
+      "sha256": "eb61a6b1b4db49ff7e17705f7a84cfd91d3815bfbc46afcd5dc62c3626819099"
+    },
+    "sdk-review.json": {
+      "path": ".tmp/g24-mini-full-sdk-v3-audit-20261125/review.json",
+      "sha256": "ddd4f40865d77fbc4873c4a6b36315bd3f804a65b7a2c2b7e5ba0e9e329468dc"
+    }
+  }
+}

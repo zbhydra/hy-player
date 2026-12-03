@@ -1,0 +1,37 @@
+{
+  "observationRecordedAt": "2026-11-25T12:01:54.130+08:00",
+  "initialPreflightSealSha256": "70ba97c8eea15f7686841f1cc04408ce6857eb1f8145df959fbc73b0fa0e3d5f",
+  "m0PhoneLand": {
+    "officialRunning": false,
+    "hotBoot": false
+  },
+  "otherOfficialInstance": {
+    "name": "Mate 90 Pro",
+    "running": true,
+    "hotBoot": true
+  },
+  "hdc": {
+    "forwardings": "[Empty]",
+    "initialVisibleTargets": [
+      "127.0.0.1:5555"
+    ],
+    "verboseTargets": [
+      {
+        "key": "127.0.0.1:10020",
+        "transport": "TCP",
+        "reportedState": "Offline"
+      },
+      {
+        "key": "127.0.0.1:5555",
+        "transport": "TCP",
+        "reportedState": "Connected"
+      }
+    ],
+    "tcp5555ListeningObserved": false,
+    "targetOwnershipProven": false
+  },
+  "emulatorStartedByThisTrial": false,
+  "packageInstalled": false,
+  "transportMutations": false,
+  "status": "WAITING_FOR_EXCLUSIVE_M0_TRANSPORT"
+}

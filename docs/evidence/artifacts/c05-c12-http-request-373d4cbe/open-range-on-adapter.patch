@@ -1,0 +1,17 @@
+--- a/entry/src/main/ets/features/player/CastMediaHttpSession.ets
++++ b/entry/src/main/ets/features/player/CastMediaHttpSession.ets
+@@ -87,8 +87,12 @@
+     return suffix > 0 && suffix <= CAST_MEDIA_MAX_RANGE_BYTES ? new CastByteRange(size - suffix, size - 1) : undefined;
+   }
+   const start: number = boundedOffset(match[1], size);
+-  const end: number = match[2].length > 0 ? boundedOffset(match[2], size - 1) : size - 1;
+-  if (start < 0 || start >= size || end < start || end - start >= CAST_MEDIA_MAX_RANGE_BYTES) {
++  if (start < 0 || start >= size) {
++    return undefined;
++  }
++  const end: number = match[2].length > 0 ? boundedOffset(match[2], size - 1) :
++    start + Math.min(size - start, CAST_MEDIA_MAX_RANGE_BYTES) - 1;
++  if (end < start || end - start >= CAST_MEDIA_MAX_RANGE_BYTES) {
+     return undefined;
+   }
+   return new CastByteRange(start, end);

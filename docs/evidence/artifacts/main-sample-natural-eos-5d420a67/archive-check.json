@@ -1,0 +1,86 @@
+{
+  "deviceStage": ".tmp/main-5d420-natural-eos-device-20261125",
+  "deviceSourceSeal": {
+    "path": "device-artifacts.sha256",
+    "sha256": "0249c55cca1cd6e36638c7f07fc523d82f5d4e00105f4b5aa5b6498e1baa2f84",
+    "entriesVerified": 35
+  },
+  "originalSummarySha256": "106685750cfa413555d76195022ad4df587047bfc042c5cb52f487c4424a966b",
+  "originalSignedHap": {
+    "path": ".tmp/main-sample-import-commit-sdk-20261125/hyplayer-sample-import-commit-debug-signed.hap",
+    "sha256": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+    "bytes": 24765386
+  },
+  "priorSdkSeal": {
+    "path": ".tmp/main-sample-import-commit-sdk-20261125/SHA256SUMS",
+    "sha256": "7e0b487a639000e9533e936a6221155664c09b8d0452d56c773951673d4620c4",
+    "entriesVerified": 31
+  },
+  "priorDeviceSeal": {
+    "path": ".tmp/main-sample-import-commit-sdk-20261125/device/device-artifacts.sha256",
+    "sha256": "31908f6cb4eecf809cdb880df91e66e511073b7a5e414219f0aa38a653cf6ec0",
+    "entriesVerified": 35
+  },
+  "priorInstallReceipt": {
+    "path": "docs/evidence/artifacts/main-sample-import-5d420a67/new-install-control.json",
+    "sha256": "bfd7316f9bd9f59806afd260f5dfb75c3728e1e5d9db10013e596023318e297e"
+  },
+  "device": {
+    "profile": "M0_Phone_Land",
+    "api": 26,
+    "abi": "x86_64",
+    "pid": 5132,
+    "installThisRun": false,
+    "physicalInstalledSha256": null,
+    "metadataMatchesPriorInstallAndBothCurrentChecks": true,
+    "initialMetadataReceiptSha256": "320a647164d1a64ac228001e1dc055ae5f5aff97372f0eb47b997662879302a5",
+    "finalMetadataReceiptSha256": "4909120ddb22ae6cce4d8da420db739869e6eb78c44887b6b4ebb463fb972c4e",
+    "installTime": 1794533925189,
+    "updateTime": 1795538865033
+  },
+  "fixture": {
+    "packageMember": "resources/rawfile/sample_video_75s.mp4",
+    "sha256": "ea0262cbe938822c0b248c5c407b5edf95b578d6c5f144bd046b06c9cf3bb202",
+    "bytes": 1553304,
+    "durationMs": 75000
+  },
+  "playback": {
+    "engine": "A",
+    "source": "fd",
+    "generation": 1,
+    "opens": 1,
+    "completedPositionMs": 75000,
+    "firstFrameToCompletedMs": 74664,
+    "playingToCompletedMs": 74623,
+    "pauseOrSeekObserved": false,
+    "playerPageEnded": true,
+    "backAndRelease": true
+  },
+  "restoredLibrary": {
+    "mediaCount": 4,
+    "playlistCount": 7,
+    "onlyLocal": true,
+    "ownedRowsRemoved": 1
+  },
+  "ownedTemporaryPathsDischarged": 2,
+  "officialStop": {
+    "checkedAt": "2026-11-25T09:57:39.813+08:00",
+    "isRunning": false,
+    "hdcTargets": "[Empty]",
+    "hdcForwardings": "[Empty]"
+  },
+  "copiedSourceFiles": {
+    "sample-click.json": "6979c5632d3f3562813dc31e7396fd79df9266a336437d6baff1af642c517cd1",
+    "sample-player-open.json": "d03ce87b752553b39966bb1ec058ca348e3b2b361b90754e41ec92dd36b974e5",
+    "raw-ImportService.log": "8801d7e44a88464cb2ffc8300571fb5fb540ecd7eea329f1d5b99cdc15132be3",
+    "raw-HYMETRIC.log": "b6004982e44f0c3533f2ffdade0af7496c74523f9606d1d6a5d9a9ac035ebe03",
+    "raw-AvProbe.log": "c786dd15c918c7a1e0a1eb0801079187af9a02ccb5d4d58cb01389c085a2c19c",
+    "raw-PlayerPage.log": "8083bf57626d091cfb802318c9c81e8623c152bf549cc9dff6025b6988bad2c4",
+    "terminal-controls.json": "d1aee4a8fd199c9727ac5ccf72695f38bc05b38837f450437151d5b9115d9866",
+    "terminal/surface.png": "8d28beca353f6ba74f80014561b528626e3d9ef06e7ad275ca09b1ed66d5a2f6",
+    "sample-normal-release.json": "74c16c3b115ed64817d893090ec6ce671db448c4ca0ad06827ed6a9211ce1ebc",
+    "library-baseline.json": "5ad28819602fd946eca5b3a9b413d5a77db9bfa067de788397cf0340e99b534a",
+    "library-restored.json": "ce99232a453bcd01004e5e1b7f9b263d63baa637809c4a23ef70f31c3c204450",
+    "stop-and-hdc.json": "d4842e136a56718716e1de90b0e4e1592530d51190f7f0af94a19a507b1020b8"
+  }
+}

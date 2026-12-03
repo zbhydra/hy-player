@@ -1,0 +1,8 @@
+11-24 19:21:29.332  3499  3726 I A00000/K15SurfaceProbe: worker_command generation=2 epoch=1 command=0 ok=1
+11-24 19:21:29.334  3499  3499 I A00000/K15SurfaceProbe: raw_closed generation=2 epoch=1
+11-24 19:21:29.334  3499  3726 I A00000/K15SurfaceProbe: worker_command generation=2 epoch=1 command=1 ok=1
+11-24 19:21:29.364  3499  3726 I A00000/K15SurfaceProbe: paused_frame generation=2 epoch=1 video_generation=0 frames=1 pts_us=0
+11-24 19:21:32.425  3499  3726 I A00000/K15SurfaceProbe: seek_accepted generation=2 epoch=1 seek_id=1 video_generation=1 target_ms=1050
+11-24 19:21:32.425  3499  3726 I A00000/K15SurfaceProbe: worker_command generation=2 epoch=1 command=3 ok=1
+11-24 19:21:32.517  3499  3726 I A00000/K15SurfaceProbe: seek_frame generation=2 epoch=1 seek_id=1 video_generation=1 frames=1 pts_us=1083333 paused=1
+11-24 19:21:32.517  3499  3499 I A00000/K15SurfaceProbe: seek_shown generation=2 epoch=1 seek_id=1 video_generation=1 pts_us=1083333

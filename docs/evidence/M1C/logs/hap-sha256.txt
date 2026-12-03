@@ -1,0 +1,2 @@
+3565ca4b9a1b0da1c8c1cc384553a9bbb61fa2eb58470ad578c7063c14800a56 *entry/build/m1cfinal/entry-default-unsigned.hap
+7e04724713a7e5a69ce14426b61104af0d72188dfa8b70ada7c57e34d888abb1 *entry/build/m1cfinal/entry-default-signed.hap

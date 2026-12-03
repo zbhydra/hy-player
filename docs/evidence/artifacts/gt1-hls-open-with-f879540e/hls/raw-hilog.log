@@ -1,0 +1,109 @@
+11-24 18:05:01.741  4415  4415 I A00000/EntryAbility: [a92ab1614d61b40, 3fb38f7, 1c47309] Ability onNewWant
+11-24 18:05:01.742  4415  4415 I A00000/ExternalOpen: [a92ab1614d61b40, 3fb38f7, 1c47309] external open queued kind=network
+11-24 18:05:01.830  4415  4415 I A00000/HlsOpenProbe: [a92ab1614d61b40, 77350a, 208ed7d] event=dialog offer=1
+11-24 18:05:05.385  4415  4415 I A00000/HlsOpenProbe: event=decision choice=open_hls_vod
+11-24 18:05:05.494  4415  4415 I A00000/HlsOpenProbe: event=handoffConsumed
+11-24 18:05:05.565  4415  4415 I A00000/AvProbe: setVideoScaleType stored: no player type=2
+11-24 18:05:05.580  4415  4415 I A00000/AvProbe: SURFACE attach idLen=13 lease=lease-1 epoch=1 fence=1 same=false
+11-24 18:05:05.582  4415  4415 I A00000/AvProbe: SURFACE attach idLen=13 lease=lease-1 epoch=1 fence=1 same=true
+11-24 18:05:05.645  4415  4415 I A00000/AvProbe: createAVPlayer ok state=idle surfaces=true
+11-24 18:05:05.645  4415  4415 I A00000/AvProbe: SURFACE apply deferred: state=idle epoch=1 lease=lease-1
+11-24 18:05:05.645  4415  4415 I A00000/AvProbe: RENDER clear reason=source-switch
+11-24 18:05:05.646  4415  4415 I A00000/HlsOpenProbe: event=fixtureRead id=1 resource=master.m3u8
+11-24 18:05:05.647  4415  4415 I A00000/HlsOpenProbe: event=fixtureReply id=1 bytes=125
+11-24 18:05:05.648  4415  4415 I A00000/HlsOpenProbe: event=fixtureDestroy id=1 replied=1
+11-24 18:05:05.649  4415  4415 I A00000/HlsOpenProbe: event=fixtureRead id=2 resource=rendition.m3u8
+11-24 18:05:05.666  4415  4415 I A00000/HlsOpenProbe: event=fixtureReply id=2 bytes=397
+11-24 18:05:05.667  4415  4415 I A00000/HlsOpenProbe: event=fixtureDestroy id=2 replied=1
+11-24 18:05:05.671  4415  4415 I A00000/AvProbe: PLAYER state idle -> preparing open hls
+11-24 18:05:05.672  4415  4415 I A00000/AvProbe: open source kind=hls
+11-24 18:05:05.672  4415  4415 I A00000/AvProbe: setMediaSource kind=hls
+11-24 18:05:05.675  4415  4415 I A00000/AvProbe: setMediaSource resolved state=idle
+11-24 18:05:05.693  4415  4415 I A00000/AvProbe: SURFACE attach idLen=13 lease=lease-1 epoch=1 fence=1 same=true
+11-24 18:05:05.693  4415  4415 I A00000/AvProbe: SURFACE apply deferred: state=idle epoch=1 lease=lease-1
+11-24 18:05:05.727  4415  4415 I A00000/AvProbe: stateChange initialized reason=USER
+11-24 18:05:05.727  4415  4415 I A00000/AvProbe: audioRendererInfo usage=MOVIE rendererFlags=0
+11-24 18:05:05.728  4415  4415 I A00000/AvProbe: surfaceId bound state=initialized epoch=1 lease=lease-1
+11-24 18:05:05.728  4415  4415 I A00000/AvProbe: prepare() call
+11-24 18:05:06.136  4415  4415 I A00000/HlsOpenProbe: event=fixtureRead id=3 resource=segment-00.ts
+11-24 18:05:06.138  4415  4415 I A00000/HlsOpenProbe: event=fixtureReply id=3 bytes=46248
+11-24 18:05:06.138  4415  4415 I A00000/HlsOpenProbe: event=fixtureDestroy id=3 replied=1
+11-24 18:05:06.167  4415  4415 I A00000/HlsOpenProbe: event=fixtureRead id=4 resource=segment-01.ts
+11-24 18:05:06.169  4415  4415 I A00000/HlsOpenProbe: event=fixtureReply id=4 bytes=46248
+11-24 18:05:06.169  4415  4415 I A00000/HlsOpenProbe: event=fixtureDestroy id=4 replied=1
+11-24 18:05:06.204  4415  4415 I A00000/HlsOpenProbe: event=fixtureRead id=5 resource=segment-02.ts
+11-24 18:05:06.205  4415  4415 I A00000/HlsOpenProbe: event=fixtureReply id=5 bytes=50196
+11-24 18:05:06.205  4415  4415 I A00000/HlsOpenProbe: event=fixtureDestroy id=5 replied=1
+11-24 18:05:06.339  4415  4415 I A00000/HlsOpenProbe: event=fixtureRead id=6 resource=segment-03.ts
+11-24 18:05:06.342  4415  4415 I A00000/HlsOpenProbe: event=fixtureReply id=6 bytes=53768
+11-24 18:05:06.343  4415  4415 I A00000/HlsOpenProbe: event=fixtureDestroy id=6 replied=1
+11-24 18:05:06.376  4415  4415 I A00000/HlsOpenProbe: event=fixtureRead id=7 resource=segment-04.ts
+11-24 18:05:06.379  4415  4415 I A00000/HlsOpenProbe: event=fixtureReply id=7 bytes=49256
+11-24 18:05:06.379  4415  4415 I A00000/HlsOpenProbe: event=fixtureDestroy id=7 replied=1
+11-24 18:05:06.412  4415  4415 I A00000/HlsOpenProbe: event=fixtureRead id=8 resource=segment-05.ts
+11-24 18:05:06.417  4415  4415 I A00000/HlsOpenProbe: event=fixtureReply id=8 bytes=48316
+11-24 18:05:06.418  4415  4415 I A00000/HlsOpenProbe: event=fixtureDestroy id=8 replied=1
+11-24 18:05:06.458  4415  4415 I A00000/HlsOpenProbe: event=fixtureRead id=9 resource=segment-06.ts
+11-24 18:05:06.459  4415  4415 I A00000/HlsOpenProbe: event=fixtureReply id=9 bytes=53016
+11-24 18:05:06.459  4415  4415 I A00000/HlsOpenProbe: event=fixtureDestroy id=9 replied=1
+11-24 18:05:06.486  4415  4415 I A00000/HlsOpenProbe: event=fixtureRead id=10 resource=segment-07.ts
+11-24 18:05:06.489  4415  4415 I A00000/HlsOpenProbe: event=fixtureReply id=10 bytes=53204
+11-24 18:05:06.489  4415  4415 I A00000/HlsOpenProbe: event=fixtureDestroy id=10 replied=1
+11-24 18:05:07.733  4415  4415 I A00000/AvProbe: prepare() promise resolved state=initialized
+11-24 18:05:18.342  4415  4415 I A00000/AvProbe: bufferingUpdate START value=0
+11-24 18:05:18.558  4415  4415 I A00000/AvProbe: bufferingUpdate START value=1
+11-24 18:05:18.567  4415  4415 I A00000/AvProbe: bufferingUpdate END value=1
+11-24 18:05:18.568  4415  4415 I A00000/AvProbe: bufferingUpdate START value=1
+11-24 18:05:18.568  4415  4415 I A00000/AvProbe: bufferingUpdate END value=1
+11-24 18:05:18.569  4415  4415 I A00000/AvProbe: bufferingUpdate START value=1
+11-24 18:05:18.569  4415  4415 I A00000/AvProbe: bufferingUpdate END value=1
+11-24 18:05:18.569  4415  4415 I A00000/AvProbe: bufferingUpdate START value=1
+11-24 18:05:18.570  4415  4415 I A00000/AvProbe: bufferingUpdate END value=1
+11-24 18:05:18.570  4415  4415 I A00000/AvProbe: bufferingUpdate START value=1
+11-24 18:05:18.571  4415  4415 I A00000/AvProbe: bufferingUpdate END value=1
+11-24 18:05:18.571  4415  4415 I A00000/AvProbe: bufferingUpdate START value=1
+11-24 18:05:18.572  4415  4415 I A00000/AvProbe: bufferingUpdate END value=1
+11-24 18:05:18.573  4415  4415 I A00000/AvProbe: bufferingUpdate START value=1
+11-24 18:05:18.574  4415  4415 I A00000/AvProbe: bufferingUpdate END value=1
+11-24 18:05:18.891  4415  4415 I A00000/AvProbe: bufferingUpdate END value=0
+11-24 18:05:18.892  4415  4415 I A00000/AvProbe: videoSizeChange 320x180
+11-24 18:05:18.894  4415  4415 I A00000/AvProbe: timeUpdate position=0ms duration=8000ms
+11-24 18:05:18.894  4415  4415 I A00000/AvProbe: stateChange prepared reason=USER
+11-24 18:05:18.894  4415  4415 I A00000/AvProbe: prepared duration=8000ms video=320x180
+11-24 18:05:18.894  4415  4415 I A00000/AvProbe: audioInterruptMode SHARE_MODE
+11-24 18:05:18.895  4415  4415 I A00000/AvProbe: videoScaleType=2
+11-24 18:05:18.895  4415  4415 I A00000/AvProbe: setPlaybackRate(1.0) reset for new source
+11-24 18:05:18.896  4415  4415 I A00000/AvProbe: PLAYER state preparing -> ready
+11-24 18:05:18.897  4415  4415 I A00000/AvProbe: play() call state=prepared reason=user
+11-24 18:05:18.898  4415  4415 I A00000/AvProbe: setVolume(1.00) call state=prepared
+11-24 18:05:18.905  4415  4415 I A00000/AvProbe: playbackRateDone rate=1
+11-24 18:05:19.065  4415  4415 I A00000/AvProbe: startRenderFrame (first frame handed to display module)
+11-24 18:05:19.409  4415  4415 I A00000/AvProbe: stateChange playing reason=USER
+11-24 18:05:19.409  4415  4415 I A00000/AvProbe: PLAYER state ready -> playing
+11-24 18:05:19.439  4415  4415 I A00000/AvProbe: play() promise resolved state=playing
+11-24 18:05:19.474  4415  4415 I A00000/AvProbe: getTrackDescription count=2
+11-24 18:05:20.340  4415  4415 I A00000/AvProbe: timeUpdate position=1023ms duration=8000ms
+11-24 18:05:21.459  4415  4415 I A00000/AvProbe: timeUpdate position=2034ms duration=8000ms
+11-24 18:05:21.943  4415  4415 I A00000/AvProbe: bufferingUpdate CACHED_DURATION value=5416
+11-24 18:05:22.849  4415  4415 I A00000/AvProbe: timeUpdate position=3054ms duration=8000ms
+11-24 18:05:23.338  4415  4415 I A00000/AvProbe: timeUpdate position=4027ms duration=8000ms
+11-24 18:05:23.889  4415  4415 I A00000/AvProbe: bufferingUpdate PERCENT value=61
+11-24 18:05:24.435  4415  4415 I A00000/AvProbe: timeUpdate position=5099ms duration=8000ms
+11-24 18:05:25.271  4415  4415 I A00000/AvProbe: timeUpdate position=6008ms duration=8000ms
+11-24 18:05:25.788  4415  4415 I A00000/AvProbe: bufferingUpdate PERCENT value=25
+11-24 18:05:26.353  4415  4415 I A00000/AvProbe: timeUpdate position=7120ms duration=8000ms
+11-24 18:05:27.351  4415  4415 I A00000/AvProbe: timeUpdate position=8000ms duration=8000ms
+11-24 18:05:27.393  4415  4415 I A00000/AvProbe: stateChange completed reason=USER
+11-24 18:05:27.394  4415  4415 I A00000/AvProbe: completed position=7938ms
+11-24 18:05:27.394  4415  4415 I A00000/AvProbe: PLAYER state playing -> ended
+11-24 18:05:29.349  4415  4415 I A00000/AvProbe: PLAYER state ended -> idle source-transition
+11-24 18:05:29.349  4415  4415 I A00000/AvProbe: recreate AVPlayer for new source
+11-24 18:05:29.349  4415  4415 I A00000/AvProbe: RENDER clear reason=abandoned-seek
+11-24 18:05:30.545  4415  4415 I A00000/AvProbe: createAVPlayer ok state=idle surfaces=true
+11-24 18:05:30.545  4415  4415 I A00000/AvProbe: SURFACE apply deferred: state=idle epoch=1 lease=lease-1
+11-24 18:05:30.659  4415  4415 I A00000/AvProbe: [a92ab2616a7f08f, 0, 0] PLAYER state idle -> releasing release-requested
+11-24 18:05:30.659  4415  4415 I A00000/AvProbe: [a92ab2616a7f08f, 0, 0] release() requested; queued behind in-flight operations
+11-24 18:05:30.660  4415  4415 I A00000/AvProbe: release() call
+11-24 18:05:30.660  4415  4415 I A00000/AvProbe: RENDER clear reason=release
+11-24 18:05:30.731  4415  4415 I A00000/AvProbe: release() resolved attempt=0
+11-24 18:05:30.731  4415  4415 I A00000/AvProbe: PLAYER state releasing -> released release

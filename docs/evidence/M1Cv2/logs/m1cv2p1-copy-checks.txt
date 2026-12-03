@@ -1,0 +1,11 @@
+M1Cv2p1 UI-copy checks (2026-11-13)
+1) Internal gate IDs in network UI strings: 0
+   (no network_* string contains G-E*)
+2) Old 0-reference keys removed from base/en_US:
+   shell_scope_note                         refs=0
+   shell_files_placeholder                  refs=0
+   shell_files_placeholder_body             refs=0
+   shell_library_placeholder                refs=0
+   shell_library_placeholder_body           refs=0
+   network_placeholder_title                refs=0
+3) subtitle_placeholder renamed to subtitle_status_player; refs to old key: 0

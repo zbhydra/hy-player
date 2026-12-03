@@ -1,0 +1,86 @@
+{
+  "stageSeals": {
+    "v3Device": {
+      "manifestPath": ".tmp/x04-playlist-lock-platform-probe-device-v3-retry-20261125/device-artifacts.sha256",
+      "count": 43,
+      "sha256": "54f12ccec215cd107a0425d3052d7e95fb6a71d82f5757877ec15177a2dad4db"
+    },
+    "v4Device": {
+      "manifestPath": ".tmp/x04-playlist-lock-platform-probe-device-v4-20261126/device-artifacts.sha256",
+      "count": 49,
+      "sha256": "b98d40e356203a7511aa1d7c4a0bc4fa59ed72596aae87d7b79d360ea61847c4"
+    },
+    "v3Sdk": {
+      "manifestPath": ".tmp/x04-playlist-lock-platform-probe-sdk-v3-20261125/SHA256SUMS",
+      "count": 24,
+      "sha256": "41a46c37cf17cd5ba9db7f9dbaf0bf7d9d647e959e8f70584395ed0c9092d25c"
+    },
+    "v4Sdk": {
+      "manifestPath": ".tmp/x04-playlist-lock-platform-probe-sdk-v4-20261126/SHA256SUMS",
+      "count": 26,
+      "sha256": "1aa26630721a7c1e0ca56318fa338b70c155e9df30229532f69ebf30219f7cb3"
+    },
+    "v3Source": {
+      "manifestPath": ".tmp/x04-playlist-lock-platform-probe-v3-20261125/SHA256SUMS",
+      "count": 38,
+      "sha256": "7bc0b26dd6c2bb0d4758bfb73a9666196855603f45d62647bc33e6cdabccc310"
+    },
+    "v4Source": {
+      "manifestPath": ".tmp/x04-playlist-lock-asset-remove-20261125/SHA256SUMS",
+      "count": 17,
+      "sha256": "0e8fad2f24804a9ccc8ba93575360b0761dce14ab10b48c1d75116b14ea97bf5"
+    }
+  },
+  "checkedOriginalFiles": {
+    "v3Device": {
+      "preflight.json": "a805e2602e58701f551fcd44e3ed502bd3d5def7fd90ff9970e873940b7c1da3",
+      "ui-inputs.json": "14b13a2c5e5faf58b5583a51336d93bd0a57d7433b581e39deb11f00965f0043",
+      "removal-hilog.log": "d3d34f343e921ff9d94f4fa79eea500d3ca21ac75a140efff157ed5cfaa437e5",
+      "removal-diagnostic.json": "7354569a9c1f7b51e799350459ff584d9777a52099e792ce9a38f3459f5547da",
+      "05-remove-receipt.json": "70de5218a4bad7ee845bb362be772d4b0afda8d4e961bf17e9ede9b4f3586ace",
+      "main-readonly-before.json": "a57e6c5e5801369ca029593a5db0e6aef8fa31f65d2052698f881656ff4c8ccb",
+      "main-readonly-after.json": "b5f2f8c12fda3ed7cd6ae338a1a38aa7fc834029cb7f54d73cf2becc66ec6617",
+      "uninstall.json": "f63aba75a2a90d9947f9c22105dc2e0027361d1350ef919190c063fb594d4c28",
+      "stop-and-hdc.json": "e88f5914bdc46aa8a76fd1324aa4d9aaaf7d432f3042703af58ef11c559f5c95"
+    },
+    "v4Device": {
+      "preflight.json": "485e1994387e8af811697677d33dae47e48a08cdcaff63f41483c9206cd02836",
+      "ui-inputs.json": "ad5e0d94d89c66b9141495deb9b299e13f7b878ccfc3ecd38c5ddb06fa6a8ce3",
+      "02-seed_v4-receipt.json": "791a20ab4b3f5232714778e191cffcc6395bf0ed69325f651c0dae9be2ef2359",
+      "03-protect-receipt.json": "f83cef78b8b4da169ce938f8684f61b1a460d9bfef548fc6d15f970fa387259c",
+      "04-check-receipt.json": "b681f13781afb568615ddf8837d7b87b98db6ff6c9958b84a002b6c0c1b3edf5",
+      "removal-hilog.log": "d73db50c256f6f17fc33436fa0a5b4afadfc3b8ff5897c9880cf0352ddceadd4",
+      "removal-diagnostic.json": "3b6bcbdb11321e00ce6120d87f1e8f444a650a106d1bf0d99490f9dafc9a30ba",
+      "settlement-observed.json": "bf6067b207585b6bd2009d12927d9477cdfdfc6129fab3ccdde724a13343a837",
+      "05-remove-receipt.json": "ae5b8adeaddbf39e3faf709126c7d1b16b85c4a82fec2b50d4a1991804905af1",
+      "post-success-hilog.log": "f0521e64ddd4cf57b5544be27ae6b1c4434f4465230ef42c6bfb95e093532a76",
+      "post-success-cold-check.json": "5c781fd77f3cfe405a4b3e37a098f4fc8af9d2a322da378e3946c4676f69f480",
+      "main-readonly-before.json": "a57e6c5e5801369ca029593a5db0e6aef8fa31f65d2052698f881656ff4c8ccb",
+      "main-readonly-after.json": "b5f2f8c12fda3ed7cd6ae338a1a38aa7fc834029cb7f54d73cf2becc66ec6617",
+      "uninstall.json": "f63aba75a2a90d9947f9c22105dc2e0027361d1350ef919190c063fb594d4c28",
+      "stop-and-hdc.json": "c51c9f22fa7a5c9cc743b55bbe747208fbc6f854a07024085d967ae95f4a1fc4"
+    },
+    "v3Sdk": {
+      "prepare-receipt.json": "e08f6ba26930d056c1d0106ad7916c6dd49b80031d6794e19863fe515bec80bd",
+      "signed-proof.json": "09a769dd3ac4833ccc7e6786cc5675d26855b6e3f8c00af07e9eb2ad75fa696c",
+      "build-receipt.json": "990d46942030210c0b940aa467b95ca51a49e205162ee3e0ec74380e0bb55cdb",
+      "package-proof.json": "0b7bd270b6355a2537eb4915ad4b8ebf0cb3c40f64f0f7f5176a3cd3d6634085",
+      "cleanup-proof.json": "7ec8853adf19aa49950014ad8e0513172803124a454b011e5909427de73800d5"
+    },
+    "v4Sdk": {
+      "prepare-receipt.json": "09fb63d15238044e930cee9fa1ef8881f2797fc6b2529d49c55a9260dd68ec71",
+      "signed-proof.json": "d73fe29089577f8f3b15d05f1a0cccec7314f04771322b74d6f219ec85eac8b4",
+      "build-receipt.json": "d09761d00996740377a38e4727f0218cca8ad8f922f832f150a01e48d43d00cc",
+      "package-proof.json": "e445d246f336d312151ee4698ba5a4f3afcb968abc691fe6aac589126bff1042",
+      "cleanup-proof.json": "e0f358cfa7fceb6aac190a04eeca2a98aceb5f7e48a8a54c333158687e624845",
+      "probe-remove-alias.patch": "810901a911a945d8efc03edcf054d810716a9cbddc8ed4a80c5417a32eca0786"
+    },
+    "v3Source": {
+      "app/entry/src/main/ets/features/privacy/PlaylistVerifierStore.ets": "2bc48b04e24779636185c62c241d5d83d38ef784a6ee8648929f3d070974d622",
+      "app/entry/src/main/ets/probe/ProbeScenario.ets": "2f3d184beaecb85acc96bde98ec59cc193ac303f52f5a321d862d55fda50e0a4"
+    },
+    "v4Source": {
+      "probe/entry/src/main/ets/features/privacy/PlaylistVerifierStore.ets": "5bc4d3db2af16ebe14e28f9c76186e967020872d90e5ac296ec594e1df8ff26d"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "deviceSeals": [
+    "4a5b0b55d586e1ee15b71f9e536044b3d9ddc93b71c4ada87926ec9fd50b604a",
+    "a318921540efea6fa7b41c8c737851aead3ac96162ab242555daf1353f10653f"
+  ],
+  "exercise": {
+    "auditedCase": "TC-P12-001",
+    "bundledVideoThenAudioPass": false,
+    "checks": {
+      "exactBundledImports": true,
+      "savedSequentialPlaylist": true,
+      "bothMarked": true,
+      "outroUndoKeptA": true
+    },
+    "errors": {
+      "exercise": "RuntimeError: Unable to verify the saved-playlist detail or library parent after player Back.",
+      "owned-cleanup": "RuntimeError: Unable to verify the saved-playlist detail or library parent after player Back.",
+      "original-restore": "RuntimeError: Missing expected UI control \u793a\u4f8b\u97f3\u9891\uff08\u975e Picker\uff09"
+    },
+    "historicalVideoCompanionFirstFrame": "separate coverage"
+  },
+  "restoration": {
+    "actualInstallR": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+    "metadata": {
+      "identity": {
+        "bundleName": "com.hy.player",
+        "versionName": "1.0.0",
+        "versionCode": 1000000,
+        "debug": true
+      },
+      "installTime": 1794533925189,
+      "updateTime": 1795675899464,
+      "physicalInstalledSha256IfReadable": null
+    },
+    "pid": 2855,
+    "library": {
+      "mediaCount": 4,
+      "playlistCount": 7,
+      "onlyLocal": true
+    },
+    "remainingLibraryMatchesRecoveryPreimage": true,
+    "skipMarksMatchRecoveryPreimage": true,
+    "ownedMediaCopiesAbsent": true,
+    "legacyAdoptionMarkerAbsent": true
+  }
+}

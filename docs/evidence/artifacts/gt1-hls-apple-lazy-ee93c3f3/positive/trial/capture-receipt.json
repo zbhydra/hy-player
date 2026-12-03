@@ -1,0 +1,56 @@
+{
+  "pid": 3252,
+  "run": 1,
+  "signedHapSha256": "ee93c3f386a39834b2dd7476fc76a7900a1a110f2a5dc076b89df38d6392ecfc",
+  "rawHilogSha256": "da134f387360cf510dd179c5f9abbfed08097daf978969ccab5c583329a1a3d4",
+  "surface": {
+    "file": "surface.png",
+    "bounds": [
+      54,
+      171,
+      1266,
+      853
+    ],
+    "brightSaturatedPixelsAt64x36": 38,
+    "sha256": "f22f72e127c43d04ab1e4e1bc22d4aaa7543574a7c8e88635ec76e8e573d5d8b"
+  },
+  "surfaceCaptureError": null,
+  "stopAction": {
+    "trigger": "first-frame-and-playing",
+    "hostOffsetAfterConsentCommandMs": 18085
+  },
+  "captureError": null,
+  "eventCount": 62,
+  "terminal": [
+    {
+      "run": 1,
+      "atMs": 18120,
+      "event": "stop",
+      "reason": "button",
+      "firstFrame": "true"
+    },
+    {
+      "run": 1,
+      "atMs": 18134,
+      "event": "retired",
+      "networkAllowed": "false"
+    },
+    {
+      "run": 1,
+      "atMs": 18134,
+      "event": "grantCleared",
+      "saved": "true"
+    },
+    {
+      "run": 1,
+      "atMs": 18370,
+      "event": "release"
+    },
+    {
+      "run": 1,
+      "atMs": 18370,
+      "event": "runClosed",
+      "playerCreated": "true"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "review": "Independent acceptance limited to the observed SDK request and player cancellation sequence.",
+  "originalBuildArchive": {
+    "entriesChecked": 50,
+    "sha256": "b8527bcbb8d1638e6e222563c810bf9031956aaea7b9d0951f7b24ebc38fc9bc"
+  },
+  "originalSourceArchive": {
+    "entriesChecked": 38,
+    "sha256": "0d1a7617041b400480821ca016ee33a29b1d557942830d3c0f17694a020ee9da"
+  },
+  "originalDeviceArchive": {
+    "entriesChecked": 24,
+    "sha256": "b7c4e5cb5856a36efce9d687504e7339d67d7764b5ccc37d787421db047329fe",
+    "summarySha256": "4cd309eae1023e44e4d9167016a612d190c8d3ef1f2034097024a8fa7ad3e533"
+  },
+  "retainedHostPackage": {
+    "path": ".tmp/gt1-hls-apple-diagnostics-sdk-20261124/gt1-hls-apple-diagnostics-signed.hap",
+    "sha256": "902a1383552de4a7377cac939f8932424c34be391fd7720e68c0761520412479",
+    "unsignedPath": ".tmp/gt1-hls-apple-diagnostics-sdk-20261124/gt1-hls-apple-diagnostics-unsigned.hap"
+  },
+  "rawApplicationAndSdkLog": {
+    "path": "trial/raw-hilog.log",
+    "lines": 79,
+    "sha256": "799fecdee15553eec84a44f400ba4ef72e0818b0333740bf65bcab4ed9c10cc6"
+  },
+  "sameRequest": {
+    "pid": 3292,
+    "run": 1,
+    "mediaSourceId": 4,
+    "segmentIndex": 3,
+    "attempt": 3
+  },
+  "observation": {
+    "sdkPromisePendingWhenDestroyed": true,
+    "sameRequestRejectedAfterDestroy": true,
+    "packetCaptureAvailable": false,
+    "hostObservationAfterTriggerMs": 32346
+  }
+}

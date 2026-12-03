@@ -1,0 +1,55 @@
+{
+  "package_sha256": "1e00f8af079323ec10255bef93ab886883c7611991ff0f1481d221e63f676ade",
+  "sdk_api": 26,
+  "standalone_probe": true,
+  "sdk_verify_app": true,
+  "fixture_video": "H.264",
+  "fixture_audio": "AAC",
+  "cases": {
+    "paced_live": {
+      "first_frame": true,
+      "playing": true,
+      "duration_ms": -1
+    },
+    "stream_interrupted": {
+      "first_frame_before_error": true,
+      "native_error_codes": [
+        5411003
+      ]
+    },
+    "missing_resource": {
+      "http_status": 404,
+      "native_error_codes_in_order": [
+        5400102,
+        5411007
+      ]
+    }
+  },
+  "video_size_observed": false,
+  "cleanup": {
+    "removed_probe_and_layout": true,
+    "stopped_owned_fixture": true,
+    "removed_forwarding": true,
+    "main_bundle_retained": true
+  },
+  "main_integration_review": {
+    "reviewed_paths": [
+      "entry/src/main/ets/core/player/PlayerTypes.ets",
+      "entry/src/main/ets/engine/AvPlayerEngine.ets",
+      "entry/src/main/ets/engine/MediaSourceResolver.ets",
+      "entry/src/main/ets/engine/PlayerController.ets",
+      "entry/src/main/ets/features/library/PlaybackHandoff.ets",
+      "entry/src/main/ets/features/network/NetworkPlayback.ets",
+      "entry/src/main/ets/features/network/NetworkView.ets",
+      "entry/src/main/ets/pages/PlayerPage.ets",
+      "entry/src/main/resources/base/element/string.json",
+      "entry/src/main/resources/en_US/element/string.json",
+      "entry/src/main/resources/zh_Hant/element/string.json"
+    ],
+    "provided_merge_scope_sha256": "67f8ef5dcc552cd1d487a10501778ff42cb375d178163fb3498fae3c27c04aaa",
+    "targeted_host_checks_passed": 7,
+    "historical_shared_suite_on_builtin_fixture_passed": 72,
+    "later_explicit_staged_candidate_host_checks_passed": 8,
+    "later_candidate_playback_route_mock": true
+  }
+}

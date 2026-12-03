@@ -1,0 +1,70 @@
+{
+  "fixture": "sample_video_75s.mp4",
+  "sdkAnchor": {
+    "requestedMs": 11875,
+    "actualMs": 11875,
+    "line": "11-26 12:19:59.783  3380  3380 I A00000/AvProbe: seekDone requested=11875ms actual=11875ms state=paused"
+  },
+  "note": "P15ownedKey20261126",
+  "visibleTimestamp": "0:11",
+  "before": [
+    {
+      "text": "书签",
+      "type": "Text",
+      "id": "",
+      "bounds": "[51,1479][1094,1539]",
+      "enabled": "true"
+    },
+    {
+      "text": "还没有书签",
+      "type": "Text",
+      "id": "",
+      "bounds": "[51,1863][1269,1953]",
+      "enabled": "true"
+    },
+    {
+      "text": "导出 JSON",
+      "type": "Button",
+      "id": "",
+      "bounds": "[518,1989][803,2121]",
+      "enabled": "false"
+    }
+  ],
+  "after": [
+    {
+      "text": "书签",
+      "type": "Text",
+      "id": "",
+      "bounds": "[51,1401][1094,1461]",
+      "enabled": "true"
+    },
+    {
+      "text": "0:11",
+      "type": "Text",
+      "id": "",
+      "bounds": "[81,1824][1119,1870]",
+      "enabled": "true"
+    },
+    {
+      "text": "P15ownedKey20261126",
+      "type": "Text",
+      "id": "",
+      "bounds": "[81,1876][1119,1915]",
+      "enabled": "true"
+    },
+    {
+      "text": "删除",
+      "type": "Text",
+      "id": "",
+      "bounds": "[1143,1803][1257,1935]",
+      "enabled": "true"
+    },
+    {
+      "text": "导出 JSON",
+      "type": "Button",
+      "id": "",
+      "bounds": "[518,1989][803,2121]",
+      "enabled": "true"
+    }
+  ]
+}

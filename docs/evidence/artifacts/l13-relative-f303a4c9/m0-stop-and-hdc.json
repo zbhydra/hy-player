@@ -1,0 +1,8 @@
+﻿{
+    "name":  "M0_Phone_Land",
+    "isRunning":  false,
+    "hdcTargets":  "[Empty]",
+    "hdcForwards":  "[Empty]",
+    "stopCommand":  "Emulator.exe -stop M0_Phone_Land",
+    "checkedAt":  "2026-11-24T11:48:33.7566261+08:00"
+}

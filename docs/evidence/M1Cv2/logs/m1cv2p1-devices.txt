@@ -1,0 +1,8 @@
+M1Cv2p1 device inventory (2026-11-13)
+target            role      resolution (snapshot_display)  UDID
+10020             phone     width: 1320, height: 2232        454D55057494E05838360CB6B661D1FC04F3EA0189FD40656032500000000000
+10055             tablet    width: 2880, height: 1920        454D55057494E058383603F881AD57C914CADA85BC8E800C7733300000000000
+10057             foldable-unfolded width: 2210, height: 2416        454D55057494E05838360E8B9829757CF4F289B19AE93CD7A9D0500000000000
+
+5559 phone was connected but intentionally not used (task says avoid 5559).
+Foldable started explicitly with -hdcPort 10057 and is unfolded; tablet M0_Tablet on 10055.

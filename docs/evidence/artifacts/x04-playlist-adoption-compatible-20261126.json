@@ -1,0 +1,69 @@
+{
+  "status": "compatibilityFloorIntegrated",
+  "baselineSourceSha256": "8dc00da465c3832594a8db3e86dcd5daf87456f201a93818fb22db3f4f4604a7",
+  "baselineCount": 2072,
+  "candidateSourceSha256": "32dec6a84756a52d4a693aae291c7675db1718faf4700e6ef68fbc5cb29cc2a8",
+  "candidateCount": 2077,
+  "patchSha256": "62816b4ff1597bc8ebd4a2b6393395693ca20fa60e54ad6095e28aa39e78af6f",
+  "sourceSealSha256": "24ad2ad287b6c37f6522a1ef347696fa4d5f09ca1a915215507358f80c9e5d1e",
+  "sdkSealSha256": "ae88084fb97cdf3c976828ebda436719e65c1ef39fb65c2768ca0889c2e1e902",
+  "builds": {
+    "debugUnsignedSha256": "45dff8e1364fc197aa03ef1bac67bdc6d22a094e3b27629911a4514ca8c190d9",
+    "releaseUnsignedSha256": "b040644e456bc056604f0a4c7bd78fe7d06a769ae708ba35bb27ccbd6a6ddd4c"
+  },
+  "sourcePaths": {
+    "entry/src/main/ets/data/LibraryRepository.ets": "fa64a08eb191c14ef9dce65f9440e4553593e58f7f27c312797b757e9f30e770",
+    "entry/src/main/ets/entryability/EntryAbility.ets": "1595e584143f7a775ecaf82bdf77c30836d27069c4e6d666f24753964b1bdb80",
+    "entry/src/main/ets/features/backup/BackupService.ets": "78b46fa94e621ddd08914b2e6319932ab0dfcf5fe4cf8146b485ff256daf6f04",
+    "entry/src/main/ets/features/player/PlayerView.ets": "ac7ff7d699c19655a1d2c801feb57ae1fc79782100c69b0940d8ab2095bb983f",
+    "entry/src/main/ets/features/privacy/PlaylistLockController.ets": "5913b8b1ce6a3ffb71f42beafa239912783be63639e6239a63ac4e1616528ae3",
+    "entry/src/main/ets/features/privacy/PlaylistLockPanel.ets": "3e830e09e30312cdc9d56a3c244f9117a0c1461e897f6f081d935f373a5176e2",
+    "entry/src/main/ets/features/privacy/PlaylistLockRepository.ets": "145648814ddb4440edcaff24ea5a8ef1f1e8ff346a755b1c47412bb5a7548c1b",
+    "entry/src/main/ets/features/privacy/PlaylistLockWindow.ets": "5ebbf8f30cbd65ceb0e04daa28cc8f1caa9a17d15f2a4b920942df38682a7505",
+    "entry/src/main/ets/features/privacy/PlaylistVerifierStore.ets": "97cf0cd968df4e2d632c3b45fb4e124a33554842b8d0bb7ade5b7f8f298a079c",
+    "entry/src/main/ets/features/privacy/PrivacyLockService.ets": "ec91980cf6c3257529301fc97a9f14ce01260a6bf8ae47dfa7f042ff952b1bc8",
+    "entry/src/main/ets/pages/LibraryPage.ets": "c5d49b538120e4d3ce75f8681fa58867388e0b798ceb2997b2a5daed07441464",
+    "entry/src/main/resources/base/element/string.json": "c58065edf93e10f0fe2f72db9d30c9be1c94ff5f7707a86deb21d214aee79450",
+    "entry/src/main/resources/en_US/element/string.json": "c30a1d05cab60acd0a3d7af6f6e5ea86c6e27e360a25f520bd53d8dc916b4816",
+    "entry/src/main/resources/zh_Hant/element/string.json": "cb450159fcda6ed4649a78c1bfb28c7276e50e1fb3819a1a00c4b7b100cce9cf"
+  },
+  "addedSourcePaths": [
+    "entry/src/main/ets/features/privacy/PlaylistLockController.ets",
+    "entry/src/main/ets/features/privacy/PlaylistLockPanel.ets",
+    "entry/src/main/ets/features/privacy/PlaylistLockRepository.ets",
+    "entry/src/main/ets/features/privacy/PlaylistLockWindow.ets",
+    "entry/src/main/ets/features/privacy/PlaylistVerifierStore.ets"
+  ],
+  "documentPreimages": {
+    "docs/EXECUTION_STATE.md": "121b05505e779feff8d84952e9cabbb02b18d69727c9bda09bf1573b5ad58067",
+    "docs/ROADMAP.md": "ad505a1f6b91a49ddfe14a814d066f128447fd7b3773307e58d27f7806fd5392",
+    "docs/evidence/X04-playlist-lock-transaction-20261125.md": "c58e34a248139edbff9346fdd5e35b797d11b791c4b9a6b8b7fcf28798d240e8"
+  },
+  "readOnlyDocuments": {
+    "docs/GATES.md": "2f36e9df4e1f885eca4a10e5b3b38a159796d95ff2d1ad06c7c2861b2cf4108b",
+    "docs/claims.json": "0c95f447441f1eb25377b1b66a5648e30c43204418731612dc8cd48b1a7cbbbc"
+  },
+  "freshHostPasses": {
+    "bridge": 19,
+    "baseline": 13
+  },
+  "strictForwardAndReverseReplay": true,
+  "faultRollbackRehearsal": true,
+  "explicitRollbackRehearsal": true,
+  "device": {
+    "deviceSealSha256": "cd2c5a2a949dd6a995a7386e0af11fa1954cd80a1e0e7854d0ecc04d1c24eb01",
+    "bridgeSdkSealSha256": "16c1b62c244d62fa4e4bb8d1ade417d5be3913ec69b25108ff6d1453cdbcc228",
+    "deviceStage": "x04-playlist-bridge-m0-device-v2-20261126",
+    "testBundle": "com.dynoai.hyplayer.x04librarytest",
+    "activatedSignedSha256": "e9e2747001f433d5aa48b0d1676f3cc645527f5e27bcc4145e45f329d03e3788",
+    "compatibleSignedSha256": "89443ded4ac83c226388e6b417ed7c507c5fdd5a2650920b5318ae50aca79780",
+    "checks": {
+      "pristineOrdinaryCreateWithControlsOff": true,
+      "sampleAdded": true,
+      "activeProtectedFixture": true,
+      "bridgeRetainedPublicAndProtectedRedaction": true,
+      "bridgeColdRereadAndPublicWrite": true,
+      "reactivationOriginalPinAndBridgePublicWrite": true
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "applications": {
+    "new": {
+      "inputSha256": "8b87a5a748ba2dde1c236f4de34a79920fc238f8133233dba38236953b7b64d3",
+      "bytes": 1605204,
+      "verifyApp": {
+        "exitCode": 0,
+        "successToken": true
+      },
+      "verifyProfile": {
+        "exitCode": 0,
+        "successToken": true
+      },
+      "certificateSha256": "c8786c2f7995832244532be868b61abf3911dc3072e928e82530f6b4f713ce4d",
+      "signedProfileSha256": "861bb815f4229249036540b39d94f69852534e06198ef3a8ec0782aa842b2e5b",
+      "bundle": "com.hyplayer.k15avsync",
+      "authorizedDebugDeviceCount": 1
+    },
+    "246ac": {
+      "inputSha256": "246ac20263dbd16be6a80167d424fcfc1ff61696cf28fc9748b4cfbca42cfeed",
+      "bytes": 1588837,
+      "verifyApp": {
+        "exitCode": 0,
+        "successToken": true
+      },
+      "verifyProfile": {
+        "exitCode": 0,
+        "successToken": true
+      },
+      "certificateSha256": "c8786c2f7995832244532be868b61abf3911dc3072e928e82530f6b4f713ce4d",
+      "signedProfileSha256": "861bb815f4229249036540b39d94f69852534e06198ef3a8ec0782aa842b2e5b",
+      "bundle": "com.hyplayer.k15avsync",
+      "authorizedDebugDeviceCount": 1
+    },
+    "9a2b": {
+      "inputSha256": "9a2b4f3edd1f2c32ccaff9765560ca9a4a2deaaf507b93363c1ce0d5292c7ed2",
+      "bytes": 1474223,
+      "verifyApp": {
+        "exitCode": 0,
+        "successToken": true
+      },
+      "verifyProfile": {
+        "exitCode": 0,
+        "successToken": true
+      },
+      "certificateSha256": "c8786c2f7995832244532be868b61abf3911dc3072e928e82530f6b4f713ce4d",
+      "signedProfileSha256": "861bb815f4229249036540b39d94f69852534e06198ef3a8ec0782aa842b2e5b",
+      "bundle": "com.hyplayer.k15avsync",
+      "authorizedDebugDeviceCount": 1
+    }
+  },
+  "sameExactCertificateAndDebugProfile": true,
+  "sameSingleAuthorizedDevice": true
+}

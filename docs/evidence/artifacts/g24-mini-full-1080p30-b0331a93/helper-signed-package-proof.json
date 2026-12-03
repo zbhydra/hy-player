@@ -1,0 +1,16 @@
+{
+  "bundle": "com.dynoai.hyplayer.l13fixtureexport",
+  "file": "g24-1080p30-picker-debug-signed.hap",
+  "bytes": 6980239,
+  "sha256": "0a03bbb60750a94363e38b482ff09d771ce8005b484d34fb1fcfd502ad917180",
+  "unsignedSha256": "6a770a915cec7951d9c1b60caf3f0b5a737929d89bdc3e048aba1df3be9544a9",
+  "templateSha256": "ce7f6a14a7f5a4aaae6f098bcc6fed394e0c94c58d88df0e68338f2fd212e46d",
+  "mainControlSha256": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+  "embeddedProfileSha256": "eb4b629c72058335fb96aba3652c959e0e03a4757b968bd90d9e547a0d862b2b",
+  "certificateChainSha256": "c8786c2f7995832244532be868b61abf3911dc3072e928e82530f6b4f713ce4d",
+  "sameProfileAsCe7f": true,
+  "sameCertificateAndSingleDeviceAsMain": true,
+  "verifyApp": true,
+  "verifyProfile": true,
+  "identicalUnsignedPayloads": 9
+}

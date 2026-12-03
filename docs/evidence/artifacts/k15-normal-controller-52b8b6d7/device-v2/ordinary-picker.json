@@ -1,0 +1,96 @@
+{
+  "ownedFile": "hyplayer-k15-normal-44100-7f184397.mka",
+  "controls": [
+    [
+      {
+        "text": "完成",
+        "type": "Text",
+        "bounds": "[1092,1959][1236,2007]",
+        "enabled": "true"
+      },
+      {
+        "text": "最近",
+        "type": "Text",
+        "bounds": "[440,225][525,274]",
+        "enabled": "true"
+      },
+      {
+        "text": "浏览",
+        "type": "Text",
+        "bounds": "[796,225][881,274]",
+        "enabled": "true"
+      },
+      {
+        "text": "没有文件",
+        "type": "Text",
+        "bounds": "[576,1267][745,1316]",
+        "enabled": "true"
+      }
+    ],
+    [
+      {
+        "text": "最近",
+        "type": "Text",
+        "bounds": "[440,225][525,274]",
+        "enabled": "true"
+      },
+      {
+        "text": "浏览",
+        "type": "Text",
+        "bounds": "[796,225][881,274]",
+        "enabled": "true"
+      },
+      {
+        "text": "我的手机",
+        "type": "Text",
+        "bounds": "[204,705][397,771]",
+        "enabled": "true"
+      }
+    ],
+    [
+      {
+        "text": "我的手机",
+        "type": "Text",
+        "bounds": "[186,223][426,293]",
+        "enabled": "true"
+      },
+      {
+        "text": "Download",
+        "type": "Text",
+        "bounds": "[717,874][914,931]",
+        "enabled": "true"
+      }
+    ],
+    [
+      {
+        "text": "我的手机",
+        "type": "Text",
+        "bounds": "[24,534][265,590]",
+        "enabled": "true"
+      },
+      {
+        "text": "Download",
+        "type": "Text",
+        "bounds": "[294,533][564,589]",
+        "enabled": "false"
+      },
+      {
+        "text": "我的手机",
+        "type": "Text",
+        "bounds": "[186,223][426,293]",
+        "enabled": "true"
+      },
+      {
+        "text": "HyK15-44100-20261126",
+        "type": "Text",
+        "bounds": "[48,1840][342,1897]",
+        "enabled": "true"
+      }
+    ],
+    [],
+    [],
+    [],
+    [],
+    []
+  ]
+}

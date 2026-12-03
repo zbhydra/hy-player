@@ -1,0 +1,6 @@
+L-12 API 26, 2026-11-22 to 2026-11-23 (UTC+8)
+User-created playlist of three synthetic clips in A, B, C order.
+B (14000 ms) -> A (9000 ms) -> B (14000 ms) -> C (8000 ms).
+All four source opens used FD and recorded a first frame and playback.
+Previous disabled for A. Next disabled for C. C completed with the same terminal source after the recheck.
+Synthetic library items, list and files cleared and emulator stopped.

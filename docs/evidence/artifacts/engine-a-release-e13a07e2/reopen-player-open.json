@@ -1,0 +1,20 @@
+{
+  "pid": 11797,
+  "exactTitle": "L13-1124-A",
+  "filename": "L13-1124-A.mp4",
+  "point": [
+    768,
+    916
+  ],
+  "uiClick": "No Error",
+  "hostClickAt": "2026-11-24T14:18:36.169+08:00",
+  "durationMs": 6000,
+  "videoSize": [
+    352,
+    198
+  ],
+  "fixtureSha256": "b02f03c4699c5ba77802bd4e96f72bf91abae91271a5f6e48bbfadaf6f286b51",
+  "firstRenderCallback": "11-24 14:18:37.667 11797 11797 I A00000/AvProbe: startRenderFrame (first frame handed to display module)",
+  "prepared": "11-24 14:18:37.188 11797 11797 I A00000/AvProbe: prepared duration=6000ms video=352x198",
+  "pausedAfterFirstFrame": true
+}

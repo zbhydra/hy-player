@@ -1,0 +1,3 @@
+a52477c8631d4f024e1d5c58a024e6ec49ce81b82fd641777ac3d9214de47e90 *p12-a52477c8-unsigned.hap
+source_sha256=cf90f4acdc843f77246a6c0e0fe3a10b4a57b5597672be0d016643dc12ea56ba (find entry/src -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum)
+signed_hap=NONE (OHOS_SIGN_KEYSTORE_PWD unavailable; final artifact not installed)

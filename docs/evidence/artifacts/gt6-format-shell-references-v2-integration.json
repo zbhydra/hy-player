@@ -1,0 +1,110 @@
+{
+  "exactPatchSha256": "7d60edc5eeff124c4a028af5fb79a277a3c1a2355fd8633cc79ab863c34bc556",
+  "verifiedArchiveItems": 12,
+  "sourceBefore": {
+    "docs/research/02-formats-codecs.md": "d9c4dae5b1de4ae3df4fe587c483ae6edd776f8f753d28be5dcb9dc92b8fc413",
+    "docs/research/06-player-ui-gestures.md": "07ab37cee0fa07c9b91d2215c4e2b8f8ea8204b366b96df7221b70a22d874ba9",
+    "docs/research/07-media-library-files.md": "4416d9efa0e789c77439bae3342f49bf766c62569acd076560a65aa7229c2f34",
+    "docs/research/09-cast-background-pip.md": "249270f1404bb9162fcd5cf0cf335bce11d9565f3724e7ac6dd0fe45ef009310",
+    "docs/research/10-app-shell-adaptive.md": "9c361fb465bf91c999e912dc9f80ee8ec20724ac48095097067507d781a60c47",
+    "docs/research/92-performance.md": "f3ec3b8334777885a8984d63e442c8f11aa25213b1b51801d14a3438561b488a",
+    "scripts/validate_evidence.py": "6e6823c1a8ba4c37ae541f0e9027fb9ac773805f4e6db1dba044b31e82b78fce",
+    "scripts/validate_performance_refs.py": "d239f403d6a2e4d1f0dd08caa25fd06c9524dceaab98e07aac1b190c113d90a5"
+  },
+  "sourceAfter": {
+    "docs/research/02-formats-codecs.md": "b724cb775c1397e2d3c4b61e3b37cfff2c54562a51b02de9d70ae98a2af0f449",
+    "docs/research/06-player-ui-gestures.md": "07ab37cee0fa07c9b91d2215c4e2b8f8ea8204b366b96df7221b70a22d874ba9",
+    "docs/research/07-media-library-files.md": "4416d9efa0e789c77439bae3342f49bf766c62569acd076560a65aa7229c2f34",
+    "docs/research/09-cast-background-pip.md": "249270f1404bb9162fcd5cf0cf335bce11d9565f3724e7ac6dd0fe45ef009310",
+    "docs/research/10-app-shell-adaptive.md": "4c241fa5dbb163000e8acb29068c233948795e428a0720918b0ad312e1350160",
+    "docs/research/92-performance.md": "f3ec3b8334777885a8984d63e442c8f11aa25213b1b51801d14a3438561b488a",
+    "scripts/validate_evidence.py": "6e6823c1a8ba4c37ae541f0e9027fb9ac773805f4e6db1dba044b31e82b78fce",
+    "scripts/validate_performance_refs.py": "d239f403d6a2e4d1f0dd08caa25fd06c9524dceaab98e07aac1b190c113d90a5"
+  },
+  "changedPaths": [
+    "docs/research/02-formats-codecs.md",
+    "docs/research/10-app-shell-adaptive.md"
+  ],
+  "strictReplayByteMatchesBothDocuments": true,
+  "canonicalBudgetSha256": "f3ec3b8334777885a8984d63e442c8f11aa25213b1b51801d14a3438561b488a",
+  "actualBudgetReferences": {
+    "02-formats-codecs.md": {
+      "explicitComparedValues": 0,
+      "exactPbReferences": 5
+    },
+    "06-player-ui-gestures.md": {
+      "explicitComparedValues": 16,
+      "exactPbReferences": 12
+    },
+    "07-media-library-files.md": {
+      "explicitComparedValues": 0,
+      "exactPbReferences": 2
+    },
+    "09-cast-background-pip.md": {
+      "explicitComparedValues": 0,
+      "exactPbReferences": 2
+    },
+    "10-app-shell-adaptive.md": {
+      "explicitComparedValues": 0,
+      "exactPbReferences": 8
+    }
+  },
+  "hotStartMeasureLine": 840,
+  "tests": {
+    "existingCheckerSuite": 9,
+    "extraLocalReferenceMutations": [
+      {
+        "fixture": "02-formats-codecs.md",
+        "exit": 1,
+        "error": "02-formats-codecs.md:260 未知预算 ID PB-SWITCH-99"
+      },
+      {
+        "fixture": "10-app-shell-adaptive.md",
+        "exit": 1,
+        "error": "10-app-shell-adaptive.md:724 未知预算 ID PB-START-99"
+      }
+    ]
+  },
+  "standardsBefore": {
+    "scripts/validate_claims.py": {
+      "exit": 0,
+      "stdout": "P0 119 项、229 个范围，内部待验 229，符合结构化证据要求的对外声明 0。\n扫描 4 份资源、132 个 ArkTS 源文件中的可见字面量、0 份发布文案，命中 0。\n声明本地校验通过。发布文案仍需人工复核。\n",
+      "stderr": ""
+    },
+    "scripts/validate_evidence.py": {
+      "exit": 0,
+      "stdout": "215 个功能（E 132 / D 53 / C 30），274 个用例，28 个验收组\nE 主等级含 D 子能力 103 项，其中 P0 78 项\nROADMAP 记载 49 个功能子范围和 28 个组的 E 进展\n给定清单含 3 份 manifest，0 条结果通过构建和附件校验\ndocs/research/94-test-matrix.md:1544 记载 273 条独立用例，当前 274 条并有 5 个仅引用或示例 ID\n",
+      "stderr": ""
+    },
+    "scripts/validate_performance_refs.py": {
+      "exit": 0,
+      "stdout": "核对 82 项权威预算、16 处引用、16 个明确摘录的数值。\n",
+      "stderr": ""
+    }
+  },
+  "standardsAfter": {
+    "scripts/validate_claims.py": {
+      "exit": 0,
+      "stdout": "P0 119 项、229 个范围，内部待验 229，符合结构化证据要求的对外声明 0。\n扫描 4 份资源、132 个 ArkTS 源文件中的可见字面量、0 份发布文案，命中 0。\n声明本地校验通过。发布文案仍需人工复核。\n",
+      "stderr": ""
+    },
+    "scripts/validate_evidence.py": {
+      "exit": 0,
+      "stdout": "215 个功能（E 132 / D 53 / C 30），274 个用例，28 个验收组\nE 主等级含 D 子能力 103 项，其中 P0 78 项\nROADMAP 记载 49 个功能子范围和 28 个组的 E 进展\n给定清单含 3 份 manifest，0 条结果通过构建和附件校验\ndocs/research/94-test-matrix.md:1544 记载 273 条独立用例，当前 274 条并有 5 个仅引用或示例 ID\n",
+      "stderr": ""
+    },
+    "scripts/validate_performance_refs.py": {
+      "exit": 0,
+      "stdout": "核对 82 项权威预算、29 处引用、16 个明确摘录的数值。\n",
+      "stderr": ""
+    }
+  },
+  "claimsAndEvidenceOutputUnchanged": {
+    "scripts/validate_claims.py": true,
+    "scripts/validate_evidence.py": true
+  },
+  "gateStatus": "OPEN",
+  "externalCiRun": false,
+  "temporaryReplaysRemoved": true,
+  "pycacheCreated": false
+}

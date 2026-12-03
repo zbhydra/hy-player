@@ -1,0 +1,62 @@
+{
+  "sdkVersion": "26.0.0.105",
+  "compatibleApi": 20,
+  "abis": {
+    "arm64-v8a": {
+      "hyplayer_surface_video": {
+        "source": "entry/src/main/cpp/systemdemux/SurfaceVideoSession.cpp",
+        "sourceSha256": "088a3e861f15ea3f26fc20cec6507b354048dc946500f9d82b72225b0a3328fd",
+        "targetTriple": "aarch64-linux-ohos20.0.0",
+        "objectSha256": "648145c3c7f93bff2801df458199af8f36f5c045f2721aedde4ec6815e80b31f",
+        "objectBytes": 36760,
+        "objectType": "ELF64 REL",
+        "machine": "AArch64",
+        "archiveSha256": "86f14a5cd3862f28f5ddced64effaa2963cec50a9b8d1b935e73f6e29313edac",
+        "archiveBytes": 39696,
+        "archiveMember": "SurfaceVideoSession.cpp.o",
+        "memberMatchesObject": true
+      },
+      "hyplayer_systemdemux": {
+        "source": "entry/src/main/cpp/systemdemux/SystemDemuxer.cpp",
+        "sourceSha256": "79448a204ab2b3664f7e03ef09437c1eb6d1c1538fe2591ef88e210618ea9669",
+        "targetTriple": "aarch64-linux-ohos20.0.0",
+        "objectSha256": "3ce94454f78d8cbe679a0b51602d7b146f9afdcf22a43867e0752cd86d3bac74",
+        "objectBytes": 37792,
+        "objectType": "ELF64 REL",
+        "machine": "AArch64",
+        "archiveSha256": "abd43064a00f8ccb2534c2b20e84d65ca643dea5a8b89cda59ede889b75ce318",
+        "archiveBytes": 39950,
+        "archiveMember": "SystemDemuxer.cpp.o",
+        "memberMatchesObject": true
+      }
+    },
+    "x86_64": {
+      "hyplayer_surface_video": {
+        "source": "entry/src/main/cpp/systemdemux/SurfaceVideoSession.cpp",
+        "sourceSha256": "088a3e861f15ea3f26fc20cec6507b354048dc946500f9d82b72225b0a3328fd",
+        "targetTriple": "x86_64-linux-ohos20.0.0",
+        "objectSha256": "2a87d5554a7727187a7065124ffc040640b9fc5620f2f5487c5d5c5e37cb9842",
+        "objectBytes": 34088,
+        "objectType": "ELF64 REL",
+        "machine": "Advanced Micro Devices X86-64",
+        "archiveSha256": "cb938efafe1ddd4d59d81637d9e47b058406b833c82e1e25894ecbb54394fbbd",
+        "archiveBytes": 37024,
+        "archiveMember": "SurfaceVideoSession.cpp.o",
+        "memberMatchesObject": true
+      },
+      "hyplayer_systemdemux": {
+        "source": "entry/src/main/cpp/systemdemux/SystemDemuxer.cpp",
+        "sourceSha256": "79448a204ab2b3664f7e03ef09437c1eb6d1c1538fe2591ef88e210618ea9669",
+        "targetTriple": "x86_64-linux-ohos20.0.0",
+        "objectSha256": "0a1ddbe6e5f81432563f516aefdd2e947072ce7ab978e658555327b219ca22ba",
+        "objectBytes": 38008,
+        "objectType": "ELF64 REL",
+        "machine": "Advanced Micro Devices X86-64",
+        "archiveSha256": "c66bd08259384a47631b63e60769c8a81a278cec3022384f76a8795c0f7d4e0d",
+        "archiveBytes": 40166,
+        "archiveMember": "SystemDemuxer.cpp.o",
+        "memberMatchesObject": true
+      }
+    }
+  }
+}

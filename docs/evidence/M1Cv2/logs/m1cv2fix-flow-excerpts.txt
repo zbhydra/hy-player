@@ -1,0 +1,27 @@
+# Live hilog excerpts, device 127.0.0.1:10020 (phone API26), final HAP 0ba52231
+# Captured 2026-11-13 after hilog -r; verbatim lines, no values rewritten.
+
+## Chapter parse/jump + media info
+11-13 11:50:11.219 25947 25947 I A00000/PlayerPage: CHAPTER parsed container=mp4 count=3 reason=已解析 3 个章节 debug=ftyp@0/32;free@32/8;mdat@40/1879435;moov@1879475/14006;
+11-13 11:50:44.522 25947 25947 I A00000/PlayerPage: ACTION chapter select index=1 start=10000
+11-13 11:50:44.523 25947 25947 I A00000/PlayerPage: ACTION seek 10000ms reason=chapter
+11-13 11:50:51.386 25947 25947 I A00000/PlayerPage: MEDIA-INFO open rows=20
+
+## 404: concrete 5411007 then generic 5400102; card prefers concrete
+11-13 11:51:34.763 25947 25947 I A00000/PlayerPage: STATE error: show opaque error card
+11-13 11:51:34.766 25947 25947 I A00000/AvProbe: ERROR stage=prepare code=5400102 message=failed to prepare, avplayer enter error status, please check error callback messages!
+11-13 11:51:34.767 25947 25947 E A00000/PlayerController: engine error code=5400102 message=failed to prepare, avplayer enter error status, please check error callback messages!
+11-13 11:51:34.768 25947 25947 I A00000/HYMETRIC: HYMETRIC event=error gen=2 code=5400102 stage=prepare category=FATAL count=1
+11-13 11:51:34.768 25947 25947 E A00000/PlayerController: engine error code=5400102 message=failed to prepare, avplayer enter error status, please check error callback messages!
+11-13 11:51:34.771 25947 25947 I A00000/PlayerPage: EVENT error failed to prepare, avplayer enter error status, please check error callback messages!
+11-13 11:51:34.773 25947 25947 I A00000/HYMETRIC: HYMETRIC event=error gen=2 code=5411007 stage=prepare category=USER_ACTION count=2
+11-13 11:51:34.773 25947 25947 I A00000/AvProbe: on(error) code=5411007 stage=prepare message=IO Resource Not Found: IO error, IO resource not found, requestError: true, errorType: server error, errorCode: 404, contentType: HTTP_MEDIA_DATA, maskUrl: https://media.w3.org/***/s2-missing-probe.mp4-
+11-13 11:51:34.773 25947 25947 E A00000/PlayerController: engine error code=5411007 message=IO Resource Not Found: IO error, IO resource not found, requestError: true, errorType: server error, errorCode: 404, contentType: HTTP_MEDIA_DATA, maskUrl: https://media.w3.org/***/s2-missing-probe.mp4-
+11-13 11:51:34.773 25947 25947 I A00000/PlayerPage: EVENT error code=5411007
+
+## Privacy (diagnostic build f9fd8ee7, PRIVACY_WINDOW_ENABLED=false)
+11-13 11:29:46.224 16554 16554 I A00000/PrivacyWindow: privacy mode=on suppressed by diagnostic build
+
+## Privacy (final HAP, production PV=true)
+11-13 11:53:26.921  1403  1403 I A04200/WMS: SCBSceneSession --> onPrivacyModeChange id:53, isPrivacyWindow: true
+11-13 11:53:26.922 25947 25947 I A00000/PrivacyWindow: privacy mode=on

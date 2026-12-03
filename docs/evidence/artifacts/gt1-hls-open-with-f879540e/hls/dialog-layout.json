@@ -1,0 +1,34 @@
+{
+  "pid": 4415,
+  "hostObservedAt": "2026-11-24T18:05:03.369+08:00",
+  "nodes": [
+    {
+      "text": "打开外部媒体？",
+      "type": "Text",
+      "bounds": "[180,833][600,903]",
+      "enabled": "true",
+      "id": ""
+    },
+    {
+      "text": "取消",
+      "type": "Button",
+      "bounds": "[180,1111][648,1231]",
+      "enabled": "true",
+      "id": ""
+    },
+    {
+      "text": "打开",
+      "type": "Button",
+      "bounds": "[672,1111][1140,1231]",
+      "enabled": "true",
+      "id": ""
+    },
+    {
+      "text": "播放 HLS 点播",
+      "type": "Button",
+      "bounds": "[180,1279][1140,1399]",
+      "enabled": "true",
+      "id": ""
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+webdav http://127.0.0.1:8091/dav/ user=demo pass=f8pass
+dlna   http://127.0.0.1:8090/desc.xml
+dlna "GET /desc.xml HTTP/1.1" 200 -
+dlna GET desc.xml
+dlna "POST /ctl HTTP/1.1" 200 -
+dlna SOAP 200 object=0 start=0 returned=4 total=4
+dlna "GET /media/sample_video_75s.mp4 HTTP/1.1" 206 -
+dlna GET media video
+dlna "GET /media/sample_video_75s.mp4 HTTP/1.1" 206 -
+dlna GET media video
+webdav "PROPFIND /dav/ HTTP/1.1" 207 -
+webdav PROPFIND 207 /dav/ items=4
+webdav "PROPFIND /dav/Movies/ HTTP/1.1" 207 -
+webdav PROPFIND 207 /dav/Movies/ items=3
+webdav "HEAD /dav/Movies/sample_video_75s.mp4 HTTP/1.1" 200 -
+webdav GET media sample_video_75s.mp4
+webdav "HEAD /dav/Movies/sample_video_75s.mp4 HTTP/1.1" 200 -
+webdav GET media sample_video_75s.mp4
+webdav "GET /dav/Movies/sample_video_75s.mp4 HTTP/1.1" 206 -
+webdav GET media sample_video_75s.mp4
+webdav "GET /dav/Movies/sample_video_75s.mp4 HTTP/1.1" 206 -
+webdav GET media sample_video_75s.mp4

@@ -1,0 +1,422 @@
+{
+  "checkedAtUtc": "2026-11-23T12:34:45+00:00",
+  "cveProgram": {
+    "CVE-2026-107660": {
+      "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/107xxx/CVE-2026-107660.json",
+      "httpStatus": 200,
+      "curlExit": 0,
+      "cveId": "CVE-2026-107660",
+      "state": "PUBLISHED",
+      "datePublished": "2026-10-08T15:28:40.750Z",
+      "dateUpdated": "2026-10-08T17:25:50.450Z",
+      "assigner": "VulnCheck",
+      "affected": [
+        {
+          "vendor": "FFmpeg",
+          "product": "FFmpeg",
+          "defaultStatus": "unaffected",
+          "versions": [
+            {
+              "version": "0",
+              "lessThan": "8.1.3",
+              "status": "affected",
+              "versionType": "custom"
+            },
+            {
+              "version": "9.0",
+              "lessThan": "9.0.2",
+              "status": "affected",
+              "versionType": "custom"
+            }
+          ]
+        }
+      ],
+      "responseSha256": "2129314090c6421967384fd63c90d5300a72a7b57de9d1d25ad4989caa1064cc"
+    },
+    "CVE-2026-107695": {
+      "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/107xxx/CVE-2026-107695.json",
+      "httpStatus": 200,
+      "curlExit": 0,
+      "cveId": "CVE-2026-107695",
+      "state": "PUBLISHED",
+      "datePublished": "2026-10-08T17:30:26.951Z",
+      "dateUpdated": "2026-10-14T01:03:34.781Z",
+      "assigner": "VulnCheck",
+      "affected": [
+        {
+          "vendor": "FFmpeg",
+          "product": "FFmpeg",
+          "defaultStatus": "unaffected",
+          "versions": [
+            {
+              "version": "0",
+              "lessThan": "8.1.3",
+              "status": "affected",
+              "versionType": "semver"
+            }
+          ]
+        }
+      ],
+      "responseSha256": "d595a29f132c50440f91d01f55d3c4afab0efeedd0864d543b196a81d496b39e"
+    },
+    "CVE-2026-107696": {
+      "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/107xxx/CVE-2026-107696.json",
+      "httpStatus": 200,
+      "curlExit": 0,
+      "cveId": "CVE-2026-107696",
+      "state": "PUBLISHED",
+      "datePublished": "2026-10-08T17:30:27.515Z",
+      "dateUpdated": "2026-10-09T11:41:54.683Z",
+      "assigner": "VulnCheck",
+      "affected": [
+        {
+          "vendor": "FFmpeg",
+          "product": "FFmpeg",
+          "defaultStatus": "unaffected",
+          "versions": [
+            {
+              "version": "0",
+              "lessThanOrEqual": "9.0.2",
+              "status": "affected",
+              "versionType": "semver"
+            }
+          ]
+        }
+      ],
+      "responseSha256": "d48b51db4f1cfa27894d52ff5b87404d0e2aaf2e927135296ee6e2d6e219e988"
+    }
+  },
+  "osv": {
+    "CVE-2026-107660": {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-107660",
+      "httpStatus": 200,
+      "curlExit": 0,
+      "id": "CVE-2026-107660",
+      "published": "2026-10-08T15:28:40.750Z",
+      "modified": "2026-11-07T13:05:48.238414951Z",
+      "affected": [
+        {
+          "package": null,
+          "ranges": [
+            {
+              "type": "GIT",
+              "repo": "https://git.ffmpeg.org/ffmpeg.git",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1041abdc962f4cc4f394aa8de9dc5236c0c3b9e7"
+                },
+                {
+                  "introduced": "d32b387f2b0a484599d4587d651891f0c63c4238"
+                },
+                {
+                  "fixed": "946fcce07b6dcd0331c8cc609192aeff5e1924f8"
+                }
+              ],
+              "database_specific": {
+                "extracted_events": [
+                  {
+                    "source": "CPE_RANGE",
+                    "cpe": "cpe:2.3:a:ffmpeg:ffmpeg:*:*:*:*:*:*:*:*",
+                    "range": [
+                      {
+                        "introduced": "0"
+                      },
+                      {
+                        "fixed": "8.1.3"
+                      }
+                    ]
+                  },
+                  {
+                    "range": [
+                      {
+                        "introduced": "9.0"
+                      },
+                      {
+                        "fixed": "9.0.2"
+                      }
+                    ],
+                    "source": "CPE_RANGE",
+                    "cpe": "cpe:2.3:a:ffmpeg:ffmpeg:*:*:*:*:*:*:*:*"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "GIT",
+              "repo": "https://github.com/ffmpeg/ffmpeg",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1041abdc962f4cc4f394aa8de9dc5236c0c3b9e7"
+                },
+                {
+                  "introduced": "d32b387f2b0a484599d4587d651891f0c63c4238"
+                },
+                {
+                  "fixed": "946fcce07b6dcd0331c8cc609192aeff5e1924f8"
+                }
+              ],
+              "database_specific": {
+                "extracted_events": [
+                  {
+                    "range": [
+                      {
+                        "introduced": "0"
+                      },
+                      {
+                        "fixed": "8.1.3"
+                      }
+                    ],
+                    "source": "CPE_RANGE",
+                    "cpe": "cpe:2.3:a:ffmpeg:ffmpeg:*:*:*:*:*:*:*:*"
+                  },
+                  {
+                    "cpe": "cpe:2.3:a:ffmpeg:ffmpeg:*:*:*:*:*:*:*:*",
+                    "range": [
+                      {
+                        "introduced": "9.0"
+                      },
+                      {
+                        "fixed": "9.0.2"
+                      }
+                    ],
+                    "source": "CPE_RANGE"
+                  }
+                ]
+              }
+            }
+          ],
+          "n9.0.2Listed": false,
+          "n9.1Listed": false,
+          "extractedVersionEvents": null
+        }
+      ],
+      "responseSha256": "e110caf48a8d4cde6de26733132db8efd4ae5cff1d55cb0b3193f559c761f1d3"
+    },
+    "CVE-2026-107695": {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-107695",
+      "httpStatus": 200,
+      "curlExit": 0,
+      "id": "CVE-2026-107695",
+      "published": "2026-10-08T17:30:26.951Z",
+      "modified": "2026-11-07T13:18:11.829348956Z",
+      "affected": [
+        {
+          "package": null,
+          "ranges": [
+            {
+              "type": "GIT",
+              "repo": "https://git.ffmpeg.org/ffmpeg.git",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1041abdc962f4cc4f394aa8de9dc5236c0c3b9e7"
+                }
+              ],
+              "database_specific": {
+                "extracted_events": [
+                  {
+                    "range": [
+                      {
+                        "introduced": "0"
+                      },
+                      {
+                        "fixed": "8.1.3"
+                      }
+                    ],
+                    "source": "CPE_RANGE",
+                    "cpe": "cpe:2.3:a:ffmpeg:ffmpeg:*:*:*:*:*:*:*:*"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "GIT",
+              "repo": "https://github.com/ffmpeg/ffmpeg",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1041abdc962f4cc4f394aa8de9dc5236c0c3b9e7"
+                },
+                {
+                  "fixed": "0e6eef35517a"
+                },
+                {
+                  "fixed": "a4ddaba8bb78"
+                },
+                {
+                  "fixed": "c364ab176f722bdabc886845e770c9eacbc1e3e5"
+                }
+              ],
+              "database_specific": {
+                "extracted_events": [
+                  {
+                    "range": [
+                      {
+                        "introduced": "0"
+                      },
+                      {
+                        "fixed": "8.1.3"
+                      }
+                    ],
+                    "source": "CPE_RANGE",
+                    "cpe": "cpe:2.3:a:ffmpeg:ffmpeg:*:*:*:*:*:*:*:*"
+                  },
+                  {
+                    "range": [
+                      {
+                        "fixed": "0e6eef35517a"
+                      }
+                    ],
+                    "source": "REFERENCES_COMMIT"
+                  },
+                  {
+                    "source": "REFERENCES_COMMIT",
+                    "range": [
+                      {
+                        "fixed": "a4ddaba8bb78"
+                      }
+                    ]
+                  },
+                  {
+                    "range": [
+                      {
+                        "fixed": "c364ab176f722bdabc886845e770c9eacbc1e3e5"
+                      }
+                    ],
+                    "source": "REFERENCES_COMMIT"
+                  }
+                ]
+              }
+            }
+          ],
+          "n9.0.2Listed": false,
+          "n9.1Listed": false,
+          "extractedVersionEvents": null
+        }
+      ],
+      "responseSha256": "d8f57a1441f30317ec2d361d77830126fe988e8bdf259f323c274b451c68375c"
+    },
+    "CVE-2026-107696": {
+      "url": "https://api.osv.dev/v1/vulns/CVE-2026-107696",
+      "httpStatus": 200,
+      "curlExit": 0,
+      "id": "CVE-2026-107696",
+      "published": "2026-10-08T17:30:27.515Z",
+      "modified": "2026-11-07T10:47:28.214437175Z",
+      "affected": [
+        {
+          "package": null,
+          "ranges": [
+            {
+              "type": "GIT",
+              "repo": "https://git.ffmpeg.org/ffmpeg.git",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "last_affected": "946fcce07b6dcd0331c8cc609192aeff5e1924f8"
+                }
+              ],
+              "database_specific": {
+                "extracted_events": [
+                  {
+                    "cpe": "cpe:2.3:a:ffmpeg:ffmpeg:*:*:*:*:*:*:*:*",
+                    "range": [
+                      {
+                        "introduced": "0"
+                      },
+                      {
+                        "last_affected": "9.0.2"
+                      }
+                    ],
+                    "source": "CPE_RANGE"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "GIT",
+              "repo": "https://github.com/ffmpeg/ffmpeg",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "last_affected": "946fcce07b6dcd0331c8cc609192aeff5e1924f8"
+                }
+              ],
+              "database_specific": {
+                "extracted_events": [
+                  {
+                    "source": "AFFECTED_FIELD",
+                    "strategy": "StandardRange",
+                    "range": [
+                      {
+                        "introduced": "0"
+                      },
+                      {
+                        "last_affected": "9.0.2"
+                      }
+                    ]
+                  },
+                  {
+                    "range": [
+                      {
+                        "introduced": "0"
+                      },
+                      {
+                        "last_affected": "9.0.2"
+                      }
+                    ],
+                    "source": "CPE_RANGE",
+                    "cpe": "cpe:2.3:a:ffmpeg:ffmpeg:*:*:*:*:*:*:*:*"
+                  }
+                ]
+              }
+            }
+          ],
+          "n9.0.2Listed": true,
+          "n9.1Listed": false,
+          "extractedVersionEvents": null
+        }
+      ],
+      "responseSha256": "d9884abe65b84b55718ee896a472f9b0743b22a3fa492714c6c83c33609ff824"
+    }
+  },
+  "upstream": {
+    "releaseIndex": {
+      "url": "https://ffmpeg.org/download.html",
+      "httpStatus": 200,
+      "curlExit": 0,
+      "responseSha256": "2976388cfbee5e9b113e2015a653dee8b07186fcfb5b2713739d8ba09bc1e7c5",
+      "releaseDates": {
+        "9.0.2": "2026-09-18",
+        "9.1": "2026-11-20",
+        "8.1.3": "2026-09-21"
+      }
+    },
+    "securityIndex": {
+      "url": "https://ffmpeg.org/security.html",
+      "httpStatus": 200,
+      "curlExit": 0,
+      "responseSha256": "7655392e1e628a033f2f99440aad4fb96628d2f304813f6ad12103e88e3db07e",
+      "listedCveIds": {
+        "CVE-2026-107660": false,
+        "CVE-2026-107695": false,
+        "CVE-2026-107696": false
+      },
+      "has9_0_2Heading": false
+    }
+  }
+}

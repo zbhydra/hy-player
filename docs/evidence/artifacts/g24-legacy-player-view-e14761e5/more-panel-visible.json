@@ -1,0 +1,46 @@
+{
+  "pid": 3439,
+  "tool": {
+    "type": "Text",
+    "text": "媒体信息",
+    "description": "",
+    "bounds": "[87,1080][256,1129]",
+    "visible": "true",
+    "enabled": "true"
+  },
+  "shown": "2026-11-25T12:56:21.847+08:00",
+  "scopedRows": [
+    {
+      "type": "Button",
+      "text": "更多",
+      "description": "",
+      "bounds": "[1049,126][1230,258]",
+      "visible": "true",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "更多",
+      "description": "",
+      "bounds": "[51,717][1094,777]",
+      "visible": "true",
+      "enabled": "true"
+    },
+    {
+      "type": "Button",
+      "text": "关闭",
+      "description": "",
+      "bounds": "[1094,681][1269,813]",
+      "visible": "true",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "媒体信息",
+      "description": "",
+      "bounds": "[87,1080][256,1129]",
+      "visible": "true",
+      "enabled": "true"
+    }
+  ]
+}

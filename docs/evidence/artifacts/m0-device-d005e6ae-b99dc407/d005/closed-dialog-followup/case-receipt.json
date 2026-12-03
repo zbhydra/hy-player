@@ -1,0 +1,25 @@
+{
+  "pid": 5053,
+  "loopbackOnly": true,
+  "target": "hyplayer://open/play?url=https%3A%2F%2F127.0.0.1%2Fa%2Fmaster.m3u8&title=GT1%20Closed%20Scope",
+  "beforeConsent": [
+    {
+      "text": "网络未启用，可在设置中开启",
+      "bounds": "[90,1235][1031,1274]",
+      "type": "Text",
+      "id": "",
+      "enabled": "true"
+    },
+    {
+      "text": "启用",
+      "bounds": "[1055,1157][1230,1289]",
+      "type": "Button",
+      "id": "",
+      "enabled": "true"
+    }
+  ],
+  "logs": {
+    "records": 0,
+    "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+  }
+}

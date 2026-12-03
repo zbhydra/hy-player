@@ -1,0 +1,21 @@
+{
+  "pid": 3980,
+  "node": {
+    "text": "导入文件",
+    "originalText": "导入文件",
+    "description": "",
+    "type": "Text",
+    "bounds": "[90,395][1190,451]",
+    "enabled": "true",
+    "visible": "true",
+    "checked": "false",
+    "selected": "false",
+    "hostWindowId": "28"
+  },
+  "point": [
+    640,
+    479
+  ],
+  "hostAt": "2026-11-25T11:09:24.540+08:00",
+  "ack": "No Error"
+}

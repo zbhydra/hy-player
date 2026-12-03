@@ -1,0 +1,23 @@
+{
+  "capturedAtHost": "2026-11-24T13:08:28.254+08:00",
+  "uiStatus": "Stopped",
+  "image": {
+    "file": "surface.png",
+    "bounds": [
+      48,
+      638,
+      1272,
+      1327
+    ],
+    "brightSaturatedPixelsAt64x36": 0,
+    "sha256": "bc6ae380e31604c3ae651386215acafa19a2b8060c9956cf5547f62d11215287"
+  },
+  "expectedMarker": null,
+  "marker": null,
+  "markerError": "Marker anchors or complement row differ",
+  "solidRgb": [
+    24,
+    35,
+    46
+  ]
+}

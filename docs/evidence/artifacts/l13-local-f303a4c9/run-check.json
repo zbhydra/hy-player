@@ -1,0 +1,95 @@
+{
+  "scope": "2026-11-24, ordinary player on M0_Phone_Land API 26 x86_64",
+  "review": "playback_audit approved the observed E scope",
+  "originalEvidenceManifest": {
+    "sha256": "14ee20cf3fa977a8fdce00aba722cf27cf411263bbe21629d5563f15382bc494",
+    "entriesVerified": 36,
+    "resultsSha256": "9e6befdf0b38296678dad7ed3e78b60b59f85002aa8ac1e110f2a565eb67d52a"
+  },
+  "main": {
+    "hostSignedSha256": "f303a4c9309a998ecc4e5e6806e8dcbf5044e36160c8b3b81ebd70e7f8b38ea5",
+    "retainedHostHap": ".tmp/s12-pixelmap-main-20261123/s12-pixelmap-main-debug-signed.hap",
+    "identityBasis": "Prior verified install plus current bundle metadata and host package SHA-256; no digest of installed archive measured.",
+    "installedMetadataReceiptSha256": "2dbe4d9777da6e99b09f02c3c3c2377867d976f76233d161452dc750f27768b7",
+    "pid": 4627
+  },
+  "fixtureExporter": {
+    "sourceManifest": {
+      "entries": 22,
+      "sha256": "a1af3f3d4d628c25a610c5eeb44244c4303f1ca43d30e091f723cd28c7f32238"
+    },
+    "signingLogSha256": "966ac1bb32e5275f62d3b0a3b9a121ad9a789333135998b18520828824fe8d70",
+    "sdkVerifyAppAndProfile": true,
+    "retainedSignedHap": ".tmp/l13-current-local-20261124/l13-fixture-export-signed.hap",
+    "signedSha256": "ce7f6a14a7f5a4aaae6f098bcc6fed394e0c94c58d88df0e68338f2fd212e46d",
+    "unsignedSha256": "8a8d66fdae4023a5fee3def096fbe23c0b4ed807394000d0aad4bd8e0b87cf3c",
+    "requestedPermissions": [],
+    "fixtureSources": {
+      "L13-1124-A.mp4": {
+        "helperMember": "resources/rawfile/L13-1124-A.mp4",
+        "helperSource": ".tmp/l13-current-local-20261124/app/entry/src/main/resources/rawfile/L13-1124-A.mp4",
+        "priorOwnedSyntheticFixture": ".tmp/l13-file-device-20261122/fixtures/HyPlayer-L13-FILE-20261122-A.mp4"
+      },
+      "nested/L13-1124-B.mp4": {
+        "helperMember": "resources/rawfile/L13-1124-B.mp4",
+        "helperSource": ".tmp/l13-current-local-20261124/app/entry/src/main/resources/rawfile/L13-1124-B.mp4",
+        "priorOwnedSyntheticFixture": ".tmp/l13-file-device-20261122/fixtures/HyPlayer-L13-FILE-20261122-B.mp4"
+      },
+      "HyL13-1124-GBK.pls": {
+        "helperMember": "resources/rawfile/HyL13-1124-GBK.pls",
+        "helperSource": ".tmp/l13-current-local-20261124/app/entry/src/main/resources/rawfile/HyL13-1124-GBK.pls"
+      },
+      "HyL13-1124-BOM.m3u8": {
+        "helperMember": "resources/rawfile/HyL13-1124-BOM.m3u8",
+        "helperSource": ".tmp/l13-current-local-20261124/app/entry/src/main/resources/rawfile/HyL13-1124-BOM.m3u8"
+      }
+    }
+  },
+  "testData": {
+    "gbk": {
+      "strictUtf8RejectedAtByteOffset": 50,
+      "fileKeysInSource": [
+        10,
+        2,
+        5
+      ],
+      "selectedInOrder": [
+        "B",
+        "A"
+      ],
+      "savedInOrder": [
+        "A",
+        "B"
+      ]
+    },
+    "bom": {
+      "prefixHex": "efbbbf",
+      "savedInOrder": [
+        "B",
+        "A"
+      ],
+      "defaultAndReselectedCaptures": {
+        "bom-preview.json": "60200f12acbfedc4606696f32ea042a1bd6189471b775bdadc4e9b42e42aacb0",
+        "bom-reselected.json": "f22ad40a18b5a58810ff83d63fa2a19fe32e534f8387a33ec8cb2f329accfac7"
+      }
+    }
+  },
+  "cleanup": {
+    "restoredMediaCount": 4,
+    "restoredPlaylistCount": 7,
+    "exactFixtureFileCountRemoved": 4,
+    "fixtureDirectoriesRemoved": true,
+    "helperUninstalled": true,
+    "retainedMainSha256": "f303a4c9309a998ecc4e5e6806e8dcbf5044e36160c8b3b81ebd70e7f8b38ea5",
+    "deviceReceiptSha256": {
+      "after-delete-media.json": "7c6da914c9854fe2be1632ad062f7d5a157b63b84ae68907c8154dd5ceaab2f5",
+      "after-delete-lists.json": "c58cbccd1f9d37c7032fb54f442d514ca5985a5d62f71e5eeb39f588d8cff3a5",
+      "files-cleanup.json": "2cb7048817d6bb13a5d126b61194c4b11d9a8c30c88f8de4d9b84ff164a342dc",
+      "m0-stop-and-hdc.json": "78903f324685267cf9bc94a878b49eaeda5dee003fe63c8613770400fb0aa953"
+    },
+    "hostReceiptSha256": "3112ed6aecbadc0ad67f8ddd5f6b1d30a8e59bf27b88bdecbdcbbd73d5812581",
+    "hostReclaimedCacheBytes": 19318208,
+    "hostReclaimedDuplicateBytes": 336662,
+    "hostReclaimedTotalBytes": 19654870
+  }
+}

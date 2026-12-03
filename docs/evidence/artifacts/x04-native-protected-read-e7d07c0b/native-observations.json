@@ -1,0 +1,122 @@
+{
+  "instance": "M0_Phone_Land",
+  "preparePid": 3087,
+  "coldPid": 3423,
+  "maskedConfirmation": true,
+  "nativeOperations": [
+    {
+      "time": "11-26 02:08:53.306",
+      "pid": 3087,
+      "event": "fixtureKdfBegin"
+    },
+    {
+      "time": "11-26 02:08:53.513",
+      "pid": 3087,
+      "event": "fixtureKdfEnd",
+      "code": 0
+    },
+    {
+      "time": "11-26 02:09:03.934",
+      "pid": 3423,
+      "event": "assetAttributesPresent"
+    },
+    {
+      "time": "11-26 02:09:03.934",
+      "pid": 3423,
+      "event": "assetAllBegin"
+    },
+    {
+      "time": "11-26 02:09:03.942",
+      "pid": 3423,
+      "event": "assetAllEnd",
+      "code": 0,
+      "rows": 1
+    },
+    {
+      "time": "11-26 02:09:03.942",
+      "pid": 3423,
+      "event": "assetOwnerAndSyntheticMaterialMatch",
+      "ownerMatches": true,
+      "materialMatches": true
+    },
+    {
+      "time": "11-26 02:09:03.942",
+      "pid": 3423,
+      "event": "confirmationKdfBegin"
+    },
+    {
+      "time": "11-26 02:09:04.189",
+      "pid": 3423,
+      "event": "confirmationKdfEnd",
+      "code": 0
+    }
+  ],
+  "lifecycle": [
+    {
+      "phase": "prepareSyntheticFixture",
+      "pid": 3087,
+      "time": "11-26 02:08:53.581",
+      "step": 1,
+      "pass": 1,
+      "stage": 0,
+      "result": "applied",
+      "code": 0,
+      "granted": 0,
+      "read": 0,
+      "public": 1
+    },
+    {
+      "phase": "coldReadBeforeConfirmation",
+      "pid": 3423,
+      "time": "11-26 02:08:56.339",
+      "step": 3,
+      "pass": 1,
+      "stage": 0,
+      "result": "denied",
+      "code": 0,
+      "granted": 0,
+      "read": 0,
+      "public": 1
+    },
+    {
+      "phase": "maskedConfirmationAndRead",
+      "pid": 3423,
+      "time": "11-26 02:09:04.197",
+      "step": 2,
+      "pass": 1,
+      "stage": 0,
+      "result": "applied",
+      "code": 0,
+      "granted": 1,
+      "read": 1,
+      "public": 1
+    },
+    {
+      "phase": "readAgainInSameForegroundSession",
+      "pid": 3423,
+      "time": "11-26 02:09:05.834",
+      "step": 3,
+      "pass": 1,
+      "stage": 0,
+      "result": "applied",
+      "code": 0,
+      "granted": 1,
+      "read": 1,
+      "public": 1
+    },
+    {
+      "phase": "readAfterHomeAndReturn",
+      "pid": 3423,
+      "time": "11-26 02:09:09.380",
+      "step": 3,
+      "pass": 1,
+      "stage": 0,
+      "result": "denied",
+      "code": 0,
+      "granted": 0,
+      "read": 0,
+      "public": 1
+    }
+  ],
+  "ordinaryHomeAndReturnInSamePid": true
+}

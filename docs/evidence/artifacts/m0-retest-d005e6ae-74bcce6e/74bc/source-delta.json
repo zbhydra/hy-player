@@ -1,0 +1,10 @@
+{
+  "baseBuild": "b99dc40716b6e687b1d697ab8db72624544028072d567d68fc4fddc0fd9aa6b3",
+  "originalManifestSha256": "3e1465fda099f99838fa4ed97f1b0661b5485ba846f6d21383acf103c1c6cacf",
+  "manifestSha256": "d1ba1db116e6d336fc967470ddb359c4e1a5a4a243e3fa7cfc9e1cb0de3e5859",
+  "sourceInputs": 188,
+  "changedSource": "entry/src/main/ets/features/library/ImportService.ets",
+  "originalSourceSha256": "ffd34b54aa97a3d8bab41232e3053847397204b1ec1854bafdf30f4988878d04",
+  "sourceSha256": "15c76e0857fe04fd6c3acd8752f7ce1a3137db4bfe76d1dc450cbde7642765e3",
+  "patchSha256": "f08cb64d9b02e7ed4d6245c53307f85b8fca32711491941c964011ecac508f44"
+}

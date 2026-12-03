@@ -1,0 +1,525 @@
+{
+  "scope": "Local technical delivery materials for the pinned unsigned dual-ABI Release",
+  "sourceManifest": {
+    "path": ".tmp/v02-player-motion-haptics-sdk-20261126/combined-source.sha256",
+    "bytes": 285188,
+    "sha256": "b83c4308d73177c0ad29ce3152c50aa5ec0772fedd286067c9da2b58fa22041c"
+  },
+  "releasePackages": {
+    "current": {
+      "path": ".tmp/v02-player-motion-haptics-sdk-20261126/hyplayer-v02-player-motion-haptics-release-unsigned.hap",
+      "bytes": 16458151,
+      "sha256": "31b68a4638dad6d963ce965b5ccf2626d0920438a717c59fdc7e220ab2a192c5"
+    },
+    "original": {
+      "path": ".tmp/main-sample-import-commit-sdk-20261125/hyplayer-sample-import-commit-release-unsigned.hap",
+      "bytes": 16165574,
+      "sha256": "52a03ef730acf27d294afeba193e5e5b7741a100789252d677a3c4686249244f"
+    },
+    "forward": {
+      "path": ".tmp/ge4-ffmpeg-forward-main-release-20261125/hyplayer-ffmpeg-forward-release-unsigned.hap",
+      "bytes": 16167302,
+      "sha256": "f596758352bc77992ae65b66ce3c88d29fae481465c20841c29f24277d84c6d2"
+    }
+  },
+  "currentBuildReceipts": [
+    {
+      "path": ".tmp/v02-player-motion-haptics-sdk-20261126/build-receipt.json",
+      "bytes": 1006,
+      "sha256": "4d246b00e0129b618e19a1892fa5becf7aa80fcb05f3843931fde5e6efb9b7e2"
+    },
+    {
+      "path": ".tmp/v02-player-motion-haptics-sdk-20261126/package-proof.json",
+      "bytes": 23520,
+      "sha256": "e4320abcb5179fac2da6055f8f5239aff71ba99ec1a2ea21bb561acdfd154a97"
+    }
+  ],
+  "zipMembers": 22,
+  "app": {
+    "bundleName": "com.hy.player",
+    "versionName": "1.0.0",
+    "versionCode": 1000000,
+    "debug": false
+  },
+  "declaredPermissions": [
+    "ohos.permission.INTERNET",
+    "ohos.permission.GET_NETWORK_INFO",
+    "ohos.permission.FILE_ACCESS_PERSIST",
+    "ohos.permission.KEEP_BACKGROUND_RUNNING",
+    "ohos.permission.PRIVACY_WINDOW",
+    "ohos.permission.VIBRATE"
+  ],
+  "standaloneNoticeOrLicensePaths": [],
+  "tmdbAttributionAsset": {
+    "bytes": 2536,
+    "sha256": "1bdfe1ba688400deaae16f16504fa1e2c4bee9de96a3feef4c756b1cf248ae0e"
+  },
+  "payloadDifferencesFromOriginal": {
+    "module.json": {
+      "current": {
+        "bytes": 2181,
+        "sha256": "5cd7149baa4e7a7646e53bfd96a4b9b236717bff9535188dc4ac6e7c1d11eae0"
+      },
+      "reference": {
+        "bytes": 2181,
+        "sha256": "9e4cf67dba5944e22b29944255b15d37b2109ea7282ce67b138bd2485bf70e66"
+      }
+    },
+    "resources.index": {
+      "current": {
+        "bytes": 196227,
+        "sha256": "27a8ac0c5afdbd1483e843a1ffa78da5d3392d9869fc0def304f6ec8ef8e1c5a"
+      },
+      "reference": {
+        "bytes": 188554,
+        "sha256": "bd223b6d759e2a43dc0a21800f0d7f10e1919b4f51a3bc5aaf6c514fcb98233b"
+      }
+    },
+    "ets/modules.abc": {
+      "current": {
+        "bytes": 2749780,
+        "sha256": "2cc0fd9ecde5c3a33b2ac3b02330acabf05f743e1568dd2ab66e2b90b3d38b2f"
+      },
+      "reference": {
+        "bytes": 2464876,
+        "sha256": "f82fd61ae0eb9ef4a6890169a5fcd065f94d428944fde3e05b89334958925e59"
+      }
+    }
+  },
+  "payloadDifferencesFromForward": {
+    "module.json": {
+      "current": {
+        "bytes": 2181,
+        "sha256": "5cd7149baa4e7a7646e53bfd96a4b9b236717bff9535188dc4ac6e7c1d11eae0"
+      },
+      "reference": {
+        "bytes": 2181,
+        "sha256": "9e4cf67dba5944e22b29944255b15d37b2109ea7282ce67b138bd2485bf70e66"
+      }
+    },
+    "resources.index": {
+      "current": {
+        "bytes": 196227,
+        "sha256": "27a8ac0c5afdbd1483e843a1ffa78da5d3392d9869fc0def304f6ec8ef8e1c5a"
+      },
+      "reference": {
+        "bytes": 188554,
+        "sha256": "bd223b6d759e2a43dc0a21800f0d7f10e1919b4f51a3bc5aaf6c514fcb98233b"
+      }
+    },
+    "libs/arm64-v8a/libavcodec.so.63": {
+      "current": {
+        "bytes": 3760304,
+        "sha256": "a815889f964b6b9fe44a039cd08bd00b4015b7a949000bbe578f3c5370e45820"
+      },
+      "reference": {
+        "bytes": 3760544,
+        "sha256": "8fb5fef559c7ef2a8a1ed202ccda0f9de0514f53d663001618307089331406d6"
+      }
+    },
+    "libs/arm64-v8a/libavformat.so.63": {
+      "current": {
+        "bytes": 600288,
+        "sha256": "d901737c3c3175729ca239b8fec33594313856cc82a34291116727dc9a6588a1"
+      },
+      "reference": {
+        "bytes": 600512,
+        "sha256": "afe1ccbce165510fceda8c4b16fa3502c008aca81176ec9f4788366f9a478b1e"
+      }
+    },
+    "libs/arm64-v8a/libavutil.so.61": {
+      "current": {
+        "bytes": 685176,
+        "sha256": "3321f76b7e97ddd60ea61a8139d8a4226794d766692b866525eec02540401208"
+      },
+      "reference": {
+        "bytes": 685400,
+        "sha256": "b04f8245414b728f5181890dc1dd6cd0a2c1394a63c9cfc614dc3d3c01c9086f"
+      }
+    },
+    "libs/arm64-v8a/libswresample.so.7": {
+      "current": {
+        "bytes": 92056,
+        "sha256": "6e82b13f93c4c54c32d39e483cb1afc8bbe2fad30ebe63558447d2f4d38e3356"
+      },
+      "reference": {
+        "bytes": 92280,
+        "sha256": "e07dc540d8bff4e1558b0d99a65da2f3c062de0ac65da21de702e0176f5940f2"
+      }
+    },
+    "libs/x86_64/libavcodec.so.63": {
+      "current": {
+        "bytes": 5003368,
+        "sha256": "47d51b6d540d664954da5de3e63dea5d47a0a2c580260646571d6bf1aa26ee61"
+      },
+      "reference": {
+        "bytes": 5003592,
+        "sha256": "95ce5d157641f04bd816b850c4de2f983d284a830302b16927605a9ef58d26b1"
+      }
+    },
+    "libs/x86_64/libavformat.so.63": {
+      "current": {
+        "bytes": 630024,
+        "sha256": "8e91ebfd0cb172466c8b2917afffce78266852834a2b6866a2fbd7599e20203b"
+      },
+      "reference": {
+        "bytes": 630232,
+        "sha256": "d4d8aa1ae417ecfa2d870a6ca00b6479f099059d0e4b0b0d9592c3aaad6e86bb"
+      }
+    },
+    "libs/x86_64/libavutil.so.61": {
+      "current": {
+        "bytes": 836992,
+        "sha256": "0172b5e23e54625f803af9ae151a0769f18be0dcd193d667157920155bb97001"
+      },
+      "reference": {
+        "bytes": 837184,
+        "sha256": "6f9bd9cdf7c64cef56507c77d145d283e1864f49fdfaed44a7952200c4b7446d"
+      }
+    },
+    "libs/x86_64/libswresample.so.7": {
+      "current": {
+        "bytes": 135656,
+        "sha256": "1e970938a61b34dacb83864c1adb24f1b39267238cb5f6ff0923c1cd0d166902"
+      },
+      "reference": {
+        "bytes": 135848,
+        "sha256": "26e720a7986691bcb9acae38f0ce9d552091c0399c86cc6d0f71b7a4ecc4993d"
+      }
+    },
+    "ets/modules.abc": {
+      "current": {
+        "bytes": 2749780,
+        "sha256": "2cc0fd9ecde5c3a33b2ac3b02330acabf05f743e1568dd2ab66e2b90b3d38b2f"
+      },
+      "reference": {
+        "bytes": 2464876,
+        "sha256": "f82fd61ae0eb9ef4a6890169a5fcd065f94d428944fde3e05b89334958925e59"
+      }
+    }
+  },
+  "nativeEvidence": [
+    {
+      "path": "docs/evidence/artifacts/x11-native-sbom-release-31b68a46/native-provenance.json",
+      "bytes": 42513,
+      "sha256": "0f4752c8334a1e8a40bfc9e94ebdf5695e9c1c3d4a72a9e6c2905b890774694d"
+    },
+    {
+      "path": "docs/evidence/artifacts/x11-native-sbom-release-31b68a46/SBOM-arm64-v8a.cdx.json",
+      "bytes": 17321,
+      "sha256": "0bf845f0b66b511c595a5ccd3bd1532acdc76d231e023e0fccb72feb3f0279dd"
+    },
+    {
+      "path": "docs/evidence/artifacts/x11-native-sbom-release-31b68a46/SBOM-x86_64.cdx.json",
+      "bytes": 17162,
+      "sha256": "2e9008a2d7ce39246b26c72592ac02e23fe41e7470828b2d44cbcf1c9ce6298d"
+    },
+    {
+      "path": "docs/evidence/artifacts/x11-native-sbom-release-31b68a46/verification.json",
+      "bytes": 937,
+      "sha256": "04681b124272af202e996778d0bf395294c1243bdf10e56402104a41c10e9090"
+    },
+    {
+      "path": "docs/evidence/artifacts/x11-native-sbom-release-31b68a46/SHA256SUMS.txt",
+      "bytes": 588,
+      "sha256": "310bb16efeab83e27ae169706b3517dc68c70a5b61a26a024fe7802e0598fbc7"
+    }
+  ],
+  "applicationNative": {
+    "sameMembersAsBothReferences": {
+      "libs/arm64-v8a/libcapability.so": {
+        "bytes": 396136,
+        "sha256": "ead800f6ae9bedebed1c5a5d134fb2f9a76b76e657fa2c8b950e358cb1e2b4b1"
+      },
+      "libs/arm64-v8a/libsubtitlepgs.so": {
+        "bytes": 461240,
+        "sha256": "0fcc2a5c0546f68888c6b74708e2254be99bbbc979d5dd31864e69e92d314adb"
+      },
+      "libs/x86_64/libcapability.so": {
+        "bytes": 406672,
+        "sha256": "50f13a3057cd863badaed65851e827d751075337fdc9487527ae6a89d4a79587"
+      },
+      "libs/x86_64/libsubtitlepgs.so": {
+        "bytes": 461248,
+        "sha256": "8504400a279c364233697bf97e718218672e013ee6440d7234a0ebe589a96824"
+      }
+    },
+    "forwardObjectArchive": {
+      "path": ".tmp/ge4-ffmpeg-forward-main-release-20261125/app-link-objects.tar.gz",
+      "bytes": 139932,
+      "sha256": "b56a983bdad392e6df32b642f5f9ea1138b449917f73d2126082677007729fa5",
+      "verifiedObjectCount": 12
+    },
+    "originalLinkReplay": {
+      "path": "docs/evidence/artifacts/ge4-release-app-linkmap-replay-20261125/replay-receipt.json",
+      "bytes": 26924,
+      "sha256": "14bb55c0d61ee0ec8b98895ada3d87a0f32cc261415222b99e01c8aef25769ef"
+    },
+    "originalSdkArchiveMembers": {
+      "path": "docs/evidence/artifacts/ge4-release-app-linkmap-replay-20261125/archive-members.json",
+      "bytes": 50907,
+      "sha256": "06efbfc102dbc8a65d586b9437f2d97e54d61b3d42aab848e698060d6a7caed6"
+    },
+    "forwardLinkReplay": {
+      "path": "docs/evidence/artifacts/ge4-ffmpeg-forward-main-release-20261125/app-link-replay.json",
+      "bytes": 112223,
+      "sha256": "5996bcd94b2de43e4c322dc75d004e3ae444dfecf75d89f1873d638e1ff1099f"
+    },
+    "forwardIndependentReplay": {
+      "path": "docs/evidence/artifacts/ge4-ffmpeg-forward-main-release-20261125/independent-replay-proof.json",
+      "bytes": 1697,
+      "sha256": "940066a8291c228028ba3acad7b1ce82c6f679cdbdba3ef9771c7098d7ca02cd"
+    }
+  },
+  "ffmpeg": {
+    "sourceTar": {
+      "path": "entry/src/main/cpp/thirdparty/sources/ffmpeg-9.0.2.tar.xz",
+      "bytes": 12040788,
+      "sha256": "8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e"
+    },
+    "licensesMatchingSourceTar": [
+      {
+        "path": "entry/src/main/cpp/thirdparty/licenses/ffmpeg/COPYING.LGPLv2.1",
+        "bytes": 26517,
+        "sha256": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30"
+      },
+      {
+        "path": "entry/src/main/cpp/thirdparty/licenses/ffmpeg/COPYING.LGPLv3",
+        "bytes": 7651,
+        "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+      },
+      {
+        "path": "entry/src/main/cpp/thirdparty/licenses/ffmpeg/LICENSE.md",
+        "bytes": 4346,
+        "sha256": "2e1d16c72fd74e12063776371da757322f8b77589386532f4fd8634bde7de1af"
+      }
+    ],
+    "buildScripts": [
+      {
+        "path": "scripts/native/build-ffmpeg.sh",
+        "bytes": 5675,
+        "sha256": "c93714bd1e05c6e8298d68cf096d72529fdc52f3d04b4ab2d3310e88509ca205"
+      },
+      {
+        "path": "scripts/native/common.sh",
+        "bytes": 11048,
+        "sha256": "b7f0bb90d8bc9f44dd2b513f8cf8dcfce4cf90824d7c0178220c2ba082b5c7a6"
+      },
+      {
+        "path": "scripts/native/build-all.sh",
+        "bytes": 1752,
+        "sha256": "cc8d211fbba156fc72d86d6487dda0c0aaefe545c33cc8b97588e954efc07960"
+      },
+      {
+        "path": "scripts/native/verify-elf.sh",
+        "bytes": 11800,
+        "sha256": "b1e2b11ec2cada5e82c3279e1437239e768139528ab8f9237f5611553c94084d"
+      },
+      {
+        "path": "scripts/native/toolchain/ohos-ar.sh",
+        "bytes": 254,
+        "sha256": "8cb03f765074844ae78729ed403c1e5a5779ab665ed69cbe958717eff4be9ab8"
+      },
+      {
+        "path": "scripts/native/toolchain/ohos-clang-arm64.sh",
+        "bytes": 403,
+        "sha256": "58124219416364627df921d0769380a3da5dd57bb3627204190b8b61c0186a5c"
+      },
+      {
+        "path": "scripts/native/toolchain/ohos-clang-x86_64.sh",
+        "bytes": 401,
+        "sha256": "907c1f1c6b57c371412e9101b7b0c639348aac6e2c08a8ae9bd5e234ad7c7ae8"
+      },
+      {
+        "path": "scripts/native/toolchain/ohos-nm.sh",
+        "bytes": 254,
+        "sha256": "70c8e6aa9a85d698027bc64e23912b3d5a18999d9ddd0b2b5b1a05b5f20a53e6"
+      },
+      {
+        "path": "scripts/native/toolchain/ohos-ranlib.sh",
+        "bytes": 262,
+        "sha256": "0b4ff35652d1515143c6ec9ad4d35f9de9a98a762f49c5e9e14b99ec8530559f"
+      },
+      {
+        "path": "scripts/native/toolchain/ohos-strip.sh",
+        "bytes": 260,
+        "sha256": "13641bd04f738ee9a9c8e53aa9cdddeff423513f4385b435a8c151e944d2aa4c"
+      }
+    ],
+    "abis": {
+      "arm64-v8a": {
+        "currentConfig": [
+          {
+            "path": "entry/src/main/cpp/thirdparty/arm64-v8a/build-info/ffmpeg.txt",
+            "bytes": 1631,
+            "sha256": "9901a76fce39a84180d18406534c58aedb98cf61458c5c7e78b2e65adee7fcd5"
+          },
+          {
+            "path": "entry/src/main/cpp/thirdparty/arm64-v8a/build-info/ffmpeg/config.h",
+            "bytes": 25581,
+            "sha256": "4305943de6b5961e7ac197388fa710ace9d81db822e32bae4f280b87d1d8ee34"
+          },
+          {
+            "path": "entry/src/main/cpp/thirdparty/arm64-v8a/build-info/ffmpeg/config_components.h",
+            "bytes": 75690,
+            "sha256": "07053ead50e3bb058f2b3c8bde19a7187a808f61f297a127a4655680185d5e38"
+          },
+          {
+            "path": "entry/src/main/cpp/thirdparty/arm64-v8a/build-info/ffmpeg/config.mak",
+            "bytes": 94364,
+            "sha256": "d0efbc564fe03b33b7b3ceb595b6ddefec3ee5a071bb74357c8530a866312fec"
+          },
+          {
+            "path": "entry/src/main/cpp/thirdparty/arm64-v8a/build-info/ffmpeg/config.log",
+            "bytes": 736702,
+            "sha256": "e61aa6e856debdb246b3cfcd9fe76b17976fe124d7f9fce18f3cc86d25c4b7cb"
+          }
+        ],
+        "currentArtifactManifest": {
+          "path": "entry/src/main/cpp/thirdparty/arm64-v8a/ARTIFACTS.sha256",
+          "bytes": 1421,
+          "sha256": "fe9d27f85518de0682d2723801e2ff4a906142501c38e749ae87c7152f0ced0c"
+        },
+        "forwardObjectArchive": {
+          "path": ".tmp/ge4-ffmpeg-forward-arm64-20261125/linked-objects.tar.gz",
+          "bytes": 3479057,
+          "sha256": "695a41746d18580f52b59b76ae6003993bf76406b7ef3665b63cd290921972aa",
+          "verifiedObjectCount": 525
+        },
+        "forwardLinkEvidence": [
+          {
+            "path": "docs/evidence/artifacts/ge4-ffmpeg-forward-arm64-20261125/link-evidence.json",
+            "bytes": 175424,
+            "sha256": "618644c0ccf291529a4c351be618c0d64e080361b7a3b90993743d0c34fa81c6"
+          },
+          {
+            "path": "docs/evidence/artifacts/ge4-ffmpeg-forward-arm64-20261125/archive-check.json",
+            "bytes": 8220,
+            "sha256": "f4655367f08d59766f701fd9384fd3d395d99bee40aebca51d9bbf20ac37b143"
+          },
+          {
+            "path": "docs/evidence/artifacts/ge4-ffmpeg-forward-arm64-20261125/SHA256SUMS.txt",
+            "bytes": 2061,
+            "sha256": "d0e8f35fce8bdfc989bd7e35fabaf2c31e89c743c5f7b8455a506c03f97d6c2d"
+          }
+        ]
+      },
+      "x86_64": {
+        "currentConfig": [
+          {
+            "path": "entry/src/main/cpp/thirdparty/x86_64/build-info/ffmpeg.txt",
+            "bytes": 1627,
+            "sha256": "67bfc6c2002563a46543e3790258bfc78ab746762c5cd94e0a2772e927857977"
+          },
+          {
+            "path": "entry/src/main/cpp/thirdparty/x86_64/build-info/ffmpeg/config.h",
+            "bytes": 25553,
+            "sha256": "e831c9dad6b11ac0be0254b0010d5283215c6fbb379aa90e04daadeb1e6d4a19"
+          },
+          {
+            "path": "entry/src/main/cpp/thirdparty/x86_64/build-info/ffmpeg/config_components.h",
+            "bytes": 75690,
+            "sha256": "07053ead50e3bb058f2b3c8bde19a7187a808f61f297a127a4655680185d5e38"
+          },
+          {
+            "path": "entry/src/main/cpp/thirdparty/x86_64/build-info/ffmpeg/config.mak",
+            "bytes": 94790,
+            "sha256": "3d90cfaf78112d2f0ff1b2aaceabd7953180755c84af2da09754bb3b24a0882d"
+          },
+          {
+            "path": "entry/src/main/cpp/thirdparty/x86_64/build-info/ffmpeg/config.log",
+            "bytes": 692160,
+            "sha256": "e2513305dda58c94127fc3250c55391de2f8d038f3b2c3f04c87a3a8afa55a11"
+          }
+        ],
+        "currentArtifactManifest": {
+          "path": "entry/src/main/cpp/thirdparty/x86_64/ARTIFACTS.sha256",
+          "bytes": 1421,
+          "sha256": "c3de97094d9c9b6b2cfcb40d6fa85f991d1306555cc11209d0bf1e60cbd2d3d3"
+        },
+        "forwardObjectArchive": {
+          "path": ".tmp/ge4-ffmpeg-forward-x86-20261125/linked-objects.tar.gz",
+          "bytes": 3999641,
+          "sha256": "def6a2c1873bd4bf058846543a1a7d995786fe3cf6c304343281da2f60b47903",
+          "verifiedObjectCount": 567
+        },
+        "forwardLinkEvidence": [
+          {
+            "path": "docs/evidence/artifacts/ge4-ffmpeg-forward-x86-20261125/link-evidence.json",
+            "bytes": 178577,
+            "sha256": "c5924fe9ccdc36a7d0bfe6e485365a32f9dc17fd5816e18682d9b2d40c5b3cc0"
+          },
+          {
+            "path": "docs/evidence/artifacts/ge4-ffmpeg-forward-x86-20261125/archive-check.json",
+            "bytes": 7826,
+            "sha256": "eda308543d842f250624acdfa006693875ba184f55e97fcfd85d872c1d788147"
+          },
+          {
+            "path": "docs/evidence/artifacts/ge4-ffmpeg-forward-x86-20261125/SHA256SUMS.txt",
+            "bytes": 1976,
+            "sha256": "3fa754778aab468ee85fdcdee5876b033509b1b8700a58b32f1193aaa5a52e78"
+          }
+        ]
+      }
+    },
+    "packagedMemberPaths": [
+      "libs/arm64-v8a/libavcodec.so.63",
+      "libs/arm64-v8a/libavformat.so.63",
+      "libs/arm64-v8a/libavutil.so.61",
+      "libs/arm64-v8a/libswresample.so.7",
+      "libs/x86_64/libavcodec.so.63",
+      "libs/x86_64/libavformat.so.63",
+      "libs/x86_64/libavutil.so.61",
+      "libs/x86_64/libswresample.so.7"
+    ]
+  },
+  "sdkNoticeAndVersion": [
+    {
+      "path": "$SDK_NATIVE/oh-uni-package.json",
+      "bytes": 201,
+      "sha256": "3dbc4a06ffd3b1be6b45c3c346a7900ca42f8a81a5b0454dc7f5cc1e5a9509a8"
+    },
+    {
+      "path": "$SDK_NATIVE/NOTICE.txt",
+      "bytes": 1251589,
+      "sha256": "234ac32f4bd70a7ccdf16b38ad86fe54a99b42c298d88a56e5dd2c01b03cb435"
+    },
+    {
+      "path": "$SDK_NATIVE/llvm/NOTICE",
+      "bytes": 165496,
+      "sha256": "636907296da575ead84810f7caa8a3c804c4416b7ef8290e3ee103277195bc04"
+    }
+  ],
+  "historicalRuntimeFixtures": {
+    "arm64HostBaseline": {
+      "path": ".tmp/ge4-relink-p2/baseline/signed.hap",
+      "bytes": 7819979,
+      "sha256": "f87a3b432efe211209020f2d84d2d34e30754fada286a46df3500887afb7d180"
+    },
+    "arm64HostReplacement": {
+      "path": ".tmp/ge4-relink-p2/replacement/signed.hap",
+      "bytes": 7819770,
+      "sha256": "f87e355580937266f64ae1d8666682a1eb5afd2e3555f343c6f1802261933857"
+    },
+    "x86EmulatorBaseline": {
+      "path": ".tmp/ge4-x86-runtime/signed/baseline/signed.hap",
+      "bytes": 6778475,
+      "sha256": "cc8fef7a07c7ac6fe3ce8bdd86fe5f6b372ae3518e186e5b49b352aad9e32f3e"
+    },
+    "x86EmulatorReplacement": {
+      "path": ".tmp/ge4-x86-runtime/signed/replacement/signed.hap",
+      "bytes": 6778268,
+      "sha256": "abe7c1753754593adf31e241b7c5f21c1b2fbfb2cc1ac53aa72b6e4f8e03f567"
+    }
+  },
+  "historicalRuntimeReceipt": {
+    "path": "docs/evidence/artifacts/ge4-relink-verification-excerpt.txt",
+    "bytes": 1570,
+    "sha256": "f7b6fdf5e2f0611d07b187840328df7de8e54fb09e6e340707b0ad073362ebf2"
+  },
+  "historicalRepackagingGuide": {
+    "path": "docs/evidence/artifacts/ge4-f303-delivery-materials-20261124/repackaging.md",
+    "bytes": 5436,
+    "sha256": "3a1eba62485227acb739cf0389c38cbbaa67642e7a4f3324ab449beac9575c51"
+  }
+}

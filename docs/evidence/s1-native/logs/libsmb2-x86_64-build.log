@@ -1,0 +1,146 @@
+[1/57] Building C object lib/CMakeFiles/smb2.dir/aes.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[2/57] Building C object lib/CMakeFiles/smb2.dir/alloc.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[3/57] Building C object lib/CMakeFiles/smb2.dir/aes_apple.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[4/57] Building C object lib/CMakeFiles/smb2.dir/compat.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[5/57] Building C object lib/CMakeFiles/smb2.dir/aes128ccm.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[6/57] Building C object lib/CMakeFiles/smb2.dir/aes_reference.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[7/57] Building C object lib/CMakeFiles/smb2.dir/asn1-ber.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[8/57] Building C object lib/CMakeFiles/smb2.dir/hmac-md5.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[9/57] Building C object lib/CMakeFiles/smb2.dir/dcerpc-srvsvc.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[10/57] Building C object lib/CMakeFiles/smb2.dir/errors.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[11/57] Building C object lib/CMakeFiles/smb2.dir/hmac.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[12/57] Building C object lib/CMakeFiles/smb2.dir/dcerpc-lsa.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[13/57] Building C object lib/CMakeFiles/smb2.dir/dcerpc.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[14/57] Building C object lib/CMakeFiles/smb2.dir/init.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+In file included from E:/work/project/hy-player/entry/src/main/cpp/thirdparty/_work/src/libsmb2-5e75eebf922b338cdb548d60cffb3b997d2a12e8-x86_64/lib/init.c:68:
+E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/include/sys/errno.h:1:2: warning: redirecting incorrect #include <sys/errno.h> to <errno.h> [-W#warnings]
+#warning redirecting incorrect #include <sys/errno.h> to <errno.h>
+ ^
+1 warning generated.
+[15/57] Building C object lib/CMakeFiles/smb2.dir/sha1.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[16/57] Building C object lib/CMakeFiles/smb2.dir/md5.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[17/57] Building C object lib/CMakeFiles/smb2.dir/sha224-256.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[18/57] Building C object lib/CMakeFiles/smb2.dir/md4c.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[19/57] Building C object lib/CMakeFiles/smb2.dir/sha384-512.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[20/57] Building C object lib/CMakeFiles/smb2.dir/pdu.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[21/57] Building C object lib/CMakeFiles/smb2.dir/smb2-cmd-error.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[22/57] Building C object lib/CMakeFiles/smb2.dir/smb2-cmd-echo.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[23/57] Building C object lib/CMakeFiles/smb2.dir/smb2-cmd-close.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[24/57] Building C object lib/CMakeFiles/smb2.dir/smb2-cmd-flush.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[25/57] Building C object lib/CMakeFiles/smb2.dir/smb2-cmd-create.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[26/57] Building C object lib/CMakeFiles/smb2.dir/smb2-cmd-ioctl.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[27/57] Building C object lib/CMakeFiles/smb2.dir/ntlmssp.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[28/57] Building C object lib/CMakeFiles/smb2.dir/libsmb2.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+In file included from E:/work/project/hy-player/entry/src/main/cpp/thirdparty/_work/src/libsmb2-5e75eebf922b338cdb548d60cffb3b997d2a12e8-x86_64/lib/libsmb2.c:64:
+E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/include/sys/poll.h:1:2: warning: redirecting incorrect #include <sys/poll.h> to <poll.h> [-W#warnings]
+#warning redirecting incorrect #include <sys/poll.h> to <poll.h>
+ ^
+1 warning generated.
+[29/57] Building C object lib/CMakeFiles/smb2.dir/smb2-cmd-notify-change.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[30/57] Building C object lib/CMakeFiles/smb2.dir/smb2-cmd-logoff.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[31/57] Building C object lib/CMakeFiles/smb2.dir/smb2-cmd-lock.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[32/57] Building C object lib/CMakeFiles/smb2.dir/smb2-cmd-negotiate.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[33/57] Building C object lib/CMakeFiles/smb2.dir/smb2-cmd-oplock-break.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[34/57] Building C object lib/CMakeFiles/smb2.dir/smb2-cmd-query-directory.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[35/57] Building C object lib/CMakeFiles/smb2.dir/smb2-cmd-query-info.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[36/57] Building C object lib/CMakeFiles/smb2.dir/smb2-cmd-set-info.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[37/57] Building C object lib/CMakeFiles/smb2.dir/smb2-cmd-tree-connect.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[38/57] Building C object lib/CMakeFiles/smb2.dir/smb2-cmd-tree-disconnect.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[39/57] Building C object lib/CMakeFiles/smb2.dir/smb2-cmd-session-setup.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[40/57] Building C object lib/CMakeFiles/smb2.dir/smb2-data-filesystem-info.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[41/57] Building C object lib/CMakeFiles/smb2.dir/smb2-cmd-write.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[42/57] Building C object lib/CMakeFiles/smb2.dir/smb2-cmd-read.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[43/57] Building C object lib/CMakeFiles/smb2.dir/smb2-data-file-info.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[44/57] Building C object lib/CMakeFiles/smb2.dir/smb2-data-reparse-point.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[45/57] Building C object lib/CMakeFiles/smb2.dir/smb2-share-enum.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[46/57] Building C object lib/CMakeFiles/smb2.dir/smb3-seal.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[47/57] Building C object lib/CMakeFiles/smb2.dir/smb2-data-security-descriptor.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[48/57] Building C object lib/CMakeFiles/smb2.dir/smb2-signing.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[49/57] Building C object lib/CMakeFiles/smb2.dir/spnego-wrapper.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[50/57] Building C object lib/CMakeFiles/smb2.dir/timestamps.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[51/57] Building C object lib/CMakeFiles/smb2.dir/usha.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[52/57] Building C object lib/CMakeFiles/smb2.dir/unicode.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+[53/57] Building C object lib/CMakeFiles/smb2.dir/sync.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+In file included from E:/work/project/hy-player/entry/src/main/cpp/thirdparty/_work/src/libsmb2-5e75eebf922b338cdb548d60cffb3b997d2a12e8-x86_64/lib/sync.c:37:
+E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/include/sys/poll.h:1:2: warning: redirecting incorrect #include <sys/poll.h> to <poll.h> [-W#warnings]
+#warning redirecting incorrect #include <sys/poll.h> to <poll.h>
+ ^
+1 warning generated.
+[54/57] Building C object lib/CMakeFiles/smb2.dir/socket.c.o
+clang: warning: argument unused during compilation: '--gcc-toolchain=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm' [-Wunused-command-line-argument]
+In file included from E:/work/project/hy-player/entry/src/main/cpp/thirdparty/_work/src/libsmb2-5e75eebf922b338cdb548d60cffb3b997d2a12e8-x86_64/lib/socket.c:43:
+E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/include/sys/poll.h:1:2: warning: redirecting incorrect #include <sys/poll.h> to <poll.h> [-W#warnings]
+#warning redirecting incorrect #include <sys/poll.h> to <poll.h>
+ ^
+1 warning generated.
+[55/57] Linking C shared library lib\libsmb2.so.6.1.0
+[56/57] Creating library symlink lib/libsmb2.so.1 lib/libsmb2.so
+[56/57] Install the project...
+-- Install configuration: "Release"
+-- Up-to-date: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/x86_64/include/smb2
+-- Up-to-date: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/x86_64/include/smb2/libsmb2-dcerpc-lsa.h
+-- Up-to-date: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/x86_64/include/smb2/libsmb2-dcerpc-srvsvc.h
+-- Up-to-date: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/x86_64/include/smb2/libsmb2-dcerpc.h
+-- Up-to-date: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/x86_64/include/smb2/libsmb2-raw.h
+-- Up-to-date: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/x86_64/include/smb2/libsmb2.h
+-- Up-to-date: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/x86_64/include/smb2/smb2-errors.h
+-- Up-to-date: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/x86_64/include/smb2/smb2.h
+-- Up-to-date: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/x86_64/lib/cmake/libsmb2/FindSMB2.cmake
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/x86_64/lib/cmake/libsmb2/libsmb2-config-version.cmake
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/x86_64/lib/pkgconfig/libsmb2.pc
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/x86_64/lib/libsmb2.so.6.1.0
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/x86_64/lib/libsmb2.so.1
+-- Installing: E:/work/project/hy-player/entry/src/main/cpp/thirdparty/x86_64/lib/libsmb2.so

@@ -1,0 +1,62 @@
+11-24 12:29:46.772  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=1 event=start
+11-24 12:29:46.796  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=25 event=granted epoch=0
+11-24 12:29:46.799  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=29 event=request role=playlist method=GET
+11-24 12:29:47.096  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=325 event=bodyMatched role=playlist status=200 bytes=6701 sha256=9c4ee30ac8316563e952ed62039bc55d0e3bc45a744a14f058e5ed58622cfe54
+11-24 12:29:47.154  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=383 event=planReady bytes=4531 segmentIds=181 approved=8
+11-24 12:29:47.164  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=393 event=attachSynthetic root=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/root.m3u8
+11-24 12:29:47.178  3252  3252 I A00000/Gt1HlsAppleLazy: [a92ab112bb25e60, 0, 0] run=1 mode=apple-lazy atMs=407 event=state state=initialized
+11-24 12:29:47.224  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=454 event=open id=1 role=media-playlist resource=root.m3u8 url=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/root.m3u8
+11-24 12:29:47.225  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=455 event=read id=1 role=media-playlist resource=root.m3u8 offset=0 length=-1
+11-24 12:29:47.226  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=456 event=header id=1 role=media-playlist resource=root.m3u8 length=4531 mime=application/vnd.apple.mpegurl range=-
+11-24 12:29:47.227  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=456 event=offer id=1 role=media-playlist resource=root.m3u8 offset=0 bytes=4531
+11-24 12:29:47.227  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=457 event=data id=1 role=media-playlist resource=root.m3u8 offset=0 result=4531 acceptedTotal=4531
+11-24 12:29:47.239  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=468 event=finish id=1 role=media-playlist resource=root.m3u8 status=0 acceptedTotal=4531
+11-24 12:29:47.253  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=482 event=open id=2 role=mpegts resource=r1.ts url=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/r1.ts
+11-24 12:29:47.253  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=483 event=read id=2 role=mpegts resource=r1.ts offset=0 length=-1
+11-24 12:29:47.254  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=484 event=request role=segment method=GET index=1 attempt=1
+11-24 12:29:47.256  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=485 event=leafGet role=mpegts id=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/r1.ts
+11-24 12:29:47.447  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=677 event=bodyMatched role=segment index=1 status=200 bytes=291588 sha256=8a19a92c6846d7aec855d386df4a9ee8a12acbe068eff59f7c5955cfc3058e39
+11-24 12:29:47.448  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=677 event=leafReady bytes=291588 id=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/r1.ts
+11-24 12:29:47.448  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=678 event=header id=2 role=mpegts resource=r1.ts length=291588 mime=video/mp2t range=-
+11-24 12:29:47.449  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=678 event=offer id=2 role=mpegts resource=r1.ts offset=0 bytes=291588
+11-24 12:29:47.451  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=680 event=data id=2 role=mpegts resource=r1.ts offset=0 result=291588 acceptedTotal=291588
+11-24 12:29:47.469  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=698 event=finish id=2 role=mpegts resource=r1.ts status=0 acceptedTotal=291588
+11-24 12:29:47.470  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=699 event=close id=2 role=mpegts resource=r1.ts reads=1 acceptedTotal=291588 finishStatus=0 forced=false
+11-24 12:29:47.470  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=699 event=resourceReleased bytes=291588 id=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/r1.ts
+11-24 12:29:47.471  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=700 event=open id=3 role=mpegts resource=r2.ts url=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/r2.ts
+11-24 12:29:47.471  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=701 event=read id=3 role=mpegts resource=r2.ts offset=0 length=-1
+11-24 12:29:47.472  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=701 event=request role=segment method=GET index=2 attempt=2
+11-24 12:29:47.473  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=702 event=leafGet role=mpegts id=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/r2.ts
+11-24 12:29:47.783  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=1012 event=segmentResponse index=2 status=200 bytes=288204
+11-24 12:29:47.783  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=1012 event=leafReady bytes=288204 id=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/r2.ts
+11-24 12:29:47.784  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=1013 event=header id=3 role=mpegts resource=r2.ts length=288204 mime=video/mp2t range=-
+11-24 12:29:47.785  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=1014 event=offer id=3 role=mpegts resource=r2.ts offset=0 bytes=288204
+11-24 12:29:47.786  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=1015 event=data id=3 role=mpegts resource=r2.ts offset=0 result=288204 acceptedTotal=288204
+11-24 12:29:47.806  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=1035 event=finish id=3 role=mpegts resource=r2.ts status=0 acceptedTotal=288204
+11-24 12:29:47.806  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=1036 event=close id=3 role=mpegts resource=r2.ts reads=1 acceptedTotal=288204 finishStatus=0 forced=false
+11-24 12:29:47.806  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=1036 event=resourceReleased bytes=288204 id=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/r2.ts
+11-24 12:29:47.806  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=1036 event=open id=4 role=mpegts resource=r3.ts url=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/r3.ts
+11-24 12:29:47.807  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=1036 event=read id=4 role=mpegts resource=r3.ts offset=0 length=-1
+11-24 12:29:47.807  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=1036 event=request role=segment method=GET index=3 attempt=3
+11-24 12:29:47.808  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=1037 event=leafGet role=mpegts id=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/r3.ts
+11-24 12:29:48.956  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=2185 event=segmentResponse index=3 status=200 bytes=293280
+11-24 12:29:48.960  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=2190 event=leafReady bytes=293280 id=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/r3.ts
+11-24 12:29:48.962  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=2191 event=header id=4 role=mpegts resource=r3.ts length=293280 mime=video/mp2t range=-
+11-24 12:29:48.962  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=2191 event=offer id=4 role=mpegts resource=r3.ts offset=0 bytes=293280
+11-24 12:29:48.963  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=2192 event=data id=4 role=mpegts resource=r3.ts offset=0 result=293280 acceptedTotal=293280
+11-24 12:29:48.987  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=2216 event=finish id=4 role=mpegts resource=r3.ts status=0 acceptedTotal=293280
+11-24 12:30:02.109  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=15338 event=state state=prepared
+11-24 12:30:02.109  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=15338 event=prepared durationMs=1800000 video=400x300
+11-24 12:30:02.136  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=15366 event=firstFrame video=400x300
+11-24 12:30:02.181  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=15411 event=state state=playing
+11-24 12:30:04.891  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=18120 event=stop reason=button firstFrame=true
+11-24 12:30:04.891  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=18121 event=delegateStopped pendingClose=2
+11-24 12:30:04.891  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=18121 event=resourceReleased bytes=4531 id=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/root.m3u8
+11-24 12:30:04.892  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=18121 event=resourceReleased bytes=293280 id=https://127.0.0.1:1/gt1-hls-vod/00000000000000000000000000000001/r3.ts
+11-24 12:30:04.892  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=18121 event=forceDispose id=1 role=media-playlist resource=root.m3u8 reads=1 acceptedTotal=4531 finishStatus=0 forced=true
+11-24 12:30:04.892  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=18121 event=forceDispose id=4 role=mpegts resource=r3.ts reads=1 acceptedTotal=293280 finishStatus=0 forced=true
+11-24 12:30:04.905  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=18134 event=retired networkAllowed=false
+11-24 12:30:04.905  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=18134 event=grantCleared saved=true
+11-24 12:30:05.130  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=18359 event=playerStop state=playing
+11-24 12:30:05.141  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=18370 event=release
+11-24 12:30:05.141  3252  3252 I A00000/Gt1HlsAppleLazy: run=1 mode=apple-lazy atMs=18370 event=runClosed playerCreated=true

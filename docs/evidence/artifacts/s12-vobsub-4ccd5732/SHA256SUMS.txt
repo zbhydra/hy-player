@@ -1,0 +1,3 @@
+d5329f489df672eca8f7e29525de440a07dc5c39b1aef781d0f5be34e11cae5d *device-check.json
+3fcee778a4fb998ae2ebf42823ec19c0b39e3b58c3f5d552177163d7f624ae50 *microdvd-cancel.png
+7855ac74c47dc488a0d6d0274afc0591a126e7440e718a755053b6dfab53dadc *vobsub-samples.png

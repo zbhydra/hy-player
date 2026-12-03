@@ -1,0 +1,12 @@
+component=ffmpeg
+version=9.0.2
+source_sha256=8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e
+license=LGPL-2.1-or-later (--disable-gpl --disable-nonfree)
+abi=arm64-v8a
+built_at_utc=2026-11-10T03:25:40Z
+sdk_native=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native
+sdk_metadata=26.0.0.105
+clang=OHOS (dev) clang version 15.0.4 (llvm-project 00dcd9ccdb860908f60ff11b32239084b0908a08)
+host_cc=gcc (GCC) 16.2.0
+configure_or_cmake=--target-os=linux --arch=aarch64 --cpu=armv8-a --enable-cross-compile --enable-shared --disable-static --disable-gpl --disable-nonfree --disable-autodetect --disable-network --disable-everything --enable-zlib --enable-demuxer=mov,matroska,avi,asf,flv,mpegps,mpegts,sup,vobsub,ogg,wav,flac,mp3,aac --enable-parser=h264,hevc,mpeg4video,mpegvideo,aac,ac3,dca,flac,opus,vorbis,mpegaudio --enable-bsf=h264_mp4toannexb,hevc_mp4toannexb,aac_adtstoasc --enable-decoder=h264,hevc,mpeg4,mpeg2video,vc1,wmv3,rv40,aac,ac3,eac3,dca,flac,opus,vorbis,mp3,pcm_s16le,pcm_s24le,pcm_s32le,pcm_f32le,pcm_alaw,pcm_mulaw,pgssub,dvdsub --enable-protocol=file,pipe --disable-programs --disable-doc --disable-debug --disable-avdevice --disable-avfilter --disable-hardcoded-tables --extra-cflags='-O2 -fPIC -ffunction-sections -fdata-sections' --extra-ldflags='-fuse-ld=lld --rtlib=compiler-rt -Wl,--gc-sections -Wl,-z,relro,-z,now -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384 -Wl,--enable-new-dtags -Wl,--exclude-libs,ALL' --cc=/e/work/project/hy-player/scripts/native/toolchain/ohos-clang-arm64.sh
+notes=manual relink after rpath double-expansion fix; configure used --host-os=linux

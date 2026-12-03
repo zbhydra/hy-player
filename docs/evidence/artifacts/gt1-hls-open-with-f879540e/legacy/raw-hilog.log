@@ -1,0 +1,22 @@
+11-24 18:05:35.287  4415  4415 I A00000/EntryAbility: [a92ab1616f2620b, 2b9de10, 26ede16] Ability onNewWant
+11-24 18:05:35.288  4415  4415 I A00000/ExternalOpen: [a92ab1616f2620b, 2b9de10, 26ede16] external open queued kind=network
+11-24 18:05:35.489  4415  4415 I A00000/HlsOpenProbe: [a92ab1616f2620b, 9e9331, 203ec61] event=dialog offer=1
+11-24 18:05:38.730  4415  4415 I A00000/HlsOpenProbe: event=decision choice=open
+11-24 18:05:38.765  4415  4415 I A00000/AvProbe: setVideoScaleType stored: no player type=2
+11-24 18:05:38.845  4415  4415 I A00000/AvProbe: createAVPlayer ok state=idle surfaces=false
+11-24 18:05:38.846  4415  4415 I A00000/AvProbe: RENDER clear reason=source-switch
+11-24 18:05:38.846  4415  4415 I A00000/HlsOpenProbe: event=legacyOriginHeadOffline id=11
+11-24 18:05:38.848  4415  4415 I A00000/AvProbe: PLAYER error code=5411003 category=RETRY stage=open
+11-24 18:05:38.849  4415  4415 I A00000/AvProbe: PLAYER state idle -> error open-failed
+11-24 18:05:38.853  4415  4415 I A00000/AvProbe: RENDER clear reason=error
+11-24 18:05:38.853  4415  4415 I A00000/AvProbe: RENDER clear reason=error
+11-24 18:05:38.923  4415  4415 I A00000/AvProbe: SURFACE attach idLen=13 lease=lease-1 epoch=1 fence=1 same=false
+11-24 18:05:38.923  4415  4415 I A00000/AvProbe: SURFACE apply deferred: state=idle epoch=1 lease=lease-1
+11-24 18:05:38.923  4415  4415 I A00000/AvProbe: SURFACE attach idLen=13 lease=lease-1 epoch=1 fence=1 same=true
+11-24 18:05:38.923  4415  4415 I A00000/AvProbe: SURFACE apply deferred: state=idle epoch=1 lease=lease-1
+11-24 18:05:42.111  4415  4415 I A00000/AvProbe: PLAYER state error -> releasing release-requested
+11-24 18:05:42.111  4415  4415 I A00000/AvProbe: release() requested; queued behind in-flight operations
+11-24 18:05:42.113  4415  4415 I A00000/AvProbe: release() call
+11-24 18:05:42.114  4415  4415 I A00000/AvProbe: RENDER clear reason=release
+11-24 18:05:42.130  4415  4415 I A00000/AvProbe: release() resolved attempt=0
+11-24 18:05:42.131  4415  4415 I A00000/AvProbe: PLAYER state releasing -> released release

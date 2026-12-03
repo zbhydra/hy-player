@@ -1,0 +1,13 @@
+{
+  "pid": 3759,
+  "fixtureSha256": "ea0262cbe938822c0b248c5c407b5edf95b578d6c5f144bd046b06c9cf3bb202",
+  "file": "surface.png",
+  "bounds": [
+    0,
+    558,
+    1320,
+    1674
+  ],
+  "brightSaturatedPixelsAt64x36": 1383,
+  "sha256": "d38ff2610a30a14f6154b58ddf38a108fcda429ff3e40bf0fb0f0bef653630b3"
+}

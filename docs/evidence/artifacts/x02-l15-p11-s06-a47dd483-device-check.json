@@ -1,0 +1,77 @@
+{
+  "package_sha256": "a47dd483992b868d0a013734289530f06ed5acff036b6e446ba3c47eb5a56dd0",
+  "sdk_api": 26,
+  "build_duration_ms": 25567,
+  "inputs": 2050,
+  "reviewed_source_files": 4,
+  "x02": {
+    "enable_and_revoke_in_settings": true,
+    "cold_restart_changed_pid": true,
+    "local_only_after_cold": true,
+    "remote_request_tested": false,
+    "consent_host_cases": 20,
+    "queue_host_cases": 95
+  },
+  "l15": {
+    "synthetic_library_size": 10000,
+    "old_lookup_predicate_calls": 50005000,
+    "index_rows_visited": 10000,
+    "media_probes_before_and_after": 10000,
+    "authorized_m3u8_bytes": 81,
+    "export_sha256": "4ca686b311d2e200813a1ec04e59e5f33dad2b5b8be9e98dd35daa0689c5a527",
+    "export_crc32": "23c4c35f",
+    "export_entry_duration_seconds": 52,
+    "file_basename_only": true,
+    "cancel_retained_existing_sha256": true,
+    "export_host_cases": 13,
+    "sandbox_host_cases": 8,
+    "keep_host_cases": 22,
+    "shared_host_cases": 66
+  },
+  "p11": {
+    "file_repeat_current": true,
+    "seek_before_eos_ms": 46872,
+    "natural_eos": true,
+    "rewind_requested_ms": 0,
+    "rewind_sdk_position_ms": 83,
+    "played_after_rewind": true
+  },
+  "s06_local": {
+    "retained_package": "a47dd483992b868d0a013734289530f06ed5acff036b6e446ba3c47eb5a56dd0",
+    "video_size": [
+      640,
+      360
+    ],
+    "mp4": {
+      "supplied_text_tracks": 2,
+      "sdk_tracks": 2,
+      "sdk_subtitle_tracks": 0,
+      "external_srt_text": "S06 FILE 3",
+      "sdk_anchor_ms": 5777,
+      "burned_in_ms": 5792,
+      "source_frame": 139
+    },
+    "mkv": {
+      "supplied_text_tracks": 2,
+      "sdk_tracks": 4,
+      "embedded_subtitle_tracks": 2,
+      "zho_track": 3,
+      "zho_text": "S06 中文 4",
+      "same_route_seek_requested_ms": 8094,
+      "burned_in_ms": 9375,
+      "source_frame": 225,
+      "eng_track_selected_after_clear": 2,
+      "eng_text_seen_in_samples": false,
+      "clear_all_confirmed": false,
+      "no_track_control_tested": false
+    }
+  },
+  "cleanup": {
+    "main_retained": true,
+    "only_local": true,
+    "system_language": true,
+    "keep_queue": false,
+    "combined_run_stop_and_hdc_cleanup_verified": true,
+    "later_local_subtitle_run_stop_and_hdc_cleanup_verified": true
+  }
+}

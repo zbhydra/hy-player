@@ -1,0 +1,176 @@
+{
+  "signedHapSha256": "2c7bf97e3284f6338feef0cfab2e49c37dc2e525f42a845bf38d31c79d82992c",
+  "pid": 3135,
+  "rawLogSha256": "5c6c8ce9e3d13b281cec7810108d99c1effcf605123b0e7000c633b45c4b672d",
+  "controlledOneStart": true,
+  "naturalEndOfStream": {
+    "complete24FrameFixture": true,
+    "framesSubmitted": 24,
+    "nativeImageCount": 24,
+    "matchingFixtureImages": true,
+    "observedImages": [
+      {
+        "marker": 0,
+        "ptsUs": 0,
+        "generation": 0
+      },
+      {
+        "marker": 1,
+        "ptsUs": 83333,
+        "generation": 0
+      },
+      {
+        "marker": 2,
+        "ptsUs": 166666,
+        "generation": 0
+      },
+      {
+        "marker": 3,
+        "ptsUs": 250000,
+        "generation": 0
+      },
+      {
+        "marker": 4,
+        "ptsUs": 333333,
+        "generation": 0
+      },
+      {
+        "marker": 5,
+        "ptsUs": 416666,
+        "generation": 0
+      },
+      {
+        "marker": 6,
+        "ptsUs": 500000,
+        "generation": 0
+      },
+      {
+        "marker": 7,
+        "ptsUs": 583333,
+        "generation": 0
+      },
+      {
+        "marker": 8,
+        "ptsUs": 666666,
+        "generation": 0
+      },
+      {
+        "marker": 9,
+        "ptsUs": 750000,
+        "generation": 0
+      },
+      {
+        "marker": 10,
+        "ptsUs": 833333,
+        "generation": 0
+      },
+      {
+        "marker": 11,
+        "ptsUs": 916666,
+        "generation": 0
+      },
+      {
+        "marker": 12,
+        "ptsUs": 1000000,
+        "generation": 0
+      },
+      {
+        "marker": 13,
+        "ptsUs": 1083333,
+        "generation": 0
+      },
+      {
+        "marker": 14,
+        "ptsUs": 1166666,
+        "generation": 0
+      },
+      {
+        "marker": 15,
+        "ptsUs": 1250000,
+        "generation": 0
+      },
+      {
+        "marker": 16,
+        "ptsUs": 1333333,
+        "generation": 0
+      },
+      {
+        "marker": 17,
+        "ptsUs": 1416666,
+        "generation": 0
+      },
+      {
+        "marker": 18,
+        "ptsUs": 1500000,
+        "generation": 0
+      },
+      {
+        "marker": 19,
+        "ptsUs": 1583333,
+        "generation": 0
+      },
+      {
+        "marker": 20,
+        "ptsUs": 1666666,
+        "generation": 0
+      },
+      {
+        "marker": 21,
+        "ptsUs": 1750000,
+        "generation": 0
+      },
+      {
+        "marker": 22,
+        "ptsUs": 1833333,
+        "generation": 0
+      },
+      {
+        "marker": 23,
+        "ptsUs": 1916666,
+        "generation": 0
+      }
+    ],
+    "allEosFlags": {
+      "video_eos_in": 1,
+      "video_eos_out": 1,
+      "audio_eos_in": 1,
+      "audio_eos_out": 1
+    },
+    "stopOrigin": "none",
+    "nativeRunReturn": "ok",
+    "nativeRunOperation": "",
+    "nativeOwnersReleased": true,
+    "audioAccessUnits": 95,
+    "pcmFramesDecoded": 97280,
+    "pcmFramesDelivered": 97280,
+    "fixtureAudioComplete": true,
+    "firstSilenceRendererFrame": 25374,
+    "lastMediaEndRendererFrame": 105296,
+    "totalSilenceRendererFrames": 18628,
+    "inferredInteriorSilenceFrames": 8016
+  },
+  "userStop": {
+    "clicked": false,
+    "initialEnabled": "false",
+    "terminalEnabled": "false",
+    "exactPackageGate": "ready-gated",
+    "publishesLegacyReady": false,
+    "verified": false
+  },
+  "timing": {
+    "nativeDiagnosticCode": 4,
+    "nativeReason": "audio timestamp lag",
+    "strictConfirmedPairs": 0,
+    "limitUs": 150000,
+    "nativeMaximumConfirmedLagUpperUs": null,
+    "nativeFirstRejectedLagUpperUs": 452667,
+    "legacyDeadlinePairs": 0,
+    "pairsPastLegacyDeadline": 0,
+    "nativeAllStrictPairs": false,
+    "rawRendererFrameReceiptsCannotRecreateMediaPositionsAfterInteriorSilence": true,
+    "confirmedPairLagRecomputedFromRawReceipts": null,
+    "terminalUiText": "Timing diagnostics incomplete. See the K15ContinuousAv log."
+  },
+  "guestRestoredAndCleaned": true,
+  "runnerError": null
+}

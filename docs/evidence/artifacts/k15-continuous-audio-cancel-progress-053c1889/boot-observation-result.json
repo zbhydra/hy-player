@@ -1,0 +1,18 @@
+{
+  "result": "official-target-and-guest-boot-ready",
+  "ownedHostPid": 33548,
+  "guestBootWindowSeconds": 900,
+  "postBootRegistrationWindowSeconds": 220,
+  "finalSecondsAfterStart": 84.4,
+  "lastState": {
+    "hDcTargets": "127.0.0.1:5555",
+    "bootCompleted": "true",
+    "launcherGuestBootComplete": true
+  },
+  "launcherBootComplete": {
+    "source": "Emulator.log",
+    "time": "2026-11-24T18:57:13.317+08:00",
+    "secondsAfterStart": 76.899,
+    "event": "guest-boot-complete"
+  }
+}

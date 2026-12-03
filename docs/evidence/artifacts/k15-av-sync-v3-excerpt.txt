@@ -1,0 +1,7 @@
+K-15 independent API 26 A/V probe v3, 2026-11-22
+Synthetic 2 s video, 12 fps. Captured markers in order 0 through 23.
+Video preroll: held PTS 0 for startup, elapsed 40329 us, presented frames 0.
+Final video PTS 1916666 us, raw audio renderer position 2012667 us.
+Raw-clock lag maximum and final value 96001 us; fixture threshold 150000 us.
+Audio renderer tail 97632, actual media tail 97280. AAC input EOS, AAC output EOS and video EOS.
+finish cases=1 passed=1

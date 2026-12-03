@@ -1,0 +1,57 @@
+{
+  "package_sha256": "4be3872474b78d6881f8ed5018f01ee8a3c3cab38b9faaa66026d902f1056872",
+  "sdk_api": 26,
+  "build_duration_ms": 13596,
+  "t08_playback_preview": {
+    "playback_row_accessibility_id": 602,
+    "description_text_accessibility_id": 603,
+    "text_by_scope_and_step": {
+      "basic_before": "播放摘要。",
+      "detailed": "播放摘要和 0 条近期记录。",
+      "basic_after": "播放摘要。"
+    },
+    "recent_event_count": 0
+  },
+  "n18_saved_report": {
+    "https_input_focused": true,
+    "sdk_go_key": 2054,
+    "go_count": 1,
+    "tcp_connected_ms": 5,
+    "tls_connected_ms": 322,
+    "picker_opened": true,
+    "save_confirmed": true,
+    "report_removed": true,
+    "saved_file_bytes": 410,
+    "schema_version": 1,
+    "sections": [
+      "dns",
+      "head",
+      "network",
+      "schemaVersion"
+    ],
+    "network_fields": [
+      "bearer",
+      "internet",
+      "metered",
+      "validated"
+    ],
+    "dns_fields": [
+      "durationMs",
+      "outcome"
+    ],
+    "head_fields": [
+      "durationMs",
+      "outcome",
+      "status",
+      "timings"
+    ],
+    "dns_duration_ms": 15,
+    "head_duration_ms": 518,
+    "head_http_status": 200,
+    "has_raw_url": false,
+    "has_raw_ip": false,
+    "has_raw_dns": false,
+    "restored_local_only": true,
+    "emulator_stopped": true
+  }
+}

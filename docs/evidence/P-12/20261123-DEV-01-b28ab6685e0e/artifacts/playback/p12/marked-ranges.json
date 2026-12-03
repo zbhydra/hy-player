@@ -1,0 +1,38 @@
+[
+  {
+    "button": "片头起点",
+    "position": {
+      "requestedMs": 4067,
+      "actualMs": 4067,
+      "line": "11-23 17:37:18.375  3173  3173 I A00000/AvProbe: seekDone requested=4067ms actual=4067ms state=paused"
+    },
+    "status": "片头起点 0:04，等待终点 · 片尾未设置"
+  },
+  {
+    "button": "片头终点",
+    "position": {
+      "requestedMs": 9533,
+      "actualMs": 9583,
+      "line": "11-23 17:37:31.719  3173  3173 I A00000/AvProbe: seekDone requested=9533ms actual=9583ms state=paused"
+    },
+    "status": "片头 0:04–0:09 · 片尾未设置"
+  },
+  {
+    "button": "片尾起点",
+    "position": {
+      "requestedMs": 19800,
+      "actualMs": 19800,
+      "line": "11-23 17:37:44.802  3173  3173 I A00000/AvProbe: seekDone requested=19800ms actual=19800ms state=paused"
+    },
+    "status": "片头 0:04–0:09 · 片尾起点 0:19，等待终点"
+  },
+  {
+    "button": "片尾终点",
+    "position": {
+      "requestedMs": 25400,
+      "actualMs": 25458,
+      "line": "11-23 17:37:57.487  3173  3173 I A00000/AvProbe: seekDone requested=25400ms actual=25458ms state=paused"
+    },
+    "status": "片头 0:04–0:09 · 片尾 0:19–0:25"
+  }
+]

@@ -1,0 +1,63 @@
+{
+  "seals": [
+    {
+      "sha256": "f4156f1cfbbf60658d0a946d1b3c642b226bf69a49c87b210b319d99879f0c89",
+      "members": 23
+    },
+    {
+      "sha256": "62a1db209cdd88d568b8818b17ab9e35c7b753412632163524e22ed17e95b542",
+      "members": 13
+    }
+  ],
+  "candidateSourceSha256": "58ac53e1d3efd907fe90ee1e8b5d98ebb91d15676872e50c0c1b46694afe82ff",
+  "hostPasses": {
+    "normalRemovalAndRecovery": 11,
+    "migration": 17
+  },
+  "build": {
+    "sdkVersion": "26.0.0.105",
+    "pinnedSdkInputs": {
+      "ets/oh-uni-package.json": "250b53f383be634ada496cfb4a1cbebd1e7ad6f14f44fd136ca55d2d9a35acab",
+      "native/oh-uni-package.json": "3dbc4a06ffd3b1be6b45c3c346a7900ca42f8a81a5b0454dc7f5cc1e5a9509a8",
+      "ets/api/@ohos.data.relationalStore.d.ts": "22ac0c2fba7c5ab6caa658399f14d5b26953757370aad3a2d30aebb9304047cc",
+      "ets/api/@ohos.security.asset.d.ts": "64bcd492d4c03e8507afd6da87c14b4cc0f88f4c8feacfeba04649244ed68d32"
+    },
+    "candidateSourceSha256": "58ac53e1d3efd907fe90ee1e8b5d98ebb91d15676872e50c0c1b46694afe82ff",
+    "packages": {
+      "debug": {
+        "file": "hyplayer-x04-playlist-media-removal-debug-unsigned.hap",
+        "sha256": "9ee55a8e57ec21291a3c7d851a7a7ed1b3337c92f6e5af15a034a3099d9200c3",
+        "bytes": 24981541
+      },
+      "release": {
+        "file": "hyplayer-x04-playlist-media-removal-release-unsigned.hap",
+        "sha256": "3302e7b4b49ae9801f3ea6e8ad08b22bf6f4fa62e153a1ee093ac8ef5f64bb2d",
+        "bytes": 16347467
+      }
+    }
+  },
+  "packageProofSha256": "aec87bfc9abc81d8d96baa8c7d1225fc87655250cb0245ee9e0fc41359d17c79",
+  "cleanup": {
+    "removed": {
+      "sdk-project": {
+        "files": 2752,
+        "bytes": 294644846
+      },
+      "hvigor-user": {
+        "files": 1077,
+        "bytes": 17526431
+      }
+    },
+    "removedFiles": 3829,
+    "removedRegenerableBytes": 312171277,
+    "detachedJunctions": [
+      "hvigor-user/project_caches/1eba6a2248e2fae0373ef77d1978185c/workspace/node_modules/@ohos/hvigor",
+      "hvigor-user/project_caches/1eba6a2248e2fae0373ef77d1978185c/workspace/node_modules/@ohos/hvigor-ohos-plugin",
+      "sdk-project/entry/build/default/outputs/default/symbol/release/arm64-v8a",
+      "sdk-project/entry/build/default/outputs/default/symbol/release/x86_64",
+      "sdk-project/entry/oh_modules/libcapability.so",
+      "sdk-project/entry/oh_modules/libsubtitlepgs.so"
+    ],
+    "sdkToolTargetsPreserved": 2
+  }
+}

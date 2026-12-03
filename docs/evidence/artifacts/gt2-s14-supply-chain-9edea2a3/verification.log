@@ -1,0 +1,3 @@
+Signed HAP 9edea2a3f94b7af98dadc2b8d94cd0419c9f479318a7e92f272cab18888d36d4: 32 archive files, 10 ELFs, 12 license copies, 51 frozen source inputs
+SBOM-arm64-v8a.cdx.json passed CycloneDX 1.6 schema, member hashes and ELF closure.
+SBOM-x86_64.cdx.json passed CycloneDX 1.6 schema, member hashes and ELF closure.

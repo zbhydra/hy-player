@@ -1,0 +1,22 @@
+--- a/entry/src/main/ets/engine/CheckedHlsTransport.ets
++++ b/entry/src/main/ets/engine/CheckedHlsTransport.ets
+@@ -101,7 +101,7 @@
+         this.preview.verifyBody(target, body);
+       } catch (err) {
+         this.preview.reportGateFailure(target, err instanceof ByteReadError ? err.failure : ByteReadFailure.IO);
+-        throw err;
++        throw err as Error;
+       }
+       this.remainingTime(current);
+       return body;
+--- a/entry/src/main/ets/features/privacy/NetworkConsentHttp.ets
++++ b/entry/src/main/ets/features/privacy/NetworkConsentHttp.ets
+@@ -86,7 +86,7 @@
+       exchange = request.request(target, options);
+     } catch (err) {
+       preview.trace(ordinal, 'sdkDispatchThrew');
+-      throw err;
++      throw err as Error;
+     }
+     pending = true;
+     preview.trace(ordinal, 'sdkDispatch');

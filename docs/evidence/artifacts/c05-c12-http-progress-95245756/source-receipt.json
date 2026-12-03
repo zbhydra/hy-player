@@ -1,0 +1,26 @@
+{
+  "baseStageSealSha256": "97ca098bd2287596a5cad05ad2fbdb1afa94db56a32b3edbbce1ff15b1bc2342",
+  "baseSourceSha256": "0d1838a8cab242ce2cd41f994f29146fea56bac2d9ae0e2c393cd6c997686b2e",
+  "patchSha256": "1aa31c3dfbea5ae0f80bbe5dba41a69ce12bf340b6d9500cbc237adb47695a5b",
+  "candidateSourceSha256": "952457563a645b120d4d9a6e007e1ec0e88bf8ffde268b69a484c2b4c6d3789b",
+  "sourceInputs": 2082,
+  "scope": [
+    "entry/src/main/ets/features/player/CastHttpConnection.ets"
+  ],
+  "hostPasses": {
+    "request": 15,
+    "authority": 15,
+    "cast": 27,
+    "adapter": 6,
+    "observation": 5,
+    "connection": 17
+  },
+  "controlledAdditionalCastPasses": 27,
+  "headTimeoutMs": 5000,
+  "responseProgressTimeoutMs": 30000,
+  "completeGetObservedAtVirtualMs": 80000,
+  "noProgressAtDeadlineRejectedWithDelayedTimer": true,
+  "predecessorSdkCompiled": true,
+  "successorSdkCompiled": false,
+  "peerPolicyVerified": false
+}

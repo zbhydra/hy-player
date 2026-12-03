@@ -1,0 +1,13 @@
+{
+  "probeAbsent": true,
+  "layoutAbsent": true,
+  "temporarySurfaceAbsent": true,
+  "retainedMainSignedAssociation": "f303a4c9309a998ecc4e5e6806e8dcbf5044e36160c8b3b81ebd70e7f8b38ea5",
+  "mainMetadataReadOnlyBeforeAfter": {
+    "bundleName": "com.hy.player",
+    "versionName": "1.0.0",
+    "versionCode": 1000000,
+    "debug": true
+  },
+  "mainMetadataReadOnlyMatches": true
+}

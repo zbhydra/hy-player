@@ -1,0 +1,9 @@
+{
+  "pid": 3537,
+  "sdk": "11-25 15:49:47.144  3537  3537 I A00000/AvProbe: release() resolved attempt=0",
+  "controller": "11-25 15:49:47.145  3537  3537 I A00000/PlayerPage: window playback controller release resolved",
+  "fileClose": "11-25 15:49:47.152  3537  3537 I A00000/PlayerPage: window playback fd close confirmed=true",
+  "sdkBeforeControllerAndFileInDeviceLog": true,
+  "miniGone": true,
+  "underlyingFilesControl": null
+}

@@ -1,0 +1,6 @@
+L-13 API 26 synthetic M3U, 2026-11-22
+System FILE picker: two items associated separately.
+Default selected count 0. Selected B then A. Imported order A then B, as listed in the M3U.
+A reached 0:02 / 0:06. B reached 0:02 / 0:04.
+21:22:07.245 startRenderFrame
+21:23:26.744 startRenderFrame

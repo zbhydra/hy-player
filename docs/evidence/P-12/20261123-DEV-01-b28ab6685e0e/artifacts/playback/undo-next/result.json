@@ -1,0 +1,54 @@
+{
+  "status": "verified",
+  "origin": "device",
+  "kind": "outro",
+  "pid": "3173",
+  "markedRangeMs": [
+    19800,
+    25458
+  ],
+  "seeks": [
+    {
+      "requestIndex": 4,
+      "requestedMs": 47800,
+      "fromMs": 21111,
+      "durationMs": 48000,
+      "reason": "verified",
+      "requestAt": "11-23 17:38:46.451",
+      "doneIndex": 6,
+      "callbackMs": 47800,
+      "positionMs": 47800,
+      "sdkState": "playing",
+      "doneAt": "11-23 17:38:46.730"
+    },
+    {
+      "requestIndex": 9,
+      "requestedMs": 0,
+      "fromMs": 47908,
+      "durationMs": 48000,
+      "reason": "verified",
+      "requestAt": "11-23 17:38:48.430",
+      "doneIndex": 12,
+      "callbackMs": 0,
+      "positionMs": 0,
+      "sdkState": "paused",
+      "doneAt": "11-23 17:38:48.490"
+    },
+    {
+      "requestIndex": 14,
+      "requestedMs": 21069,
+      "fromMs": 41,
+      "durationMs": 48000,
+      "reason": "verified",
+      "requestAt": "11-23 17:38:48.596",
+      "doneIndex": 16,
+      "callbackMs": 21069,
+      "positionMs": 21083,
+      "sdkState": "playing",
+      "doneAt": "11-23 17:38:48.771"
+    }
+  ],
+  "unmatchedSeekCallbacks": 0,
+  "originDeltaMs": 42,
+  "reason": "verified_restore_in_marked_range"
+}

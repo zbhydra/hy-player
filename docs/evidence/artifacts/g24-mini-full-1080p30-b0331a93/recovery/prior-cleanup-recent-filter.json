@@ -1,0 +1,16 @@
+{
+  "hostAt": "2026-11-25T14:43:02.010+08:00",
+  "point": [
+    337,
+    583
+  ],
+  "node": {
+    "type": "Text",
+    "text": "最近播放",
+    "description": "",
+    "bounds": "[223,517][452,649]",
+    "visible": "true",
+    "enabled": "true"
+  },
+  "ack": "No Error"
+}

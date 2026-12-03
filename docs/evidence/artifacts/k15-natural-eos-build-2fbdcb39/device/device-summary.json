@@ -1,0 +1,14 @@
+{
+  "pid": 3102,
+  "launcherReachedProbePage": true,
+  "engineAFirstFrameBeforeHandoff": true,
+  "handoffAcknowledgedBeforeNativeReady": true,
+  "stablePausedPositionMs": 500,
+  "resumedPositionMs": 1200,
+  "nativeStopCleanupAcknowledged": true,
+  "engineAFirstFrameAfterNativeStop": true,
+  "naturalErrors": [
+    "11-26 19:03:10.866  3102  3102 E A00000/ProbePage: native local playback code=10 native=0 errno=0 operation=noncontiguous PCM presentation time"
+  ],
+  "naturalPositionMs": 1600
+}

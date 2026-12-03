@@ -1,0 +1,32 @@
+{
+  "review": "Independently approved observed two-resource scope",
+  "originalBuildManifest": {
+    "entriesChecked": 49,
+    "sha256": "6126bb63851a4126601ec67c1e4ae3eb2541be3d99ecfb6d9c1ec3e492357bcf"
+  },
+  "originalSourceManifest": {
+    "entriesChecked": 37,
+    "sha256": "f4ff018a0afe9bbdee3ca11ff9985d4ed82f60f166e9caef5e68880cb287a6bb"
+  },
+  "originalDeviceManifest": {
+    "entriesChecked": 21,
+    "sha256": "f3f9d3b76a8a46008be130f1ee2c68e98dbb2d47ac5efc1567586efa8f8aaa3e",
+    "summarySha256": "5b3a2833a7967a90a51a15c70304ba873424b496961cdfb7177b528ef5fd84ec"
+  },
+  "retainedHostProbe": {
+    "path": ".tmp/gt1-hls-apple-remote-root-20261124/gt1-hls-apple-root-signed.hap",
+    "sha256": "7ed311e448291aeaed3eebce5b007664a8e39950b393b9ea195b00bb9d8e99d3",
+    "unsignedPath": ".tmp/gt1-hls-apple-remote-root-20261124/gt1-hls-apple-root-unsigned.hap",
+    "unsignedSha256": "22f5024b04a98f8fbffe3e9f73f83dd0a514438431dc69d05bb40dd7b1a73480",
+    "verifiedCommonPayloadEntries": 8
+  },
+  "rawHilog": {
+    "path": "trial/raw-hilog.log",
+    "lines": 49,
+    "sha256": "53166f5a3425ad38087abab468710d9bc4d505103a99e8929aecf38d89dff999"
+  },
+  "retainedMainHostPackage": {
+    "path": ".tmp/s12-pixelmap-main-20261123/s12-pixelmap-main-debug-signed.hap",
+    "sha256": "f303a4c9309a998ecc4e5e6806e8dcbf5044e36160c8b3b81ebd70e7f8b38ea5"
+  }
+}

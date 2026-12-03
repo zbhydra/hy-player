@@ -1,0 +1,39 @@
+{
+  "pid": 3559,
+  "run": 1,
+  "signedHapSha256": "7ed311e448291aeaed3eebce5b007664a8e39950b393b9ea195b00bb9d8e99d3",
+  "rawHilogSha256": "53166f5a3425ad38087abab468710d9bc4d505103a99e8929aecf38d89dff999",
+  "surface": null,
+  "surfaceCaptureError": null,
+  "stopAction": {
+    "trigger": "scope-refusal",
+    "hostOffsetAfterConsentCommandMs": 1925
+  },
+  "eventCount": 49,
+  "actualTerminal": [
+    {
+      "run": 1,
+      "atMs": 1905,
+      "event": "stop",
+      "reason": "button",
+      "firstFrame": "false"
+    },
+    {
+      "run": 1,
+      "atMs": 1913,
+      "event": "retired",
+      "networkAllowed": "false"
+    },
+    {
+      "run": 1,
+      "atMs": 1914,
+      "event": "grantCleared",
+      "saved": "true"
+    },
+    {
+      "run": 1,
+      "atMs": 1925,
+      "event": "release"
+    }
+  ]
+}

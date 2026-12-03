@@ -1,0 +1,25 @@
+{
+  "signedHapSha256": "53e5bad5c29578aabcf607aba3bdaa66648b3525f6762fa5266ac7d4d2d1e8f3",
+  "sourceSha256": "8dc00da465c3832594a8db3e86dcd5daf87456f201a93818fb22db3f4f4604a7",
+  "sdkSealSha256": "1464495de1c499fadf38d57ec61a42e565107470b7a8ad2fd052640ac1f2c2ec",
+  "independentPackageSealSha256": "85c17fac9b4f79b5978e449efe8f28c34a09b4a81e6440a48453912414f12c5d",
+  "deviceSealSha256": "3b8d666c6868d93815b481f5d3a16ee1762c65ed22411c9a48c738ea96f4897a",
+  "verifiedMemberCounts": {
+    "device": 94,
+    "sdk": 31,
+    "independentPackage": 4
+  },
+  "rawDeviceSha256": {
+    "spring-device-observations.json": "186908a3768fd5f2f71f7092262cab5ad3be6bcddd7cb6130713ff32e10a5398",
+    "normal-route-proof.json": "da4b38fc1462975facca28ed5720f6ecbe9faaf6018e899874d0ef40d873c598",
+    "paused-time-comparison.json": "b6b4dfcf052a6c5c0ecd2217bd9ca219e451853ac959bfc8debfcc8c4023bfdf",
+    "restored-main.json": "bf9ac88565f243658852f4254401cb8920c7511cb9628ebbf09315067be4cc61",
+    "restored-preferences.json": "803b7730df32fe3acd30f533560b560ede94afd207e4e127a6853f7fe0792234",
+    "stop-and-hdc.json": "94a9fad181b7352981e045e8b9de1a335ae063489a257b3bc94830e31d705cd8",
+    "owned-paths-clean.json": "02d71e91714bd9e1a18c9018f23d036ebcabd61441ea5c2d83c9977cccbeed7f"
+  },
+  "independentReportSha256": {
+    "install-review.json": "4158a93916ea2a68ae7c91d05454106cb55627638a52601d81bf6834e44b31d7",
+    "compiled-review.json": "6796167536ce87fc3de4432dcbee509a0a06bf6b0245be6b0b82227eb9ad363d"
+  }
+}

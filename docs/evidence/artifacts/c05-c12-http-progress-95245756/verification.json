@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-26",
+  "result": "PASS_INDEPENDENT_HOST_REPLAY",
+  "sourceSeal": "5f8eaebfa2c5591241507bdc862c7ca4d9902e30628b42c4e88002549be4fd7f",
+  "verifiedSourceMembers": 8,
+  "candidateSourceSha256": "952457563a645b120d4d9a6e007e1ec0e88bf8ffde268b69a484c2b4c6d3789b",
+  "hostChecks": 85,
+  "additionalC06TimingChecks": 27,
+  "fullGetPassAtSimulatedElapsedMs": 80000,
+  "readOrWriteStallTimeoutMs": 30000,
+  "sdkPending": false,
+  "realReceiverPending": true,
+  "sdkSeal": "60e42b4d70a5466670989214b6381afbf46e23f34def9507093258fa331f8d11",
+  "sdkMembers": 33,
+  "exactUnsignedPackageSha256": {
+    "debug": "51a7218476fefbe5221836d02dfd4799f13b069d4bd685a09772db477bebb79e",
+    "release": "6aa6cbf54745b25712c450d58aa954f1d7ae211a7e4b9db2a99343dd7db643fc"
+  },
+  "sdkForcedImportValidated": true,
+  "cleanedSdkBuildBytes": 371591231
+}

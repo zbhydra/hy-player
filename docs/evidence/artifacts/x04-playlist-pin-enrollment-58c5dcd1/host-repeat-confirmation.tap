@@ -1,0 +1,23 @@
+TAP version 13
+{"first":"applied","second":"conflict","phase":"active","add":1,"queryAttempts":0,"remove":0,"interruptedBeforeAssetHandling":false}
+# Subtest: a repeated confirmation observes a pending intent and stops before fresh Asset work after settlement
+ok 1 - a repeated confirmation observes a pending intent and stops before fresh Asset work after settlement
+  ---
+  duration_ms: 355.1395
+  type: 'test'
+  ...
+# Subtest: the settlement boundary rejects a non-pending phase and preserves the raw enable contract
+ok 2 - the settlement boundary rejects a non-pending phase and preserves the raw enable contract
+  ---
+  duration_ms: 245.6596
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 607.7909

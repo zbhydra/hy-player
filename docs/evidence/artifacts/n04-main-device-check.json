@@ -1,0 +1,51 @@
+{
+  "package_sha256": "64befa556652a736865caae6b727937dd6dff1cf9a338cb7fb4240fe881f9513",
+  "sdk_api": 26,
+  "abi": "x86_64",
+  "build_duration_ms": 28241,
+  "verified_reviewed_paths": 11,
+  "https_flv": {
+    "sample": "FFmpeg hulu-aac-main.flv",
+    "http_status": 200,
+    "complete_published_object_bytes": 1048576,
+    "published_object_sha256": "c2c446236e5756f5a2c96d6a360110bf8ccdac0b511a664031edb63dc30a0589",
+    "last_video_packet_seconds": 13.222,
+    "sdk_source_kind": "http-flv-live",
+    "sdk_open_to_first_frame_ms": 2178,
+    "sdk_duration_ms": -1,
+    "sdk_dimensions": [
+      640,
+      480
+    ],
+    "sdk_natural_eof": true,
+    "live_label": true,
+    "seek_slider": false,
+    "total_duration": false,
+    "resume_control": false,
+    "reconnect_visible_at_eof": true
+  },
+  "x07_cleartext": {
+    "https_required_notice": true,
+    "request_count_to_fixture": 0,
+    "new_avplayer_url_open": false
+  },
+  "normal_local_mp4": {
+    "native_fd": true,
+    "duration_ms": 9000,
+    "sdk_first_frame": true,
+    "seek_slider": true
+  },
+  "packaged_locale_resource_checks": {
+    "base": true,
+    "en_US": true,
+    "zh_Hant": true
+  },
+  "cleanup": {
+    "only_local_verified": true,
+    "system_language_preserved": true,
+    "original_source_switch_preserved": true,
+    "synthetic_mp4_removed": true,
+    "target_and_forwarding_empty": true,
+    "emulator_stopped": true
+  }
+}

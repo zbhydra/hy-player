@@ -1,0 +1,299 @@
+{
+  "bundle": "com.hyplayer.k15avsync",
+  "visibleControls": [
+    {
+      "type": "Scroll",
+      "text": "",
+      "description": "",
+      "bounds": "[0,117][1320,1956]",
+      "enabled": "true"
+    },
+    {
+      "type": "Grid",
+      "text": "",
+      "description": "",
+      "bounds": "[48,117][1272,1459]",
+      "enabled": "true"
+    },
+    {
+      "type": "GridItem",
+      "text": "",
+      "description": "",
+      "bounds": "[48,117][1272,187]",
+      "enabled": "true"
+    },
+    {
+      "type": "Row",
+      "text": "",
+      "description": "",
+      "bounds": "[48,117][1272,187]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "选择一个或多个视频、音频或字幕",
+      "description": "",
+      "bounds": "[90,117][1190,124]",
+      "enabled": "true"
+    },
+    {
+      "type": "GridItem",
+      "text": "",
+      "description": "",
+      "bounds": "[48,211][1272,439]",
+      "enabled": "true"
+    },
+    {
+      "type": "Row",
+      "text": "",
+      "description": "",
+      "bounds": "[48,211][1272,439]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "导入文件夹",
+      "description": "",
+      "bounds": "[90,275][1190,331]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "扫描所选文件夹并复制其中的媒体（不做目录树）",
+      "description": "",
+      "bounds": "[90,337][1190,376]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "›",
+      "description": "",
+      "bounds": "[1220,287][1242,364]",
+      "enabled": "true"
+    },
+    {
+      "type": "GridItem",
+      "text": "",
+      "description": "",
+      "bounds": "[48,463][1272,691]",
+      "enabled": "true"
+    },
+    {
+      "type": "Row",
+      "text": "",
+      "description": "",
+      "bounds": "[48,463][1272,691]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "从相册导入视频",
+      "description": "",
+      "bounds": "[90,527][1190,583]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "使用系统图库选择器，不申请相册读取权限",
+      "description": "",
+      "bounds": "[90,589][1190,628]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "›",
+      "description": "",
+      "bounds": "[1220,539][1242,616]",
+      "enabled": "true"
+    },
+    {
+      "type": "GridItem",
+      "text": "",
+      "description": "",
+      "bounds": "[48,715][1272,943]",
+      "enabled": "true"
+    },
+    {
+      "type": "Row",
+      "text": "",
+      "description": "",
+      "bounds": "[48,715][1272,943]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "导入音频",
+      "description": "",
+      "bounds": "[90,779][1190,835]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "使用系统音频选择器，选择后复制到沙箱",
+      "description": "",
+      "bounds": "[90,841][1190,880]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "›",
+      "description": "",
+      "bounds": "[1220,791][1242,868]",
+      "enabled": "true"
+    },
+    {
+      "type": "GridItem",
+      "text": "",
+      "description": "",
+      "bounds": "[48,967][1272,1195]",
+      "enabled": "true"
+    },
+    {
+      "type": "Row",
+      "text": "",
+      "description": "",
+      "bounds": "[48,967][1272,1195]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "示例视频（非 Picker）",
+      "description": "",
+      "bounds": "[90,1011][1190,1067]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "75 秒内置视频；走同一沙箱复制、元数据与播放链路，不是系统 Picker 结果",
+      "description": "",
+      "bounds": "[90,1073][1190,1151]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "›",
+      "description": "",
+      "bounds": "[1220,1043][1242,1120]",
+      "enabled": "true"
+    },
+    {
+      "type": "GridItem",
+      "text": "",
+      "description": "",
+      "bounds": "[48,1219][1272,1447]",
+      "enabled": "true"
+    },
+    {
+      "type": "Row",
+      "text": "",
+      "description": "",
+      "bounds": "[48,1219][1272,1447]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "示例音频（非 Picker）",
+      "description": "",
+      "bounds": "[90,1263][1190,1319]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "90 秒内置音频；用于验证音频入库、收藏、播放列表与续播，不是系统 Picker 结果",
+      "description": "",
+      "bounds": "[90,1325][1190,1403]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "›",
+      "description": "",
+      "bounds": "[1220,1295][1242,1372]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "源文件不会被修改或删除，导入后播放的是应用沙箱副本。取消或失败时会清理未完成的 .part 临时文件。示例按钮为非 Picker 测试路径。",
+      "description": "",
+      "bounds": "[48,1489][1272,1567]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "还没有导入内容",
+      "description": "",
+      "bounds": "[492,1645][829,1701]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "使用上方入口导入媒体，或先导入内置示例验证链路。",
+      "description": "",
+      "bounds": "[264,1719][1056,1758]",
+      "enabled": "true"
+    },
+    {
+      "type": "Row",
+      "text": "",
+      "description": "",
+      "bounds": "[660,1836][661,1908]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "▤",
+      "description": "",
+      "bounds": "[138,1989][192,2067]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "媒体库",
+      "description": "",
+      "bounds": "[111,2073][220,2115]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "▣",
+      "description": "",
+      "bounds": "[468,1989][522,2067]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "文件",
+      "description": "",
+      "bounds": "[459,2073][532,2115]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "◎",
+      "description": "",
+      "bounds": "[798,1997][852,2060]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "网络",
+      "description": "",
+      "bounds": "[789,2066][862,2108]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "◉",
+      "description": "",
+      "bounds": "[1128,1989][1182,2067]",
+      "enabled": "true"
+    },
+    {
+      "type": "Text",
+      "text": "我的",
+      "description": "",
+      "bounds": "[1119,2073][1192,2115]",
+      "enabled": "true"
+    }
+  ]
+}

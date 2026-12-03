@@ -1,0 +1,26 @@
+{
+  "metadata": {
+    "identity": {
+      "bundleName": "com.hy.player",
+      "versionName": "1.0.0",
+      "versionCode": 1000000,
+      "debug": true
+    },
+    "installTime": 1794533925189,
+    "updateTime": 1795687148389
+  },
+  "fingerprint": {
+    "core": {
+      "library.json": "9ffddd50dc1e5dc30d6d14a25a883142ed4be75e85e70011dc71007389e2e8aa",
+      "skip_segments.json": "d05f5306a8c1146be46d5b326fd08e40e2a4da93de4055752ebeb4b9b0d967c8"
+    },
+    "preferencesIfReadable": {
+      "settings": "2be7529f6fef33c1be1f1ab78bf40e34159a7734b4893afa4ad411daef723b96",
+      "settingsXml": null
+    },
+    "mediaCount": 5,
+    "playlistCount": 7
+  },
+  "exactReadOnlyMatch": true,
+  "sealedMainAssociationSha256": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340"
+}

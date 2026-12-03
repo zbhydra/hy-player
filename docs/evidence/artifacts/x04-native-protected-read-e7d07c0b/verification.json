@@ -1,0 +1,85 @@
+{
+  "deviceSeal": {
+    "path": ".tmp/x04-playlist-read-grant-platform-probe-device-keyboard-20261126/device-artifacts.sha256",
+    "sha256": "611b2e0b8179120f9036d21c1f65bd8009c5c705d4e5650c2764e1416510920b",
+    "verifiedMembers": 45
+  },
+  "sourceSeal": {
+    "path": ".tmp/x04-playlist-read-grant-platform-probe-20261126/SHA256SUMS",
+    "sha256": "a3b7b65692ea5196404cd110501f446e200b192dcb354a36387cbf4109cc475b",
+    "verifiedMembers": 33
+  },
+  "sdkSeal": {
+    "path": ".tmp/x04-playlist-read-grant-platform-probe-sdk-20261126/SHA256SUMS",
+    "sha256": "9036603813b23180b6387f03cb924103232ec20ec6397a802ff733559940c986",
+    "verifiedMembers": 24
+  },
+  "preparatoryUiTrialSeals": [
+    {
+      "path": ".tmp/x04-playlist-read-grant-platform-probe-device-20261126/device-artifacts.sha256",
+      "sha256": "7f464fbc89dff4f1e9a544dec4277c837e869beed2fe40a0402c7619afd2f86b",
+      "verifiedMembers": 29
+    },
+    {
+      "path": ".tmp/x04-playlist-read-grant-platform-probe-device-form-20261126/device-artifacts.sha256",
+      "sha256": "86e38ce836fc6fd5e1f8e27d0fa3363ef4f734cb1ecf1086f2de6b19941e4b14",
+      "verifiedMembers": 39
+    }
+  ],
+  "hostSignedHap": {
+    "path": ".tmp/x04-playlist-read-grant-platform-probe-sdk-20261126/x04-playlist-read-grant-probe-debug-signed.hap",
+    "sha256": "e7d07c0b2a076236ffdf99b165f7422bfe265ec7f08bcbe2b69958a25cd21f61",
+    "bytes": 254171,
+    "abcSha256": "c999931a8eaf9f6e3b3f7a908c7b6f9f9c88651fa6923ee1dad628f7dd355a76"
+  },
+  "signatureProof": {
+    "path": ".tmp/x04-playlist-read-grant-platform-probe-sdk-20261126/signed-proof.json",
+    "sha256": "150955a3392ead1ff870db45b26cda34fbf06ca95fb61f1a29ffe124f0f415c2",
+    "verifyApp": true,
+    "verifyProfile": true,
+    "authorizedDevices": 1,
+    "unchangedUnsignedMembers": 8,
+    "requestPermissionCount": 0
+  },
+  "officialSdk": "26.0.0.105",
+  "deviceSummary": {
+    "path": ".tmp/x04-playlist-read-grant-platform-probe-device-keyboard-20261126/device-summary.json",
+    "sha256": "faa9240c8a68abda7602955a6268ca63733a789c1665131bfc0cbce9cd73cba3"
+  },
+  "nativeLog": {
+    "path": ".tmp/x04-playlist-read-grant-platform-probe-device-keyboard-20261126/X04ReadNative.log",
+    "sha256": "59fbf08469bd50bcc4bc289174c606e39282c26f7d5fc46ac6aa2cc4ca7f3d14"
+  },
+  "probeLog": {
+    "path": ".tmp/x04-playlist-read-grant-platform-probe-device-keyboard-20261126/X04ReadProbe.log",
+    "sha256": "ce057c8c0ea6fac70b584b3bd8fde2e465e12ad688ddebf7de73080d8b7f7beb"
+  },
+  "scopeAssertionSource": {
+    "path": ".tmp/x04-playlist-read-grant-platform-probe-20261126/app/entry/src/main/ets/probe/ReadGrantScenario.ets",
+    "sha256": "ee98de3f1b4d141b71b3e4f93a489620469ea6434b101f832a1f1133d7a75b56"
+  },
+  "productionPackageAssociation": {
+    "path": ".tmp/main-sample-import-commit-sdk-20261125/hyplayer-sample-import-commit-debug-signed.hap",
+    "sha256": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+    "readOnlyMetadataCompared": true,
+    "installTime": 1794533925189,
+    "updateTime": 1795629261756
+  },
+  "deviceCleanup": {
+    "path": ".tmp/x04-playlist-read-grant-platform-probe-device-keyboard-20261126/stop-and-hdc.json",
+    "sha256": "6be1056d4b5822585e1c734c160429ff4e9a85df4a54d3459ba89a59c516d2a0",
+    "probeAndOwnLayoutAbsent": true,
+    "checkedAt": "2026-11-26T02:09:22.276+08:00",
+    "running": false,
+    "ownListenerAbsent": true,
+    "ownHdcTargetInactive": true,
+    "otherSessionsAndForwardingsMatch": true
+  },
+  "sdkCleanup": {
+    "path": ".tmp/x04-playlist-read-grant-platform-probe-sdk-20261126/cleanup-proof.json",
+    "sha256": "19229ae60600c547cadfbe435bec56177ce7c51682e052a7a9f92a503b49a2c7",
+    "regenerableBytesRemoved": 20305702,
+    "removedFiles": 1193,
+    "detachedJunctions": 2
+  }
+}

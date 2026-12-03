@@ -1,0 +1,4 @@
+sdk-debug.log:1283: [31mError Message: "throw" statements cannot accept values of arbitrary types (arkts-limited-throw) At File: E:/work/project/hy-player/.tmp/gt1-hls-openwith-apple-sdk-20261124/probe/entry/src/main/ets/features/privacy/NetworkConsentHttp.ets:89:7
+sdk-debug.log:1287: [31mError Message: "throw" statements cannot accept values of arbitrary types (arkts-limited-throw) At File: E:/work/project/hy-player/.tmp/gt1-hls-openwith-apple-sdk-20261124/probe/entry/src/main/ets/engine/CheckedHlsTransport.ets:104:9
+sdk-debug.log:1310: > hvigor [91mERROR: BUILD FAILED in 1 min 8 s 496 ms [39m
+sdk-debug-20261124-200808-085272.log:1284: > hvigor [32mBUILD SUCCESSFUL in 1 min 26 s 769 ms [39m

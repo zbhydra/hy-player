@@ -1,0 +1,16 @@
+{
+  "sdkNative": "26.0.0.105",
+  "hap": "hyplayer-ffmpeg-forward-release-unsigned.hap",
+  "hapSha256": "f596758352bc77992ae65b66ce3c88d29fae481465c20841c29f24277d84c6d2",
+  "hapBytes": 16167302,
+  "mainSourceSha256": "877fcbe00beb03429d42aa7365f1ae998a0d4970419366bce74deff78bbf0016",
+  "protectedAnchors": {
+    ".tmp/main-sample-import-commit-sdk-20261125/hyplayer-sample-import-commit-debug-signed.hap": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+    ".tmp/main-sample-import-commit-sdk-20261125/hyplayer-sample-import-commit-debug-unsigned.hap": "4c3df8760b90ce750779fd2bffd11cfd3767d50accfd6bd53c073621e8168a6d",
+    ".tmp/main-sample-import-commit-sdk-20261125/hyplayer-sample-import-commit-release-unsigned.hap": "52a03ef730acf27d294afeba193e5e5b7741a100789252d677a3c4686249244f",
+    ".tmp/main-sample-import-commit-sdk-20261125/before/entry/src/main/ets/features/library/ImportService.ets": "6814ccebc236248db22035c5202786556bda760c0a5e085ef650600bd31f54be",
+    ".tmp/gt1-hls-main-closed-sdk-20261124/hyplayer-hls-closed-debug-signed.hap": "d005e6ae911af2adefddf45c1faaf58e539affa5e9ae23fc756d3d94a7732c53",
+    ".tmp/gt1-hls-main-closed-sdk-20261124/hyplayer-hls-closed-release-unsigned.hap": "20ad1650d1b3653d70c38b843894a62dc7de49d5a3ec44da0c0c26c09a3895bb"
+  },
+  "completedAt": "2026-11-25T02:45:47+08:00"
+}

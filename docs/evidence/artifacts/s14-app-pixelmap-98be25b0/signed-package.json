@@ -1,0 +1,10 @@
+{
+  "bundle": "com.hyplayer.s14assprobe",
+  "sdkVerifyApp": true,
+  "sdkVerifyDebugProfile": true,
+  "authorizedDeviceCount": 1,
+  "payloadEntriesUnchanged": true,
+  "unsignedSha256": "abb9cd284145eecd55b31cb9ecc9154b6311b96613a4069dbc1432634231b3dc",
+  "signedSha256": "98be25b08995ff5bb25af5d5ab71960ce730cb31e9039262c6a127aa32041f64",
+  "sourceManifestSha256": "ce0d1f1a46bd5ca851c5d9da3ddadc5822ace705640a8e13cf0d940e196d7312"
+}

@@ -1,0 +1,31 @@
+{
+  "pid": 5132,
+  "controls": [
+    {
+      "type": "Text",
+      "text": "播放结束",
+      "bounds": "[540,952][780,1022]",
+      "enabled": "true",
+      "description": ""
+    },
+    {
+      "type": "Button",
+      "text": "重播",
+      "bounds": "[480,1136][840,1280]",
+      "enabled": "true",
+      "description": ""
+    }
+  ],
+  "observedAt": "2026-11-25T09:56:56.206+08:00",
+  "crop": {
+    "file": "surface.png",
+    "bounds": [
+      480,
+      952,
+      840,
+      1280
+    ],
+    "brightSaturatedPixelsAt64x36": 2187,
+    "sha256": "8d28beca353f6ba74f80014561b528626e3d9ef06e7ad275ca09b1ed66d5a2f6"
+  }
+}

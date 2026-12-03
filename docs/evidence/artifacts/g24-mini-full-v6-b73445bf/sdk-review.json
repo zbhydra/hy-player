@@ -1,0 +1,131 @@
+{
+  "recommendation": "GO",
+  "signedM0Candidate": {
+    "file": "hyplayer-g24-mini-full-v6-debug-signed.hap",
+    "sha256": "b73445bfd3324fed09ef7ad66c9abdd7d4beac75ab307a6fc9a8de35d60aadcb",
+    "bytes": 24883038
+  },
+  "sdkPackageSeal": {
+    "sha256": "43c0168b3dd8ff0f46bad25ee876e700865818c1b9357a37fcf0eff35ceb18a0",
+    "verifiedEntries": 26,
+    "packageProofSha256": "2bc852bd18de990ff65636481f475b2d440670e32fdc23b8e57b9c7661b394d7"
+  },
+  "compiledSource": {
+    "sha256": "c67451d7f2d3b13bd7b11c0d4122486fca5eb019c8db73680e444af094ffc7ff",
+    "entries": 2071,
+    "sdk": "26.0.0.105",
+    "bundle": "com.hy.player",
+    "minApi": 20,
+    "targetApi": 26
+  },
+  "officialSignatures": {
+    "verificationRuns": [
+      {
+        "sha256": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+        "verifyAppExit": 0,
+        "verifyProfileExit": 0
+      },
+      {
+        "sha256": "e14761e53d440c05017eea3508790a609ad61fb68ae68a4f71735fbe82309310",
+        "verifyAppExit": 0,
+        "verifyProfileExit": 0
+      },
+      {
+        "sha256": "b0331a9353b70f51b66859957ea38500696bc4c1f1615ecad12f819298eeb1a1",
+        "verifyAppExit": 0,
+        "verifyProfileExit": 0
+      },
+      {
+        "sha256": "b73445bfd3324fed09ef7ad66c9abdd7d4beac75ab307a6fc9a8de35d60aadcb",
+        "verifyAppExit": 0,
+        "verifyProfileExit": 0
+      }
+    ],
+    "identicalCertificateChainSha256": "c8786c2f7995832244532be868b61abf3911dc3072e928e82530f6b4f713ce4d",
+    "identicalValidDebugProfileSha256": "3eea99d1b2a1836db3558c1b04730d027aa73eb954f437b4f58033a7a128a25f",
+    "sameAuthorizedDevice": true,
+    "authorizedDeviceCount": 1,
+    "identicalDebugPayloadEntries": 36,
+    "addedBySigning": ".pages.info",
+    "unsignedReleaseVerifyAppExit": 1
+  },
+  "permissions": [
+    "ohos.permission.INTERNET",
+    "ohos.permission.GET_NETWORK_INFO",
+    "ohos.permission.FILE_ACCESS_PERSIST",
+    "ohos.permission.KEEP_BACKGROUND_RUNNING",
+    "ohos.permission.PRIVACY_WINDOW",
+    "ohos.permission.VIBRATE"
+  ],
+  "packages": [
+    {
+      "mode": "debug",
+      "unsignedBytes": 24606716,
+      "unsignedSha256": "09aa3987474450dc5f61b4cc60d247345e7c354185e0c2830da9ee8930b8c981",
+      "abcSha256": "429993981a7a0a419ec67415106e0af33c1edaef29452018168a3f5f1318f560",
+      "buildLogLines": {
+        "compileArkTs": 1207,
+        "packageHap": 1210,
+        "successful": 1217
+      },
+      "rawZipEntries": 36,
+      "debugProbeModules": true,
+      "nativeExactMatches": 8,
+      "nativeGnuBuildIdOnly": 4
+    },
+    {
+      "mode": "release",
+      "unsignedBytes": 16209221,
+      "unsignedSha256": "1e0652e05ac0db3d5a48570f3febdc4a6a071812930c560cdd39bb887265883d",
+      "abcSha256": "3a9ff7900dc53436794f1ef61b6d609fd411808c49a8bf225dc1c1596920314d",
+      "buildLogLines": {
+        "compileArkTs": 1160,
+        "packageHap": 1165,
+        "successful": 1172
+      },
+      "rawZipEntries": 22,
+      "debugProbeModules": false,
+      "rawfileEntries": [
+        "resources/rawfile/player_confirm.wav"
+      ],
+      "nativeExactMatches": 12,
+      "nativeGnuBuildIdOnly": 0
+    }
+  ],
+  "abiComparison": {
+    "abis": [
+      "arm64-v8a",
+      "x86_64"
+    ],
+    "sameCountsAcrossReferencePackages": [
+      "5d42",
+      "e147",
+      "b033"
+    ],
+    "gnuBuildIdFieldBytes": 20
+  },
+  "compiledResource": {
+    "indexSha256": "241ea2795b99d69bd6d365d2646f6d929aa47bbf2c49f39362de9f857460d450",
+    "key": "player_video_display_unavailable",
+    "id": "0x01000381",
+    "locales": {
+      "base": "视频画面不可用",
+      "en_US": "Video display unavailable",
+      "zh_Hant": "無法顯示影片畫面"
+    },
+    "resourceFileChanges": 0,
+    "packagedFontFiles": 0
+  },
+  "compiledRoutes": {
+    "handoffConsumedBeforePostFrameCallback": true,
+    "surfaceProbeExtendsFrameCallback": true,
+    "indexPlayerViewSites": 1,
+    "playerViewSurfaceCreateSites": 1,
+    "legacyPlayerPageDelegation": true,
+    "retryBindsAfterIdleCacheWithCurrentLeaseAndNativeSurfaceBound": true,
+    "destroyedSurfaceCancelsAck": true,
+    "checkedHls": false
+  },
+  "independentScratchRemoved": true,
+  "deviceBehaviorObserved": false
+}

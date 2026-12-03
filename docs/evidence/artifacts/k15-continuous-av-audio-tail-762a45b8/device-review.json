@@ -1,0 +1,138 @@
+{
+  "verifiedArchives": {
+    "device": "a6f10a5cf479592bf9cd7e2678e00d989aee7f28652fa03fcd903a478b9525a8",
+    "scope": "2cbcf7fbbebcf53b05e58528dcf0d5ae04e7f1efc06517303f1e0677c81ef5af",
+    "priorPreflight": "a1e4fe42d1c770b3a3df0438d930f959b5dbbad64ca0695afc76790e0e1c28f5",
+    "sdk": "84bc7300c823513f9bcd0951b6aba04e5b42570689678f6ed6fab557ea09a5b4"
+  },
+  "reviewedNativeOwnerSha256": "58d083d0451268e04d8df12e9cea1a59de1528ed709d6c6272d65bea23a5c730",
+  "playback": {
+    "signedHapSha256": "762a45b8d7a9a1feea2b6b2b77ea5e14b53c9ec39b95ba64f98c078e50c6fb6f",
+    "rawLogSha256": "7d01f9a2ac11a196b5f8851a7b7e76dec3793e453a400d2a74ada38708f36105",
+    "pid": 4281,
+    "run": 1,
+    "actualStartClick": {
+      "ack": "No Error",
+      "point": [
+        660,
+        1167
+      ],
+      "hostAt": "2026-11-25T12:15:52.388+08:00"
+    },
+    "images": [
+      {
+        "marker": 0,
+        "pts_us": 0,
+        "generation": 0,
+        "read_begin_ns": 233597614005,
+        "read_end_ns": 233597743537,
+        "submitted_frame": 3552,
+        "submitted_stamp_ns": 233590493251,
+        "lower_frame": 3552,
+        "lower_stamp_ns": 233590493251,
+        "lower_publish_ns": 233590659751,
+        "lower_media_mapped": 1,
+        "paired": 0,
+        "candidate_frame": -1,
+        "candidate_stamp_ns": 0,
+        "candidate_publish_ns": 0,
+        "candidate_media_mapped": 0,
+        "legacy_deadline_ns": 233672744389,
+        "legacy_on_time": 0
+      },
+      {
+        "marker": 1,
+        "pts_us": 83333,
+        "generation": 0,
+        "read_begin_ns": 233602294999,
+        "read_end_ns": 233602328731,
+        "submitted_frame": 14112,
+        "submitted_stamp_ns": 233599009011,
+        "lower_frame": 14112,
+        "lower_stamp_ns": 233599009011,
+        "lower_publish_ns": 233599385622,
+        "lower_media_mapped": 1,
+        "paired": 0,
+        "candidate_frame": -1,
+        "candidate_stamp_ns": 0,
+        "candidate_publish_ns": 0,
+        "candidate_media_mapped": 0,
+        "legacy_deadline_ns": 233677329573,
+        "legacy_on_time": 0
+      }
+    ],
+    "videoFramesSubmitted": 2,
+    "audioAccessUnitsAtStart": 12,
+    "audioAccessUnits": 95,
+    "pcmDecodedFrames": 97280,
+    "pcmDeliveredFrames": 97280,
+    "audioInputOutputEos": [
+      1,
+      1
+    ],
+    "videoInputOutputEos": [
+      0,
+      0
+    ],
+    "userStop": false,
+    "videoRetired": true,
+    "audioCleanupAcknowledged": true,
+    "runFailure": "error=invalid_state native=0 errno=0 operation=audio clock ended before video drain",
+    "terminalRawClock": {
+      "raw_frame": 109152,
+      "raw_stamp_ns": 235384820290,
+      "origin_us": -21333,
+      "advances": 33
+    },
+    "unknownMediaCount": 428,
+    "diagnosticClockEvents": 432,
+    "firstSilenceFrame": 20480,
+    "mediaEndFrame": 105958,
+    "silenceFramesBeforeMediaEnd": 8678,
+    "silenceFramesAfterMediaEnd": 14408,
+    "silenceFramesTotal": 23086,
+    "maximumDeviceTimestampQueryNs": 18952705,
+    "separatePreviousHostInjectedDelayNs": 36000000,
+    "terminalGuardRequiredMediaEndFrame": 97280,
+    "terminalGuardAccepted": false,
+    "terminalRawSampleMapped": null,
+    "pairingEvaluated": false,
+    "lagUpperUs": null
+  },
+  "scope": {
+    "priorPreflightStartedDeviceOrInstalledProbe": false,
+    "instance": "M0_Phone_Land",
+    "endpoint": "127.0.0.1:14151",
+    "exactLauncherPid": 31560,
+    "namedQemuBridgeLog": {
+      "event": "qemu-bridge-listen",
+      "file": "qemu.log",
+      "at": "2026-11-25T12:12:27.004+08:00",
+      "logProcessOrThreadId": 712,
+      "port": 14151
+    },
+    "provedBeforeTargetCommands": true,
+    "probeAndOwnPathsRemoved": true,
+    "mainSignedAssociation": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+    "mainMetadataBeforeAfterEqual": true,
+    "physicalMainBytesWereRead": false,
+    "officialStopCheckedAt": "2026-11-25T12:16:12.322+08:00",
+    "officialStopRc": 0,
+    "m0IsRunning": false,
+    "ownedEndpointHasActiveSocket": false,
+    "ownedVerboseHdcCacheEntry": {
+      "key": "127.0.0.1:14151",
+      "transport": [
+        "TCP",
+        "Offline"
+      ]
+    },
+    "scopedRemoveResult": {
+      "rc": 0,
+      "stdout": "[Fail]No target available",
+      "stderr": ""
+    },
+    "otherTargetsAndForwardingsMatch": true,
+    "otherInstanceStatusMatches": true
+  }
+}

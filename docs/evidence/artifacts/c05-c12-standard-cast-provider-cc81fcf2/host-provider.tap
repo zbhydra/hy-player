@@ -1,0 +1,39 @@
+TAP version 13
+# Subtest: independent owned descriptor, verified interface/port and handler precede media URI publication
+ok 1 - independent owned descriptor, verified interface/port and handler precede media URI publication
+  ---
+  type: 'test'
+  ...
+# Subtest: unsupported kind, unrelated replacement file and failed lease grant cannot bind
+ok 2 - unsupported kind, unrelated replacement file and failed lease grant cannot bind
+  ---
+  type: 'test'
+  ...
+# Subtest: ports retry at most three times with confirmed old-server closure
+ok 3 - ports retry at most three times with confirmed old-server closure
+  ---
+  type: 'test'
+  ...
+# Subtest: readback or register failure retires without publishing a URI; unacknowledged close stops retries
+ok 4 - readback or register failure retires without publishing a URI; unacknowledged close stops retries
+  ---
+  type: 'test'
+  ...
+# Subtest: deadline and stale session cannot publish a late listener or leave an owned descriptor
+ok 5 - deadline and stale session cannot publish a late listener or leave an owned descriptor
+  ---
+  type: 'test'
+  ...
+# Subtest: network loss retires listener and FD and notifies the recovery coordinator once
+ok 6 - network loss retires listener and FD and notifies the recovery coordinator once
+  ---
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

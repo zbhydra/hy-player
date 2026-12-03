@@ -1,0 +1,7 @@
+K-15 AAC Decode v5, API 26 standalone probe, 2026-11-22
+ADTS and MP4 to ADTS: 95 output blocks, 97280 PCM frames per sample.
+After seek rebuild, generation 1: 25 access units and 25 output blocks, 25600 PCM frames.
+All 25 input/output PTS pairs matched, 1493333 to 2005333 us.
+Old PTS 85333 us absent from generation 1 output. Input and output EOS reached.
+SDK final buffer classified as terminal metadata only.
+finish cases=3 passed=3

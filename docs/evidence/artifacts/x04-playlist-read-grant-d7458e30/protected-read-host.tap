@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: an exact policy and valid PIN sign one grant and expose only that playlist with unchanged member order
+ok 1 - an exact policy and valid PIN sign one grant and expose only that playlist with unchanged member order
+  ---
+  duration_ms: 604.4539
+  type: 'test'
+  ...
+# Subtest: new window and selected list require their own PIN and latest selection replaces the earlier grant
+ok 2 - new window and selected list require their own PIN and latest selection replaces the earlier grant
+  ---
+  duration_ms: 776.0622
+  type: 'test'
+  ...
+# Subtest: five minutes use elapsed startup time even when expiry timer delivery is late
+ok 3 - five minutes use elapsed startup time even when expiry timer delivery is late
+  ---
+  duration_ms: 478.6655
+  type: 'test'
+  ...
+# Subtest: expiry, app lock or foreground change during the actual read discards the loaded rows
+ok 4 - expiry, app lock or foreground change during the actual read discards the loaded rows
+  ---
+  duration_ms: 1602.552
+  type: 'test'
+  ...
+# Subtest: cancelling before the secret query keeps ATTRIBUTES only and a cancelled derive cannot issue a grant
+ok 5 - cancelling before the secret query keeps ATTRIBUTES only and a cancelled derive cannot issue a grant
+  ---
+  duration_ms: 331.3687
+  type: 'test'
+  ...
+# Subtest: new window activation, closing and in-flight dialog cancellation retire grants and attempts
+ok 6 - new window activation, closing and in-flight dialog cancellation retire grants and attempts
+  ---
+  duration_ms: 336.9812
+  type: 'test'
+  ...
+# Subtest: a late verified PIN cannot displace the newer deliberately selected list
+ok 7 - a late verified PIN cannot displace the newer deliberately selected list
+  ---
+  duration_ms: 639.5716
+  type: 'test'
+  ...
+# Subtest: a genuine policy replacement after PIN derivation starts prevents publication or use of the prior grant
+ok 8 - a genuine policy replacement after PIN derivation starts prevents publication or use of the prior grant
+  ---
+  duration_ms: 996.018
+  type: 'test'
+  ...
+# Subtest: the old raw verifier and incompatible format stay opaque and perform no KDF
+ok 9 - the old raw verifier and incompatible format stay opaque and perform no KDF
+  ---
+  duration_ms: 140.272
+  type: 'test'
+  ...
+# Subtest: unmigrated or unconfirmed policy rows remain unavailable without opening Asset secrets
+ok 10 - unmigrated or unconfirmed policy rows remain unavailable without opening Asset secrets
+  ---
+  duration_ms: 213.8219
+  type: 'test'
+  ...
+# Subtest: scope verification leaves the actual app PIN state unchanged and reuses its PBKDF2 parameters
+ok 11 - scope verification leaves the actual app PIN state unchanged and reuses its PBKDF2 parameters
+  ---
+  duration_ms: 904.6706
+  type: 'test'
+  ...
+# Subtest: the actual app PIN continues accepting its stored legacy iteration count
+ok 12 - the actual app PIN continues accepting its stored legacy iteration count
+  ---
+  duration_ms: 203.7706
+  type: 'test'
+  ...
+# Subtest: an out-of-date stored ownership record leaves the playlist opaque before any secret read
+ok 13 - an out-of-date stored ownership record leaves the playlist opaque before any secret read
+  ---
+  duration_ms: 188.6345
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7422.909

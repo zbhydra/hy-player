@@ -1,0 +1,41 @@
+{
+  "baseStageSealSha256": "d088efc4ef0207349c782f84123c30bd36a209715bba33a3d7ec6d14cf79115d",
+  "baseSourceSha256": "adcae053787be48403665c6d8707216639402fec52f9c0dbddc172328902ac0c",
+  "sourceInputs": 2084,
+  "candidateSourceSha256": "95965835b212bd3b4d84656b988cca75d428d9778900734445d72a5eb627201c",
+  "patchSha256": "a1d1b2e1b774c510680e73a5fcab90930d2fad53c8931adbe3f903847ba7eae7",
+  "scope": [
+    "entry/src/main/ets/features/player/CastHttpConnection.ets",
+    "entry/src/main/ets/features/player/CastLanAdmission.ets",
+    "entry/src/main/ets/features/player/CastMediaHttpSession.ets",
+    "entry/src/main/ets/features/player/CastTrafficBudget.ets"
+  ],
+  "strictForwardAndReverse": true,
+  "hostPasses": {
+    "request": 15,
+    "authority": 15,
+    "cast": 27,
+    "adapter": 6,
+    "observation": 5,
+    "connection": 17,
+    "lan": 10,
+    "standard": 10
+  },
+  "currentHostReruns": {
+    "standard": 10,
+    "connection": 17
+  },
+  "predecessorHostEvidenceVerified": true,
+  "controlledAdditionalCastPasses": 27,
+  "globalSocketQuota": 16,
+  "globalAuthorizedResponseQuota": 4,
+  "perIpRequestsPerSecond": 40,
+  "perTokenRequestsPerSecond": 20,
+  "perTokenBurst": 40,
+  "standardRequiresVerifiedRemoteOutputIdentity": true,
+  "standardUsesReceiverIpPin": false,
+  "sameSessionRelayedTokenCanBeDistinguished": false,
+  "nativeBankedSocketBacklogVerified": false,
+  "standardServerStartOrProductionListenerLinked": false,
+  "sdkBuilt": false
+}

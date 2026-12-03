@@ -1,0 +1,11 @@
+{
+  "positionsFromUiMs": [
+    "42180.000000",
+    "42180.000000",
+    "42180.000000"
+  ],
+  "sameNonzeroNumericPosition": true,
+  "nativePaused": "11-25 14:22:17.647  4355  4355 I A00000/AvProbe: stateChange paused reason=USER",
+  "newSdkEventsAcrossExpand": [],
+  "pauseRetainedAcrossExpand": true
+}

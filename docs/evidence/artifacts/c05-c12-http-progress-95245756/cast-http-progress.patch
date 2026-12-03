@@ -1,0 +1,116 @@
+--- a/entry/src/main/ets/features/player/CastHttpConnection.ets
++++ b/entry/src/main/ets/features/player/CastHttpConnection.ets
+@@ -1,5 +1,6 @@
+ import { util } from '@kit.ArkTS';
+ import type { socket } from '@kit.NetworkKit';
++import { systemDateTime } from '@kit.BasicServicesKit';
+ import type { BusinessError } from '@kit.BasicServicesKit';
+ import { parseHttpLength } from '../network/WebDavHttp';
+ import type { CastHttpBody, CastHttpRequest, CastHttpResponse, CastMediaHttpSession } from './CastMediaHttpSession';
+@@ -9,8 +10,7 @@
+ const MAX_FIELDS: number = 64;
+ const MAX_TARGET_BYTES: number = 2048;
+ const HEADER_TIMEOUT_MS: number = 5000;
+-const REQUEST_TIMEOUT_MS: number = 60_000;
+-const WRITE_TIMEOUT_MS: number = 30_000;
++const RESPONSE_PROGRESS_TIMEOUT_MS: number = 30_000;
+ const FIELD_NAME: RegExp = /^[!#$%&'*+.^_`|~0-9A-Za-z-]+$/;
+ const REASONS: Map<number, string> = new Map<number, string>([
+   [200, 'OK'], [206, 'Partial Content'], [400, 'Bad Request'], [401, 'Unauthorized'],
+@@ -171,8 +171,8 @@
+   private startedReply: boolean = false;
+   private ended: boolean = false;
+   private headerTimer: number = -1;
+-  private totalTimer: number = -1;
+-  private writeTimer: number = -1;
++  private progressTimer: number = -1;
++  private lastProgress: number = -1;
+   private body: CastHttpBody | undefined;
+   private retirement: Promise<boolean> | undefined;
+ 
+@@ -196,7 +196,6 @@
+     }
+     try {
+       this.headerTimer = setTimeout((): void => { void this.close(); }, HEADER_TIMEOUT_MS);
+-      this.totalTimer = setTimeout((): void => { void this.close(); }, REQUEST_TIMEOUT_MS);
+       connection.on('close', this.peerClosed);
+       connection.on('error', this.failed);
+       connection.on('message', this.message);
+@@ -207,7 +206,14 @@
+ 
+   private current(): boolean {
+     try {
+-      return !this.ended && this.peerCurrent() === true && !this.ended;
++      if (this.ended || this.peerCurrent() !== true || this.ended) {
++        return false;
++      }
++      if (this.lastProgress === -1) {
++        return true;
++      }
++      const now: number = systemDateTime.getUptime(systemDateTime.TimeType.STARTUP, false);
++      return Number.isSafeInteger(now) && now >= this.lastProgress && now - this.lastProgress < RESPONSE_PROGRESS_TIMEOUT_MS;
+     } catch (_error) {
+       return false;
+     }
+@@ -230,6 +236,7 @@
+       this.reader.clear();
+       clearTimeout(this.headerTimer);
+       this.headerTimer = -1;
++      this.armProgressTimer();
+       void Promise.resolve().then((): Promise<void> => this.reply(frame));
+     } catch (_error) {
+       void this.close();
+@@ -281,18 +288,24 @@
+     if (!this.current() || !permitted() || !this.current()) {
+       throw new Error('Cast socket retired');
+     }
+-    this.writeTimer = setTimeout((): void => { void this.close(); }, WRITE_TIMEOUT_MS);
+-    try {
+-      await this.connection.send({ data: data });
+-      if (!this.current() || !permitted()) {
+-        throw new Error('Cast socket retired');
+-      }
+-    } finally {
+-      if (this.writeTimer !== -1) {
+-        clearTimeout(this.writeTimer);
+-        this.writeTimer = -1;
+-      }
+-    }
++    await this.connection.send({ data: data });
++    if (!this.current() || !permitted() || !this.current()) {
++      throw new Error('Cast socket retired');
++    }
++    this.armProgressTimer();
++  }
++
++  private armProgressTimer(): void {
++    const now: number = systemDateTime.getUptime(systemDateTime.TimeType.STARTUP, false);
++    if (!Number.isSafeInteger(now) || now < 0 || now < this.lastProgress ||
++      (this.lastProgress >= 0 && now - this.lastProgress >= RESPONSE_PROGRESS_TIMEOUT_MS)) {
++      throw new Error('Cast response progress expired');
++    }
++    if (this.progressTimer !== -1) {
++      clearTimeout(this.progressTimer);
++    }
++    this.lastProgress = now;
++    this.progressTimer = setTimeout((): void => { void this.close(); }, RESPONSE_PROGRESS_TIMEOUT_MS);
+   }
+ 
+   close(): Promise<boolean> {
+@@ -306,14 +319,13 @@
+       this.reader.clear();
+       this.body?.close();
+       this.body = undefined;
+-      for (const timer of [this.headerTimer, this.totalTimer, this.writeTimer]) {
++      for (const timer of [this.headerTimer, this.progressTimer]) {
+         if (timer !== -1) {
+           clearTimeout(timer);
+         }
+       }
+       this.headerTimer = -1;
+-      this.totalTimer = -1;
+-      this.writeTimer = -1;
++      this.progressTimer = -1;
+     }
+     return this.retirement;
+   }

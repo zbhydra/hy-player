@@ -1,0 +1,24 @@
+{
+  "at": "2026-11-23T18:13:15.099+08:00",
+  "sdkAnchor": {
+    "requestedMs": 34067,
+    "actualMs": 34125,
+    "line": "11-23 18:13:10.380  8784  8784 I A00000/AvProbe: seekDone requested=34067ms actual=34125ms state=paused"
+  },
+  "previousPID": "8784",
+  "bookmarkMs": 11933,
+  "continueHeader": {
+    "text": "继续观看",
+    "type": "Text",
+    "id": "",
+    "bounds": "[0,835][1320,891]",
+    "enabled": "true"
+  },
+  "ownedContinueCard": {
+    "text": "P15-M0-owned-clock-20261123",
+    "type": "Text",
+    "id": "",
+    "bounds": "[72,1287][564,1333]",
+    "enabled": "true"
+  }
+}

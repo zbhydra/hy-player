@@ -1,0 +1,45 @@
+{
+  "changedCallerForCompilationOnly": "entry/src/main/ets/features/player/WindowPlaybackAdmission.ets",
+  "exactAuthoritySha256": "0bbd71c505635df2cec12e1274ad5df7208996ff5557f4f59ea1c819e9623648",
+  "proofTemporaryHapSha256": "1044747f5f78aed2776691e72cd00a15cbbd436a72e6465af6221f14b3408b1e",
+  "symbols": {
+    "grant": {
+      "function": "any &entry.src.main.ets.features.player.CastMediaAuthority&.#~@0>#grant(any a0, any a1, any a2, any a3) <static>",
+      "instructions": [
+        "ldobjbyname 0x6, \"approved\"",
+        "ldobjbyname 0x50, \"statSync\"",
+        "ldobjbyname 0x56, \"isFile\"",
+        "ldobjbyname 0x5f, \"size\"",
+        "ldobjbyname 0x65, \"size\"",
+        "ldobjbyname 0x69, \"size\"",
+        "ldobjbyname 0x82, \"arm\""
+      ]
+    },
+    "readFile": {
+      "function": "any &entry.src.main.ets.features.player.CastMediaAuthority&.#~@2>#readFile(any a0, any a1, any a2, any a3, any a4) <static>",
+      "instructions": [
+        "ldobjbyname 0x0, \"isActive\"",
+        "ldobjbyname 0x9, \"lseek\"",
+        "ldobjbyname 0x11, \"SEEK_SET\"",
+        "ldobjbyname 0x1a, \"read\"",
+        "asyncfunctionawaituncaught v5",
+        "ldobjbyname 0x26, \"liveTime\""
+      ]
+    },
+    "finish": {
+      "function": "any &entry.src.main.ets.features.player.CastMediaAuthority&.#~@2>#finish(any a0, any a1, any a2) <static>",
+      "instructions": [
+        "ldobjbyname 0x0, \"stopDelivery\"",
+        "asyncfunctionawaituncaught v4",
+        "ldobjbyname 0x6, \"reading\"",
+        "asyncfunctionawaituncaught v4",
+        "ldobjbyname 0x9, \"close\"",
+        "asyncfunctionawaituncaught v4",
+        "ldobjbyname 0x10, \"settled\""
+      ]
+    }
+  },
+  "retainedHap": false,
+  "installedOrLaunched": false,
+  "fileBehaviorOnDeviceVerified": false
+}

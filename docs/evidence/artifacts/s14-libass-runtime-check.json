@@ -1,0 +1,183 @@
+{
+  "date": "2026-11-23",
+  "sdk": "OpenHarmony 26.0.0.105",
+  "baseline_inventory": {
+    "verified": 57,
+    "manifest_sha256": "30a77a6d9366a9bdf4424ceeff178b2c898e0401fe8fb876bbbda444a6773254",
+    "elf_count": 10
+  },
+  "recovery_inventory": {
+    "verified": 51,
+    "manifest_sha256": "c54ca084ac300edc7b5ab9715707b9424bd50e029f0d43322aafafe94a2f5a64"
+  },
+  "source_lock": "s14-libass-source-lock.json",
+  "collected_license_and_notice_sha256": {
+    "dejavu-LICENSE.txt": "7a083b136e64d064794c3419751e5c7dd10d2f64c108fe5ba161eae5e5958a93",
+    "freetype-BDF.txt": "7984455e7e5a9faba3797c8bf095fbe10cc846316b7320aff8c58402e22b82fe",
+    "freetype-FTL.txt": "08c135755dd589039470f1fdbb400daaabaaa50d0b366d19cebff4d22986baa1",
+    "freetype-LICENSE.txt": "2e3bbb7d7c5c396368dd0853a790ec29ce5b8647163dde42a0493fb0d6556b2b",
+    "freetype-PCF.txt": "18d9782898d9eac04476e2f744678137b2a889689ed3e923e052fc396a86f86b",
+    "fribidi-COPYING.txt": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+    "fribidi-UCD-ReadMe.txt": "b0ea442f29dee90584aacd3665a6e1ce87ffc917a4d31f34e1916d2d6f7f9205",
+    "harfbuzz-COPYING.txt": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64",
+    "harfbuzz-MS-USE-COPYING.txt": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+    "libass-COPYING.txt": "f7e30699d02798351e7f839e3d3bfeb29ce65e44efa7735c225464c4fd7dfe9c",
+    "meson-COPYING.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "unicode-data-LICENSE.txt": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+  },
+  "required_shared_dependencies": {
+    "libass.so.9": [
+      "libfreetype.so.6",
+      "libfribidi.so.0",
+      "libharfbuzz.so.0",
+      "libc.so"
+    ],
+    "libfreetype.so.6": [
+      "libc.so"
+    ],
+    "libharfbuzz.so.0": [
+      "libfreetype.so.6",
+      "libc.so"
+    ],
+    "libfribidi.so.0": [
+      "libc.so"
+    ]
+  },
+  "abi_checks": {
+    "arm64-v8a": {
+      "elf_machine": "AArch64",
+      "min_load_alignment_bytes": 16384,
+      "unchanged_payload_sha256": {
+        "bin/DejaVuSans.ttf": "7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954",
+        "bin/LICENSE": "7a083b136e64d064794c3419751e5c7dd10d2f64c108fe5ba161eae5e5958a93",
+        "lib/libass.so.9": "fcdd93f58f9c1b1290112f8bbb11c75f4c4c17c0d644fe16e34f949c913a6aec",
+        "lib/libfreetype.so.6": "a02eaa7a843b42b3f9b3b5b55c0e453786c2edcda5013cae3725bcfdedb55fa1",
+        "lib/libfribidi.so.0": "94d736213f5c2ec392cc1afbd9724c23aa03a4d4c513ef6f36fc1b0b65f56a13",
+        "lib/libharfbuzz.so.0": "44e762094d56ac04e6ac933f76fdd08a329b06984b9c7433bfd9bbfb3a0d27a4"
+      },
+      "baseline_executable_sha256": "8304be26349ab436eedfbd6ef9b86cc88a8ba65afcca6e85c553b39efc5b611d",
+      "recovery_executable_sha256": "ccb21aeb8075526b3b5ee490092f8ea22ca01916292646956d2c499c46ad7987",
+      "missing_relro_pages_4_kib": {
+        "baseline": 2,
+        "unpadded_control": 2,
+        "recovery": 0
+      },
+      "missing_relro_pages_16_kib_recovery": 0,
+      "recovery_file_backed_relro": true,
+      "link_properties": {
+        "pie": true,
+        "bind_now": true,
+        "non_executable_stack": true,
+        "runpath": "$ORIGIN/../lib"
+      }
+    },
+    "x86_64": {
+      "elf_machine": "Advanced Micro Devices X86-64",
+      "min_load_alignment_bytes": 16384,
+      "unchanged_payload_sha256": {
+        "bin/DejaVuSans.ttf": "7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954",
+        "bin/LICENSE": "7a083b136e64d064794c3419751e5c7dd10d2f64c108fe5ba161eae5e5958a93",
+        "lib/libass.so.9": "ba9d1278b0bb2b568873cbab0961710a9a2fd9189e95338c6bf18ca82ca6613e",
+        "lib/libfreetype.so.6": "1774a74c851f6f29f5f689928428b6932e4464cbd40d7c845efcaaf615595b2a",
+        "lib/libfribidi.so.0": "e98b51f6a8304023bc18539f18637c0907db1a8c98f37bba0b9a6bede109ecf9",
+        "lib/libharfbuzz.so.0": "9c4e54a3c61a9ce12188f08403e2fb8434dd422519ba6bcdd9b37b205661dbdc"
+      },
+      "baseline_executable_sha256": "c4bf9adf5ccb072604e6c50d214e33121ae5ac67621e0cf7664b74c7c97c42e5",
+      "recovery_executable_sha256": "ed8038bf88a054b2be33222f53142b7426cee334f7a71383fcc3dafd7c15e5c1",
+      "missing_relro_pages_4_kib": {
+        "baseline": 2,
+        "unpadded_control": 2,
+        "recovery": 0
+      },
+      "missing_relro_pages_16_kib_recovery": 0,
+      "recovery_file_backed_relro": true,
+      "link_properties": {
+        "pie": true,
+        "bind_now": true,
+        "non_executable_stack": true,
+        "runpath": "$ORIGIN/../lib"
+      }
+    }
+  },
+  "host": {
+    "platform": "Windows x64",
+    "system_font_backends": 0,
+    "baseline_and_recovery_font_result_matches_device_frames": true
+  },
+  "device": {
+    "environment": "API 26 x86_64 M0_Phone_Land emulator",
+    "baseline": {
+      "verified_payloads": 7,
+      "expected_manifest_sha256": "c7088abdcd5e59097a46455aaa5d2fabcfbc53f0a924a222438d0cf1000735d9",
+      "device_manifest_sha256": "f4915950f1e3cb2f298d8e4651f4136a36d4cf85bb065af13bd93412e28c047f",
+      "exit": 127,
+      "loader_error": "RELRO protection failed: Out of memory",
+      "ordinary_origin_log_sha256": "f88a3bc6af975d06ec157b67dd402b5eefac7a1833cdcf3d69e2cc4c7036067c",
+      "kernel_page_size_bytes": null
+    },
+    "recovery": {
+      "verified_payloads": 7,
+      "expected_manifest_sha256": "bd4bfe5ce5c89c2fdf9a7f1e8fad1a4598ad39b28d8dfa16b26128c6d3b67ff3",
+      "device_manifest_sha256": "de3c01f872f9e574d5f063d40f47b12f7ac4f524b2fb2cdbb731e830bf625ab2",
+      "ordinary_origin_log_sha256": "2487a2649e491dde6fce9a0d1dbbf4cab5d3b20a6b1d8f287e2ccc2256b55044",
+      "kernel_page_size_bytes": 4096,
+      "kernel_page_size_source": "KernelPageSize",
+      "library_path_override": false,
+      "exit": 0,
+      "pass": true,
+      "font_provider": "ASS_FONTPROVIDER_NONE",
+      "frames": [
+        {
+          "timeMs": 0,
+          "imageCount": 0,
+          "coveredPixels": 0,
+          "firstRow": 180,
+          "lastRow": -1,
+          "crc32": "3e2eb3c2"
+        },
+        {
+          "timeMs": 600,
+          "imageCount": 3,
+          "coveredPixels": 1578,
+          "firstRow": 57,
+          "lastRow": 84,
+          "crc32": "7f786563"
+        },
+        {
+          "timeMs": 1150,
+          "imageCount": 3,
+          "coveredPixels": 1573,
+          "firstRow": 82,
+          "lastRow": 108,
+          "crc32": "7c1e6246"
+        },
+        {
+          "timeMs": 600,
+          "imageCount": 3,
+          "coveredPixels": 1578,
+          "firstRow": 57,
+          "lastRow": 84,
+          "crc32": "7f786563"
+        },
+        {
+          "timeMs": 1950,
+          "imageCount": 0,
+          "coveredPixels": 0,
+          "firstRow": 180,
+          "lastRow": -1,
+          "crc32": "3e2eb3c2"
+        }
+      ],
+      "missing_font_exit": 1,
+      "missing_font_rejected_before_render": true
+    },
+    "cleanup_after_each_run": {
+      "verified_owned_payloads_removed": 7,
+      "owned_prefix_absent": true,
+      "main_package_present": true,
+      "test_emulator_stopped": true,
+      "hdc_targets_and_forwarding_empty": true
+    }
+  },
+  "scope": "Isolated probe. Production HAP integration, release checks, physical arm64, and performance acceptance remain pending."
+}

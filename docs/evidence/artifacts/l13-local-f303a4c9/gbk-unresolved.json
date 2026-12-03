@@ -1,0 +1,242 @@
+[
+  {
+    "label": "HyL13-1124-GBK",
+    "bounds": [
+      36,
+      247,
+      439,
+      303
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "匹配 0 项 · 不可用 3 项 · 网络 0 项 · 路径无效 0 项 · 重复 0 项",
+    "bounds": [
+      36,
+      327,
+      1284,
+      373
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "选择媒体文件夹",
+    "bounds": [
+      36,
+      397,
+      469,
+      529
+    ],
+    "type": "Button",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "true",
+    "id": ""
+  },
+  {
+    "label": "可一次选择多个音频或视频文件。无法按播放列表的相对路径匹配时，请在对应条目选取文件。",
+    "bounds": [
+      36,
+      553,
+      1284,
+      645
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "选择媒体文件",
+    "bounds": [
+      36,
+      669,
+      421,
+      801
+    ],
+    "type": "Button",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "true",
+    "id": ""
+  },
+  {
+    "label": "使用库内匹配",
+    "bounds": [
+      36,
+      825,
+      421,
+      957
+    ],
+    "type": "Button",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "true",
+    "id": ""
+  },
+  {
+    "label": "L13-1124-A.mp4",
+    "bounds": [
+      62,
+      1011,
+      194,
+      1143
+    ],
+    "type": "Checkbox",
+    "enabled": "false",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "L13-1124-A.mp4",
+    "bounds": [
+      232,
+      1020,
+      935,
+      1076
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "选取文件",
+    "bounds": [
+      959,
+      1011,
+      1248,
+      1143
+    ],
+    "type": "Button",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "true",
+    "id": ""
+  },
+  {
+    "label": "L13-1124-Absent.mp4",
+    "bounds": [
+      62,
+      1191,
+      194,
+      1323
+    ],
+    "type": "Checkbox",
+    "enabled": "false",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "L13-1124-Absent.mp4",
+    "bounds": [
+      232,
+      1200,
+      935,
+      1256
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "选取文件",
+    "bounds": [
+      959,
+      1191,
+      1248,
+      1323
+    ],
+    "type": "Button",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "true",
+    "id": ""
+  },
+  {
+    "label": "nested/L13-1124-B.mp4",
+    "bounds": [
+      62,
+      1371,
+      194,
+      1503
+    ],
+    "type": "Checkbox",
+    "enabled": "false",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "nested/L13-1124-B.mp4",
+    "bounds": [
+      232,
+      1380,
+      935,
+      1436
+    ],
+    "type": "Text",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "false",
+    "id": ""
+  },
+  {
+    "label": "选取文件",
+    "bounds": [
+      959,
+      1371,
+      1248,
+      1503
+    ],
+    "type": "Button",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "true",
+    "id": ""
+  },
+  {
+    "label": "取消",
+    "bounds": [
+      36,
+      1788,
+      648,
+      1920
+    ],
+    "type": "Button",
+    "enabled": "true",
+    "checked": "false",
+    "selected": "false",
+    "clickable": "true",
+    "id": ""
+  }
+]

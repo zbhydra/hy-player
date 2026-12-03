@@ -1,0 +1,1222 @@
+{
+  "scope": "Standalone foreground synthetic video on M0 API 26 x86_64",
+  "signedHapSha256": "c83db18b814da1b2fb89e7d1c3032906532dcbb2e6f499743cab6d0d1dee0fe3",
+  "rawHilogSha256": "a80961bfe0cdab908e8995073e794f3f0784f185986625ee81abe9fe7024d6bb",
+  "device": {
+    "api": 26,
+    "abi": "x86_64",
+    "probeInitiallyAbsent": true,
+    "forwardings": "[Empty]",
+    "layoutInitiallyAbsent": "/data/local/tmp/k15-surface-c83db18b-ui.json",
+    "surfaceInitiallyAbsent": "/data/local/tmp/k15-surface-c83db18b-canvas.png",
+    "signedHapInputSha256": "c83db18b814da1b2fb89e7d1c3032906532dcbb2e6f499743cab6d0d1dee0fe3",
+    "mainSignedAssociation": "f303a4c9309a998ecc4e5e6806e8dcbf5044e36160c8b3b81ebd70e7f8b38ea5",
+    "mainMetadataReadOnly": {
+      "bundleName": "com.hy.player",
+      "versionName": "1.0.0",
+      "versionCode": 1000000,
+      "debug": true
+    }
+  },
+  "pid": 3728,
+  "pageTid": 3728,
+  "workerTid": 5208,
+  "initialLease": {
+    "stamp": "11-24 13:08:18.114",
+    "pid": 3728,
+    "tid": 3728,
+    "event": "lease_attached",
+    "lease": "lease-1",
+    "epoch": "1",
+    "generation": "1"
+  },
+  "firstPlayback": {
+    "generation": 2,
+    "epoch": 1,
+    "openFdCloseBegin": [
+      {
+        "stamp": "11-24 13:08:19.342",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "worker_command",
+        "generation": "2",
+        "epoch": "1",
+        "command": "0",
+        "ok": "1"
+      },
+      {
+        "stamp": "11-24 13:08:19.343",
+        "pid": 3728,
+        "tid": 3728,
+        "event": "raw_closed",
+        "generation": "2",
+        "epoch": "1"
+      },
+      {
+        "stamp": "11-24 13:08:19.343",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "worker_command",
+        "generation": "2",
+        "epoch": "1",
+        "command": "1",
+        "ok": "1"
+      }
+    ],
+    "frames": [
+      {
+        "stamp": "11-24 13:08:19.748",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "2",
+        "epoch": "1",
+        "phase": "2",
+        "frames": "1",
+        "pts_us": "0",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:08:19.825",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "2",
+        "epoch": "1",
+        "phase": "2",
+        "frames": "2",
+        "pts_us": "83333",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:08:19.902",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "2",
+        "epoch": "1",
+        "phase": "2",
+        "frames": "3",
+        "pts_us": "166666",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:08:19.996",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "2",
+        "epoch": "1",
+        "phase": "2",
+        "frames": "4",
+        "pts_us": "250000",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:08:20.074",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "2",
+        "epoch": "1",
+        "phase": "2",
+        "frames": "5",
+        "pts_us": "333333",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:08:20.151",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "2",
+        "epoch": "1",
+        "phase": "2",
+        "frames": "6",
+        "pts_us": "416666",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:08:20.242",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "2",
+        "epoch": "1",
+        "phase": "2",
+        "frames": "7",
+        "pts_us": "500000",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:08:20.318",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "2",
+        "epoch": "1",
+        "phase": "2",
+        "frames": "8",
+        "pts_us": "583333",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:08:20.406",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "2",
+        "epoch": "1",
+        "phase": "2",
+        "frames": "9",
+        "pts_us": "666666",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:08:20.490",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "2",
+        "epoch": "1",
+        "phase": "2",
+        "frames": "10",
+        "pts_us": "750000",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:08:20.570",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "2",
+        "epoch": "1",
+        "phase": "2",
+        "frames": "11",
+        "pts_us": "833333",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:08:20.661",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "2",
+        "epoch": "1",
+        "phase": "2",
+        "frames": "12",
+        "pts_us": "916666",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:08:20.742",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "2",
+        "epoch": "1",
+        "phase": "2",
+        "frames": "13",
+        "pts_us": "1000000",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:08:20.819",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "2",
+        "epoch": "1",
+        "phase": "2",
+        "frames": "14",
+        "pts_us": "1083333",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:08:20.907",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "2",
+        "epoch": "1",
+        "phase": "2",
+        "frames": "15",
+        "pts_us": "1166666",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:08:20.985",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "2",
+        "epoch": "1",
+        "phase": "2",
+        "frames": "16",
+        "pts_us": "1250000",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:08:21.080",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "2",
+        "epoch": "1",
+        "phase": "2",
+        "frames": "17",
+        "pts_us": "1333333",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:08:21.159",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "2",
+        "epoch": "1",
+        "phase": "2",
+        "frames": "18",
+        "pts_us": "1416666",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:08:21.237",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "2",
+        "epoch": "1",
+        "phase": "2",
+        "frames": "19",
+        "pts_us": "1500000",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:08:21.327",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "2",
+        "epoch": "1",
+        "phase": "2",
+        "frames": "20",
+        "pts_us": "1583333",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:08:21.409",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "2",
+        "epoch": "1",
+        "phase": "2",
+        "frames": "21",
+        "pts_us": "1666666",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:08:21.488",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "2",
+        "epoch": "1",
+        "phase": "2",
+        "frames": "22",
+        "pts_us": "1750000",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:08:21.574",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "2",
+        "epoch": "1",
+        "phase": "2",
+        "frames": "23",
+        "pts_us": "1833333",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:08:21.713",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "2",
+        "epoch": "1",
+        "phase": "2",
+        "frames": "24",
+        "pts_us": "1916666",
+        "input_eos": "1"
+      }
+    ],
+    "orderedPtsUs": [
+      0,
+      83333,
+      166666,
+      250000,
+      333333,
+      416666,
+      500000,
+      583333,
+      666666,
+      750000,
+      833333,
+      916666,
+      1000000,
+      1083333,
+      1166666,
+      1250000,
+      1333333,
+      1416666,
+      1500000,
+      1583333,
+      1666666,
+      1750000,
+      1833333,
+      1916666
+    ],
+    "eos": {
+      "stamp": "11-24 13:08:21.728",
+      "pid": 3728,
+      "tid": 5208,
+      "event": "native_phase",
+      "generation": "2",
+      "epoch": "1",
+      "phase": "3",
+      "frames": "24",
+      "pts_us": "-1",
+      "input_eos": "1"
+    },
+    "ui": {
+      "click": {
+        "label": "Play",
+        "point": [
+          425,
+          1524
+        ],
+        "ack": "No Error",
+        "hostAt": "2026-11-24T13:08:18.879+08:00",
+        "hostDurationMs": 344
+      },
+      "result": {
+        "status": "24 frames submitted · EOS",
+        "canvasBounds": [
+          48,
+          638,
+          1272,
+          1327
+        ],
+        "observedAtHost": "2026-11-24T13:08:22.977+08:00"
+      }
+    },
+    "presentedFinalFrame": {
+      "capturedAtHost": "2026-11-24T13:08:22.978+08:00",
+      "uiStatus": "24 frames submitted · EOS",
+      "image": {
+        "file": "surface.png",
+        "bounds": [
+          48,
+          638,
+          1272,
+          1327
+        ],
+        "brightSaturatedPixelsAt64x36": 2021,
+        "sha256": "315d67a51e978ec9f71159d4035d6facb896f58a07e37bd095e2b3ac8677b4c6"
+      },
+      "expectedMarker": 23,
+      "marker": {
+        "marker": 23,
+        "top": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "bottom": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "markerError": null,
+      "solidRgb": null
+    }
+  },
+  "heldStop": {
+    "uiHold": {
+      "click": {
+        "label": "Hold first frame",
+        "point": [
+          766,
+          1524
+        ],
+        "ack": "No Error",
+        "hostAt": "2026-11-24T13:08:24.865+08:00",
+        "hostDurationMs": 344
+      },
+      "result": {
+        "status": "First frame held",
+        "canvasBounds": [
+          48,
+          638,
+          1272,
+          1327
+        ],
+        "observedAtHost": "2026-11-24T13:08:26.075+08:00"
+      }
+    },
+    "uiClose": {
+      "click": {
+        "label": "Stop",
+        "point": [
+          426,
+          1686
+        ],
+        "ack": "No Error",
+        "hostAt": "2026-11-24T13:08:27.038+08:00",
+        "hostDurationMs": 353
+      },
+      "result": {
+        "status": "Stopped",
+        "canvasBounds": [
+          48,
+          638,
+          1272,
+          1327
+        ],
+        "observedAtHost": "2026-11-24T13:08:28.253+08:00"
+      }
+    },
+    "openFdCloseBegin": [
+      {
+        "stamp": "11-24 13:08:25.241",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "worker_command",
+        "generation": "3",
+        "epoch": "1",
+        "command": "0",
+        "ok": "1"
+      },
+      {
+        "stamp": "11-24 13:08:25.254",
+        "pid": 3728,
+        "tid": 3728,
+        "event": "raw_closed",
+        "generation": "3",
+        "epoch": "1"
+      },
+      {
+        "stamp": "11-24 13:08:25.256",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "worker_command",
+        "generation": "3",
+        "epoch": "1",
+        "command": "1",
+        "ok": "1"
+      }
+    ],
+    "heldNativeOutput": {
+      "stamp": "11-24 13:08:25.310",
+      "pid": 3728,
+      "tid": 5208,
+      "event": "native_phase",
+      "generation": "3",
+      "epoch": "1",
+      "phase": "1",
+      "frames": "0",
+      "pts_us": "0",
+      "input_eos": "0"
+    },
+    "nativeCloseReturned": {
+      "stamp": "11-24 13:08:27.257",
+      "pid": 3728,
+      "tid": 5208,
+      "event": "native_closed",
+      "generation": "3",
+      "epoch": "1",
+      "held": "1",
+      "cancel": "0"
+    },
+    "stopAcknowledged": {
+      "stamp": "11-24 13:08:27.257",
+      "pid": 3728,
+      "tid": 5208,
+      "event": "worker_command",
+      "generation": "3",
+      "epoch": "1",
+      "command": "2",
+      "ok": "1"
+    },
+    "submittedFrames": 0,
+    "blankXComponentRegion": {
+      "capturedAtHost": "2026-11-24T13:08:28.254+08:00",
+      "uiStatus": "Stopped",
+      "image": {
+        "file": "surface.png",
+        "bounds": [
+          48,
+          638,
+          1272,
+          1327
+        ],
+        "brightSaturatedPixelsAt64x36": 0,
+        "sha256": "bc6ae380e31604c3ae651386215acafa19a2b8060c9956cf5547f62d11215287"
+      },
+      "expectedMarker": null,
+      "marker": null,
+      "markerError": "Marker anchors or complement row differ",
+      "solidRgb": [
+        24,
+        35,
+        46
+      ]
+    }
+  },
+  "heldReplace": {
+    "uiHold": {
+      "click": {
+        "label": "Hold first frame",
+        "point": [
+          766,
+          1524
+        ],
+        "ack": "No Error",
+        "hostAt": "2026-11-24T13:09:48.993+08:00",
+        "hostDurationMs": 347
+      },
+      "result": {
+        "status": "First frame held",
+        "canvasBounds": [
+          48,
+          638,
+          1272,
+          1327
+        ],
+        "observedAtHost": "2026-11-24T13:09:50.215+08:00"
+      }
+    },
+    "uiClose": {
+      "click": {
+        "label": "Replace surface",
+        "point": [
+          772,
+          1686
+        ],
+        "ack": "No Error",
+        "hostAt": "2026-11-24T13:09:51.205+08:00",
+        "hostDurationMs": 374
+      },
+      "result": {
+        "status": "Surface ready",
+        "canvasBounds": [
+          48,
+          638,
+          1272,
+          1327
+        ],
+        "observedAtHost": "2026-11-24T13:09:52.461+08:00"
+      }
+    },
+    "openFdCloseBegin": [
+      {
+        "stamp": "11-24 13:09:49.322",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "worker_command",
+        "generation": "5",
+        "epoch": "1",
+        "command": "0",
+        "ok": "1"
+      },
+      {
+        "stamp": "11-24 13:09:49.323",
+        "pid": 3728,
+        "tid": 3728,
+        "event": "raw_closed",
+        "generation": "5",
+        "epoch": "1"
+      },
+      {
+        "stamp": "11-24 13:09:49.323",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "worker_command",
+        "generation": "5",
+        "epoch": "1",
+        "command": "1",
+        "ok": "1"
+      }
+    ],
+    "heldNativeOutput": {
+      "stamp": "11-24 13:09:49.402",
+      "pid": 3728,
+      "tid": 5208,
+      "event": "native_phase",
+      "generation": "5",
+      "epoch": "1",
+      "phase": "1",
+      "frames": "0",
+      "pts_us": "0",
+      "input_eos": "0"
+    },
+    "nativeCloseReturned": {
+      "stamp": "11-24 13:09:51.443",
+      "pid": 3728,
+      "tid": 5208,
+      "event": "native_closed",
+      "generation": "5",
+      "epoch": "1",
+      "held": "1",
+      "cancel": "1"
+    },
+    "stopAcknowledged": {
+      "stamp": "11-24 13:09:51.443",
+      "pid": 3728,
+      "tid": 5208,
+      "event": "worker_command",
+      "generation": "5",
+      "epoch": "1",
+      "command": "2",
+      "ok": "1"
+    },
+    "submittedFrames": 0,
+    "blankXComponentRegion": {
+      "capturedAtHost": "2026-11-24T13:09:52.462+08:00",
+      "uiStatus": "Surface ready",
+      "image": {
+        "file": "surface.png",
+        "bounds": [
+          48,
+          638,
+          1272,
+          1327
+        ],
+        "brightSaturatedPixelsAt64x36": 0,
+        "sha256": "bc6ae380e31604c3ae651386215acafa19a2b8060c9956cf5547f62d11215287"
+      },
+      "expectedMarker": null,
+      "marker": null,
+      "markerError": "Marker anchors or complement row differ",
+      "solidRgb": [
+        24,
+        35,
+        46
+      ]
+    }
+  },
+  "oldSurfaceLost": {
+    "stamp": "11-24 13:09:51.457",
+    "pid": 3728,
+    "tid": 3728,
+    "event": "lease_lost",
+    "epoch": "2",
+    "generation": "7"
+  },
+  "replacementAttached": {
+    "stamp": "11-24 13:09:51.509",
+    "pid": 3728,
+    "tid": 3728,
+    "event": "lease_attached",
+    "lease": "lease-1",
+    "epoch": "3",
+    "generation": "8"
+  },
+  "secondPlayback": {
+    "generation": 9,
+    "epoch": 3,
+    "openFdCloseBegin": [
+      {
+        "stamp": "11-24 13:09:54.625",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "worker_command",
+        "generation": "9",
+        "epoch": "3",
+        "command": "0",
+        "ok": "1"
+      },
+      {
+        "stamp": "11-24 13:09:54.626",
+        "pid": 3728,
+        "tid": 3728,
+        "event": "raw_closed",
+        "generation": "9",
+        "epoch": "3"
+      },
+      {
+        "stamp": "11-24 13:09:54.626",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "worker_command",
+        "generation": "9",
+        "epoch": "3",
+        "command": "1",
+        "ok": "1"
+      }
+    ],
+    "frames": [
+      {
+        "stamp": "11-24 13:09:54.715",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "9",
+        "epoch": "3",
+        "phase": "2",
+        "frames": "1",
+        "pts_us": "0",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:09:54.792",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "9",
+        "epoch": "3",
+        "phase": "2",
+        "frames": "2",
+        "pts_us": "83333",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:09:54.871",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "9",
+        "epoch": "3",
+        "phase": "2",
+        "frames": "3",
+        "pts_us": "166666",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:09:54.963",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "9",
+        "epoch": "3",
+        "phase": "2",
+        "frames": "4",
+        "pts_us": "250000",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:09:55.042",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "9",
+        "epoch": "3",
+        "phase": "2",
+        "frames": "5",
+        "pts_us": "333333",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:09:55.122",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "9",
+        "epoch": "3",
+        "phase": "2",
+        "frames": "6",
+        "pts_us": "416666",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:09:55.201",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "9",
+        "epoch": "3",
+        "phase": "2",
+        "frames": "7",
+        "pts_us": "500000",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:09:55.294",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "9",
+        "epoch": "3",
+        "phase": "2",
+        "frames": "8",
+        "pts_us": "583333",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:09:55.372",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "9",
+        "epoch": "3",
+        "phase": "2",
+        "frames": "9",
+        "pts_us": "666666",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:09:55.472",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "9",
+        "epoch": "3",
+        "phase": "2",
+        "frames": "10",
+        "pts_us": "750000",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:09:55.539",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "9",
+        "epoch": "3",
+        "phase": "2",
+        "frames": "11",
+        "pts_us": "833333",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:09:55.619",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "9",
+        "epoch": "3",
+        "phase": "2",
+        "frames": "12",
+        "pts_us": "916666",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:09:55.713",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "9",
+        "epoch": "3",
+        "phase": "2",
+        "frames": "13",
+        "pts_us": "1000000",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:09:55.791",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "9",
+        "epoch": "3",
+        "phase": "2",
+        "frames": "14",
+        "pts_us": "1083333",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:09:55.870",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "9",
+        "epoch": "3",
+        "phase": "2",
+        "frames": "15",
+        "pts_us": "1166666",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:09:55.960",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "9",
+        "epoch": "3",
+        "phase": "2",
+        "frames": "16",
+        "pts_us": "1250000",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:09:56.040",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "9",
+        "epoch": "3",
+        "phase": "2",
+        "frames": "17",
+        "pts_us": "1333333",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:09:56.119",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "9",
+        "epoch": "3",
+        "phase": "2",
+        "frames": "18",
+        "pts_us": "1416666",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:09:56.211",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "9",
+        "epoch": "3",
+        "phase": "2",
+        "frames": "19",
+        "pts_us": "1500000",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:09:56.291",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "9",
+        "epoch": "3",
+        "phase": "2",
+        "frames": "20",
+        "pts_us": "1583333",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:09:56.370",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "9",
+        "epoch": "3",
+        "phase": "2",
+        "frames": "21",
+        "pts_us": "1666666",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:09:56.463",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "9",
+        "epoch": "3",
+        "phase": "2",
+        "frames": "22",
+        "pts_us": "1750000",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:09:56.540",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "9",
+        "epoch": "3",
+        "phase": "2",
+        "frames": "23",
+        "pts_us": "1833333",
+        "input_eos": "0"
+      },
+      {
+        "stamp": "11-24 13:09:56.710",
+        "pid": 3728,
+        "tid": 5208,
+        "event": "native_phase",
+        "generation": "9",
+        "epoch": "3",
+        "phase": "2",
+        "frames": "24",
+        "pts_us": "1916666",
+        "input_eos": "1"
+      }
+    ],
+    "orderedPtsUs": [
+      0,
+      83333,
+      166666,
+      250000,
+      333333,
+      416666,
+      500000,
+      583333,
+      666666,
+      750000,
+      833333,
+      916666,
+      1000000,
+      1083333,
+      1166666,
+      1250000,
+      1333333,
+      1416666,
+      1500000,
+      1583333,
+      1666666,
+      1750000,
+      1833333,
+      1916666
+    ],
+    "eos": {
+      "stamp": "11-24 13:09:56.726",
+      "pid": 3728,
+      "tid": 5208,
+      "event": "native_phase",
+      "generation": "9",
+      "epoch": "3",
+      "phase": "3",
+      "frames": "24",
+      "pts_us": "-1",
+      "input_eos": "1"
+    },
+    "ui": {
+      "click": {
+        "label": "Play",
+        "point": [
+          425,
+          1524
+        ],
+        "ack": "No Error",
+        "hostAt": "2026-11-24T13:09:54.326+08:00",
+        "hostDurationMs": 360
+      },
+      "result": {
+        "status": "24 frames submitted · EOS",
+        "canvasBounds": [
+          48,
+          638,
+          1272,
+          1327
+        ],
+        "observedAtHost": "2026-11-24T13:09:57.706+08:00"
+      }
+    },
+    "presentedFinalFrame": {
+      "capturedAtHost": "2026-11-24T13:09:57.707+08:00",
+      "uiStatus": "24 frames submitted · EOS",
+      "image": {
+        "file": "surface.png",
+        "bounds": [
+          48,
+          638,
+          1272,
+          1327
+        ],
+        "brightSaturatedPixelsAt64x36": 2021,
+        "sha256": "315d67a51e978ec9f71159d4035d6facb896f58a07e37bd095e2b3ac8677b4c6"
+      },
+      "expectedMarker": 23,
+      "marker": {
+        "marker": 23,
+        "top": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "bottom": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "markerError": null,
+      "solidRgb": null
+    }
+  },
+  "nativeCleanupEvidence": {
+    "observation": "Successful NAPI close and worker Stop acknowledgement with pending output",
+    "sourceOrder": [
+      "FreeOutputBuffer",
+      "VideoDecoder_Stop",
+      "release decoder and demuxer",
+      "destroy owned NativeWindow"
+    ],
+    "windowDestructorHasSeparateReceipt": false
+  },
+  "canvasCheck": {
+    "requestedBlankRgb": [
+      23,
+      35,
+      46
+    ],
+    "observedBlankRgb": [
+      24,
+      35,
+      46
+    ],
+    "allowedBlankChannelDelta": 1,
+    "completedMarker": 23
+  },
+  "cleanup": {
+    "probeAbsent": true,
+    "layoutAbsent": true,
+    "temporarySurfaceAbsent": true,
+    "retainedMainSignedAssociation": "f303a4c9309a998ecc4e5e6806e8dcbf5044e36160c8b3b81ebd70e7f8b38ea5",
+    "mainMetadataReadOnlyBeforeAfter": {
+      "bundleName": "com.hy.player",
+      "versionName": "1.0.0",
+      "versionCode": 1000000,
+      "debug": true
+    },
+    "mainMetadataReadOnlyMatches": true
+  },
+  "shutdown": {
+    "officialStop": {
+      "rc": 0,
+      "stdout": "Stop emulator M0_Phone_Land successfully",
+      "stderr": ""
+    },
+    "officialM0IsRunning": false,
+    "observedAfterStop": [
+      "true",
+      "true",
+      "false"
+    ],
+    "targets": {
+      "rc": 0,
+      "stdout": "[Empty]",
+      "stderr": ""
+    },
+    "forwardings": {
+      "rc": 0,
+      "stdout": "[Empty]",
+      "stderr": ""
+    },
+    "retainedMainSignedAssociation": "f303a4c9309a998ecc4e5e6806e8dcbf5044e36160c8b3b81ebd70e7f8b38ea5",
+    "checkedAt": "2026-11-24T13:10:52.369+08:00"
+  }
+}

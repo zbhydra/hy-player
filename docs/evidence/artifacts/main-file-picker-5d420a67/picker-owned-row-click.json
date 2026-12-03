@@ -1,0 +1,21 @@
+{
+  "pid": 3980,
+  "node": {
+    "text": "L13-1124-A.mp4",
+    "originalText": "L13-1124-A.mp4",
+    "description": "",
+    "type": "Text",
+    "bounds": "[48,899][342,956]",
+    "enabled": "true",
+    "visible": "true",
+    "checked": "false",
+    "selected": "false",
+    "hostWindowId": "28"
+  },
+  "point": [
+    195,
+    927
+  ],
+  "hostAt": "2026-11-25T11:09:33.785+08:00",
+  "ack": "No Error"
+}

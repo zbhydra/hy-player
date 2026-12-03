@@ -1,0 +1,16 @@
+{
+  "deviceSealSha256": "b8c0870ee2df9f99f398853b3bceb8bd1746e7618272828a47293248961ae074",
+  "cloneSignedHapSha256": "e4da0616952bb9c3465be6f8e33f21f4977fa180957e7d2e2c7ea926d4752feb",
+  "observations": {
+    "checks": {
+      "threeExplicitThemesAndCold": true,
+      "systemThemeFollowsAndPreservesForcedChoice": true,
+      "nativeOwnedSampleContinuedNoSurfaceRebind": true
+    },
+    "pids": [
+      3054,
+      3580
+    ],
+    "pass": true
+  }
+}

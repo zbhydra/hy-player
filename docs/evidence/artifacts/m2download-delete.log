@@ -1,0 +1,6 @@
+L-19 delete test 2026-11-14 10:45:21
+device 127.0.0.1:10020
+before offline files: 4
+delete completed chapter_demo task via UI confirm
+after offline files: 3
+downloads.json remaining: pause/completed, broken/failed, fast/failed, chapter_demo/completed

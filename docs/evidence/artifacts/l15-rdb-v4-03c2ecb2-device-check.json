@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-23",
+  "environment": "API 26 x86_64 M0_Phone_Land emulator",
+  "probe": "independent ArkData relational store, v4",
+  "build": {
+    "bundle": "com.dynoai.hyplayer.rdbspike",
+    "signed_hap_sha256": "03c2ecb257bc0b9e26ad1c8cb7d600e8586e878a02b4dd8370912923d53c9529",
+    "unsigned_hap_sha256": "d2ee5992b809ed10a6786f978b8cb525832fa36b689f4b0ffb2d05a89b99d974",
+    "device_manifest_sha256": "5e9ab3273838320da1db38e35399416dca00f3de4f14f0556825e5f2dced6bef",
+    "verified_manifest_entries": 12
+  },
+  "record_provenance": {
+    "device_result_sha256": "fd15e1a476b74dd6b255a6c713652439ea56c56d13392fb35e7fa7132f8748c6",
+    "native_log_sha256": "6d6c66da6fee9a499205d1dbf2ee863a933e2ae0032ca955ed258a34940df5cc"
+  },
+  "result": {
+    "protocol": 3,
+    "status": "PASS",
+    "stage": "complete",
+    "code": 0,
+    "generatedRows": 10000,
+    "pageLimit": 50,
+    "firstPageRows": 50,
+    "publicRows": 9230,
+    "publicPages": 185,
+    "authorizedTagRows": 2307,
+    "emptyTagHealthy": true,
+    "restoredRows": 9231,
+    "restoredPages": 185,
+    "skippedByDateOnly": 27,
+    "queryPlanIndex": false,
+    "queryPlanStatus": "UNSUPPORTED",
+    "queryPlanSdkCode": 14800012,
+    "rollback": true,
+    "retainedReader": true,
+    "staleCursor": true,
+    "scopeCursor": true,
+    "incompatibleFallback": true,
+    "dropAcknowledged": true,
+    "rowsTableAbsent": true,
+    "damagedFallback": true,
+    "resultSetsOpened": 858,
+    "resultSetsClosed": 858,
+    "storeClosed": true
+  },
+  "previous_attempts": {
+    "v1": {
+      "signed_hap_sha256": "749ca8446491145b1ca43a5491b3fbf334ca30a0577d0549e617fd41c7b7dcce",
+      "result_sha256": "4044db13e6fc62cca414abc5f32d544d559e7c49eea45db240a046ac2e70e5c5",
+      "status": "FAIL",
+      "stage": "query-plan",
+      "code": "14800012",
+      "damaged_fallback_confirmed": false,
+      "query_plan_index_confirmed": false
+    },
+    "v3": {
+      "signed_hap_sha256": "a2886bfc999aeccfb8d7205e5e83a634ca823951ba7a2eb406b15a4fdad1d9d8",
+      "result_sha256": "753f295017900ebe84073b2e193f06607ca77934157470bd3f1ed37e1753407e",
+      "status": "FAIL",
+      "stage": "fallback",
+      "code": 0,
+      "damaged_fallback_confirmed": false,
+      "native_log_sha256": "ad3516f78cf070d22d4f8e81f7e43d9e4573fcc8d44aaeaeb09557119cd6fda4"
+    }
+  },
+  "cleanup": {
+    "probe_uninstalled": true,
+    "main_package_retained": true
+  },
+  "scope": "Standalone synthetic ArkData probe. Production integration and physical-device cold start, search, scroll and indexed performance remain pending."
+}

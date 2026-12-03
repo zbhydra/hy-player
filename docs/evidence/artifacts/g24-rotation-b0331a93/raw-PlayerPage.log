@@ -1,0 +1,22 @@
+11-25 15:49:12.068  3537  3537 I A00000/PlayerPage: SURFACE changed len=13 rect=346x264
+11-25 15:49:15.896  3537  3537 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2232
+11-25 15:49:15.940  3537  3537 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2031
+11-25 15:49:16.032  3537  3537 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2232
+11-25 15:49:17.373  3537  3537 I A00000/PlayerPage: SHEET open kind=more
+11-25 15:49:17.437  3537  3537 I A00000/PlayerPage: SHEET scroll-top kind=more
+11-25 15:49:24.580  3537  3537 I A00000/PlayerPage: SHEET close kind=more
+11-25 15:49:25.040  3537  3537 I A00000/PlayerPage: ACTION orientation=LANDSCAPE
+11-25 15:49:25.041  3537  3537 I A00000/PlayerPage: ORIENTATION applied=LANDSCAPE
+11-25 15:49:25.567  3537  3537 I A00000/PlayerPage: WINDOW size=744x440 landscape
+11-25 15:49:25.634  3537  3537 I A00000/PlayerPage: SURFACE changed len=13 rect=2232x1320
+11-25 15:49:28.702  3537  3537 I A00000/PlayerPage: SHEET open kind=more
+11-25 15:49:28.786  3537  3537 I A00000/PlayerPage: SHEET scroll-top kind=more
+11-25 15:49:37.586  3537  3537 I A00000/PlayerPage: SHEET close kind=more
+11-25 15:49:38.056  3537  3537 I A00000/PlayerPage: ACTION orientation=PORTRAIT
+11-25 15:49:38.063  3537  3537 I A00000/PlayerPage: ORIENTATION applied=PORTRAIT
+11-25 15:49:38.379  3537  3537 I A00000/PlayerPage: WINDOW size=440x744 portrait
+11-25 15:49:38.436  3537  3537 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2232
+11-25 15:49:42.255  3537  3537 I A00000/PlayerPage: SURFACE changed len=13 rect=346x264
+11-25 15:49:47.145  3537  3537 I A00000/PlayerPage: window playback controller release resolved
+11-25 15:49:47.152  3537  3537 I A00000/PlayerPage: window playback fd close confirmed=true
+11-25 15:49:47.152  3537  3537 I A00000/PlayerPage: LEASE released release reason=pool-dispose epoch=1

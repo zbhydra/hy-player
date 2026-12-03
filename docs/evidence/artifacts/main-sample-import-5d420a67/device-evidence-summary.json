@@ -1,0 +1,137 @@
+{
+  "installedPackage": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+  "pid": 3759,
+  "actualInstallChain": {
+    "before": {
+      "identity": {
+        "bundleName": "com.hy.player",
+        "versionName": "1.0.0",
+        "versionCode": 1000000,
+        "debug": true
+      },
+      "installTime": 1794533925189,
+      "updateTime": 1795531978674,
+      "physicalInstalledSha256IfReadable": null
+    },
+    "after": {
+      "identity": {
+        "bundleName": "com.hy.player",
+        "versionName": "1.0.0",
+        "versionCode": 1000000,
+        "debug": true
+      },
+      "installTime": 1794533925189,
+      "updateTime": 1795538865033,
+      "physicalInstalledSha256IfReadable": null
+    },
+    "actualInstallR": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+    "installReceiptSha256": "e79ae42c83caaa8f1fcdfcf8657f71197bcc5e1ca4c0760cdb34e6f7f4826fa2",
+    "ownBootPid": 35364
+  },
+  "priorD005RollbackSha256": "d005e6ae911af2adefddf45c1faaf58e539affa5e9ae23fc756d3d94a7732c53",
+  "singleImportAction": {
+    "label": "示例视频（非 Picker）",
+    "pid": 3759,
+    "point": [
+      640,
+      1411
+    ],
+    "uiAck": "No Error",
+    "hostAt": "2026-11-25T00:49:22.302+08:00"
+  },
+  "importedOnlyOwnSample": {
+    "pid": 3759,
+    "observedLog": [
+      "11-25 00:49:22.913  3759  3759 I A00000/ImportService: sample import done kind=video bytes=1553304"
+    ],
+    "ownRowProven": true,
+    "mediaCountAfter": 5,
+    "exactSampleTitleAfter": [
+      "示例视频（非 Picker）"
+    ],
+    "visibleImportStatus": [
+      "示例视频（非 Picker）"
+    ],
+    "fixtureSha256": "ea0262cbe938822c0b248c5c407b5edf95b578d6c5f144bd046b06c9cf3bb202"
+  },
+  "sampleImportLogSha256": "5ce3530b02e43b97ab6281f6ea331bec20869625771708107b230b367ae4d110",
+  "localEngineAPlayback": {
+    "pid": 3759,
+    "exactTitle": "示例视频（非 Picker）",
+    "filename": "sample_video_75s.mp4",
+    "point": [
+      768,
+      928
+    ],
+    "uiClick": "No Error",
+    "hostClickAt": "2026-11-25T00:49:27.944+08:00",
+    "durationMs": 75000,
+    "videoSize": [
+      320,
+      180
+    ],
+    "fixtureSha256": "ea0262cbe938822c0b248c5c407b5edf95b578d6c5f144bd046b06c9cf3bb202",
+    "firstRenderCallback": "11-25 00:49:29.000  3759  3759 I A00000/AvProbe: startRenderFrame (first frame handed to display module)",
+    "prepared": "11-25 00:49:28.953  3759  3759 I A00000/AvProbe: prepared duration=75000ms video=320x180",
+    "pausedAfterFirstFrame": true
+  },
+  "visibleSurfaceSha256": "d38ff2610a30a14f6154b58ddf38a108fcda429ff3e40bf0fb0f0bef653630b3",
+  "normalBackAndRelease": {
+    "pid": 3759,
+    "uiBackHostAt": "2026-11-25T00:49:32.558+08:00",
+    "uiBackAck": "No Error",
+    "exactOwnRowBackInLibrary": true,
+    "sdkRelease": "11-25 00:49:33.894  3759  3759 I A00000/AvProbe: release() resolved attempt=0"
+  },
+  "restoredLibrary": {
+    "mediaCount": 4,
+    "playlistCount": 7,
+    "onlyLocal": true,
+    "ownedRowRemoved": true,
+    "ownedFileCleanupViaAppLibraryDelete": true,
+    "existingSampleUntouched": false
+  },
+  "temporaryUiCleanup": {
+    "ownedTemporaryPathsAbsent": [
+      "/data/local/tmp/hyplayer-5d420a67-builtinsample-ui.json",
+      "/data/local/tmp/hyplayer-5d420a67-builtinsample-surface.png"
+    ],
+    "retainedSignedAssociation": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+    "guestBundleMetadata": {
+      "identity": {
+        "bundleName": "com.hy.player",
+        "versionName": "1.0.0",
+        "versionCode": 1000000,
+        "debug": true
+      },
+      "installTime": 1794533925189,
+      "updateTime": 1795538865033,
+      "physicalInstalledSha256IfReadable": null
+    }
+  },
+  "officialStop": {
+    "officialStop": {
+      "rc": 0,
+      "stdout": "Stop emulator M0_Phone_Land successfully",
+      "stderr": ""
+    },
+    "officialM0IsRunning": false,
+    "observedAfterStop": [
+      "true",
+      "true",
+      "false"
+    ],
+    "targets": {
+      "rc": 0,
+      "stdout": "[Empty]",
+      "stderr": ""
+    },
+    "forwardings": {
+      "rc": 0,
+      "stdout": "[Empty]",
+      "stderr": ""
+    },
+    "retainedMainSignedAssociation": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+    "checkedAt": "2026-11-25T00:53:59.243+08:00"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "paths": [
+    {
+      "path": "probe/.hvigor/cache",
+      "status": "already absent"
+    },
+    {
+      "path": "probe/entry/build/default/cache",
+      "status": "already absent"
+    },
+    {
+      "path": "probe/entry/build/default/intermediates",
+      "status": "already absent"
+    }
+  ],
+  "removedBytes": 0
+}

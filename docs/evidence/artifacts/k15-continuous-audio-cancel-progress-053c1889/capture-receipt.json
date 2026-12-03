@@ -1,0 +1,136 @@
+{
+  "pid": 3663,
+  "signedHapSha256": "053c1889a6ad0bcd8ee1da5795e6b4f0d079adce9378a0bed4c86faa6aa7b5e8",
+  "hostIntentionalWaitAfterObservedBarrierMs": 3150,
+  "cases": [
+    {
+      "run": 1,
+      "beforeStart": {
+        "at": "2026-11-24T18:59:17.477+08:00",
+        "pid": 3663,
+        "statuses": [
+          "Ready"
+        ],
+        "controls": {
+          "Play to end": {
+            "id": "play-end",
+            "bounds": "[487,1023][833,1143]",
+            "enabled": "true"
+          },
+          "Start stop test": {
+            "id": "start-stop-test",
+            "bounds": "[452,1191][868,1311]",
+            "enabled": "true"
+          },
+          "Stop playback": {
+            "id": "stop-playback",
+            "bounds": "[454,1359][866,1479]",
+            "enabled": "false"
+          }
+        }
+      },
+      "barrier": {
+        "line": "11-24 18:59:18.773  3663  4369 I A00000/K15Continuity: run=1 stage=stop_wait frame=672 begin_ns=198367129812 budget_ms=10000 stamp_ns=198365865205 media_pts_us=14000",
+        "observedAt": "2026-11-24T18:59:18.808+08:00",
+        "run": "1",
+        "stage": "stop_wait",
+        "frame": "672",
+        "begin_ns": "198367129812",
+        "budget_ms": "10000",
+        "stamp_ns": "198365865205",
+        "media_pts_us": "14000"
+      },
+      "before": {
+        "at": "2026-11-24T18:59:22.836+08:00",
+        "pid": 3663,
+        "statuses": [
+          "Choose Stop playback"
+        ],
+        "controls": {
+          "Play to end": {
+            "id": "play-end",
+            "bounds": "[487,1023][833,1143]",
+            "enabled": "false"
+          },
+          "Start stop test": {
+            "id": "start-stop-test",
+            "bounds": "[452,1191][868,1311]",
+            "enabled": "false"
+          },
+          "Stop playback": {
+            "id": "stop-playback",
+            "bounds": "[454,1359][866,1479]",
+            "enabled": "true"
+          }
+        }
+      },
+      "hostObservationToClickMs": 3987,
+      "terminal": {
+        "line": "11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=evidence mode=stop_wait outcome=2 finish=2 input_packets=12 packets_before_start=6 decoded_frames=12288 delivered_frames=12288 peak_queued_frames=6144 last_media_frame=15060 renderer_frame=672 stamp_ns=198365865205 clock_advances=1 valid_clock_reads=7 media_clock_unavailable_reads=0 silence_frames=228444 interior_gap=1 input_eos=0 output_eos=0 sdk_terminal_metadata=0 stop_ns=202707185518 retired=1 retirement_pending=0",
+        "observedAt": "2026-11-24T18:59:23.409+08:00",
+        "run": "1",
+        "stage": "evidence",
+        "mode": "stop_wait",
+        "outcome": "2",
+        "finish": "2",
+        "input_packets": "12",
+        "packets_before_start": "6",
+        "decoded_frames": "12288",
+        "delivered_frames": "12288",
+        "peak_queued_frames": "6144",
+        "last_media_frame": "15060",
+        "renderer_frame": "672",
+        "stamp_ns": "198365865205",
+        "clock_advances": "1",
+        "valid_clock_reads": "7",
+        "media_clock_unavailable_reads": "0",
+        "silence_frames": "228444",
+        "interior_gap": "1",
+        "input_eos": "0",
+        "output_eos": "0",
+        "sdk_terminal_metadata": "0",
+        "stop_ns": "202707185518",
+        "retired": "1",
+        "retirement_pending": "0"
+      },
+      "continuousResult": {
+        "line": "11-24 18:59:23.372  3663  4369 I A00000/K15Continuity: run=1 stage=continuous_result error=ok native=0 errno=0 operation=",
+        "observedAt": "2026-11-24T18:59:23.409+08:00",
+        "run": "1",
+        "stage": "continuous_result",
+        "error": "ok",
+        "native": "0",
+        "errno": "0"
+      },
+      "after": {
+        "at": "2026-11-24T18:59:24.270+08:00",
+        "pid": 3663,
+        "statuses": [
+          "Audio stopped and released"
+        ],
+        "controls": {
+          "Play to end": {
+            "id": "play-end",
+            "bounds": "[487,1023][833,1143]",
+            "enabled": "true"
+          },
+          "Start stop test": {
+            "id": "start-stop-test",
+            "bounds": "[452,1191][868,1311]",
+            "enabled": "true"
+          },
+          "Stop playback": {
+            "id": "stop-playback",
+            "bounds": "[454,1359][866,1479]",
+            "enabled": "false"
+          }
+        }
+      }
+    }
+  ],
+  "rows": {
+    "live": 62,
+    "ring": 62,
+    "merged": 62
+  }
+}

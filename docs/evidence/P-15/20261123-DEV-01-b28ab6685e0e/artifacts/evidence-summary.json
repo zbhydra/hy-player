@@ -1,0 +1,170 @@
+{
+  "case": "TC-P15-001",
+  "mode": "E",
+  "device": {
+    "model": "emulator",
+    "apiLevel": 26,
+    "abi": "x86_64",
+    "namedInstance": "M0_Phone_Land"
+  },
+  "sameRetainedApp": {
+    "at": "2026-11-23T17:54:05.930+08:00",
+    "signedArtifactSha256": "b28ab6685e0efc31d9f8b939472a3a8a7b893cfb4fa6637a97ab40ee0d3587f7",
+    "installedArchiveSha256": null,
+    "identity": {
+      "bundleName": "com.hy.player",
+      "versionCode": 1000000,
+      "versionName": "1.0.0",
+      "debug": true
+    },
+    "libraryCount": 4,
+    "localOnly": true
+  },
+  "fixture": {
+    "name": "P15-M0-owned-clock-20261123.mp4",
+    "sha256": "0aaca2b62892ed10c4fa399fd551b263ca35a9d05321f0c0a92416ce03143ea3",
+    "bytes": 10303009,
+    "sdkDurationMs": 48000,
+    "pickerRecovery": "Same file renamed through native File Manager, then selected through Main FILE Picker"
+  },
+  "bookmark": {
+    "at": "2026-11-23T18:08:21.924+08:00",
+    "fixture": "P15-M0-owned-clock-20261123.mp4",
+    "sdkAnchor": {
+      "requestedMs": 11933,
+      "actualMs": 11933,
+      "line": "11-23 18:03:52.499  8784  8784 I A00000/AvProbe: seekDone requested=11933ms actual=11933ms state=paused"
+    },
+    "note": "P15-owned-note-20261123",
+    "visibleTimestamp": "0:11",
+    "row": [
+      {
+        "text": "书签",
+        "type": "Text",
+        "id": "",
+        "bounds": "[51,1401][1094,1461]",
+        "enabled": "true"
+      },
+      {
+        "text": "0:11",
+        "type": "Text",
+        "id": "",
+        "bounds": "[81,1824][1119,1870]",
+        "enabled": "true"
+      },
+      {
+        "text": "P15-owned-note-20261123",
+        "type": "Text",
+        "id": "",
+        "bounds": "[81,1876][1119,1915]",
+        "enabled": "true"
+      },
+      {
+        "text": "删除",
+        "type": "Text",
+        "id": "",
+        "bounds": "[1143,1803][1257,1935]",
+        "enabled": "true"
+      },
+      {
+        "text": "导出 JSON",
+        "type": "Button",
+        "id": "",
+        "bounds": "[518,1989][803,2121]",
+        "enabled": "true"
+      }
+    ]
+  },
+  "resumeBeforeCold": {
+    "at": "2026-11-23T18:13:15.099+08:00",
+    "sdkAnchor": {
+      "requestedMs": 34067,
+      "actualMs": 34125,
+      "line": "11-23 18:13:10.380  8784  8784 I A00000/AvProbe: seekDone requested=34067ms actual=34125ms state=paused"
+    },
+    "previousPID": "8784",
+    "bookmarkMs": 11933,
+    "continueHeader": {
+      "text": "继续观看",
+      "type": "Text",
+      "id": "",
+      "bounds": "[0,835][1320,891]",
+      "enabled": "true"
+    },
+    "ownedContinueCard": {
+      "text": "P15-M0-owned-clock-20261123",
+      "type": "Text",
+      "id": "",
+      "bounds": "[72,1287][564,1333]",
+      "enabled": "true"
+    }
+  },
+  "resumeAfterCold": {
+    "at": "2026-11-23T18:13:21.540+08:00",
+    "pid": "11857",
+    "sourceKind": "fd",
+    "resumeActualMs": 34067,
+    "priorSdkPositionMs": 34125,
+    "separateBookmarkMs": 11933,
+    "seekDone": "11-23 18:13:20.702 11857 11857 I A00000/AvProbe: seekDone requested=34067ms actual=34067ms state=prepared"
+  },
+  "bookmarkJumpAfterCold": {
+    "at": "2026-11-23T18:15:07.879+08:00",
+    "pid": "11857",
+    "coldListNote": "P15-owned-note-20261123",
+    "displayTime": "0:11",
+    "targetMs": 11933,
+    "actualMs": 11933,
+    "originalBookmarkMs": 11933,
+    "seekDone": "11-23 18:15:07.657 11857 11857 I A00000/AvProbe: seekDone requested=11933ms actual=11933ms state=paused",
+    "action": "11-23 18:15:07.560 11857 11857 I A00000/PlayerPage: ACTION seek 11933ms reason=bookmark"
+  },
+  "perItemExport": {
+    "at": "2026-11-23T18:15:24.223+08:00",
+    "fixtureSha256": "0aaca2b62892ed10c4fa399fd551b263ca35a9d05321f0c0a92416ce03143ea3",
+    "model": "emulator",
+    "fileName": "HyPlayer-bookmarks-P15-20261123.json",
+    "bytes": 152,
+    "sha256": "88638465d27080cae86ee0b3647c33491d2274ac4e648c895e4dcf62ce203078",
+    "jsonVersion": 1,
+    "itemCount": 1,
+    "ownedItemIdSha256": "c55a804a0892c01ad51f31aa22e72e19c6825c3ab1be89028fc907128c756f5f",
+    "ownedBookmark": {
+      "timeMs": 11933,
+      "note": "P15-owned-note-20261123",
+      "createdAt": 1795428245003
+    }
+  },
+  "deletion": {
+    "at": "2026-11-23T18:17:12.154+08:00",
+    "fixture": "P15-M0-owned-clock-20261123.mp4",
+    "deletedExactNote": "P15-owned-note-20261123",
+    "confirmation": {
+      "text": "删除书签？",
+      "type": "Text",
+      "id": "",
+      "bounds": "[438,921][882,1063]",
+      "enabled": "true"
+    },
+    "emptyList": {
+      "text": "还没有书签",
+      "type": "Text",
+      "id": "",
+      "bounds": "[51,1863][1269,1953]",
+      "enabled": "true"
+    },
+    "emptyExportDisabled": true
+  },
+  "cleanup": {
+    "at": "2026-11-23T18:18:03.549+08:00",
+    "libraryCount": 4,
+    "localOnly": true,
+    "ownedHelperAbsent": true,
+    "mediaAndExportAbsent": [
+      "P15-M0-owned-clock-20261123.mp4",
+      "HyPlayer-bookmarks-P15-20261123.json"
+    ],
+    "layoutAbsent": true,
+    "installedMainSha256": "b28ab6685e0efc31d9f8b939472a3a8a7b893cfb4fa6637a97ab40ee0d3587f7"
+  }
+}

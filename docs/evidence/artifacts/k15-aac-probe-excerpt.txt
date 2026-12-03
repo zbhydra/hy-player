@@ -1,0 +1,11 @@
+K-15 AAC SDK simulator probes, 2026-11-22
+Decode v3: finish cases=3 passed=0.
+Sink v4: finish cases=2 passed=0.
+Decode v4: finish cases=3 passed=2.
+ADTS: blocks=95 frames=97280 input_eos=1 output_eos=1
+MP4 to ADTS: blocks=95 frames=97280 input_eos=1 output_eos=1
+Seek generation 1: output PTS 85333 us (1024 PCM frames), then PTS 1493333 us.
+Seek before EOS: 26624 PCM frames, expected 25600.
+Sink v5: finish cases=2 passed=2.
+ADTS: produced_frames=97280 consumed_frames=97280 last_media_end_frame=116198 written=129282 last_frame=119712 timestamp_code=0 input_eos=1 output_eos=1
+MP4 to ADTS: produced_frames=97280 consumed_frames=97280 last_media_end_frame=100414 written=111450 last_frame=102432 timestamp_code=0 input_eos=1 output_eos=1

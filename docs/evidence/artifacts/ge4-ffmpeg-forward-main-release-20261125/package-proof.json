@@ -1,0 +1,1661 @@
+{
+  "priorHapSha256": "52a03ef730acf27d294afeba193e5e5b7741a100789252d677a3c4686249244f",
+  "newHapSha256": "f596758352bc77992ae65b66ce3c88d29fae481465c20841c29f24277d84c6d2",
+  "newHapBytes": 16167302,
+  "entries": 22,
+  "nativeEntries": {
+    "libs/arm64-v8a/libavcodec.so.63": {
+      "prior": {
+        "bytes": 3760304,
+        "sha256": "a815889f964b6b9fe44a039cd08bd00b4015b7a949000bbe578f3c5370e45820"
+      },
+      "new": {
+        "bytes": 3760544,
+        "sha256": "8fb5fef559c7ef2a8a1ed202ccda0f9de0514f53d663001618307089331406d6"
+      },
+      "dynamic": {
+        "soname": "libavcodec.so.63",
+        "needed": [
+          "libswresample.so.7",
+          "libavutil.so.61",
+          "libc.so"
+        ],
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "bindNow": true,
+        "versionDefinitions": [
+          "libavcodec.so.63",
+          "LIBAVCODEC_63"
+        ],
+        "versionNeeds": {
+          "libswresample.so.7": [
+            "LIBSWRESAMPLE_7"
+          ],
+          "libavutil.so.61": [
+            "LIBAVUTIL_61"
+          ]
+        }
+      },
+      "symbols": {
+        "imports": {
+          "count": 254,
+          "sha256": "488a09b2b8d22e31c3c91a6b5b418ecdec397492887ef057f7a42bb177677d0f"
+        },
+        "exports": {
+          "count": 158,
+          "sha256": "cc8ca9ca21515231290b2ef2c0176c20a53a85e4c7427652a34e17a247e191a0"
+        }
+      },
+      "programHeaders": {
+        "machine": 183,
+        "ptLoad": [
+          {
+            "flags": 4,
+            "offset": 0,
+            "vaddr": 0,
+            "fileBytes": 631508,
+            "memoryBytes": 631508,
+            "alignment": 16384
+          },
+          {
+            "flags": 5,
+            "offset": 631508,
+            "vaddr": 647892,
+            "fileBytes": 3040876,
+            "memoryBytes": 3040876,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 3672384,
+            "vaddr": 3705152,
+            "fileBytes": 84504,
+            "memoryBytes": 84504,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 3756888,
+            "vaddr": 3806040,
+            "fileBytes": 1688,
+            "memoryBytes": 2458012,
+            "alignment": 16384
+          }
+        ],
+        "relro": {
+          "vaddr": 3705152,
+          "offset": 3672384,
+          "fileBytes": 84504,
+          "memoryBytes": 95936
+        },
+        "nxStack": true,
+        "wx16KiBPages": false
+      },
+      "priorProgramHeaders": {
+        "machine": 183,
+        "ptLoad": [
+          {
+            "flags": 4,
+            "offset": 0,
+            "vaddr": 0,
+            "fileBytes": 631284,
+            "memoryBytes": 631284,
+            "alignment": 16384
+          },
+          {
+            "flags": 5,
+            "offset": 631284,
+            "vaddr": 647668,
+            "fileBytes": 3040860,
+            "memoryBytes": 3040860,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 3672144,
+            "vaddr": 3704912,
+            "fileBytes": 84504,
+            "memoryBytes": 84504,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 3756648,
+            "vaddr": 3805800,
+            "fileBytes": 1688,
+            "memoryBytes": 2458012,
+            "alignment": 16384
+          }
+        ],
+        "relro": {
+          "vaddr": 3704912,
+          "offset": 3672144,
+          "fileBytes": 84504,
+          "memoryBytes": 96176
+        },
+        "nxStack": true,
+        "wx16KiBPages": false
+      },
+      "role": "fresh-ffmpeg"
+    },
+    "libs/arm64-v8a/libavformat.so.63": {
+      "prior": {
+        "bytes": 600288,
+        "sha256": "d901737c3c3175729ca239b8fec33594313856cc82a34291116727dc9a6588a1"
+      },
+      "new": {
+        "bytes": 600512,
+        "sha256": "afe1ccbce165510fceda8c4b16fa3502c008aca81176ec9f4788366f9a478b1e"
+      },
+      "dynamic": {
+        "soname": "libavformat.so.63",
+        "needed": [
+          "libavcodec.so.63",
+          "libavutil.so.61",
+          "libz.so",
+          "libc.so"
+        ],
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "bindNow": true,
+        "versionDefinitions": [
+          "libavformat.so.63",
+          "LIBAVFORMAT_63"
+        ],
+        "versionNeeds": {
+          "libavcodec.so.63": [
+            "LIBAVCODEC_63"
+          ],
+          "libavutil.so.61": [
+            "LIBAVUTIL_61"
+          ]
+        }
+      },
+      "symbols": {
+        "imports": {
+          "count": 309,
+          "sha256": "4dd48e05d3282f86230909c3f447993fb7f4314109a80296f05a7f4ab63c735d"
+        },
+        "exports": {
+          "count": 156,
+          "sha256": "e58c2c34256af836928e6e4dbb7b17c0b123891644fdbd378fe4945f057ce54a"
+        }
+      },
+      "programHeaders": {
+        "machine": 183,
+        "ptLoad": [
+          {
+            "flags": 4,
+            "offset": 0,
+            "vaddr": 0,
+            "fileBytes": 156740,
+            "memoryBytes": 156740,
+            "alignment": 16384
+          },
+          {
+            "flags": 5,
+            "offset": 156740,
+            "vaddr": 173124,
+            "fileBytes": 406620,
+            "memoryBytes": 406620,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 563360,
+            "vaddr": 596128,
+            "fileBytes": 35176,
+            "memoryBytes": 35176,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 598536,
+            "vaddr": 647688,
+            "fileBytes": 8,
+            "memoryBytes": 105,
+            "alignment": 16384
+          }
+        ],
+        "relro": {
+          "vaddr": 596128,
+          "offset": 563360,
+          "fileBytes": 35176,
+          "memoryBytes": 42848
+        },
+        "nxStack": true,
+        "wx16KiBPages": false
+      },
+      "priorProgramHeaders": {
+        "machine": 183,
+        "ptLoad": [
+          {
+            "flags": 4,
+            "offset": 0,
+            "vaddr": 0,
+            "fileBytes": 156516,
+            "memoryBytes": 156516,
+            "alignment": 16384
+          },
+          {
+            "flags": 5,
+            "offset": 156516,
+            "vaddr": 172900,
+            "fileBytes": 406620,
+            "memoryBytes": 406620,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 563136,
+            "vaddr": 595904,
+            "fileBytes": 35176,
+            "memoryBytes": 35176,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 598312,
+            "vaddr": 647464,
+            "fileBytes": 8,
+            "memoryBytes": 105,
+            "alignment": 16384
+          }
+        ],
+        "relro": {
+          "vaddr": 595904,
+          "offset": 563136,
+          "fileBytes": 35176,
+          "memoryBytes": 43072
+        },
+        "nxStack": true,
+        "wx16KiBPages": false
+      },
+      "role": "fresh-ffmpeg"
+    },
+    "libs/arm64-v8a/libavutil.so.61": {
+      "prior": {
+        "bytes": 685176,
+        "sha256": "3321f76b7e97ddd60ea61a8139d8a4226794d766692b866525eec02540401208"
+      },
+      "new": {
+        "bytes": 685400,
+        "sha256": "b04f8245414b728f5181890dc1dd6cd0a2c1394a63c9cfc614dc3d3c01c9086f"
+      },
+      "dynamic": {
+        "soname": "libavutil.so.61",
+        "needed": [
+          "libc.so"
+        ],
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "bindNow": true,
+        "versionDefinitions": [
+          "libavutil.so.61",
+          "LIBAVUTIL_61"
+        ],
+        "versionNeeds": {}
+      },
+      "symbols": {
+        "imports": {
+          "count": 91,
+          "sha256": "fa726b6d1109715a42ce08d790c8326100f579560e6943fd6ac8ee5baf5d3918"
+        },
+        "exports": {
+          "count": 626,
+          "sha256": "b643287182391048c24cd19c437c8f1d8865988128a92c46a9c5affae6bd67f2"
+        }
+      },
+      "programHeaders": {
+        "machine": 183,
+        "ptLoad": [
+          {
+            "flags": 4,
+            "offset": 0,
+            "vaddr": 0,
+            "fileBytes": 145196,
+            "memoryBytes": 145196,
+            "alignment": 16384
+          },
+          {
+            "flags": 5,
+            "offset": 145196,
+            "vaddr": 161580,
+            "fileBytes": 465364,
+            "memoryBytes": 465364,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 610560,
+            "vaddr": 643328,
+            "fileBytes": 72904,
+            "memoryBytes": 72904,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 683464,
+            "vaddr": 732616,
+            "fileBytes": 48,
+            "memoryBytes": 1109024,
+            "alignment": 16384
+          }
+        ],
+        "relro": {
+          "vaddr": 643328,
+          "offset": 610560,
+          "fileBytes": 72904,
+          "memoryBytes": 77568
+        },
+        "nxStack": true,
+        "wx16KiBPages": false
+      },
+      "priorProgramHeaders": {
+        "machine": 183,
+        "ptLoad": [
+          {
+            "flags": 4,
+            "offset": 0,
+            "vaddr": 0,
+            "fileBytes": 144972,
+            "memoryBytes": 144972,
+            "alignment": 16384
+          },
+          {
+            "flags": 5,
+            "offset": 144972,
+            "vaddr": 161356,
+            "fileBytes": 465364,
+            "memoryBytes": 465364,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 610336,
+            "vaddr": 643104,
+            "fileBytes": 72904,
+            "memoryBytes": 72904,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 683240,
+            "vaddr": 732392,
+            "fileBytes": 48,
+            "memoryBytes": 1109024,
+            "alignment": 16384
+          }
+        ],
+        "relro": {
+          "vaddr": 643104,
+          "offset": 610336,
+          "fileBytes": 72904,
+          "memoryBytes": 77792
+        },
+        "nxStack": true,
+        "wx16KiBPages": false
+      },
+      "role": "fresh-ffmpeg"
+    },
+    "libs/arm64-v8a/libcapability.so": {
+      "prior": {
+        "bytes": 396136,
+        "sha256": "ead800f6ae9bedebed1c5a5d134fb2f9a76b76e657fa2c8b950e358cb1e2b4b1"
+      },
+      "new": {
+        "bytes": 396136,
+        "sha256": "ead800f6ae9bedebed1c5a5d134fb2f9a76b76e657fa2c8b950e358cb1e2b4b1"
+      },
+      "dynamic": {
+        "soname": "libcapability.so",
+        "needed": [
+          "libace_napi.z.so",
+          "libhilog_ndk.z.so",
+          "libdeviceinfo_ndk.z.so",
+          "libnative_media_codecbase.so",
+          "libnative_media_core.so",
+          "libc.so"
+        ],
+        "runpath": [],
+        "bindNow": true,
+        "versionDefinitions": [],
+        "versionNeeds": {}
+      },
+      "symbols": {
+        "imports": {
+          "count": 95,
+          "sha256": "d9f621243dcf383bb5264a8e4920513c108dac43b6c162c4c25d97564eea20bd"
+        },
+        "exports": {
+          "count": 539,
+          "sha256": "dd6be10f71741e1ac07dee4f0ac4fc7294edb3d1d9a9cb4cd1e6e0e1c123cc7a"
+        }
+      },
+      "programHeaders": {
+        "machine": 183,
+        "ptLoad": [
+          {
+            "flags": 4,
+            "offset": 0,
+            "vaddr": 0,
+            "fileBytes": 150932,
+            "memoryBytes": 150932,
+            "alignment": 16384
+          },
+          {
+            "flags": 5,
+            "offset": 150932,
+            "vaddr": 167316,
+            "fileBytes": 226716,
+            "memoryBytes": 226716,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 377648,
+            "vaddr": 410416,
+            "fileBytes": 16424,
+            "memoryBytes": 16424,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 394072,
+            "vaddr": 443224,
+            "fileBytes": 168,
+            "memoryBytes": 3560,
+            "alignment": 16384
+          }
+        ],
+        "relro": {
+          "vaddr": 410416,
+          "offset": 377648,
+          "fileBytes": 16424,
+          "memoryBytes": 31952
+        },
+        "nxStack": true,
+        "wx16KiBPages": false
+      },
+      "priorProgramHeaders": {
+        "machine": 183,
+        "ptLoad": [
+          {
+            "flags": 4,
+            "offset": 0,
+            "vaddr": 0,
+            "fileBytes": 150932,
+            "memoryBytes": 150932,
+            "alignment": 16384
+          },
+          {
+            "flags": 5,
+            "offset": 150932,
+            "vaddr": 167316,
+            "fileBytes": 226716,
+            "memoryBytes": 226716,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 377648,
+            "vaddr": 410416,
+            "fileBytes": 16424,
+            "memoryBytes": 16424,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 394072,
+            "vaddr": 443224,
+            "fileBytes": 168,
+            "memoryBytes": 3560,
+            "alignment": 16384
+          }
+        ],
+        "relro": {
+          "vaddr": 410416,
+          "offset": 377648,
+          "fileBytes": 16424,
+          "memoryBytes": 31952
+        },
+        "nxStack": true,
+        "wx16KiBPages": false
+      },
+      "role": "app"
+    },
+    "libs/arm64-v8a/libsubtitlepgs.so": {
+      "prior": {
+        "bytes": 461240,
+        "sha256": "0fcc2a5c0546f68888c6b74708e2254be99bbbc979d5dd31864e69e92d314adb"
+      },
+      "new": {
+        "bytes": 461240,
+        "sha256": "0fcc2a5c0546f68888c6b74708e2254be99bbbc979d5dd31864e69e92d314adb"
+      },
+      "dynamic": {
+        "soname": "libsubtitlepgs.so",
+        "needed": [
+          "libavformat.so.63",
+          "libavcodec.so.63",
+          "libavutil.so.61",
+          "libswresample.so.7",
+          "libace_napi.z.so",
+          "libc.so"
+        ],
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "bindNow": true,
+        "versionDefinitions": [],
+        "versionNeeds": {
+          "libavformat.so.63": [
+            "LIBAVFORMAT_63"
+          ],
+          "libavcodec.so.63": [
+            "LIBAVCODEC_63"
+          ],
+          "libavutil.so.61": [
+            "LIBAVUTIL_61"
+          ]
+        }
+      },
+      "symbols": {
+        "imports": {
+          "count": 148,
+          "sha256": "a7c2f6a4e7bca3b31be1b48f5cf73337ad1727d0225f1441684e39b555054002"
+        },
+        "exports": {
+          "count": 720,
+          "sha256": "7d2e50cd8db08427c35a1b491a25348c0406ae3f0f10da7d9560e61e2f022f29"
+        }
+      },
+      "programHeaders": {
+        "machine": 183,
+        "ptLoad": [
+          {
+            "flags": 4,
+            "offset": 0,
+            "vaddr": 0,
+            "fileBytes": 186268,
+            "memoryBytes": 186268,
+            "alignment": 16384
+          },
+          {
+            "flags": 5,
+            "offset": 186268,
+            "vaddr": 202652,
+            "fileBytes": 246468,
+            "memoryBytes": 246468,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 432736,
+            "vaddr": 465504,
+            "fileBytes": 26016,
+            "memoryBytes": 26016,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 458752,
+            "vaddr": 491520,
+            "fileBytes": 432,
+            "memoryBytes": 5200,
+            "alignment": 16384
+          }
+        ],
+        "relro": {
+          "vaddr": 465504,
+          "offset": 432736,
+          "fileBytes": 26016,
+          "memoryBytes": 26016
+        },
+        "nxStack": true,
+        "wx16KiBPages": false
+      },
+      "priorProgramHeaders": {
+        "machine": 183,
+        "ptLoad": [
+          {
+            "flags": 4,
+            "offset": 0,
+            "vaddr": 0,
+            "fileBytes": 186268,
+            "memoryBytes": 186268,
+            "alignment": 16384
+          },
+          {
+            "flags": 5,
+            "offset": 186268,
+            "vaddr": 202652,
+            "fileBytes": 246468,
+            "memoryBytes": 246468,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 432736,
+            "vaddr": 465504,
+            "fileBytes": 26016,
+            "memoryBytes": 26016,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 458752,
+            "vaddr": 491520,
+            "fileBytes": 432,
+            "memoryBytes": 5200,
+            "alignment": 16384
+          }
+        ],
+        "relro": {
+          "vaddr": 465504,
+          "offset": 432736,
+          "fileBytes": 26016,
+          "memoryBytes": 26016
+        },
+        "nxStack": true,
+        "wx16KiBPages": false
+      },
+      "role": "app",
+      "subtitleBridgeMethods": [
+        "openPgs",
+        "openVobSub",
+        "frameAt"
+      ]
+    },
+    "libs/arm64-v8a/libswresample.so.7": {
+      "prior": {
+        "bytes": 92056,
+        "sha256": "6e82b13f93c4c54c32d39e483cb1afc8bbe2fad30ebe63558447d2f4d38e3356"
+      },
+      "new": {
+        "bytes": 92280,
+        "sha256": "e07dc540d8bff4e1558b0d99a65da2f3c062de0ac65da21de702e0176f5940f2"
+      },
+      "dynamic": {
+        "soname": "libswresample.so.7",
+        "needed": [
+          "libavutil.so.61",
+          "libc.so"
+        ],
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "bindNow": true,
+        "versionDefinitions": [
+          "libswresample.so.7",
+          "LIBSWRESAMPLE_7"
+        ],
+        "versionNeeds": {
+          "libavutil.so.61": [
+            "LIBAVUTIL_61"
+          ]
+        }
+      },
+      "symbols": {
+        "imports": {
+          "count": 41,
+          "sha256": "1bf749414b922c280c5a0ad97476cf20b38756688d11528e841d4a7d4eb92e06"
+        },
+        "exports": {
+          "count": 23,
+          "sha256": "a692c434c1087c2409ed7b5fd64032c6b5e1d06bd8c90eda83b054e378e42bc3"
+        }
+      },
+      "programHeaders": {
+        "machine": 183,
+        "ptLoad": [
+          {
+            "flags": 4,
+            "offset": 0,
+            "vaddr": 0,
+            "fileBytes": 20436,
+            "memoryBytes": 20436,
+            "alignment": 16384
+          },
+          {
+            "flags": 5,
+            "offset": 20436,
+            "vaddr": 36820,
+            "fileBytes": 62556,
+            "memoryBytes": 62556,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 82992,
+            "vaddr": 115760,
+            "fileBytes": 7312,
+            "memoryBytes": 7312,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 90304,
+            "vaddr": 139456,
+            "fileBytes": 8,
+            "memoryBytes": 81,
+            "alignment": 16384
+          }
+        ],
+        "relro": {
+          "vaddr": 115760,
+          "offset": 82992,
+          "fileBytes": 7312,
+          "memoryBytes": 15312
+        },
+        "nxStack": true,
+        "wx16KiBPages": false
+      },
+      "priorProgramHeaders": {
+        "machine": 183,
+        "ptLoad": [
+          {
+            "flags": 4,
+            "offset": 0,
+            "vaddr": 0,
+            "fileBytes": 20212,
+            "memoryBytes": 20212,
+            "alignment": 16384
+          },
+          {
+            "flags": 5,
+            "offset": 20212,
+            "vaddr": 36596,
+            "fileBytes": 62556,
+            "memoryBytes": 62556,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 82768,
+            "vaddr": 115536,
+            "fileBytes": 7312,
+            "memoryBytes": 7312,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 90080,
+            "vaddr": 139232,
+            "fileBytes": 8,
+            "memoryBytes": 81,
+            "alignment": 16384
+          }
+        ],
+        "relro": {
+          "vaddr": 115536,
+          "offset": 82768,
+          "fileBytes": 7312,
+          "memoryBytes": 15536
+        },
+        "nxStack": true,
+        "wx16KiBPages": false
+      },
+      "role": "fresh-ffmpeg"
+    },
+    "libs/x86_64/libavcodec.so.63": {
+      "prior": {
+        "bytes": 5003368,
+        "sha256": "47d51b6d540d664954da5de3e63dea5d47a0a2c580260646571d6bf1aa26ee61"
+      },
+      "new": {
+        "bytes": 5003592,
+        "sha256": "95ce5d157641f04bd816b850c4de2f983d284a830302b16927605a9ef58d26b1"
+      },
+      "dynamic": {
+        "soname": "libavcodec.so.63",
+        "needed": [
+          "libswresample.so.7",
+          "libavutil.so.61",
+          "libc.so"
+        ],
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "bindNow": true,
+        "versionDefinitions": [
+          "libavcodec.so.63",
+          "LIBAVCODEC_63"
+        ],
+        "versionNeeds": {
+          "libswresample.so.7": [
+            "LIBSWRESAMPLE_7"
+          ],
+          "libavutil.so.61": [
+            "LIBAVUTIL_61"
+          ]
+        }
+      },
+      "symbols": {
+        "imports": {
+          "count": 255,
+          "sha256": "5c904c7d4c08a4172d2ce5148caf9b9c8ed16d05db4832a9db7a5f9925463678"
+        },
+        "exports": {
+          "count": 158,
+          "sha256": "cc8ca9ca21515231290b2ef2c0176c20a53a85e4c7427652a34e17a247e191a0"
+        }
+      },
+      "programHeaders": {
+        "machine": 62,
+        "ptLoad": [
+          {
+            "flags": 4,
+            "offset": 0,
+            "vaddr": 0,
+            "fileBytes": 632716,
+            "memoryBytes": 632716,
+            "alignment": 16384
+          },
+          {
+            "flags": 5,
+            "offset": 632716,
+            "vaddr": 649100,
+            "fileBytes": 4290356,
+            "memoryBytes": 4290356,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 4923072,
+            "vaddr": 4955840,
+            "fileBytes": 76864,
+            "memoryBytes": 76864,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 4999936,
+            "vaddr": 5049088,
+            "fileBytes": 1688,
+            "memoryBytes": 2463584,
+            "alignment": 16384
+          }
+        ],
+        "relro": {
+          "vaddr": 4955840,
+          "offset": 4923072,
+          "fileBytes": 76864,
+          "memoryBytes": 90432
+        },
+        "nxStack": true,
+        "wx16KiBPages": false
+      },
+      "priorProgramHeaders": {
+        "machine": 62,
+        "ptLoad": [
+          {
+            "flags": 4,
+            "offset": 0,
+            "vaddr": 0,
+            "fileBytes": 632492,
+            "memoryBytes": 632492,
+            "alignment": 16384
+          },
+          {
+            "flags": 5,
+            "offset": 632492,
+            "vaddr": 648876,
+            "fileBytes": 4290356,
+            "memoryBytes": 4290356,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 4922848,
+            "vaddr": 4955616,
+            "fileBytes": 76864,
+            "memoryBytes": 76864,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 4999712,
+            "vaddr": 5048864,
+            "fileBytes": 1688,
+            "memoryBytes": 2463584,
+            "alignment": 16384
+          }
+        ],
+        "relro": {
+          "vaddr": 4955616,
+          "offset": 4922848,
+          "fileBytes": 76864,
+          "memoryBytes": 90656
+        },
+        "nxStack": true,
+        "wx16KiBPages": false
+      },
+      "role": "fresh-ffmpeg"
+    },
+    "libs/x86_64/libavformat.so.63": {
+      "prior": {
+        "bytes": 630024,
+        "sha256": "8e91ebfd0cb172466c8b2917afffce78266852834a2b6866a2fbd7599e20203b"
+      },
+      "new": {
+        "bytes": 630232,
+        "sha256": "d4d8aa1ae417ecfa2d870a6ca00b6479f099059d0e4b0b0d9592c3aaad6e86bb"
+      },
+      "dynamic": {
+        "soname": "libavformat.so.63",
+        "needed": [
+          "libavcodec.so.63",
+          "libavutil.so.61",
+          "libz.so",
+          "libc.so"
+        ],
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "bindNow": true,
+        "versionDefinitions": [
+          "libavformat.so.63",
+          "LIBAVFORMAT_63"
+        ],
+        "versionNeeds": {
+          "libavcodec.so.63": [
+            "LIBAVCODEC_63"
+          ],
+          "libavutil.so.61": [
+            "LIBAVUTIL_61"
+          ]
+        }
+      },
+      "symbols": {
+        "imports": {
+          "count": 310,
+          "sha256": "b5475747e5c9862da140c7eaf2d979e9fbf892562c202de7220a52d984714568"
+        },
+        "exports": {
+          "count": 156,
+          "sha256": "e58c2c34256af836928e6e4dbb7b17c0b123891644fdbd378fe4945f057ce54a"
+        }
+      },
+      "programHeaders": {
+        "machine": 62,
+        "ptLoad": [
+          {
+            "flags": 4,
+            "offset": 0,
+            "vaddr": 0,
+            "fileBytes": 158948,
+            "memoryBytes": 158948,
+            "alignment": 16384
+          },
+          {
+            "flags": 5,
+            "offset": 158948,
+            "vaddr": 175332,
+            "fileBytes": 434604,
+            "memoryBytes": 434604,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 593552,
+            "vaddr": 626320,
+            "fileBytes": 34704,
+            "memoryBytes": 34704,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 628256,
+            "vaddr": 677408,
+            "fileBytes": 8,
+            "memoryBytes": 105,
+            "alignment": 16384
+          }
+        ],
+        "relro": {
+          "vaddr": 626320,
+          "offset": 593552,
+          "fileBytes": 34704,
+          "memoryBytes": 45424
+        },
+        "nxStack": true,
+        "wx16KiBPages": false
+      },
+      "priorProgramHeaders": {
+        "machine": 62,
+        "ptLoad": [
+          {
+            "flags": 4,
+            "offset": 0,
+            "vaddr": 0,
+            "fileBytes": 158740,
+            "memoryBytes": 158740,
+            "alignment": 16384
+          },
+          {
+            "flags": 5,
+            "offset": 158740,
+            "vaddr": 175124,
+            "fileBytes": 434604,
+            "memoryBytes": 434604,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 593344,
+            "vaddr": 626112,
+            "fileBytes": 34704,
+            "memoryBytes": 34704,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 628048,
+            "vaddr": 677200,
+            "fileBytes": 8,
+            "memoryBytes": 105,
+            "alignment": 16384
+          }
+        ],
+        "relro": {
+          "vaddr": 626112,
+          "offset": 593344,
+          "fileBytes": 34704,
+          "memoryBytes": 45632
+        },
+        "nxStack": true,
+        "wx16KiBPages": false
+      },
+      "role": "fresh-ffmpeg"
+    },
+    "libs/x86_64/libavutil.so.61": {
+      "prior": {
+        "bytes": 836992,
+        "sha256": "0172b5e23e54625f803af9ae151a0769f18be0dcd193d667157920155bb97001"
+      },
+      "new": {
+        "bytes": 837184,
+        "sha256": "6f9bd9cdf7c64cef56507c77d145d283e1864f49fdfaed44a7952200c4b7446d"
+      },
+      "dynamic": {
+        "soname": "libavutil.so.61",
+        "needed": [
+          "libc.so"
+        ],
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "bindNow": true,
+        "versionDefinitions": [
+          "libavutil.so.61",
+          "LIBAVUTIL_61"
+        ],
+        "versionNeeds": {}
+      },
+      "symbols": {
+        "imports": {
+          "count": 95,
+          "sha256": "71833b7b8a648b2a0257a8bd21191a8bb690957c7152e3967d0415aa1e26e79a"
+        },
+        "exports": {
+          "count": 626,
+          "sha256": "b643287182391048c24cd19c437c8f1d8865988128a92c46a9c5affae6bd67f2"
+        }
+      },
+      "programHeaders": {
+        "machine": 62,
+        "ptLoad": [
+          {
+            "flags": 4,
+            "offset": 0,
+            "vaddr": 0,
+            "fileBytes": 153148,
+            "memoryBytes": 153148,
+            "alignment": 16384
+          },
+          {
+            "flags": 5,
+            "offset": 153148,
+            "vaddr": 169532,
+            "fileBytes": 604100,
+            "memoryBytes": 604100,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 757248,
+            "vaddr": 790016,
+            "fileBytes": 78000,
+            "memoryBytes": 78000,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 835248,
+            "vaddr": 884400,
+            "fileBytes": 48,
+            "memoryBytes": 1109808,
+            "alignment": 16384
+          }
+        ],
+        "relro": {
+          "vaddr": 790016,
+          "offset": 757248,
+          "fileBytes": 78000,
+          "memoryBytes": 78336
+        },
+        "nxStack": true,
+        "wx16KiBPages": false
+      },
+      "priorProgramHeaders": {
+        "machine": 62,
+        "ptLoad": [
+          {
+            "flags": 4,
+            "offset": 0,
+            "vaddr": 0,
+            "fileBytes": 152956,
+            "memoryBytes": 152956,
+            "alignment": 16384
+          },
+          {
+            "flags": 5,
+            "offset": 152956,
+            "vaddr": 169340,
+            "fileBytes": 604100,
+            "memoryBytes": 604100,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 757056,
+            "vaddr": 789824,
+            "fileBytes": 78000,
+            "memoryBytes": 78000,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 835056,
+            "vaddr": 884208,
+            "fileBytes": 48,
+            "memoryBytes": 1109808,
+            "alignment": 16384
+          }
+        ],
+        "relro": {
+          "vaddr": 789824,
+          "offset": 757056,
+          "fileBytes": 78000,
+          "memoryBytes": 78528
+        },
+        "nxStack": true,
+        "wx16KiBPages": false
+      },
+      "role": "fresh-ffmpeg"
+    },
+    "libs/x86_64/libcapability.so": {
+      "prior": {
+        "bytes": 406672,
+        "sha256": "50f13a3057cd863badaed65851e827d751075337fdc9487527ae6a89d4a79587"
+      },
+      "new": {
+        "bytes": 406672,
+        "sha256": "50f13a3057cd863badaed65851e827d751075337fdc9487527ae6a89d4a79587"
+      },
+      "dynamic": {
+        "soname": "libcapability.so",
+        "needed": [
+          "libace_napi.z.so",
+          "libhilog_ndk.z.so",
+          "libdeviceinfo_ndk.z.so",
+          "libnative_media_codecbase.so",
+          "libnative_media_core.so",
+          "libc.so"
+        ],
+        "runpath": [],
+        "bindNow": true,
+        "versionDefinitions": [],
+        "versionNeeds": {}
+      },
+      "symbols": {
+        "imports": {
+          "count": 93,
+          "sha256": "4075ccff4efc9f82163ce11b6764d4de4fa7ee716f63ba87a300174a33489643"
+        },
+        "exports": {
+          "count": 533,
+          "sha256": "e3bc8d67262059dabba4cb4248a43600a4e77291127bf68def7305ed948d4444"
+        }
+      },
+      "programHeaders": {
+        "machine": 62,
+        "ptLoad": [
+          {
+            "flags": 4,
+            "offset": 0,
+            "vaddr": 0,
+            "fileBytes": 158292,
+            "memoryBytes": 158292,
+            "alignment": 16384
+          },
+          {
+            "flags": 5,
+            "offset": 158304,
+            "vaddr": 174688,
+            "fileBytes": 229968,
+            "memoryBytes": 229968,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 388272,
+            "vaddr": 421040,
+            "fileBytes": 16336,
+            "memoryBytes": 16336,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 404608,
+            "vaddr": 453760,
+            "fileBytes": 168,
+            "memoryBytes": 3552,
+            "alignment": 16384
+          }
+        ],
+        "relro": {
+          "vaddr": 421040,
+          "offset": 388272,
+          "fileBytes": 16336,
+          "memoryBytes": 21328
+        },
+        "nxStack": true,
+        "wx16KiBPages": false
+      },
+      "priorProgramHeaders": {
+        "machine": 62,
+        "ptLoad": [
+          {
+            "flags": 4,
+            "offset": 0,
+            "vaddr": 0,
+            "fileBytes": 158292,
+            "memoryBytes": 158292,
+            "alignment": 16384
+          },
+          {
+            "flags": 5,
+            "offset": 158304,
+            "vaddr": 174688,
+            "fileBytes": 229968,
+            "memoryBytes": 229968,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 388272,
+            "vaddr": 421040,
+            "fileBytes": 16336,
+            "memoryBytes": 16336,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 404608,
+            "vaddr": 453760,
+            "fileBytes": 168,
+            "memoryBytes": 3552,
+            "alignment": 16384
+          }
+        ],
+        "relro": {
+          "vaddr": 421040,
+          "offset": 388272,
+          "fileBytes": 16336,
+          "memoryBytes": 21328
+        },
+        "nxStack": true,
+        "wx16KiBPages": false
+      },
+      "role": "app"
+    },
+    "libs/x86_64/libsubtitlepgs.so": {
+      "prior": {
+        "bytes": 461248,
+        "sha256": "8504400a279c364233697bf97e718218672e013ee6440d7234a0ebe589a96824"
+      },
+      "new": {
+        "bytes": 461248,
+        "sha256": "8504400a279c364233697bf97e718218672e013ee6440d7234a0ebe589a96824"
+      },
+      "dynamic": {
+        "soname": "libsubtitlepgs.so",
+        "needed": [
+          "libavformat.so.63",
+          "libavcodec.so.63",
+          "libavutil.so.61",
+          "libswresample.so.7",
+          "libace_napi.z.so",
+          "libc.so"
+        ],
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "bindNow": true,
+        "versionDefinitions": [],
+        "versionNeeds": {
+          "libavformat.so.63": [
+            "LIBAVFORMAT_63"
+          ],
+          "libavcodec.so.63": [
+            "LIBAVCODEC_63"
+          ],
+          "libavutil.so.61": [
+            "LIBAVUTIL_61"
+          ]
+        }
+      },
+      "symbols": {
+        "imports": {
+          "count": 147,
+          "sha256": "c495a63a9fc66cbdc6c2b7559f9105f848b00416ae501f65c106f72f9af530f1"
+        },
+        "exports": {
+          "count": 714,
+          "sha256": "1492f6a28b09e3489c31106b14c4cae0d66025b94397873d4ba4feebbce6cce5"
+        }
+      },
+      "programHeaders": {
+        "machine": 62,
+        "ptLoad": [
+          {
+            "flags": 4,
+            "offset": 0,
+            "vaddr": 0,
+            "fileBytes": 194236,
+            "memoryBytes": 194236,
+            "alignment": 16384
+          },
+          {
+            "flags": 5,
+            "offset": 194240,
+            "vaddr": 210624,
+            "fileBytes": 245664,
+            "memoryBytes": 245664,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 439904,
+            "vaddr": 472672,
+            "fileBytes": 18848,
+            "memoryBytes": 18848,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 458752,
+            "vaddr": 491520,
+            "fileBytes": 440,
+            "memoryBytes": 5200,
+            "alignment": 16384
+          }
+        ],
+        "relro": {
+          "vaddr": 472672,
+          "offset": 439904,
+          "fileBytes": 18848,
+          "memoryBytes": 18848
+        },
+        "nxStack": true,
+        "wx16KiBPages": false
+      },
+      "priorProgramHeaders": {
+        "machine": 62,
+        "ptLoad": [
+          {
+            "flags": 4,
+            "offset": 0,
+            "vaddr": 0,
+            "fileBytes": 194236,
+            "memoryBytes": 194236,
+            "alignment": 16384
+          },
+          {
+            "flags": 5,
+            "offset": 194240,
+            "vaddr": 210624,
+            "fileBytes": 245664,
+            "memoryBytes": 245664,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 439904,
+            "vaddr": 472672,
+            "fileBytes": 18848,
+            "memoryBytes": 18848,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 458752,
+            "vaddr": 491520,
+            "fileBytes": 440,
+            "memoryBytes": 5200,
+            "alignment": 16384
+          }
+        ],
+        "relro": {
+          "vaddr": 472672,
+          "offset": 439904,
+          "fileBytes": 18848,
+          "memoryBytes": 18848
+        },
+        "nxStack": true,
+        "wx16KiBPages": false
+      },
+      "role": "app",
+      "subtitleBridgeMethods": [
+        "openPgs",
+        "openVobSub",
+        "frameAt"
+      ]
+    },
+    "libs/x86_64/libswresample.so.7": {
+      "prior": {
+        "bytes": 135656,
+        "sha256": "1e970938a61b34dacb83864c1adb24f1b39267238cb5f6ff0923c1cd0d166902"
+      },
+      "new": {
+        "bytes": 135848,
+        "sha256": "26e720a7986691bcb9acae38f0ce9d552091c0399c86cc6d0f71b7a4ecc4993d"
+      },
+      "dynamic": {
+        "soname": "libswresample.so.7",
+        "needed": [
+          "libavutil.so.61",
+          "libc.so"
+        ],
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "bindNow": true,
+        "versionDefinitions": [
+          "libswresample.so.7",
+          "LIBSWRESAMPLE_7"
+        ],
+        "versionNeeds": {
+          "libavutil.so.61": [
+            "LIBAVUTIL_61"
+          ]
+        }
+      },
+      "symbols": {
+        "imports": {
+          "count": 43,
+          "sha256": "2b0bb3b50ef2781bea40054a9a7fc9d28fc01563f22d530a679133affaf87dfc"
+        },
+        "exports": {
+          "count": 23,
+          "sha256": "a692c434c1087c2409ed7b5fd64032c6b5e1d06bd8c90eda83b054e378e42bc3"
+        }
+      },
+      "programHeaders": {
+        "machine": 62,
+        "ptLoad": [
+          {
+            "flags": 4,
+            "offset": 0,
+            "vaddr": 0,
+            "fileBytes": 21164,
+            "memoryBytes": 21164,
+            "alignment": 16384
+          },
+          {
+            "flags": 5,
+            "offset": 21164,
+            "vaddr": 37548,
+            "fileBytes": 105380,
+            "memoryBytes": 105380,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 126544,
+            "vaddr": 159312,
+            "fileBytes": 7328,
+            "memoryBytes": 7328,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 133872,
+            "vaddr": 183024,
+            "fileBytes": 8,
+            "memoryBytes": 81,
+            "alignment": 16384
+          }
+        ],
+        "relro": {
+          "vaddr": 159312,
+          "offset": 126544,
+          "fileBytes": 7328,
+          "memoryBytes": 20912
+        },
+        "nxStack": true,
+        "wx16KiBPages": false
+      },
+      "priorProgramHeaders": {
+        "machine": 62,
+        "ptLoad": [
+          {
+            "flags": 4,
+            "offset": 0,
+            "vaddr": 0,
+            "fileBytes": 20972,
+            "memoryBytes": 20972,
+            "alignment": 16384
+          },
+          {
+            "flags": 5,
+            "offset": 20972,
+            "vaddr": 37356,
+            "fileBytes": 105380,
+            "memoryBytes": 105380,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 126352,
+            "vaddr": 159120,
+            "fileBytes": 7328,
+            "memoryBytes": 7328,
+            "alignment": 16384
+          },
+          {
+            "flags": 6,
+            "offset": 133680,
+            "vaddr": 182832,
+            "fileBytes": 8,
+            "memoryBytes": 81,
+            "alignment": 16384
+          }
+        ],
+        "relro": {
+          "vaddr": 159120,
+          "offset": 126352,
+          "fileBytes": 7328,
+          "memoryBytes": 21104
+        },
+        "nxStack": true,
+        "wx16KiBPages": false
+      },
+      "role": "fresh-ffmpeg"
+    }
+  },
+  "identicalNonNative": {
+    "ets/modules.abc": {
+      "bytes": 2464876,
+      "sha256": "f82fd61ae0eb9ef4a6890169a5fcd065f94d428944fde3e05b89334958925e59"
+    },
+    "module.json": {
+      "bytes": 2181,
+      "sha256": "9e4cf67dba5944e22b29944255b15d37b2109ea7282ce67b138bd2485bf70e66"
+    },
+    "pack.info": {
+      "bytes": 566,
+      "sha256": "45359c78ca352db52d3c1cbac32d4175949001b5341f896206d0256cfe93b566"
+    },
+    "pkgContextInfo.json": {
+      "bytes": 442,
+      "sha256": "9db057e750c84bba8fc5610469cf0e5acf03bac1049152fb73bef5e46e50abbd"
+    },
+    "resources.index": {
+      "bytes": 188554,
+      "sha256": "bd223b6d759e2a43dc0a21800f0d7f10e1919b4f51a3bc5aaf6c514fcb98233b"
+    },
+    "resources/base/media/app_icon.png": {
+      "bytes": 15111,
+      "sha256": "4160553bceb84c45f36bc63eb5237b652078523b5af9757766bfbda8bb06d42d"
+    },
+    "resources/base/media/startIcon.png": {
+      "bytes": 15111,
+      "sha256": "4160553bceb84c45f36bc63eb5237b652078523b5af9757766bfbda8bb06d42d"
+    },
+    "resources/base/media/tmdb_attribution.png": {
+      "bytes": 2536,
+      "sha256": "1bdfe1ba688400deaae16f16504fa1e2c4bee9de96a3feef4c756b1cf248ae0e"
+    },
+    "resources/base/profile/main_pages.json": {
+      "bytes": 237,
+      "sha256": "df49978c08fad4dd4748545120ca1f6f1937f15f24771854c5cec3353739b2aa"
+    },
+    "resources/rawfile/player_confirm.wav": {
+      "bytes": 3884,
+      "sha256": "5858423efe96f1e9eebfff5b82e41769a7fc160484d2a897510cb316dcf87da3"
+    }
+  },
+  "bundle": "com.hy.player",
+  "versionCode": 1000000,
+  "versionName": "1.0.0",
+  "minAPIVersion": 60000020,
+  "targetAPIVersion": 260000026,
+  "permissions": [
+    "ohos.permission.FILE_ACCESS_PERSIST",
+    "ohos.permission.GET_NETWORK_INFO",
+    "ohos.permission.INTERNET",
+    "ohos.permission.KEEP_BACKGROUND_RUNNING",
+    "ohos.permission.PRIVACY_WINDOW",
+    "ohos.permission.VIBRATE"
+  ],
+  "rawfiles": [
+    "resources/rawfile/player_confirm.wav"
+  ],
+  "sameReleaseAbc": true
+}

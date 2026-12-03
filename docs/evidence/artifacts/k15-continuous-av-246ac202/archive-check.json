@@ -1,0 +1,106 @@
+{
+  "signedProbe": {
+    "path": ".tmp/k15-continuous-av-sdk-20261125/k15-continuous-av-signed.hap",
+    "bytes": 1588837,
+    "sha256": "246ac20263dbd16be6a80167d424fcfc1ff61696cf28fc9748b4cfbca42cfeed"
+  },
+  "previousSignedProbe": {
+    "path": ".tmp/k15-av-sync-20261122/k15avsync-v3-signed.hap",
+    "bytes": 1474223,
+    "sha256": "9a2b4f3edd1f2c32ccaff9765560ca9a4a2deaaf507b93363c1ce0d5292c7ed2"
+  },
+  "originalPackagedInputManifest": {
+    "path": ".tmp/k15-continuous-av-sdk-20261125/APP-RELRO.sha256",
+    "bytes": 4369,
+    "sha256": "08a7e05430b227ff64785925bb8f103c938a6f415ba36a6a2e79bb657e4151bb",
+    "entries": 42
+  },
+  "originalDeviceManifest": {
+    "path": ".tmp/k15-continuous-av-sdk-20261125/device/device-artifacts.sha256",
+    "bytes": 2230,
+    "sha256": "89c01e13c57b952b76bc8190feb6a0cea441d6e9215900d507c8ceaa122ca649",
+    "entries": 26,
+    "memberBase": ".tmp/k15-continuous-av-sdk-20261125/device"
+  },
+  "originalDeviceSummary": {
+    "path": ".tmp/k15-continuous-av-sdk-20261125/device/device-evidence-summary.json",
+    "bytes": 3400,
+    "sha256": "20292c50b78b73d967c650f3886ab7643d6f7da5c9fb13e3d8f7073befe9d51a"
+  },
+  "originalRawLog": {
+    "path": ".tmp/k15-continuous-av-sdk-20261125/device/raw-hilog.log",
+    "bytes": 2217,
+    "sha256": "4a339602032441ab2f07a5c53efd12c242659c72dcbe95f082cd18d419abad62"
+  },
+  "originalOfficialStop": {
+    "path": ".tmp/k15-continuous-av-sdk-20261125/device/stop-and-hdc.json",
+    "bytes": 544,
+    "sha256": "3dc1cc39772664c09577a15da9126974334586e101af5904bf1dcf0d826ffed0"
+  },
+  "originalStatusUiCapture": {
+    "path": ".tmp/k15-continuous-av-sdk-20261125/device/natural-status/surface.png",
+    "bytes": 41539,
+    "sha256": "edb8d1e4722b295e305e31dc48ee02734996f18a2034342322585cb12cd7e115"
+  },
+  "captureWaitExcerpt": {
+    "path": ".tmp/k15-continuous-av-sdk-20261125/wrapper/ProbeNapi.cpp",
+    "bytes": 20147,
+    "sha256": "0132866b6912d1a1f7ae5a182e1c1a848de48b2b28b41027725af2bb55785e78",
+    "archivedAs": "capture-wait-source.txt",
+    "packagedSourceMember": "entry/src/main/cpp/ProbeNapi.cpp",
+    "lines": [
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      200,
+      201
+    ]
+  },
+  "copiedFrom": {
+    "APP-RELRO.sha256": ".tmp/k15-continuous-av-sdk-20261125/APP-RELRO.sha256",
+    "cleanup-before-stop.json": ".tmp/k15-continuous-av-sdk-20261125/device/cleanup-before-stop.json",
+    "control-receipt.json": ".tmp/k15-continuous-av-sdk-20261125/device/control-receipt.json",
+    "device-evidence-summary.json": ".tmp/k15-continuous-av-sdk-20261125/device/device-evidence-summary.json",
+    "main-readonly-control.json": ".tmp/k15-continuous-av-sdk-20261125/device/main-readonly-control.json",
+    "natural-start-click.json": ".tmp/k15-continuous-av-sdk-20261125/device/natural-start-click.json",
+    "package-proof.json": ".tmp/k15-continuous-av-sdk-20261125/package-proof.json",
+    "preflight.json": ".tmp/k15-continuous-av-sdk-20261125/device/preflight.json",
+    "probe-uninstall.log": ".tmp/k15-continuous-av-sdk-20261125/device/probe-uninstall.log",
+    "raw-hilog.log": ".tmp/k15-continuous-av-sdk-20261125/device/raw-hilog.log",
+    "stop-and-hdc.json": ".tmp/k15-continuous-av-sdk-20261125/device/stop-and-hdc.json"
+  }
+}

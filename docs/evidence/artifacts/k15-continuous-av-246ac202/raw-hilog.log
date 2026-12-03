@@ -1,0 +1,16 @@
+11-25 01:54:54.296  4188  4188 I A00000/K15ContinuousAv: run=1 stage=asset_range error=ok native=0 errno=0 operation=
+11-25 01:54:54.303  4188  5150 I A00000/K15ContinuousAv: run=1 stage=begin pid=4188 begin_ns=274874915599
+11-25 01:54:54.303  4188  5150 I A00000/K15ContinuousAv: run=1 stage=fixture_copy error=ok native=0 errno=0 operation=
+11-25 01:54:54.314  4188  5150 I A00000/K15ContinuousAv: run=1 stage=receiver_options code=0
+11-25 01:54:54.314  4188  5150 I A00000/K15ContinuousAv: run=1 stage=receiver_size code=0
+11-25 01:54:54.314  4188  5150 I A00000/K15ContinuousAv: run=1 stage=receiver_capacity code=0
+11-25 01:54:54.320  4188  5150 I A00000/K15ContinuousAv: run=1 stage=receiver_create code=0
+11-25 01:54:54.320  4188  5150 I A00000/K15ContinuousAv: run=1 stage=receiver_surface_id code=0
+11-25 01:54:54.320  4188  5150 I A00000/K15ContinuousAv: run=1 stage=native_window code=0
+11-25 01:54:54.870  4188  5150 E A00000/K15ContinuousAv: run=1 stage=capture_failure error=timeout native=0 errno=0 operation=audio sample after image unavailable
+11-25 01:54:55.086  4188  5150 I A00000/K15ContinuousAv: run=1 stage=audio_return error=ok native=0 errno=0 operation=
+11-25 01:54:55.086  4188  5150 I A00000/K15ContinuousAv: run=1 stage=video_return error=ok native=0 errno=0 operation=
+11-25 01:54:55.086  4188  5150 I A00000/K15ContinuousAv: run=1 stage=video_stop error=ok native=0 errno=0 operation=
+11-25 01:54:55.086  4188  5150 E A00000/K15ContinuousAv: run=1 stage=run_return error=timeout native=0 errno=0 operation=audio sample after image unavailable
+11-25 01:54:55.086  4188  5150 E A00000/K15ContinuousAv: run=1 stage=evidence outcome=0 stop_origin=capture stop_ns=275441872434 stop_accepted=1 captured=0 submitted=1 lag_upper_max_us=0 video_eos_in=0 video_eos_out=0 audio_eos_in=0 audio_eos_out=0 video_cancelled=1 audio_cancelled=1 observed_video_stop_ok=1 observed_audio_cleanup_ok=1 start_au=6 total_au=33 decoded_frames=33792 delivered_frames=21504 peak_ring=12000 media_end_frame=28796 unknown_media=35 missing_clock=0
+11-25 01:54:55.086  4188  5150 I A00000/K15ContinuousAv: run=1 stage=clock_final raw_frame=18912 raw_stamp_ns=275369408120 origin_us=-21333 advances=9

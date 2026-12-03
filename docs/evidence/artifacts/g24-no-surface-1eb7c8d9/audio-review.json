@@ -1,0 +1,40 @@
+{
+  "hostProcessTreePid": 27680,
+  "toneHz": 880,
+  "windowMs": 100,
+  "toneThreshold": 0.171038025,
+  "rmsThreshold": 0.080657506,
+  "actualDevicePid": 3915,
+  "groups": {
+    "aac-only": {
+      "beforePlay": {
+        "covered": 11,
+        "thresholdPassing": 0
+      },
+      "duringMiddle": {
+        "covered": 57,
+        "thresholdPassing": 53
+      },
+      "afterRelease": {
+        "covered": 46,
+        "thresholdPassing": 1
+      }
+    },
+    "h264-aac": {
+      "beforePlay": {
+        "covered": 12,
+        "thresholdPassing": 0
+      },
+      "duringMiddle": {
+        "covered": 57,
+        "thresholdPassing": 54
+      },
+      "afterRelease": {
+        "covered": 48,
+        "thresholdPassing": 0
+      }
+    }
+  },
+  "timestampErrorFrames": 0,
+  "discontinuityPackets": 0
+}

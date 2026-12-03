@@ -1,0 +1,12 @@
+{
+  "hostObservedAt": "2026-11-24T20:32:31.050+08:00",
+  "file": "surface.png",
+  "bounds": [
+    170,
+    823,
+    1150,
+    1409
+  ],
+  "brightSaturatedPixelsAt64x36": 229,
+  "sha256": "d6ff4bb036406327fa27c3b341f546592e22dfc6a025f4f7ceee5de6df079ce3"
+}

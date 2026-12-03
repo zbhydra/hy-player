@@ -1,0 +1,2235 @@
+{
+  "kind": "fresh-SDK-app-link-replay",
+  "hapSha256": "f596758352bc77992ae65b66ce3c88d29fae481465c20841c29f24277d84c6d2",
+  "sdk": "26.0.0.105",
+  "toolFingerprints": {
+    "ld.lld.exe": {
+      "bytes": 65278904,
+      "sha256": "3d7130fa2c0f9df5a527edce6711b61791da6a68618a8f6a7b9afc1ee7e4dace"
+    },
+    "llvm-strip.exe": {
+      "bytes": 7083448,
+      "sha256": "627631289f473962667db6474ce1473bce56615d530a5e6dea245aea72744961"
+    }
+  },
+  "links": {
+    "arm64-v8a-libcapability.so": {
+      "cwd": "entry/.cxx/default/default/release/arm64-v8a",
+      "objectsInLinkOrder": {
+        "entry/.cxx/default/default/release/arm64-v8a/CMakeFiles/capability.dir/napi_init.cpp.o": {
+          "bytes": 29224,
+          "sha256": "1f634dc98a7ba53ee540c5bfdc6420d878b738f6bc3b6b9f3114370a756af6aa",
+          "ninjaHash": "e33a76eb2666adb7"
+        },
+        "entry/.cxx/default/default/release/arm64-v8a/CMakeFiles/capability.dir/capability_query.cpp.o": {
+          "bytes": 65280,
+          "sha256": "8803760aba6510f949f4a9bfab7fc8b89d4413a90f5d408b38d01aa6a6d6e1b0",
+          "ninjaHash": "58523b662be4a23d"
+        }
+      },
+      "ninjaLinkHash": "f55326635f81b78",
+      "ninjaLinkCommand": "C:\\WINDOWS\\system32\\cmd.exe /C \"cd . && \"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=aarch64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -fPIC -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O2 -DNDEBUG  --rtlib=compiler-rt -fuse-ld=lld -static-libstdc++ -Wl,--build-id=sha1 -Wl,--warn-shared-textrel -Wl,--fatal-warnings -lunwind -Wl,--no-undefined -Qunused-arguments -Wl,-z,noexecstack   -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384 -shared -Wl,-soname,libcapability.so -o E:\\work\\project\\hy-player\\.tmp\\ge4-ffmpeg-forward-main-release-20261125\\sdk-project\\entry\\build\\default\\intermediates\\cmake\\default\\obj\\arm64-v8a\\libcapability.so CMakeFiles/capability.dir/napi_init.cpp.o CMakeFiles/capability.dir/capability_query.cpp.o  -lace_napi.z  -lhilog_ndk.z  -ldeviceinfo_ndk.z  -lnative_media_codecbase  -lnative_media_core  -lm && cd .\"",
+      "actualLldArgvFromDriver": [
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/ld.lld",
+        "--sysroot=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot",
+        "-EL",
+        "--fix-cortex-a53-843419",
+        "-z",
+        "now",
+        "-z",
+        "relro",
+        "-z",
+        "max-page-size=4096",
+        "--hash-style=gnu",
+        "--hash-style=both",
+        "--enable-new-dtags",
+        "--eh-frame-hdr",
+        "-m",
+        "aarch64linux",
+        "-shared",
+        "-o",
+        "E:\\work\\project\\hy-player\\.tmp\\ge4-ffmpeg-forward-main-release-20261125\\sdk-project\\entry\\build\\default\\intermediates\\cmake\\default\\obj\\arm64-v8a\\libcapability.so",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/crti.o",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtbegin.o",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/",
+        "--build-id=sha1",
+        "--warn-shared-textrel",
+        "--fatal-warnings",
+        "-lunwind",
+        "--no-undefined",
+        "-z",
+        "noexecstack",
+        "-z",
+        "max-page-size=16384",
+        "-z",
+        "common-page-size=16384",
+        "-soname",
+        "libcapability.so",
+        "CMakeFiles/capability.dir/napi_init.cpp.o",
+        "CMakeFiles/capability.dir/capability_query.cpp.o",
+        "-lace_napi.z",
+        "-lhilog_ndk.z",
+        "-ldeviceinfo_ndk.z",
+        "-lnative_media_codecbase",
+        "-lnative_media_core",
+        "-lm",
+        "-Bstatic",
+        "-lc++",
+        "-lc++abi",
+        "-lunwind",
+        "-Bdynamic",
+        "-lm",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+        "-l:libunwind.a",
+        "-lc",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+        "-l:libunwind.a",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtend.o",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/crtn.o"
+      ],
+      "graph": {
+        "build.ninja": {
+          "bytes": 45103,
+          "sha256": "94b5b119bf824d561b020f80750d1a8e6f0df06109ae2bc73e9cff48bbb63b07"
+        },
+        "CMakeFiles/rules.ninja": {
+          "bytes": 4517,
+          "sha256": "a4e7ca481aae16e62bf78154ca3cf76b422a488e4ae1572dc3e9c172bbad0650"
+        },
+        ".ninja_log": {
+          "bytes": 1057,
+          "sha256": "f1c0e4331348d3275a860732a6df07e11a6b291d3477620e4a02487003375e36"
+        }
+      },
+      "replayArgv": [
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/ld.lld",
+        "--sysroot=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot",
+        "-EL",
+        "--fix-cortex-a53-843419",
+        "-z",
+        "now",
+        "-z",
+        "relro",
+        "-z",
+        "max-page-size=4096",
+        "--hash-style=gnu",
+        "--hash-style=both",
+        "--enable-new-dtags",
+        "--eh-frame-hdr",
+        "-m",
+        "aarch64linux",
+        "-shared",
+        "-o",
+        "E:\\work\\project\\hy-player\\.tmp\\ge4-ffmpeg-forward-main-release-20261125\\app-link-replay-e_kfxesn\\arm64-v8a-libcapability.so",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/crti.o",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtbegin.o",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/",
+        "--build-id=sha1",
+        "--warn-shared-textrel",
+        "--fatal-warnings",
+        "-lunwind",
+        "--no-undefined",
+        "-z",
+        "noexecstack",
+        "-z",
+        "max-page-size=16384",
+        "-z",
+        "common-page-size=16384",
+        "-soname",
+        "libcapability.so",
+        "CMakeFiles/capability.dir/napi_init.cpp.o",
+        "CMakeFiles/capability.dir/capability_query.cpp.o",
+        "-lace_napi.z",
+        "-lhilog_ndk.z",
+        "-ldeviceinfo_ndk.z",
+        "-lnative_media_codecbase",
+        "-lnative_media_core",
+        "-lm",
+        "-Bstatic",
+        "-lc++",
+        "-lc++abi",
+        "-lunwind",
+        "-Bdynamic",
+        "-lm",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+        "-l:libunwind.a",
+        "-lc",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+        "-l:libunwind.a",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtend.o",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/crtn.o",
+        "--Map=E:\\work\\project\\hy-player\\.tmp\\ge4-ffmpeg-forward-main-release-20261125\\app-link-replay-e_kfxesn\\arm64-v8a-libcapability.so.map",
+        "--why-extract=E:\\work\\project\\hy-player\\.tmp\\ge4-ffmpeg-forward-main-release-20261125\\app-link-replay-e_kfxesn\\arm64-v8a-libcapability.so.why-extract.tsv"
+      ],
+      "unstrippedSdkAndReplay": {
+        "bytes": 2020888,
+        "sha256": "53074b779506554012a299e90728dccf20ea962ef23f982c75925ab5c329f54c"
+      },
+      "stripAndHapMember": {
+        "path": "libs/arm64-v8a/libcapability.so",
+        "bytes": 396136,
+        "sha256": "ead800f6ae9bedebed1c5a5d134fb2f9a76b76e657fa2c8b950e358cb1e2b4b1"
+      },
+      "linkedMap": {
+        "raw": {
+          "bytes": 940659,
+          "sha256": "4c4f7230e058e75d187dc3950c636d9d4355b8b1fd8df454fb863a8299692680"
+        },
+        "gzip": {
+          "bytes": 62940,
+          "sha256": "776dd231a21c49206a634cc447313ee6cafcd6262ceb9c27263999b73287c94a"
+        }
+      },
+      "archiveExtractions": {
+        "order": [
+          {
+            "ordinal": 1,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libunwind.a",
+            "member": "UnwindRegistersRestore.S.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/libunwind.a(libunwind.cpp.o)",
+            "symbol": "__libunwind_Registers_arm64_jumpto"
+          },
+          {
+            "ordinal": 2,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libunwind.a",
+            "member": "libunwind.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/libunwind.a(UnwindLevel1.c.o)",
+            "symbol": "logAPIs"
+          },
+          {
+            "ordinal": 3,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libunwind.a",
+            "member": "UnwindRegistersSave.S.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/libunwind.a(UnwindLevel1.c.o)",
+            "symbol": "__unw_getcontext"
+          },
+          {
+            "ordinal": 4,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libunwind.a",
+            "member": "UnwindLevel1.c.o",
+            "reference": "CMakeFiles/capability.dir/napi_init.cpp.o",
+            "symbol": "_Unwind_Resume"
+          },
+          {
+            "ordinal": 5,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "cxa_guard.cpp.o",
+            "reference": "CMakeFiles/capability.dir/capability_query.cpp.o",
+            "symbol": "__cxa_guard_acquire"
+          },
+          {
+            "ordinal": 6,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "cxa_exception_storage.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/libc++_static.a(cxa_default_handlers.cpp.o)",
+            "symbol": "__cxa_get_globals_fast"
+          },
+          {
+            "ordinal": 7,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "cxa_demangle.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/libc++_static.a(cxa_default_handlers.cpp.o)",
+            "symbol": "__cxa_demangle"
+          },
+          {
+            "ordinal": 8,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "cxa_default_handlers.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/libc++_static.a(cxa_handlers.cpp.o)",
+            "symbol": "__cxa_unexpected_handler"
+          },
+          {
+            "ordinal": 9,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "cxa_handlers.cpp.o",
+            "reference": "CMakeFiles/capability.dir/napi_init.cpp.o",
+            "symbol": "std::terminate()"
+          },
+          {
+            "ordinal": 10,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "stdlib_exception.cpp.o",
+            "reference": "CMakeFiles/capability.dir/capability_query.cpp.o",
+            "symbol": "std::bad_array_new_length::~bad_array_new_length()"
+          },
+          {
+            "ordinal": 11,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "stdlib_stdexcept.cpp.o",
+            "reference": "CMakeFiles/capability.dir/napi_init.cpp.o",
+            "symbol": "std::length_error::~length_error()"
+          },
+          {
+            "ordinal": 12,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "abort_message.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/libc++_static.a(cxa_guard.cpp.o)",
+            "symbol": "abort_message"
+          },
+          {
+            "ordinal": 13,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "fallback_malloc.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/libc++_static.a(cxa_exception_storage.cpp.o)",
+            "symbol": "__cxxabiv1::__calloc_with_fallback(unsigned long, unsigned long)"
+          },
+          {
+            "ordinal": 14,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "stdlib_typeinfo.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/libc++_static.a(private_typeinfo.cpp.o)",
+            "symbol": "std::type_info::~type_info()"
+          },
+          {
+            "ordinal": 15,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "cxa_virtual.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/libc++_static.a(private_typeinfo.cpp.o)",
+            "symbol": "__cxa_pure_virtual"
+          },
+          {
+            "ordinal": 16,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "private_typeinfo.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/libc++_static.a(cxa_demangle.cpp.o)",
+            "symbol": "vtable for __cxxabiv1::__si_class_type_info"
+          },
+          {
+            "ordinal": 17,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "stdlib_new_delete.cpp.o",
+            "reference": "CMakeFiles/capability.dir/napi_init.cpp.o",
+            "symbol": "operator new(unsigned long)"
+          },
+          {
+            "ordinal": 18,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "cxa_exception.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/libc++_static.a(cxa_default_handlers.cpp.o)",
+            "symbol": "__cxxabiv1::__getExceptionClass(_Unwind_Exception const*)"
+          },
+          {
+            "ordinal": 19,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "cxa_personality.cpp.o",
+            "reference": "CMakeFiles/capability.dir/napi_init.cpp.o",
+            "symbol": "__gxx_personality_v0"
+          },
+          {
+            "ordinal": 20,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "stdexcept.cpp.o",
+            "reference": "CMakeFiles/capability.dir/napi_init.cpp.o",
+            "symbol": "std::logic_error::logic_error(char const*)"
+          },
+          {
+            "ordinal": 21,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "string.cpp.o",
+            "reference": "CMakeFiles/capability.dir/capability_query.cpp.o",
+            "symbol": "std::__n1::basic_string<char, std::__n1::char_traits<char>, std::__n1::allocator<char>>::append(char const*, unsigned long)"
+          }
+        ],
+        "archives": {
+          "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libunwind.a": {
+            "bytes": 295834,
+            "sha256": "36c3afeadfaab306eea0e8acff5cba213f30f6c76b5a196684aa108a05c42b1a",
+            "members": {
+              "libunwind.cpp.o": {
+                "archiveOrder": 1,
+                "dataOffset": 5446,
+                "bytes": 221096,
+                "sha256": "61860e0c0d3bd6305e2de55dfd884fe88b04dfc6f2a5c966f6a432bfc4073d95"
+              },
+              "UnwindLevel1.c.o": {
+                "archiveOrder": 4,
+                "dataOffset": 228258,
+                "bytes": 38024,
+                "sha256": "eb57c95229b258cecdc0f01b30e06a9c970343af4042eb611bc00456bd07e896"
+              },
+              "UnwindRegistersRestore.S.o": {
+                "archiveOrder": 7,
+                "dataOffset": 290342,
+                "bytes": 2720,
+                "sha256": "9f63e903b405d03851ca863ef78797997dbcf3cb94ec68c5b30c21517d6ca3f0"
+              },
+              "UnwindRegistersSave.S.o": {
+                "archiveOrder": 8,
+                "dataOffset": 293122,
+                "bytes": 2712,
+                "sha256": "4740f83f727c214e829b662bafa3cd31ae6fcc5486bab0ab1051a486fb178cba"
+              }
+            }
+          },
+          "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a": {
+            "bytes": 10707806,
+            "sha256": "016cdf33701e874169734023eaecedea901df60af0530d555e609f6e5383ce5b",
+            "members": {
+              "cxa_default_handlers.cpp.o": {
+                "archiveOrder": 2,
+                "dataOffset": 192042,
+                "bytes": 41832,
+                "sha256": "df3d1c2fdf434b5426f3e2dde5c7d845c175fe15582fd8dee0b529784faae9cc"
+              },
+              "cxa_demangle.cpp.o": {
+                "archiveOrder": 3,
+                "dataOffset": 233934,
+                "bytes": 1437336,
+                "sha256": "efd0b0e64bf35c87132927995b6546e20a5c29c85dcf8761c6cb317f420d5e5c"
+              },
+              "cxa_exception_storage.cpp.o": {
+                "archiveOrder": 4,
+                "dataOffset": 1671330,
+                "bytes": 22272,
+                "sha256": "d1381c50528733821440eed6e60f8eaacf643ab4d7341d3d4ac55468ba2cedac"
+              },
+              "cxa_guard.cpp.o": {
+                "archiveOrder": 5,
+                "dataOffset": 1693662,
+                "bytes": 46480,
+                "sha256": "da7d7fd67fc84db367aaeaa89e76ca193639ce21c2891e25474ccbc2d386b00f"
+              },
+              "cxa_handlers.cpp.o": {
+                "archiveOrder": 6,
+                "dataOffset": 1740202,
+                "bytes": 32336,
+                "sha256": "b0f8e612956ebe542e55f655defab8c128e9b3d070b5ed205ed1f2133d9e04d9"
+              },
+              "cxa_virtual.cpp.o": {
+                "archiveOrder": 8,
+                "dataOffset": 1812842,
+                "bytes": 5664,
+                "sha256": "2b353ebb8c3759a0e8ac42f6eeb5a8c120894626525827c4c665c0d7365621d2"
+              },
+              "stdlib_exception.cpp.o": {
+                "archiveOrder": 9,
+                "dataOffset": 1818566,
+                "bytes": 21512,
+                "sha256": "3fc7b56bb4a68fdd05d64bbcc2aa1837652d25dc33026033da702bc40cbf3fda"
+              },
+              "stdlib_stdexcept.cpp.o": {
+                "archiveOrder": 10,
+                "dataOffset": 1840138,
+                "bytes": 42904,
+                "sha256": "fe1990aa8ba3163681820e1c2b4b698339b516819d541f556a22c72bb89d7b0f"
+              },
+              "stdlib_typeinfo.cpp.o": {
+                "archiveOrder": 11,
+                "dataOffset": 1883102,
+                "bytes": 20856,
+                "sha256": "e529225a286001700c880714c68882842f14dfaed4feaa39e024eb3ced980761"
+              },
+              "abort_message.cpp.o": {
+                "archiveOrder": 12,
+                "dataOffset": 1904018,
+                "bytes": 7040,
+                "sha256": "da4cefd5f12c2c5b32074fb9224a02332cd84927581d5985dfe7a0794f742af9"
+              },
+              "fallback_malloc.cpp.o": {
+                "archiveOrder": 13,
+                "dataOffset": 1911118,
+                "bytes": 28472,
+                "sha256": "81e477db5b9033198bd6c8b01c1563945f4a48462557db220e8f462461af1eb6"
+              },
+              "private_typeinfo.cpp.o": {
+                "archiveOrder": 14,
+                "dataOffset": 1939650,
+                "bytes": 119712,
+                "sha256": "44ab7bf8ae168de605ed2c9069005b4d0e0f7ef8ab03ec38a27c39c3e5c8909b"
+              },
+              "stdlib_new_delete.cpp.o": {
+                "archiveOrder": 15,
+                "dataOffset": 2059422,
+                "bytes": 26552,
+                "sha256": "e27b00db4dc652774acf6255291a33d0bf9e2040489e107dcca8c1c920652047"
+              },
+              "cxa_exception.cpp.o": {
+                "archiveOrder": 16,
+                "dataOffset": 2086034,
+                "bytes": 53688,
+                "sha256": "98f14ae361323ab0db916cda45cbb1c6df55a6cdaec88694cd22133962d5233e"
+              },
+              "cxa_personality.cpp.o": {
+                "archiveOrder": 17,
+                "dataOffset": 2139782,
+                "bytes": 41192,
+                "sha256": "03d97d8a3fd5d93a4adb86aea5e24f7eaca04febd6a0bfcdada5485c5d576999"
+              },
+              "stdexcept.cpp.o": {
+                "archiveOrder": 43,
+                "dataOffset": 4048782,
+                "bytes": 93336,
+                "sha256": "cd591fdacc3b72fadb6260e266c349631b5d56b9e8f1dbd120b10d82f1c9e263"
+              },
+              "string.cpp.o": {
+                "archiveOrder": 44,
+                "dataOffset": 4142178,
+                "bytes": 580848,
+                "sha256": "61115accd176d7aca68da424e37f462290d8ea3516193fae9be986d00470fe15"
+              }
+            }
+          }
+        }
+      }
+    },
+    "arm64-v8a-libsubtitlepgs.so": {
+      "cwd": "entry/.cxx/default/default/release/arm64-v8a",
+      "objectsInLinkOrder": {
+        "entry/.cxx/default/default/release/arm64-v8a/subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o": {
+          "bytes": 47144,
+          "sha256": "d9775fc112c1a419b34cf57af80f952e0a8a54daac8f7344f25d09ad6517f52a",
+          "ninjaHash": "70202c83cb7e96f7"
+        },
+        "entry/.cxx/default/default/release/arm64-v8a/subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o": {
+          "bytes": 37280,
+          "sha256": "6bb1b193bfc526769e17793182b2ead585353a7ec5d7d0bbd8fa1afbb5299a5f",
+          "ninjaHash": "44e7e1cc26f30ffa"
+        },
+        "entry/.cxx/default/default/release/arm64-v8a/subtitlepgs/CMakeFiles/subtitlepgs.dir/VobSubPair.cpp.o": {
+          "bytes": 52560,
+          "sha256": "e37ad2b9241d59ebb545c3a5b529abeff02fd7e8916e0e376c19bde1f0813f07",
+          "ninjaHash": "814268bb93ee7bd5"
+        },
+        "entry/.cxx/default/default/release/arm64-v8a/subtitlepgs/CMakeFiles/subtitlepgs.dir/4efd6a41e0d1eb9b9c3b86f8ddbf5e2e/src/main/cpp/networkdemux/ReadOnlyAvio.cpp.o": {
+          "bytes": 8632,
+          "sha256": "f7713b381714618547a26613c4c0f13809c908911fbfe4a55d557bbd7cc8e070",
+          "ninjaHash": "48b5c63ba543eedb"
+        }
+      },
+      "ninjaLinkHash": "e862b315a1833c8f",
+      "ninjaLinkCommand": "C:\\WINDOWS\\system32\\cmd.exe /C \"cd . && \"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=aarch64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -fPIC -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O2 -DNDEBUG  --rtlib=compiler-rt -fuse-ld=lld -static-libstdc++ -Wl,--build-id=sha1 -Wl,--warn-shared-textrel -Wl,--fatal-warnings -lunwind -Wl,--no-undefined -Qunused-arguments -Wl,-z,noexecstack   -Xlinker -T -Xlinker E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-main-release-20261125/sdk-project/entry/src/main/cpp/subtitlepgs/relro-padding.ld -Wl,-z,defs -Wl,-z,relro,-z,now -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384 -Wl,-z,noexecstack -shared -Wl,-soname,libsubtitlepgs.so -o E:\\work\\project\\hy-player\\.tmp\\ge4-ffmpeg-forward-main-release-20261125\\sdk-project\\entry\\build\\default\\intermediates\\cmake\\default\\obj\\arm64-v8a\\libsubtitlepgs.so subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o subtitlepgs/CMakeFiles/subtitlepgs.dir/VobSubPair.cpp.o subtitlepgs/CMakeFiles/subtitlepgs.dir/4efd6a41e0d1eb9b9c3b86f8ddbf5e2e/src/main/cpp/networkdemux/ReadOnlyAvio.cpp.o  -Wl,-rpath,$ORIGIN  E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-main-release-20261125/sdk-project/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/lib/libavformat.so.63  E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-main-release-20261125/sdk-project/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/lib/libavcodec.so.63  E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-main-release-20261125/sdk-project/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/lib/libavutil.so.61  E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-main-release-20261125/sdk-project/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/lib/libswresample.so.7  -lace_napi.z  -lm && cd .\"",
+      "actualLldArgvFromDriver": [
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/ld.lld",
+        "--sysroot=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot",
+        "-EL",
+        "--fix-cortex-a53-843419",
+        "-z",
+        "now",
+        "-z",
+        "relro",
+        "-z",
+        "max-page-size=4096",
+        "--hash-style=gnu",
+        "--hash-style=both",
+        "--enable-new-dtags",
+        "--eh-frame-hdr",
+        "-m",
+        "aarch64linux",
+        "-shared",
+        "-o",
+        "E:\\work\\project\\hy-player\\.tmp\\ge4-ffmpeg-forward-main-release-20261125\\sdk-project\\entry\\build\\default\\intermediates\\cmake\\default\\obj\\arm64-v8a\\libsubtitlepgs.so",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/crti.o",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtbegin.o",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/",
+        "--build-id=sha1",
+        "--warn-shared-textrel",
+        "--fatal-warnings",
+        "-lunwind",
+        "--no-undefined",
+        "-z",
+        "noexecstack",
+        "-T",
+        "E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-main-release-20261125/sdk-project/entry/src/main/cpp/subtitlepgs/relro-padding.ld",
+        "-z",
+        "defs",
+        "-z",
+        "relro",
+        "-z",
+        "now",
+        "-z",
+        "max-page-size=16384",
+        "-z",
+        "common-page-size=16384",
+        "-z",
+        "noexecstack",
+        "-soname",
+        "libsubtitlepgs.so",
+        "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o",
+        "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o",
+        "subtitlepgs/CMakeFiles/subtitlepgs.dir/VobSubPair.cpp.o",
+        "subtitlepgs/CMakeFiles/subtitlepgs.dir/4efd6a41e0d1eb9b9c3b86f8ddbf5e2e/src/main/cpp/networkdemux/ReadOnlyAvio.cpp.o",
+        "-rpath",
+        "$ORIGIN",
+        "E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-main-release-20261125/sdk-project/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/lib/libavformat.so.63",
+        "E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-main-release-20261125/sdk-project/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/lib/libavcodec.so.63",
+        "E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-main-release-20261125/sdk-project/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/lib/libavutil.so.61",
+        "E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-main-release-20261125/sdk-project/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/lib/libswresample.so.7",
+        "-lace_napi.z",
+        "-lm",
+        "-Bstatic",
+        "-lc++",
+        "-lc++abi",
+        "-lunwind",
+        "-Bdynamic",
+        "-lm",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+        "-l:libunwind.a",
+        "-lc",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+        "-l:libunwind.a",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtend.o",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/crtn.o"
+      ],
+      "graph": {
+        "build.ninja": {
+          "bytes": 45103,
+          "sha256": "94b5b119bf824d561b020f80750d1a8e6f0df06109ae2bc73e9cff48bbb63b07"
+        },
+        "CMakeFiles/rules.ninja": {
+          "bytes": 4517,
+          "sha256": "a4e7ca481aae16e62bf78154ca3cf76b422a488e4ae1572dc3e9c172bbad0650"
+        },
+        ".ninja_log": {
+          "bytes": 1057,
+          "sha256": "f1c0e4331348d3275a860732a6df07e11a6b291d3477620e4a02487003375e36"
+        }
+      },
+      "replayArgv": [
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/ld.lld",
+        "--sysroot=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot",
+        "-EL",
+        "--fix-cortex-a53-843419",
+        "-z",
+        "now",
+        "-z",
+        "relro",
+        "-z",
+        "max-page-size=4096",
+        "--hash-style=gnu",
+        "--hash-style=both",
+        "--enable-new-dtags",
+        "--eh-frame-hdr",
+        "-m",
+        "aarch64linux",
+        "-shared",
+        "-o",
+        "E:\\work\\project\\hy-player\\.tmp\\ge4-ffmpeg-forward-main-release-20261125\\app-link-replay-e_kfxesn\\arm64-v8a-libsubtitlepgs.so",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/crti.o",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtbegin.o",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/",
+        "--build-id=sha1",
+        "--warn-shared-textrel",
+        "--fatal-warnings",
+        "-lunwind",
+        "--no-undefined",
+        "-z",
+        "noexecstack",
+        "-T",
+        "E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-main-release-20261125/sdk-project/entry/src/main/cpp/subtitlepgs/relro-padding.ld",
+        "-z",
+        "defs",
+        "-z",
+        "relro",
+        "-z",
+        "now",
+        "-z",
+        "max-page-size=16384",
+        "-z",
+        "common-page-size=16384",
+        "-z",
+        "noexecstack",
+        "-soname",
+        "libsubtitlepgs.so",
+        "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o",
+        "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o",
+        "subtitlepgs/CMakeFiles/subtitlepgs.dir/VobSubPair.cpp.o",
+        "subtitlepgs/CMakeFiles/subtitlepgs.dir/4efd6a41e0d1eb9b9c3b86f8ddbf5e2e/src/main/cpp/networkdemux/ReadOnlyAvio.cpp.o",
+        "-rpath",
+        "$ORIGIN",
+        "E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-main-release-20261125/sdk-project/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/lib/libavformat.so.63",
+        "E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-main-release-20261125/sdk-project/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/lib/libavcodec.so.63",
+        "E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-main-release-20261125/sdk-project/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/lib/libavutil.so.61",
+        "E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-main-release-20261125/sdk-project/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/lib/libswresample.so.7",
+        "-lace_napi.z",
+        "-lm",
+        "-Bstatic",
+        "-lc++",
+        "-lc++abi",
+        "-lunwind",
+        "-Bdynamic",
+        "-lm",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+        "-l:libunwind.a",
+        "-lc",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+        "-l:libunwind.a",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtend.o",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/crtn.o",
+        "--Map=E:\\work\\project\\hy-player\\.tmp\\ge4-ffmpeg-forward-main-release-20261125\\app-link-replay-e_kfxesn\\arm64-v8a-libsubtitlepgs.so.map",
+        "--why-extract=E:\\work\\project\\hy-player\\.tmp\\ge4-ffmpeg-forward-main-release-20261125\\app-link-replay-e_kfxesn\\arm64-v8a-libsubtitlepgs.so.why-extract.tsv"
+      ],
+      "unstrippedSdkAndReplay": {
+        "bytes": 2479632,
+        "sha256": "05212adfddf1eafdba009ca545d0b169cc19672418dc68c7a9f140938416e27e"
+      },
+      "stripAndHapMember": {
+        "path": "libs/arm64-v8a/libsubtitlepgs.so",
+        "bytes": 461240,
+        "sha256": "0fcc2a5c0546f68888c6b74708e2254be99bbbc979d5dd31864e69e92d314adb"
+      },
+      "linkedMap": {
+        "raw": {
+          "bytes": 1136230,
+          "sha256": "00738f9f4d3970489181b5e211415c58fb6fa5667b150fa536c8a2113d7e9b96"
+        },
+        "gzip": {
+          "bytes": 78539,
+          "sha256": "f85fbbbf14247ee35af04042ffd31ed97add3a0cf2b0034dfae13f7cc171a535"
+        }
+      },
+      "archiveExtractions": {
+        "order": [
+          {
+            "ordinal": 1,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libunwind.a",
+            "member": "UnwindRegistersRestore.S.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/libunwind.a(libunwind.cpp.o)",
+            "symbol": "__libunwind_Registers_arm64_jumpto"
+          },
+          {
+            "ordinal": 2,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libunwind.a",
+            "member": "libunwind.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/libunwind.a(UnwindLevel1.c.o)",
+            "symbol": "logAPIs"
+          },
+          {
+            "ordinal": 3,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libunwind.a",
+            "member": "UnwindRegistersSave.S.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/libunwind.a(UnwindLevel1.c.o)",
+            "symbol": "__unw_getcontext"
+          },
+          {
+            "ordinal": 4,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libunwind.a",
+            "member": "UnwindLevel1.c.o",
+            "reference": "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o",
+            "symbol": "_Unwind_Resume"
+          },
+          {
+            "ordinal": 5,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "cxa_exception_storage.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/libc++_static.a(cxa_default_handlers.cpp.o)",
+            "symbol": "__cxa_get_globals_fast"
+          },
+          {
+            "ordinal": 6,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "cxa_demangle.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/libc++_static.a(cxa_default_handlers.cpp.o)",
+            "symbol": "__cxa_demangle"
+          },
+          {
+            "ordinal": 7,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "cxa_default_handlers.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/libc++_static.a(cxa_handlers.cpp.o)",
+            "symbol": "__cxa_unexpected_handler"
+          },
+          {
+            "ordinal": 8,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "cxa_handlers.cpp.o",
+            "reference": "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o",
+            "symbol": "std::terminate()"
+          },
+          {
+            "ordinal": 9,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "stdlib_exception.cpp.o",
+            "reference": "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o",
+            "symbol": "std::bad_array_new_length::~bad_array_new_length()"
+          },
+          {
+            "ordinal": 10,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "stdlib_stdexcept.cpp.o",
+            "reference": "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o",
+            "symbol": "std::length_error::~length_error()"
+          },
+          {
+            "ordinal": 11,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "abort_message.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/libc++_static.a(cxa_exception_storage.cpp.o)",
+            "symbol": "abort_message"
+          },
+          {
+            "ordinal": 12,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "fallback_malloc.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/libc++_static.a(cxa_exception_storage.cpp.o)",
+            "symbol": "__cxxabiv1::__calloc_with_fallback(unsigned long, unsigned long)"
+          },
+          {
+            "ordinal": 13,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "stdlib_typeinfo.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/libc++_static.a(private_typeinfo.cpp.o)",
+            "symbol": "std::type_info::~type_info()"
+          },
+          {
+            "ordinal": 14,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "cxa_virtual.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/libc++_static.a(private_typeinfo.cpp.o)",
+            "symbol": "__cxa_pure_virtual"
+          },
+          {
+            "ordinal": 15,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "private_typeinfo.cpp.o",
+            "reference": "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o",
+            "symbol": "vtable for __cxxabiv1::__si_class_type_info"
+          },
+          {
+            "ordinal": 16,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "stdlib_new_delete.cpp.o",
+            "reference": "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o",
+            "symbol": "operator new(unsigned long)"
+          },
+          {
+            "ordinal": 17,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "cxa_exception.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/libc++_static.a(cxa_default_handlers.cpp.o)",
+            "symbol": "__cxxabiv1::__getExceptionClass(_Unwind_Exception const*)"
+          },
+          {
+            "ordinal": 18,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "cxa_personality.cpp.o",
+            "reference": "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o",
+            "symbol": "__gxx_personality_v0"
+          },
+          {
+            "ordinal": 19,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "chrono.cpp.o",
+            "reference": "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o",
+            "symbol": "std::__n1::chrono::steady_clock::now()"
+          },
+          {
+            "ordinal": 20,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "memory.cpp.o",
+            "reference": "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o",
+            "symbol": "std::__n1::__shared_weak_count::__release_weak()"
+          },
+          {
+            "ordinal": 21,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "condition_variable_destructor.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/libc++_static.a(mutex.cpp.o)",
+            "symbol": "std::__n1::condition_variable::~condition_variable()"
+          },
+          {
+            "ordinal": 22,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "condition_variable.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/libc++_static.a(mutex.cpp.o)",
+            "symbol": "std::__n1::condition_variable::wait(std::__n1::unique_lock<std::__n1::mutex>&)"
+          },
+          {
+            "ordinal": 23,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "mutex.cpp.o",
+            "reference": "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o",
+            "symbol": "std::__n1::mutex::try_lock()"
+          },
+          {
+            "ordinal": 24,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "mutex_destructor.cpp.o",
+            "reference": "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o",
+            "symbol": "std::__n1::mutex::~mutex()"
+          },
+          {
+            "ordinal": 25,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "new.cpp.o",
+            "reference": "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o",
+            "symbol": "std::nothrow"
+          },
+          {
+            "ordinal": 26,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "stdexcept.cpp.o",
+            "reference": "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o",
+            "symbol": "std::logic_error::logic_error(char const*)"
+          },
+          {
+            "ordinal": 27,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "string.cpp.o",
+            "reference": "subtitlepgs/CMakeFiles/subtitlepgs.dir/VobSubPair.cpp.o",
+            "symbol": "std::__n1::basic_string<char, std::__n1::char_traits<char>, std::__n1::allocator<char>>::reserve(unsigned long)"
+          },
+          {
+            "ordinal": 28,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "cxa_guard.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/libc++_static.a(system_error.cpp.o)",
+            "symbol": "__cxa_guard_acquire"
+          },
+          {
+            "ordinal": 29,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "system_error.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/libc++_static.a(chrono.cpp.o)",
+            "symbol": "std::__n1::__throw_system_error(int, char const*)"
+          },
+          {
+            "ordinal": 30,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "exception.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/libc++_static.a(future.cpp.o)",
+            "symbol": "std::exception_ptr::~exception_ptr()"
+          },
+          {
+            "ordinal": 31,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "future.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/libc++_static.a(thread.cpp.o)",
+            "symbol": "std::__n1::__assoc_sub_state::__make_ready()"
+          },
+          {
+            "ordinal": 32,
+            "archive": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+            "member": "thread.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/libc++_static.a(condition_variable.cpp.o)",
+            "symbol": "std::__n1::__thread_local_data()"
+          }
+        ],
+        "archives": {
+          "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libunwind.a": {
+            "bytes": 295834,
+            "sha256": "36c3afeadfaab306eea0e8acff5cba213f30f6c76b5a196684aa108a05c42b1a",
+            "members": {
+              "libunwind.cpp.o": {
+                "archiveOrder": 1,
+                "dataOffset": 5446,
+                "bytes": 221096,
+                "sha256": "61860e0c0d3bd6305e2de55dfd884fe88b04dfc6f2a5c966f6a432bfc4073d95"
+              },
+              "UnwindLevel1.c.o": {
+                "archiveOrder": 4,
+                "dataOffset": 228258,
+                "bytes": 38024,
+                "sha256": "eb57c95229b258cecdc0f01b30e06a9c970343af4042eb611bc00456bd07e896"
+              },
+              "UnwindRegistersRestore.S.o": {
+                "archiveOrder": 7,
+                "dataOffset": 290342,
+                "bytes": 2720,
+                "sha256": "9f63e903b405d03851ca863ef78797997dbcf3cb94ec68c5b30c21517d6ca3f0"
+              },
+              "UnwindRegistersSave.S.o": {
+                "archiveOrder": 8,
+                "dataOffset": 293122,
+                "bytes": 2712,
+                "sha256": "4740f83f727c214e829b662bafa3cd31ae6fcc5486bab0ab1051a486fb178cba"
+              }
+            }
+          },
+          "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a": {
+            "bytes": 10707806,
+            "sha256": "016cdf33701e874169734023eaecedea901df60af0530d555e609f6e5383ce5b",
+            "members": {
+              "cxa_default_handlers.cpp.o": {
+                "archiveOrder": 2,
+                "dataOffset": 192042,
+                "bytes": 41832,
+                "sha256": "df3d1c2fdf434b5426f3e2dde5c7d845c175fe15582fd8dee0b529784faae9cc"
+              },
+              "cxa_demangle.cpp.o": {
+                "archiveOrder": 3,
+                "dataOffset": 233934,
+                "bytes": 1437336,
+                "sha256": "efd0b0e64bf35c87132927995b6546e20a5c29c85dcf8761c6cb317f420d5e5c"
+              },
+              "cxa_exception_storage.cpp.o": {
+                "archiveOrder": 4,
+                "dataOffset": 1671330,
+                "bytes": 22272,
+                "sha256": "d1381c50528733821440eed6e60f8eaacf643ab4d7341d3d4ac55468ba2cedac"
+              },
+              "cxa_guard.cpp.o": {
+                "archiveOrder": 5,
+                "dataOffset": 1693662,
+                "bytes": 46480,
+                "sha256": "da7d7fd67fc84db367aaeaa89e76ca193639ce21c2891e25474ccbc2d386b00f"
+              },
+              "cxa_handlers.cpp.o": {
+                "archiveOrder": 6,
+                "dataOffset": 1740202,
+                "bytes": 32336,
+                "sha256": "b0f8e612956ebe542e55f655defab8c128e9b3d070b5ed205ed1f2133d9e04d9"
+              },
+              "cxa_virtual.cpp.o": {
+                "archiveOrder": 8,
+                "dataOffset": 1812842,
+                "bytes": 5664,
+                "sha256": "2b353ebb8c3759a0e8ac42f6eeb5a8c120894626525827c4c665c0d7365621d2"
+              },
+              "stdlib_exception.cpp.o": {
+                "archiveOrder": 9,
+                "dataOffset": 1818566,
+                "bytes": 21512,
+                "sha256": "3fc7b56bb4a68fdd05d64bbcc2aa1837652d25dc33026033da702bc40cbf3fda"
+              },
+              "stdlib_stdexcept.cpp.o": {
+                "archiveOrder": 10,
+                "dataOffset": 1840138,
+                "bytes": 42904,
+                "sha256": "fe1990aa8ba3163681820e1c2b4b698339b516819d541f556a22c72bb89d7b0f"
+              },
+              "stdlib_typeinfo.cpp.o": {
+                "archiveOrder": 11,
+                "dataOffset": 1883102,
+                "bytes": 20856,
+                "sha256": "e529225a286001700c880714c68882842f14dfaed4feaa39e024eb3ced980761"
+              },
+              "abort_message.cpp.o": {
+                "archiveOrder": 12,
+                "dataOffset": 1904018,
+                "bytes": 7040,
+                "sha256": "da4cefd5f12c2c5b32074fb9224a02332cd84927581d5985dfe7a0794f742af9"
+              },
+              "fallback_malloc.cpp.o": {
+                "archiveOrder": 13,
+                "dataOffset": 1911118,
+                "bytes": 28472,
+                "sha256": "81e477db5b9033198bd6c8b01c1563945f4a48462557db220e8f462461af1eb6"
+              },
+              "private_typeinfo.cpp.o": {
+                "archiveOrder": 14,
+                "dataOffset": 1939650,
+                "bytes": 119712,
+                "sha256": "44ab7bf8ae168de605ed2c9069005b4d0e0f7ef8ab03ec38a27c39c3e5c8909b"
+              },
+              "stdlib_new_delete.cpp.o": {
+                "archiveOrder": 15,
+                "dataOffset": 2059422,
+                "bytes": 26552,
+                "sha256": "e27b00db4dc652774acf6255291a33d0bf9e2040489e107dcca8c1c920652047"
+              },
+              "cxa_exception.cpp.o": {
+                "archiveOrder": 16,
+                "dataOffset": 2086034,
+                "bytes": 53688,
+                "sha256": "98f14ae361323ab0db916cda45cbb1c6df55a6cdaec88694cd22133962d5233e"
+              },
+              "cxa_personality.cpp.o": {
+                "archiveOrder": 17,
+                "dataOffset": 2139782,
+                "bytes": 41192,
+                "sha256": "03d97d8a3fd5d93a4adb86aea5e24f7eaca04febd6a0bfcdada5485c5d576999"
+              },
+              "chrono.cpp.o": {
+                "archiveOrder": 25,
+                "dataOffset": 3035806,
+                "bytes": 55400,
+                "sha256": "164dee70f4594d201f11dee05a449f3c29270a2c9117bd04195fac4e81ada772"
+              },
+              "condition_variable.cpp.o": {
+                "archiveOrder": 26,
+                "dataOffset": 3091266,
+                "bytes": 60536,
+                "sha256": "bc7734703d58790f0cbfbb866a4babba23aa7895da02783a969abdc0c12cedaf"
+              },
+              "condition_variable_destructor.cpp.o": {
+                "archiveOrder": 27,
+                "dataOffset": 3151862,
+                "bytes": 11904,
+                "sha256": "5bd9ad20c1321e053a0fbca56482c517e681c95faec21a61505b3d59a68b4510"
+              },
+              "exception.cpp.o": {
+                "archiveOrder": 28,
+                "dataOffset": 3163826,
+                "bytes": 21808,
+                "sha256": "0492975b593be6ea6808ad467ad6c6ae92d10c50975197def09c429cd1ecae3e"
+              },
+              "future.cpp.o": {
+                "archiveOrder": 30,
+                "dataOffset": 3209914,
+                "bytes": 169640,
+                "sha256": "f053a56f34e90e4715236f6673adb9b208bb6ca58d86cd2c6581f348331346df"
+              },
+              "memory.cpp.o": {
+                "archiveOrder": 33,
+                "dataOffset": 3441662,
+                "bytes": 61376,
+                "sha256": "2d1d191ac775672f42ce1380b6439ddff5cb7c79c098cccc7d5aae78067e498c"
+              },
+              "mutex.cpp.o": {
+                "archiveOrder": 34,
+                "dataOffset": 3503098,
+                "bytes": 85256,
+                "sha256": "71331b6fddb8b10b01109eec3a44071d1f1a3bc138f3a441e69e3290c4a7046c"
+              },
+              "mutex_destructor.cpp.o": {
+                "archiveOrder": 35,
+                "dataOffset": 3588414,
+                "bytes": 11744,
+                "sha256": "fc961ecd07129696227df9abf19bd582b92acb182845a582436bb3775249f8b1"
+              },
+              "new.cpp.o": {
+                "archiveOrder": 36,
+                "dataOffset": 3600218,
+                "bytes": 22616,
+                "sha256": "b76c6e4f48d642b45b9f431299a156f54d248fe2a24d595fe9fff952c62d1088"
+              },
+              "stdexcept.cpp.o": {
+                "archiveOrder": 43,
+                "dataOffset": 4048782,
+                "bytes": 93336,
+                "sha256": "cd591fdacc3b72fadb6260e266c349631b5d56b9e8f1dbd120b10d82f1c9e263"
+              },
+              "string.cpp.o": {
+                "archiveOrder": 44,
+                "dataOffset": 4142178,
+                "bytes": 580848,
+                "sha256": "61115accd176d7aca68da424e37f462290d8ea3516193fae9be986d00470fe15"
+              },
+              "system_error.cpp.o": {
+                "archiveOrder": 45,
+                "dataOffset": 4723086,
+                "bytes": 154568,
+                "sha256": "a47e980c77a6c5226c5f2dcf742775f8a4523d775ad01be247f5b4b40a0c42ea"
+              },
+              "thread.cpp.o": {
+                "archiveOrder": 46,
+                "dataOffset": 4877714,
+                "bytes": 183576,
+                "sha256": "648a23b60020d76878a9a27d17daefd79560424cd3e35cc6f1b13c7ab199e6f6"
+              }
+            }
+          }
+        }
+      }
+    },
+    "x86_64-libcapability.so": {
+      "cwd": "entry/.cxx/default/default/release/x86_64",
+      "objectsInLinkOrder": {
+        "entry/.cxx/default/default/release/x86_64/CMakeFiles/capability.dir/napi_init.cpp.o": {
+          "bytes": 29264,
+          "sha256": "878da7f40be72e7a36e6e806811d3107d4b4b4ffb94e6f3bb434ca034d195e6d",
+          "ninjaHash": "498deee96365bc91"
+        },
+        "entry/.cxx/default/default/release/x86_64/CMakeFiles/capability.dir/capability_query.cpp.o": {
+          "bytes": 70464,
+          "sha256": "3add7df92be1f0dfec9abde263ff00dd15ee90ffe3d24b729a12781c604be68b",
+          "ninjaHash": "7e65901362aea352"
+        }
+      },
+      "ninjaLinkHash": "8169a3fdf0a47ccf",
+      "ninjaLinkCommand": "C:\\WINDOWS\\system32\\cmd.exe /C \"cd . && \"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=x86_64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -fPIC -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O2 -DNDEBUG  --rtlib=compiler-rt -fuse-ld=lld -static-libstdc++ -Wl,--build-id=sha1 -Wl,--warn-shared-textrel -Wl,--fatal-warnings -lunwind -Wl,--no-undefined -Qunused-arguments -Wl,-z,noexecstack   -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384 -shared -Wl,-soname,libcapability.so -o E:\\work\\project\\hy-player\\.tmp\\ge4-ffmpeg-forward-main-release-20261125\\sdk-project\\entry\\build\\default\\intermediates\\cmake\\default\\obj\\x86_64\\libcapability.so CMakeFiles/capability.dir/napi_init.cpp.o CMakeFiles/capability.dir/capability_query.cpp.o  -lace_napi.z  -lhilog_ndk.z  -ldeviceinfo_ndk.z  -lnative_media_codecbase  -lnative_media_core  -lm && cd .\"",
+      "actualLldArgvFromDriver": [
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/ld.lld",
+        "--sysroot=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot",
+        "-z",
+        "now",
+        "-z",
+        "relro",
+        "-z",
+        "max-page-size=4096",
+        "--hash-style=gnu",
+        "--hash-style=both",
+        "--enable-new-dtags",
+        "--eh-frame-hdr",
+        "-m",
+        "elf_x86_64",
+        "-shared",
+        "-o",
+        "E:\\work\\project\\hy-player\\.tmp\\ge4-ffmpeg-forward-main-release-20261125\\sdk-project\\entry\\build\\default\\intermediates\\cmake\\default\\obj\\x86_64\\libcapability.so",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/x86_64-linux-ohos/crti.o",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtbegin.o",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/x86_64-linux-ohos/",
+        "--build-id=sha1",
+        "--warn-shared-textrel",
+        "--fatal-warnings",
+        "-lunwind",
+        "--no-undefined",
+        "-z",
+        "noexecstack",
+        "-z",
+        "max-page-size=16384",
+        "-z",
+        "common-page-size=16384",
+        "-soname",
+        "libcapability.so",
+        "CMakeFiles/capability.dir/napi_init.cpp.o",
+        "CMakeFiles/capability.dir/capability_query.cpp.o",
+        "-lace_napi.z",
+        "-lhilog_ndk.z",
+        "-ldeviceinfo_ndk.z",
+        "-lnative_media_codecbase",
+        "-lnative_media_core",
+        "-lm",
+        "-Bstatic",
+        "-lc++",
+        "-lc++abi",
+        "-lunwind",
+        "-Bdynamic",
+        "-lm",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/libclang_rt.builtins.a",
+        "-l:libunwind.a",
+        "-lc",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/libclang_rt.builtins.a",
+        "-l:libunwind.a",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtend.o",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/x86_64-linux-ohos/crtn.o"
+      ],
+      "graph": {
+        "build.ninja": {
+          "bytes": 44998,
+          "sha256": "e0b04a74d34dd768e739d62d84d623f81dcc13c6840251811722885dfcbe703a"
+        },
+        "CMakeFiles/rules.ninja": {
+          "bytes": 4510,
+          "sha256": "2e4605ff1a8e81965c486a9e2adc799154fa73b8e95b58d3ee6b4175662907c4"
+        },
+        ".ninja_log": {
+          "bytes": 1058,
+          "sha256": "fb8cb8460e7844f7de5e93b10dbfa5ae1a90fb797bd7c21af1e824c7e272100f"
+        }
+      },
+      "replayArgv": [
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/ld.lld",
+        "--sysroot=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot",
+        "-z",
+        "now",
+        "-z",
+        "relro",
+        "-z",
+        "max-page-size=4096",
+        "--hash-style=gnu",
+        "--hash-style=both",
+        "--enable-new-dtags",
+        "--eh-frame-hdr",
+        "-m",
+        "elf_x86_64",
+        "-shared",
+        "-o",
+        "E:\\work\\project\\hy-player\\.tmp\\ge4-ffmpeg-forward-main-release-20261125\\app-link-replay-e_kfxesn\\x86_64-libcapability.so",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/x86_64-linux-ohos/crti.o",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtbegin.o",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/x86_64-linux-ohos/",
+        "--build-id=sha1",
+        "--warn-shared-textrel",
+        "--fatal-warnings",
+        "-lunwind",
+        "--no-undefined",
+        "-z",
+        "noexecstack",
+        "-z",
+        "max-page-size=16384",
+        "-z",
+        "common-page-size=16384",
+        "-soname",
+        "libcapability.so",
+        "CMakeFiles/capability.dir/napi_init.cpp.o",
+        "CMakeFiles/capability.dir/capability_query.cpp.o",
+        "-lace_napi.z",
+        "-lhilog_ndk.z",
+        "-ldeviceinfo_ndk.z",
+        "-lnative_media_codecbase",
+        "-lnative_media_core",
+        "-lm",
+        "-Bstatic",
+        "-lc++",
+        "-lc++abi",
+        "-lunwind",
+        "-Bdynamic",
+        "-lm",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/libclang_rt.builtins.a",
+        "-l:libunwind.a",
+        "-lc",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/libclang_rt.builtins.a",
+        "-l:libunwind.a",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtend.o",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/x86_64-linux-ohos/crtn.o",
+        "--Map=E:\\work\\project\\hy-player\\.tmp\\ge4-ffmpeg-forward-main-release-20261125\\app-link-replay-e_kfxesn\\x86_64-libcapability.so.map",
+        "--why-extract=E:\\work\\project\\hy-player\\.tmp\\ge4-ffmpeg-forward-main-release-20261125\\app-link-replay-e_kfxesn\\x86_64-libcapability.so.why-extract.tsv"
+      ],
+      "unstrippedSdkAndReplay": {
+        "bytes": 1929928,
+        "sha256": "5599ae0e23ffcb823e0eadb1cf356ae3436bda73326e1ef87a8174ce3a6369de"
+      },
+      "stripAndHapMember": {
+        "path": "libs/x86_64/libcapability.so",
+        "bytes": 406672,
+        "sha256": "50f13a3057cd863badaed65851e827d751075337fdc9487527ae6a89d4a79587"
+      },
+      "linkedMap": {
+        "raw": {
+          "bytes": 775102,
+          "sha256": "38e6f2d664be6cae9321349d3bce1b6590dab69048d123d7ddf8527fd9313428"
+        },
+        "gzip": {
+          "bytes": 49983,
+          "sha256": "cfae07db8e84f25dc7ffec2fc7fb37c1830ba1f2000a8c9609a88cb822a72a18"
+        }
+      },
+      "archiveExtractions": {
+        "order": [
+          {
+            "ordinal": 1,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libunwind.a",
+            "member": "UnwindRegistersRestore.S.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/libunwind.a(libunwind.cpp.o)",
+            "symbol": "__libunwind_Registers_x86_64_jumpto"
+          },
+          {
+            "ordinal": 2,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libunwind.a",
+            "member": "libunwind.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/libunwind.a(UnwindLevel1.c.o)",
+            "symbol": "logAPIs"
+          },
+          {
+            "ordinal": 3,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libunwind.a",
+            "member": "UnwindRegistersSave.S.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/libunwind.a(UnwindLevel1.c.o)",
+            "symbol": "__unw_getcontext"
+          },
+          {
+            "ordinal": 4,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libunwind.a",
+            "member": "UnwindLevel1.c.o",
+            "reference": "CMakeFiles/capability.dir/napi_init.cpp.o",
+            "symbol": "_Unwind_Resume"
+          },
+          {
+            "ordinal": 5,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "cxa_guard.cpp.o",
+            "reference": "CMakeFiles/capability.dir/capability_query.cpp.o",
+            "symbol": "__cxa_guard_acquire"
+          },
+          {
+            "ordinal": 6,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "cxa_exception_storage.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/libc++_static.a(cxa_default_handlers.cpp.o)",
+            "symbol": "__cxa_get_globals_fast"
+          },
+          {
+            "ordinal": 7,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "cxa_demangle.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/libc++_static.a(cxa_default_handlers.cpp.o)",
+            "symbol": "__cxa_demangle"
+          },
+          {
+            "ordinal": 8,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "cxa_default_handlers.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/libc++_static.a(cxa_handlers.cpp.o)",
+            "symbol": "__cxa_unexpected_handler"
+          },
+          {
+            "ordinal": 9,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "cxa_handlers.cpp.o",
+            "reference": "CMakeFiles/capability.dir/napi_init.cpp.o",
+            "symbol": "std::terminate()"
+          },
+          {
+            "ordinal": 10,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "stdlib_exception.cpp.o",
+            "reference": "CMakeFiles/capability.dir/capability_query.cpp.o",
+            "symbol": "std::bad_array_new_length::~bad_array_new_length()"
+          },
+          {
+            "ordinal": 11,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "stdlib_stdexcept.cpp.o",
+            "reference": "CMakeFiles/capability.dir/napi_init.cpp.o",
+            "symbol": "std::length_error::~length_error()"
+          },
+          {
+            "ordinal": 12,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "abort_message.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/libc++_static.a(cxa_guard.cpp.o)",
+            "symbol": "abort_message"
+          },
+          {
+            "ordinal": 13,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "fallback_malloc.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/libc++_static.a(cxa_exception_storage.cpp.o)",
+            "symbol": "__cxxabiv1::__calloc_with_fallback(unsigned long, unsigned long)"
+          },
+          {
+            "ordinal": 14,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "stdlib_typeinfo.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/libc++_static.a(private_typeinfo.cpp.o)",
+            "symbol": "std::type_info::~type_info()"
+          },
+          {
+            "ordinal": 15,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "cxa_virtual.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/libc++_static.a(private_typeinfo.cpp.o)",
+            "symbol": "__cxa_pure_virtual"
+          },
+          {
+            "ordinal": 16,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "private_typeinfo.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/libc++_static.a(cxa_demangle.cpp.o)",
+            "symbol": "vtable for __cxxabiv1::__si_class_type_info"
+          },
+          {
+            "ordinal": 17,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "stdlib_new_delete.cpp.o",
+            "reference": "CMakeFiles/capability.dir/napi_init.cpp.o",
+            "symbol": "operator new(unsigned long)"
+          },
+          {
+            "ordinal": 18,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "cxa_exception.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/libc++_static.a(cxa_default_handlers.cpp.o)",
+            "symbol": "__cxxabiv1::__getExceptionClass(_Unwind_Exception const*)"
+          },
+          {
+            "ordinal": 19,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "cxa_personality.cpp.o",
+            "reference": "CMakeFiles/capability.dir/napi_init.cpp.o",
+            "symbol": "__gxx_personality_v0"
+          },
+          {
+            "ordinal": 20,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "stdexcept.cpp.o",
+            "reference": "CMakeFiles/capability.dir/napi_init.cpp.o",
+            "symbol": "std::logic_error::logic_error(char const*)"
+          },
+          {
+            "ordinal": 21,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "string.cpp.o",
+            "reference": "CMakeFiles/capability.dir/capability_query.cpp.o",
+            "symbol": "std::__n1::basic_string<char, std::__n1::char_traits<char>, std::__n1::allocator<char>>::append(char const*, unsigned long)"
+          }
+        ],
+        "archives": {
+          "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libunwind.a": {
+            "bytes": 287500,
+            "sha256": "a96d8685f7b4fcba2399d2f158a6d22a01830bb0dece5f91dc256567b1178e3e",
+            "members": {
+              "libunwind.cpp.o": {
+                "archiveOrder": 1,
+                "dataOffset": 5368,
+                "bytes": 210168,
+                "sha256": "dcba9ebafa02603ce220554275058f9bb4bbc5484d4abbb827895ca812f84a35"
+              },
+              "UnwindLevel1.c.o": {
+                "archiveOrder": 4,
+                "dataOffset": 217188,
+                "bytes": 36184,
+                "sha256": "4491aaa8bad96f83525fe237ab56cd1025b48dfa7f74b787745fc1ce028cb33a"
+              },
+              "UnwindRegistersRestore.S.o": {
+                "archiveOrder": 7,
+                "dataOffset": 282496,
+                "bytes": 2488,
+                "sha256": "1fd6373cb5d04da0ceeb52a370e36b03d8a6915e436199d0e3c90f281bfa41a5"
+              },
+              "UnwindRegistersSave.S.o": {
+                "archiveOrder": 8,
+                "dataOffset": 285044,
+                "bytes": 2456,
+                "sha256": "87d465daf991f0cd44210d77710350bf2d2d24fb8184f801b3ab676fa2a4efb9"
+              }
+            }
+          },
+          "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a": {
+            "bytes": 10552248,
+            "sha256": "b2018780e31cccd0a9bbbbb008bd5fa68d875aac1bec3842eb89deedaf534a48",
+            "members": {
+              "cxa_default_handlers.cpp.o": {
+                "archiveOrder": 2,
+                "dataOffset": 191508,
+                "bytes": 40944,
+                "sha256": "f511f60488970f73d9845049c3081cb5def6b74ec27edcdca890e5ef756222f8"
+              },
+              "cxa_demangle.cpp.o": {
+                "archiveOrder": 3,
+                "dataOffset": 232512,
+                "bytes": 1392256,
+                "sha256": "2d17a3930003a14dd0928d1e31670e05aeb18d4606a06d1bfdf353f0721c554d"
+              },
+              "cxa_exception_storage.cpp.o": {
+                "archiveOrder": 4,
+                "dataOffset": 1624828,
+                "bytes": 21712,
+                "sha256": "c9312c6f1bac3c6bc3e01b86bc3efdb18f4b6d227cd5e1c12644bad7b680373b"
+              },
+              "cxa_guard.cpp.o": {
+                "archiveOrder": 5,
+                "dataOffset": 1646600,
+                "bytes": 45688,
+                "sha256": "c6fc09a97153a5820d5add81178ff614c6017ece94f6d266ad649b45e01ab9fd"
+              },
+              "cxa_handlers.cpp.o": {
+                "archiveOrder": 6,
+                "dataOffset": 1692348,
+                "bytes": 31704,
+                "sha256": "7bcbf10a2942e83ea72b4604407da9ceaecdda59b52abb7ae04be31a396afcef"
+              },
+              "cxa_virtual.cpp.o": {
+                "archiveOrder": 8,
+                "dataOffset": 1763780,
+                "bytes": 5312,
+                "sha256": "232c56a8087684ce08f5921943ea11ca3e441ae30ef4681777afcd2bc808ce00"
+              },
+              "stdlib_exception.cpp.o": {
+                "archiveOrder": 9,
+                "dataOffset": 1769152,
+                "bytes": 20560,
+                "sha256": "d83f0c726031ab9700a804cafe8877f80f6edcea5d8ecf806191bbfbd9900066"
+              },
+              "stdlib_stdexcept.cpp.o": {
+                "archiveOrder": 10,
+                "dataOffset": 1789772,
+                "bytes": 41096,
+                "sha256": "b2f972653393ae0f08915f29653016ef4afd8fbdafcbcfc80304cd8b6a979fd1"
+              },
+              "stdlib_typeinfo.cpp.o": {
+                "archiveOrder": 11,
+                "dataOffset": 1830928,
+                "bytes": 20024,
+                "sha256": "956668b32fba8379b3d34d7c01ea666785b53f7dbb67a7fbd3efa6ef2141604f"
+              },
+              "abort_message.cpp.o": {
+                "archiveOrder": 12,
+                "dataOffset": 1851012,
+                "bytes": 6464,
+                "sha256": "1cb48c2e855951656194a0e28a41b30d94898b3698641463dfe9039afec1f5a8"
+              },
+              "fallback_malloc.cpp.o": {
+                "archiveOrder": 13,
+                "dataOffset": 1857536,
+                "bytes": 27520,
+                "sha256": "91e472a0c510236d0ed1012caaf9145936731729ba7fad7d2db1c37ecb6777da"
+              },
+              "private_typeinfo.cpp.o": {
+                "archiveOrder": 14,
+                "dataOffset": 1885116,
+                "bytes": 109624,
+                "sha256": "eb0c2db54c976d4060e29edad09db819f81f272bb55dcd71f95f31c4c3c2ed24"
+              },
+              "stdlib_new_delete.cpp.o": {
+                "archiveOrder": 15,
+                "dataOffset": 1994800,
+                "bytes": 26120,
+                "sha256": "29883b71178ebf438bd14c790c34d6eba23e6f73f683caa0f52fab4c5e83f2ee"
+              },
+              "cxa_exception.cpp.o": {
+                "archiveOrder": 16,
+                "dataOffset": 2020980,
+                "bytes": 51808,
+                "sha256": "2b3a66fac83df54cc1970a93d28c8070197647bdc5f2afb25aede7e942e53932"
+              },
+              "cxa_personality.cpp.o": {
+                "archiveOrder": 17,
+                "dataOffset": 2072848,
+                "bytes": 42504,
+                "sha256": "d61f8898785cf65e1cabb547e5eb6e2d5d4c90a3d4556303e1f96d27442793ed"
+              },
+              "stdexcept.cpp.o": {
+                "archiveOrder": 43,
+                "dataOffset": 3988896,
+                "bytes": 92432,
+                "sha256": "b08acf52547229ebbc22fdb7ab52c4bb03beb1b43dacbd29ff0693252864fdc8"
+              },
+              "string.cpp.o": {
+                "archiveOrder": 44,
+                "dataOffset": 4081388,
+                "bytes": 579736,
+                "sha256": "f43c0e88a6dd3f44bdb23591170091e3d10ed468d2f143c043febe7298be7b7a"
+              }
+            }
+          }
+        }
+      }
+    },
+    "x86_64-libsubtitlepgs.so": {
+      "cwd": "entry/.cxx/default/default/release/x86_64",
+      "objectsInLinkOrder": {
+        "entry/.cxx/default/default/release/x86_64/subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o": {
+          "bytes": 43856,
+          "sha256": "8882e601d3b810aa140692630368f8c5c90e20b018f7dc7d876570162d0c99b9",
+          "ninjaHash": "b9347d8e4ad5be28"
+        },
+        "entry/.cxx/default/default/release/x86_64/subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o": {
+          "bytes": 35392,
+          "sha256": "5882b41373ee6b653aa657877792635f25243c25ccd7330c6e9125d2d6a454b0",
+          "ninjaHash": "bb3c6d7aea4db5cb"
+        },
+        "entry/.cxx/default/default/release/x86_64/subtitlepgs/CMakeFiles/subtitlepgs.dir/VobSubPair.cpp.o": {
+          "bytes": 50920,
+          "sha256": "5bb7851e2ea5a2d06da90040258449a33dec66458d5dc1d531ecf9d11dccb0ff",
+          "ninjaHash": "ae1351eb465ba731"
+        },
+        "entry/.cxx/default/default/release/x86_64/subtitlepgs/CMakeFiles/subtitlepgs.dir/d59b19dada173b966314141a598e038d/entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp.o": {
+          "bytes": 7928,
+          "sha256": "84244ea58281b1aba48b2e9ec2931f8a626161322f79838fe41b4fa401d3df8f",
+          "ninjaHash": "4f953d68b58192f4"
+        }
+      },
+      "ninjaLinkHash": "abb2a8f5baabc063",
+      "ninjaLinkCommand": "C:\\WINDOWS\\system32\\cmd.exe /C \"cd . && \"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=x86_64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -fPIC -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O2 -DNDEBUG  --rtlib=compiler-rt -fuse-ld=lld -static-libstdc++ -Wl,--build-id=sha1 -Wl,--warn-shared-textrel -Wl,--fatal-warnings -lunwind -Wl,--no-undefined -Qunused-arguments -Wl,-z,noexecstack   -Xlinker -T -Xlinker E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-main-release-20261125/sdk-project/entry/src/main/cpp/subtitlepgs/relro-padding.ld -Wl,-z,defs -Wl,-z,relro,-z,now -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384 -Wl,-z,noexecstack -shared -Wl,-soname,libsubtitlepgs.so -o E:\\work\\project\\hy-player\\.tmp\\ge4-ffmpeg-forward-main-release-20261125\\sdk-project\\entry\\build\\default\\intermediates\\cmake\\default\\obj\\x86_64\\libsubtitlepgs.so subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o subtitlepgs/CMakeFiles/subtitlepgs.dir/VobSubPair.cpp.o subtitlepgs/CMakeFiles/subtitlepgs.dir/d59b19dada173b966314141a598e038d/entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp.o  -Wl,-rpath,$ORIGIN  E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-main-release-20261125/sdk-project/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/lib/libavformat.so.63  E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-main-release-20261125/sdk-project/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/lib/libavcodec.so.63  E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-main-release-20261125/sdk-project/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/lib/libavutil.so.61  E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-main-release-20261125/sdk-project/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/lib/libswresample.so.7  -lace_napi.z  -lm && cd .\"",
+      "actualLldArgvFromDriver": [
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/ld.lld",
+        "--sysroot=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot",
+        "-z",
+        "now",
+        "-z",
+        "relro",
+        "-z",
+        "max-page-size=4096",
+        "--hash-style=gnu",
+        "--hash-style=both",
+        "--enable-new-dtags",
+        "--eh-frame-hdr",
+        "-m",
+        "elf_x86_64",
+        "-shared",
+        "-o",
+        "E:\\work\\project\\hy-player\\.tmp\\ge4-ffmpeg-forward-main-release-20261125\\sdk-project\\entry\\build\\default\\intermediates\\cmake\\default\\obj\\x86_64\\libsubtitlepgs.so",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/x86_64-linux-ohos/crti.o",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtbegin.o",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/x86_64-linux-ohos/",
+        "--build-id=sha1",
+        "--warn-shared-textrel",
+        "--fatal-warnings",
+        "-lunwind",
+        "--no-undefined",
+        "-z",
+        "noexecstack",
+        "-T",
+        "E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-main-release-20261125/sdk-project/entry/src/main/cpp/subtitlepgs/relro-padding.ld",
+        "-z",
+        "defs",
+        "-z",
+        "relro",
+        "-z",
+        "now",
+        "-z",
+        "max-page-size=16384",
+        "-z",
+        "common-page-size=16384",
+        "-z",
+        "noexecstack",
+        "-soname",
+        "libsubtitlepgs.so",
+        "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o",
+        "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o",
+        "subtitlepgs/CMakeFiles/subtitlepgs.dir/VobSubPair.cpp.o",
+        "subtitlepgs/CMakeFiles/subtitlepgs.dir/d59b19dada173b966314141a598e038d/entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp.o",
+        "-rpath",
+        "$ORIGIN",
+        "E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-main-release-20261125/sdk-project/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/lib/libavformat.so.63",
+        "E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-main-release-20261125/sdk-project/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/lib/libavcodec.so.63",
+        "E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-main-release-20261125/sdk-project/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/lib/libavutil.so.61",
+        "E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-main-release-20261125/sdk-project/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/lib/libswresample.so.7",
+        "-lace_napi.z",
+        "-lm",
+        "-Bstatic",
+        "-lc++",
+        "-lc++abi",
+        "-lunwind",
+        "-Bdynamic",
+        "-lm",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/libclang_rt.builtins.a",
+        "-l:libunwind.a",
+        "-lc",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/libclang_rt.builtins.a",
+        "-l:libunwind.a",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtend.o",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/x86_64-linux-ohos/crtn.o"
+      ],
+      "graph": {
+        "build.ninja": {
+          "bytes": 44998,
+          "sha256": "e0b04a74d34dd768e739d62d84d623f81dcc13c6840251811722885dfcbe703a"
+        },
+        "CMakeFiles/rules.ninja": {
+          "bytes": 4510,
+          "sha256": "2e4605ff1a8e81965c486a9e2adc799154fa73b8e95b58d3ee6b4175662907c4"
+        },
+        ".ninja_log": {
+          "bytes": 1058,
+          "sha256": "fb8cb8460e7844f7de5e93b10dbfa5ae1a90fb797bd7c21af1e824c7e272100f"
+        }
+      },
+      "replayArgv": [
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/ld.lld",
+        "--sysroot=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot",
+        "-z",
+        "now",
+        "-z",
+        "relro",
+        "-z",
+        "max-page-size=4096",
+        "--hash-style=gnu",
+        "--hash-style=both",
+        "--enable-new-dtags",
+        "--eh-frame-hdr",
+        "-m",
+        "elf_x86_64",
+        "-shared",
+        "-o",
+        "E:\\work\\project\\hy-player\\.tmp\\ge4-ffmpeg-forward-main-release-20261125\\app-link-replay-e_kfxesn\\x86_64-libsubtitlepgs.so",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/x86_64-linux-ohos/crti.o",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtbegin.o",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/x86_64-linux-ohos/",
+        "--build-id=sha1",
+        "--warn-shared-textrel",
+        "--fatal-warnings",
+        "-lunwind",
+        "--no-undefined",
+        "-z",
+        "noexecstack",
+        "-T",
+        "E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-main-release-20261125/sdk-project/entry/src/main/cpp/subtitlepgs/relro-padding.ld",
+        "-z",
+        "defs",
+        "-z",
+        "relro",
+        "-z",
+        "now",
+        "-z",
+        "max-page-size=16384",
+        "-z",
+        "common-page-size=16384",
+        "-z",
+        "noexecstack",
+        "-soname",
+        "libsubtitlepgs.so",
+        "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o",
+        "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o",
+        "subtitlepgs/CMakeFiles/subtitlepgs.dir/VobSubPair.cpp.o",
+        "subtitlepgs/CMakeFiles/subtitlepgs.dir/d59b19dada173b966314141a598e038d/entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp.o",
+        "-rpath",
+        "$ORIGIN",
+        "E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-main-release-20261125/sdk-project/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/lib/libavformat.so.63",
+        "E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-main-release-20261125/sdk-project/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/lib/libavcodec.so.63",
+        "E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-main-release-20261125/sdk-project/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/lib/libavutil.so.61",
+        "E:/work/project/hy-player/.tmp/ge4-ffmpeg-forward-main-release-20261125/sdk-project/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/lib/libswresample.so.7",
+        "-lace_napi.z",
+        "-lm",
+        "-Bstatic",
+        "-lc++",
+        "-lc++abi",
+        "-lunwind",
+        "-Bdynamic",
+        "-lm",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/libclang_rt.builtins.a",
+        "-l:libunwind.a",
+        "-lc",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/libclang_rt.builtins.a",
+        "-l:libunwind.a",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtend.o",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/x86_64-linux-ohos/crtn.o",
+        "--Map=E:\\work\\project\\hy-player\\.tmp\\ge4-ffmpeg-forward-main-release-20261125\\app-link-replay-e_kfxesn\\x86_64-libsubtitlepgs.so.map",
+        "--why-extract=E:\\work\\project\\hy-player\\.tmp\\ge4-ffmpeg-forward-main-release-20261125\\app-link-replay-e_kfxesn\\x86_64-libsubtitlepgs.so.why-extract.tsv"
+      ],
+      "unstrippedSdkAndReplay": {
+        "bytes": 2363848,
+        "sha256": "82a08b14b18c37629f28fc4cbe3f938782944ad91fd9253b5033a318d929fcec"
+      },
+      "stripAndHapMember": {
+        "path": "libs/x86_64/libsubtitlepgs.so",
+        "bytes": 461248,
+        "sha256": "8504400a279c364233697bf97e718218672e013ee6440d7234a0ebe589a96824"
+      },
+      "linkedMap": {
+        "raw": {
+          "bytes": 935161,
+          "sha256": "5a78e4e802c1a1376b5f7282e0e7ea8624b7de0d12cd3edafef09f0f5ac5270a"
+        },
+        "gzip": {
+          "bytes": 62935,
+          "sha256": "7139e26fa6cf5e9df70a10c2b537d1c886bdc1fc351e1c72093bcb2c34402a5b"
+        }
+      },
+      "archiveExtractions": {
+        "order": [
+          {
+            "ordinal": 1,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libunwind.a",
+            "member": "UnwindRegistersRestore.S.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/libunwind.a(libunwind.cpp.o)",
+            "symbol": "__libunwind_Registers_x86_64_jumpto"
+          },
+          {
+            "ordinal": 2,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libunwind.a",
+            "member": "libunwind.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/libunwind.a(UnwindLevel1.c.o)",
+            "symbol": "logAPIs"
+          },
+          {
+            "ordinal": 3,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libunwind.a",
+            "member": "UnwindRegistersSave.S.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/libunwind.a(UnwindLevel1.c.o)",
+            "symbol": "__unw_getcontext"
+          },
+          {
+            "ordinal": 4,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libunwind.a",
+            "member": "UnwindLevel1.c.o",
+            "reference": "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o",
+            "symbol": "_Unwind_Resume"
+          },
+          {
+            "ordinal": 5,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "cxa_exception_storage.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/libc++_static.a(cxa_default_handlers.cpp.o)",
+            "symbol": "__cxa_get_globals_fast"
+          },
+          {
+            "ordinal": 6,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "cxa_demangle.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/libc++_static.a(cxa_default_handlers.cpp.o)",
+            "symbol": "__cxa_demangle"
+          },
+          {
+            "ordinal": 7,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "cxa_default_handlers.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/libc++_static.a(cxa_handlers.cpp.o)",
+            "symbol": "__cxa_unexpected_handler"
+          },
+          {
+            "ordinal": 8,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "cxa_handlers.cpp.o",
+            "reference": "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o",
+            "symbol": "std::terminate()"
+          },
+          {
+            "ordinal": 9,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "stdlib_exception.cpp.o",
+            "reference": "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o",
+            "symbol": "std::bad_array_new_length::~bad_array_new_length()"
+          },
+          {
+            "ordinal": 10,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "stdlib_stdexcept.cpp.o",
+            "reference": "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o",
+            "symbol": "std::length_error::~length_error()"
+          },
+          {
+            "ordinal": 11,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "abort_message.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/libc++_static.a(cxa_exception_storage.cpp.o)",
+            "symbol": "abort_message"
+          },
+          {
+            "ordinal": 12,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "fallback_malloc.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/libc++_static.a(cxa_exception_storage.cpp.o)",
+            "symbol": "__cxxabiv1::__calloc_with_fallback(unsigned long, unsigned long)"
+          },
+          {
+            "ordinal": 13,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "stdlib_typeinfo.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/libc++_static.a(private_typeinfo.cpp.o)",
+            "symbol": "std::type_info::~type_info()"
+          },
+          {
+            "ordinal": 14,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "cxa_virtual.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/libc++_static.a(private_typeinfo.cpp.o)",
+            "symbol": "__cxa_pure_virtual"
+          },
+          {
+            "ordinal": 15,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "private_typeinfo.cpp.o",
+            "reference": "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o",
+            "symbol": "vtable for __cxxabiv1::__si_class_type_info"
+          },
+          {
+            "ordinal": 16,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "stdlib_new_delete.cpp.o",
+            "reference": "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o",
+            "symbol": "operator new(unsigned long)"
+          },
+          {
+            "ordinal": 17,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "cxa_exception.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/libc++_static.a(cxa_default_handlers.cpp.o)",
+            "symbol": "__cxxabiv1::__getExceptionClass(_Unwind_Exception const*)"
+          },
+          {
+            "ordinal": 18,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "cxa_personality.cpp.o",
+            "reference": "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o",
+            "symbol": "__gxx_personality_v0"
+          },
+          {
+            "ordinal": 19,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "chrono.cpp.o",
+            "reference": "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o",
+            "symbol": "std::__n1::chrono::steady_clock::now()"
+          },
+          {
+            "ordinal": 20,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "memory.cpp.o",
+            "reference": "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o",
+            "symbol": "std::__n1::__shared_weak_count::__release_weak()"
+          },
+          {
+            "ordinal": 21,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "condition_variable_destructor.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/libc++_static.a(mutex.cpp.o)",
+            "symbol": "std::__n1::condition_variable::~condition_variable()"
+          },
+          {
+            "ordinal": 22,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "condition_variable.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/libc++_static.a(mutex.cpp.o)",
+            "symbol": "std::__n1::condition_variable::wait(std::__n1::unique_lock<std::__n1::mutex>&)"
+          },
+          {
+            "ordinal": 23,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "mutex.cpp.o",
+            "reference": "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o",
+            "symbol": "std::__n1::mutex::try_lock()"
+          },
+          {
+            "ordinal": 24,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "mutex_destructor.cpp.o",
+            "reference": "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o",
+            "symbol": "std::__n1::mutex::~mutex()"
+          },
+          {
+            "ordinal": 25,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "new.cpp.o",
+            "reference": "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o",
+            "symbol": "std::nothrow"
+          },
+          {
+            "ordinal": 26,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "stdexcept.cpp.o",
+            "reference": "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o",
+            "symbol": "std::logic_error::logic_error(char const*)"
+          },
+          {
+            "ordinal": 27,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "string.cpp.o",
+            "reference": "subtitlepgs/CMakeFiles/subtitlepgs.dir/VobSubPair.cpp.o",
+            "symbol": "std::__n1::basic_string<char, std::__n1::char_traits<char>, std::__n1::allocator<char>>::reserve(unsigned long)"
+          },
+          {
+            "ordinal": 28,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "cxa_guard.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/libc++_static.a(system_error.cpp.o)",
+            "symbol": "__cxa_guard_acquire"
+          },
+          {
+            "ordinal": 29,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "system_error.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/libc++_static.a(chrono.cpp.o)",
+            "symbol": "std::__n1::__throw_system_error(int, char const*)"
+          },
+          {
+            "ordinal": 30,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "exception.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/libc++_static.a(future.cpp.o)",
+            "symbol": "std::exception_ptr::~exception_ptr()"
+          },
+          {
+            "ordinal": 31,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "future.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/libc++_static.a(thread.cpp.o)",
+            "symbol": "std::__n1::__assoc_sub_state::__make_ready()"
+          },
+          {
+            "ordinal": 32,
+            "archive": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+            "member": "thread.cpp.o",
+            "reference": "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/libc++_static.a(condition_variable.cpp.o)",
+            "symbol": "std::__n1::__thread_local_data()"
+          }
+        ],
+        "archives": {
+          "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libunwind.a": {
+            "bytes": 287500,
+            "sha256": "a96d8685f7b4fcba2399d2f158a6d22a01830bb0dece5f91dc256567b1178e3e",
+            "members": {
+              "libunwind.cpp.o": {
+                "archiveOrder": 1,
+                "dataOffset": 5368,
+                "bytes": 210168,
+                "sha256": "dcba9ebafa02603ce220554275058f9bb4bbc5484d4abbb827895ca812f84a35"
+              },
+              "UnwindLevel1.c.o": {
+                "archiveOrder": 4,
+                "dataOffset": 217188,
+                "bytes": 36184,
+                "sha256": "4491aaa8bad96f83525fe237ab56cd1025b48dfa7f74b787745fc1ce028cb33a"
+              },
+              "UnwindRegistersRestore.S.o": {
+                "archiveOrder": 7,
+                "dataOffset": 282496,
+                "bytes": 2488,
+                "sha256": "1fd6373cb5d04da0ceeb52a370e36b03d8a6915e436199d0e3c90f281bfa41a5"
+              },
+              "UnwindRegistersSave.S.o": {
+                "archiveOrder": 8,
+                "dataOffset": 285044,
+                "bytes": 2456,
+                "sha256": "87d465daf991f0cd44210d77710350bf2d2d24fb8184f801b3ab676fa2a4efb9"
+              }
+            }
+          },
+          "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a": {
+            "bytes": 10552248,
+            "sha256": "b2018780e31cccd0a9bbbbb008bd5fa68d875aac1bec3842eb89deedaf534a48",
+            "members": {
+              "cxa_default_handlers.cpp.o": {
+                "archiveOrder": 2,
+                "dataOffset": 191508,
+                "bytes": 40944,
+                "sha256": "f511f60488970f73d9845049c3081cb5def6b74ec27edcdca890e5ef756222f8"
+              },
+              "cxa_demangle.cpp.o": {
+                "archiveOrder": 3,
+                "dataOffset": 232512,
+                "bytes": 1392256,
+                "sha256": "2d17a3930003a14dd0928d1e31670e05aeb18d4606a06d1bfdf353f0721c554d"
+              },
+              "cxa_exception_storage.cpp.o": {
+                "archiveOrder": 4,
+                "dataOffset": 1624828,
+                "bytes": 21712,
+                "sha256": "c9312c6f1bac3c6bc3e01b86bc3efdb18f4b6d227cd5e1c12644bad7b680373b"
+              },
+              "cxa_guard.cpp.o": {
+                "archiveOrder": 5,
+                "dataOffset": 1646600,
+                "bytes": 45688,
+                "sha256": "c6fc09a97153a5820d5add81178ff614c6017ece94f6d266ad649b45e01ab9fd"
+              },
+              "cxa_handlers.cpp.o": {
+                "archiveOrder": 6,
+                "dataOffset": 1692348,
+                "bytes": 31704,
+                "sha256": "7bcbf10a2942e83ea72b4604407da9ceaecdda59b52abb7ae04be31a396afcef"
+              },
+              "cxa_virtual.cpp.o": {
+                "archiveOrder": 8,
+                "dataOffset": 1763780,
+                "bytes": 5312,
+                "sha256": "232c56a8087684ce08f5921943ea11ca3e441ae30ef4681777afcd2bc808ce00"
+              },
+              "stdlib_exception.cpp.o": {
+                "archiveOrder": 9,
+                "dataOffset": 1769152,
+                "bytes": 20560,
+                "sha256": "d83f0c726031ab9700a804cafe8877f80f6edcea5d8ecf806191bbfbd9900066"
+              },
+              "stdlib_stdexcept.cpp.o": {
+                "archiveOrder": 10,
+                "dataOffset": 1789772,
+                "bytes": 41096,
+                "sha256": "b2f972653393ae0f08915f29653016ef4afd8fbdafcbcfc80304cd8b6a979fd1"
+              },
+              "stdlib_typeinfo.cpp.o": {
+                "archiveOrder": 11,
+                "dataOffset": 1830928,
+                "bytes": 20024,
+                "sha256": "956668b32fba8379b3d34d7c01ea666785b53f7dbb67a7fbd3efa6ef2141604f"
+              },
+              "abort_message.cpp.o": {
+                "archiveOrder": 12,
+                "dataOffset": 1851012,
+                "bytes": 6464,
+                "sha256": "1cb48c2e855951656194a0e28a41b30d94898b3698641463dfe9039afec1f5a8"
+              },
+              "fallback_malloc.cpp.o": {
+                "archiveOrder": 13,
+                "dataOffset": 1857536,
+                "bytes": 27520,
+                "sha256": "91e472a0c510236d0ed1012caaf9145936731729ba7fad7d2db1c37ecb6777da"
+              },
+              "private_typeinfo.cpp.o": {
+                "archiveOrder": 14,
+                "dataOffset": 1885116,
+                "bytes": 109624,
+                "sha256": "eb0c2db54c976d4060e29edad09db819f81f272bb55dcd71f95f31c4c3c2ed24"
+              },
+              "stdlib_new_delete.cpp.o": {
+                "archiveOrder": 15,
+                "dataOffset": 1994800,
+                "bytes": 26120,
+                "sha256": "29883b71178ebf438bd14c790c34d6eba23e6f73f683caa0f52fab4c5e83f2ee"
+              },
+              "cxa_exception.cpp.o": {
+                "archiveOrder": 16,
+                "dataOffset": 2020980,
+                "bytes": 51808,
+                "sha256": "2b3a66fac83df54cc1970a93d28c8070197647bdc5f2afb25aede7e942e53932"
+              },
+              "cxa_personality.cpp.o": {
+                "archiveOrder": 17,
+                "dataOffset": 2072848,
+                "bytes": 42504,
+                "sha256": "d61f8898785cf65e1cabb547e5eb6e2d5d4c90a3d4556303e1f96d27442793ed"
+              },
+              "chrono.cpp.o": {
+                "archiveOrder": 25,
+                "dataOffset": 2985480,
+                "bytes": 55632,
+                "sha256": "4c31674dde2d1c11159dde5051f2b482b9fb4940a9f1e8021dd030e091bdf1cc"
+              },
+              "condition_variable.cpp.o": {
+                "archiveOrder": 26,
+                "dataOffset": 3041172,
+                "bytes": 60824,
+                "sha256": "01c04e7ad3d7e8d73ed7ca4ecce45d90ce623552ec4c9e6ef7aa55691fb6e743"
+              },
+              "condition_variable_destructor.cpp.o": {
+                "archiveOrder": 27,
+                "dataOffset": 3102056,
+                "bytes": 11504,
+                "sha256": "288246ed91f32085eb57ecce6c2e0362ca8e6da1854e0fd1f7e86a90ac5a4cec"
+              },
+              "exception.cpp.o": {
+                "archiveOrder": 28,
+                "dataOffset": 3113620,
+                "bytes": 21056,
+                "sha256": "3131ef4671ebd4b86fd4d6ad4d3177216e3bbda78d92c74f55f7fdf0955c6430"
+              },
+              "future.cpp.o": {
+                "archiveOrder": 30,
+                "dataOffset": 3158500,
+                "bytes": 164280,
+                "sha256": "7caf3aabb4730a4c985ecf2d630104af458eea1c9d3329efe7975961b1440661"
+              },
+              "memory.cpp.o": {
+                "archiveOrder": 33,
+                "dataOffset": 3384616,
+                "bytes": 59896,
+                "sha256": "8e2f64d4d1f7158e23e50a74d0eaa6c4587677d0625ba41959bb9067db37e56f"
+              },
+              "mutex.cpp.o": {
+                "archiveOrder": 34,
+                "dataOffset": 3444572,
+                "bytes": 83256,
+                "sha256": "b1703fae2759f71db6c879c245b9e53a99d170d16611bf2448bce7910705b617"
+              },
+              "mutex_destructor.cpp.o": {
+                "archiveOrder": 35,
+                "dataOffset": 3527888,
+                "bytes": 11344,
+                "sha256": "80b387a34719d8d4136daf042bdc94cadce824a730781236b654a7ed481508b3"
+              },
+              "new.cpp.o": {
+                "archiveOrder": 36,
+                "dataOffset": 3539292,
+                "bytes": 22240,
+                "sha256": "6a7339ff8631cb9d4c26384430588e093a8f82eb3c08ffdcbed9782126806bc5"
+              },
+              "stdexcept.cpp.o": {
+                "archiveOrder": 43,
+                "dataOffset": 3988896,
+                "bytes": 92432,
+                "sha256": "b08acf52547229ebbc22fdb7ab52c4bb03beb1b43dacbd29ff0693252864fdc8"
+              },
+              "string.cpp.o": {
+                "archiveOrder": 44,
+                "dataOffset": 4081388,
+                "bytes": 579736,
+                "sha256": "f43c0e88a6dd3f44bdb23591170091e3d10ed468d2f143c043febe7298be7b7a"
+              },
+              "system_error.cpp.o": {
+                "archiveOrder": 45,
+                "dataOffset": 4661184,
+                "bytes": 152112,
+                "sha256": "09786cb3c9af69bed076336e4a02d76639b0325bb55603573e79d7e77af90d27"
+              },
+              "thread.cpp.o": {
+                "archiveOrder": 46,
+                "dataOffset": 4813356,
+                "bytes": 182704,
+                "sha256": "fe9d2b7b67372f7f23c12b91ecb06d593cdebe31fbdc676224f7ed381d39229b"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "objectArchive": {
+    "bytes": 139932,
+    "sha256": "b56a983bdad392e6df32b642f5f9ea1138b449917f73d2126082677007729fa5"
+  }
+}

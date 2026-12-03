@@ -1,0 +1,97 @@
+{
+  "scope": "M0_Phone_Land API 26 x86_64，普通网络页，回环 WebDAV",
+  "deviceSeals": {
+    "savedRun": {
+      "manifestPath": ".tmp/x05-webdav-remember-device-saved-20261125/device-artifacts.sha256",
+      "files": 71,
+      "sha256": "d3cbb044dc198fea08f502d3b18d0eac3f22fe4007e2f63265875368716c33da"
+    },
+    "temporaryRun": {
+      "manifestPath": ".tmp/x05-webdav-remember-device-form-20261125/device-artifacts.sha256",
+      "files": 49,
+      "sha256": "cb411f512fd26ab7f057cabb8e5ca36b4a419218a60938dc99940fbaeff50f45"
+    }
+  },
+  "readinessAndCleanupOnly": {
+    "initial": {
+      "manifestPath": ".tmp/x05-webdav-remember-device-20261125/device-artifacts.sha256",
+      "files": 39,
+      "sha256": "95a6595b55970846b8d1fb6f4835267a8a95390a24e28f0c6dffef676f1687bf"
+    },
+    "cleanup": {
+      "manifestPath": ".tmp/x05-webdav-remember-device-recovery-20261125/device-artifacts.sha256",
+      "files": 24,
+      "sha256": "10d09fa9b6850be48a54acc8803b8fcf5814ce56e5ef076a2b81daac29751dff"
+    },
+    "oldPackage": {
+      "manifestPath": ".tmp/x05-webdav-remember-device-verified-20261125/device-artifacts.sha256",
+      "files": 19,
+      "sha256": "69fc09fed5e4fa255e1b8d1fb61482e36e767d0b808f024d16e06338dbaebc28"
+    }
+  },
+  "sourceAndBuild": {
+    "candidate": {
+      "manifestPath": ".tmp/x05-webdav-remember-20261125/SHA256SUMS",
+      "files": 16,
+      "sha256": "5924f8f1ae3cc1792de1cdefa519a79fa4806423500ad32266729071ec5b5f33"
+    },
+    "sdk": {
+      "manifestPath": ".tmp/x05-webdav-remember-sdk-20261125/SHA256SUMS",
+      "files": 26,
+      "sha256": "dfd68b4aa067570b78a96d08f5a0ec8623391b304ce69d83122ee093a181279c"
+    },
+    "sdkReview": {
+      "manifestPath": ".tmp/x05-webdav-remember-sdk-audit-20261125/SHA256SUMS",
+      "files": 1,
+      "sha256": "5621f840a17645cae0eca317ac48482df147438280f83558009faebc215a52b0"
+    }
+  },
+  "checkedRecords": {
+    "saved": {
+      "ui-evidence.json": "bbafb6ff9ce6bcbaf5f47957ac3818609c9d7b8b73613b9d945d45f065226951",
+      "requests.jsonl": "8898dcc014fbae0f6bc7e7a8a6447df79da90fd959b5275f8d8e07796a605be5",
+      "saved-add-remember.json": "3e96993811000ba5264f2575d5dfc9dcd4327de7c0f3a5d476467357c6fca0b5",
+      "override-form-remember.json": "1814925d5c3d4dca538b94b280d24f88873ab23ee851dabff302ed5840248694",
+      "saved-rejected-for-override-view.json": "4795d347051a4f81abb9dc5c4fcc52f7af78a1e27548e744eff71f2361b3f827",
+      "saved-relaunch-cold.json": "ba8a4972ad7b64becabd51400eee50e6ffc79a36a18cd420ef53c8b9fd108958",
+      "override-relaunch-cold.json": "f92b0e6df97294aa45c2c90942aa25b52cdf6dd9a4d54e18160b3cce667194d9",
+      "candidate-installed.json": "5e1924eb24fb8b6f279ea5729d0e63cf4f366d1056447e16a7ae0d30e565d41e",
+      "owned-record-cleanup.json": "f84a451cb392cd3b043f62941c3c4bd79b996f832ceeaffb4532a58bc5a1c1d0",
+      "delete-owned-confirmation.json": "af90029bfb093123abbd22bcbed8c03d01632419e6dcd65d70e1b1946085693b",
+      "reverse-close.json": "fc36c7a727b25efb280c32b1187c8450cc50827fe023e10477ad41a3944f7b25",
+      "fixture-stopped.json": "979b5a3ae7e57daefccde9d3ca1a5fcbbc62ef6bc95b50cab8890916786feb9e",
+      "owned-paths-clean.json": "06bd4ace6df85bf1c104bed7b471576e6303e660fb3830b69a8b78e2b963fbdb",
+      "network-restored.json": "8d143de9617c9e0aef53c51ba53e14f5ebd3f704943b13f706949d02cb458c47",
+      "experimental-flag.json": "efd6ddf2926679552182847abf62677de67311a35e2f652520c459fe1cba84c6",
+      "restored-main.json": "5f2a3eb7c02704e668c87b658d533e64f097d0ac7b93502ecb772b05b7caffe2",
+      "stop-and-hdc.json": "fc0077694b49393e59b7f4b03634bf48ffdf1b4b79f3b2c0a6e028f225725e8f"
+    },
+    "temporary": {
+      "ui-evidence.json": "278f84987bce612129ce1e9d7ce3ef99a1b9bd200b53b843becf988732597258",
+      "requests.jsonl": "3977ee2e6df182018e003d8213f43f0bbf7993206d5aa954a7b4931f7f5c40ac",
+      "temporary-add-remember.json": "dcfc31e4a9e947cb500003fdda49e434360b68a52d29f25a580eb6ac430e7558",
+      "temporary-relaunch-cold.json": "0d459b79fdf7042ab67bad66d268585f27f4f0c4e5dbbbd81437ee99d15cc86d",
+      "candidate-installed.json": "f54e65a91867a0982592d807686a550a14b51a5f961f12d2cf8e60dc8a6a2dfe"
+    },
+    "sdk": {
+      "source-receipt.json": "6ebf9de80cd3860e8762a82b9dd2fd6a1a6b683f0c15de30b3cfd1aff4276736",
+      "build-receipt.json": "a58a5c1bf326ae919cbe02867c8f581c6cf67934168c43d23c08082fb7bbba14",
+      "signed-debug-proof.json": "ad6b822f3b4eb5f5ba3b524b1cc0d9e7a0781a12d6a385c30a67941144289af9"
+    },
+    "sdk-review": {
+      "review.json": "1c35f603fd581812d7231d4cdc4b6a4d0419c3da968ad48ac8be37e50fac28a6"
+    }
+  },
+  "signedDebug": {
+    "sha256": "a202126ec5ad7c50674edb3b17b7332800f3e7ff8db4656672a053f2d8f68d44",
+    "bytes": 24896156,
+    "sourceFiles": 2071,
+    "changedPaths": 7,
+    "sourceManifestSha256": "9203c59b3a0d4eba824e133d6f14b090da235b66b727f4384087fa8808b34d3f",
+    "hostVerifiedSameM0Profile": true,
+    "signedUnsignedPayloadsMatch": 36,
+    "applicationPid": 3808,
+    "installRetainingData": true,
+    "deviceBinarySha256Read": false
+  }
+}

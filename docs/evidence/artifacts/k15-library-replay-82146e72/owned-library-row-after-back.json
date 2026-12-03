@@ -1,0 +1,12 @@
+{
+  "pid": 11776,
+  "ordinaryRowVisible": true,
+  "onlyOwnedMatches": [
+    {
+      "text": "K15 SDR AVC",
+      "bounds": "[456,900][1080,956]",
+      "type": "Text",
+      "enabled": "true"
+    }
+  ]
+}

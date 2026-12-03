@@ -1,0 +1,27 @@
+11-24 16:04:18.457  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=delegateAttached
+11-24 16:04:18.494  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeOpen id=1 file=root.m3u8 retired=false
+11-24 16:04:18.495  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeRead id=1 file=root.m3u8 offset=0 length=-1 retired=false
+11-24 16:04:18.497  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeHeader id=1 file=root.m3u8
+11-24 16:04:18.498  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeData id=1 file=root.m3u8 offset=0 offered=118 accepted=118
+11-24 16:04:18.509  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeFinish id=1 file=root.m3u8 status=0 bytes=118
+11-24 16:04:18.510  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeClose id=1 file=root.m3u8 retired=false reads=1 acceptedBytes=118 finished=true
+11-24 16:04:18.511  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeOpen id=2 file=r1.m3u8 retired=false
+11-24 16:04:18.512  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeRead id=2 file=r1.m3u8 offset=0 length=-1 retired=false
+11-24 16:04:18.513  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeHeader id=2 file=r1.m3u8
+11-24 16:04:18.514  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeData id=2 file=r1.m3u8 offset=0 offered=333 accepted=333
+11-24 16:04:18.526  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeFinish id=2 file=r1.m3u8 status=0 bytes=333
+11-24 16:04:18.529  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeOpen id=3 file=r2.ts retired=false
+11-24 16:04:18.530  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeRead id=3 file=r2.ts offset=0 length=-1 retired=false
+11-24 16:04:19.849  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=planRetired withoutNativeClose=2
+11-24 16:04:19.851  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeClose id=3 file=r2.ts retired=true reads=1 acceptedBytes=0 finished=false
+11-24 16:04:19.851  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeOpen id=0 file=r3.ts retired=true
+11-24 16:04:19.852  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeOpen id=0 file=r3.ts retired=true
+11-24 16:04:19.853  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeOpen id=0 file=r3.ts retired=true
+11-24 16:04:19.860  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeOpen id=0 file=r3.ts retired=true
+11-24 16:04:19.861  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeOpen id=0 file=r3.ts retired=true
+11-24 16:04:19.861  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeOpen id=0 file=r3.ts retired=true
+11-24 16:04:19.862  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeOpen id=0 file=r3.ts retired=true
+11-24 16:04:19.879  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeOpen id=0 file=r3.ts retired=true
+11-24 16:04:19.885  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeOpen id=0 file=r3.ts retired=true
+11-24 16:04:19.887  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeOpen id=0 file=r3.ts retired=true
+11-24 16:04:19.891  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeRead id=3 file=unknown offset=0 length=-1 retired=true

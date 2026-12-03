@@ -1,0 +1,7 @@
+G-19 API 26, 2026-11-22
+Playback haptics: on, changed to off, off after restart. Restored to on and verified after restart.
+Playback and pause worked with haptics off.
+seekDone requested=11181ms actual=11181ms, paused.
+L shortcut displayed lock and unlock control. Playback resumed after unlock and reached 12866ms.
+The two bottom-control tap attempts did not display the lock overlay.
+Test item and fixture cleared. Haptic setting and emulator stop state restored.

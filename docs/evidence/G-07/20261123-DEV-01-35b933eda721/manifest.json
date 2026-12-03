@@ -1,0 +1,175 @@
+{
+  "schema": "hyplayer-evidence/v1",
+  "caseId": "TC-G07-001",
+  "featureIds": [
+    "G-07"
+  ],
+  "level": "E",
+  "status": "PASS",
+  "buildId": "35b933eda721989aed812058c375a2b8f0fb0689c5b2361c079484c2eb1a6b68",
+  "bundleVersion": "1.0.0",
+  "bundleVersionCode": 1000000,
+  "buildInputsSha256": "3096c6dce5f0441c1c89eade91bb5a4d3cd6a77ba2f690114fdbdb031672c45b",
+  "deviceId": "DEV-01",
+  "device": {
+    "source": "emulator",
+    "deviceType": "phone",
+    "productModel": "DevEco Emulator M0_Phone_Land",
+    "sdkApiVersion": 26,
+    "chipset": "x86_64"
+  },
+  "asset": {
+    "id": "W3-Sintel-Trailer-MP4",
+    "sha256": "b670602fa00934ca27c4351bb0efe7ea7a07fae57284e44226025eeed7c51254",
+    "bytes": 4372373,
+    "durationSec": 52.209,
+    "width": 854,
+    "height": 480,
+    "videoCodec": "H.264",
+    "audioCodec": "AAC",
+    "license": "Creative Commons Attribution 3.0",
+    "creator": "Blender Foundation",
+    "source": "https://media.w3.org/2010/05/sintel/trailer.mp4",
+    "licenseSource": "https://durian.blender.org/sharing/",
+    "sha256Provenance": "Complete host HTTPS retrieval with matching HEAD and GET identity headers. The rendered trailer and SDK duration and dimensions corroborate the selected asset."
+  },
+  "networkProfile": "none",
+  "networkObserved": "Ordinary public HTTPS connection in the emulator",
+  "case": {
+    "name": "触摸锁/解锁手势/防误触",
+    "steps": [
+      "从普通播放页显示控制栏并触摸底部锁定键",
+      "确认锁定后单击、双击和水平拖动",
+      "触摸可见的解锁按钮并观察正常控件"
+    ],
+    "expected": "锁定后控件不响应；解锁可用"
+  },
+  "result": {
+    "assertions": [
+      {
+        "name": "普通底部锁定键触发锁定态",
+        "passed": true
+      },
+      {
+        "name": "锁定时三次输入保留锁定界面，播放时钟从 31,035 推进至 38,012 ms，SDK 未记录暂停或跳转",
+        "passed": true
+      },
+      {
+        "name": "触摸解锁后返回普通控件，原播放进程在解锁事件前后从 41,081 推进至 42,145 ms",
+        "passed": true
+      }
+    ],
+    "notes": "锁定成功的触摸发生在重新显示控制栏后。日志保留紧接锁定的播放器焦点请求警告。证据覆盖本次 API 26 模拟器触摸锁定与解锁。"
+  },
+  "artifacts": [
+    {
+      "type": "report",
+      "path": "artifacts/g07-run-context.json",
+      "sha256": "a192a574d9dd8df1dd47bf3c7ad4e9601a21b9c45a077b2cccf6cb5d9fef5670"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/g07-lock-result.json",
+      "sha256": "8f74047f781b6c463ed2eb60b7ecdf4436323101e58d7d107bdca50e724fc185"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/w3-sintel-full-asset.json",
+      "sha256": "0fb5fc16f3f99dc64667a5973b792c7d7ac62ea86482e0f41dd39e202e0bc453"
+    },
+    {
+      "type": "log",
+      "path": "artifacts/g07-network-open.log",
+      "sha256": "3892fb3e1a8dde2158a4a88200ee88c4aa57e2dbcc667f07cbc03bcd0d95c58a"
+    },
+    {
+      "type": "log",
+      "path": "artifacts/g07-lock-actions.log",
+      "sha256": "5fd38ce8ba0d5d83881fa09663c891eaa713a0015333d7aa3d0e6acc36b9905a"
+    },
+    {
+      "type": "log",
+      "path": "artifacts/g07-locked-avprobe.log",
+      "sha256": "1091ae4e7c79f9589aaa70f844a3fab6c56715361a1902400cca75bf221a6b88"
+    },
+    {
+      "type": "log",
+      "path": "artifacts/g07-locked-player.log",
+      "sha256": "9ece48ea900a7e8e401e0ff0651397aadb4c61fd66757f80d6f0f22d5a9e855a"
+    },
+    {
+      "type": "log",
+      "path": "artifacts/g07-unlocked-avprobe.log",
+      "sha256": "bfa0e13d678909715e0f61a17ced7ed5a6fd98e560244d3fac90ea59179c286c"
+    },
+    {
+      "type": "layout",
+      "path": "artifacts/g07-external-confirmation.json",
+      "sha256": "9984d5868db6fa490057e5f564d237ab588cfc26d4346484ca728972bd10bc08"
+    },
+    {
+      "type": "layout",
+      "path": "artifacts/g07-lock-entry-retry-capture.json",
+      "sha256": "1d0ab90760b38d03542a0928bbe2ec09d49747b8eab9b79b42460bf7ccb4d030"
+    },
+    {
+      "type": "layout",
+      "path": "artifacts/g07-locked-capture.json",
+      "sha256": "b8990f9732d1d0a8da4f3f9586619ba2db2795312ae75f785cf2b07506523433"
+    },
+    {
+      "type": "layout",
+      "path": "artifacts/g07-locked-after-inputs-capture.json",
+      "sha256": "469be043bb6a1d05858680da35ebda9ead027e48b42e5d43f2568d6f01643faa"
+    },
+    {
+      "type": "layout",
+      "path": "artifacts/g07-unlock-button-capture.json",
+      "sha256": "c16bb59a1d826c2194bfac28c4222a93e23529cf9ade9233a99a41f68f1b5fd8"
+    },
+    {
+      "type": "layout",
+      "path": "artifacts/g07-unlocked-playing-capture.json",
+      "sha256": "cecd5126d0436dd4550fb0d838db40543ca0a779cf3640561ba624abaee77d3f"
+    },
+    {
+      "type": "screenshot",
+      "path": "artifacts/g07-lock-entry-retry.png",
+      "sha256": "84a6bf8196abd57c1417b7c9b245d76ee3aee56e1f2c3dc594f27e5a7a56d1be"
+    },
+    {
+      "type": "screenshot",
+      "path": "artifacts/g07-locked.png",
+      "sha256": "c5b67d9adeade86e04434a46308a3115c73e18c67d3f802aa5deaed07e245734"
+    },
+    {
+      "type": "screenshot",
+      "path": "artifacts/g07-locked-after-inputs.png",
+      "sha256": "770a344ac31a34d1b35a4a5b296d6def3a335b3dcc83558193d51546904559bf"
+    },
+    {
+      "type": "screenshot",
+      "path": "artifacts/g07-unlock-button.png",
+      "sha256": "5eb1eab815fd8bb7e312a401d7fa04cfd30f29832c4bd66c6b1d288122fb87f8"
+    },
+    {
+      "type": "screenshot",
+      "path": "artifacts/g07-unlocked-playing.png",
+      "sha256": "f0dfb43eef851d1ed0e2d719131eb6b5ebe5d702041af3b208f7f646b3a6a8ef"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/sign-result.log",
+      "sha256": "5ad71cf9e6935d3937dd3ac49268a0eab838b04a5634295362d6841501947a0b"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/source-after-build.sha256",
+      "sha256": "3096c6dce5f0441c1c89eade91bb5a4d3cd6a77ba2f690114fdbdb031672c45b"
+    }
+  ],
+  "executor": "M0 integration evidence runner (g07-live-lock.py)",
+  "date": "2026-11-23T14:03:32.715+08:00",
+  "reviewer": "integrated_audit (independent evidence review)",
+  "redactionVersion": "r1"
+}

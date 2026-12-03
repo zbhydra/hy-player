@@ -1,0 +1,98 @@
+{
+  "command": "bm dump -n com.hy.player",
+  "explicitGrantStateExposed": true,
+  "identity": [
+    {
+      "fields": {
+        "versionCode": 1000000,
+        "versionName": "1.0.0"
+      },
+      "path": "root"
+    },
+    {
+      "fields": {
+        "appDistributionType": "none",
+        "bundleName": "com.hy.player",
+        "debug": true,
+        "versionCode": 1000000,
+        "versionName": "1.0.0"
+      },
+      "path": "root.applicationInfo"
+    },
+    {
+      "fields": {
+        "versionCode": 0
+      },
+      "path": "root.applicationInfo.appQuickFix"
+    },
+    {
+      "fields": {
+        "versionCode": 0
+      },
+      "path": "root.applicationInfo.appQuickFix.deployedAppqfInfo"
+    },
+    {
+      "fields": {
+        "versionCode": 0
+      },
+      "path": "root.applicationInfo.appQuickFix.deployingAppqfInfo"
+    },
+    {
+      "fields": {
+        "bundleName": "com.hy.player"
+      },
+      "path": "root.applicationInfo.descriptionResource"
+    },
+    {
+      "fields": {
+        "bundleName": "com.hy.player"
+      },
+      "path": "root.applicationInfo.iconResource"
+    },
+    {
+      "fields": {
+        "bundleName": "com.hy.player"
+      },
+      "path": "root.applicationInfo.labelResource"
+    },
+    {
+      "fields": {
+        "bundleName": "com.hy.player",
+        "versionCode": 1000000
+      },
+      "path": "root.hapModuleInfos[0]"
+    },
+    {
+      "fields": {
+        "bundleName": "com.hy.player"
+      },
+      "path": "root.hapModuleInfos[0].abilityInfos[0]"
+    },
+    {
+      "fields": {
+        "bundleName": "com.hy.player"
+      },
+      "path": "root.userInfo[0]"
+    }
+  ],
+  "outputExitCode": 0,
+  "parsedJson": true,
+  "requestedOrListed": true,
+  "sameInstalledArtifactSha256": "11b70998cbd6731050183078bf1a76fdbcc0a047e4ad377b4fea2c1ad40cba78",
+  "vibrate": [
+    {
+      "field": "reqPermissionDetails",
+      "index": 5,
+      "name": "ohos.permission.VIBRATE",
+      "path": "root",
+      "reqPermissionStates": 0
+    },
+    {
+      "field": "reqPermissions",
+      "index": 5,
+      "name": "ohos.permission.VIBRATE",
+      "path": "root",
+      "reqPermissionStates": 0
+    }
+  ]
+}

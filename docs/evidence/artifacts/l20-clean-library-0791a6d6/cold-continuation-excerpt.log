@@ -1,0 +1,6 @@
+11-23 19:28:09.805 25885 25885 I A00000/AvProbe: open source kind=fd
+11-23 19:28:09.805 25885 25885 I A00000/AvProbe: set fdSrc offset=0 length=10303009
+11-23 19:28:10.038 25885 25885 I A00000/AvProbe: seek(34067, SEEK_CLOSEST) from=0ms duration=48000ms reason=resume-position
+11-23 19:28:10.250 25885 25885 I A00000/AvProbe: seekDone requested=34067ms actual=34172ms state=prepared
+11-23 19:28:10.252 25885 25885 I A00000/AvProbe: startRenderFrame (first frame handed to display module)
+11-23 19:28:10.344 25885 25885 I A00000/AvProbe: playbackRateDone rate=1.5

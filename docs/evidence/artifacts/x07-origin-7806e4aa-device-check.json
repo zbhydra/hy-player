@@ -1,0 +1,69 @@
+{
+  "date": "2026-11-23",
+  "environment": "API 26 x86_64 phone emulator",
+  "build": {
+    "dev_eco_seconds": 18.829,
+    "inputs": 2051,
+    "source_manifest_sha256": "8323cafa7bd13e7798f39b74ac4f30d48bba4c4fe3f87a2b736dac5be634385e",
+    "source_manifest_unchanged": true,
+    "reviewed_sources_sha256": {
+      "entry/src/main/ets/engine/AvPlayerEngine.ets": "a370f7a5d0421c3cd56191dac34eb105c9ef76979d30fc32daba9fb8378bc329",
+      "entry/src/main/ets/engine/HttpsOriginVerification.ets": "7cb579c7ad03f82d0745cf694cfe3adb9d67e9c14bb3bd415275769613c724e5"
+    },
+    "reviewed_manifest_sha256": "c505ea801a1d9c671c285b75bb77f22c702c96fac21982225d884541f8081a0c",
+    "signed_hap": {
+      "sha256": "7806e4aa377b9e600ec7141d77308c1679186aae85b04c87ca3f5558ecdb9191",
+      "bytes": 11397604
+    },
+    "unsigned_hap": {
+      "sha256": "7b962362bef1a176ebe4cf4726c2f3f9755cef6dd21f1c8ad6770e52f7eb4b02",
+      "bytes": 11294803
+    },
+    "sdk_signature_verified": true,
+    "retained_data_install_and_start": true
+  },
+  "observations": {
+    "untrusted_owned_origin": {
+      "sdk_source_assignment_count": 0,
+      "origin_verification_failures": 1,
+      "connection_code": 5411010,
+      "message": "安全连接失败",
+      "retry_visible": false,
+      "tcp_connection_observed": true,
+      "peer_tls_alert": "UNKNOWN_CA",
+      "application_http_requests": 0
+    },
+    "trusted_origin": {
+      "public_sample": "FFmpeg hulu-aac-main.flv",
+      "host_reference_http_status": 200,
+      "host_reference_complete_body_bytes": 1048576,
+      "host_reference_complete_body_sha256": "c2c446236e5756f5a2c96d6a360110bf8ccdac0b511a664031edb63dc30a0589",
+      "app_admitted_source_count": 1,
+      "sdk_api": "setMediaSource",
+      "sdk_initialized": true,
+      "sdk_first_frame": true,
+      "sdk_playing": true
+    },
+    "local_playback": {
+      "network_enabled": false,
+      "ordinary_file_picker": true,
+      "fd": true,
+      "duration_ms": 52000,
+      "first_frame": true,
+      "sdk_playing": true
+    }
+  },
+  "host_tests_passed": 17,
+  "cleanup": {
+    "network_source_preference_restored": true,
+    "only_local": true,
+    "follow_system": true,
+    "keep_queue": false,
+    "owned_test_media_removed": true,
+    "owned_listener_stopped_and_temporary_credentials_removed": true,
+    "installed_main_retained": true,
+    "test_emulator_stopped": true,
+    "hdc_targets_and_forwarding_empty": true
+  },
+  "scope": "First HTTPS origin application admission on the normal FLV form. Native TLS policy, redirects, playback subrequests and physical-device acceptance remain pending."
+}

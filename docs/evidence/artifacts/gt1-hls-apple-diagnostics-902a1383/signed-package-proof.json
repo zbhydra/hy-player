@@ -1,0 +1,80 @@
+{
+  "bundle": "com.dynoai.hyplayer.hlsapplelazyprobe",
+  "ability": "ProbeAbility",
+  "logTag": "Gt1HlsAppleLazy",
+  "minApi": 20,
+  "targetApi": 26,
+  "compileSdkVersion": "26.0.0.105",
+  "permissions": [
+    "ohos.permission.INTERNET"
+  ],
+  "nativeLibraries": [],
+  "packagedMediaFiles": 0,
+  "scope": {
+    "origin": "Apple developer CDN",
+    "root": "Gear 1 prog_index.m3u8",
+    "tsIndices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "zipMembers": [
+    ".pages.info",
+    "ets/modules.abc",
+    "ets/sourceMaps.map",
+    "module.json",
+    "pack.info",
+    "pkgContextInfo.json",
+    "resources.index",
+    "resources/base/media/app_icon.png",
+    "resources/base/profile/main_pages.json"
+  ],
+  "arktsBytecodeSha256": "092060ebfc5938f3dcd0cf7ec2c829699367d7b1aa342e9a0b7913d9b2e8e15e",
+  "sha256": "902a1383552de4a7377cac939f8932424c34be391fd7720e68c0761520412479",
+  "bytes": 379871,
+  "unsignedSha256": "2dc011b1930654916bc66d355bfd2c8b8a467695a03942aa120f2b95d433e8d7",
+  "referenceSignedSha256": "ee93c3f386a39834b2dd7476fc76a7900a1a110f2a5dc076b89df38d6392ecfc",
+  "sdkVerifyApp": true,
+  "sdkVerifyEmbeddedDebugProfile": true,
+  "sdkSigningToolSha256": "a434b6747e6c5d0b14e73837a46b39f4816ab25b42d1833d6f767bf867cf616d",
+  "profile": {
+    "type": "debug",
+    "bundle": "com.dynoai.hyplayer.hlsapplelazyprobe",
+    "deviceCount": 1,
+    "authorizedM0Match": true,
+    "samePriorAclAndProfilePermissions": true,
+    "notBeforeUtc": "2026-11-23T05:04:40+00:00",
+    "notAfterUtc": "2027-11-25T05:04:40+00:00",
+    "embeddedProfileSha256": "c796757202ee3088450e772b14cea7620db13f74b17a1810bb789b991b3b3b5f"
+  },
+  "sourceManifestSha256": "0d1a7617041b400480821ca016ee33a29b1d557942830d3c0f17694a020ee9da",
+  "hostSourceManifestSha256": "54d2d9d820df197ad9429bcc8802163b4d109dd92fe4b90ab17f5baa0413fe14",
+  "hostReplay": {
+    "passes": 9,
+    "sha256": "7dbc97922a59cb2525c5b86e94152167368e56d7bae07492094be8bc002a678c"
+  },
+  "changedProjectFiles": {
+    "probe/entry/src/main/ets/engine/AppleProbeScope.ets": "ba9b344c9d69fd5b86dc7c428bd10a65909abfc1ed782e61dd2e865f84e94d4b",
+    "probe/entry/src/main/ets/engine/AppleRootResources.ets": "0590692e2c1f2ffe5dd0054d7f388d72f7e5ef072a9fc9e2fe8a4cb524d7d6eb",
+    "probe/entry/src/main/ets/features/privacy/NetworkConsentHttp.ets": "318b4e0213331b804898f83e7edc324f9d062c9f8daceed3af38861cd9b5ed7b",
+    "probe/entry/src/main/ets/pages/Index.ets": "661dffd73e67a36236e43a0dc038049728c85a67f85514b2dac8cdf0a8e30ad9",
+    "probe/entry/src/main/ets/engine/ProbeDiagnostics.ets": "0855b5547537682034c53a7285ea92275f9ae96bfaa1577b3f7ed69ec217bf6a"
+  },
+  "zipMemberSha256": {
+    ".pages.info": "745073648ced0eec00570a379dfd95d1403a12942d957b16276516cf0cee622b",
+    "ets/modules.abc": "092060ebfc5938f3dcd0cf7ec2c829699367d7b1aa342e9a0b7913d9b2e8e15e",
+    "ets/sourceMaps.map": "a0b4a333d57568e6b7935f3afff38f534e395697cafdb315ef802ebc81cb119d",
+    "module.json": "517e8aaf79038e03ad86b2d1254995de762f420b34d13c6db3da06934d2c958e",
+    "pack.info": "1d3ad0dff86da692f8e71657a167043342c07182084701ab2d062f3d233d4967",
+    "pkgContextInfo.json": "501d2f3a99fd4ad4d5acc83bc1307e2f79404828e1c2c435bada4ac3f60f9f89",
+    "resources.index": "24ca577292be870d434071f739589ab6d767d832e00033a9c39e79963786cefc",
+    "resources/base/media/app_icon.png": "4160553bceb84c45f36bc63eb5237b652078523b5af9757766bfbda8bb06d42d",
+    "resources/base/profile/main_pages.json": "93846868ae31b5507d3e0675b3a364dab27a9e2ea7edb2a39c9a2bb70846d1f6"
+  }
+}

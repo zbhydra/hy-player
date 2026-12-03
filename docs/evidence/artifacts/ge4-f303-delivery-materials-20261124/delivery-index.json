@@ -1,0 +1,2916 @@
+{
+  "reviewDate": "2026-11-24",
+  "packages": {
+    "debug": {
+      "path": ".tmp/s12-pixelmap-main-20261123/s12-pixelmap-main-debug-signed.hap",
+      "bytes": 24595098,
+      "sha256": "f303a4c9309a998ecc4e5e6806e8dcbf5044e36160c8b3b81ebd70e7f8b38ea5",
+      "role": "sdk-debug-signed",
+      "licenseNamedFiles": []
+    },
+    "release": {
+      "path": ".tmp/s12-pixelmap-main-20261123/s12-pixelmap-main-release-unsigned.hap",
+      "bytes": 16112044,
+      "sha256": "2e3b9c664f20490275c1ccf4719fe3cd10223fceb9c8992e4b92956158b18105",
+      "role": "unsigned-release",
+      "licenseNamedFiles": []
+    }
+  },
+  "nativeHapEntries": {
+    "arm64-v8a": {
+      "libavcodec.so.63": {
+        "debug": {
+          "member": "libs/arm64-v8a/libavcodec.so.63",
+          "sha256": "a815889f964b6b9fe44a039cd08bd00b4015b7a949000bbe578f3c5370e45820",
+          "bytes": 3760304,
+          "soname": "libavcodec.so.63",
+          "needed": [
+            "libswresample.so.7",
+            "libavutil.so.61",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        },
+        "release": {
+          "member": "libs/arm64-v8a/libavcodec.so.63",
+          "sha256": "a815889f964b6b9fe44a039cd08bd00b4015b7a949000bbe578f3c5370e45820",
+          "bytes": 3760304,
+          "soname": "libavcodec.so.63",
+          "needed": [
+            "libswresample.so.7",
+            "libavutil.so.61",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        }
+      },
+      "libavformat.so.63": {
+        "debug": {
+          "member": "libs/arm64-v8a/libavformat.so.63",
+          "sha256": "d901737c3c3175729ca239b8fec33594313856cc82a34291116727dc9a6588a1",
+          "bytes": 600288,
+          "soname": "libavformat.so.63",
+          "needed": [
+            "libavcodec.so.63",
+            "libavutil.so.61",
+            "libz.so",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        },
+        "release": {
+          "member": "libs/arm64-v8a/libavformat.so.63",
+          "sha256": "d901737c3c3175729ca239b8fec33594313856cc82a34291116727dc9a6588a1",
+          "bytes": 600288,
+          "soname": "libavformat.so.63",
+          "needed": [
+            "libavcodec.so.63",
+            "libavutil.so.61",
+            "libz.so",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        }
+      },
+      "libavutil.so.61": {
+        "debug": {
+          "member": "libs/arm64-v8a/libavutil.so.61",
+          "sha256": "3321f76b7e97ddd60ea61a8139d8a4226794d766692b866525eec02540401208",
+          "bytes": 685176,
+          "soname": "libavutil.so.61",
+          "needed": [
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        },
+        "release": {
+          "member": "libs/arm64-v8a/libavutil.so.61",
+          "sha256": "3321f76b7e97ddd60ea61a8139d8a4226794d766692b866525eec02540401208",
+          "bytes": 685176,
+          "soname": "libavutil.so.61",
+          "needed": [
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        }
+      },
+      "libswresample.so.7": {
+        "debug": {
+          "member": "libs/arm64-v8a/libswresample.so.7",
+          "sha256": "6e82b13f93c4c54c32d39e483cb1afc8bbe2fad30ebe63558447d2f4d38e3356",
+          "bytes": 92056,
+          "soname": "libswresample.so.7",
+          "needed": [
+            "libavutil.so.61",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        },
+        "release": {
+          "member": "libs/arm64-v8a/libswresample.so.7",
+          "sha256": "6e82b13f93c4c54c32d39e483cb1afc8bbe2fad30ebe63558447d2f4d38e3356",
+          "bytes": 92056,
+          "soname": "libswresample.so.7",
+          "needed": [
+            "libavutil.so.61",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        }
+      },
+      "libcapability.so": {
+        "debug": {
+          "member": "libs/arm64-v8a/libcapability.so",
+          "sha256": "e766cc7850e6897659d0be1a59810d662aa6e2cfb94ad116c887e675df62b238",
+          "bytes": 518320,
+          "soname": "libcapability.so",
+          "needed": [
+            "libace_napi.z.so",
+            "libhilog_ndk.z.so",
+            "libdeviceinfo_ndk.z.so",
+            "libnative_media_codecbase.so",
+            "libnative_media_core.so",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": []
+        },
+        "release": {
+          "member": "libs/arm64-v8a/libcapability.so",
+          "sha256": "ead800f6ae9bedebed1c5a5d134fb2f9a76b76e657fa2c8b950e358cb1e2b4b1",
+          "bytes": 396136,
+          "soname": "libcapability.so",
+          "needed": [
+            "libace_napi.z.so",
+            "libhilog_ndk.z.so",
+            "libdeviceinfo_ndk.z.so",
+            "libnative_media_codecbase.so",
+            "libnative_media_core.so",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": []
+        }
+      },
+      "libsubtitlepgs.so": {
+        "debug": {
+          "member": "libs/arm64-v8a/libsubtitlepgs.so",
+          "sha256": "af9855f9de9a0d580d22efe523e36bc7eff9d19f83cc8c5a3467436c53ecafb2",
+          "bytes": 575928,
+          "soname": "libsubtitlepgs.so",
+          "needed": [
+            "libavformat.so.63",
+            "libavcodec.so.63",
+            "libavutil.so.61",
+            "libswresample.so.7",
+            "libace_napi.z.so",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        },
+        "release": {
+          "member": "libs/arm64-v8a/libsubtitlepgs.so",
+          "sha256": "0fcc2a5c0546f68888c6b74708e2254be99bbbc979d5dd31864e69e92d314adb",
+          "bytes": 461240,
+          "soname": "libsubtitlepgs.so",
+          "needed": [
+            "libavformat.so.63",
+            "libavcodec.so.63",
+            "libavutil.so.61",
+            "libswresample.so.7",
+            "libace_napi.z.so",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        }
+      }
+    },
+    "x86_64": {
+      "libavcodec.so.63": {
+        "debug": {
+          "member": "libs/x86_64/libavcodec.so.63",
+          "sha256": "47d51b6d540d664954da5de3e63dea5d47a0a2c580260646571d6bf1aa26ee61",
+          "bytes": 5003368,
+          "soname": "libavcodec.so.63",
+          "needed": [
+            "libswresample.so.7",
+            "libavutil.so.61",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        },
+        "release": {
+          "member": "libs/x86_64/libavcodec.so.63",
+          "sha256": "47d51b6d540d664954da5de3e63dea5d47a0a2c580260646571d6bf1aa26ee61",
+          "bytes": 5003368,
+          "soname": "libavcodec.so.63",
+          "needed": [
+            "libswresample.so.7",
+            "libavutil.so.61",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        }
+      },
+      "libavformat.so.63": {
+        "debug": {
+          "member": "libs/x86_64/libavformat.so.63",
+          "sha256": "8e91ebfd0cb172466c8b2917afffce78266852834a2b6866a2fbd7599e20203b",
+          "bytes": 630024,
+          "soname": "libavformat.so.63",
+          "needed": [
+            "libavcodec.so.63",
+            "libavutil.so.61",
+            "libz.so",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        },
+        "release": {
+          "member": "libs/x86_64/libavformat.so.63",
+          "sha256": "8e91ebfd0cb172466c8b2917afffce78266852834a2b6866a2fbd7599e20203b",
+          "bytes": 630024,
+          "soname": "libavformat.so.63",
+          "needed": [
+            "libavcodec.so.63",
+            "libavutil.so.61",
+            "libz.so",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        }
+      },
+      "libavutil.so.61": {
+        "debug": {
+          "member": "libs/x86_64/libavutil.so.61",
+          "sha256": "0172b5e23e54625f803af9ae151a0769f18be0dcd193d667157920155bb97001",
+          "bytes": 836992,
+          "soname": "libavutil.so.61",
+          "needed": [
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        },
+        "release": {
+          "member": "libs/x86_64/libavutil.so.61",
+          "sha256": "0172b5e23e54625f803af9ae151a0769f18be0dcd193d667157920155bb97001",
+          "bytes": 836992,
+          "soname": "libavutil.so.61",
+          "needed": [
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        }
+      },
+      "libswresample.so.7": {
+        "debug": {
+          "member": "libs/x86_64/libswresample.so.7",
+          "sha256": "1e970938a61b34dacb83864c1adb24f1b39267238cb5f6ff0923c1cd0d166902",
+          "bytes": 135656,
+          "soname": "libswresample.so.7",
+          "needed": [
+            "libavutil.so.61",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        },
+        "release": {
+          "member": "libs/x86_64/libswresample.so.7",
+          "sha256": "1e970938a61b34dacb83864c1adb24f1b39267238cb5f6ff0923c1cd0d166902",
+          "bytes": 135656,
+          "soname": "libswresample.so.7",
+          "needed": [
+            "libavutil.so.61",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        }
+      },
+      "libcapability.so": {
+        "debug": {
+          "member": "libs/x86_64/libcapability.so",
+          "sha256": "260d3435fe4784e5840dc01013d6338467e470d27cd75dd252952cc1185d756c",
+          "bytes": 524424,
+          "soname": "libcapability.so",
+          "needed": [
+            "libace_napi.z.so",
+            "libhilog_ndk.z.so",
+            "libdeviceinfo_ndk.z.so",
+            "libnative_media_codecbase.so",
+            "libnative_media_core.so",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": []
+        },
+        "release": {
+          "member": "libs/x86_64/libcapability.so",
+          "sha256": "50f13a3057cd863badaed65851e827d751075337fdc9487527ae6a89d4a79587",
+          "bytes": 406672,
+          "soname": "libcapability.so",
+          "needed": [
+            "libace_napi.z.so",
+            "libhilog_ndk.z.so",
+            "libdeviceinfo_ndk.z.so",
+            "libnative_media_codecbase.so",
+            "libnative_media_core.so",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": []
+        }
+      },
+      "libsubtitlepgs.so": {
+        "debug": {
+          "member": "libs/x86_64/libsubtitlepgs.so",
+          "sha256": "7e0c723feb0d099ffab539aa1293aec61a0e2a7931e092ce0c390c5ce0ebb5c0",
+          "bytes": 592320,
+          "soname": "libsubtitlepgs.so",
+          "needed": [
+            "libavformat.so.63",
+            "libavcodec.so.63",
+            "libavutil.so.61",
+            "libswresample.so.7",
+            "libace_napi.z.so",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        },
+        "release": {
+          "member": "libs/x86_64/libsubtitlepgs.so",
+          "sha256": "8504400a279c364233697bf97e718218672e013ee6440d7234a0ebe589a96824",
+          "bytes": 461248,
+          "soname": "libsubtitlepgs.so",
+          "needed": [
+            "libavformat.so.63",
+            "libavcodec.so.63",
+            "libavutil.so.61",
+            "libswresample.so.7",
+            "libace_napi.z.so",
+            "libc.so"
+          ],
+          "rpath": [],
+          "runpath": [
+            "$ORIGIN"
+          ]
+        }
+      }
+    }
+  },
+  "ffmpeg": {
+    "source": {
+      "path": "entry/src/main/cpp/thirdparty/sources/ffmpeg-9.0.2.tar.xz",
+      "bytes": 12040788,
+      "sha256": "8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e",
+      "officialUrl": "https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz"
+    },
+    "licenses": [
+      {
+        "path": "entry/src/main/cpp/thirdparty/licenses/ffmpeg/COPYING.LGPLv2.1",
+        "bytes": 26517,
+        "sha256": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30",
+        "sourceMember": "ffmpeg-9.0.2/COPYING.LGPLv2.1"
+      },
+      {
+        "path": "entry/src/main/cpp/thirdparty/licenses/ffmpeg/COPYING.LGPLv3",
+        "bytes": 7651,
+        "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
+        "sourceMember": "ffmpeg-9.0.2/COPYING.LGPLv3"
+      },
+      {
+        "path": "entry/src/main/cpp/thirdparty/licenses/ffmpeg/LICENSE.md",
+        "bytes": 4346,
+        "sha256": "2e1d16c72fd74e12063776371da757322f8b77589386532f4fd8634bde7de1af",
+        "sourceMember": "ffmpeg-9.0.2/LICENSE.md"
+      }
+    ],
+    "scripts": [
+      {
+        "path": "scripts/native/build-ffmpeg.sh",
+        "bytes": 5675,
+        "sha256": "c93714bd1e05c6e8298d68cf096d72529fdc52f3d04b4ab2d3310e88509ca205"
+      },
+      {
+        "path": "scripts/native/common.sh",
+        "bytes": 11048,
+        "sha256": "b7f0bb90d8bc9f44dd2b513f8cf8dcfce4cf90824d7c0178220c2ba082b5c7a6"
+      },
+      {
+        "path": "scripts/native/build-all.sh",
+        "bytes": 1752,
+        "sha256": "cc8d211fbba156fc72d86d6487dda0c0aaefe545c33cc8b97588e954efc07960"
+      },
+      {
+        "path": "scripts/native/verify-elf.sh",
+        "bytes": 11800,
+        "sha256": "b1e2b11ec2cada5e82c3279e1437239e768139528ab8f9237f5611553c94084d"
+      },
+      {
+        "path": "scripts/native/toolchain/ohos-ar.sh",
+        "bytes": 254,
+        "sha256": "8cb03f765074844ae78729ed403c1e5a5779ab665ed69cbe958717eff4be9ab8"
+      },
+      {
+        "path": "scripts/native/toolchain/ohos-clang-arm64.sh",
+        "bytes": 403,
+        "sha256": "58124219416364627df921d0769380a3da5dd57bb3627204190b8b61c0186a5c"
+      },
+      {
+        "path": "scripts/native/toolchain/ohos-clang-x86_64.sh",
+        "bytes": 401,
+        "sha256": "907c1f1c6b57c371412e9101b7b0c639348aac6e2c08a8ae9bd5e234ad7c7ae8"
+      },
+      {
+        "path": "scripts/native/toolchain/ohos-nm.sh",
+        "bytes": 254,
+        "sha256": "70c8e6aa9a85d698027bc64e23912b3d5a18999d9ddd0b2b5b1a05b5f20a53e6"
+      },
+      {
+        "path": "scripts/native/toolchain/ohos-ranlib.sh",
+        "bytes": 262,
+        "sha256": "0b4ff35652d1515143c6ec9ad4d35f9de9a98a762f49c5e9e14b99ec8530559f"
+      },
+      {
+        "path": "scripts/native/toolchain/ohos-strip.sh",
+        "bytes": 260,
+        "sha256": "13641bd04f738ee9a9c8e53aa9cdddeff423513f4385b435a8c151e944d2aa4c"
+      }
+    ],
+    "abis": {
+      "arm64-v8a": {
+        "records": [
+          {
+            "path": "entry/src/main/cpp/thirdparty/arm64-v8a/build-info/ffmpeg.txt",
+            "bytes": 1631,
+            "sha256": "9901a76fce39a84180d18406534c58aedb98cf61458c5c7e78b2e65adee7fcd5"
+          },
+          {
+            "path": "entry/src/main/cpp/thirdparty/arm64-v8a/build-info/ffmpeg/config.h",
+            "bytes": 25581,
+            "sha256": "4305943de6b5961e7ac197388fa710ace9d81db822e32bae4f280b87d1d8ee34"
+          },
+          {
+            "path": "entry/src/main/cpp/thirdparty/arm64-v8a/build-info/ffmpeg/config_components.h",
+            "bytes": 75690,
+            "sha256": "07053ead50e3bb058f2b3c8bde19a7187a808f61f297a127a4655680185d5e38"
+          },
+          {
+            "path": "entry/src/main/cpp/thirdparty/arm64-v8a/build-info/ffmpeg/config.mak",
+            "bytes": 94364,
+            "sha256": "d0efbc564fe03b33b7b3ceb595b6ddefec3ee5a071bb74357c8530a866312fec"
+          },
+          {
+            "path": "entry/src/main/cpp/thirdparty/arm64-v8a/build-info/ffmpeg/config.log",
+            "bytes": 736702,
+            "sha256": "e61aa6e856debdb246b3cfcd9fe76b17976fe124d7f9fce18f3cc86d25c4b7cb"
+          }
+        ],
+        "configureCommand": "./configure --prefix=/e/work/project/hy-player/entry/src/main/cpp/thirdparty/arm64-v8a --target-os=linux --host-os=linux --arch=aarch64 --cpu=armv8-a --enable-cross-compile --enable-pic --enable-shared --disable-static --cc=/e/work/project/hy-player/scripts/native/toolchain/ohos-clang-arm64.sh --ar=/e/work/project/hy-player/scripts/native/toolchain/ohos-ar.sh --ranlib=/e/work/project/hy-player/scripts/native/toolchain/ohos-ranlib.sh --strip=/e/work/project/hy-player/scripts/native/toolchain/ohos-strip.sh --disable-gpl --disable-nonfree --disable-autodetect --disable-network --disable-everything --enable-zlib --enable-demuxer='mov,matroska,avi,asf,flv,mpegps,mpegts,sup,vobsub,ogg,wav,flac,mp3,aac' --enable-parser='h264,hevc,mpeg4video,mpegvideo,aac,ac3,dca,flac,opus,vorbis,mpegaudio' --enable-bsf='h264_mp4toannexb,hevc_mp4toannexb,aac_adtstoasc' --enable-decoder='h264,hevc,mpeg4,mpeg2video,vc1,wmv3,rv40,aac,ac3,eac3,dca,flac,opus,vorbis,mp3,pcm_s16le,pcm_s24le,pcm_s32le,pcm_f32le,pcm_alaw,pcm_mulaw,pgssub,dvdsub' --enable-protocol='file,pipe' --disable-programs --disable-doc --disable-debug --disable-avdevice --disable-avfilter --disable-hardcoded-tables --extra-cflags='-O2 -fPIC -ffunction-sections -fdata-sections' --extra-ldflags='-fuse-ld=lld --rtlib=compiler-rt -Wl,--gc-sections -Wl,-z,relro,-z,now -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384 -Wl,--enable-new-dtags -Wl,--exclude-libs,ALL'",
+        "configurationFlags": {
+          "CONFIG_GPL": "0",
+          "CONFIG_NONFREE": "0",
+          "CONFIG_VERSION3": "0",
+          "CONFIG_NETWORK": "0"
+        },
+        "originalBuildLogs": [
+          {
+            "path": "docs/evidence/s1-native/logs/ffmpeg-arm64-v8a-configure.log",
+            "bytes": 2675,
+            "sha256": "977f8e3798c15839d44e27c025c289e661a9c24a80057d0f00e1a158159929b3"
+          },
+          {
+            "path": "docs/evidence/s1-native/logs/ffmpeg-arm64-v8a-build.log",
+            "bytes": 22310,
+            "sha256": "8957f94e60bbad00e2fa87d868e0a68b1dcb1d985b4c7ea86e927588fdc8384c"
+          }
+        ],
+        "missingProductionWorkDirectory": "entry/src/main/cpp/thirdparty/_work/src/ffmpeg-9.0.2-arm64-v8a",
+        "libraries": {
+          "libavcodec.so.63": {
+            "installedLibrary": {
+              "path": "entry/src/main/cpp/thirdparty/arm64-v8a/lib/libavcodec.so.63",
+              "bytes": 3760304,
+              "sha256": "a815889f964b6b9fe44a039cd08bd00b4015b7a949000bbe578f3c5370e45820"
+            },
+            "archivedLinkTargetLine": "LD\tlibavcodec/libavcodec.so.63",
+            "objectOutputsInHistoricalBuildLog": [
+              "libavcodec/aac/aacdec.o",
+              "libavcodec/aac/aacdec_ac.o",
+              "libavcodec/aac/aacdec_float.o",
+              "libavcodec/aac/aacdec_lpd.o",
+              "libavcodec/aac/aacdec_tab.o",
+              "libavcodec/aac/aacdec_usac.o",
+              "libavcodec/aac/aacdec_usac_mps212.o",
+              "libavcodec/aac_ac3_parser.o",
+              "libavcodec/aac_parser.o",
+              "libavcodec/aacps_common.o",
+              "libavcodec/aacps_float.o",
+              "libavcodec/aacpsdsp_float.o",
+              "libavcodec/aacsbr.o",
+              "libavcodec/aactab.o",
+              "libavcodec/aarch64/aacpsdsp_init_aarch64.o",
+              "libavcodec/aarch64/aacpsdsp_neon.o",
+              "libavcodec/aarch64/ac3dsp_init_aarch64.o",
+              "libavcodec/aarch64/ac3dsp_neon.o",
+              "libavcodec/aarch64/dcadsp_init_aarch64.o",
+              "libavcodec/aarch64/dcadsp_neon.o",
+              "libavcodec/aarch64/fdctdsp_init_aarch64.o",
+              "libavcodec/aarch64/fdctdsp_neon.o",
+              "libavcodec/aarch64/fmtconvert_init.o",
+              "libavcodec/aarch64/fmtconvert_neon.o",
+              "libavcodec/aarch64/h264chroma_init_aarch64.o",
+              "libavcodec/aarch64/h264cmc_neon.o",
+              "libavcodec/aarch64/h264dsp_init_aarch64.o",
+              "libavcodec/aarch64/h264dsp_neon.o",
+              "libavcodec/aarch64/h264idct_neon.o",
+              "libavcodec/aarch64/h264pred_init.o",
+              "libavcodec/aarch64/h264pred_neon.o",
+              "libavcodec/aarch64/h264qpel_init_aarch64.o",
+              "libavcodec/aarch64/h264qpel_neon.o",
+              "libavcodec/aarch64/h26x/epel_neon.o",
+              "libavcodec/aarch64/h26x/qpel_neon.o",
+              "libavcodec/aarch64/h26x/sao_neon.o",
+              "libavcodec/aarch64/hevcdsp_deblock_neon.o",
+              "libavcodec/aarch64/hevcdsp_dequant_neon.o",
+              "libavcodec/aarch64/hevcdsp_idct_neon.o",
+              "libavcodec/aarch64/hevcdsp_init_aarch64.o",
+              "libavcodec/aarch64/hevcpred_init_aarch64.o",
+              "libavcodec/aarch64/hevcpred_neon.o",
+              "libavcodec/aarch64/hpeldsp_init_aarch64.o",
+              "libavcodec/aarch64/hpeldsp_neon.o",
+              "libavcodec/aarch64/idctdsp_init_aarch64.o",
+              "libavcodec/aarch64/idctdsp_neon.o",
+              "libavcodec/aarch64/me_cmp_init_aarch64.o",
+              "libavcodec/aarch64/me_cmp_neon.o",
+              "libavcodec/aarch64/mpegaudiodsp_init.o",
+              "libavcodec/aarch64/mpegaudiodsp_neon.o",
+              "libavcodec/aarch64/opusdsp_init.o",
+              "libavcodec/aarch64/opusdsp_neon.o",
+              "libavcodec/aarch64/rv40dsp_init_aarch64.o",
+              "libavcodec/aarch64/sbrdsp_init_aarch64.o",
+              "libavcodec/aarch64/sbrdsp_neon.o",
+              "libavcodec/aarch64/simple_idct_neon.o",
+              "libavcodec/aarch64/synth_filter_init.o",
+              "libavcodec/aarch64/synth_filter_neon.o",
+              "libavcodec/aarch64/vc1dsp_init_aarch64.o",
+              "libavcodec/aarch64/vc1dsp_neon.o",
+              "libavcodec/aarch64/videodsp.o",
+              "libavcodec/aarch64/videodsp_init.o",
+              "libavcodec/aarch64/vorbisdsp_init.o",
+              "libavcodec/aarch64/vorbisdsp_neon.o",
+              "libavcodec/ac3.o",
+              "libavcodec/ac3_channel_layout_tab.o",
+              "libavcodec/ac3_parser.o",
+              "libavcodec/ac3dec_data.o",
+              "libavcodec/ac3dec_float.o",
+              "libavcodec/ac3dsp.o",
+              "libavcodec/ac3tab.o",
+              "libavcodec/adts_header.o",
+              "libavcodec/adts_parser.o",
+              "libavcodec/allcodecs.o",
+              "libavcodec/aom_film_grain.o",
+              "libavcodec/atsc_a53.o",
+              "libavcodec/avcodec.o",
+              "libavcodec/avdct.o",
+              "libavcodec/bitstream.o",
+              "libavcodec/bitstream_filters.o",
+              "libavcodec/blockdsp.o",
+              "libavcodec/bsf.o",
+              "libavcodec/bsf/aac_adtstoasc.o",
+              "libavcodec/bsf/h264_mp4toannexb.o",
+              "libavcodec/bsf/hevc_mp4toannexb.o",
+              "libavcodec/bswapdsp.o",
+              "libavcodec/cabac.o",
+              "libavcodec/cbrt_data.o",
+              "libavcodec/cbrt_tablegen_common.o",
+              "libavcodec/codec_desc.o",
+              "libavcodec/codec_par.o",
+              "libavcodec/d3d11va.o",
+              "libavcodec/dca.o",
+              "libavcodec/dca_core.o",
+              "libavcodec/dca_exss.o",
+              "libavcodec/dca_lbr.o",
+              "libavcodec/dca_parser.o",
+              "libavcodec/dca_sample_rate_tab.o",
+              "libavcodec/dca_xll.o",
+              "libavcodec/dcadata.o",
+              "libavcodec/dcadct.o",
+              "libavcodec/dcadec.o",
+              "libavcodec/dcadsp.o",
+              "libavcodec/dcahuff.o",
+              "libavcodec/dct32_fixed.o",
+              "libavcodec/dct32_float.o",
+              "libavcodec/decode.o",
+              "libavcodec/dirac.o",
+              "libavcodec/dovi_rpu.o",
+              "libavcodec/dovi_rpudec.o",
+              "libavcodec/dv_profile.o",
+              "libavcodec/dvdsub.o",
+              "libavcodec/dvdsubdec.o",
+              "libavcodec/dynamic_hdr_vivid.o",
+              "libavcodec/eac3_data.o",
+              "libavcodec/encode.o",
+              "libavcodec/error_resilience.o",
+              "libavcodec/exif.o",
+              "libavcodec/faandct.o",
+              "libavcodec/faanidct.o",
+              "libavcodec/fdctdsp.o",
+              "libavcodec/flac.o",
+              "libavcodec/flac_parser.o",
+              "libavcodec/flacdata.o",
+              "libavcodec/flacdec.o",
+              "libavcodec/flacdsp.o",
+              "libavcodec/float_scalarproduct.o",
+              "libavcodec/fmtconvert.o",
+              "libavcodec/get_buffer.o",
+              "libavcodec/golomb.o",
+              "libavcodec/h263.o",
+              "libavcodec/h263data.o",
+              "libavcodec/h263dec.o",
+              "libavcodec/h263dsp.o",
+              "libavcodec/h2645_parse.o",
+              "libavcodec/h2645_sei.o",
+              "libavcodec/h2645_vui.o",
+              "libavcodec/h2645data.o",
+              "libavcodec/h264_cabac.o",
+              "libavcodec/h264_cavlc.o",
+              "libavcodec/h264_direct.o",
+              "libavcodec/h264_loopfilter.o",
+              "libavcodec/h264_mb.o",
+              "libavcodec/h264_parse.o",
+              "libavcodec/h264_parser.o",
+              "libavcodec/h264_picture.o",
+              "libavcodec/h264_ps.o",
+              "libavcodec/h264_refs.o",
+              "libavcodec/h264_sei.o",
+              "libavcodec/h264_slice.o",
+              "libavcodec/h264chroma.o",
+              "libavcodec/h264data.o",
+              "libavcodec/h264dec.o",
+              "libavcodec/h264dsp.o",
+              "libavcodec/h264idct.o",
+              "libavcodec/h264pred.o",
+              "libavcodec/h264qpel.o",
+              "libavcodec/h274.o",
+              "libavcodec/hevc/cabac.o",
+              "libavcodec/hevc/data.o",
+              "libavcodec/hevc/dsp.o",
+              "libavcodec/hevc/filter.o",
+              "libavcodec/hevc/hevcdec.o",
+              "libavcodec/hevc/mvs.o",
+              "libavcodec/hevc/parse.o",
+              "libavcodec/hevc/parser.o",
+              "libavcodec/hevc/pred.o",
+              "libavcodec/hevc/ps.o",
+              "libavcodec/hevc/refs.o",
+              "libavcodec/hevc/sei.o",
+              "libavcodec/hpeldsp.o",
+              "libavcodec/idctdsp.o",
+              "libavcodec/imgconvert.o",
+              "libavcodec/intrax8.o",
+              "libavcodec/intrax8dsp.o",
+              "libavcodec/ituh263dec.o",
+              "libavcodec/itut35.o",
+              "libavcodec/jfdctfst.o",
+              "libavcodec/jfdctint.o",
+              "libavcodec/jni.o",
+              "libavcodec/jrevdct.o",
+              "libavcodec/kbdwin.o",
+              "libavcodec/log2_tab.o",
+              "libavcodec/mathtables.o",
+              "libavcodec/me_cmp.o",
+              "libavcodec/mediacodec.o",
+              "libavcodec/mpeg12.o",
+              "libavcodec/mpeg12data.o",
+              "libavcodec/mpeg12dec.o",
+              "libavcodec/mpeg12framerate.o",
+              "libavcodec/mpeg4audio.o",
+              "libavcodec/mpeg4audio_sample_rates.o",
+              "libavcodec/mpeg4video.o",
+              "libavcodec/mpeg4video_parser.o",
+              "libavcodec/mpeg4videodec.o",
+              "libavcodec/mpeg4videodsp.o",
+              "libavcodec/mpeg_er.o",
+              "libavcodec/mpegaudio.o",
+              "libavcodec/mpegaudio_parser.o",
+              "libavcodec/mpegaudiodata.o",
+              "libavcodec/mpegaudiodec_common.o",
+              "libavcodec/mpegaudiodec_fixed.o",
+              "libavcodec/mpegaudiodecheader.o",
+              "libavcodec/mpegaudiodsp.o",
+              "libavcodec/mpegaudiodsp_data.o",
+              "libavcodec/mpegaudiodsp_fixed.o",
+              "libavcodec/mpegaudiodsp_float.o",
+              "libavcodec/mpegaudiotabs.o",
+              "libavcodec/mpegpicture.o",
+              "libavcodec/mpegutils.o",
+              "libavcodec/mpegvideo.o",
+              "libavcodec/mpegvideo_dec.o",
+              "libavcodec/mpegvideo_motion.o",
+              "libavcodec/mpegvideo_parser.o",
+              "libavcodec/mpegvideo_unquantize.o",
+              "libavcodec/mpegvideodata.o",
+              "libavcodec/msmpeg4_vc1_data.o",
+              "libavcodec/neon/mpegvideo.o",
+              "libavcodec/options.o",
+              "libavcodec/opus/celt.o",
+              "libavcodec/opus/dec.o",
+              "libavcodec/opus/dec_celt.o",
+              "libavcodec/opus/dsp.o",
+              "libavcodec/opus/frame_duration_tab.o",
+              "libavcodec/opus/parse.o",
+              "libavcodec/opus/parser.o",
+              "libavcodec/opus/pvq.o",
+              "libavcodec/opus/rc.o",
+              "libavcodec/opus/silk.o",
+              "libavcodec/opus/tab.o",
+              "libavcodec/packet.o",
+              "libavcodec/parser.o",
+              "libavcodec/parsers.o",
+              "libavcodec/pcm.o",
+              "libavcodec/pgssubdec.o",
+              "libavcodec/profiles.o",
+              "libavcodec/pthread.o",
+              "libavcodec/pthread_frame.o",
+              "libavcodec/pthread_slice.o",
+              "libavcodec/qpeldsp.o",
+              "libavcodec/qsv_api.o",
+              "libavcodec/raw.o",
+              "libavcodec/reverse.o",
+              "libavcodec/rl.o",
+              "libavcodec/rv34.o",
+              "libavcodec/rv34dsp.o",
+              "libavcodec/rv40.o",
+              "libavcodec/rv40dsp.o",
+              "libavcodec/sbrdsp.o",
+              "libavcodec/simple_idct.o",
+              "libavcodec/sinewin.o",
+              "libavcodec/startcode.o",
+              "libavcodec/synth_filter.o",
+              "libavcodec/threadprogress.o",
+              "libavcodec/tiff_common.o",
+              "libavcodec/timecode_internal.o",
+              "libavcodec/to_upper4.o",
+              "libavcodec/utils.o",
+              "libavcodec/vc1.o",
+              "libavcodec/vc1_block.o",
+              "libavcodec/vc1_loopfilter.o",
+              "libavcodec/vc1_mc.o",
+              "libavcodec/vc1_pred.o",
+              "libavcodec/vc1data.o",
+              "libavcodec/vc1dec.o",
+              "libavcodec/vc1dsp.o",
+              "libavcodec/version.o",
+              "libavcodec/videodsp.o",
+              "libavcodec/vlc.o",
+              "libavcodec/vorbis.o",
+              "libavcodec/vorbis_data.o",
+              "libavcodec/vorbis_parser.o",
+              "libavcodec/vorbisdec.o",
+              "libavcodec/vorbisdsp.o",
+              "libavcodec/wmv2data.o",
+              "libavcodec/wmv2dsp.o",
+              "libavcodec/xiph.o",
+              "libavcodec/xvididct.o"
+            ],
+            "productionObjectBytesRetained": false,
+            "finalRelinkResponseFileRetained": false
+          },
+          "libavformat.so.63": {
+            "installedLibrary": {
+              "path": "entry/src/main/cpp/thirdparty/arm64-v8a/lib/libavformat.so.63",
+              "bytes": 600288,
+              "sha256": "d901737c3c3175729ca239b8fec33594313856cc82a34291116727dc9a6588a1"
+            },
+            "archivedLinkTargetLine": "LD\tlibavformat/libavformat.so.63",
+            "objectOutputsInHistoricalBuildLog": [
+              "libavformat/aacdec.o",
+              "libavformat/ac3_channel_layout_tab.o",
+              "libavformat/allformats.o",
+              "libavformat/apetag.o",
+              "libavformat/asf.o",
+              "libavformat/asf_tags.o",
+              "libavformat/asfcrypt.o",
+              "libavformat/asfdec_f.o",
+              "libavformat/av1.o",
+              "libavformat/avformat.o",
+              "libavformat/avidec.o",
+              "libavformat/avio.o",
+              "libavformat/aviobuf.o",
+              "libavformat/avlanguage.o",
+              "libavformat/codecstring.o",
+              "libavformat/demux.o",
+              "libavformat/demux_utils.o",
+              "libavformat/dovi_isom.o",
+              "libavformat/dump.o",
+              "libavformat/dv.o",
+              "libavformat/dvdclut.o",
+              "libavformat/file.o",
+              "libavformat/flac_picture.o",
+              "libavformat/flacdec.o",
+              "libavformat/flvdec.o",
+              "libavformat/format.o",
+              "libavformat/h2645_parse.o",
+              "libavformat/iamf.o",
+              "libavformat/iamf_parse.o",
+              "libavformat/iamf_reader.o",
+              "libavformat/id3v1.o",
+              "libavformat/id3v2.o",
+              "libavformat/img2.o",
+              "libavformat/isom.o",
+              "libavformat/isom_tags.o",
+              "libavformat/lcevc.o",
+              "libavformat/lcevctab.o",
+              "libavformat/log2_tab.o",
+              "libavformat/matroska.o",
+              "libavformat/matroskadec.o",
+              "libavformat/metadata.o",
+              "libavformat/mov.o",
+              "libavformat/mov_chan.o",
+              "libavformat/mov_esds.o",
+              "libavformat/mp3dec.o",
+              "libavformat/mpeg.o",
+              "libavformat/mpeg4audio_sample_rates.o",
+              "libavformat/mpegaudiotabs.o",
+              "libavformat/mpegts.o",
+              "libavformat/mux.o",
+              "libavformat/mux_utils.o",
+              "libavformat/nal.o",
+              "libavformat/oggdec.o",
+              "libavformat/oggparsedirac.o",
+              "libavformat/oggparseflac.o",
+              "libavformat/oggparseogm.o",
+              "libavformat/oggparseopus.o",
+              "libavformat/oggparseskeleton.o",
+              "libavformat/oggparsespeex.o",
+              "libavformat/oggparsetheora.o",
+              "libavformat/oggparsevorbis.o",
+              "libavformat/oggparsevp8.o",
+              "libavformat/options.o",
+              "libavformat/os_support.o",
+              "libavformat/packet_list.o",
+              "libavformat/pcm.o",
+              "libavformat/protocols.o",
+              "libavformat/qtpalette.o",
+              "libavformat/rawdec.o",
+              "libavformat/replaygain.o",
+              "libavformat/riff.o",
+              "libavformat/riffdec.o",
+              "libavformat/rmsipr.o",
+              "libavformat/sdp.o",
+              "libavformat/seek.o",
+              "libavformat/subtitles.o",
+              "libavformat/supdec.o",
+              "libavformat/to_upper4.o",
+              "libavformat/url.o",
+              "libavformat/urldecode.o",
+              "libavformat/utils.o",
+              "libavformat/version.o",
+              "libavformat/vorbiscomment.o",
+              "libavformat/vpcc.o",
+              "libavformat/wavdec.o"
+            ],
+            "productionObjectBytesRetained": false,
+            "finalRelinkResponseFileRetained": false
+          },
+          "libavutil.so.61": {
+            "installedLibrary": {
+              "path": "entry/src/main/cpp/thirdparty/arm64-v8a/lib/libavutil.so.61",
+              "bytes": 685176,
+              "sha256": "3321f76b7e97ddd60ea61a8139d8a4226794d766692b866525eec02540401208"
+            },
+            "archivedLinkTargetLine": "LD\tlibavutil/libavutil.so.61",
+            "objectOutputsInHistoricalBuildLog": [
+              "libavutil/aarch64/cpu.o",
+              "libavutil/aarch64/cpu_sme.o",
+              "libavutil/aarch64/cpu_sve.o",
+              "libavutil/aarch64/crc.o",
+              "libavutil/aarch64/float_dsp_init.o",
+              "libavutil/aarch64/float_dsp_neon.o",
+              "libavutil/aarch64/tx_float_init.o",
+              "libavutil/aarch64/tx_float_neon.o",
+              "libavutil/adler32.o",
+              "libavutil/aes.o",
+              "libavutil/aes_ctr.o",
+              "libavutil/ambient_viewing_environment.o",
+              "libavutil/audio_fifo.o",
+              "libavutil/avsscanf.o",
+              "libavutil/avstring.o",
+              "libavutil/base64.o",
+              "libavutil/blowfish.o",
+              "libavutil/bprint.o",
+              "libavutil/buffer.o",
+              "libavutil/camellia.o",
+              "libavutil/cast5.o",
+              "libavutil/channel_layout.o",
+              "libavutil/container_fifo.o",
+              "libavutil/cpu.o",
+              "libavutil/crc.o",
+              "libavutil/csp.o",
+              "libavutil/des.o",
+              "libavutil/detection_bbox.o",
+              "libavutil/dict.o",
+              "libavutil/display.o",
+              "libavutil/dovi_meta.o",
+              "libavutil/downmix_info.o",
+              "libavutil/encryption_info.o",
+              "libavutil/error.o",
+              "libavutil/eval.o",
+              "libavutil/executor.o",
+              "libavutil/fifo.o",
+              "libavutil/file.o",
+              "libavutil/file_open.o",
+              "libavutil/film_grain_params.o",
+              "libavutil/fixed_dsp.o",
+              "libavutil/float_dsp.o",
+              "libavutil/float_scalarproduct.o",
+              "libavutil/frame.o",
+              "libavutil/hash.o",
+              "libavutil/hdr_dynamic_metadata.o",
+              "libavutil/hdr_dynamic_vivid_metadata.o",
+              "libavutil/hmac.o",
+              "libavutil/hwcontext.o",
+              "libavutil/hwcontext_stub.o",
+              "libavutil/iamf.o",
+              "libavutil/imgutils.o",
+              "libavutil/integer.o",
+              "libavutil/intmath.o",
+              "libavutil/lfg.o",
+              "libavutil/lls.o",
+              "libavutil/log.o",
+              "libavutil/log2_tab.o",
+              "libavutil/lzo.o",
+              "libavutil/mastering_display_metadata.o",
+              "libavutil/mathematics.o",
+              "libavutil/md5.o",
+              "libavutil/mem.o",
+              "libavutil/murmur3.o",
+              "libavutil/opt.o",
+              "libavutil/parseutils.o",
+              "libavutil/pixdesc.o",
+              "libavutil/pixelutils.o",
+              "libavutil/random_seed.o",
+              "libavutil/rational.o",
+              "libavutil/raw_color_params.o",
+              "libavutil/rc4.o",
+              "libavutil/refstruct.o",
+              "libavutil/reverse.o",
+              "libavutil/ripemd.o",
+              "libavutil/samplefmt.o",
+              "libavutil/sha.o",
+              "libavutil/sha512.o",
+              "libavutil/side_data.o",
+              "libavutil/slicethread.o",
+              "libavutil/spherical.o",
+              "libavutil/stereo3d.o",
+              "libavutil/tdrdi.o",
+              "libavutil/tea.o",
+              "libavutil/threadmessage.o",
+              "libavutil/time.o",
+              "libavutil/timecode.o",
+              "libavutil/timecode_internal.o",
+              "libavutil/timestamp.o",
+              "libavutil/tree.o",
+              "libavutil/twofish.o",
+              "libavutil/tx.o",
+              "libavutil/tx_double.o",
+              "libavutil/tx_float.o",
+              "libavutil/tx_int32.o",
+              "libavutil/utils.o",
+              "libavutil/uuid.o",
+              "libavutil/version.o",
+              "libavutil/video_enc_params.o",
+              "libavutil/video_hint.o",
+              "libavutil/xga_font_data.o",
+              "libavutil/xtea.o"
+            ],
+            "productionObjectBytesRetained": false,
+            "finalRelinkResponseFileRetained": false
+          },
+          "libswresample.so.7": {
+            "installedLibrary": {
+              "path": "entry/src/main/cpp/thirdparty/arm64-v8a/lib/libswresample.so.7",
+              "bytes": 92056,
+              "sha256": "6e82b13f93c4c54c32d39e483cb1afc8bbe2fad30ebe63558447d2f4d38e3356"
+            },
+            "archivedLinkTargetLine": "LD\tlibswresample/libswresample.so.7",
+            "objectOutputsInHistoricalBuildLog": [
+              "libswresample/aarch64/audio_convert_init.o",
+              "libswresample/aarch64/audio_convert_neon.o",
+              "libswresample/aarch64/resample.o",
+              "libswresample/aarch64/resample_init.o",
+              "libswresample/audioconvert.o",
+              "libswresample/dither.o",
+              "libswresample/log2_tab.o",
+              "libswresample/options.o",
+              "libswresample/rematrix.o",
+              "libswresample/resample.o",
+              "libswresample/resample_dsp.o",
+              "libswresample/swresample.o",
+              "libswresample/swresample_frame.o",
+              "libswresample/version.o"
+            ],
+            "productionObjectBytesRetained": false,
+            "finalRelinkResponseFileRetained": false
+          }
+        }
+      },
+      "x86_64": {
+        "records": [
+          {
+            "path": "entry/src/main/cpp/thirdparty/x86_64/build-info/ffmpeg.txt",
+            "bytes": 1627,
+            "sha256": "67bfc6c2002563a46543e3790258bfc78ab746762c5cd94e0a2772e927857977"
+          },
+          {
+            "path": "entry/src/main/cpp/thirdparty/x86_64/build-info/ffmpeg/config.h",
+            "bytes": 25553,
+            "sha256": "e831c9dad6b11ac0be0254b0010d5283215c6fbb379aa90e04daadeb1e6d4a19"
+          },
+          {
+            "path": "entry/src/main/cpp/thirdparty/x86_64/build-info/ffmpeg/config_components.h",
+            "bytes": 75690,
+            "sha256": "07053ead50e3bb058f2b3c8bde19a7187a808f61f297a127a4655680185d5e38"
+          },
+          {
+            "path": "entry/src/main/cpp/thirdparty/x86_64/build-info/ffmpeg/config.mak",
+            "bytes": 94790,
+            "sha256": "3d90cfaf78112d2f0ff1b2aaceabd7953180755c84af2da09754bb3b24a0882d"
+          },
+          {
+            "path": "entry/src/main/cpp/thirdparty/x86_64/build-info/ffmpeg/config.log",
+            "bytes": 692160,
+            "sha256": "e2513305dda58c94127fc3250c55391de2f8d038f3b2c3f04c87a3a8afa55a11"
+          }
+        ],
+        "configureCommand": "./configure --prefix=/e/work/project/hy-player/entry/src/main/cpp/thirdparty/x86_64 --target-os=linux --host-os=linux --arch=x86_64 --cpu=x86-64 --enable-cross-compile --enable-pic --enable-shared --disable-static --cc=/e/work/project/hy-player/scripts/native/toolchain/ohos-clang-x86_64.sh --ar=/e/work/project/hy-player/scripts/native/toolchain/ohos-ar.sh --ranlib=/e/work/project/hy-player/scripts/native/toolchain/ohos-ranlib.sh --strip=/e/work/project/hy-player/scripts/native/toolchain/ohos-strip.sh --disable-gpl --disable-nonfree --disable-autodetect --disable-network --disable-everything --enable-zlib --enable-demuxer='mov,matroska,avi,asf,flv,mpegps,mpegts,sup,vobsub,ogg,wav,flac,mp3,aac' --enable-parser='h264,hevc,mpeg4video,mpegvideo,aac,ac3,dca,flac,opus,vorbis,mpegaudio' --enable-bsf='h264_mp4toannexb,hevc_mp4toannexb,aac_adtstoasc' --enable-decoder='h264,hevc,mpeg4,mpeg2video,vc1,wmv3,rv40,aac,ac3,eac3,dca,flac,opus,vorbis,mp3,pcm_s16le,pcm_s24le,pcm_s32le,pcm_f32le,pcm_alaw,pcm_mulaw,pgssub,dvdsub' --enable-protocol='file,pipe' --disable-programs --disable-doc --disable-debug --disable-avdevice --disable-avfilter --disable-hardcoded-tables --extra-cflags='-O2 -fPIC -ffunction-sections -fdata-sections' --extra-ldflags='-fuse-ld=lld --rtlib=compiler-rt -Wl,--gc-sections -Wl,-z,relro,-z,now -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384 -Wl,--enable-new-dtags -Wl,--exclude-libs,ALL' --x86asmexe=nasm",
+        "configurationFlags": {
+          "CONFIG_GPL": "0",
+          "CONFIG_NONFREE": "0",
+          "CONFIG_VERSION3": "0",
+          "CONFIG_NETWORK": "0"
+        },
+        "originalBuildLogs": [
+          {
+            "path": "docs/evidence/s1-native/logs/ffmpeg-x86_64-configure.log",
+            "bytes": 2941,
+            "sha256": "126c43c36b10d21fd83df33c22bfbf4704ad6ccb77e06469b61c23e708a96479"
+          },
+          {
+            "path": "docs/evidence/s1-native/logs/ffmpeg-x86_64-build.log",
+            "bytes": 25501,
+            "sha256": "635085b3e5e91a8236e35e014c863610349e43a1ec833fc3e40769c29057d864"
+          }
+        ],
+        "missingProductionWorkDirectory": "entry/src/main/cpp/thirdparty/_work/src/ffmpeg-9.0.2-x86_64",
+        "libraries": {
+          "libavcodec.so.63": {
+            "installedLibrary": {
+              "path": "entry/src/main/cpp/thirdparty/x86_64/lib/libavcodec.so.63",
+              "bytes": 5003368,
+              "sha256": "47d51b6d540d664954da5de3e63dea5d47a0a2c580260646571d6bf1aa26ee61"
+            },
+            "archivedLinkTargetLine": "LD\tlibavcodec/libavcodec.so.63",
+            "objectOutputsInHistoricalBuildLog": [
+              "libavcodec/aac/aacdec.o",
+              "libavcodec/aac/aacdec_ac.o",
+              "libavcodec/aac/aacdec_float.o",
+              "libavcodec/aac/aacdec_lpd.o",
+              "libavcodec/aac/aacdec_tab.o",
+              "libavcodec/aac/aacdec_usac.o",
+              "libavcodec/aac/aacdec_usac_mps212.o",
+              "libavcodec/aac_ac3_parser.o",
+              "libavcodec/aac_parser.o",
+              "libavcodec/aacps_common.o",
+              "libavcodec/aacps_float.o",
+              "libavcodec/aacpsdsp_float.o",
+              "libavcodec/aacsbr.o",
+              "libavcodec/aactab.o",
+              "libavcodec/ac3.o",
+              "libavcodec/ac3_channel_layout_tab.o",
+              "libavcodec/ac3_parser.o",
+              "libavcodec/ac3dec_data.o",
+              "libavcodec/ac3dec_float.o",
+              "libavcodec/ac3dsp.o",
+              "libavcodec/ac3tab.o",
+              "libavcodec/adts_header.o",
+              "libavcodec/adts_parser.o",
+              "libavcodec/allcodecs.o",
+              "libavcodec/aom_film_grain.o",
+              "libavcodec/atsc_a53.o",
+              "libavcodec/avcodec.o",
+              "libavcodec/avdct.o",
+              "libavcodec/bitstream.o",
+              "libavcodec/bitstream_filters.o",
+              "libavcodec/blockdsp.o",
+              "libavcodec/bsf.o",
+              "libavcodec/bsf/aac_adtstoasc.o",
+              "libavcodec/bsf/h264_mp4toannexb.o",
+              "libavcodec/bsf/hevc_mp4toannexb.o",
+              "libavcodec/bswapdsp.o",
+              "libavcodec/cabac.o",
+              "libavcodec/cbrt_data.o",
+              "libavcodec/cbrt_tablegen_common.o",
+              "libavcodec/codec_desc.o",
+              "libavcodec/codec_par.o",
+              "libavcodec/d3d11va.o",
+              "libavcodec/dca.o",
+              "libavcodec/dca_core.o",
+              "libavcodec/dca_exss.o",
+              "libavcodec/dca_lbr.o",
+              "libavcodec/dca_parser.o",
+              "libavcodec/dca_sample_rate_tab.o",
+              "libavcodec/dca_xll.o",
+              "libavcodec/dcadata.o",
+              "libavcodec/dcadct.o",
+              "libavcodec/dcadec.o",
+              "libavcodec/dcadsp.o",
+              "libavcodec/dcahuff.o",
+              "libavcodec/dct32_fixed.o",
+              "libavcodec/dct32_float.o",
+              "libavcodec/decode.o",
+              "libavcodec/dirac.o",
+              "libavcodec/dovi_rpu.o",
+              "libavcodec/dovi_rpudec.o",
+              "libavcodec/dv_profile.o",
+              "libavcodec/dvdsub.o",
+              "libavcodec/dvdsubdec.o",
+              "libavcodec/dynamic_hdr_vivid.o",
+              "libavcodec/eac3_data.o",
+              "libavcodec/encode.o",
+              "libavcodec/error_resilience.o",
+              "libavcodec/exif.o",
+              "libavcodec/faandct.o",
+              "libavcodec/faanidct.o",
+              "libavcodec/fdctdsp.o",
+              "libavcodec/flac.o",
+              "libavcodec/flac_parser.o",
+              "libavcodec/flacdata.o",
+              "libavcodec/flacdec.o",
+              "libavcodec/flacdsp.o",
+              "libavcodec/float_scalarproduct.o",
+              "libavcodec/fmtconvert.o",
+              "libavcodec/get_buffer.o",
+              "libavcodec/golomb.o",
+              "libavcodec/h263.o",
+              "libavcodec/h263data.o",
+              "libavcodec/h263dec.o",
+              "libavcodec/h263dsp.o",
+              "libavcodec/h2645_parse.o",
+              "libavcodec/h2645_sei.o",
+              "libavcodec/h2645_vui.o",
+              "libavcodec/h2645data.o",
+              "libavcodec/h264_cabac.o",
+              "libavcodec/h264_cavlc.o",
+              "libavcodec/h264_direct.o",
+              "libavcodec/h264_loopfilter.o",
+              "libavcodec/h264_mb.o",
+              "libavcodec/h264_parse.o",
+              "libavcodec/h264_parser.o",
+              "libavcodec/h264_picture.o",
+              "libavcodec/h264_ps.o",
+              "libavcodec/h264_refs.o",
+              "libavcodec/h264_sei.o",
+              "libavcodec/h264_slice.o",
+              "libavcodec/h264chroma.o",
+              "libavcodec/h264data.o",
+              "libavcodec/h264dec.o",
+              "libavcodec/h264dsp.o",
+              "libavcodec/h264idct.o",
+              "libavcodec/h264pred.o",
+              "libavcodec/h264qpel.o",
+              "libavcodec/h274.o",
+              "libavcodec/hevc/cabac.o",
+              "libavcodec/hevc/data.o",
+              "libavcodec/hevc/dsp.o",
+              "libavcodec/hevc/filter.o",
+              "libavcodec/hevc/hevcdec.o",
+              "libavcodec/hevc/mvs.o",
+              "libavcodec/hevc/parse.o",
+              "libavcodec/hevc/parser.o",
+              "libavcodec/hevc/pred.o",
+              "libavcodec/hevc/ps.o",
+              "libavcodec/hevc/refs.o",
+              "libavcodec/hevc/sei.o",
+              "libavcodec/hpeldsp.o",
+              "libavcodec/idctdsp.o",
+              "libavcodec/imgconvert.o",
+              "libavcodec/intrax8.o",
+              "libavcodec/intrax8dsp.o",
+              "libavcodec/ituh263dec.o",
+              "libavcodec/itut35.o",
+              "libavcodec/jfdctfst.o",
+              "libavcodec/jfdctint.o",
+              "libavcodec/jni.o",
+              "libavcodec/jrevdct.o",
+              "libavcodec/kbdwin.o",
+              "libavcodec/log2_tab.o",
+              "libavcodec/mathtables.o",
+              "libavcodec/me_cmp.o",
+              "libavcodec/mediacodec.o",
+              "libavcodec/mpeg12.o",
+              "libavcodec/mpeg12data.o",
+              "libavcodec/mpeg12dec.o",
+              "libavcodec/mpeg12framerate.o",
+              "libavcodec/mpeg4audio.o",
+              "libavcodec/mpeg4audio_sample_rates.o",
+              "libavcodec/mpeg4video.o",
+              "libavcodec/mpeg4video_parser.o",
+              "libavcodec/mpeg4videodec.o",
+              "libavcodec/mpeg4videodsp.o",
+              "libavcodec/mpeg_er.o",
+              "libavcodec/mpegaudio.o",
+              "libavcodec/mpegaudio_parser.o",
+              "libavcodec/mpegaudiodata.o",
+              "libavcodec/mpegaudiodec_common.o",
+              "libavcodec/mpegaudiodec_fixed.o",
+              "libavcodec/mpegaudiodecheader.o",
+              "libavcodec/mpegaudiodsp.o",
+              "libavcodec/mpegaudiodsp_data.o",
+              "libavcodec/mpegaudiodsp_fixed.o",
+              "libavcodec/mpegaudiodsp_float.o",
+              "libavcodec/mpegaudiotabs.o",
+              "libavcodec/mpegpicture.o",
+              "libavcodec/mpegutils.o",
+              "libavcodec/mpegvideo.o",
+              "libavcodec/mpegvideo_dec.o",
+              "libavcodec/mpegvideo_motion.o",
+              "libavcodec/mpegvideo_parser.o",
+              "libavcodec/mpegvideo_unquantize.o",
+              "libavcodec/mpegvideodata.o",
+              "libavcodec/msmpeg4_vc1_data.o",
+              "libavcodec/options.o",
+              "libavcodec/opus/celt.o",
+              "libavcodec/opus/dec.o",
+              "libavcodec/opus/dec_celt.o",
+              "libavcodec/opus/dsp.o",
+              "libavcodec/opus/frame_duration_tab.o",
+              "libavcodec/opus/parse.o",
+              "libavcodec/opus/parser.o",
+              "libavcodec/opus/pvq.o",
+              "libavcodec/opus/rc.o",
+              "libavcodec/opus/silk.o",
+              "libavcodec/opus/tab.o",
+              "libavcodec/packet.o",
+              "libavcodec/parser.o",
+              "libavcodec/parsers.o",
+              "libavcodec/pcm.o",
+              "libavcodec/pgssubdec.o",
+              "libavcodec/profiles.o",
+              "libavcodec/pthread.o",
+              "libavcodec/pthread_frame.o",
+              "libavcodec/pthread_slice.o",
+              "libavcodec/qpeldsp.o",
+              "libavcodec/qsv_api.o",
+              "libavcodec/raw.o",
+              "libavcodec/reverse.o",
+              "libavcodec/rl.o",
+              "libavcodec/rv34.o",
+              "libavcodec/rv34dsp.o",
+              "libavcodec/rv40.o",
+              "libavcodec/rv40dsp.o",
+              "libavcodec/sbrdsp.o",
+              "libavcodec/simple_idct.o",
+              "libavcodec/sinewin.o",
+              "libavcodec/startcode.o",
+              "libavcodec/synth_filter.o",
+              "libavcodec/threadprogress.o",
+              "libavcodec/tiff_common.o",
+              "libavcodec/timecode_internal.o",
+              "libavcodec/to_upper4.o",
+              "libavcodec/utils.o",
+              "libavcodec/vc1.o",
+              "libavcodec/vc1_block.o",
+              "libavcodec/vc1_loopfilter.o",
+              "libavcodec/vc1_mc.o",
+              "libavcodec/vc1_pred.o",
+              "libavcodec/vc1data.o",
+              "libavcodec/vc1dec.o",
+              "libavcodec/vc1dsp.o",
+              "libavcodec/version.o",
+              "libavcodec/videodsp.o",
+              "libavcodec/vlc.o",
+              "libavcodec/vorbis.o",
+              "libavcodec/vorbis_data.o",
+              "libavcodec/vorbis_parser.o",
+              "libavcodec/vorbisdec.o",
+              "libavcodec/vorbisdsp.o",
+              "libavcodec/wmv2data.o",
+              "libavcodec/wmv2dsp.o",
+              "libavcodec/x86/aacpsdsp.o",
+              "libavcodec/x86/aacpsdsp_init.o",
+              "libavcodec/x86/ac3dsp.o",
+              "libavcodec/x86/ac3dsp_downmix.o",
+              "libavcodec/x86/ac3dsp_init.o",
+              "libavcodec/x86/blockdsp.o",
+              "libavcodec/x86/blockdsp_init.o",
+              "libavcodec/x86/bswapdsp.o",
+              "libavcodec/x86/bswapdsp_init.o",
+              "libavcodec/x86/constants.o",
+              "libavcodec/x86/dcadsp.o",
+              "libavcodec/x86/dcadsp_init.o",
+              "libavcodec/x86/dct32.o",
+              "libavcodec/x86/fdct.o",
+              "libavcodec/x86/fdctdsp_init.o",
+              "libavcodec/x86/flacdsp.o",
+              "libavcodec/x86/flacdsp_init.o",
+              "libavcodec/x86/fmtconvert.o",
+              "libavcodec/x86/fmtconvert_init.o",
+              "libavcodec/x86/fpel.o",
+              "libavcodec/x86/h263_loopfilter.o",
+              "libavcodec/x86/h263dsp_init.o",
+              "libavcodec/x86/h264_chromamc.o",
+              "libavcodec/x86/h264_chromamc_10bit.o",
+              "libavcodec/x86/h264_deblock.o",
+              "libavcodec/x86/h264_deblock_10bit.o",
+              "libavcodec/x86/h264_idct.o",
+              "libavcodec/x86/h264_idct_10bit.o",
+              "libavcodec/x86/h264_intrapred.o",
+              "libavcodec/x86/h264_intrapred_10bit.o",
+              "libavcodec/x86/h264_intrapred_init.o",
+              "libavcodec/x86/h264_qpel.o",
+              "libavcodec/x86/h264_qpel_10bit.o",
+              "libavcodec/x86/h264_qpel_8bit.o",
+              "libavcodec/x86/h264_weight.o",
+              "libavcodec/x86/h264_weight_10bit.o",
+              "libavcodec/x86/h264chroma_init.o",
+              "libavcodec/x86/h264dsp_init.o",
+              "libavcodec/x86/h26x/h2656_inter.o",
+              "libavcodec/x86/h26x/h2656dsp.o",
+              "libavcodec/x86/hevc/add_res.o",
+              "libavcodec/x86/hevc/deblock.o",
+              "libavcodec/x86/hevc/dequant.o",
+              "libavcodec/x86/hevc/dsp_init.o",
+              "libavcodec/x86/hevc/idct.o",
+              "libavcodec/x86/hevc/mc.o",
+              "libavcodec/x86/hevc/sao.o",
+              "libavcodec/x86/hevc/sao_10bit.o",
+              "libavcodec/x86/hpeldsp.o",
+              "libavcodec/x86/hpeldsp_init.o",
+              "libavcodec/x86/idctdsp.o",
+              "libavcodec/x86/idctdsp_init.o",
+              "libavcodec/x86/imdct36.o",
+              "libavcodec/x86/me_cmp.o",
+              "libavcodec/x86/me_cmp_init.o",
+              "libavcodec/x86/mpeg4videodsp.o",
+              "libavcodec/x86/mpegaudiodsp.o",
+              "libavcodec/x86/mpegvideo.o",
+              "libavcodec/x86/opusdsp.o",
+              "libavcodec/x86/opusdsp_init.o",
+              "libavcodec/x86/qpel.o",
+              "libavcodec/x86/qpeldsp.o",
+              "libavcodec/x86/qpeldsp_init.o",
+              "libavcodec/x86/rv34dsp.o",
+              "libavcodec/x86/rv34dsp_init.o",
+              "libavcodec/x86/rv40dsp.o",
+              "libavcodec/x86/rv40dsp_init.o",
+              "libavcodec/x86/sbrdsp.o",
+              "libavcodec/x86/sbrdsp_init.o",
+              "libavcodec/x86/simple_idct10.o",
+              "libavcodec/x86/synth_filter.o",
+              "libavcodec/x86/synth_filter_init.o",
+              "libavcodec/x86/vc1dsp_init.o",
+              "libavcodec/x86/vc1dsp_loopfilter.o",
+              "libavcodec/x86/vc1dsp_mc.o",
+              "libavcodec/x86/vc1dsp_mmx.o",
+              "libavcodec/x86/videodsp.o",
+              "libavcodec/x86/videodsp_init.o",
+              "libavcodec/x86/vorbisdsp.o",
+              "libavcodec/x86/vorbisdsp_init.o",
+              "libavcodec/x86/xvididct.o",
+              "libavcodec/x86/xvididct_init.o",
+              "libavcodec/xiph.o",
+              "libavcodec/xvididct.o"
+            ],
+            "productionObjectBytesRetained": false,
+            "finalRelinkResponseFileRetained": false
+          },
+          "libavformat.so.63": {
+            "installedLibrary": {
+              "path": "entry/src/main/cpp/thirdparty/x86_64/lib/libavformat.so.63",
+              "bytes": 630024,
+              "sha256": "8e91ebfd0cb172466c8b2917afffce78266852834a2b6866a2fbd7599e20203b"
+            },
+            "archivedLinkTargetLine": "LD\tlibavformat/libavformat.so.63",
+            "objectOutputsInHistoricalBuildLog": [
+              "libavformat/aacdec.o",
+              "libavformat/ac3_channel_layout_tab.o",
+              "libavformat/allformats.o",
+              "libavformat/apetag.o",
+              "libavformat/asf.o",
+              "libavformat/asf_tags.o",
+              "libavformat/asfcrypt.o",
+              "libavformat/asfdec_f.o",
+              "libavformat/av1.o",
+              "libavformat/avformat.o",
+              "libavformat/avidec.o",
+              "libavformat/avio.o",
+              "libavformat/aviobuf.o",
+              "libavformat/avlanguage.o",
+              "libavformat/codecstring.o",
+              "libavformat/demux.o",
+              "libavformat/demux_utils.o",
+              "libavformat/dovi_isom.o",
+              "libavformat/dump.o",
+              "libavformat/dv.o",
+              "libavformat/dvdclut.o",
+              "libavformat/file.o",
+              "libavformat/flac_picture.o",
+              "libavformat/flacdec.o",
+              "libavformat/flvdec.o",
+              "libavformat/format.o",
+              "libavformat/h2645_parse.o",
+              "libavformat/iamf.o",
+              "libavformat/iamf_parse.o",
+              "libavformat/iamf_reader.o",
+              "libavformat/id3v1.o",
+              "libavformat/id3v2.o",
+              "libavformat/img2.o",
+              "libavformat/isom.o",
+              "libavformat/isom_tags.o",
+              "libavformat/lcevc.o",
+              "libavformat/lcevctab.o",
+              "libavformat/log2_tab.o",
+              "libavformat/matroska.o",
+              "libavformat/matroskadec.o",
+              "libavformat/metadata.o",
+              "libavformat/mov.o",
+              "libavformat/mov_chan.o",
+              "libavformat/mov_esds.o",
+              "libavformat/mp3dec.o",
+              "libavformat/mpeg.o",
+              "libavformat/mpeg4audio_sample_rates.o",
+              "libavformat/mpegaudiotabs.o",
+              "libavformat/mpegts.o",
+              "libavformat/mux.o",
+              "libavformat/mux_utils.o",
+              "libavformat/nal.o",
+              "libavformat/oggdec.o",
+              "libavformat/oggparsedirac.o",
+              "libavformat/oggparseflac.o",
+              "libavformat/oggparseogm.o",
+              "libavformat/oggparseopus.o",
+              "libavformat/oggparseskeleton.o",
+              "libavformat/oggparsespeex.o",
+              "libavformat/oggparsetheora.o",
+              "libavformat/oggparsevorbis.o",
+              "libavformat/oggparsevp8.o",
+              "libavformat/options.o",
+              "libavformat/os_support.o",
+              "libavformat/packet_list.o",
+              "libavformat/pcm.o",
+              "libavformat/protocols.o",
+              "libavformat/qtpalette.o",
+              "libavformat/rawdec.o",
+              "libavformat/replaygain.o",
+              "libavformat/riff.o",
+              "libavformat/riffdec.o",
+              "libavformat/rmsipr.o",
+              "libavformat/sdp.o",
+              "libavformat/seek.o",
+              "libavformat/subtitles.o",
+              "libavformat/supdec.o",
+              "libavformat/to_upper4.o",
+              "libavformat/url.o",
+              "libavformat/urldecode.o",
+              "libavformat/utils.o",
+              "libavformat/version.o",
+              "libavformat/vorbiscomment.o",
+              "libavformat/vpcc.o",
+              "libavformat/wavdec.o"
+            ],
+            "productionObjectBytesRetained": false,
+            "finalRelinkResponseFileRetained": false
+          },
+          "libavutil.so.61": {
+            "installedLibrary": {
+              "path": "entry/src/main/cpp/thirdparty/x86_64/lib/libavutil.so.61",
+              "bytes": 836992,
+              "sha256": "0172b5e23e54625f803af9ae151a0769f18be0dcd193d667157920155bb97001"
+            },
+            "archivedLinkTargetLine": "LD\tlibavutil/libavutil.so.61",
+            "objectOutputsInHistoricalBuildLog": [
+              "libavutil/adler32.o",
+              "libavutil/aes.o",
+              "libavutil/aes_ctr.o",
+              "libavutil/ambient_viewing_environment.o",
+              "libavutil/audio_fifo.o",
+              "libavutil/avsscanf.o",
+              "libavutil/avstring.o",
+              "libavutil/base64.o",
+              "libavutil/blowfish.o",
+              "libavutil/bprint.o",
+              "libavutil/buffer.o",
+              "libavutil/camellia.o",
+              "libavutil/cast5.o",
+              "libavutil/channel_layout.o",
+              "libavutil/container_fifo.o",
+              "libavutil/cpu.o",
+              "libavutil/crc.o",
+              "libavutil/csp.o",
+              "libavutil/des.o",
+              "libavutil/detection_bbox.o",
+              "libavutil/dict.o",
+              "libavutil/display.o",
+              "libavutil/dovi_meta.o",
+              "libavutil/downmix_info.o",
+              "libavutil/encryption_info.o",
+              "libavutil/error.o",
+              "libavutil/eval.o",
+              "libavutil/executor.o",
+              "libavutil/fifo.o",
+              "libavutil/file.o",
+              "libavutil/file_open.o",
+              "libavutil/film_grain_params.o",
+              "libavutil/fixed_dsp.o",
+              "libavutil/float_dsp.o",
+              "libavutil/float_scalarproduct.o",
+              "libavutil/frame.o",
+              "libavutil/hash.o",
+              "libavutil/hdr_dynamic_metadata.o",
+              "libavutil/hdr_dynamic_vivid_metadata.o",
+              "libavutil/hmac.o",
+              "libavutil/hwcontext.o",
+              "libavutil/hwcontext_stub.o",
+              "libavutil/iamf.o",
+              "libavutil/imgutils.o",
+              "libavutil/integer.o",
+              "libavutil/intmath.o",
+              "libavutil/lfg.o",
+              "libavutil/lls.o",
+              "libavutil/log.o",
+              "libavutil/log2_tab.o",
+              "libavutil/lzo.o",
+              "libavutil/mastering_display_metadata.o",
+              "libavutil/mathematics.o",
+              "libavutil/md5.o",
+              "libavutil/mem.o",
+              "libavutil/murmur3.o",
+              "libavutil/opt.o",
+              "libavutil/parseutils.o",
+              "libavutil/pixdesc.o",
+              "libavutil/pixelutils.o",
+              "libavutil/random_seed.o",
+              "libavutil/rational.o",
+              "libavutil/raw_color_params.o",
+              "libavutil/rc4.o",
+              "libavutil/refstruct.o",
+              "libavutil/reverse.o",
+              "libavutil/ripemd.o",
+              "libavutil/samplefmt.o",
+              "libavutil/sha.o",
+              "libavutil/sha512.o",
+              "libavutil/side_data.o",
+              "libavutil/slicethread.o",
+              "libavutil/spherical.o",
+              "libavutil/stereo3d.o",
+              "libavutil/tdrdi.o",
+              "libavutil/tea.o",
+              "libavutil/threadmessage.o",
+              "libavutil/time.o",
+              "libavutil/timecode.o",
+              "libavutil/timecode_internal.o",
+              "libavutil/timestamp.o",
+              "libavutil/tree.o",
+              "libavutil/twofish.o",
+              "libavutil/tx.o",
+              "libavutil/tx_double.o",
+              "libavutil/tx_float.o",
+              "libavutil/tx_int32.o",
+              "libavutil/utils.o",
+              "libavutil/uuid.o",
+              "libavutil/version.o",
+              "libavutil/video_enc_params.o",
+              "libavutil/video_hint.o",
+              "libavutil/x86/aes.o",
+              "libavutil/x86/aes_init.o",
+              "libavutil/x86/cpu.o",
+              "libavutil/x86/cpuid.o",
+              "libavutil/x86/crc.o",
+              "libavutil/x86/fixed_dsp.o",
+              "libavutil/x86/fixed_dsp_init.o",
+              "libavutil/x86/float_dsp.o",
+              "libavutil/x86/float_dsp_init.o",
+              "libavutil/x86/imgutils.o",
+              "libavutil/x86/imgutils_init.o",
+              "libavutil/x86/lls.o",
+              "libavutil/x86/lls_init.o",
+              "libavutil/x86/tx_float.o",
+              "libavutil/x86/tx_float_init.o",
+              "libavutil/xga_font_data.o",
+              "libavutil/xtea.o"
+            ],
+            "productionObjectBytesRetained": false,
+            "finalRelinkResponseFileRetained": false
+          },
+          "libswresample.so.7": {
+            "installedLibrary": {
+              "path": "entry/src/main/cpp/thirdparty/x86_64/lib/libswresample.so.7",
+              "bytes": 135656,
+              "sha256": "1e970938a61b34dacb83864c1adb24f1b39267238cb5f6ff0923c1cd0d166902"
+            },
+            "archivedLinkTargetLine": "LD\tlibswresample/libswresample.so.7",
+            "objectOutputsInHistoricalBuildLog": [
+              "libswresample/audioconvert.o",
+              "libswresample/dither.o",
+              "libswresample/log2_tab.o",
+              "libswresample/options.o",
+              "libswresample/rematrix.o",
+              "libswresample/resample.o",
+              "libswresample/resample_dsp.o",
+              "libswresample/swresample.o",
+              "libswresample/swresample_frame.o",
+              "libswresample/version.o",
+              "libswresample/x86/audio_convert.o",
+              "libswresample/x86/audio_convert_init.o",
+              "libswresample/x86/rematrix.o",
+              "libswresample/x86/rematrix_init.o",
+              "libswresample/x86/resample.o",
+              "libswresample/x86/resample_init.o"
+            ],
+            "productionObjectBytesRetained": false,
+            "finalRelinkResponseFileRetained": false
+          }
+        }
+      }
+    }
+  },
+  "historicalFixtureComparisons": [
+    {
+      "abi": "arm64-v8a",
+      "configureRecord": {
+        "path": ".tmp/ge4-hap-relink-20261123/native-rebuild/entry/src/main/cpp/thirdparty/_work/src/ffmpeg-9.0.2-arm64-v8a/ffbuild/config.log",
+        "bytes": 840321,
+        "sha256": "5d37a034fc9aff36d25eba17587f8fc8bbb6be64b4fd0a5cc4bc8ddf97a4a1c6"
+      },
+      "extraVersionArgument": "--extra-version=hyplayer-relink-fixture",
+      "outputsWithDifferentHashesFromProduction": {
+        "libavcodec.so.63": {
+          "path": ".tmp/ge4-hap-relink-20261123/native-rebuild/entry/src/main/cpp/thirdparty/_work/src/ffmpeg-9.0.2-arm64-v8a/libavcodec/libavcodec.so.63",
+          "bytes": 4188032,
+          "sha256": "4a4561506a4ab3c781fcbd76d14975e72cc718a812ac9e69b1a7eb4b967fa56f"
+        },
+        "libavformat.so.63": {
+          "path": ".tmp/ge4-hap-relink-20261123/native-rebuild/entry/src/main/cpp/thirdparty/_work/src/ffmpeg-9.0.2-arm64-v8a/libavformat/libavformat.so.63",
+          "bytes": 694976,
+          "sha256": "11a3b366feb6e678d588fb5ea859c045fe15c21dab8fed394c08031013dce553"
+        },
+        "libavutil.so.61": {
+          "path": ".tmp/ge4-hap-relink-20261123/native-rebuild/entry/src/main/cpp/thirdparty/_work/src/ffmpeg-9.0.2-arm64-v8a/libavutil/libavutil.so.61",
+          "bytes": 836504,
+          "sha256": "975d5bc2e74756ca55cd7ab7a0f1c92cac95c9e1a9c6a4d093b7d30bba63fd31"
+        },
+        "libswresample.so.7": {
+          "path": ".tmp/ge4-hap-relink-20261123/native-rebuild/entry/src/main/cpp/thirdparty/_work/src/ffmpeg-9.0.2-arm64-v8a/libswresample/libswresample.so.7",
+          "bytes": 115224,
+          "sha256": "37696566a2c2c44abe06136742a74d8793f227708acca90fbd4f41d81715dd35"
+        }
+      }
+    },
+    {
+      "abi": "arm64-v8a",
+      "configureRecord": {
+        "path": ".tmp/ge4-relink-proof/ffmpeg/entry/src/main/cpp/thirdparty/_work/src/ffmpeg-9.0.2-arm64-v8a/ffbuild/config.log",
+        "bytes": 807320,
+        "sha256": "a92a829c84b443de262f11be5d11c82269c096fc85b1673bc3fba45db6ff10ef"
+      },
+      "extraVersionArgument": "--extra-version=hyplayer-relink-fixture",
+      "outputsWithDifferentHashesFromProduction": {
+        "libavcodec.so.63": {
+          "path": ".tmp/ge4-relink-proof/ffmpeg/entry/src/main/cpp/thirdparty/_work/src/ffmpeg-9.0.2-arm64-v8a/libavcodec/libavcodec.so.63",
+          "bytes": 4187896,
+          "sha256": "bd3afd1d809bf995cb6ad68d4c39fd44ce71f2ad77ce3581f9702cf832bdfc14"
+        },
+        "libavformat.so.63": {
+          "path": ".tmp/ge4-relink-proof/ffmpeg/entry/src/main/cpp/thirdparty/_work/src/ffmpeg-9.0.2-arm64-v8a/libavformat/libavformat.so.63",
+          "bytes": 694896,
+          "sha256": "4e4d77ceeea54a6ad9abbc3419d9b689266f916f98cff326d22949cb90fed01f"
+        },
+        "libavutil.so.61": {
+          "path": ".tmp/ge4-relink-proof/ffmpeg/entry/src/main/cpp/thirdparty/_work/src/ffmpeg-9.0.2-arm64-v8a/libavutil/libavutil.so.61",
+          "bytes": 836424,
+          "sha256": "20fe2c2e384857667a499d2dda456d8abe6ae1b807664e8f99720975322a79c7"
+        },
+        "libswresample.so.7": {
+          "path": ".tmp/ge4-relink-proof/ffmpeg/entry/src/main/cpp/thirdparty/_work/src/ffmpeg-9.0.2-arm64-v8a/libswresample/libswresample.so.7",
+          "bytes": 115144,
+          "sha256": "bd4d501430520a623680b5894f5066d9a2915b079f19e024dffdad174c81d692"
+        }
+      }
+    },
+    {
+      "abi": "arm64-v8a",
+      "configureRecord": {
+        "path": ".tmp/ge4-relink-recheck/ffmpeg/entry/src/main/cpp/thirdparty/_work/src/ffmpeg-9.0.2-arm64-v8a/ffbuild/config.log",
+        "bytes": 811920,
+        "sha256": "e331be6f932d42fbcf1b4ec0a875e126fa65235715f74a23814494590e8f86a6"
+      },
+      "extraVersionArgument": "--extra-version=hyplayer-relink-fixture",
+      "outputsWithDifferentHashesFromProduction": {
+        "libavcodec.so.63": {
+          "path": ".tmp/ge4-relink-recheck/ffmpeg/entry/src/main/cpp/thirdparty/_work/src/ffmpeg-9.0.2-arm64-v8a/libavcodec/libavcodec.so.63",
+          "bytes": 4187896,
+          "sha256": "7e0f91d5602ac3e05c8e9d534e07b7c7631ee97f0d655752e9b9d9e6671f74cc"
+        },
+        "libavformat.so.63": {
+          "path": ".tmp/ge4-relink-recheck/ffmpeg/entry/src/main/cpp/thirdparty/_work/src/ffmpeg-9.0.2-arm64-v8a/libavformat/libavformat.so.63",
+          "bytes": 694912,
+          "sha256": "0e3be745518b04a73b7047ffb48d39929a2b3c72c21ddf415742d8c8f9f1b37b"
+        },
+        "libavutil.so.61": {
+          "path": ".tmp/ge4-relink-recheck/ffmpeg/entry/src/main/cpp/thirdparty/_work/src/ffmpeg-9.0.2-arm64-v8a/libavutil/libavutil.so.61",
+          "bytes": 836440,
+          "sha256": "1bc3fd0e190a8dbfe6960f22c4af3d315e8e8b8c5610b58dbf3787a7a23c6755"
+        },
+        "libswresample.so.7": {
+          "path": ".tmp/ge4-relink-recheck/ffmpeg/entry/src/main/cpp/thirdparty/_work/src/ffmpeg-9.0.2-arm64-v8a/libswresample/libswresample.so.7",
+          "bytes": 115160,
+          "sha256": "b511223b4d5fda6dbc472223bf3a61366b4b9724cc5695826060e3ef4f7f3bc2"
+        }
+      }
+    },
+    {
+      "abi": "x86_64",
+      "configureRecord": {
+        "path": ".tmp/ge4-x86-runtime/ffmpeg/entry/src/main/cpp/thirdparty/_work/src/ffmpeg-9.0.2-x86_64/ffbuild/config.log",
+        "bytes": 756725,
+        "sha256": "ffd446acaac3d7301e6b1395cd16dfca22571bffbeca960608fb0c74571cb8ef"
+      },
+      "extraVersionArgument": "--extra-version=hyplayer-relink-fixture",
+      "outputsWithDifferentHashesFromProduction": {
+        "libavcodec.so.63": {
+          "path": ".tmp/ge4-x86-runtime/ffmpeg/entry/src/main/cpp/thirdparty/_work/src/ffmpeg-9.0.2-x86_64/libavcodec/libavcodec.so.63",
+          "bytes": 5363880,
+          "sha256": "f6a8cd0924937288fbd0b32706d0f87260cf487454200d22ae7c5fef630856a4"
+        },
+        "libavformat.so.63": {
+          "path": ".tmp/ge4-x86-runtime/ffmpeg/entry/src/main/cpp/thirdparty/_work/src/ffmpeg-9.0.2-x86_64/libavformat/libavformat.so.63",
+          "bytes": 689960,
+          "sha256": "e4831a24ae2f99ff3a5d53d34318ca80b7051dc460e727a690c760ab6795f79a"
+        },
+        "libavutil.so.61": {
+          "path": ".tmp/ge4-x86-runtime/ffmpeg/entry/src/main/cpp/thirdparty/_work/src/ffmpeg-9.0.2-x86_64/libavutil/libavutil.so.61",
+          "bytes": 938200,
+          "sha256": "2523b5e114357e5cf0c7674c2a7a7b75eb19bc2e452daf31398041ed77b64058"
+        },
+        "libswresample.so.7": {
+          "path": ".tmp/ge4-x86-runtime/ffmpeg/entry/src/main/cpp/thirdparty/_work/src/ffmpeg-9.0.2-x86_64/libswresample/libswresample.so.7",
+          "bytes": 157512,
+          "sha256": "0d64a11b8035d859fe6c80f299265e2242116d2aef6edbe843b04ece00a75468"
+        }
+      }
+    }
+  ],
+  "appNativeBuild": {
+    "debug": {
+      "arm64-v8a": {
+        "graph": [
+          {
+            "path": "entry/.cxx/default/default/debug/arm64-v8a/build.ninja",
+            "bytes": 41357,
+            "sha256": "8d3a0f6cc8a9448e493a2c312755a13867daa6a08cd4d348ec553f150d2f3e18"
+          },
+          {
+            "path": "entry/.cxx/default/default/debug/arm64-v8a/CMakeFiles/rules.ninja",
+            "bytes": 4389,
+            "sha256": "05b637fef592ea3469d4dd7f8a61f51c8eb7207d90efd0885cf9445ccb0afc19"
+          },
+          {
+            "path": "entry/.cxx/default/default/debug/arm64-v8a/.ninja_log",
+            "bytes": 1963,
+            "sha256": "679c9eae2b8b09b952f590d18ea3c6daa326e51580d7dcdec61b7ff141572d67"
+          }
+        ],
+        "units": {
+          "libcapability.so": {
+            "workingDirectory": "entry/.cxx/default/default/debug/arm64-v8a",
+            "linkCommand": "C:\\WINDOWS\\system32\\cmd.exe /C \"cd . && \"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=aarch64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -fPIC -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O0 -g -fno-limit-debug-info  --rtlib=compiler-rt -fuse-ld=lld -static-libstdc++ -Wl,--build-id=sha1 -Wl,--warn-shared-textrel -Wl,--fatal-warnings -lunwind -Wl,--no-undefined -Qunused-arguments -Wl,-z,noexecstack   -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384 -shared -Wl,-soname,libcapability.so -o E:\\work\\project\\hy-player\\entry\\build\\default\\intermediates\\cmake\\default\\obj\\arm64-v8a\\libcapability.so CMakeFiles/capability.dir/napi_init.cpp.o CMakeFiles/capability.dir/capability_query.cpp.o  -lace_napi.z  -lhilog_ndk.z  -ldeviceinfo_ndk.z  -lnative_media_codecbase  -lnative_media_core  -lm && cd .\"",
+            "ninjaCommandHash": "924804670ab69c58",
+            "objects": [
+              {
+                "path": "entry/.cxx/default/default/debug/arm64-v8a/CMakeFiles/capability.dir/napi_init.cpp.o",
+                "bytes": 310968,
+                "sha256": "ad8d3dc94f10a0bc71b068b3f4a61e39a04f6f52ece2db0e5e5d0f344b8c2d1f",
+                "modified": "2026-11-23T22:05:38+08:00",
+                "ninjaCommandHash": "64bb4c64fc523c73",
+                "compileCommand": "\"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=aarch64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -Dcapability_EXPORTS -I\"E:/Program Files/Huawei/DevEco Studio/sdk/default/hms/native/sysroot/usr/include\" -IE:/work/project/hy-player/entry/src/main/cpp/capability -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O0 -g -fno-limit-debug-info  -std=c++17 -fPIC -Wall -Wextra -Werror=unguarded-availability -fvisibility=hidden -MD -MT CMakeFiles/capability.dir/napi_init.cpp.o -MF CMakeFiles\\capability.dir\\napi_init.cpp.o.d -o CMakeFiles/capability.dir/napi_init.cpp.o -c E:/work/project/hy-player/entry/src/main/cpp/capability/napi_init.cpp",
+                "source": {
+                  "path": "entry/src/main/cpp/capability/napi_init.cpp",
+                  "bytes": 10809,
+                  "sha256": "90c5cfd8091b219e5b8ed475d5386d5919d1e80aceeaa31a8ec72a39d6c48ff2"
+                }
+              },
+              {
+                "path": "entry/.cxx/default/default/debug/arm64-v8a/CMakeFiles/capability.dir/capability_query.cpp.o",
+                "bytes": 1469096,
+                "sha256": "c90585ba5ecc778c2feeed1611ea5c73527708dcca762bbfef2e8f48ca8580ce",
+                "modified": "2026-11-23T22:05:40+08:00",
+                "ninjaCommandHash": "f01a31ec2b940c62",
+                "compileCommand": "\"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=aarch64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -Dcapability_EXPORTS -I\"E:/Program Files/Huawei/DevEco Studio/sdk/default/hms/native/sysroot/usr/include\" -IE:/work/project/hy-player/entry/src/main/cpp/capability -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O0 -g -fno-limit-debug-info  -std=c++17 -fPIC -Wall -Wextra -Werror=unguarded-availability -fvisibility=hidden -MD -MT CMakeFiles/capability.dir/capability_query.cpp.o -MF CMakeFiles\\capability.dir\\capability_query.cpp.o.d -o CMakeFiles/capability.dir/capability_query.cpp.o -c E:/work/project/hy-player/entry/src/main/cpp/capability/capability_query.cpp",
+                "source": {
+                  "path": "entry/src/main/cpp/capability/capability_query.cpp",
+                  "bytes": 20268,
+                  "sha256": "6142740d14a001fc1bcb05b43abfa8f55f50d158afb2808d644d415c0c140f99"
+                }
+              }
+            ],
+            "sdkLinkInputs": {
+              "driverDryRun": "\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/ld.lld\" \"--sysroot=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" \"-EL\" \"--fix-cortex-a53-843419\" \"-z\" \"now\" \"-z\" \"relro\" \"-z\" \"max-page-size=4096\" \"--hash-style=gnu\" \"--hash-style=both\" \"--enable-new-dtags\" \"--eh-frame-hdr\" \"-m\" \"aarch64linux\" \"-shared\" \"-o\" \"E:\\\\work\\\\project\\\\hy-player\\\\entry\\\\build\\\\default\\\\intermediates\\\\cmake\\\\default\\\\obj\\\\arm64-v8a\\\\libcapability.so\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/crti.o\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtbegin.o\" \"-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos\" \"-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/\" \"-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/\" \"-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/\" \"--build-id=sha1\" \"--warn-shared-textrel\" \"--fatal-warnings\" \"-lunwind\" \"--no-undefined\" \"-z\" \"noexecstack\" \"-z\" \"max-page-size=16384\" \"-z\" \"common-page-size=16384\" \"-soname\" \"libcapability.so\" \"CMakeFiles/capability.dir/napi_init.cpp.o\" \"CMakeFiles/capability.dir/capability_query.cpp.o\" \"-lace_napi.z\" \"-lhilog_ndk.z\" \"-ldeviceinfo_ndk.z\" \"-lnative_media_codecbase\" \"-lnative_media_core\" \"-lm\" \"-Bstatic\" \"-lc++\" \"-lc++abi\" \"-lunwind\" \"-Bdynamic\" \"-lm\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a\" \"-l:libunwind.a\" \"-lc\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a\" \"-l:libunwind.a\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtend.o\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/crtn.o\"",
+              "archiveLookup": {
+                "-lc++": {
+                  "path": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++.a",
+                  "bytes": 29,
+                  "sha256": "52e59afca841c33337dc4b95d3bde412961cda1ea19aeaf6ac7d4a2b84f6f78d",
+                  "linkerScript": "INPUT(-lc++_static -lc++abi)",
+                  "scriptInputs": [
+                    {
+                      "path": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+                      "bytes": 10707806,
+                      "sha256": "016cdf33701e874169734023eaecedea901df60af0530d555e609f6e5383ce5b"
+                    },
+                    {
+                      "path": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++abi.a",
+                      "bytes": 2033792,
+                      "sha256": "7af98e184102fab2db92147174a7b2d9ccc3d60dfa76b0080961d027e078c813"
+                    }
+                  ]
+                },
+                "-lc++abi": {
+                  "path": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++abi.a",
+                  "bytes": 2033792,
+                  "sha256": "7af98e184102fab2db92147174a7b2d9ccc3d60dfa76b0080961d027e078c813"
+                },
+                "-l:libunwind.a": {
+                  "path": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libunwind.a",
+                  "bytes": 295834,
+                  "sha256": "36c3afeadfaab306eea0e8acff5cba213f30f6c76b5a196684aa108a05c42b1a"
+                }
+              },
+              "explicitSdkObjectsAndArchives": [
+                {
+                  "path": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtbegin.o",
+                  "bytes": 7632,
+                  "sha256": "e71299ccd36493ac83208d6b572a2af34867930d88f0897b84ffb0e299fb47b5"
+                },
+                {
+                  "path": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtend.o",
+                  "bytes": 3328,
+                  "sha256": "57947d3ba00d1992f8e594fff21b0f55bcd071e5e858d56b3027d913c193f03f"
+                },
+                {
+                  "path": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+                  "bytes": 1255214,
+                  "sha256": "51c8cc8882e15cf1ab9acc04a10f89cd6f970a95eb744154f85c725a2276379a"
+                },
+                {
+                  "path": "$SDK_NATIVE/sysroot/usr/lib/aarch64-linux-ohos/crti.o",
+                  "bytes": 3208,
+                  "sha256": "acd36f459fa8ec56d01790ee5bbb5502fe2a5b16176c8b054ee0b00aea5e4fc7"
+                },
+                {
+                  "path": "$SDK_NATIVE/sysroot/usr/lib/aarch64-linux-ohos/crtn.o",
+                  "bytes": 6344,
+                  "sha256": "44b9542e25012109ae5ad38b56889a2aa99f4690a4ea37795b1b769d43abe3e1"
+                }
+              ]
+            },
+            "packageBinding": {
+              "record": "Same-mode build window and logged Ninja inputs. Shared output path contains Release after the next build.",
+              "debugUnstrippedRetained": false
+            }
+          },
+          "libsubtitlepgs.so": {
+            "workingDirectory": "entry/.cxx/default/default/debug/arm64-v8a",
+            "linkCommand": "C:\\WINDOWS\\system32\\cmd.exe /C \"cd . && \"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=aarch64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -fPIC -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O0 -g -fno-limit-debug-info  --rtlib=compiler-rt -fuse-ld=lld -static-libstdc++ -Wl,--build-id=sha1 -Wl,--warn-shared-textrel -Wl,--fatal-warnings -lunwind -Wl,--no-undefined -Qunused-arguments -Wl,-z,noexecstack   -Xlinker -T -Xlinker E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/relro-padding.ld -Wl,-z,defs -Wl,-z,relro,-z,now -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384 -Wl,-z,noexecstack -shared -Wl,-soname,libsubtitlepgs.so -o E:\\work\\project\\hy-player\\entry\\build\\default\\intermediates\\cmake\\default\\obj\\arm64-v8a\\libsubtitlepgs.so subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o subtitlepgs/CMakeFiles/subtitlepgs.dir/VobSubPair.cpp.o subtitlepgs/CMakeFiles/subtitlepgs.dir/E_/work/project/hy-player/entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp.o  -Wl,-rpath,$ORIGIN  E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/lib/libavformat.so.63  E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/lib/libavcodec.so.63  E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/lib/libavutil.so.61  E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/lib/libswresample.so.7  -lace_napi.z  -lm && cd .\"",
+            "ninjaCommandHash": "2170f3de7f7b24df",
+            "objects": [
+              {
+                "path": "entry/.cxx/default/default/debug/arm64-v8a/subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o",
+                "bytes": 508088,
+                "sha256": "e8a12c83737a294da7e3df172e6efe6452ea56513182198e02db2ca84b488de0",
+                "modified": "2026-11-23T22:05:39+08:00",
+                "ninjaCommandHash": "b8e06d875dfa812e",
+                "compileCommand": "\"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=aarch64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -Dsubtitlepgs_EXPORTS -I\"E:/Program Files/Huawei/DevEco Studio/sdk/default/hms/native/sysroot/usr/include\" -IE:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../networkdemux -isystem E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/include -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O0 -g -fno-limit-debug-info  -std=c++17 -fPIC -Wall -Wextra -Werror=unguarded-availability -fvisibility=hidden -MD -MT subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o -MF subtitlepgs\\CMakeFiles\\subtitlepgs.dir\\PgsNapi.cpp.o.d -o subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o -c E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/PgsNapi.cpp",
+                "source": {
+                  "path": "entry/src/main/cpp/subtitlepgs/PgsNapi.cpp",
+                  "bytes": 12839,
+                  "sha256": "8365bb0c867f32ed2cdd5dfa9824272900222169c26208afac9ba2fe4c9b9327"
+                }
+              },
+              {
+                "path": "entry/.cxx/default/default/debug/arm64-v8a/subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o",
+                "bytes": 774928,
+                "sha256": "efa5251a9bee5375ffa5703b8a9ab6d5cc7310b4dde412a3da7a861356b2a266",
+                "modified": "2026-11-23T22:05:39+08:00",
+                "ninjaCommandHash": "20d7c90447317aa4",
+                "compileCommand": "\"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=aarch64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -Dsubtitlepgs_EXPORTS -I\"E:/Program Files/Huawei/DevEco Studio/sdk/default/hms/native/sysroot/usr/include\" -IE:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../networkdemux -isystem E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/include -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O0 -g -fno-limit-debug-info  -std=c++17 -fPIC -Wall -Wextra -Werror=unguarded-availability -fvisibility=hidden -MD -MT subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o -MF subtitlepgs\\CMakeFiles\\subtitlepgs.dir\\PgsTrack.cpp.o.d -o subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o -c E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/PgsTrack.cpp",
+                "source": {
+                  "path": "entry/src/main/cpp/subtitlepgs/PgsTrack.cpp",
+                  "bytes": 13313,
+                  "sha256": "bf3eaf37fe5beee76416a380856040ee8da3c2ad144d912fc2d5c76dfd55edfa"
+                }
+              },
+              {
+                "path": "entry/.cxx/default/default/debug/arm64-v8a/subtitlepgs/CMakeFiles/subtitlepgs.dir/VobSubPair.cpp.o",
+                "bytes": 785648,
+                "sha256": "ded8fb432a7b4704d7ea073312361919e3ea576f28743c15f9f02a768c9c223e",
+                "modified": "2026-11-23T22:05:39+08:00",
+                "ninjaCommandHash": "d84c5d3d8f2758be",
+                "compileCommand": "\"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=aarch64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -Dsubtitlepgs_EXPORTS -I\"E:/Program Files/Huawei/DevEco Studio/sdk/default/hms/native/sysroot/usr/include\" -IE:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../networkdemux -isystem E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/include -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O0 -g -fno-limit-debug-info  -std=c++17 -fPIC -Wall -Wextra -Werror=unguarded-availability -fvisibility=hidden -MD -MT subtitlepgs/CMakeFiles/subtitlepgs.dir/VobSubPair.cpp.o -MF subtitlepgs\\CMakeFiles\\subtitlepgs.dir\\VobSubPair.cpp.o.d -o subtitlepgs/CMakeFiles/subtitlepgs.dir/VobSubPair.cpp.o -c E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/VobSubPair.cpp",
+                "source": {
+                  "path": "entry/src/main/cpp/subtitlepgs/VobSubPair.cpp",
+                  "bytes": 23578,
+                  "sha256": "72685e067d5413addbf171883f0db7b79dfd1560ed1f577e31917d63f2403401"
+                }
+              },
+              {
+                "path": "entry/.cxx/default/default/debug/arm64-v8a/subtitlepgs/CMakeFiles/subtitlepgs.dir/E_/work/project/hy-player/entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp.o",
+                "bytes": 124448,
+                "sha256": "b754de432807b0343b77dee7983ea3ae8923e06b8bc55a89738442190b2a179c",
+                "modified": "2026-11-23T22:05:38+08:00",
+                "ninjaCommandHash": "35b4ce7ecd95dd79",
+                "compileCommand": "\"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=aarch64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -Dsubtitlepgs_EXPORTS -I\"E:/Program Files/Huawei/DevEco Studio/sdk/default/hms/native/sysroot/usr/include\" -IE:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../networkdemux -isystem E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/include -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O0 -g -fno-limit-debug-info  -std=c++17 -fPIC -Wall -Wextra -Werror=unguarded-availability -fvisibility=hidden -MD -MT subtitlepgs/CMakeFiles/subtitlepgs.dir/E_/work/project/hy-player/entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp.o -MF subtitlepgs\\CMakeFiles\\subtitlepgs.dir\\E_\\work\\project\\hy-player\\entry\\src\\main\\cpp\\networkdemux\\ReadOnlyAvio.cpp.o.d -o subtitlepgs/CMakeFiles/subtitlepgs.dir/E_/work/project/hy-player/entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp.o -c E:/work/project/hy-player/entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp",
+                "source": {
+                  "path": "entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp",
+                  "bytes": 3812,
+                  "sha256": "3ea8362da9accee93071560aa17be03325a6ff0f8def09c62932d4c7c39d24d0"
+                }
+              }
+            ],
+            "sdkLinkInputs": {
+              "driverDryRun": "\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/ld.lld\" \"--sysroot=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" \"-EL\" \"--fix-cortex-a53-843419\" \"-z\" \"now\" \"-z\" \"relro\" \"-z\" \"max-page-size=4096\" \"--hash-style=gnu\" \"--hash-style=both\" \"--enable-new-dtags\" \"--eh-frame-hdr\" \"-m\" \"aarch64linux\" \"-shared\" \"-o\" \"E:\\\\work\\\\project\\\\hy-player\\\\entry\\\\build\\\\default\\\\intermediates\\\\cmake\\\\default\\\\obj\\\\arm64-v8a\\\\libsubtitlepgs.so\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/crti.o\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtbegin.o\" \"-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos\" \"-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/\" \"-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/\" \"-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/\" \"--build-id=sha1\" \"--warn-shared-textrel\" \"--fatal-warnings\" \"-lunwind\" \"--no-undefined\" \"-z\" \"noexecstack\" \"-T\" \"E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/relro-padding.ld\" \"-z\" \"defs\" \"-z\" \"relro\" \"-z\" \"now\" \"-z\" \"max-page-size=16384\" \"-z\" \"common-page-size=16384\" \"-z\" \"noexecstack\" \"-soname\" \"libsubtitlepgs.so\" \"subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o\" \"subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o\" \"subtitlepgs/CMakeFiles/subtitlepgs.dir/VobSubPair.cpp.o\" \"subtitlepgs/CMakeFiles/subtitlepgs.dir/E_/work/project/hy-player/entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp.o\" \"-rpath\" \"\\$ORIGIN\" \"E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/lib/libavformat.so.63\" \"E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/lib/libavcodec.so.63\" \"E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/lib/libavutil.so.61\" \"E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/lib/libswresample.so.7\" \"-lace_napi.z\" \"-lm\" \"-Bstatic\" \"-lc++\" \"-lc++abi\" \"-lunwind\" \"-Bdynamic\" \"-lm\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a\" \"-l:libunwind.a\" \"-lc\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a\" \"-l:libunwind.a\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtend.o\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/crtn.o\"",
+              "archiveLookup": {
+                "-lc++": {
+                  "path": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++.a",
+                  "bytes": 29,
+                  "sha256": "52e59afca841c33337dc4b95d3bde412961cda1ea19aeaf6ac7d4a2b84f6f78d",
+                  "linkerScript": "INPUT(-lc++_static -lc++abi)",
+                  "scriptInputs": [
+                    {
+                      "path": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+                      "bytes": 10707806,
+                      "sha256": "016cdf33701e874169734023eaecedea901df60af0530d555e609f6e5383ce5b"
+                    },
+                    {
+                      "path": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++abi.a",
+                      "bytes": 2033792,
+                      "sha256": "7af98e184102fab2db92147174a7b2d9ccc3d60dfa76b0080961d027e078c813"
+                    }
+                  ]
+                },
+                "-lc++abi": {
+                  "path": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++abi.a",
+                  "bytes": 2033792,
+                  "sha256": "7af98e184102fab2db92147174a7b2d9ccc3d60dfa76b0080961d027e078c813"
+                },
+                "-l:libunwind.a": {
+                  "path": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libunwind.a",
+                  "bytes": 295834,
+                  "sha256": "36c3afeadfaab306eea0e8acff5cba213f30f6c76b5a196684aa108a05c42b1a"
+                }
+              },
+              "explicitSdkObjectsAndArchives": [
+                {
+                  "path": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtbegin.o",
+                  "bytes": 7632,
+                  "sha256": "e71299ccd36493ac83208d6b572a2af34867930d88f0897b84ffb0e299fb47b5"
+                },
+                {
+                  "path": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtend.o",
+                  "bytes": 3328,
+                  "sha256": "57947d3ba00d1992f8e594fff21b0f55bcd071e5e858d56b3027d913c193f03f"
+                },
+                {
+                  "path": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+                  "bytes": 1255214,
+                  "sha256": "51c8cc8882e15cf1ab9acc04a10f89cd6f970a95eb744154f85c725a2276379a"
+                },
+                {
+                  "path": "$SDK_NATIVE/sysroot/usr/lib/aarch64-linux-ohos/crti.o",
+                  "bytes": 3208,
+                  "sha256": "acd36f459fa8ec56d01790ee5bbb5502fe2a5b16176c8b054ee0b00aea5e4fc7"
+                },
+                {
+                  "path": "$SDK_NATIVE/sysroot/usr/lib/aarch64-linux-ohos/crtn.o",
+                  "bytes": 6344,
+                  "sha256": "44b9542e25012109ae5ad38b56889a2aa99f4690a4ea37795b1b769d43abe3e1"
+                }
+              ]
+            },
+            "packageBinding": {
+              "record": "Same-mode build window and logged Ninja inputs. Shared output path contains Release after the next build.",
+              "debugUnstrippedRetained": false
+            }
+          }
+        }
+      },
+      "x86_64": {
+        "graph": [
+          {
+            "path": "entry/.cxx/default/default/debug/x86_64/build.ninja",
+            "bytes": 41228,
+            "sha256": "3c62f6537aee2e4746e609eab1ef34821b9a3610cd79710342ffa37e92a63b36"
+          },
+          {
+            "path": "entry/.cxx/default/default/debug/x86_64/CMakeFiles/rules.ninja",
+            "bytes": 4382,
+            "sha256": "60aa3dda7e70f695bd03f09cac90a2654783ca0638a01e95f78bfc20bfa03709"
+          },
+          {
+            "path": "entry/.cxx/default/default/debug/x86_64/.ninja_log",
+            "bytes": 1949,
+            "sha256": "ed42c36f312f8b676f429e3407043c62d23b2aea685e27ab4647e4b70cec7284"
+          }
+        ],
+        "units": {
+          "libcapability.so": {
+            "workingDirectory": "entry/.cxx/default/default/debug/x86_64",
+            "linkCommand": "C:\\WINDOWS\\system32\\cmd.exe /C \"cd . && \"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=x86_64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -fPIC -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O0 -g -fno-limit-debug-info  --rtlib=compiler-rt -fuse-ld=lld -static-libstdc++ -Wl,--build-id=sha1 -Wl,--warn-shared-textrel -Wl,--fatal-warnings -lunwind -Wl,--no-undefined -Qunused-arguments -Wl,-z,noexecstack   -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384 -shared -Wl,-soname,libcapability.so -o E:\\work\\project\\hy-player\\entry\\build\\default\\intermediates\\cmake\\default\\obj\\x86_64\\libcapability.so CMakeFiles/capability.dir/napi_init.cpp.o CMakeFiles/capability.dir/capability_query.cpp.o  -lace_napi.z  -lhilog_ndk.z  -ldeviceinfo_ndk.z  -lnative_media_codecbase  -lnative_media_core  -lm && cd .\"",
+            "ninjaCommandHash": "dda7efcdb21d3741",
+            "objects": [
+              {
+                "path": "entry/.cxx/default/default/debug/x86_64/CMakeFiles/capability.dir/napi_init.cpp.o",
+                "bytes": 305216,
+                "sha256": "ee7f193695f76674118f165f9c090112cbc341535eabc225385634f14ee05980",
+                "modified": "2026-11-23T22:05:38+08:00",
+                "ninjaCommandHash": "3b27994bfa1e340",
+                "compileCommand": "\"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=x86_64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -Dcapability_EXPORTS -I\"E:/Program Files/Huawei/DevEco Studio/sdk/default/hms/native/sysroot/usr/include\" -IE:/work/project/hy-player/entry/src/main/cpp/capability -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O0 -g -fno-limit-debug-info  -std=c++17 -fPIC -Wall -Wextra -Werror=unguarded-availability -fvisibility=hidden -MD -MT CMakeFiles/capability.dir/napi_init.cpp.o -MF CMakeFiles\\capability.dir\\napi_init.cpp.o.d -o CMakeFiles/capability.dir/napi_init.cpp.o -c E:/work/project/hy-player/entry/src/main/cpp/capability/napi_init.cpp",
+                "source": {
+                  "path": "entry/src/main/cpp/capability/napi_init.cpp",
+                  "bytes": 10809,
+                  "sha256": "90c5cfd8091b219e5b8ed475d5386d5919d1e80aceeaa31a8ec72a39d6c48ff2"
+                }
+              },
+              {
+                "path": "entry/.cxx/default/default/debug/x86_64/CMakeFiles/capability.dir/capability_query.cpp.o",
+                "bytes": 1417032,
+                "sha256": "786b05c3786fa6f7c6fdfcab7bf548e9849c04c9c856a02ccfb9bc58729f240f",
+                "modified": "2026-11-23T22:05:40+08:00",
+                "ninjaCommandHash": "b275256289a2f1c9",
+                "compileCommand": "\"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=x86_64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -Dcapability_EXPORTS -I\"E:/Program Files/Huawei/DevEco Studio/sdk/default/hms/native/sysroot/usr/include\" -IE:/work/project/hy-player/entry/src/main/cpp/capability -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O0 -g -fno-limit-debug-info  -std=c++17 -fPIC -Wall -Wextra -Werror=unguarded-availability -fvisibility=hidden -MD -MT CMakeFiles/capability.dir/capability_query.cpp.o -MF CMakeFiles\\capability.dir\\capability_query.cpp.o.d -o CMakeFiles/capability.dir/capability_query.cpp.o -c E:/work/project/hy-player/entry/src/main/cpp/capability/capability_query.cpp",
+                "source": {
+                  "path": "entry/src/main/cpp/capability/capability_query.cpp",
+                  "bytes": 20268,
+                  "sha256": "6142740d14a001fc1bcb05b43abfa8f55f50d158afb2808d644d415c0c140f99"
+                }
+              }
+            ],
+            "sdkLinkInputs": {
+              "driverDryRun": "\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/ld.lld\" \"--sysroot=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" \"-z\" \"now\" \"-z\" \"relro\" \"-z\" \"max-page-size=4096\" \"--hash-style=gnu\" \"--hash-style=both\" \"--enable-new-dtags\" \"--eh-frame-hdr\" \"-m\" \"elf_x86_64\" \"-shared\" \"-o\" \"E:\\\\work\\\\project\\\\hy-player\\\\entry\\\\build\\\\default\\\\intermediates\\\\cmake\\\\default\\\\obj\\\\x86_64\\\\libcapability.so\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/x86_64-linux-ohos/crti.o\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtbegin.o\" \"-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos\" \"-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/\" \"-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/\" \"-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/x86_64-linux-ohos/\" \"--build-id=sha1\" \"--warn-shared-textrel\" \"--fatal-warnings\" \"-lunwind\" \"--no-undefined\" \"-z\" \"noexecstack\" \"-z\" \"max-page-size=16384\" \"-z\" \"common-page-size=16384\" \"-soname\" \"libcapability.so\" \"CMakeFiles/capability.dir/napi_init.cpp.o\" \"CMakeFiles/capability.dir/capability_query.cpp.o\" \"-lace_napi.z\" \"-lhilog_ndk.z\" \"-ldeviceinfo_ndk.z\" \"-lnative_media_codecbase\" \"-lnative_media_core\" \"-lm\" \"-Bstatic\" \"-lc++\" \"-lc++abi\" \"-lunwind\" \"-Bdynamic\" \"-lm\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/libclang_rt.builtins.a\" \"-l:libunwind.a\" \"-lc\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/libclang_rt.builtins.a\" \"-l:libunwind.a\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtend.o\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/x86_64-linux-ohos/crtn.o\"",
+              "archiveLookup": {
+                "-lc++": {
+                  "path": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++.a",
+                  "bytes": 29,
+                  "sha256": "52e59afca841c33337dc4b95d3bde412961cda1ea19aeaf6ac7d4a2b84f6f78d",
+                  "linkerScript": "INPUT(-lc++_static -lc++abi)",
+                  "scriptInputs": [
+                    {
+                      "path": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+                      "bytes": 10552248,
+                      "sha256": "b2018780e31cccd0a9bbbbb008bd5fa68d875aac1bec3842eb89deedaf534a48"
+                    },
+                    {
+                      "path": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++abi.a",
+                      "bytes": 1967182,
+                      "sha256": "607f6d84ce0752957b95e6b9015da7c5c6186436e26cb002a7c25420ffbf7dda"
+                    }
+                  ]
+                },
+                "-lc++abi": {
+                  "path": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++abi.a",
+                  "bytes": 1967182,
+                  "sha256": "607f6d84ce0752957b95e6b9015da7c5c6186436e26cb002a7c25420ffbf7dda"
+                },
+                "-l:libunwind.a": {
+                  "path": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libunwind.a",
+                  "bytes": 287500,
+                  "sha256": "a96d8685f7b4fcba2399d2f158a6d22a01830bb0dece5f91dc256567b1178e3e"
+                }
+              },
+              "explicitSdkObjectsAndArchives": [
+                {
+                  "path": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtbegin.o",
+                  "bytes": 6496,
+                  "sha256": "f053494359789a99cd64f709dba8dfd345fb2f831b1538462043e99cbbb3bb10"
+                },
+                {
+                  "path": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtend.o",
+                  "bytes": 2920,
+                  "sha256": "414e0b399d14b967ea4c844ef432149993616590387014638a6c873405d532fe"
+                },
+                {
+                  "path": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/libclang_rt.builtins.a",
+                  "bytes": 989842,
+                  "sha256": "9bd08450da8961ff98e3c796cb128edaa5d121fb0dda8a6e38bfddb3572e86c8"
+                },
+                {
+                  "path": "$SDK_NATIVE/sysroot/usr/lib/x86_64-linux-ohos/crti.o",
+                  "bytes": 2808,
+                  "sha256": "29d0321f194b54e8ff23058d06c665a5fc1e8c863a557b4f5171ed4068de5e1f"
+                },
+                {
+                  "path": "$SDK_NATIVE/sysroot/usr/lib/x86_64-linux-ohos/crtn.o",
+                  "bytes": 5656,
+                  "sha256": "708600077f3110973eeb02f2e34ad98993a3b5b539cea39b2ab86c5bd2c3317e"
+                }
+              ]
+            },
+            "packageBinding": {
+              "record": "Same-mode build window and logged Ninja inputs. Shared output path contains Release after the next build.",
+              "debugUnstrippedRetained": false
+            }
+          },
+          "libsubtitlepgs.so": {
+            "workingDirectory": "entry/.cxx/default/default/debug/x86_64",
+            "linkCommand": "C:\\WINDOWS\\system32\\cmd.exe /C \"cd . && \"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=x86_64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -fPIC -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O0 -g -fno-limit-debug-info  --rtlib=compiler-rt -fuse-ld=lld -static-libstdc++ -Wl,--build-id=sha1 -Wl,--warn-shared-textrel -Wl,--fatal-warnings -lunwind -Wl,--no-undefined -Qunused-arguments -Wl,-z,noexecstack   -Xlinker -T -Xlinker E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/relro-padding.ld -Wl,-z,defs -Wl,-z,relro,-z,now -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384 -Wl,-z,noexecstack -shared -Wl,-soname,libsubtitlepgs.so -o E:\\work\\project\\hy-player\\entry\\build\\default\\intermediates\\cmake\\default\\obj\\x86_64\\libsubtitlepgs.so subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o subtitlepgs/CMakeFiles/subtitlepgs.dir/VobSubPair.cpp.o subtitlepgs/CMakeFiles/subtitlepgs.dir/E_/work/project/hy-player/entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp.o  -Wl,-rpath,$ORIGIN  E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/lib/libavformat.so.63  E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/lib/libavcodec.so.63  E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/lib/libavutil.so.61  E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/lib/libswresample.so.7  -lace_napi.z  -lm && cd .\"",
+            "ninjaCommandHash": "a881dfe95911945a",
+            "objects": [
+              {
+                "path": "entry/.cxx/default/default/debug/x86_64/subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o",
+                "bytes": 491024,
+                "sha256": "bf4f7390f8862bc9889ecb20d2c21ce952a38b85dabf4fb1fb506d6d4783b5f3",
+                "modified": "2026-11-23T22:05:39+08:00",
+                "ninjaCommandHash": "8d9c00808fd997c",
+                "compileCommand": "\"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=x86_64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -Dsubtitlepgs_EXPORTS -I\"E:/Program Files/Huawei/DevEco Studio/sdk/default/hms/native/sysroot/usr/include\" -IE:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../networkdemux -isystem E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/include -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O0 -g -fno-limit-debug-info  -std=c++17 -fPIC -Wall -Wextra -Werror=unguarded-availability -fvisibility=hidden -MD -MT subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o -MF subtitlepgs\\CMakeFiles\\subtitlepgs.dir\\PgsNapi.cpp.o.d -o subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o -c E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/PgsNapi.cpp",
+                "source": {
+                  "path": "entry/src/main/cpp/subtitlepgs/PgsNapi.cpp",
+                  "bytes": 12839,
+                  "sha256": "8365bb0c867f32ed2cdd5dfa9824272900222169c26208afac9ba2fe4c9b9327"
+                }
+              },
+              {
+                "path": "entry/.cxx/default/default/debug/x86_64/subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o",
+                "bytes": 749504,
+                "sha256": "18f5d8164714ba5519b8c02ae56c440d6772e1a2dc01ca6d6afe22dfad4ef39b",
+                "modified": "2026-11-23T22:05:39+08:00",
+                "ninjaCommandHash": "bfcd053882d3d9c3",
+                "compileCommand": "\"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=x86_64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -Dsubtitlepgs_EXPORTS -I\"E:/Program Files/Huawei/DevEco Studio/sdk/default/hms/native/sysroot/usr/include\" -IE:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../networkdemux -isystem E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/include -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O0 -g -fno-limit-debug-info  -std=c++17 -fPIC -Wall -Wextra -Werror=unguarded-availability -fvisibility=hidden -MD -MT subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o -MF subtitlepgs\\CMakeFiles\\subtitlepgs.dir\\PgsTrack.cpp.o.d -o subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o -c E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/PgsTrack.cpp",
+                "source": {
+                  "path": "entry/src/main/cpp/subtitlepgs/PgsTrack.cpp",
+                  "bytes": 13313,
+                  "sha256": "bf3eaf37fe5beee76416a380856040ee8da3c2ad144d912fc2d5c76dfd55edfa"
+                }
+              },
+              {
+                "path": "entry/.cxx/default/default/debug/x86_64/subtitlepgs/CMakeFiles/subtitlepgs.dir/VobSubPair.cpp.o",
+                "bytes": 758136,
+                "sha256": "cb2e3f05cf9bfd2be708b5c564fb76b57da65c8f7a1a81b981eb71569c8dcf82",
+                "modified": "2026-11-23T22:05:39+08:00",
+                "ninjaCommandHash": "748a5c034bf3308f",
+                "compileCommand": "\"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=x86_64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -Dsubtitlepgs_EXPORTS -I\"E:/Program Files/Huawei/DevEco Studio/sdk/default/hms/native/sysroot/usr/include\" -IE:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../networkdemux -isystem E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/include -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O0 -g -fno-limit-debug-info  -std=c++17 -fPIC -Wall -Wextra -Werror=unguarded-availability -fvisibility=hidden -MD -MT subtitlepgs/CMakeFiles/subtitlepgs.dir/VobSubPair.cpp.o -MF subtitlepgs\\CMakeFiles\\subtitlepgs.dir\\VobSubPair.cpp.o.d -o subtitlepgs/CMakeFiles/subtitlepgs.dir/VobSubPair.cpp.o -c E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/VobSubPair.cpp",
+                "source": {
+                  "path": "entry/src/main/cpp/subtitlepgs/VobSubPair.cpp",
+                  "bytes": 23578,
+                  "sha256": "72685e067d5413addbf171883f0db7b79dfd1560ed1f577e31917d63f2403401"
+                }
+              },
+              {
+                "path": "entry/.cxx/default/default/debug/x86_64/subtitlepgs/CMakeFiles/subtitlepgs.dir/E_/work/project/hy-player/entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp.o",
+                "bytes": 119824,
+                "sha256": "607b34af72ce9d0f1ed3f126d703b4fa8ee542005a3dcb74ec80db4ec2230a84",
+                "modified": "2026-11-23T22:05:38+08:00",
+                "ninjaCommandHash": "f1d1a0bfc208eca3",
+                "compileCommand": "\"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=x86_64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -Dsubtitlepgs_EXPORTS -I\"E:/Program Files/Huawei/DevEco Studio/sdk/default/hms/native/sysroot/usr/include\" -IE:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../networkdemux -isystem E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/include -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O0 -g -fno-limit-debug-info  -std=c++17 -fPIC -Wall -Wextra -Werror=unguarded-availability -fvisibility=hidden -MD -MT subtitlepgs/CMakeFiles/subtitlepgs.dir/E_/work/project/hy-player/entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp.o -MF subtitlepgs\\CMakeFiles\\subtitlepgs.dir\\E_\\work\\project\\hy-player\\entry\\src\\main\\cpp\\networkdemux\\ReadOnlyAvio.cpp.o.d -o subtitlepgs/CMakeFiles/subtitlepgs.dir/E_/work/project/hy-player/entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp.o -c E:/work/project/hy-player/entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp",
+                "source": {
+                  "path": "entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp",
+                  "bytes": 3812,
+                  "sha256": "3ea8362da9accee93071560aa17be03325a6ff0f8def09c62932d4c7c39d24d0"
+                }
+              }
+            ],
+            "sdkLinkInputs": {
+              "driverDryRun": "\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/ld.lld\" \"--sysroot=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" \"-z\" \"now\" \"-z\" \"relro\" \"-z\" \"max-page-size=4096\" \"--hash-style=gnu\" \"--hash-style=both\" \"--enable-new-dtags\" \"--eh-frame-hdr\" \"-m\" \"elf_x86_64\" \"-shared\" \"-o\" \"E:\\\\work\\\\project\\\\hy-player\\\\entry\\\\build\\\\default\\\\intermediates\\\\cmake\\\\default\\\\obj\\\\x86_64\\\\libsubtitlepgs.so\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/x86_64-linux-ohos/crti.o\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtbegin.o\" \"-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos\" \"-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/\" \"-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/\" \"-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/x86_64-linux-ohos/\" \"--build-id=sha1\" \"--warn-shared-textrel\" \"--fatal-warnings\" \"-lunwind\" \"--no-undefined\" \"-z\" \"noexecstack\" \"-T\" \"E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/relro-padding.ld\" \"-z\" \"defs\" \"-z\" \"relro\" \"-z\" \"now\" \"-z\" \"max-page-size=16384\" \"-z\" \"common-page-size=16384\" \"-z\" \"noexecstack\" \"-soname\" \"libsubtitlepgs.so\" \"subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o\" \"subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o\" \"subtitlepgs/CMakeFiles/subtitlepgs.dir/VobSubPair.cpp.o\" \"subtitlepgs/CMakeFiles/subtitlepgs.dir/E_/work/project/hy-player/entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp.o\" \"-rpath\" \"\\$ORIGIN\" \"E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/lib/libavformat.so.63\" \"E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/lib/libavcodec.so.63\" \"E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/lib/libavutil.so.61\" \"E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/lib/libswresample.so.7\" \"-lace_napi.z\" \"-lm\" \"-Bstatic\" \"-lc++\" \"-lc++abi\" \"-lunwind\" \"-Bdynamic\" \"-lm\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/libclang_rt.builtins.a\" \"-l:libunwind.a\" \"-lc\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/libclang_rt.builtins.a\" \"-l:libunwind.a\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtend.o\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/x86_64-linux-ohos/crtn.o\"",
+              "archiveLookup": {
+                "-lc++": {
+                  "path": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++.a",
+                  "bytes": 29,
+                  "sha256": "52e59afca841c33337dc4b95d3bde412961cda1ea19aeaf6ac7d4a2b84f6f78d",
+                  "linkerScript": "INPUT(-lc++_static -lc++abi)",
+                  "scriptInputs": [
+                    {
+                      "path": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+                      "bytes": 10552248,
+                      "sha256": "b2018780e31cccd0a9bbbbb008bd5fa68d875aac1bec3842eb89deedaf534a48"
+                    },
+                    {
+                      "path": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++abi.a",
+                      "bytes": 1967182,
+                      "sha256": "607f6d84ce0752957b95e6b9015da7c5c6186436e26cb002a7c25420ffbf7dda"
+                    }
+                  ]
+                },
+                "-lc++abi": {
+                  "path": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++abi.a",
+                  "bytes": 1967182,
+                  "sha256": "607f6d84ce0752957b95e6b9015da7c5c6186436e26cb002a7c25420ffbf7dda"
+                },
+                "-l:libunwind.a": {
+                  "path": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libunwind.a",
+                  "bytes": 287500,
+                  "sha256": "a96d8685f7b4fcba2399d2f158a6d22a01830bb0dece5f91dc256567b1178e3e"
+                }
+              },
+              "explicitSdkObjectsAndArchives": [
+                {
+                  "path": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtbegin.o",
+                  "bytes": 6496,
+                  "sha256": "f053494359789a99cd64f709dba8dfd345fb2f831b1538462043e99cbbb3bb10"
+                },
+                {
+                  "path": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtend.o",
+                  "bytes": 2920,
+                  "sha256": "414e0b399d14b967ea4c844ef432149993616590387014638a6c873405d532fe"
+                },
+                {
+                  "path": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/libclang_rt.builtins.a",
+                  "bytes": 989842,
+                  "sha256": "9bd08450da8961ff98e3c796cb128edaa5d121fb0dda8a6e38bfddb3572e86c8"
+                },
+                {
+                  "path": "$SDK_NATIVE/sysroot/usr/lib/x86_64-linux-ohos/crti.o",
+                  "bytes": 2808,
+                  "sha256": "29d0321f194b54e8ff23058d06c665a5fc1e8c863a557b4f5171ed4068de5e1f"
+                },
+                {
+                  "path": "$SDK_NATIVE/sysroot/usr/lib/x86_64-linux-ohos/crtn.o",
+                  "bytes": 5656,
+                  "sha256": "708600077f3110973eeb02f2e34ad98993a3b5b539cea39b2ab86c5bd2c3317e"
+                }
+              ]
+            },
+            "packageBinding": {
+              "record": "Same-mode build window and logged Ninja inputs. Shared output path contains Release after the next build.",
+              "debugUnstrippedRetained": false
+            }
+          }
+        }
+      }
+    },
+    "release": {
+      "arm64-v8a": {
+        "graph": [
+          {
+            "path": "entry/.cxx/default/default/release/arm64-v8a/build.ninja",
+            "bytes": 41271,
+            "sha256": "65cad4c93758bbcc55a957d7b38ab5a45233cf3d291b962eb60cc98d1dc7917d"
+          },
+          {
+            "path": "entry/.cxx/default/default/release/arm64-v8a/CMakeFiles/rules.ninja",
+            "bytes": 4401,
+            "sha256": "843c11ab34b7263cfab37fa3667e80c8c52f65379d6da9c30b6f955a7318d908"
+          },
+          {
+            "path": "entry/.cxx/default/default/release/arm64-v8a/.ninja_log",
+            "bytes": 1964,
+            "sha256": "dd0a8e68007a140f2c01a08eda83335b4d47e19414d9f1635baf76bd7f15bef8"
+          }
+        ],
+        "units": {
+          "libcapability.so": {
+            "workingDirectory": "entry/.cxx/default/default/release/arm64-v8a",
+            "linkCommand": "C:\\WINDOWS\\system32\\cmd.exe /C \"cd . && \"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=aarch64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -fPIC -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O2 -DNDEBUG  --rtlib=compiler-rt -fuse-ld=lld -static-libstdc++ -Wl,--build-id=sha1 -Wl,--warn-shared-textrel -Wl,--fatal-warnings -lunwind -Wl,--no-undefined -Qunused-arguments -Wl,-z,noexecstack   -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384 -shared -Wl,-soname,libcapability.so -o E:\\work\\project\\hy-player\\entry\\build\\default\\intermediates\\cmake\\default\\obj\\arm64-v8a\\libcapability.so CMakeFiles/capability.dir/napi_init.cpp.o CMakeFiles/capability.dir/capability_query.cpp.o  -lace_napi.z  -lhilog_ndk.z  -ldeviceinfo_ndk.z  -lnative_media_codecbase  -lnative_media_core  -lm && cd .\"",
+            "ninjaCommandHash": "39d4925832211d08",
+            "objects": [
+              {
+                "path": "entry/.cxx/default/default/release/arm64-v8a/CMakeFiles/capability.dir/napi_init.cpp.o",
+                "bytes": 29224,
+                "sha256": "1f634dc98a7ba53ee540c5bfdc6420d878b738f6bc3b6b9f3114370a756af6aa",
+                "modified": "2026-11-23T22:07:01+08:00",
+                "ninjaCommandHash": "d88adb9213582437",
+                "compileCommand": "\"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=aarch64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -Dcapability_EXPORTS -I\"E:/Program Files/Huawei/DevEco Studio/sdk/default/hms/native/sysroot/usr/include\" -IE:/work/project/hy-player/entry/src/main/cpp/capability -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O2 -DNDEBUG  -std=c++17 -fPIC -Wall -Wextra -Werror=unguarded-availability -fvisibility=hidden -MD -MT CMakeFiles/capability.dir/napi_init.cpp.o -MF CMakeFiles\\capability.dir\\napi_init.cpp.o.d -o CMakeFiles/capability.dir/napi_init.cpp.o -c E:/work/project/hy-player/entry/src/main/cpp/capability/napi_init.cpp",
+                "source": {
+                  "path": "entry/src/main/cpp/capability/napi_init.cpp",
+                  "bytes": 10809,
+                  "sha256": "90c5cfd8091b219e5b8ed475d5386d5919d1e80aceeaa31a8ec72a39d6c48ff2"
+                }
+              },
+              {
+                "path": "entry/.cxx/default/default/release/arm64-v8a/CMakeFiles/capability.dir/capability_query.cpp.o",
+                "bytes": 65280,
+                "sha256": "8803760aba6510f949f4a9bfab7fc8b89d4413a90f5d408b38d01aa6a6d6e1b0",
+                "modified": "2026-11-23T22:07:03+08:00",
+                "ninjaCommandHash": "b4ae4f71753d6b09",
+                "compileCommand": "\"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=aarch64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -Dcapability_EXPORTS -I\"E:/Program Files/Huawei/DevEco Studio/sdk/default/hms/native/sysroot/usr/include\" -IE:/work/project/hy-player/entry/src/main/cpp/capability -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O2 -DNDEBUG  -std=c++17 -fPIC -Wall -Wextra -Werror=unguarded-availability -fvisibility=hidden -MD -MT CMakeFiles/capability.dir/capability_query.cpp.o -MF CMakeFiles\\capability.dir\\capability_query.cpp.o.d -o CMakeFiles/capability.dir/capability_query.cpp.o -c E:/work/project/hy-player/entry/src/main/cpp/capability/capability_query.cpp",
+                "source": {
+                  "path": "entry/src/main/cpp/capability/capability_query.cpp",
+                  "bytes": 20268,
+                  "sha256": "6142740d14a001fc1bcb05b43abfa8f55f50d158afb2808d644d415c0c140f99"
+                }
+              }
+            ],
+            "sdkLinkInputs": {
+              "driverDryRun": "\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/ld.lld\" \"--sysroot=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" \"-EL\" \"--fix-cortex-a53-843419\" \"-z\" \"now\" \"-z\" \"relro\" \"-z\" \"max-page-size=4096\" \"--hash-style=gnu\" \"--hash-style=both\" \"--enable-new-dtags\" \"--eh-frame-hdr\" \"-m\" \"aarch64linux\" \"-shared\" \"-o\" \"E:\\\\work\\\\project\\\\hy-player\\\\entry\\\\build\\\\default\\\\intermediates\\\\cmake\\\\default\\\\obj\\\\arm64-v8a\\\\libcapability.so\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/crti.o\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtbegin.o\" \"-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos\" \"-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/\" \"-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/\" \"-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/\" \"--build-id=sha1\" \"--warn-shared-textrel\" \"--fatal-warnings\" \"-lunwind\" \"--no-undefined\" \"-z\" \"noexecstack\" \"-z\" \"max-page-size=16384\" \"-z\" \"common-page-size=16384\" \"-soname\" \"libcapability.so\" \"CMakeFiles/capability.dir/napi_init.cpp.o\" \"CMakeFiles/capability.dir/capability_query.cpp.o\" \"-lace_napi.z\" \"-lhilog_ndk.z\" \"-ldeviceinfo_ndk.z\" \"-lnative_media_codecbase\" \"-lnative_media_core\" \"-lm\" \"-Bstatic\" \"-lc++\" \"-lc++abi\" \"-lunwind\" \"-Bdynamic\" \"-lm\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a\" \"-l:libunwind.a\" \"-lc\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a\" \"-l:libunwind.a\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtend.o\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/crtn.o\"",
+              "archiveLookup": {
+                "-lc++": {
+                  "path": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++.a",
+                  "bytes": 29,
+                  "sha256": "52e59afca841c33337dc4b95d3bde412961cda1ea19aeaf6ac7d4a2b84f6f78d",
+                  "linkerScript": "INPUT(-lc++_static -lc++abi)",
+                  "scriptInputs": [
+                    {
+                      "path": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+                      "bytes": 10707806,
+                      "sha256": "016cdf33701e874169734023eaecedea901df60af0530d555e609f6e5383ce5b"
+                    },
+                    {
+                      "path": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++abi.a",
+                      "bytes": 2033792,
+                      "sha256": "7af98e184102fab2db92147174a7b2d9ccc3d60dfa76b0080961d027e078c813"
+                    }
+                  ]
+                },
+                "-lc++abi": {
+                  "path": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++abi.a",
+                  "bytes": 2033792,
+                  "sha256": "7af98e184102fab2db92147174a7b2d9ccc3d60dfa76b0080961d027e078c813"
+                },
+                "-l:libunwind.a": {
+                  "path": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libunwind.a",
+                  "bytes": 295834,
+                  "sha256": "36c3afeadfaab306eea0e8acff5cba213f30f6c76b5a196684aa108a05c42b1a"
+                }
+              },
+              "explicitSdkObjectsAndArchives": [
+                {
+                  "path": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtbegin.o",
+                  "bytes": 7632,
+                  "sha256": "e71299ccd36493ac83208d6b572a2af34867930d88f0897b84ffb0e299fb47b5"
+                },
+                {
+                  "path": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtend.o",
+                  "bytes": 3328,
+                  "sha256": "57947d3ba00d1992f8e594fff21b0f55bcd071e5e858d56b3027d913c193f03f"
+                },
+                {
+                  "path": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+                  "bytes": 1255214,
+                  "sha256": "51c8cc8882e15cf1ab9acc04a10f89cd6f970a95eb744154f85c725a2276379a"
+                },
+                {
+                  "path": "$SDK_NATIVE/sysroot/usr/lib/aarch64-linux-ohos/crti.o",
+                  "bytes": 3208,
+                  "sha256": "acd36f459fa8ec56d01790ee5bbb5502fe2a5b16176c8b054ee0b00aea5e4fc7"
+                },
+                {
+                  "path": "$SDK_NATIVE/sysroot/usr/lib/aarch64-linux-ohos/crtn.o",
+                  "bytes": 6344,
+                  "sha256": "44b9542e25012109ae5ad38b56889a2aa99f4690a4ea37795b1b769d43abe3e1"
+                }
+              ]
+            },
+            "packageBinding": {
+              "unstripped": {
+                "path": "entry/build/default/intermediates/cmake/default/obj/arm64-v8a/libcapability.so",
+                "bytes": 2020888,
+                "sha256": "53074b779506554012a299e90728dccf20ea962ef23f982c75925ab5c329f54c"
+              },
+              "hvigorStripped": {
+                "path": "entry/build/default/intermediates/stripped_native_libs/default/arm64-v8a/libcapability.so",
+                "bytes": 396136,
+                "sha256": "ead800f6ae9bedebed1c5a5d134fb2f9a76b76e657fa2c8b950e358cb1e2b4b1"
+              },
+              "stdoutStripFlag": "--strip-all",
+              "stripMatchesHap": true
+            }
+          },
+          "libsubtitlepgs.so": {
+            "workingDirectory": "entry/.cxx/default/default/release/arm64-v8a",
+            "linkCommand": "C:\\WINDOWS\\system32\\cmd.exe /C \"cd . && \"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=aarch64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -fPIC -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O2 -DNDEBUG  --rtlib=compiler-rt -fuse-ld=lld -static-libstdc++ -Wl,--build-id=sha1 -Wl,--warn-shared-textrel -Wl,--fatal-warnings -lunwind -Wl,--no-undefined -Qunused-arguments -Wl,-z,noexecstack   -Xlinker -T -Xlinker E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/relro-padding.ld -Wl,-z,defs -Wl,-z,relro,-z,now -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384 -Wl,-z,noexecstack -shared -Wl,-soname,libsubtitlepgs.so -o E:\\work\\project\\hy-player\\entry\\build\\default\\intermediates\\cmake\\default\\obj\\arm64-v8a\\libsubtitlepgs.so subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o subtitlepgs/CMakeFiles/subtitlepgs.dir/VobSubPair.cpp.o subtitlepgs/CMakeFiles/subtitlepgs.dir/E_/work/project/hy-player/entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp.o  -Wl,-rpath,$ORIGIN  E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/lib/libavformat.so.63  E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/lib/libavcodec.so.63  E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/lib/libavutil.so.61  E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/lib/libswresample.so.7  -lace_napi.z  -lm && cd .\"",
+            "ninjaCommandHash": "2e7fce72df00236f",
+            "objects": [
+              {
+                "path": "entry/.cxx/default/default/release/arm64-v8a/subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o",
+                "bytes": 47144,
+                "sha256": "d9775fc112c1a419b34cf57af80f952e0a8a54daac8f7344f25d09ad6517f52a",
+                "modified": "2026-11-23T22:07:02+08:00",
+                "ninjaCommandHash": "d9a7490622c83da3",
+                "compileCommand": "\"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=aarch64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -Dsubtitlepgs_EXPORTS -I\"E:/Program Files/Huawei/DevEco Studio/sdk/default/hms/native/sysroot/usr/include\" -IE:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../networkdemux -isystem E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/include -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O2 -DNDEBUG  -std=c++17 -fPIC -Wall -Wextra -Werror=unguarded-availability -fvisibility=hidden -MD -MT subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o -MF subtitlepgs\\CMakeFiles\\subtitlepgs.dir\\PgsNapi.cpp.o.d -o subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o -c E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/PgsNapi.cpp",
+                "source": {
+                  "path": "entry/src/main/cpp/subtitlepgs/PgsNapi.cpp",
+                  "bytes": 12839,
+                  "sha256": "8365bb0c867f32ed2cdd5dfa9824272900222169c26208afac9ba2fe4c9b9327"
+                }
+              },
+              {
+                "path": "entry/.cxx/default/default/release/arm64-v8a/subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o",
+                "bytes": 37280,
+                "sha256": "6bb1b193bfc526769e17793182b2ead585353a7ec5d7d0bbd8fa1afbb5299a5f",
+                "modified": "2026-11-23T22:07:01+08:00",
+                "ninjaCommandHash": "86f532cdfbaf5c95",
+                "compileCommand": "\"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=aarch64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -Dsubtitlepgs_EXPORTS -I\"E:/Program Files/Huawei/DevEco Studio/sdk/default/hms/native/sysroot/usr/include\" -IE:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../networkdemux -isystem E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/include -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O2 -DNDEBUG  -std=c++17 -fPIC -Wall -Wextra -Werror=unguarded-availability -fvisibility=hidden -MD -MT subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o -MF subtitlepgs\\CMakeFiles\\subtitlepgs.dir\\PgsTrack.cpp.o.d -o subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o -c E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/PgsTrack.cpp",
+                "source": {
+                  "path": "entry/src/main/cpp/subtitlepgs/PgsTrack.cpp",
+                  "bytes": 13313,
+                  "sha256": "bf3eaf37fe5beee76416a380856040ee8da3c2ad144d912fc2d5c76dfd55edfa"
+                }
+              },
+              {
+                "path": "entry/.cxx/default/default/release/arm64-v8a/subtitlepgs/CMakeFiles/subtitlepgs.dir/VobSubPair.cpp.o",
+                "bytes": 52560,
+                "sha256": "e37ad2b9241d59ebb545c3a5b529abeff02fd7e8916e0e376c19bde1f0813f07",
+                "modified": "2026-11-23T22:07:02+08:00",
+                "ninjaCommandHash": "2a63c2347e1f3665",
+                "compileCommand": "\"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=aarch64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -Dsubtitlepgs_EXPORTS -I\"E:/Program Files/Huawei/DevEco Studio/sdk/default/hms/native/sysroot/usr/include\" -IE:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../networkdemux -isystem E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/include -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O2 -DNDEBUG  -std=c++17 -fPIC -Wall -Wextra -Werror=unguarded-availability -fvisibility=hidden -MD -MT subtitlepgs/CMakeFiles/subtitlepgs.dir/VobSubPair.cpp.o -MF subtitlepgs\\CMakeFiles\\subtitlepgs.dir\\VobSubPair.cpp.o.d -o subtitlepgs/CMakeFiles/subtitlepgs.dir/VobSubPair.cpp.o -c E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/VobSubPair.cpp",
+                "source": {
+                  "path": "entry/src/main/cpp/subtitlepgs/VobSubPair.cpp",
+                  "bytes": 23578,
+                  "sha256": "72685e067d5413addbf171883f0db7b79dfd1560ed1f577e31917d63f2403401"
+                }
+              },
+              {
+                "path": "entry/.cxx/default/default/release/arm64-v8a/subtitlepgs/CMakeFiles/subtitlepgs.dir/E_/work/project/hy-player/entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp.o",
+                "bytes": 8632,
+                "sha256": "f7713b381714618547a26613c4c0f13809c908911fbfe4a55d557bbd7cc8e070",
+                "modified": "2026-11-23T22:07:00+08:00",
+                "ninjaCommandHash": "d2952b9604a0e3f9",
+                "compileCommand": "\"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=aarch64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -Dsubtitlepgs_EXPORTS -I\"E:/Program Files/Huawei/DevEco Studio/sdk/default/hms/native/sysroot/usr/include\" -IE:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../networkdemux -isystem E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/include -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O2 -DNDEBUG  -std=c++17 -fPIC -Wall -Wextra -Werror=unguarded-availability -fvisibility=hidden -MD -MT subtitlepgs/CMakeFiles/subtitlepgs.dir/E_/work/project/hy-player/entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp.o -MF subtitlepgs\\CMakeFiles\\subtitlepgs.dir\\E_\\work\\project\\hy-player\\entry\\src\\main\\cpp\\networkdemux\\ReadOnlyAvio.cpp.o.d -o subtitlepgs/CMakeFiles/subtitlepgs.dir/E_/work/project/hy-player/entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp.o -c E:/work/project/hy-player/entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp",
+                "source": {
+                  "path": "entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp",
+                  "bytes": 3812,
+                  "sha256": "3ea8362da9accee93071560aa17be03325a6ff0f8def09c62932d4c7c39d24d0"
+                }
+              }
+            ],
+            "sdkLinkInputs": {
+              "driverDryRun": "\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/ld.lld\" \"--sysroot=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" \"-EL\" \"--fix-cortex-a53-843419\" \"-z\" \"now\" \"-z\" \"relro\" \"-z\" \"max-page-size=4096\" \"--hash-style=gnu\" \"--hash-style=both\" \"--enable-new-dtags\" \"--eh-frame-hdr\" \"-m\" \"aarch64linux\" \"-shared\" \"-o\" \"E:\\\\work\\\\project\\\\hy-player\\\\entry\\\\build\\\\default\\\\intermediates\\\\cmake\\\\default\\\\obj\\\\arm64-v8a\\\\libsubtitlepgs.so\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/crti.o\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtbegin.o\" \"-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos\" \"-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/\" \"-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/\" \"-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/\" \"--build-id=sha1\" \"--warn-shared-textrel\" \"--fatal-warnings\" \"-lunwind\" \"--no-undefined\" \"-z\" \"noexecstack\" \"-T\" \"E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/relro-padding.ld\" \"-z\" \"defs\" \"-z\" \"relro\" \"-z\" \"now\" \"-z\" \"max-page-size=16384\" \"-z\" \"common-page-size=16384\" \"-z\" \"noexecstack\" \"-soname\" \"libsubtitlepgs.so\" \"subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o\" \"subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o\" \"subtitlepgs/CMakeFiles/subtitlepgs.dir/VobSubPair.cpp.o\" \"subtitlepgs/CMakeFiles/subtitlepgs.dir/E_/work/project/hy-player/entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp.o\" \"-rpath\" \"\\$ORIGIN\" \"E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/lib/libavformat.so.63\" \"E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/lib/libavcodec.so.63\" \"E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/lib/libavutil.so.61\" \"E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/lib/libswresample.so.7\" \"-lace_napi.z\" \"-lm\" \"-Bstatic\" \"-lc++\" \"-lc++abi\" \"-lunwind\" \"-Bdynamic\" \"-lm\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a\" \"-l:libunwind.a\" \"-lc\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a\" \"-l:libunwind.a\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtend.o\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/crtn.o\"",
+              "archiveLookup": {
+                "-lc++": {
+                  "path": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++.a",
+                  "bytes": 29,
+                  "sha256": "52e59afca841c33337dc4b95d3bde412961cda1ea19aeaf6ac7d4a2b84f6f78d",
+                  "linkerScript": "INPUT(-lc++_static -lc++abi)",
+                  "scriptInputs": [
+                    {
+                      "path": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+                      "bytes": 10707806,
+                      "sha256": "016cdf33701e874169734023eaecedea901df60af0530d555e609f6e5383ce5b"
+                    },
+                    {
+                      "path": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++abi.a",
+                      "bytes": 2033792,
+                      "sha256": "7af98e184102fab2db92147174a7b2d9ccc3d60dfa76b0080961d027e078c813"
+                    }
+                  ]
+                },
+                "-lc++abi": {
+                  "path": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++abi.a",
+                  "bytes": 2033792,
+                  "sha256": "7af98e184102fab2db92147174a7b2d9ccc3d60dfa76b0080961d027e078c813"
+                },
+                "-l:libunwind.a": {
+                  "path": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libunwind.a",
+                  "bytes": 295834,
+                  "sha256": "36c3afeadfaab306eea0e8acff5cba213f30f6c76b5a196684aa108a05c42b1a"
+                }
+              },
+              "explicitSdkObjectsAndArchives": [
+                {
+                  "path": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtbegin.o",
+                  "bytes": 7632,
+                  "sha256": "e71299ccd36493ac83208d6b572a2af34867930d88f0897b84ffb0e299fb47b5"
+                },
+                {
+                  "path": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtend.o",
+                  "bytes": 3328,
+                  "sha256": "57947d3ba00d1992f8e594fff21b0f55bcd071e5e858d56b3027d913c193f03f"
+                },
+                {
+                  "path": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+                  "bytes": 1255214,
+                  "sha256": "51c8cc8882e15cf1ab9acc04a10f89cd6f970a95eb744154f85c725a2276379a"
+                },
+                {
+                  "path": "$SDK_NATIVE/sysroot/usr/lib/aarch64-linux-ohos/crti.o",
+                  "bytes": 3208,
+                  "sha256": "acd36f459fa8ec56d01790ee5bbb5502fe2a5b16176c8b054ee0b00aea5e4fc7"
+                },
+                {
+                  "path": "$SDK_NATIVE/sysroot/usr/lib/aarch64-linux-ohos/crtn.o",
+                  "bytes": 6344,
+                  "sha256": "44b9542e25012109ae5ad38b56889a2aa99f4690a4ea37795b1b769d43abe3e1"
+                }
+              ]
+            },
+            "packageBinding": {
+              "unstripped": {
+                "path": "entry/build/default/intermediates/cmake/default/obj/arm64-v8a/libsubtitlepgs.so",
+                "bytes": 2479632,
+                "sha256": "05212adfddf1eafdba009ca545d0b169cc19672418dc68c7a9f140938416e27e"
+              },
+              "hvigorStripped": {
+                "path": "entry/build/default/intermediates/stripped_native_libs/default/arm64-v8a/libsubtitlepgs.so",
+                "bytes": 461240,
+                "sha256": "0fcc2a5c0546f68888c6b74708e2254be99bbbc979d5dd31864e69e92d314adb"
+              },
+              "stdoutStripFlag": "--strip-all",
+              "stripMatchesHap": true
+            }
+          }
+        }
+      },
+      "x86_64": {
+        "graph": [
+          {
+            "path": "entry/.cxx/default/default/release/x86_64/build.ninja",
+            "bytes": 41142,
+            "sha256": "f4e98ae50a5b29d173a9d30e50157c98e539ad4f4e4c404cf607f729e77ab7a6"
+          },
+          {
+            "path": "entry/.cxx/default/default/release/x86_64/CMakeFiles/rules.ninja",
+            "bytes": 4394,
+            "sha256": "00927b879696cb951e6de4a4e91bf6ed2d2870c8ad702a9f533e6d32a28eb2a3"
+          },
+          {
+            "path": "entry/.cxx/default/default/release/x86_64/.ninja_log",
+            "bytes": 1950,
+            "sha256": "6700b4b789b97ba755fb199f0f571f25a06724f4003f301f45f93aab5ee9cfce"
+          }
+        ],
+        "units": {
+          "libcapability.so": {
+            "workingDirectory": "entry/.cxx/default/default/release/x86_64",
+            "linkCommand": "C:\\WINDOWS\\system32\\cmd.exe /C \"cd . && \"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=x86_64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -fPIC -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O2 -DNDEBUG  --rtlib=compiler-rt -fuse-ld=lld -static-libstdc++ -Wl,--build-id=sha1 -Wl,--warn-shared-textrel -Wl,--fatal-warnings -lunwind -Wl,--no-undefined -Qunused-arguments -Wl,-z,noexecstack   -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384 -shared -Wl,-soname,libcapability.so -o E:\\work\\project\\hy-player\\entry\\build\\default\\intermediates\\cmake\\default\\obj\\x86_64\\libcapability.so CMakeFiles/capability.dir/napi_init.cpp.o CMakeFiles/capability.dir/capability_query.cpp.o  -lace_napi.z  -lhilog_ndk.z  -ldeviceinfo_ndk.z  -lnative_media_codecbase  -lnative_media_core  -lm && cd .\"",
+            "ninjaCommandHash": "219b027b2f658516",
+            "objects": [
+              {
+                "path": "entry/.cxx/default/default/release/x86_64/CMakeFiles/capability.dir/napi_init.cpp.o",
+                "bytes": 29264,
+                "sha256": "878da7f40be72e7a36e6e806811d3107d4b4b4ffb94e6f3bb434ca034d195e6d",
+                "modified": "2026-11-23T22:07:01+08:00",
+                "ninjaCommandHash": "209200bd9201e3b4",
+                "compileCommand": "\"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=x86_64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -Dcapability_EXPORTS -I\"E:/Program Files/Huawei/DevEco Studio/sdk/default/hms/native/sysroot/usr/include\" -IE:/work/project/hy-player/entry/src/main/cpp/capability -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O2 -DNDEBUG  -std=c++17 -fPIC -Wall -Wextra -Werror=unguarded-availability -fvisibility=hidden -MD -MT CMakeFiles/capability.dir/napi_init.cpp.o -MF CMakeFiles\\capability.dir\\napi_init.cpp.o.d -o CMakeFiles/capability.dir/napi_init.cpp.o -c E:/work/project/hy-player/entry/src/main/cpp/capability/napi_init.cpp",
+                "source": {
+                  "path": "entry/src/main/cpp/capability/napi_init.cpp",
+                  "bytes": 10809,
+                  "sha256": "90c5cfd8091b219e5b8ed475d5386d5919d1e80aceeaa31a8ec72a39d6c48ff2"
+                }
+              },
+              {
+                "path": "entry/.cxx/default/default/release/x86_64/CMakeFiles/capability.dir/capability_query.cpp.o",
+                "bytes": 70464,
+                "sha256": "3add7df92be1f0dfec9abde263ff00dd15ee90ffe3d24b729a12781c604be68b",
+                "modified": "2026-11-23T22:07:03+08:00",
+                "ninjaCommandHash": "5a59d3690dd4ed9",
+                "compileCommand": "\"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=x86_64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -Dcapability_EXPORTS -I\"E:/Program Files/Huawei/DevEco Studio/sdk/default/hms/native/sysroot/usr/include\" -IE:/work/project/hy-player/entry/src/main/cpp/capability -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O2 -DNDEBUG  -std=c++17 -fPIC -Wall -Wextra -Werror=unguarded-availability -fvisibility=hidden -MD -MT CMakeFiles/capability.dir/capability_query.cpp.o -MF CMakeFiles\\capability.dir\\capability_query.cpp.o.d -o CMakeFiles/capability.dir/capability_query.cpp.o -c E:/work/project/hy-player/entry/src/main/cpp/capability/capability_query.cpp",
+                "source": {
+                  "path": "entry/src/main/cpp/capability/capability_query.cpp",
+                  "bytes": 20268,
+                  "sha256": "6142740d14a001fc1bcb05b43abfa8f55f50d158afb2808d644d415c0c140f99"
+                }
+              }
+            ],
+            "sdkLinkInputs": {
+              "driverDryRun": "\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/ld.lld\" \"--sysroot=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" \"-z\" \"now\" \"-z\" \"relro\" \"-z\" \"max-page-size=4096\" \"--hash-style=gnu\" \"--hash-style=both\" \"--enable-new-dtags\" \"--eh-frame-hdr\" \"-m\" \"elf_x86_64\" \"-shared\" \"-o\" \"E:\\\\work\\\\project\\\\hy-player\\\\entry\\\\build\\\\default\\\\intermediates\\\\cmake\\\\default\\\\obj\\\\x86_64\\\\libcapability.so\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/x86_64-linux-ohos/crti.o\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtbegin.o\" \"-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos\" \"-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/\" \"-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/\" \"-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/x86_64-linux-ohos/\" \"--build-id=sha1\" \"--warn-shared-textrel\" \"--fatal-warnings\" \"-lunwind\" \"--no-undefined\" \"-z\" \"noexecstack\" \"-z\" \"max-page-size=16384\" \"-z\" \"common-page-size=16384\" \"-soname\" \"libcapability.so\" \"CMakeFiles/capability.dir/napi_init.cpp.o\" \"CMakeFiles/capability.dir/capability_query.cpp.o\" \"-lace_napi.z\" \"-lhilog_ndk.z\" \"-ldeviceinfo_ndk.z\" \"-lnative_media_codecbase\" \"-lnative_media_core\" \"-lm\" \"-Bstatic\" \"-lc++\" \"-lc++abi\" \"-lunwind\" \"-Bdynamic\" \"-lm\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/libclang_rt.builtins.a\" \"-l:libunwind.a\" \"-lc\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/libclang_rt.builtins.a\" \"-l:libunwind.a\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtend.o\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/x86_64-linux-ohos/crtn.o\"",
+              "archiveLookup": {
+                "-lc++": {
+                  "path": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++.a",
+                  "bytes": 29,
+                  "sha256": "52e59afca841c33337dc4b95d3bde412961cda1ea19aeaf6ac7d4a2b84f6f78d",
+                  "linkerScript": "INPUT(-lc++_static -lc++abi)",
+                  "scriptInputs": [
+                    {
+                      "path": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+                      "bytes": 10552248,
+                      "sha256": "b2018780e31cccd0a9bbbbb008bd5fa68d875aac1bec3842eb89deedaf534a48"
+                    },
+                    {
+                      "path": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++abi.a",
+                      "bytes": 1967182,
+                      "sha256": "607f6d84ce0752957b95e6b9015da7c5c6186436e26cb002a7c25420ffbf7dda"
+                    }
+                  ]
+                },
+                "-lc++abi": {
+                  "path": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++abi.a",
+                  "bytes": 1967182,
+                  "sha256": "607f6d84ce0752957b95e6b9015da7c5c6186436e26cb002a7c25420ffbf7dda"
+                },
+                "-l:libunwind.a": {
+                  "path": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libunwind.a",
+                  "bytes": 287500,
+                  "sha256": "a96d8685f7b4fcba2399d2f158a6d22a01830bb0dece5f91dc256567b1178e3e"
+                }
+              },
+              "explicitSdkObjectsAndArchives": [
+                {
+                  "path": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtbegin.o",
+                  "bytes": 6496,
+                  "sha256": "f053494359789a99cd64f709dba8dfd345fb2f831b1538462043e99cbbb3bb10"
+                },
+                {
+                  "path": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtend.o",
+                  "bytes": 2920,
+                  "sha256": "414e0b399d14b967ea4c844ef432149993616590387014638a6c873405d532fe"
+                },
+                {
+                  "path": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/libclang_rt.builtins.a",
+                  "bytes": 989842,
+                  "sha256": "9bd08450da8961ff98e3c796cb128edaa5d121fb0dda8a6e38bfddb3572e86c8"
+                },
+                {
+                  "path": "$SDK_NATIVE/sysroot/usr/lib/x86_64-linux-ohos/crti.o",
+                  "bytes": 2808,
+                  "sha256": "29d0321f194b54e8ff23058d06c665a5fc1e8c863a557b4f5171ed4068de5e1f"
+                },
+                {
+                  "path": "$SDK_NATIVE/sysroot/usr/lib/x86_64-linux-ohos/crtn.o",
+                  "bytes": 5656,
+                  "sha256": "708600077f3110973eeb02f2e34ad98993a3b5b539cea39b2ab86c5bd2c3317e"
+                }
+              ]
+            },
+            "packageBinding": {
+              "unstripped": {
+                "path": "entry/build/default/intermediates/cmake/default/obj/x86_64/libcapability.so",
+                "bytes": 1929928,
+                "sha256": "5599ae0e23ffcb823e0eadb1cf356ae3436bda73326e1ef87a8174ce3a6369de"
+              },
+              "hvigorStripped": {
+                "path": "entry/build/default/intermediates/stripped_native_libs/default/x86_64/libcapability.so",
+                "bytes": 406672,
+                "sha256": "50f13a3057cd863badaed65851e827d751075337fdc9487527ae6a89d4a79587"
+              },
+              "stdoutStripFlag": "--strip-all",
+              "stripMatchesHap": true
+            }
+          },
+          "libsubtitlepgs.so": {
+            "workingDirectory": "entry/.cxx/default/default/release/x86_64",
+            "linkCommand": "C:\\WINDOWS\\system32\\cmd.exe /C \"cd . && \"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=x86_64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -fPIC -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O2 -DNDEBUG  --rtlib=compiler-rt -fuse-ld=lld -static-libstdc++ -Wl,--build-id=sha1 -Wl,--warn-shared-textrel -Wl,--fatal-warnings -lunwind -Wl,--no-undefined -Qunused-arguments -Wl,-z,noexecstack   -Xlinker -T -Xlinker E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/relro-padding.ld -Wl,-z,defs -Wl,-z,relro,-z,now -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384 -Wl,-z,noexecstack -shared -Wl,-soname,libsubtitlepgs.so -o E:\\work\\project\\hy-player\\entry\\build\\default\\intermediates\\cmake\\default\\obj\\x86_64\\libsubtitlepgs.so subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o subtitlepgs/CMakeFiles/subtitlepgs.dir/VobSubPair.cpp.o subtitlepgs/CMakeFiles/subtitlepgs.dir/E_/work/project/hy-player/entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp.o  -Wl,-rpath,$ORIGIN  E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/lib/libavformat.so.63  E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/lib/libavcodec.so.63  E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/lib/libavutil.so.61  E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/lib/libswresample.so.7  -lace_napi.z  -lm && cd .\"",
+            "ninjaCommandHash": "4b2c6b37a5a1fa24",
+            "objects": [
+              {
+                "path": "entry/.cxx/default/default/release/x86_64/subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o",
+                "bytes": 43856,
+                "sha256": "8882e601d3b810aa140692630368f8c5c90e20b018f7dc7d876570162d0c99b9",
+                "modified": "2026-11-23T22:07:02+08:00",
+                "ninjaCommandHash": "967c24d2f675c9b9",
+                "compileCommand": "\"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=x86_64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -Dsubtitlepgs_EXPORTS -I\"E:/Program Files/Huawei/DevEco Studio/sdk/default/hms/native/sysroot/usr/include\" -IE:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../networkdemux -isystem E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/include -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O2 -DNDEBUG  -std=c++17 -fPIC -Wall -Wextra -Werror=unguarded-availability -fvisibility=hidden -MD -MT subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o -MF subtitlepgs\\CMakeFiles\\subtitlepgs.dir\\PgsNapi.cpp.o.d -o subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o -c E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/PgsNapi.cpp",
+                "source": {
+                  "path": "entry/src/main/cpp/subtitlepgs/PgsNapi.cpp",
+                  "bytes": 12839,
+                  "sha256": "8365bb0c867f32ed2cdd5dfa9824272900222169c26208afac9ba2fe4c9b9327"
+                }
+              },
+              {
+                "path": "entry/.cxx/default/default/release/x86_64/subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o",
+                "bytes": 35392,
+                "sha256": "5882b41373ee6b653aa657877792635f25243c25ccd7330c6e9125d2d6a454b0",
+                "modified": "2026-11-23T22:07:02+08:00",
+                "ninjaCommandHash": "825a7304a922ae4f",
+                "compileCommand": "\"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=x86_64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -Dsubtitlepgs_EXPORTS -I\"E:/Program Files/Huawei/DevEco Studio/sdk/default/hms/native/sysroot/usr/include\" -IE:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../networkdemux -isystem E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/include -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O2 -DNDEBUG  -std=c++17 -fPIC -Wall -Wextra -Werror=unguarded-availability -fvisibility=hidden -MD -MT subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o -MF subtitlepgs\\CMakeFiles\\subtitlepgs.dir\\PgsTrack.cpp.o.d -o subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o -c E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/PgsTrack.cpp",
+                "source": {
+                  "path": "entry/src/main/cpp/subtitlepgs/PgsTrack.cpp",
+                  "bytes": 13313,
+                  "sha256": "bf3eaf37fe5beee76416a380856040ee8da3c2ad144d912fc2d5c76dfd55edfa"
+                }
+              },
+              {
+                "path": "entry/.cxx/default/default/release/x86_64/subtitlepgs/CMakeFiles/subtitlepgs.dir/VobSubPair.cpp.o",
+                "bytes": 50920,
+                "sha256": "5bb7851e2ea5a2d06da90040258449a33dec66458d5dc1d531ecf9d11dccb0ff",
+                "modified": "2026-11-23T22:07:02+08:00",
+                "ninjaCommandHash": "f2f55c5b4af99dc0",
+                "compileCommand": "\"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=x86_64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -Dsubtitlepgs_EXPORTS -I\"E:/Program Files/Huawei/DevEco Studio/sdk/default/hms/native/sysroot/usr/include\" -IE:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../networkdemux -isystem E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/include -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O2 -DNDEBUG  -std=c++17 -fPIC -Wall -Wextra -Werror=unguarded-availability -fvisibility=hidden -MD -MT subtitlepgs/CMakeFiles/subtitlepgs.dir/VobSubPair.cpp.o -MF subtitlepgs\\CMakeFiles\\subtitlepgs.dir\\VobSubPair.cpp.o.d -o subtitlepgs/CMakeFiles/subtitlepgs.dir/VobSubPair.cpp.o -c E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/VobSubPair.cpp",
+                "source": {
+                  "path": "entry/src/main/cpp/subtitlepgs/VobSubPair.cpp",
+                  "bytes": 23578,
+                  "sha256": "72685e067d5413addbf171883f0db7b79dfd1560ed1f577e31917d63f2403401"
+                }
+              },
+              {
+                "path": "entry/.cxx/default/default/release/x86_64/subtitlepgs/CMakeFiles/subtitlepgs.dir/E_/work/project/hy-player/entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp.o",
+                "bytes": 7928,
+                "sha256": "84244ea58281b1aba48b2e9ec2931f8a626161322f79838fe41b4fa401d3df8f",
+                "modified": "2026-11-23T22:07:00+08:00",
+                "ninjaCommandHash": "5ca384581dea2135",
+                "compileCommand": "\"E:\\Program Files\\Huawei\\DevEco Studio\\sdk\\default\\openharmony\\native\\llvm\\bin\\clang++.exe\" --target=x86_64-linux-ohos --gcc-toolchain=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm\" --sysroot=\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" -Dsubtitlepgs_EXPORTS -I\"E:/Program Files/Huawei/DevEco Studio/sdk/default/hms/native/sysroot/usr/include\" -IE:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../networkdemux -isystem E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/include -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -fno-addrsig -Wa,--noexecstack -Wformat -Werror=format-security  -std=c++17 -D__MUSL__ -O2 -DNDEBUG  -std=c++17 -fPIC -Wall -Wextra -Werror=unguarded-availability -fvisibility=hidden -MD -MT subtitlepgs/CMakeFiles/subtitlepgs.dir/E_/work/project/hy-player/entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp.o -MF subtitlepgs\\CMakeFiles\\subtitlepgs.dir\\E_\\work\\project\\hy-player\\entry\\src\\main\\cpp\\networkdemux\\ReadOnlyAvio.cpp.o.d -o subtitlepgs/CMakeFiles/subtitlepgs.dir/E_/work/project/hy-player/entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp.o -c E:/work/project/hy-player/entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp",
+                "source": {
+                  "path": "entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp",
+                  "bytes": 3812,
+                  "sha256": "3ea8362da9accee93071560aa17be03325a6ff0f8def09c62932d4c7c39d24d0"
+                }
+              }
+            ],
+            "sdkLinkInputs": {
+              "driverDryRun": "\"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/ld.lld\" \"--sysroot=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot\" \"-z\" \"now\" \"-z\" \"relro\" \"-z\" \"max-page-size=4096\" \"--hash-style=gnu\" \"--hash-style=both\" \"--enable-new-dtags\" \"--eh-frame-hdr\" \"-m\" \"elf_x86_64\" \"-shared\" \"-o\" \"E:\\\\work\\\\project\\\\hy-player\\\\entry\\\\build\\\\default\\\\intermediates\\\\cmake\\\\default\\\\obj\\\\x86_64\\\\libsubtitlepgs.so\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/x86_64-linux-ohos/crti.o\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtbegin.o\" \"-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos\" \"-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/\" \"-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/\" \"-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/x86_64-linux-ohos/\" \"--build-id=sha1\" \"--warn-shared-textrel\" \"--fatal-warnings\" \"-lunwind\" \"--no-undefined\" \"-z\" \"noexecstack\" \"-T\" \"E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/relro-padding.ld\" \"-z\" \"defs\" \"-z\" \"relro\" \"-z\" \"now\" \"-z\" \"max-page-size=16384\" \"-z\" \"common-page-size=16384\" \"-z\" \"noexecstack\" \"-soname\" \"libsubtitlepgs.so\" \"subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o\" \"subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o\" \"subtitlepgs/CMakeFiles/subtitlepgs.dir/VobSubPair.cpp.o\" \"subtitlepgs/CMakeFiles/subtitlepgs.dir/E_/work/project/hy-player/entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp.o\" \"-rpath\" \"\\$ORIGIN\" \"E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/lib/libavformat.so.63\" \"E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/lib/libavcodec.so.63\" \"E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/lib/libavutil.so.61\" \"E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/lib/libswresample.so.7\" \"-lace_napi.z\" \"-lm\" \"-Bstatic\" \"-lc++\" \"-lc++abi\" \"-lunwind\" \"-Bdynamic\" \"-lm\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/libclang_rt.builtins.a\" \"-l:libunwind.a\" \"-lc\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/libclang_rt.builtins.a\" \"-l:libunwind.a\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtend.o\" \"E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/x86_64-linux-ohos/crtn.o\"",
+              "archiveLookup": {
+                "-lc++": {
+                  "path": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++.a",
+                  "bytes": 29,
+                  "sha256": "52e59afca841c33337dc4b95d3bde412961cda1ea19aeaf6ac7d4a2b84f6f78d",
+                  "linkerScript": "INPUT(-lc++_static -lc++abi)",
+                  "scriptInputs": [
+                    {
+                      "path": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+                      "bytes": 10552248,
+                      "sha256": "b2018780e31cccd0a9bbbbb008bd5fa68d875aac1bec3842eb89deedaf534a48"
+                    },
+                    {
+                      "path": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++abi.a",
+                      "bytes": 1967182,
+                      "sha256": "607f6d84ce0752957b95e6b9015da7c5c6186436e26cb002a7c25420ffbf7dda"
+                    }
+                  ]
+                },
+                "-lc++abi": {
+                  "path": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++abi.a",
+                  "bytes": 1967182,
+                  "sha256": "607f6d84ce0752957b95e6b9015da7c5c6186436e26cb002a7c25420ffbf7dda"
+                },
+                "-l:libunwind.a": {
+                  "path": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libunwind.a",
+                  "bytes": 287500,
+                  "sha256": "a96d8685f7b4fcba2399d2f158a6d22a01830bb0dece5f91dc256567b1178e3e"
+                }
+              },
+              "explicitSdkObjectsAndArchives": [
+                {
+                  "path": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtbegin.o",
+                  "bytes": 6496,
+                  "sha256": "f053494359789a99cd64f709dba8dfd345fb2f831b1538462043e99cbbb3bb10"
+                },
+                {
+                  "path": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtend.o",
+                  "bytes": 2920,
+                  "sha256": "414e0b399d14b967ea4c844ef432149993616590387014638a6c873405d532fe"
+                },
+                {
+                  "path": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/libclang_rt.builtins.a",
+                  "bytes": 989842,
+                  "sha256": "9bd08450da8961ff98e3c796cb128edaa5d121fb0dda8a6e38bfddb3572e86c8"
+                },
+                {
+                  "path": "$SDK_NATIVE/sysroot/usr/lib/x86_64-linux-ohos/crti.o",
+                  "bytes": 2808,
+                  "sha256": "29d0321f194b54e8ff23058d06c665a5fc1e8c863a557b4f5171ed4068de5e1f"
+                },
+                {
+                  "path": "$SDK_NATIVE/sysroot/usr/lib/x86_64-linux-ohos/crtn.o",
+                  "bytes": 5656,
+                  "sha256": "708600077f3110973eeb02f2e34ad98993a3b5b539cea39b2ab86c5bd2c3317e"
+                }
+              ]
+            },
+            "packageBinding": {
+              "unstripped": {
+                "path": "entry/build/default/intermediates/cmake/default/obj/x86_64/libsubtitlepgs.so",
+                "bytes": 2363848,
+                "sha256": "82a08b14b18c37629f28fc4cbe3f938782944ad91fd9253b5033a318d929fcec"
+              },
+              "hvigorStripped": {
+                "path": "entry/build/default/intermediates/stripped_native_libs/default/x86_64/libsubtitlepgs.so",
+                "bytes": 461248,
+                "sha256": "8504400a279c364233697bf97e718218672e013ee6440d7234a0ebe589a96824"
+              },
+              "stdoutStripFlag": "--strip-all",
+              "stripMatchesHap": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "sdkVersion": "26.0.0.105",
+  "sdk": [
+    {
+      "path": "$SDK_NATIVE/oh-uni-package.json",
+      "bytes": 201,
+      "sha256": "3dbc4a06ffd3b1be6b45c3c346a7900ca42f8a81a5b0454dc7f5cc1e5a9509a8"
+    },
+    {
+      "path": "$SDK_NATIVE/NOTICE.txt",
+      "bytes": 1251589,
+      "sha256": "234ac32f4bd70a7ccdf16b38ad86fe54a99b42c298d88a56e5dd2c01b03cb435"
+    },
+    {
+      "path": "$SDK_NATIVE/llvm/NOTICE",
+      "bytes": 165496,
+      "sha256": "636907296da575ead84810f7caa8a3c804c4416b7ef8290e3ee103277195bc04"
+    },
+    {
+      "path": "$SDK_NATIVE/llvm/bin/llvm-strip.exe",
+      "bytes": 7083448,
+      "sha256": "627631289f473962667db6474ce1473bce56615d530a5e6dea245aea72744961"
+    }
+  ],
+  "references": [
+    {
+      "path": "docs/evidence/artifacts/x11-native-delta-f303a4c9/native-delta.json",
+      "bytes": 24586,
+      "sha256": "d599433f7bb02801c9155451fd826e7f52f5a270e90effb2d3ec578b1bab834c"
+    },
+    {
+      "path": ".tmp/s12-pixelmap-main-20261123/source-after-build.sha256",
+      "bytes": 283367,
+      "sha256": "b220bb80724883ee9084747702d953318b533b6b12dfb8d81d93dce4fceb49e4"
+    },
+    {
+      "path": ".tmp/s12-pixelmap-main-20261123/build-evidence.json",
+      "bytes": 3425,
+      "sha256": "0aadd8b96e6d32329d28fde855177206a417e8c2ce2b7e1c3006e78d8e4ca1af"
+    },
+    {
+      "path": ".tmp/s12-pixelmap-main-20261123/build-times.log",
+      "bytes": 387,
+      "sha256": "59b4b82906bd65cba98a57af4bfd6b153af7734e973d9b545032de87016d5d39"
+    },
+    {
+      "path": ".tmp/s12-pixelmap-main-20261123/package-debug-proof.json",
+      "bytes": 5018,
+      "sha256": "acbd52f7a1649b8c6d2254f41349a2d789983ab5f105de610e2903e803b1fa1c"
+    },
+    {
+      "path": ".tmp/s12-pixelmap-main-20261123/package-release-proof.json",
+      "bytes": 4616,
+      "sha256": "7cab98dc8c4a1a0f582abc38393ceada30340ac00b582f09744c03c4f2e8a4d1"
+    },
+    {
+      "path": "docs/evidence/GE4-HAP-relink-20261123.md",
+      "bytes": 7361,
+      "sha256": "3adacad0565d19b8fa3609ef5f3607b6041f8d82cc7146813040a628b7bb0b30"
+    },
+    {
+      "path": "docs/evidence/artifacts/ge4-relink-verification-excerpt.txt",
+      "bytes": 1570,
+      "sha256": "f7b6fdf5e2f0611d07b187840328df7de8e54fb09e6e340707b0ad073362ebf2"
+    },
+    {
+      "path": "scripts/native/verify-hap-relink.py",
+      "bytes": 19674,
+      "sha256": "7e789f2468e57c1da9f5ac5d0d7f255d001ea6de267828151d3a5fe86341d6ba"
+    },
+    {
+      "path": "entry/src/main/cpp/capability/CMakeLists.txt",
+      "bytes": 1031,
+      "sha256": "7ea3b34a33e26b27942889be2031ff71ba21ac0fd6a2e38a8b6accc6a3e32666"
+    },
+    {
+      "path": "entry/src/main/cpp/subtitlepgs/CMakeLists.txt",
+      "bytes": 1274,
+      "sha256": "7982432b103f649a52859ed0a040fa466dba711d821049b58b9a7f4cc7e750e3"
+    },
+    {
+      "path": "entry/src/main/cpp/subtitlepgs/relro-padding.ld",
+      "bytes": 228,
+      "sha256": "eaf4f62277223469aba8dd4843cc9cbe8fd4737288fc2c04b836811e3fe20cd6"
+    }
+  ]
+}

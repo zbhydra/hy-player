@@ -1,0 +1,107 @@
+{
+  "deviceSeal": {
+    "path": ".tmp/x04-retained-playlist-normal-cold-final-20261126/device-artifacts.sha256",
+    "sha256": "26fd9cc6eb51fe3c16da22eddc43511237e65d1013cc8c49d15d58fb95c4a148",
+    "verifiedMembers": 79
+  },
+  "signingSeal": {
+    "path": ".tmp/x04-retained-playlist-signed-v3-20261126/SHA256SUMS",
+    "sha256": "bd094003dc1a3054b7c607f3129efa35c19dcaaa3d1d26770d3f28eea10a7e84",
+    "verifiedMembers": 6
+  },
+  "sdkSeal": {
+    "path": ".tmp/x04-retained-playlist-source-sdk-v3-20261125/SHA256SUMS",
+    "sha256": "a76e21d9bc05346942879f3cf8e50ac8cc4388f3ae4a498828158c1cc2e54ce7",
+    "verifiedMembers": 24
+  },
+  "sourceSeal": {
+    "path": ".tmp/x04-retained-playlist-source-v3-20261125/SHA256SUMS",
+    "sha256": "86d519224b9f92420fae65e0fc77963a32006e08902903fc5932ac6282506610",
+    "verifiedMembers": 16
+  },
+  "candidateInputs": {
+    "path": ".tmp/x04-retained-playlist-source-v3-20261125/candidate-source.sha256",
+    "sha256": "3b6ae9cd93783d4e931deb3c08030a9a3f669a4fbcf3ad14b8a548a9e2b34486",
+    "files": 2071
+  },
+  "candidateHostSignedHap": {
+    "path": ".tmp/x04-retained-playlist-signed-v3-20261126/hyplayer-x04-retained-playlist-v3-debug-signed.hap",
+    "sha256": "1258bb5984f7536717f3b066c02e696111ca0ca4617e34af035d7abdd6941b19",
+    "bytes": 24988548
+  },
+  "signingReceipt": {
+    "path": ".tmp/x04-retained-playlist-signed-v3-20261126/signed-debug-proof.json",
+    "sha256": "91e13b88c81e1a6f2cfdabb809341d0e125870399cdd3e263b386ddebadf4bc2",
+    "verifyAppPassed": true,
+    "verifyProfilePassed": true,
+    "sameSingleDeviceDebugProfile": true,
+    "identicalUnsignedMembers": 36
+  },
+  "fixtureMember": {
+    "member": "resources/rawfile/sample_video_75s.mp4",
+    "bytes": 1553304,
+    "sha256": "ea0262cbe938822c0b248c5c407b5edf95b578d6c5f144bd046b06c9cf3bb202"
+  },
+  "deviceSummary": {
+    "path": ".tmp/x04-retained-playlist-normal-cold-final-20261126/device-summary.json",
+    "sha256": "fd305a7d9895faf0fc9a8d2cf84484cf1d8e26121dc232c76596cfb6866fbefd"
+  },
+  "processes": {
+    "beforeForceStop": 4178,
+    "coldLaunch": 5877
+  },
+  "keepQueueEnabledForRun": true,
+  "initialPlaybackFromFixtureList": {
+    "path": ".tmp/x04-retained-playlist-normal-cold-final-20261126/own-list-play-native.json",
+    "sha256": "9e4d10c4b422f5b629ae0c475691ad14dbd3bf5c0c76ce030aeb6978fbe3cb96"
+  },
+  "coldLibraryView": {
+    "path": ".tmp/x04-retained-playlist-normal-cold-final-20261126/retained-cold-visible.json",
+    "sha256": "2bfdc4ccb0a654090dd3b90630a406eeab07d1e6ebeb73a9ecf4c62e7f534d03",
+    "archivedAs": "cold-library-view.json"
+  },
+  "explicitColdPlayAction": {
+    "path": ".tmp/x04-retained-playlist-normal-cold-final-20261126/explicit-retained-play-click.json",
+    "sha256": "851872c8562f323d4ac383afc8261312cda98a03864440049bf43dc3cfed7795",
+    "hostAt": "2026-11-26T01:44:00.079+08:00",
+    "text": "播放保留的队列"
+  },
+  "coldPlayback": {
+    "path": ".tmp/x04-retained-playlist-normal-cold-final-20261126/explicit-retained-play-native.json",
+    "sha256": "859925545462361c854027375d7d4732f3da289189a42478b341c70debaf99fd",
+    "archivedAs": "cold-play-native.json"
+  },
+  "deviceRestore": {
+    "path": ".tmp/x04-retained-playlist-normal-cold-final-20261126/restored-main.json",
+    "sha256": "42934365a1b4263dd94ceee265e88a537f89a37c436eeeb94b6684e3484702e6",
+    "originalHostSignedHap": {
+      "path": ".tmp/main-sample-import-commit-sdk-20261125/hyplayer-sample-import-commit-debug-signed.hap",
+      "sha256": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340"
+    },
+    "installTime": 1794533925189,
+    "updateTime": 1795628702005,
+    "restoredFixtureLibraryCounts": {
+      "mediaCount": 4,
+      "playlistCount": 7,
+      "onlyLocal": true
+    },
+    "keepPlaybackQueue": false,
+    "ownedSampleRemoved": true,
+    "ownedPlaylistsCleanupPassed": true,
+    "ownedPathsAbsent": 2
+  },
+  "stop": {
+    "path": ".tmp/x04-retained-playlist-normal-cold-final-20261126/stop-and-hdc.json",
+    "sha256": "67289153108e3b73f1970ea76214ccfcb016ca285f578a2616d10b5168a0b0bf",
+    "checkedAt": "2026-11-26T01:45:36.432+08:00",
+    "instance": "M0_Phone_Land",
+    "running": false,
+    "ownListenerAbsent": true,
+    "ownHdcTargetInactive": true,
+    "otherSessionsAndForwardingsMatch": true
+  },
+  "separateOriginMetadataEvidence": {
+    "path": "docs/evidence/artifacts/x04-queue-origin-778a7981/verification.json",
+    "sha256": "1aec6455feccfe9f14a015eb8906374a1598c7562720fa9f185719fa2e75f399"
+  }
+}

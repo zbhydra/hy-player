@@ -1,0 +1,58 @@
+{
+  "review": "Independent integrated audit accepted the isolated video E scope.",
+  "originalBuildArchive": {
+    "entriesChecked": 24,
+    "sha256": "dba233524e427d2373c3d2b2eb493315ca89cec5d8e0896874ac00ba73dfebac"
+  },
+  "originalSourceArchive": {
+    "entriesChecked": 35,
+    "sha256": "e4c9f367da1e4a941fd541391561e933e619f363ee8fac295609a7b5a3ddc7d5"
+  },
+  "originalDeviceArchive": {
+    "entriesChecked": 47,
+    "sha256": "47e3f44fa446ea2c5c7cab925b61ef242932458b0d11fc2f446e46334cd252f5",
+    "summarySha256": "d77fef163360f933907b7fe3548b79d1057ebcc5c87c8115fabcd33196b74933"
+  },
+  "retainedHostProbe": {
+    "path": ".tmp/k15-xcomponent-surface-probe-20261124/k15-surface-probe-signed.hap",
+    "sha256": "c83db18b814da1b2fb89e7d1c3032906532dcbb2e6f499743cab6d0d1dee0fe3",
+    "unsignedPath": ".tmp/k15-xcomponent-surface-probe-20261124/k15-surface-probe-unsigned.hap"
+  },
+  "retainedFixture": {
+    "archiveMember": "resources/rawfile/baseline.mp4",
+    "bytes": 74990,
+    "sha256": "b2f90b819767a6e47cbf784aede47796c97e841085dd87af2393cafacdcab6b0"
+  },
+  "frozenCleanupSources": {
+    "entry/src/main/cpp/LocalSurfaceVideo.cpp": "d8e14c9664e7264edaa2a4eecfab2deb4615f5cc8bb005ca329e3be7074d46b5",
+    "entry/src/main/cpp/SurfaceVideoSession.cpp": "4ac62a9166fc220907be8d20a884e5d55553654b080c70f206ffddca9a5034b5",
+    "entry/src/main/ets/workers/SurfaceWorker.ets": "4bcd9a3d5d994f8851a30e9b58af9d811b8b362aada6a6a5d51ddccb4f94d65b"
+  },
+  "firstCapturedLogIsPrefix": {
+    "lines": 37,
+    "sha256": "901127ba0843a6fc3f9c5214122d29841a17f0932b3b95c62d3284668d97dec6",
+    "samePid": 3728
+  },
+  "originalCrops": {
+    "first-eos": {
+      "oracle": "first-eos/frame-oracle.json",
+      "archivedImage": "first-eos/surface.png",
+      "originalImageSha256": "315d67a51e978ec9f71159d4035d6facb896f58a07e37bd095e2b3ac8677b4c6"
+    },
+    "stop-empty": {
+      "oracle": "stop-empty/frame-oracle.json",
+      "archivedImage": "stop-empty/surface.png",
+      "originalImageSha256": "bc6ae380e31604c3ae651386215acafa19a2b8060c9956cf5547f62d11215287"
+    },
+    "replacement-empty": {
+      "oracle": "replacement-empty/frame-oracle.json",
+      "archivedImage": "stop-empty/surface.png",
+      "originalImageSha256": "bc6ae380e31604c3ae651386215acafa19a2b8060c9956cf5547f62d11215287"
+    },
+    "replacement-eos": {
+      "oracle": "replacement-eos/frame-oracle.json",
+      "archivedImage": "first-eos/surface.png",
+      "originalImageSha256": "315d67a51e978ec9f71159d4035d6facb896f58a07e37bd095e2b3ac8677b4c6"
+    }
+  }
+}

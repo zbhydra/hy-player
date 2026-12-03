@@ -1,0 +1,103 @@
+{
+  "signed": {
+    "d005": "d005e6ae911af2adefddf45c1faaf58e539affa5e9ae23fc756d3d94a7732c53",
+    "e13": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b"
+  },
+  "rawfileMembers": 14,
+  "rawfilesAllIdentical": true,
+  "samples": {
+    "resources/rawfile/sample_audio_90s.mp3": {
+      "length": 720604,
+      "compressedLength": 720604,
+      "method": 0,
+      "crc32": "0x2ae442ba",
+      "flags": 2048,
+      "sha256": "6307453c2a824d610d653cd95f6c87bba73bc261e4cb31ab0acaa259c9c15074"
+    },
+    "resources/rawfile/sample_video_75s.mp4": {
+      "length": 1553304,
+      "compressedLength": 1553304,
+      "method": 0,
+      "crc32": "0x58904bd8",
+      "flags": 2048,
+      "sha256": "ea0262cbe938822c0b248c5c407b5edf95b578d6c5f144bd046b06c9cf3bb202"
+    }
+  },
+  "app": {
+    "debug": true,
+    "bundle": "com.hy.player",
+    "targetApi": 260000026
+  },
+  "sourcePathComparison": {
+    "entry/src/main/ets/core/DebugBuild.ets": {
+      "e13": "f08c50b61e2458c1757978024ac34bd234b9bf6bb250a236e3bf3baa90afdbfc",
+      "d005": "f08c50b61e2458c1757978024ac34bd234b9bf6bb250a236e3bf3baa90afdbfc",
+      "same": true
+    },
+    "entry/src/main/ets/data/LibraryRepository.ets": {
+      "e13": "5cd038badfdb641f0f30e890f8af9d23d8a40c94d2ca9cf4f9161ab35f538128",
+      "d005": "5cd038badfdb641f0f30e890f8af9d23d8a40c94d2ca9cf4f9161ab35f538128",
+      "same": true
+    },
+    "entry/src/main/ets/entryability/EntryAbility.ets": {
+      "e13": "f1113b45ba13a9d9b58b5eb8d8db9f620a0ab137e59b741dbcc111df7d069ba8",
+      "d005": "f1113b45ba13a9d9b58b5eb8d8db9f620a0ab137e59b741dbcc111df7d069ba8",
+      "same": true
+    },
+    "entry/src/main/ets/features/library/FilesView.ets": {
+      "e13": "8ce27823e92cd27f85aea3df5aafe2e9eea9d872a2a0c75ba86c9164a7053784",
+      "d005": "8ce27823e92cd27f85aea3df5aafe2e9eea9d872a2a0c75ba86c9164a7053784",
+      "same": true
+    },
+    "entry/src/main/ets/features/library/Formatters.ets": {
+      "e13": "cfb957aadcd5329c1f6af390d00878477767373cc385674678b12a7296fb868d",
+      "d005": "cfb957aadcd5329c1f6af390d00878477767373cc385674678b12a7296fb868d",
+      "same": true
+    },
+    "entry/src/main/ets/features/library/ImportService.ets": {
+      "e13": "6814ccebc236248db22035c5202786556bda760c0a5e085ef650600bd31f54be",
+      "d005": "6814ccebc236248db22035c5202786556bda760c0a5e085ef650600bd31f54be",
+      "same": true
+    },
+    "entry/src/main/ets/features/library/MediaFingerprint.ets": {
+      "e13": "80ac3e30b21b6cbb39f57f922d197113c9cc7be4794c5901bc544b0f61e0404e",
+      "d005": "80ac3e30b21b6cbb39f57f922d197113c9cc7be4794c5901bc544b0f61e0404e",
+      "same": true
+    },
+    "entry/src/main/ets/features/library/MetadataService.ets": {
+      "e13": "9199507b3dfd874e486f95ca97866836b27caef863959449ba1167a595d1fe70",
+      "d005": "9199507b3dfd874e486f95ca97866836b27caef863959449ba1167a595d1fe70",
+      "same": true
+    },
+    "entry/src/main/ets/features/library/RecentLibraryIndex.ets": {
+      "e13": "fab1fb709de501da655b32d6ffa358bd7c3ece78ecb2bbed30441250a6e56263",
+      "d005": "fab1fb709de501da655b32d6ffa358bd7c3ece78ecb2bbed30441250a6e56263",
+      "same": true
+    },
+    "entry/src/main/ets/features/subtitles/SubtitleIndex.ets": {
+      "e13": "8700c730f1015c491812763ee0cde771eacecb74ed884cea223d9ade02d817b7",
+      "d005": "8700c730f1015c491812763ee0cde771eacecb74ed884cea223d9ade02d817b7",
+      "same": true
+    },
+    "entry/src/main/ets/pages/Index.ets": {
+      "e13": "98a4cbeb1a921ecd76033b0601f51c08f72d9525ebcdfb6a74c02061142b73a2",
+      "d005": "61b79c4e22448ead12e42995f3ae9d44a59a3fe4b782744355391e8f2ffae206",
+      "same": false
+    },
+    "entry/src/main/module.json5": {
+      "e13": "654b6dc1ea6b2adc42d7c0a8b3ce7abcc8a75882eb864728b246d59d0730187a",
+      "d005": "654b6dc1ea6b2adc42d7c0a8b3ce7abcc8a75882eb864728b246d59d0730187a",
+      "same": true
+    },
+    "entry/src/main/resources/rawfile/sample_audio_90s.mp3": {
+      "e13": "6307453c2a824d610d653cd95f6c87bba73bc261e4cb31ab0acaa259c9c15074",
+      "d005": "6307453c2a824d610d653cd95f6c87bba73bc261e4cb31ab0acaa259c9c15074",
+      "same": true
+    },
+    "entry/src/main/resources/rawfile/sample_video_75s.mp4": {
+      "e13": "ea0262cbe938822c0b248c5c407b5edf95b578d6c5f144bd046b06c9cf3bb202",
+      "d005": "ea0262cbe938822c0b248c5c407b5edf95b578d6c5f144bd046b06c9cf3bb202",
+      "same": true
+    }
+  }
+}

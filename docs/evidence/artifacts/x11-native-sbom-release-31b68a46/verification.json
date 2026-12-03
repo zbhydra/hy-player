@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-26",
+  "result": "PASS_INDEPENDENT_UNSIGNED_RELEASE_NATIVE_SBOM",
+  "releaseHapSha256": "31b68a4638dad6d963ce965b5ccf2626d0920438a717c59fdc7e220ab2a192c5",
+  "mainSourceSha256": "b83c4308d73177c0ad29ce3152c50aa5ec0772fedd286067c9da2b58fa22041c",
+  "zipEntries": 22,
+  "bundledElfCount": 12,
+  "dynamicDependencyReferences": 44,
+  "appElfLinkedOutputIdentityChecks": 4,
+  "staticArchiveMemberExtractionEvents": 106,
+  "distinctPinnedStartupObjectInputs": 8,
+  "startupDependencyLinks": 16,
+  "cycloneDxSchemaVersions": {
+    "arm64-v8a": "1.6",
+    "x86_64": "1.6"
+  },
+  "dependencyGraphEdgeCount": 82,
+  "trackedDisabledFFmpegFeaturesPerAbi": 7,
+  "review": "Repeatable inventory and independent ELF, source, SDK archive, map and schema checks passed.",
+  "fullDependencyAdvisoryScanPending": true,
+  "officialReleaseSignaturePending": true,
+  "deviceRuntimePlatformLibrariesPending": true
+}

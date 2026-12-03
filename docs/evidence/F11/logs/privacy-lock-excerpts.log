@@ -1,0 +1,10 @@
+# F11 privacy lock excerpts captured from 10001 during the run (verbatim lines)
+11-12 15:36:16.837  PrivacyLock: pin rejected failCount=1 remaining=4
+11-12 15:36:20.662  PrivacyLock: pin rejected failCount=2 remaining=3
+11-12 15:36:24.537  PrivacyLock: pin rejected failCount=3 remaining=2
+11-12 15:36:28.442  PrivacyLock: pin rejected failCount=4 remaining=1
+11-12 15:36:32.442  PrivacyLock: pin delay armed failCount=5 delayMs=30000
+11-12 15:36:32.442  PrivacyLock: pin rejected failCount=5 remaining=0
+11-12 15:39:00.055  PrivacyLock: pin verified
+11-12 15:40:16.012  PrivacyLockPage: lock page shown
+# final HAP cold start: lock loaded enabled=true -> lock page shown -> snapshot_display pixel (0,0,0)

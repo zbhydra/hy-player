@@ -1,0 +1,22 @@
+{
+  "signedHap": {
+    "path": ".tmp/p12-v3-main-device-20261123/p12-v3-main-debug-signed.hap",
+    "sha256": "b28ab6685e0efc31d9f8b939472a3a8a7b893cfb4fa6637a97ab40ee0d3587f7"
+  },
+  "unsignedHap": {
+    "path": ".tmp/p12-v3-main-device-20261123/p12-v3-main-debug-unsigned.hap",
+    "sha256": "c1d022b2163a6f4ffc08c87674e85fc2fa6d31306ec72abd0c3d48091151181a"
+  },
+  "sourceManifest": {
+    "path": ".tmp/p12-v3-main-device-20261123/source-after-debug.sha256",
+    "sha256": "546e47722cd7bf491184b3bef72d62a1829b53a34c684ee7c3a6d06ff49b0198"
+  },
+  "debugPackageProof": {
+    "path": ".tmp/p12-v3-main-device-20261123/package-debug-proof.json",
+    "sha256": "dfc273c98116b4398cbd7f33a65c604f1c83c4180250e3686affa0a2211c7dca"
+  },
+  "signVerification": {
+    "path": ".tmp/p12-v3-main-device-20261123/sign-result.log",
+    "sha256": "609ba3f397bfb1d51f01f902f9525f6e93e094eb7f891a8375c2f350a4d86fa0"
+  }
+}

@@ -1,0 +1,301 @@
+--- /dev/null
++++ b/entry/src/main/ets/features/player/CastMediaAuthority.ets
+@@ -0,0 +1,261 @@
++import { fileIo } from '@kit.CoreFileKit';
++import { systemDateTime } from '@kit.BasicServicesKit';
++import type { CastMediaLifetime } from './CastRecovery';
++
++const IDLE_MS: number = 90_000;
++const ABSOLUTE_MS: number = 7_200_000;
++const MAX_READ_BYTES: number = 8 * 1024 * 1024;
++const ASSET_ID: RegExp = /^[A-Za-z0-9_-]{22,64}$/;
++
++export interface LocalCastMediaGrant {
++  readonly approved: boolean;
++  readonly owner: Object;
++  readonly epoch: number;
++  readonly assetId: string;
++  readonly file: fileIo.File;
++  // The app supplies the exact window, selected asset and current consent predicate.
++  readonly current: (owner: Object, epoch: number, assetId: string) => boolean;
++  // Stops media delivery and acknowledges only once the grant's transport is retired.
++  readonly stop: () => Promise<boolean>;
++}
++
++function uptime(): number {
++  return systemDateTime.getUptime(systemDateTime.TimeType.STARTUP, false);
++}
++
++export interface LocalCastMediaLease extends CastMediaLifetime {
++  readonly size: number;
++  read(assetId: string, offset: number, length: number): Promise<ArrayBuffer | undefined>;
++  retire(): Promise<boolean>;
++}
++
++/** Owns a single outstanding grant, including its resource retirement. */
++export class CastMediaAuthority {
++  private lease: OpenCastMediaLease | undefined;
++  private lastEpoch: number = -1;
++  private readonly clock: () => number;
++
++  constructor(clock: () => number = uptime) {
++    this.clock = clock;
++  }
++
++  // A returned lease takes exclusive ownership of this already-open, readable file.
++  // The caller keeps ownership when a grant is rejected and must never alias an accepted file.
++  grant(request: LocalCastMediaGrant): LocalCastMediaLease | undefined {
++    const owner: Object = request.owner;
++    const epoch: number = request.epoch;
++    const assetId: string = request.assetId;
++    if (request.approved !== true || owner === null || owner === undefined || !Number.isSafeInteger(epoch) ||
++      epoch <= this.lastEpoch || this.lease !== undefined || typeof assetId !== 'string' || !ASSET_ID.test(assetId)) {
++      return undefined;
++    }
++    const current: (owner: Object, epoch: number, assetId: string) => boolean = request.current;
++    const stillCurrent = (): boolean => {
++      try {
++        return current(owner, epoch, assetId) === true;
++      } catch (_error) {
++        return false;
++      }
++    };
++    if (!stillCurrent()) {
++      return undefined;
++    }
++
++    let now: number;
++    let size: number;
++    const file: fileIo.File = request.file;
++    try {
++      now = this.clock();
++      if (!Number.isSafeInteger(now) || now < 0 || now > Number.MAX_SAFE_INTEGER - ABSOLUTE_MS ||
++        !Number.isSafeInteger(file.fd) || file.fd < 0) {
++        return undefined;
++      }
++      const stat: fileIo.Stat = fileIo.statSync(file.fd);
++      if (!stat.isFile() || !Number.isSafeInteger(stat.size) || stat.size <= 0) {
++        return undefined;
++      }
++      size = stat.size;
++    } catch (_error) {
++      return undefined;
++    }
++
++    const stop: () => Promise<boolean> = request.stop;
++    if (!stillCurrent() || this.lease !== undefined || epoch <= this.lastEpoch) {
++      return undefined;
++    }
++    const settled = (lease: OpenCastMediaLease, acknowledged: boolean): void => {
++      if (acknowledged && this.lease === lease) {
++        this.lease = undefined;
++      }
++    };
++    const lease: OpenCastMediaLease =
++      new OpenCastMediaLease(owner, epoch, assetId, file, size, now, this.clock, stillCurrent, stop, settled);
++    this.lastEpoch = epoch;
++    this.lease = lease;
++    lease.arm(now);
++    return lease;
++  }
++
++  retire(owner: Object, epoch: number): Promise<boolean> {
++    const lease: OpenCastMediaLease | undefined = this.lease;
++    return lease?.owns(owner, epoch) === true ? lease.retire() : Promise.resolve(false);
++  }
++}
++
++class OpenCastMediaLease implements LocalCastMediaLease {
++  readonly size: number;
++  private readonly owner: Object;
++  private readonly epoch: number;
++  private readonly assetId: string;
++  private readonly file: fileIo.File;
++  private readonly clock: () => number;
++  private readonly current: () => boolean;
++  private readonly stopDelivery: () => Promise<boolean>;
++  private readonly settled: (lease: OpenCastMediaLease, acknowledged: boolean) => void;
++  private readonly absoluteDeadline: number;
++  private lastSample: number;
++  private lastActivity: number;
++  private timer: number = -1;
++  private reading: Promise<ArrayBuffer | undefined> | undefined;
++  private retirement: Promise<boolean> | undefined;
++
++  constructor(owner: Object, epoch: number, assetId: string, file: fileIo.File, size: number, now: number,
++    clock: () => number, current: () => boolean, stop: () => Promise<boolean>,
++    settled: (lease: OpenCastMediaLease, acknowledged: boolean) => void) {
++    this.owner = owner;
++    this.epoch = epoch;
++    this.assetId = assetId;
++    this.file = file;
++    this.size = size;
++    this.clock = clock;
++    this.current = current;
++    this.stopDelivery = stop;
++    this.settled = settled;
++    this.absoluteDeadline = now + ABSOLUTE_MS;
++    this.lastActivity = now;
++    this.lastSample = now;
++  }
++
++  owns(owner: Object, epoch: number): boolean {
++    return this.owner === owner && this.epoch === epoch;
++  }
++
++  private deadline(): number {
++    return this.lastActivity + Math.min(IDLE_MS, this.absoluteDeadline - this.lastActivity);
++  }
++
++  private liveTime(): number | undefined {
++    if (this.retirement !== undefined) {
++      return undefined;
++    }
++    try {
++      const now: number = this.clock();
++      if (Number.isSafeInteger(now) && now >= this.lastSample && now < this.deadline() && this.current() &&
++        this.retirement === undefined) {
++        this.lastSample = now;
++        return now;
++      }
++    } catch (_error) {
++      // A clock failure makes the lease's deadline unprovable.
++    }
++    this.close();
++    return undefined;
++  }
++
++  isActive(): boolean {
++    return this.liveTime() !== undefined;
++  }
++
++  arm(now: number): void {
++    if (this.timer !== -1) {
++      clearTimeout(this.timer);
++      this.timer = -1;
++    }
++    try {
++      this.timer = setTimeout((): void => {
++        this.timer = -1;
++        const time: number | undefined = this.liveTime();
++        if (time !== undefined) {
++          this.arm(time);
++        }
++      }, this.deadline() - now);
++    } catch (_error) {
++      this.close();
++    }
++  }
++
++  async read(assetId: string, offset: number, length: number): Promise<ArrayBuffer | undefined> {
++    if (!this.isActive() || assetId !== this.assetId || this.reading !== undefined ||
++      !Number.isSafeInteger(offset) || !Number.isSafeInteger(length) || offset < 0 || length <= 0 ||
++      length > MAX_READ_BYTES || length > this.size - offset) {
++      return undefined;
++    }
++    const operation: Promise<ArrayBuffer | undefined> =
++      Promise.resolve().then((): Promise<ArrayBuffer | undefined> => this.readFile(offset, length));
++    this.reading = operation;
++    try {
++      return await operation;
++    } finally {
++      this.reading = undefined;
++    }
++  }
++
++  private async readFile(offset: number, length: number): Promise<ArrayBuffer | undefined> {
++    if (!this.isActive()) {
++      return undefined;
++    }
++    try {
++      const buffer: ArrayBuffer = new ArrayBuffer(length);
++      // This lease is the only user of the file position.
++      if (fileIo.lseek(this.file.fd, offset, fileIo.WhenceType.SEEK_SET) !== offset) {
++        this.close();
++        return undefined;
++      }
++      const count: number = await fileIo.read(this.file.fd, buffer, { length: length });
++      const now: number | undefined = this.liveTime();
++      if (count !== length || now === undefined) {
++        this.close();
++        return undefined;
++      }
++      this.lastActivity = now;
++      this.arm(now);
++      return this.retirement === undefined ? buffer : undefined;
++    } catch (_error) {
++      this.close();
++      return undefined;
++    }
++  }
++
++  close(): void {
++    void this.retire();
++  }
++
++  retire(): Promise<boolean> {
++    if (this.retirement === undefined) {
++      // Publish retirement before any transport callback can call back into this lease.
++      this.retirement = Promise.resolve().then((): Promise<boolean> => this.finish());
++      if (this.timer !== -1) {
++        clearTimeout(this.timer);
++        this.timer = -1;
++      }
++    }
++    return this.retirement;
++  }
++
++  private async finish(): Promise<boolean> {
++    let acknowledged: boolean = false;
++    try {
++      acknowledged = await this.stopDelivery() === true;
++    } catch (_error) {
++      // A missing stop acknowledgement keeps new admission closed.
++    }
++    await this.reading;
++    try {
++      await fileIo.close(this.file);
++    } catch (_error) {
++      acknowledged = false;
++    }
++    this.settled(this, acknowledged);
++    return acknowledged;
++  }
++}
+--- a/entry/src/main/ets/features/player/CastRecovery.ets
++++ b/entry/src/main/ets/features/player/CastRecovery.ets
+@@ -14,9 +14,13 @@
+   DEFERRED = 'deferred'
+ }
+ 
+-export interface CastMedia {
++export interface CastMediaLifetime {
++  isActive(): boolean;
++  close(): void;
++}
++
++export interface CastMedia extends CastMediaLifetime {
+   readonly mediaUri: string;
+-  close(): void;
+ }
+ 
+ export interface CastController {
+@@ -161,7 +165,7 @@
+         return this.end(attempt, CastResult.CANCELLED, timeoutMs);
+       }
+       attempt.media = media;
+-      if (media === undefined || media.mediaUri.length === 0) {
++      if (media === undefined || !media.isActive() || media.mediaUri.length === 0) {
+         return this.end(attempt, CastResult.UNAVAILABLE, timeoutMs);
+       }
+       attempt.pauseRequested = true;
+@@ -283,7 +287,8 @@
+   private canStart(attempt: CastAttempt): boolean {
+     return this.attempt === attempt && !attempt.sealed && attempt.local?.valid() === true &&
+       attempt.local.consent() &&
+-      attempt.port.session() === attempt.session;
++      attempt.port.session() === attempt.session &&
++      (attempt.media === undefined || attempt.media.isActive());
+   }
+ 
+   private async matchesOutput(attempt: CastAttempt): Promise<boolean> {

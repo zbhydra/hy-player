@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-26",
+  "scope": "Signed Debug launcher for investigating local AAC natural completion.",
+  "result": "PASS_SDK_BUILD_AND_HOST",
+  "signedHapSha256": "2fbdcb392beb84cd1c68e4ad68af4a92225bb87e4fdffd12583d598ed57afd8e",
+  "candidateSourceSha256": "f797f38010236b77c39b0934f1ee6015be225dcb8a81ec6f2c83a9d33075793d",
+  "candidatePatchSha256": "322af80e51937faed8c08c3d26d521bf4647683ad04dc4eaad70f636e565a605",
+  "sourceSeal": "c3b30879353a3999c01d84b2b1dcb1cb8dd6de7111fb5e08ccc2b9b6148eb617",
+  "sdkSeal": "873de8212fe4e38b4898e6c21ba649e944f1b32305c00fc903412ccdf6d49a3e",
+  "candidateSealCount": 11,
+  "sdkSealCount": 20,
+  "deviceReplayPending": false,
+  "cleanedRegenerableBytes": 365367090,
+  "deviceReplay": {
+    "result": "PASS_DIAGNOSTIC_HANDOFF_STOP_REOPEN_FAIL_NATURAL_END",
+    "device": "M0_Phone_Land API 26 x86_64 emulator",
+    "deviceSeal": "2ccbd7073a160d6f717aedb0f11cbbbe5735d8b8f50e1bb84f2648894c1686bd",
+    "sourceDeviceFileCount": 37,
+    "deviceSummary": "device/device-summary.json",
+    "pauseAndResumePositionMs": [
+      500,
+      1200
+    ],
+    "lastObservedNaturalPlaybackPositionMs": 1600,
+    "naturalErrorOperation": "noncontiguous PCM presentation time",
+    "originalAppFingerprintEqual": true
+  }
+}

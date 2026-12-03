@@ -1,0 +1,97 @@
+{
+  "unsignedReleaseHap": {
+    "path": ".tmp/ge4-ffmpeg-forward-main-release-20261125/hyplayer-ffmpeg-forward-release-unsigned.hap",
+    "bytes": 16167302,
+    "sha256": "f596758352bc77992ae65b66ce3c88d29fae481465c20841c29f24277d84c6d2"
+  },
+  "originalUnsignedReleaseHap": {
+    "path": ".tmp/main-sample-import-commit-sdk-20261125/hyplayer-sample-import-commit-release-unsigned.hap",
+    "bytes": 16165574,
+    "sha256": "52a03ef730acf27d294afeba193e5e5b7741a100789252d677a3c4686249244f"
+  },
+  "originalBuildManifest": {
+    "path": ".tmp/ge4-ffmpeg-forward-main-release-20261125/SHA256SUMS",
+    "bytes": 2476,
+    "sha256": "99ed09923d797dbd592a341392c5f56bf0461b7b40cfb42f9e934300a6a05ec2",
+    "entries": 26,
+    "memberBase": ".tmp/ge4-ffmpeg-forward-main-release-20261125"
+  },
+  "independentReplayManifest": {
+    "path": ".tmp/ge4-ffmpeg-forward-main-release-review-20261125/SHA256SUMS",
+    "bytes": 167,
+    "sha256": "917f5e8abbfd406ee779c31f09be0ec50082fe8681c76879d81e02cf833ebde4",
+    "entries": 2,
+    "memberBase": ".tmp/ge4-ffmpeg-forward-main-release-review-20261125"
+  },
+  "originalSdkMirrorSourceManifest": {
+    "path": ".tmp/ge4-ffmpeg-forward-main-release-20261125/mirror-source.sha256",
+    "bytes": 284184,
+    "sha256": "69d89f85bbd92f6c630da33e1eb251046a36b8b10f351475f310bc7ad3bcd659",
+    "entries": 2069
+  },
+  "originalApplicationObjectsArchive": {
+    "path": ".tmp/ge4-ffmpeg-forward-main-release-20261125/app-link-objects.tar.gz",
+    "bytes": 139932,
+    "sha256": "b56a983bdad392e6df32b642f5f9ea1138b449917f73d2126082677007729fa5",
+    "entries": 12,
+    "uncompressedBytes": 477944
+  },
+  "fixedFfmpegSourceTar": {
+    "path": "entry/src/main/cpp/thirdparty/sources/ffmpeg-9.0.2.tar.xz",
+    "bytes": 12040788,
+    "sha256": "8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e"
+  },
+  "arm64FfmpegObjectsArchive": {
+    "path": ".tmp/ge4-ffmpeg-forward-arm64-20261125/linked-objects.tar.gz",
+    "bytes": 3479057,
+    "sha256": "695a41746d18580f52b59b76ae6003993bf76406b7ef3665b63cd290921972aa"
+  },
+  "arm64FfmpegUnstrippedArchive": {
+    "path": ".tmp/ge4-ffmpeg-forward-arm64-20261125/linked-unstripped.tar.gz",
+    "bytes": 2924925,
+    "sha256": "1a852b67ab46f92a146b89ce460375fc5bd0e8d2197e61c38a547c075aac1931"
+  },
+  "x86FfmpegObjectsArchive": {
+    "path": ".tmp/ge4-ffmpeg-forward-x86-20261125/linked-objects.tar.gz",
+    "bytes": 3999641,
+    "sha256": "def6a2c1873bd4bf058846543a1a7d995786fe3cf6c304343281da2f60b47903"
+  },
+  "independentReplayScript": {
+    "path": ".tmp/ge4-ffmpeg-forward-main-release-review-20261125/replay-sealed.py",
+    "bytes": 8897,
+    "sha256": "4ff1e5fb860a8ae3fb85e3cd30d14b489bb55e8de0d7b9ec641636a8616e1db2"
+  },
+  "originalVerificationScript": {
+    "path": ".tmp/ge4-ffmpeg-forward-main-release-20261125/verify-release.py",
+    "bytes": 10532,
+    "sha256": "2bcaf13154e36bda882a557208deeee8058c2c0b98914edb928fde8bee518847"
+  },
+  "verifiedPackageScope": {
+    "orderedZipMembers": 22,
+    "changedFreshFfmpegMembers": 8,
+    "byteIdenticalAppElfs": 4,
+    "nativeElfs": 12,
+    "declaredPermissions": 6,
+    "versionedFfmpegImportsPerSubtitleBridge": 25,
+    "replayedAppElfs": 4,
+    "archiveExtractionRows": 106,
+    "removedSdkLogicalBytes": 299793860
+  },
+  "copiedFrom": {
+    "app-link-maps/arm64-v8a-libcapability.so.map.gz": ".tmp/ge4-ffmpeg-forward-main-release-20261125/app-link-maps/arm64-v8a-libcapability.so.map.gz",
+    "app-link-maps/arm64-v8a-libcapability.so.why-extract.tsv": ".tmp/ge4-ffmpeg-forward-main-release-20261125/app-link-maps/arm64-v8a-libcapability.so.why-extract.tsv",
+    "app-link-maps/arm64-v8a-libsubtitlepgs.so.map.gz": ".tmp/ge4-ffmpeg-forward-main-release-20261125/app-link-maps/arm64-v8a-libsubtitlepgs.so.map.gz",
+    "app-link-maps/arm64-v8a-libsubtitlepgs.so.why-extract.tsv": ".tmp/ge4-ffmpeg-forward-main-release-20261125/app-link-maps/arm64-v8a-libsubtitlepgs.so.why-extract.tsv",
+    "app-link-maps/x86_64-libcapability.so.map.gz": ".tmp/ge4-ffmpeg-forward-main-release-20261125/app-link-maps/x86_64-libcapability.so.map.gz",
+    "app-link-maps/x86_64-libcapability.so.why-extract.tsv": ".tmp/ge4-ffmpeg-forward-main-release-20261125/app-link-maps/x86_64-libcapability.so.why-extract.tsv",
+    "app-link-maps/x86_64-libsubtitlepgs.so.map.gz": ".tmp/ge4-ffmpeg-forward-main-release-20261125/app-link-maps/x86_64-libsubtitlepgs.so.map.gz",
+    "app-link-maps/x86_64-libsubtitlepgs.so.why-extract.tsv": ".tmp/ge4-ffmpeg-forward-main-release-20261125/app-link-maps/x86_64-libsubtitlepgs.so.why-extract.tsv",
+    "app-link-replay.json": ".tmp/ge4-ffmpeg-forward-main-release-20261125/app-link-replay.json",
+    "build-receipt.json": ".tmp/ge4-ffmpeg-forward-main-release-20261125/build-receipt.json",
+    "bytecode-gate.json": ".tmp/ge4-ffmpeg-forward-main-release-20261125/bytecode-gate.json",
+    "cleanup.json": ".tmp/ge4-ffmpeg-forward-main-release-20261125/cleanup.json",
+    "independent-replay-proof.json": ".tmp/ge4-ffmpeg-forward-main-release-review-20261125/replay-proof.json",
+    "package-proof.json": ".tmp/ge4-ffmpeg-forward-main-release-20261125/package-proof.json",
+    "source-delta.json": ".tmp/ge4-ffmpeg-forward-main-release-20261125/source-delta.json"
+  }
+}

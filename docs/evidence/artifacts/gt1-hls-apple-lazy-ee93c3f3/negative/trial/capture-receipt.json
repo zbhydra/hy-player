@@ -1,0 +1,47 @@
+{
+  "pid": 3091,
+  "samePidAtEnd": true,
+  "signedHapSha256": "ee93c3f386a39834b2dd7476fc76a7900a1a110f2a5dc076b89df38d6392ecfc",
+  "observationEndAtHost": "2026-11-24T12:39:33.265+08:00",
+  "observedAfterTriggerHostMs": null,
+  "observedAfterConsentHostMs": 49926,
+  "configuredTransferDeadlineMs": 30000,
+  "trigger": null,
+  "clickError": null,
+  "rawHilogSha256": "b25f778433695090205ecb2713fd0d9f4c0050ab0e6716e831de19337a28293c",
+  "eventCount": 9,
+  "terminal": [
+    {
+      "run": 1,
+      "atMs": 157,
+      "event": "error",
+      "phase": "apple-plan",
+      "code": "-1"
+    },
+    {
+      "run": 1,
+      "atMs": 157,
+      "event": "stop",
+      "reason": "apple-plan",
+      "firstFrame": "false"
+    },
+    {
+      "run": 1,
+      "atMs": 168,
+      "event": "retired",
+      "networkAllowed": "false"
+    },
+    {
+      "run": 1,
+      "atMs": 168,
+      "event": "runClosed",
+      "playerCreated": "false"
+    },
+    {
+      "run": 1,
+      "atMs": 169,
+      "event": "grantCleared",
+      "saved": "true"
+    }
+  ]
+}

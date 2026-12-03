@@ -1,0 +1,160 @@
+{
+  "primary": {
+    "applicationPid": 3514,
+    "observedWindowId": 28,
+    "titleBack": {
+      "sameItemBounds": true,
+      "rows": 5,
+      "before": {
+        "group_about": "[48,1525][1272,1571]",
+        "about_licenses": "[90,1826][1162,1882]",
+        "playback_diagnostics_export": "[90,1983][1162,2039]",
+        "capability_settings_entry": "[90,2140][670,2148]",
+        "capability_settings_entry_desc": "[694,2145][1186,2148]"
+      },
+      "after": {
+        "group_about": "[48,1525][1272,1571]",
+        "about_licenses": "[90,1826][1162,1882]",
+        "playback_diagnostics_export": "[90,1983][1162,2039]",
+        "capability_settings_entry": "[90,2140][670,2148]",
+        "capability_settings_entry_desc": "[694,2145][1186,2148]"
+      }
+    },
+    "deviceBack": {
+      "sameItemBounds": true,
+      "rows": 5,
+      "before": {
+        "group_about": "[48,1525][1272,1571]",
+        "about_licenses": "[90,1826][1162,1882]",
+        "playback_diagnostics_export": "[90,1983][1162,2039]",
+        "capability_settings_entry": "[90,2140][670,2148]",
+        "capability_settings_entry_desc": "[694,2145][1186,2148]"
+      },
+      "after": {
+        "group_about": "[48,1525][1272,1571]",
+        "about_licenses": "[90,1826][1162,1882]",
+        "playback_diagnostics_export": "[90,1983][1162,2039]",
+        "capability_settings_entry": "[90,2140][670,2148]",
+        "capability_settings_entry_desc": "[694,2145][1186,2148]"
+      }
+    },
+    "secondDeviceBackDestination": "仅本地网络页",
+    "initialAndReturnedNetworkEqual": true,
+    "optionalCompatibilityRoutesObserved": false,
+    "realInputs": {
+      "open-capability-for-title-back": {
+        "at": "2026-11-25T20:12:22.960+08:00",
+        "ack": true
+      },
+      "title Back from Decode capability": {
+        "at": "2026-11-25T20:12:24.470+08:00",
+        "ack": true
+      },
+      "open-capability-for-device-back": {
+        "at": "2026-11-25T20:12:25.757+08:00",
+        "ack": true
+      },
+      "first device Back from Decode capability": {
+        "at": "2026-11-25T20:12:27.220+08:00",
+        "ack": true
+      },
+      "second device Back from standalone Settings": {
+        "at": "2026-11-25T20:12:28.520+08:00",
+        "ack": true
+      }
+    }
+  },
+  "compatibility": {
+    "applicationPid": 3431,
+    "observedWindowId": 28,
+    "meRouterTitleBack": {
+      "sameItemBounds": true,
+      "rows": 7,
+      "before": {
+        "group_about": "[48,311][1272,357]",
+        "about_licenses": "[90,612][1162,668]",
+        "playback_diagnostics_export": "[90,769][1162,825]",
+        "capability_settings_entry": "[90,926][670,982]",
+        "capability_settings_entry_desc": "[694,931][1186,977]",
+        "group_display_test": "[48,1329][1272,1375]",
+        "orientation_test": "[90,1447][1230,1503]"
+      },
+      "after": {
+        "group_about": "[48,311][1272,357]",
+        "about_licenses": "[90,612][1162,668]",
+        "playback_diagnostics_export": "[90,769][1162,825]",
+        "capability_settings_entry": "[90,926][670,982]",
+        "capability_settings_entry_desc": "[694,931][1186,977]",
+        "group_display_test": "[48,1329][1272,1375]",
+        "orientation_test": "[90,1447][1230,1503]"
+      }
+    },
+    "reduceMotionStandaloneTitleBack": {
+      "sameItemBounds": true,
+      "rows": 5,
+      "before": {
+        "group_about": "[48,1431][1272,1477]",
+        "about_licenses": "[90,1732][1162,1788]",
+        "playback_diagnostics_export": "[90,1889][1162,1945]",
+        "capability_settings_entry": "[90,2046][670,2102]",
+        "capability_settings_entry_desc": "[694,2051][1186,2097]"
+      },
+      "after": {
+        "group_about": "[48,1431][1272,1477]",
+        "about_licenses": "[90,1732][1162,1788]",
+        "playback_diagnostics_export": "[90,1889][1162,1945]",
+        "capability_settings_entry": "[90,2046][670,2102]",
+        "capability_settings_entry_desc": "[694,2051][1186,2097]"
+      },
+      "initialEnabled": false,
+      "activeBeforeOpen": true,
+      "stillActiveAfterReturn": true,
+      "restored": false
+    },
+    "playbackDiagnostics": {
+      "overviewControlsVisible": [
+        "playback_diagnostics_basic",
+        "playback_diagnostics_detailed",
+        "playback_diagnostics_save",
+        "playback_diagnostics_title"
+      ],
+      "titleBackToSettings": true,
+      "saveActionObserved": false
+    },
+    "realInputs": {
+      "open-capability-from-me": {
+        "at": "2026-11-25T20:20:46.716+08:00",
+        "ack": true
+      },
+      "title Back to Me": {
+        "at": "2026-11-25T20:20:47.908+08:00",
+        "ack": true
+      },
+      "enable Reduce Motion for capability navigation": {
+        "at": "2026-11-25T20:20:54.183+08:00",
+        "ack": true
+      },
+      "open-capability-with-reduce-motion": {
+        "at": "2026-11-25T20:21:16.545+08:00",
+        "ack": true
+      },
+      "title Back with Reduce Motion enabled": {
+        "at": "2026-11-25T20:21:17.775+08:00",
+        "ack": true
+      },
+      "open Playback diagnostics": {
+        "at": "2026-11-25T20:21:19.756+08:00",
+        "ack": true
+      },
+      "title Back from Playback diagnostics": {
+        "at": "2026-11-25T20:21:22.665+08:00",
+        "ack": true
+      },
+      "restore original Reduce Motion": {
+        "at": "2026-11-25T20:21:29.769+08:00",
+        "ack": true
+      }
+    }
+  },
+  "motionDurationMeasured": false
+}

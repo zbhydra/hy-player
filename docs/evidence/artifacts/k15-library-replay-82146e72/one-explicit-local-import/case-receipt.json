@@ -1,0 +1,20 @@
+{
+  "pid": 11776,
+  "signedHapSha256": "82146e728b7daeda7619c41448f4d10c9d6cc4a79afaf51853905b802b765469",
+  "ownedFixtureSha256": "647ead711d9384ef31cdcedd57faf6f1a2ef3eeb201e1683c83151feda942f28",
+  "first-visible-surface": {
+    "file": "surface.png",
+    "bounds": [
+      0,
+      558,
+      1320,
+      1674
+    ],
+    "brightSaturatedPixelsAt64x36": 2240,
+    "sha256": "dc8faa75c5465cd4fdb6d7957a9ae297771cabcef5f97e3ada38a241ecbc9c9f"
+  },
+  "logs": {
+    "records": 66,
+    "sha256": "e187c0e797f974187bb63b15fbb4610e3bdee42de7a4e8aea0d4b624ae255248"
+  }
+}

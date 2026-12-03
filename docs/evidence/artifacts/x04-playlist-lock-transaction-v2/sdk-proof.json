@@ -1,0 +1,77 @@
+{
+  "sdkVersion": "26.0.0.105",
+  "controlSignedDebugSha256": "ed3cd4a8a2e55a26495ff247a9fe35ece07d4477ded5b2006409fe7b91fb5a6d",
+  "ordinarySourceSha256": "cb58483866bfce758f95aea65862fa4ae19ca227d4e16e7c1d0235bb4ca1314c",
+  "compileOnlySourceSha256": "35d5d5615193f85354a7b70a9d8645d35dae421e320d39d14ddec9aa20b9722a",
+  "privateUncalledAnchor": {
+    "file": "entry/src/main/ets/entryability/EntryAbility.ets",
+    "method": "compileOnlyPlaylistLockRepository",
+    "patchSha256": "7552269a4b4b41b2064838c02592edf78a6907db9b2e619fc6a90d35431998ac",
+    "soleChangedPath": true
+  },
+  "outputs": {
+    "debug": {
+      "controlPackageSha256": "21103be800e926232c09479accaa235dadf8443452306e4edb8009604ed1b83b",
+      "ordinaryUnsignedPackage": {
+        "file": "hyplayer-x04-lock-policy-transaction-v2-debug-unsigned.hap",
+        "sha256": "40d0c051f30696a953060c968a3b6e30d6dc93f8a5be0744f79965534eb7c3a3",
+        "bytes": 24655492
+      },
+      "ordinaryAbcSha256": "9cacbe393d9e7934fdb85695683790f3d878c4f65a2c783c15cd5aee4fb6cc90",
+      "ordinaryAbcEqualToControl": true,
+      "ordinaryX04ClassesCompiled": false,
+      "compileOnlyUnsignedPackage": {
+        "file": "hyplayer-x04-lock-policy-transaction-v2-compile-only-debug-unsigned.hap",
+        "sha256": "f6a15601997be3fdad734b117b832268546ffaeda6af7ec4fba5f4ce1f5a0d63",
+        "bytes": 24718384
+      },
+      "compileOnlyAbcSha256": "5d70e63c565acf8b905bde81be27d936337bb0f0cada6b4c4d6ef4ef15d9258d",
+      "compileOnlyX04ClassesCompiled": true,
+      "callsToPrivateAnchor": 0,
+      "additionalSdkModuleBindings": {
+        "arkData": "local_name: relationalStore, import_name: default, module_request: @ohos:data.relationalStore;",
+        "asset": "local_name: asset, import_name: default, module_request: @ohos:security.asset;"
+      },
+      "permissionCount": 6,
+      "nativeMembersBothAbis": 12,
+      "routeProfileEqualToControl": true,
+      "checkedHlsEnabled": false,
+      "existingDebugProbesPresent": true
+    },
+    "release": {
+      "controlPackageSha256": "1681b8fc9024482d63597da1a79802de3c459bef2ae689e2adef9b332326ed6c",
+      "ordinaryUnsignedPackage": {
+        "file": "hyplayer-x04-lock-policy-transaction-v2-release-unsigned.hap",
+        "sha256": "2b0a4d5119ed2948b3cd4088d3ddab72fda7aa30c17e46a46c5aeb725156a213",
+        "bytes": 16231566
+      },
+      "ordinaryAbcSha256": "d7bf6a1dfa80c57c13463da1a768db683cc237cde4de3c292110086f3b4eff4e",
+      "ordinaryAbcEqualToControl": true,
+      "ordinaryX04ClassesCompiled": false,
+      "compileOnlyUnsignedPackage": {
+        "file": "hyplayer-x04-lock-policy-transaction-v2-compile-only-release-unsigned.hap",
+        "sha256": "30dd9ac4b97cb9af1fb29205e7b6f2546d0b7cfa7108bcf26ba2c1e69054877f",
+        "bytes": 16253750
+      },
+      "compileOnlyAbcSha256": "81ba860ab9db8a61c9e31319dd5177d81b358aab270b40943fb789f3271bc54f",
+      "compileOnlyX04ClassesCompiled": true,
+      "callsToPrivateAnchor": 0,
+      "additionalSdkModuleBindings": {
+        "arkData": "local_name: relationalStore, import_name: default, module_request: @ohos:data.relationalStore;",
+        "asset": "local_name: asset, import_name: default, module_request: @ohos:security.asset;"
+      },
+      "permissionCount": 6,
+      "nativeMembersBothAbis": 12,
+      "routeProfileEqualToControl": true,
+      "checkedHlsEnabled": false,
+      "existingDebugProbesPresent": false
+    }
+  },
+  "packageInstalled": false,
+  "cleanup": {
+    "regenerableFiles": 3829,
+    "regenerableBytes": 312293138,
+    "privateJunctions": 6,
+    "generatedPathsAbsent": true
+  }
+}

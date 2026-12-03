@@ -1,0 +1,40 @@
+{
+  "buildId": "12bc31ee27c69ad461bb9a14ef861e3ae2cfe9fe8552b0b44bb77ae918afe7cf",
+  "path": "docs/research/94-test-matrix.md",
+  "baseSha256": "a9cf917853f474f807e7cc7c5d1628a94461db11cfc463f3ffae557f543017f9",
+  "reviewedSha256": "709c8965be8e11da76847bae8a36d782eacc230aa91e0910e7a9bac6a9098142",
+  "reviewedPatchSha256": "ebf124aa08463a71f1be8ff2ebae9812776dd25f08371b93d80e80db01ab9cfa",
+  "independentSeedSeal": "3bad13a3355afb40d1caeef0e16d467c74add0307e3c09775a5995c8850e20b4",
+  "beforeCases": 275,
+  "afterCases": 289,
+  "removedDefinitionGaps": {
+    "E": [],
+    "D": [
+      "V-01",
+      "V-02",
+      "V-03",
+      "V-04",
+      "V-05",
+      "V-09",
+      "V-13"
+    ],
+    "C": [
+      "V-01",
+      "V-02",
+      "V-03",
+      "V-04",
+      "V-05",
+      "V-09",
+      "V-13"
+    ]
+  },
+  "remainingDefinitionGaps": {
+    "E": 0,
+    "D": 45,
+    "C": 4
+  },
+  "missingDeviceProfiles": 6,
+  "missingPerformanceResults": 8,
+  "verifiedExactResults": 0,
+  "m1A": "BLOCKED"
+}

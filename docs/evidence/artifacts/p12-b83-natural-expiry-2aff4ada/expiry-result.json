@@ -1,0 +1,16 @@
+{
+  "pid": "3049",
+  "verifiedOneBOpen": true,
+  "skipSeekDone": "11-26 18:58:26.079  3049  3049 I A00000/AvProbe: seekDone requested=74800ms actual=74837ms state=playing",
+  "BOpen": "11-26 18:58:31.393  3049  3049 I A00000/AvProbe: open source kind=fd",
+  "BFD": "11-26 18:58:31.393  3049  3049 I A00000/AvProbe: set fdSrc offset=0 length=720604",
+  "BPrepared": "11-26 18:58:31.668  3049  3049 I A00000/AvProbe: prepared duration=90044ms video=0x0",
+  "BPlaying": "11-26 18:58:31.838  3049  3049 I A00000/AvProbe: stateChange playing reason=USER",
+  "BAudioClock": [
+    "11-26 18:58:32.435  3049  3049 I A00000/AvProbe: timeUpdate position=1018ms duration=90044ms",
+    "11-26 18:58:33.453  3049  3049 I A00000/AvProbe: timeUpdate position=2008ms duration=90044ms",
+    "11-26 18:58:34.567  3049  3049 I A00000/AvProbe: timeUpdate position=3124ms duration=90044ms"
+  ],
+  "elapsedDeviceSeconds": 5.314,
+  "mainSignedSha256": "2aff4ada2fb6db34089f1bd3224c5b0463819e5152e2c105ff08f7868d046612"
+}

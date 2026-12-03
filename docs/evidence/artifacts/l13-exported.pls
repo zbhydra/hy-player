@@ -1,0 +1,9 @@
+[playlist]
+File1=chapter_demo.mp4
+Title1=chapter_demo
+Length1=30
+File2=big.mp4
+Title2=big
+Length2=30
+NumberOfEntries=2
+Version=2

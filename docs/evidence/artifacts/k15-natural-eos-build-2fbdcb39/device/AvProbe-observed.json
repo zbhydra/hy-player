@@ -1,0 +1,14 @@
+{
+  "pid": 3102,
+  "lines": [
+    "11-26 19:02:54.009  3102  3102 I A00000/AvProbe: [a92ab111ddee024, 0, 0] stateChange initialized reason=USER",
+    "11-26 19:02:54.411  3102  3102 I A00000/AvProbe: stateChange prepared reason=USER",
+    "11-26 19:02:54.467  3102  3102 I A00000/AvProbe: startRenderFrame (first frame handed to display module)",
+    "11-26 19:02:54.529  3102  3102 I A00000/AvProbe: stateChange playing reason=USER",
+    "11-26 19:03:05.162  3102  3102 I A00000/AvProbe: stateChange initialized reason=USER",
+    "11-26 19:03:05.397  3102  3102 I A00000/AvProbe: stateChange prepared reason=USER",
+    "11-26 19:03:05.420  3102  3102 I A00000/AvProbe: startRenderFrame (first frame handed to display module)",
+    "11-26 19:03:05.488  3102  3102 I A00000/AvProbe: stateChange playing reason=USER",
+    "11-26 19:03:07.320  3102  3102 I A00000/AvProbe: stateChange stopped reason=USER"
+  ]
+}

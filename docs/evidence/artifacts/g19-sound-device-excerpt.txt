@@ -1,0 +1,15 @@
+API 26 x86_64 phone emulator. Signed main HAP e9ff9cf0 accepted by the SDK and installed.
+Hvigor build: 27.310 s. 2025 entry inputs: before/after source manifest bytes match.
+Both HAPs: player_confirm.wav 3884 bytes, 1920 frames at 48 kHz, mono PCM16, 40 ms.
+WAV SHA-256 5858423efe96f1e9eebfff5b82e41769a7fc160484d2a897510cb316dcf87da3.
+Sound toggle at baseline / enabled after restart / restored after restart: false / true / false.
+Haptic toggle: true at all three snapshots.
+Space: AVPlayer playing -> paused -> playing. L: locked. Unlock control: unlocked.
+01:10:33.019 SoundPool OnPlayFinished
+01:10:34.151 SoundPool play returned streamId=1
+01:10:34.387 SoundPool OnPlayFinished
+01:10:36.801 SoundPool play returned streamId=1
+01:10:36.912 SoundPool OnPlayFinished
+AVPlayer before lock / while locked / after unlock: 2001 / 5011 / 6005 ms.
+Removed one synthetic library entry and Download fixture. Confirmed local-only network.
+Timing and SDK callbacks are from emulator logs. Physical audio output was not measured.

@@ -1,0 +1,41 @@
+11-14 10:49:45.595  INFO - Start verify-app
+11-14 10:49:45.666  WARN - Missing parameter: outproof
+11-14 10:49:45.674  INFO - Find Hap Signing Block success, version: 3, block count: 3
+11-14 10:49:45.681  INFO - trying verify codesign block
+11-14 10:49:46.060  INFO - profile type is: debug
+11-14 10:49:46.295  INFO - verify lib: libs/arm64-v8a/libcapability.so
+11-14 10:49:46.315  INFO - verify lib: libs/x86_64/libcapability.so
+11-14 10:49:46.335  INFO - verify codesign success
+11-14 10:49:46.366  INFO - +++++++++++++++++++++++++++certificate #0 +++++++++++++++++++++++++++++++
+11-14 10:49:46.373  INFO - Subject: CN=OpenHarmony Application Release, OU=OpenHarmony Team, O=OpenHarmony, C=CN
+11-14 10:49:46.373  INFO - Issuer: CN=OpenHarmony Application CA, OU=OpenHarmony Team, O=OpenHarmony, C=CN
+11-14 10:49:46.374  INFO - SerialNumber: 68e0bfcc
+11-14 10:49:46.375  INFO - Validity: 2021-02-02 20:19:31 ~ 2049-12-31 20:19:31
+11-14 10:49:46.376  INFO - SHA256: 8E:93:86:3F:C3:2E:E2:38:06:0B:F6:9A:9B:37:E2:60:8F:FF:B2:1F:93:C8:62:DD:51:1C:BA:C9:F3:00:24:B5
+11-14 10:49:46.376  INFO - Signature Algorithm: SHA384withECDSA
+11-14 10:49:46.376  INFO - Key: EC, key length: 256 bits
+11-14 10:49:46.376  INFO - Cert Version: V3
+11-14 10:49:46.377  INFO - +++++++++++++++++++++++++++certificate #1 +++++++++++++++++++++++++++++++
+11-14 10:49:46.377  INFO - Subject: CN=OpenHarmony Application Root CA, OU=OpenHarmony Team, O=OpenHarmony, C=CN
+11-14 10:49:46.377  INFO - Issuer: CN=OpenHarmony Application Root CA, OU=OpenHarmony Team, O=OpenHarmony, C=CN
+11-14 10:49:46.377  INFO - SerialNumber: fe1388b
+11-14 10:49:46.377  INFO - Validity: 2021-02-02 20:14:18 ~ 2049-12-31 20:14:18
+11-14 10:49:46.377  INFO - SHA256: 9A:ED:2A:79:92:5E:CA:05:0C:D2:BB:9D:2A:7F:69:4E:49:E5:E1:35:D2:8E:BD:CE:53:83:6D:E7:6B:50:80:ED
+11-14 10:49:46.377  INFO - Signature Algorithm: SHA384withECDSA
+11-14 10:49:46.378  INFO - Key: EC, key length: 384 bits
+11-14 10:49:46.378  INFO - Cert Version: V3
+11-14 10:49:46.378  INFO - +++++++++++++++++++++++++++certificate #2 +++++++++++++++++++++++++++++++
+11-14 10:49:46.378  INFO - Subject: CN=OpenHarmony Application CA, OU=OpenHarmony Team, O=OpenHarmony, C=CN
+11-14 10:49:46.379  INFO - Issuer: CN=OpenHarmony Application Root CA, OU=OpenHarmony Team, O=OpenHarmony, C=CN
+11-14 10:49:46.379  INFO - SerialNumber: 1e65c03d
+11-14 10:49:46.379  INFO - Validity: 2021-02-02 20:15:32 ~ 2049-12-31 20:15:32
+11-14 10:49:46.379  INFO - SHA256: EE:B0:0E:63:40:1C:85:85:3F:67:7A:73:C6:F1:2C:CB:7C:53:69:2D:44:CA:F4:59:99:4B:B2:CE:5A:47:A9:4D
+11-14 10:49:46.380  INFO - Signature Algorithm: SHA384withECDSA
+11-14 10:49:46.380  INFO - Key: EC, key length: 384 bits
+11-14 10:49:46.380  INFO - Cert Version: V3
+11-14 10:49:46.380  INFO - version is: 2, number of block is: 1
+11-14 10:49:46.434  INFO - Digest verify result: true, DigestAlgorithm: SHA-256
+11-14 10:49:46.638  INFO - verify permission sign success.
+11-14 10:49:46.645  INFO - Write certificate chain success!
+11-14 10:49:46.650  INFO - verify: Verify success
+11-14 10:49:46.650  INFO - verify-app success

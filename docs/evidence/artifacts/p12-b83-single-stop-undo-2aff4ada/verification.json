@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-26",
+  "result": "PASS_E_SINGLE_ITEM_DEFAULT_STOP_OUTRO_UNDO",
+  "device": "M0_Phone_Land API 26 x86_64 emulator",
+  "signedIdentityOnlyCloneSha256": "2aff4ada2fb6db34089f1bd3224c5b0463819e5152e2c105ff08f7868d046612",
+  "inputMainSha256": "b83c4308d73177c0ad29ce3152c50aa5ec0772fedd286067c9da2b58fa22041c",
+  "deviceSeal": "9ffdff49aca811c721e2137c4a9d4e598949b57432b1f8aa1e8d214d15d9e600",
+  "deviceSealMembers": 74,
+  "undoAcknowledgedSeconds": 2.73,
+  "seekRequestsMs": [
+    74800,
+    0,
+    20721
+  ],
+  "skipOriginMs": 20818,
+  "restoredClockMs": 20733,
+  "sameSourceAfterTimeout": true,
+  "originalAppDataMatches": true
+}

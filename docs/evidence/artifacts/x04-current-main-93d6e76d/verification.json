@@ -1,0 +1,32 @@
+{
+  "deviceSealSha256": "bd6f22c27a106f79d843a73fce6799f16a3738e5eb5a2915e57a1ed6d7de9fe1",
+  "candidateColdLaunchSha256": "19de9853a0384d277b90e47bda0efbd0c7e449abbae3053b6357e14192ea0957",
+  "observations": {
+    "metadata": {
+      "identity": {
+        "bundleName": "com.hy.player",
+        "versionName": "1.0.0",
+        "versionCode": 1000000,
+        "debug": true
+      },
+      "installTime": 1794533925189,
+      "updateTime": 1795664122508,
+      "physicalInstalledSha256IfReadable": null
+    },
+    "library": {
+      "mediaCount": 4,
+      "playlistCount": 7,
+      "onlyLocal": true
+    },
+    "pid": 3359,
+    "previousPid": 2861,
+    "verifiedHostSha256": "93d6e76d566e3a5db962f403abc1bdb261b0a9d4efcf101e09d3e2b8b140f08f",
+    "privateStorageCounts": {
+      "supported": true,
+      "items": 4,
+      "lists": 7,
+      "documentVersion": 5,
+      "adoptionMarkerPresent": false
+    }
+  }
+}

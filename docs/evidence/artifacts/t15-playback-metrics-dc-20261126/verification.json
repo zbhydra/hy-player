@@ -1,0 +1,36 @@
+{
+  "buildId": "12bc31ee27c69ad461bb9a14ef861e3ae2cfe9fe8552b0b44bb77ae918afe7cf",
+  "casesBefore": 289,
+  "casesAfter": 295,
+  "updatedClaimsScopes": {
+    "S-06/D": [
+      "TC-S06-003D"
+    ],
+    "T-11/D": [
+      "TC-T11-003D"
+    ],
+    "K-02/C": [
+      "TC-K02-003C"
+    ],
+    "S-06/C": [
+      "TC-S06-002C"
+    ],
+    "T-11/C": [
+      "TC-T11-002C"
+    ],
+    "T-13/C": [
+      "TC-T13-005C"
+    ]
+  },
+  "remainingDefinitionGaps": {
+    "E": 0,
+    "D": 43,
+    "C": 0
+  },
+  "m1A": "BLOCKED",
+  "verifiedExactResults": 0,
+  "matrixBefore": "709c8965be8e11da76847bae8a36d782eacc230aa91e0910e7a9bac6a9098142",
+  "matrixAfter": "ad82accb1a49f42f967494b3995b7c151fe35d1d5eec948a3ae608637baf4329",
+  "claimsBefore": "6396deefcbd8ad08f22128c2b2840920959b1861275681fa8bd88106c7305f46",
+  "claimsAfter": "5958c121d6a0575dbc7db2f40705ac1cb22b592ed6611fb1edd3e86ac1352737"
+}

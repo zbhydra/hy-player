@@ -1,0 +1,64 @@
+{
+  "native": {
+    "arm64-v8a": {
+      "sha256": "036a5ebe3cee578bf7485ac48cf6d28700cc0eae479d06ae4fc5ee3471cbf556",
+      "bytes": 859672,
+      "align": 16384,
+      "nativeNamesPresent": true,
+      "needed": [
+        "libace_napi.z.so",
+        "libc.so",
+        "libdeviceinfo_ndk.z.so",
+        "libhilog_ndk.z.so",
+        "libnative_media_acodec.so",
+        "libnative_media_avdemuxer.so",
+        "libnative_media_avsource.so",
+        "libnative_media_codecbase.so",
+        "libnative_media_core.so",
+        "libohaudio.so",
+        "libuv.so"
+      ]
+    },
+    "x86_64": {
+      "sha256": "e813960b8483e73222c7b6d69584a1dbbe81f85c2fa87daff07950c904da5edf",
+      "bytes": 867912,
+      "align": 16384,
+      "nativeNamesPresent": true,
+      "needed": [
+        "libace_napi.z.so",
+        "libc.so",
+        "libdeviceinfo_ndk.z.so",
+        "libhilog_ndk.z.so",
+        "libnative_media_acodec.so",
+        "libnative_media_avdemuxer.so",
+        "libnative_media_avsource.so",
+        "libnative_media_codecbase.so",
+        "libnative_media_core.so",
+        "libohaudio.so",
+        "libuv.so"
+      ]
+    }
+  },
+  "abc": {
+    "sha256": "1345438239a0374201e3ca0c47e17bcca4b55de13e84ff860b9f20262a84ecca",
+    "compiledControlNames": [
+      "openLocalAudio",
+      "playLocalAudio",
+      "pauseLocalAudio",
+      "closeLocalAudio",
+      "snapshotLocalAudio",
+      "probe_local_aac_44100.mka",
+      "nativeLocalAvailable",
+      "NativeLocalAudioSession"
+    ]
+  },
+  "sameMembers": true,
+  "launcherPage": "pages/ProbePage",
+  "unsignedSha256": "b46fcd397877e4411d33af600bf79116f7a448474c2a31a449c94b79028fc7c2",
+  "nativeDeltas": [
+    "libs/arm64-v8a/libcapability.so",
+    "libs/arm64-v8a/libsubtitlepgs.so",
+    "libs/x86_64/libcapability.so",
+    "libs/x86_64/libsubtitlepgs.so"
+  ]
+}

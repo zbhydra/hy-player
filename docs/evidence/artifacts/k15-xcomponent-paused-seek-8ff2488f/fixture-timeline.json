@@ -1,0 +1,126 @@
+{
+  "targetMs": 1050,
+  "firstEligibleMarker": 13,
+  "frames": [
+    {
+      "marker": 0,
+      "ptsUs": 0,
+      "key": true
+    },
+    {
+      "marker": 1,
+      "ptsUs": 83333,
+      "key": false
+    },
+    {
+      "marker": 2,
+      "ptsUs": 166667,
+      "key": false
+    },
+    {
+      "marker": 3,
+      "ptsUs": 250000,
+      "key": false
+    },
+    {
+      "marker": 4,
+      "ptsUs": 333333,
+      "key": false
+    },
+    {
+      "marker": 5,
+      "ptsUs": 416667,
+      "key": false
+    },
+    {
+      "marker": 6,
+      "ptsUs": 500000,
+      "key": false
+    },
+    {
+      "marker": 7,
+      "ptsUs": 583333,
+      "key": false
+    },
+    {
+      "marker": 8,
+      "ptsUs": 666667,
+      "key": false
+    },
+    {
+      "marker": 9,
+      "ptsUs": 750000,
+      "key": false
+    },
+    {
+      "marker": 10,
+      "ptsUs": 833333,
+      "key": false
+    },
+    {
+      "marker": 11,
+      "ptsUs": 916667,
+      "key": false
+    },
+    {
+      "marker": 12,
+      "ptsUs": 1000000,
+      "key": true
+    },
+    {
+      "marker": 13,
+      "ptsUs": 1083333,
+      "key": false
+    },
+    {
+      "marker": 14,
+      "ptsUs": 1166667,
+      "key": false
+    },
+    {
+      "marker": 15,
+      "ptsUs": 1250000,
+      "key": false
+    },
+    {
+      "marker": 16,
+      "ptsUs": 1333333,
+      "key": false
+    },
+    {
+      "marker": 17,
+      "ptsUs": 1416667,
+      "key": false
+    },
+    {
+      "marker": 18,
+      "ptsUs": 1500000,
+      "key": false
+    },
+    {
+      "marker": 19,
+      "ptsUs": 1583333,
+      "key": false
+    },
+    {
+      "marker": 20,
+      "ptsUs": 1666667,
+      "key": false
+    },
+    {
+      "marker": 21,
+      "ptsUs": 1750000,
+      "key": false
+    },
+    {
+      "marker": 22,
+      "ptsUs": 1833333,
+      "key": false
+    },
+    {
+      "marker": 23,
+      "ptsUs": 1916667,
+      "key": false
+    }
+  ]
+}

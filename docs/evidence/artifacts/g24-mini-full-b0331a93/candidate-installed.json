@@ -1,0 +1,16 @@
+{
+  "actualInstallR": "b0331a9353b70f51b66859957ea38500696bc4c1f1615ecad12f819298eeb1a1",
+  "metadata": {
+    "identity": {
+      "bundleName": "com.hy.player",
+      "versionName": "1.0.0",
+      "versionCode": 1000000,
+      "debug": true
+    },
+    "installTime": 1794533925189,
+    "updateTime": 1795586325484,
+    "physicalInstalledSha256IfReadable": null
+  },
+  "pid": 3715,
+  "target": "127.0.0.1:14151"
+}

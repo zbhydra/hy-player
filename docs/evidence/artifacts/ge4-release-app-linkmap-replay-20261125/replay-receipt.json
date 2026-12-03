@@ -1,0 +1,594 @@
+{
+  "kind": "release-link-replay",
+  "capturedAt": "2026-11-25T01:19:26+08:00",
+  "inputs": {
+    "deliveryIndex": {
+      "path": "docs/evidence/artifacts/ge4-f303-delivery-materials-20261124/delivery-index.json",
+      "bytes": 186826,
+      "sha256": "d8c1f84a7bf21b892704a1244a63a5f279f13263a74629ac4b43198f2924f3b5"
+    },
+    "releaseHap": {
+      "path": ".tmp/main-sample-import-commit-sdk-20261125/hyplayer-sample-import-commit-release-unsigned.hap",
+      "bytes": 16165574,
+      "sha256": "52a03ef730acf27d294afeba193e5e5b7741a100789252d677a3c4686249244f"
+    },
+    "paddingScript": {
+      "path": "entry/src/main/cpp/subtitlepgs/relro-padding.ld",
+      "bytes": 228,
+      "sha256": "eaf4f62277223469aba8dd4843cc9cbe8fd4737288fc2c04b836811e3fe20cd6"
+    },
+    "sdkVersion": "26.0.0.105",
+    "sdkNotices": [
+      {
+        "path": "$SDK_NATIVE/oh-uni-package.json",
+        "bytes": 201,
+        "sha256": "3dbc4a06ffd3b1be6b45c3c346a7900ca42f8a81a5b0454dc7f5cc1e5a9509a8"
+      },
+      {
+        "path": "$SDK_NATIVE/NOTICE.txt",
+        "bytes": 1251589,
+        "sha256": "234ac32f4bd70a7ccdf16b38ad86fe54a99b42c298d88a56e5dd2c01b03cb435"
+      },
+      {
+        "path": "$SDK_NATIVE/llvm/NOTICE",
+        "bytes": 165496,
+        "sha256": "636907296da575ead84810f7caa8a3c804c4416b7ef8290e3ee103277195bc04"
+      }
+    ],
+    "sdkLinker": {
+      "path": "$SDK_NATIVE/llvm/bin/ld.lld.exe",
+      "bytes": 65278904,
+      "sha256": "3d7130fa2c0f9df5a527edce6711b61791da6a68618a8f6a7b9afc1ee7e4dace"
+    },
+    "sdkStrip": {
+      "path": "$SDK_NATIVE/llvm/bin/llvm-strip.exe",
+      "bytes": 7083448,
+      "sha256": "627631289f473962667db6474ce1473bce56615d530a5e6dea245aea72744961"
+    },
+    "graphs": {
+      "arm64-v8a": [
+        {
+          "path": "entry/.cxx/default/default/release/arm64-v8a/build.ninja",
+          "bytes": 41271,
+          "sha256": "65cad4c93758bbcc55a957d7b38ab5a45233cf3d291b962eb60cc98d1dc7917d"
+        },
+        {
+          "path": "entry/.cxx/default/default/release/arm64-v8a/CMakeFiles/rules.ninja",
+          "bytes": 4401,
+          "sha256": "843c11ab34b7263cfab37fa3667e80c8c52f65379d6da9c30b6f955a7318d908"
+        },
+        {
+          "path": "entry/.cxx/default/default/release/arm64-v8a/.ninja_log",
+          "bytes": 1964,
+          "sha256": "dd0a8e68007a140f2c01a08eda83335b4d47e19414d9f1635baf76bd7f15bef8"
+        }
+      ],
+      "x86_64": [
+        {
+          "path": "entry/.cxx/default/default/release/x86_64/build.ninja",
+          "bytes": 41142,
+          "sha256": "f4e98ae50a5b29d173a9d30e50157c98e539ad4f4e4c404cf607f729e77ab7a6"
+        },
+        {
+          "path": "entry/.cxx/default/default/release/x86_64/CMakeFiles/rules.ninja",
+          "bytes": 4394,
+          "sha256": "00927b879696cb951e6de4a4e91bf6ed2d2870c8ad702a9f533e6d32a28eb2a3"
+        },
+        {
+          "path": "entry/.cxx/default/default/release/x86_64/.ninja_log",
+          "bytes": 1950,
+          "sha256": "6700b4b789b97ba755fb199f0f571f25a06724f4003f301f45f93aab5ee9cfce"
+        }
+      ]
+    },
+    "sdkInputs": {
+      "arm64-v8a": [
+        {
+          "path": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++.a",
+          "bytes": 29,
+          "sha256": "52e59afca841c33337dc4b95d3bde412961cda1ea19aeaf6ac7d4a2b84f6f78d"
+        },
+        {
+          "path": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++_static.a",
+          "bytes": 10707806,
+          "sha256": "016cdf33701e874169734023eaecedea901df60af0530d555e609f6e5383ce5b"
+        },
+        {
+          "path": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libc++abi.a",
+          "bytes": 2033792,
+          "sha256": "7af98e184102fab2db92147174a7b2d9ccc3d60dfa76b0080961d027e078c813"
+        },
+        {
+          "path": "$SDK_NATIVE/llvm/lib/aarch64-linux-ohos/libunwind.a",
+          "bytes": 295834,
+          "sha256": "36c3afeadfaab306eea0e8acff5cba213f30f6c76b5a196684aa108a05c42b1a"
+        },
+        {
+          "path": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtbegin.o",
+          "bytes": 7632,
+          "sha256": "e71299ccd36493ac83208d6b572a2af34867930d88f0897b84ffb0e299fb47b5"
+        },
+        {
+          "path": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtend.o",
+          "bytes": 3328,
+          "sha256": "57947d3ba00d1992f8e594fff21b0f55bcd071e5e858d56b3027d913c193f03f"
+        },
+        {
+          "path": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+          "bytes": 1255214,
+          "sha256": "51c8cc8882e15cf1ab9acc04a10f89cd6f970a95eb744154f85c725a2276379a"
+        },
+        {
+          "path": "$SDK_NATIVE/sysroot/usr/lib/aarch64-linux-ohos/crti.o",
+          "bytes": 3208,
+          "sha256": "acd36f459fa8ec56d01790ee5bbb5502fe2a5b16176c8b054ee0b00aea5e4fc7"
+        },
+        {
+          "path": "$SDK_NATIVE/sysroot/usr/lib/aarch64-linux-ohos/crtn.o",
+          "bytes": 6344,
+          "sha256": "44b9542e25012109ae5ad38b56889a2aa99f4690a4ea37795b1b769d43abe3e1"
+        }
+      ],
+      "x86_64": [
+        {
+          "path": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++.a",
+          "bytes": 29,
+          "sha256": "52e59afca841c33337dc4b95d3bde412961cda1ea19aeaf6ac7d4a2b84f6f78d"
+        },
+        {
+          "path": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++_static.a",
+          "bytes": 10552248,
+          "sha256": "b2018780e31cccd0a9bbbbb008bd5fa68d875aac1bec3842eb89deedaf534a48"
+        },
+        {
+          "path": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libc++abi.a",
+          "bytes": 1967182,
+          "sha256": "607f6d84ce0752957b95e6b9015da7c5c6186436e26cb002a7c25420ffbf7dda"
+        },
+        {
+          "path": "$SDK_NATIVE/llvm/lib/x86_64-linux-ohos/libunwind.a",
+          "bytes": 287500,
+          "sha256": "a96d8685f7b4fcba2399d2f158a6d22a01830bb0dece5f91dc256567b1178e3e"
+        },
+        {
+          "path": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtbegin.o",
+          "bytes": 6496,
+          "sha256": "f053494359789a99cd64f709dba8dfd345fb2f831b1538462043e99cbbb3bb10"
+        },
+        {
+          "path": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtend.o",
+          "bytes": 2920,
+          "sha256": "414e0b399d14b967ea4c844ef432149993616590387014638a6c873405d532fe"
+        },
+        {
+          "path": "$SDK_NATIVE/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/libclang_rt.builtins.a",
+          "bytes": 989842,
+          "sha256": "9bd08450da8961ff98e3c796cb128edaa5d121fb0dda8a6e38bfddb3572e86c8"
+        },
+        {
+          "path": "$SDK_NATIVE/sysroot/usr/lib/x86_64-linux-ohos/crti.o",
+          "bytes": 2808,
+          "sha256": "29d0321f194b54e8ff23058d06c665a5fc1e8c863a557b4f5171ed4068de5e1f"
+        },
+        {
+          "path": "$SDK_NATIVE/sysroot/usr/lib/x86_64-linux-ohos/crtn.o",
+          "bytes": 5656,
+          "sha256": "708600077f3110973eeb02f2e34ad98993a3b5b539cea39b2ab86c5bd2c3317e"
+        }
+      ]
+    }
+  },
+  "links": {
+    "arm64-v8a-libcapability.so": {
+      "workingDirectory": "entry/.cxx/default/default/release/arm64-v8a",
+      "member": "libs/arm64-v8a/libcapability.so",
+      "objectsInLinkOrder": [
+        "entry/.cxx/default/default/release/arm64-v8a/CMakeFiles/capability.dir/napi_init.cpp.o",
+        "entry/.cxx/default/default/release/arm64-v8a/CMakeFiles/capability.dir/capability_query.cpp.o"
+      ],
+      "argv": [
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/ld.lld",
+        "--sysroot=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot",
+        "-EL",
+        "--fix-cortex-a53-843419",
+        "-z",
+        "now",
+        "-z",
+        "relro",
+        "-z",
+        "max-page-size=4096",
+        "--hash-style=gnu",
+        "--hash-style=both",
+        "--enable-new-dtags",
+        "--eh-frame-hdr",
+        "-m",
+        "aarch64linux",
+        "-shared",
+        "-o",
+        "E:\\work\\project\\hy-player\\.tmp\\ge4-release-app-linkmap-replay-20261125\\native-replay-k1s1mf7j\\arm64-v8a-libcapability.so",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/crti.o",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtbegin.o",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/",
+        "--build-id=sha1",
+        "--warn-shared-textrel",
+        "--fatal-warnings",
+        "-lunwind",
+        "--no-undefined",
+        "-z",
+        "noexecstack",
+        "-z",
+        "max-page-size=16384",
+        "-z",
+        "common-page-size=16384",
+        "-soname",
+        "libcapability.so",
+        "CMakeFiles/capability.dir/napi_init.cpp.o",
+        "CMakeFiles/capability.dir/capability_query.cpp.o",
+        "-lace_napi.z",
+        "-lhilog_ndk.z",
+        "-ldeviceinfo_ndk.z",
+        "-lnative_media_codecbase",
+        "-lnative_media_core",
+        "-lm",
+        "-Bstatic",
+        "-lc++",
+        "-lc++abi",
+        "-lunwind",
+        "-Bdynamic",
+        "-lm",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+        "-l:libunwind.a",
+        "-lc",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+        "-l:libunwind.a",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtend.o",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/crtn.o",
+        "--Map=E:\\work\\project\\hy-player\\.tmp\\ge4-release-app-linkmap-replay-20261125\\native-replay-k1s1mf7j\\arm64-v8a-libcapability.so.map",
+        "--why-extract=E:\\work\\project\\hy-player\\.tmp\\ge4-release-app-linkmap-replay-20261125\\native-replay-k1s1mf7j\\arm64-v8a-libcapability.so.why-extract.tsv"
+      ],
+      "linkStderr": "",
+      "stripStderr": "",
+      "replayUnstripped": {
+        "bytes": 2020888,
+        "sha256": "53074b779506554012a299e90728dccf20ea962ef23f982c75925ab5c329f54c"
+      },
+      "matchesIndexedUnstripped": true,
+      "stripSha": {
+        "bytes": 396136,
+        "sha256": "ead800f6ae9bedebed1c5a5d134fb2f9a76b76e657fa2c8b950e358cb1e2b4b1"
+      },
+      "matchesReleaseHap": true,
+      "map": {
+        "path": "arm64-v8a-libcapability.so.map.gz",
+        "bytes": 62940,
+        "sha256": "776dd231a21c49206a634cc447313ee6cafcd6262ceb9c27263999b73287c94a",
+        "rawBytes": 940659,
+        "rawSha256": "4c4f7230e058e75d187dc3950c636d9d4355b8b1fd8df454fb863a8299692680"
+      },
+      "whyExtract": {
+        "path": "arm64-v8a-libcapability.so.why-extract.tsv",
+        "bytes": 5795,
+        "sha256": "0f0778daa11a5ed2d25dd0d21b808c855758e7cd0c933ec539d1e03366995018"
+      }
+    },
+    "arm64-v8a-libsubtitlepgs.so": {
+      "workingDirectory": "entry/.cxx/default/default/release/arm64-v8a",
+      "member": "libs/arm64-v8a/libsubtitlepgs.so",
+      "objectsInLinkOrder": [
+        "entry/.cxx/default/default/release/arm64-v8a/subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o",
+        "entry/.cxx/default/default/release/arm64-v8a/subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o",
+        "entry/.cxx/default/default/release/arm64-v8a/subtitlepgs/CMakeFiles/subtitlepgs.dir/VobSubPair.cpp.o",
+        "entry/.cxx/default/default/release/arm64-v8a/subtitlepgs/CMakeFiles/subtitlepgs.dir/E_/work/project/hy-player/entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp.o"
+      ],
+      "argv": [
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/ld.lld",
+        "--sysroot=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot",
+        "-EL",
+        "--fix-cortex-a53-843419",
+        "-z",
+        "now",
+        "-z",
+        "relro",
+        "-z",
+        "max-page-size=4096",
+        "--hash-style=gnu",
+        "--hash-style=both",
+        "--enable-new-dtags",
+        "--eh-frame-hdr",
+        "-m",
+        "aarch64linux",
+        "-shared",
+        "-o",
+        "E:\\work\\project\\hy-player\\.tmp\\ge4-release-app-linkmap-replay-20261125\\native-replay-k1s1mf7j\\arm64-v8a-libsubtitlepgs.so",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/crti.o",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtbegin.o",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/aarch64-linux-ohos/",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/",
+        "--build-id=sha1",
+        "--warn-shared-textrel",
+        "--fatal-warnings",
+        "-lunwind",
+        "--no-undefined",
+        "-z",
+        "noexecstack",
+        "-T",
+        "E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/relro-padding.ld",
+        "-z",
+        "defs",
+        "-z",
+        "relro",
+        "-z",
+        "now",
+        "-z",
+        "max-page-size=16384",
+        "-z",
+        "common-page-size=16384",
+        "-z",
+        "noexecstack",
+        "-soname",
+        "libsubtitlepgs.so",
+        "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o",
+        "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o",
+        "subtitlepgs/CMakeFiles/subtitlepgs.dir/VobSubPair.cpp.o",
+        "subtitlepgs/CMakeFiles/subtitlepgs.dir/E_/work/project/hy-player/entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp.o",
+        "-rpath",
+        "$ORIGIN",
+        "E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/lib/libavformat.so.63",
+        "E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/lib/libavcodec.so.63",
+        "E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/lib/libavutil.so.61",
+        "E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/arm64-v8a/lib/libswresample.so.7",
+        "-lace_napi.z",
+        "-lm",
+        "-Bstatic",
+        "-lc++",
+        "-lc++abi",
+        "-lunwind",
+        "-Bdynamic",
+        "-lm",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+        "-l:libunwind.a",
+        "-lc",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/libclang_rt.builtins.a",
+        "-l:libunwind.a",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/aarch64-linux-ohos/clang_rt.crtend.o",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/crtn.o",
+        "--Map=E:\\work\\project\\hy-player\\.tmp\\ge4-release-app-linkmap-replay-20261125\\native-replay-k1s1mf7j\\arm64-v8a-libsubtitlepgs.so.map",
+        "--why-extract=E:\\work\\project\\hy-player\\.tmp\\ge4-release-app-linkmap-replay-20261125\\native-replay-k1s1mf7j\\arm64-v8a-libsubtitlepgs.so.why-extract.tsv"
+      ],
+      "linkStderr": "",
+      "stripStderr": "",
+      "replayUnstripped": {
+        "bytes": 2479632,
+        "sha256": "05212adfddf1eafdba009ca545d0b169cc19672418dc68c7a9f140938416e27e"
+      },
+      "matchesIndexedUnstripped": true,
+      "stripSha": {
+        "bytes": 461240,
+        "sha256": "0fcc2a5c0546f68888c6b74708e2254be99bbbc979d5dd31864e69e92d314adb"
+      },
+      "matchesReleaseHap": true,
+      "map": {
+        "path": "arm64-v8a-libsubtitlepgs.so.map.gz",
+        "bytes": 78546,
+        "sha256": "065b8e7ef81ec80773edd865d701a610214463860a0600a09f64d5b486bd5ce8",
+        "rawBytes": 1136210,
+        "rawSha256": "b33f000ab94acc7f0fcd9859c1031966fcc9dc5ac94dfcba7ea4b60cd0da56ba"
+      },
+      "whyExtract": {
+        "path": "arm64-v8a-libsubtitlepgs.so.why-extract.tsv",
+        "bytes": 8939,
+        "sha256": "92ae29fb68737c51578293763cd3800dce4614c73b303e6eda235be8d5daac84"
+      }
+    },
+    "x86_64-libcapability.so": {
+      "workingDirectory": "entry/.cxx/default/default/release/x86_64",
+      "member": "libs/x86_64/libcapability.so",
+      "objectsInLinkOrder": [
+        "entry/.cxx/default/default/release/x86_64/CMakeFiles/capability.dir/napi_init.cpp.o",
+        "entry/.cxx/default/default/release/x86_64/CMakeFiles/capability.dir/capability_query.cpp.o"
+      ],
+      "argv": [
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/ld.lld",
+        "--sysroot=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot",
+        "-z",
+        "now",
+        "-z",
+        "relro",
+        "-z",
+        "max-page-size=4096",
+        "--hash-style=gnu",
+        "--hash-style=both",
+        "--enable-new-dtags",
+        "--eh-frame-hdr",
+        "-m",
+        "elf_x86_64",
+        "-shared",
+        "-o",
+        "E:\\work\\project\\hy-player\\.tmp\\ge4-release-app-linkmap-replay-20261125\\native-replay-k1s1mf7j\\x86_64-libcapability.so",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/x86_64-linux-ohos/crti.o",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtbegin.o",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/x86_64-linux-ohos/",
+        "--build-id=sha1",
+        "--warn-shared-textrel",
+        "--fatal-warnings",
+        "-lunwind",
+        "--no-undefined",
+        "-z",
+        "noexecstack",
+        "-z",
+        "max-page-size=16384",
+        "-z",
+        "common-page-size=16384",
+        "-soname",
+        "libcapability.so",
+        "CMakeFiles/capability.dir/napi_init.cpp.o",
+        "CMakeFiles/capability.dir/capability_query.cpp.o",
+        "-lace_napi.z",
+        "-lhilog_ndk.z",
+        "-ldeviceinfo_ndk.z",
+        "-lnative_media_codecbase",
+        "-lnative_media_core",
+        "-lm",
+        "-Bstatic",
+        "-lc++",
+        "-lc++abi",
+        "-lunwind",
+        "-Bdynamic",
+        "-lm",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/libclang_rt.builtins.a",
+        "-l:libunwind.a",
+        "-lc",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/libclang_rt.builtins.a",
+        "-l:libunwind.a",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtend.o",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/x86_64-linux-ohos/crtn.o",
+        "--Map=E:\\work\\project\\hy-player\\.tmp\\ge4-release-app-linkmap-replay-20261125\\native-replay-k1s1mf7j\\x86_64-libcapability.so.map",
+        "--why-extract=E:\\work\\project\\hy-player\\.tmp\\ge4-release-app-linkmap-replay-20261125\\native-replay-k1s1mf7j\\x86_64-libcapability.so.why-extract.tsv"
+      ],
+      "linkStderr": "",
+      "stripStderr": "",
+      "replayUnstripped": {
+        "bytes": 1929928,
+        "sha256": "5599ae0e23ffcb823e0eadb1cf356ae3436bda73326e1ef87a8174ce3a6369de"
+      },
+      "matchesIndexedUnstripped": true,
+      "stripSha": {
+        "bytes": 406672,
+        "sha256": "50f13a3057cd863badaed65851e827d751075337fdc9487527ae6a89d4a79587"
+      },
+      "matchesReleaseHap": true,
+      "map": {
+        "path": "x86_64-libcapability.so.map.gz",
+        "bytes": 49983,
+        "sha256": "cfae07db8e84f25dc7ffec2fc7fb37c1830ba1f2000a8c9609a88cb822a72a18",
+        "rawBytes": 775102,
+        "rawSha256": "38e6f2d664be6cae9321349d3bce1b6590dab69048d123d7ddf8527fd9313428"
+      },
+      "whyExtract": {
+        "path": "x86_64-libcapability.so.why-extract.tsv",
+        "bytes": 5763,
+        "sha256": "7c0e6bf5d82fe9e5eb663a9318153f66919c0ac5c21eaaa72b03e9ce1a986ca0"
+      }
+    },
+    "x86_64-libsubtitlepgs.so": {
+      "workingDirectory": "entry/.cxx/default/default/release/x86_64",
+      "member": "libs/x86_64/libsubtitlepgs.so",
+      "objectsInLinkOrder": [
+        "entry/.cxx/default/default/release/x86_64/subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o",
+        "entry/.cxx/default/default/release/x86_64/subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o",
+        "entry/.cxx/default/default/release/x86_64/subtitlepgs/CMakeFiles/subtitlepgs.dir/VobSubPair.cpp.o",
+        "entry/.cxx/default/default/release/x86_64/subtitlepgs/CMakeFiles/subtitlepgs.dir/E_/work/project/hy-player/entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp.o"
+      ],
+      "argv": [
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/ld.lld",
+        "--sysroot=E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot",
+        "-z",
+        "now",
+        "-z",
+        "relro",
+        "-z",
+        "max-page-size=4096",
+        "--hash-style=gnu",
+        "--hash-style=both",
+        "--enable-new-dtags",
+        "--eh-frame-hdr",
+        "-m",
+        "elf_x86_64",
+        "-shared",
+        "-o",
+        "E:\\work\\project\\hy-player\\.tmp\\ge4-release-app-linkmap-replay-20261125\\native-replay-k1s1mf7j\\x86_64-libsubtitlepgs.so",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/x86_64-linux-ohos/crti.o",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtbegin.o",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/bin/../lib/x86_64-linux-ohos/",
+        "-LE:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/x86_64-linux-ohos/",
+        "--build-id=sha1",
+        "--warn-shared-textrel",
+        "--fatal-warnings",
+        "-lunwind",
+        "--no-undefined",
+        "-z",
+        "noexecstack",
+        "-T",
+        "E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/relro-padding.ld",
+        "-z",
+        "defs",
+        "-z",
+        "relro",
+        "-z",
+        "now",
+        "-z",
+        "max-page-size=16384",
+        "-z",
+        "common-page-size=16384",
+        "-z",
+        "noexecstack",
+        "-soname",
+        "libsubtitlepgs.so",
+        "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsNapi.cpp.o",
+        "subtitlepgs/CMakeFiles/subtitlepgs.dir/PgsTrack.cpp.o",
+        "subtitlepgs/CMakeFiles/subtitlepgs.dir/VobSubPair.cpp.o",
+        "subtitlepgs/CMakeFiles/subtitlepgs.dir/E_/work/project/hy-player/entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp.o",
+        "-rpath",
+        "$ORIGIN",
+        "E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/lib/libavformat.so.63",
+        "E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/lib/libavcodec.so.63",
+        "E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/lib/libavutil.so.61",
+        "E:/work/project/hy-player/entry/src/main/cpp/subtitlepgs/../thirdparty/x86_64/lib/libswresample.so.7",
+        "-lace_napi.z",
+        "-lm",
+        "-Bstatic",
+        "-lc++",
+        "-lc++abi",
+        "-lunwind",
+        "-Bdynamic",
+        "-lm",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/libclang_rt.builtins.a",
+        "-l:libunwind.a",
+        "-lc",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/libclang_rt.builtins.a",
+        "-l:libunwind.a",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/llvm/lib/clang/15.0.4/lib/x86_64-linux-ohos/clang_rt.crtend.o",
+        "E:/Program Files/Huawei/DevEco Studio/sdk/default/openharmony/native/sysroot/usr/lib/x86_64-linux-ohos/crtn.o",
+        "--Map=E:\\work\\project\\hy-player\\.tmp\\ge4-release-app-linkmap-replay-20261125\\native-replay-k1s1mf7j\\x86_64-libsubtitlepgs.so.map",
+        "--why-extract=E:\\work\\project\\hy-player\\.tmp\\ge4-release-app-linkmap-replay-20261125\\native-replay-k1s1mf7j\\x86_64-libsubtitlepgs.so.why-extract.tsv"
+      ],
+      "linkStderr": "",
+      "stripStderr": "",
+      "replayUnstripped": {
+        "bytes": 2363848,
+        "sha256": "82a08b14b18c37629f28fc4cbe3f938782944ad91fd9253b5033a318d929fcec"
+      },
+      "matchesIndexedUnstripped": true,
+      "stripSha": {
+        "bytes": 461248,
+        "sha256": "8504400a279c364233697bf97e718218672e013ee6440d7234a0ebe589a96824"
+      },
+      "matchesReleaseHap": true,
+      "map": {
+        "path": "x86_64-libsubtitlepgs.so.map.gz",
+        "bytes": 62917,
+        "sha256": "e4a301a025f31b1439bdd123be7e462a922baf5701ae6220d82c221f1c43a8f1",
+        "rawBytes": 935007,
+        "rawSha256": "ce8e9798b78156ac874a79808cd15f8140f9207838edc9159dc32f71e056270c"
+      },
+      "whyExtract": {
+        "path": "x86_64-libsubtitlepgs.so.why-extract.tsv",
+        "bytes": 8890,
+        "sha256": "2d515b05e854e4199ca5e63b93440e7417a35cc363429a16349b89c4c24aec0d"
+      }
+    }
+  },
+  "linkerVersion": "LLD 15.0.4 (compatible with GNU linkers)",
+  "stripVersion": "llvm-strip, compatible with GNU strip\nLLVM (http://llvm.org/):\n  LLVM version 15.0.4\n  Optimized build.\n  Default target: x86_64-w64-windows-gnu\n  Host CPU: skylake",
+  "scratchBytesRemoved": 12610661
+}

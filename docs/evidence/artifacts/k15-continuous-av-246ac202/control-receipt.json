@@ -1,0 +1,76 @@
+{
+  "pid": 4188,
+  "signedHapSha256": "246ac20263dbd16be6a80167d424fcfc1ff61696cf28fc9748b4cfbca42cfeed",
+  "startedAt": "2026-11-25T01:54:52.749+08:00",
+  "initial": {
+    "hostAt": "2026-11-25T01:54:53.940+08:00",
+    "controls": {
+      "playback-status": {
+        "text": "Ready",
+        "type": "Text",
+        "bounds": "[592,1003][729,1059]",
+        "enabled": "true"
+      },
+      "start-playback": {
+        "text": "Start playback",
+        "type": "Button",
+        "bounds": "[451,1107][869,1227]",
+        "enabled": "true"
+      },
+      "stop-playback": {
+        "text": "Stop playback",
+        "type": "Button",
+        "bounds": "[454,1275][866,1395]",
+        "enabled": "false"
+      }
+    }
+  },
+  "natural": {
+    "nativeEvidence": "11-25 01:54:55.086  4188  5150 E A00000/K15ContinuousAv: run=1 stage=evidence outcome=0 stop_origin=capture stop_ns=275441872434 stop_accepted=1 captured=0 submitted=1 lag_upper_max_us=0 video_eos_in=0 video_eos_out=0 audio_eos_in=0 audio_eos_out=0 video_cancelled=1 audio_cancelled=1 observed_video_stop_ok=1 observed_audio_cleanup_ok=1 start_au=6 total_au=33 decoded_frames=33792 delivered_frames=21504 peak_ring=12000 media_end_frame=28796 unknown_media=35 missing_clock=0",
+    "terminalLayout": {
+      "hostAt": "2026-11-25T01:54:55.914+08:00",
+      "controls": {
+        "playback-status": {
+          "text": "Playback check failed. See the K15ContinuousAv log.",
+          "type": "Text",
+          "bounds": "[84,1003][1237,1059]",
+          "enabled": "true"
+        },
+        "start-playback": {
+          "text": "Start playback",
+          "type": "Button",
+          "bounds": "[451,1107][869,1227]",
+          "enabled": "true"
+        },
+        "stop-playback": {
+          "text": "Stop playback",
+          "type": "Button",
+          "bounds": "[454,1275][866,1395]",
+          "enabled": "false"
+        }
+      }
+    },
+    "uiCrop": {
+      "file": "surface.png",
+      "bounds": [
+        84,
+        1003,
+        1237,
+        1395
+      ],
+      "brightSaturatedPixelsAt64x36": 479,
+      "sha256": "edb8d1e4722b295e305e31dc48ee02734996f18a2034342322585cb12cd7e115"
+    }
+  },
+  "stop": {
+    "attempted": false,
+    "cause": "The natural run had no verified frame and therefore no proven enabled Stop window."
+  },
+  "logCoverage": {
+    "live": 16,
+    "ring": 16,
+    "merged": 16
+  },
+  "rawLogSha256": "4a339602032441ab2f07a5c53efd12c242659c72dcbe95f082cd18d419abad62",
+  "endedAt": "2026-11-25T01:54:56.957+08:00"
+}

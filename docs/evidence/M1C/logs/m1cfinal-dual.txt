@@ -1,0 +1,12 @@
+11-12 06:44:25.633 11664 11664 I A00000/PlayerPage: GESTURE single-tap osdInteractive=false opacity=0.00
+11-12 06:44:25.633 11664 11664 I A00000/PlayerPage: OSD show by single-tap
+11-12 06:44:26.811 11664 11664 I A00000/PlayerPage: ACTION toggle-play state=paused
+11-12 06:44:26.813 11664 11664 I A00000/AvProbe: play() call state=paused reason=user
+11-12 06:44:26.964 11664 11664 I A00000/PlayerPage: SUB CUE primary="主字幕：SRT 解析、换行与描边显示正常。" secondary=""
+11-12 06:44:26.983 11664 11664 I A00000/AvProbe: stateChange playing reason=USER
+11-12 06:44:26.983 11664 11664 I A00000/AvProbe: PLAYER state paused -> playing
+11-12 06:44:26.984 11664 11664 I A00000/PlayerPage: SUB CUE primary="主字幕：SRT 解析、换行与描边显示正常。" secondary=""
+11-12 06:44:26.991 11664 11664 I A00000/AvProbe: play() promise resolved state=playing
+11-12 06:44:27.271 11664 11664 I A00000/PlayerPage: SUB CUE primary="主字幕：SRT 解析、换行与描边显示正常。" secondary="Secondary subtitle: VTT NOTE, STYLE and cue sett…"
+11-12 06:44:27.574 11664 11664 I A00000/PlayerPage: SUB PERF lookups=20 lookup avg=0.15ms max=1ms refresh avg=0.75ms max=6ms
+11-12 06:44:27.675 11664 11664 I A00000/AvProbe: timeUpdate position=1071ms duration=72000ms

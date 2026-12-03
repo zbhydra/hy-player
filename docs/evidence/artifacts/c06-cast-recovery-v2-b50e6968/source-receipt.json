@@ -1,0 +1,19 @@
+{
+  "sdk": "26.0.0.105",
+  "sdkMetadataSha256": "3dbc4a06ffd3b1be6b45c3c346a7900ca42f8a81a5b0454dc7f5cc1e5a9509a8",
+  "mainManifestSha256": "c67451d7f2d3b13bd7b11c0d4122486fca5eb019c8db73680e444af094ffc7ff",
+  "mainFiles": 2071,
+  "combinedManifestSha256": "b5e6a8cc9f41180df76336ce3d98cc40d115cb600b375aaaad0e461c48d9aa9d",
+  "combinedFiles": 2072,
+  "ownedManifestSha256": "4435643a80236b198b80f9f206dd4392ac96e4df2831214b30df5b7861eb5bfb",
+  "sourceStageSealSha256": "0e32c3cae4625c2af4120c150adf068f0e90ccaa65e5e7d578440815d1eeca5e",
+  "patchSha256": "48b6c1efb928f92ede79a7e72ae39007146fa20298775b9e7ab06695eeb0c0b3",
+  "fiveApprovedChanges": {
+    "entry/src/main/ets/engine/AvPlayerEngine.ets": "7a63e22c64c022f0725b55387b9ac2ba5800b531f4dd5bf7e1eb385fc8dc71ad",
+    "entry/src/main/ets/engine/PlayerController.ets": "0811463c7b3a50c42a12927e9a23e2cbe6ebea91d4c594e2fd2c03f94737bd8c",
+    "entry/src/main/ets/features/player/CastRecovery.ets": "aeb52cc75400fa1af557f714f411b18c90f6e80ff585b50bef5844f7f260364e",
+    "entry/src/main/ets/features/player/PlayerView.ets": "01a56092d9b64c0a0a8eecd3b9d0c87fc68f33c09c314b9ca2d6715ff4a810e8",
+    "entry/src/main/ets/features/player/WindowPlaybackAdmission.ets": "105995ee10333c60196fec2d22999079aaf1f5639126fc7d9120039ab1816fc9"
+  },
+  "v6SdkSealSha256": "43c0168b3dd8ff0f46bad25ee876e700865818c1b9357a37fcf0eff35ceb18a0"
+}

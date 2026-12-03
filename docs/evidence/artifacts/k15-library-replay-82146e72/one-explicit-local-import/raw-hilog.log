@@ -1,0 +1,66 @@
+11-25 00:15:54.111 11776 11776 I A00000/PlayerPage: KEEP-SCREEN preference=true
+11-25 00:15:54.116 11776 11776 I A00000/PlayerPage: LIBRARY request items=1 index=0
+11-25 00:15:54.159 11776 11776 I A00000/PlayerPage: PAGE onPageShow
+11-25 00:15:54.169 11776 11776 I A00000/AvProbe: reset skipped: no player
+11-25 00:15:54.180 11776 11776 I A00000/PlayerPage: LEASE acquired acquire len=13 epoch=1
+11-25 00:15:54.180 11776 11776 I A00000/PlayerPage: SURFACE created len=13 lease=lease-1 epoch=1
+11-25 00:15:54.180 11776 11776 I A00000/AvProbe: SURFACE attach idLen=13 lease=lease-1 epoch=1 fence=1 same=false
+11-25 00:15:54.180 11776 11776 I A00000/PlayerPage: EVENT surface
+11-25 00:15:54.180 11776 11776 I A00000/PlayerController: surface attach accepted=true epoch=1 lease=lease-1
+11-25 00:15:54.181 11776 11776 I A00000/PlayerPage: SURFACE created duplicate ignored len=13 epoch=1
+11-25 00:15:54.181 11776 11776 I A00000/PlayerPage: SURFACE changed len=13 rect=1080x2400
+11-25 00:15:54.181 11776 11776 I A00000/AvProbe: SURFACE attach idLen=13 lease=lease-1 epoch=1 fence=1 same=true
+11-25 00:15:54.181 11776 11776 I A00000/PlayerPage: EVENT surface
+11-25 00:15:54.181 11776 11776 I A00000/PlayerController: surface attach accepted=true epoch=1 lease=lease-1
+11-25 00:15:54.191 11776 11776 I A00000/PlayerPage: WINDOW brightness=-1 followSystem=true
+11-25 00:15:54.197 11776 11776 I A00000/PlayerPage: AVOID safe top=39 bottom=28 left=12 right=12
+11-25 00:15:54.197 11776 11776 I A00000/PlayerPage: WINDOW ready 440x744
+11-25 00:15:54.198 11776 11776 I A00000/PlayerPage: WINDOW visibility=true
+11-25 00:15:54.219 11776 11776 I A00000/PlayerPage: SURFACE changed len=13 rect=1320x2232
+11-25 00:15:54.219 11776 11776 I A00000/AvProbe: SURFACE attach idLen=13 lease=lease-1 epoch=1 fence=1 same=true
+11-25 00:15:54.219 11776 11776 I A00000/PlayerPage: EVENT surface
+11-25 00:15:54.219 11776 11776 I A00000/PlayerController: surface attach accepted=true epoch=1 lease=lease-1
+11-25 00:15:54.246 11776 11776 I A00000/PlayerPage: CHAPTER parsed container=mp4 count=0 reason=当前源没有章节信息（MP4 未发现 chpl 章节） debug=ftyp@0/32;moov@32/854;
+11-25 00:15:54.247 11776 11776 I A00000/AvProbe: setVideoScaleType stored: no player type=2
+11-25 00:15:54.247 11776 11776 I A00000/PlayerPage: ACTION video-fit=contain frame=440x744 video=0x0
+11-25 00:15:54.251 11776 11776 I A00000/PlayerController: wantsPlay=true reason=open-item
+11-25 00:15:54.251 11776 11776 I A00000/PlayerController: open item start=0ms source=fd
+11-25 00:15:54.251 11776 11776 I A00000/AvProbe: reset skipped: no player
+11-25 00:15:54.345 11776 11776 I A00000/PlayerPage: AVOID safe top=24 bottom=16 left=12 right=12
+11-25 00:15:54.353 11776 11776 I A00000/PlayerPage: AVOID safe top=24 bottom=16 left=12 right=12
+11-25 00:15:54.575 11776 12080 I A00000/K15SurfaceProbe: worker_command generation=1 epoch=1 command=0 ok=1
+11-25 00:15:54.576 11776 11776 I A00000/PlayerController: READY wantsPlay=true playIssued=false
+11-25 00:15:54.576 11776 11776 I A00000/PlayerController: READY + wantsPlay => play
+11-25 00:15:54.576 11776 11776 I A00000/AvProbe: setVolume skipped: no player
+11-25 00:15:54.577 11776 12080 I A00000/K15SurfaceProbe: worker_command generation=1 epoch=1 command=1 ok=1
+11-25 00:15:54.606 11776 12080 I A00000/K15SurfaceProbe: native_phase generation=1 epoch=1 phase=2 frames=1 pts_us=0 input_eos=0
+11-25 00:15:54.607 11776 11776 I A00000/PlayerPage: EVENT first-frame
+11-25 00:15:54.624 11776 11776 I A00000/PlayerPage: KEEP-SCREEN want=true playing=true enabled=true hidden=false windowVisible=true video=true
+11-25 00:15:54.687 11776 12080 I A00000/K15SurfaceProbe: native_phase generation=1 epoch=1 phase=2 frames=2 pts_us=83333 input_eos=0
+11-25 00:15:54.772 11776 12080 I A00000/K15SurfaceProbe: native_phase generation=1 epoch=1 phase=2 frames=3 pts_us=166666 input_eos=0
+11-25 00:15:54.856 11776 12080 I A00000/K15SurfaceProbe: native_phase generation=1 epoch=1 phase=2 frames=4 pts_us=250000 input_eos=0
+11-25 00:15:54.941 11776 12080 I A00000/K15SurfaceProbe: native_phase generation=1 epoch=1 phase=2 frames=5 pts_us=333333 input_eos=0
+11-25 00:15:55.024 11776 12080 I A00000/K15SurfaceProbe: native_phase generation=1 epoch=1 phase=2 frames=6 pts_us=416666 input_eos=0
+11-25 00:15:55.111 11776 12080 I A00000/K15SurfaceProbe: native_phase generation=1 epoch=1 phase=2 frames=7 pts_us=500000 input_eos=0
+11-25 00:15:55.189 11776 12080 I A00000/K15SurfaceProbe: native_phase generation=1 epoch=1 phase=2 frames=8 pts_us=583333 input_eos=0
+11-25 00:15:55.270 11776 12080 I A00000/K15SurfaceProbe: native_phase generation=1 epoch=1 phase=2 frames=9 pts_us=666666 input_eos=0
+11-25 00:15:55.356 11776 12080 I A00000/K15SurfaceProbe: native_phase generation=1 epoch=1 phase=2 frames=10 pts_us=750000 input_eos=0
+11-25 00:15:55.438 11776 12080 I A00000/K15SurfaceProbe: native_phase generation=1 epoch=1 phase=2 frames=11 pts_us=833333 input_eos=0
+11-25 00:15:55.522 11776 12080 I A00000/K15SurfaceProbe: native_phase generation=1 epoch=1 phase=2 frames=12 pts_us=916666 input_eos=0
+11-25 00:15:55.603 11776 12080 I A00000/K15SurfaceProbe: native_phase generation=1 epoch=1 phase=2 frames=13 pts_us=1000000 input_eos=0
+11-25 00:15:55.691 11776 12080 I A00000/K15SurfaceProbe: native_phase generation=1 epoch=1 phase=2 frames=14 pts_us=1083333 input_eos=0
+11-25 00:15:55.773 11776 12080 I A00000/K15SurfaceProbe: native_phase generation=1 epoch=1 phase=2 frames=15 pts_us=1166666 input_eos=0
+11-25 00:15:55.854 11776 12080 I A00000/K15SurfaceProbe: native_phase generation=1 epoch=1 phase=2 frames=16 pts_us=1250000 input_eos=0
+11-25 00:15:55.939 11776 12080 I A00000/K15SurfaceProbe: native_phase generation=1 epoch=1 phase=2 frames=17 pts_us=1333333 input_eos=0
+11-25 00:15:56.023 11776 12080 I A00000/K15SurfaceProbe: native_phase generation=1 epoch=1 phase=2 frames=18 pts_us=1416666 input_eos=0
+11-25 00:15:56.024 11776 11776 I A00000/PlayerPage: SUB PERF lookups=20 lookup avg=0.05ms max=1ms refresh avg=0.20ms max=1ms
+11-25 00:15:56.105 11776 12080 I A00000/K15SurfaceProbe: native_phase generation=1 epoch=1 phase=2 frames=19 pts_us=1500000 input_eos=0
+11-25 00:15:56.190 11776 12080 I A00000/K15SurfaceProbe: native_phase generation=1 epoch=1 phase=2 frames=20 pts_us=1583333 input_eos=0
+11-25 00:15:56.276 11776 12080 I A00000/K15SurfaceProbe: native_phase generation=1 epoch=1 phase=2 frames=21 pts_us=1666666 input_eos=0
+11-25 00:15:56.356 11776 12080 I A00000/K15SurfaceProbe: native_phase generation=1 epoch=1 phase=2 frames=22 pts_us=1750000 input_eos=0
+11-25 00:15:56.438 11776 12080 I A00000/K15SurfaceProbe: native_phase generation=1 epoch=1 phase=2 frames=23 pts_us=1833333 input_eos=0
+11-25 00:15:56.573 11776 12080 I A00000/K15SurfaceProbe: native_phase generation=1 epoch=1 phase=2 frames=24 pts_us=1916666 input_eos=1
+11-25 00:15:56.580 11776 12080 I A00000/K15SurfaceProbe: native_phase generation=1 epoch=1 phase=3 frames=24 pts_us=-1 input_eos=1
+11-25 00:15:56.583 11776 11776 I A00000/PlayerController: wantsPlay=false reason=state-ended
+11-25 00:15:56.583 11776 11776 I A00000/PlayerPage: KEEP-SCREEN want=false playing=false enabled=true hidden=false windowVisible=true video=true
+11-25 00:15:56.586 11776 11776 I A00000/PlayerPage: EVENT ended

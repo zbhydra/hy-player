@@ -1,0 +1,4 @@
+11-24 15:20:10.987  4155  4155 I A00000/HYMETRIC: HYMETRIC event=cmd name=open gen=0
+11-24 15:20:10.988  4155  4155 I A00000/HYMETRIC: HYMETRIC event=open_request gen=1 engine=A src=hls
+11-24 15:20:11.026  4155  4155 I A00000/HYMETRIC: HYMETRIC event=error gen=1 code=801 stage=open category=FALLBACK count=1
+11-24 15:20:11.026  4155  4155 I A00000/HYMETRIC: HYMETRIC event=state from=idle to=error gen=1

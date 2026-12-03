@@ -1,0 +1,41 @@
+11-25 13:59:28.773  3715  3715 I A00000/AvProbe: createAVPlayer ok state=idle surfaces=true
+11-25 13:59:28.776  3715  3715 I A00000/AvProbe: open source kind=fd
+11-25 13:59:28.814  3715  3715 I A00000/AvProbe: stateChange initialized reason=USER
+11-25 13:59:28.817  3715  3715 I A00000/AvProbe: prepare() call
+11-25 13:59:29.289  3715  3715 I A00000/AvProbe: timeUpdate position=0ms duration=-1ms
+11-25 13:59:29.294  3715  3715 I A00000/AvProbe: stateChange prepared reason=USER
+11-25 13:59:29.294  3715  3715 I A00000/AvProbe: prepared duration=75000ms video=320x180
+11-25 13:59:29.297  3715  3715 I A00000/AvProbe: play() call state=prepared reason=user
+11-25 13:59:29.384  3715  3715 I A00000/AvProbe: startRenderFrame (first frame handed to display module)
+11-25 13:59:29.536  3715  3715 I A00000/AvProbe: stateChange playing reason=USER
+11-25 13:59:29.536  3715  3715 I A00000/AvProbe: PLAYER state ready -> playing
+11-25 13:59:30.207  3715  3715 I A00000/AvProbe: timeUpdate position=1002ms duration=75000ms
+11-25 13:59:31.250  3715  3715 I A00000/AvProbe: timeUpdate position=2069ms duration=75000ms
+11-25 13:59:32.189  3715  3715 I A00000/AvProbe: timeUpdate position=3019ms duration=75000ms
+11-25 13:59:33.262  3715  3715 I A00000/AvProbe: timeUpdate position=4086ms duration=75000ms
+11-25 13:59:34.308  3715  3715 I A00000/AvProbe: timeUpdate position=5105ms duration=75000ms
+11-25 13:59:35.239  3715  3715 I A00000/AvProbe: timeUpdate position=6055ms duration=75000ms
+11-25 13:59:36.277  3715  3715 I A00000/AvProbe: timeUpdate position=7085ms duration=75000ms
+11-25 13:59:37.201  3715  3715 I A00000/AvProbe: timeUpdate position=8008ms duration=75000ms
+11-25 13:59:38.156  3715  3715 I A00000/AvProbe: timeUpdate position=9025ms duration=75000ms
+11-25 13:59:39.190  3715  3715 I A00000/AvProbe: stateChange paused reason=USER
+11-25 13:59:39.191  3715  3715 I A00000/AvProbe: PLAYER state playing -> paused
+11-25 13:59:51.889  3715  3715 I A00000/AvProbe: play() call state=paused reason=user
+11-25 13:59:52.015  3715  3715 I A00000/AvProbe: timeUpdate position=10092ms duration=75000ms
+11-25 13:59:52.183  3715  3715 I A00000/AvProbe: stateChange playing reason=USER
+11-25 13:59:52.183  3715  3715 I A00000/AvProbe: PLAYER state paused -> playing
+11-25 13:59:53.006  3715  3715 I A00000/AvProbe: timeUpdate position=11028ms duration=75000ms
+11-25 13:59:54.066  3715  3715 I A00000/AvProbe: timeUpdate position=12053ms duration=75000ms
+11-25 13:59:55.084  3715  3715 I A00000/AvProbe: timeUpdate position=13027ms duration=75000ms
+11-25 13:59:56.003  3715  3715 I A00000/AvProbe: timeUpdate position=14031ms duration=75000ms
+11-25 13:59:57.120  3715  3715 I A00000/AvProbe: timeUpdate position=15099ms duration=75000ms
+11-25 13:59:58.042  3715  3715 I A00000/AvProbe: timeUpdate position=16017ms duration=75000ms
+11-25 13:59:59.068  3715  3715 I A00000/AvProbe: timeUpdate position=17054ms duration=75000ms
+11-25 14:00:00.119  3715  3715 I A00000/AvProbe: timeUpdate position=18094ms duration=75000ms
+11-25 14:00:01.084  3715  3715 I A00000/AvProbe: timeUpdate position=19036ms duration=75000ms
+11-25 14:00:02.022  3715  3715 I A00000/AvProbe: timeUpdate position=20000ms duration=75000ms
+11-25 14:00:03.102  3715  3715 I A00000/AvProbe: timeUpdate position=21025ms duration=75000ms
+11-25 14:00:03.559  3715  3715 I A00000/AvProbe: release() requested; queued behind in-flight operations
+11-25 14:00:03.570  3715  3715 I A00000/AvProbe: release() call
+11-25 14:00:04.153  3715  3715 I A00000/AvProbe: release() resolved attempt=0
+11-25 14:00:04.153  3715  3715 I A00000/AvProbe: PLAYER state releasing -> released release

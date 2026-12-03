@@ -1,0 +1,27 @@
+{
+  "sdkSealSha256": "cedf6b6ab8d5b52e1ae13e84358aadb24549e9220779ac34830b5d671f204e5b",
+  "build": {
+    "sdkVersion": "26.0.0.105",
+    "pinnedSdkInputs": {
+      "ets/oh-uni-package.json": "250b53f383be634ada496cfb4a1cbebd1e7ad6f14f44fd136ca55d2d9a35acab",
+      "native/oh-uni-package.json": "3dbc4a06ffd3b1be6b45c3c346a7900ca42f8a81a5b0454dc7f5cc1e5a9509a8",
+      "ets/api/@ohos.data.relationalStore.d.ts": "22ac0c2fba7c5ab6caa658399f14d5b26953757370aad3a2d30aebb9304047cc",
+      "ets/api/@ohos.security.asset.d.ts": "64bcd492d4c03e8507afd6da87c14b4cc0f88f4c8feacfeba04649244ed68d32"
+    },
+    "candidateSourceSha256": "97212d75ee30027c99c0d4bae376b98140b2a87613294c2ffa6ff7431da3a5fa",
+    "packages": {
+      "debug": {
+        "file": "hyplayer-v09-theme-amoled-debug-unsigned.hap",
+        "sha256": "bfb7cc72002e7debc80f26398610df2029868e636348b1ba6118a8d96f38dedd",
+        "bytes": 25256866
+      },
+      "release": {
+        "file": "hyplayer-v09-theme-amoled-release-unsigned.hap",
+        "sha256": "9068aabf3b383c8c713c9379594f4c44aeb99511d76ba7e9834f4ff472ff98e8",
+        "bytes": 16457551
+      }
+    }
+  },
+  "packageProofSha256": "f06b4f4a571c436aa8295638e16941b768512d4677f43722eeaab12b1b3717e1",
+  "cleanupProofSha256": "e2c7e0e2bcb3f5227469924695ebdfb925b116757e4f2d4b0547b5ff35fc5930"
+}

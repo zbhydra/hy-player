@@ -1,0 +1,16 @@
+{
+  "hostAt": "2026-11-25T16:28:40.388+08:00",
+  "pid": 6002,
+  "supported": true,
+  "reportedCount": 1,
+  "ownedSessions": [
+    {
+      "is the topsession": "true",
+      "session type": "video",
+      "session tag": "hyplayer.video",
+      "bundle name": "com.hy.player",
+      "ability name": "EntryAbility"
+    }
+  ],
+  "samePid": false
+}

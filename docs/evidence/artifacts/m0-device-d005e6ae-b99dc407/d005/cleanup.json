@@ -1,0 +1,16 @@
+{
+  "removed": {
+    "sdk-project": {
+      "regularFiles": 2733,
+      "logicalBytes": 291493644
+    },
+    "hvigor-user": {
+      "regularFiles": 1077,
+      "logicalBytes": 17526431
+    }
+  },
+  "approvedSourceManifestSha256": "048acdbc6f5f77f4722064ccf2d9e206cbbd45180d606c121a1f0e850b5c9846",
+  "rebuildInput": "Original approved materializer and frozen Main baseline, with the unchanged candidate seal.",
+  "mainSourceInputsVerified": 2062,
+  "removedLogicalBytes": 309020075
+}

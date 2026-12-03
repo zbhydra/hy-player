@@ -1,0 +1,82 @@
+{
+  "windowMs": 100,
+  "aacMiddleReferenceWindows": 57,
+  "tone880Threshold": 0.171038025,
+  "rmsThreshold": 0.080657506,
+  "runs": {
+    "aac-only": {
+      "windows": {
+        "beforePlay": {
+          "candidateWindows": 12,
+          "coveredWindows": 11,
+          "tone880Median": 4.1e-07,
+          "tone880Maximum": 4.9e-07,
+          "rmsMedian": 1.464e-05,
+          "rmsMaximum": 1.468e-05,
+          "windowsMeetingToneAndRmsThresholds": 0
+        },
+        "duringMiddle": {
+          "candidateWindows": 57,
+          "coveredWindows": 57,
+          "tone880Median": 0.57012675,
+          "tone880Maximum": 0.59326374,
+          "rmsMedian": 0.40328753,
+          "rmsMaximum": 0.41961434,
+          "windowsMeetingToneAndRmsThresholds": 53
+        },
+        "afterRelease": {
+          "candidateWindows": 46,
+          "coveredWindows": 46,
+          "tone880Median": 4.1e-07,
+          "tone880Maximum": 0.582366,
+          "rmsMedian": 1.463e-05,
+          "rmsMaximum": 0.41214852,
+          "windowsMeetingToneAndRmsThresholds": 1
+        }
+      },
+      "pid": 27680,
+      "scope": "target_process_tree",
+      "timedFrames": 614754,
+      "timestampErrorFrames": 0,
+      "discontinuityPackets": 0,
+      "targetExited": false
+    },
+    "h264-aac": {
+      "windows": {
+        "beforePlay": {
+          "candidateWindows": 13,
+          "coveredWindows": 12,
+          "tone880Median": 4.3e-07,
+          "tone880Maximum": 4.8e-07,
+          "rmsMedian": 1.464e-05,
+          "rmsMaximum": 1.468e-05,
+          "windowsMeetingToneAndRmsThresholds": 0
+        },
+        "duringMiddle": {
+          "candidateWindows": 57,
+          "coveredWindows": 57,
+          "tone880Median": 0.56809435,
+          "tone880Maximum": 0.59190133,
+          "rmsMedian": 0.40180234,
+          "rmsMaximum": 0.41863994,
+          "windowsMeetingToneAndRmsThresholds": 54
+        },
+        "afterRelease": {
+          "candidateWindows": 48,
+          "coveredWindows": 48,
+          "tone880Median": 4.25e-07,
+          "tone880Maximum": 0.16217961,
+          "rmsMedian": 1.463e-05,
+          "rmsMaximum": 0.20519286,
+          "windowsMeetingToneAndRmsThresholds": 0
+        }
+      },
+      "pid": 27680,
+      "scope": "target_process_tree",
+      "timedFrames": 615195,
+      "timestampErrorFrames": 0,
+      "discontinuityPackets": 0,
+      "targetExited": false
+    }
+  }
+}

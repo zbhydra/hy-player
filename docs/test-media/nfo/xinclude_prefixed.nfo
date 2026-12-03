@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<movie><title>Prefixed XInclude</title><xi:include href="file:///data/local/tmp/secret"/></movie>

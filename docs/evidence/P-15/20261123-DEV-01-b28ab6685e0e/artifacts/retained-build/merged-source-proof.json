@@ -1,0 +1,10 @@
+{
+  "baseSha256": "1b19a09675855e42d733f22e30492122032fe248b495c2450fc2bf5f49d5e442",
+  "resultSha256": "546e47722cd7bf491184b3bef72d62a1829b53a34c684ee7c3a6d06ff49b0198",
+  "patchSha256": "146abda249b17bb014d66c75acc700be13f16c755c2ec0f01a6e723d48243dda",
+  "sourceCount": 2062,
+  "ownedPath": "entry/src/main/ets/pages/PlayerPage.ets",
+  "ownedPathSha256": "4786e7134dfc243803b850d9b96f2b5716fccca79e2afa74274f423a4468f629",
+  "unchangedCount": 2061,
+  "strictExactReplay": true
+}

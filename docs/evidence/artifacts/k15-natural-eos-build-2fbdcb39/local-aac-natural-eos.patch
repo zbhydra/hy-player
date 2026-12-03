@@ -1,0 +1,113 @@
+diff --git a/entry/src/main/cpp/systemdemux/ContinuousAudio.cpp b/entry/src/main/cpp/systemdemux/ContinuousAudio.cpp
+--- a/entry/src/main/cpp/systemdemux/ContinuousAudio.cpp
++++ b/entry/src/main/cpp/systemdemux/ContinuousAudio.cpp
+@@ -27,6 +27,8 @@
+ constexpr int32_t FastDiagnosticSampleRate = 48'000;
+ constexpr int32_t ConvertedInputRate = 44'100;
+ constexpr PcmFormat ConvertedFormat{PcmStereoConverter::OutputRate, PcmStereoConverter::OutputChannels};
++constexpr uint32_t AacLcFramesPerAccessUnit = 1'024;
++constexpr size_t AacLcStereoPcmBytes = AacLcFramesPerAccessUnit * 2 * sizeof(int16_t);
+ 
+ class PcmRing {
+ public:
+@@ -396,6 +398,10 @@
+     uint64_t deliveredFrames = 0;
+     uint32_t refillTurns = MaxRefillTurnsBeforeClock;
+     std::optional<Clock::time_point> tailDeadline;
++    bool allowRepeatedTail = options.matchRepeatedAacLcTail && converter;
++    int64_t firstAacInputPts = 0;
++    bool recordedAacTail = false;
++    std::array<uint8_t, AacLcStereoPcmBytes> lastDecodedAacBlock{};
+ 
+     while (!stop.Requested()) {
+         if (stop.Paused()) {
+@@ -449,6 +455,18 @@
+                             pendingInput = false;
+                             result.inputEos = input.EndOfStream();
+                             if (!result.inputEos) {
++                                if (allowRepeatedTail) {
++                                    if (result.inputPackets == 0) {
++                                        firstAacInputPts = input.ptsUs;
++                                    }
++                                    auto verifiedPts = input.ptsUs;
++                                    const uint64_t precedingFrames =
++                                        static_cast<uint64_t>(result.inputPackets) * AacLcFramesPerAccessUnit;
++                                    // Only the complete, continuous input sequence can corroborate the decoded tail.
++                                    allowRepeatedTail = (input.flags & ~AVCODEC_BUFFER_FLAGS_SYNC_FRAME) == 0 &&
++                                        (precedingFrames == 0 || NormalizePcmPts(precedingFrames, inputFormat.sampleRate,
++                                            firstAacInputPts, lastInputPts, ptsTolerance, verifiedPts));
++                                }
+                                 lastInputPts = input.ptsUs;
+                                 ++result.inputPackets;
+                             }
+@@ -472,9 +490,15 @@
+                 }
+                 // Some SDK runs deliver a second EOS-only buffer after an independently proven complete stream.
+                 const auto &expected = options.verifiedEnd;
++                const bool verifiedFixtureTail = expected && result.inputPackets == expected->accessUnits &&
++                    result.decodedFrames == expected->pcmFrames;
++                const bool exactRepeatedAacTail = allowRepeatedTail && recordedAacTail && firstPts == firstAacInputPts &&
++                    result.decodedFrames == static_cast<uint64_t>(result.inputPackets) * AacLcFramesPerAccessUnit &&
++                    output.bytes.size() == lastDecodedAacBlock.size() &&
++                    std::equal(lastDecodedAacBlock.begin(), lastDecodedAacBlock.end(), output.bytes.begin());
+                 if (output.eos && result.inputEos && output.flags == AVCODEC_BUFFER_FLAGS_EOS && output.frames > 0 &&
+-                    expected && result.inputPackets == expected->accessUnits && result.decodedFrames != 0 &&
+-                    result.decodedFrames == expected->pcmFrames && lastOutputPts == lastInputPts && output.ptsUs <= lastOutputPts) {
++                    result.decodedFrames != 0 && lastOutputPts == lastInputPts && output.ptsUs <= lastOutputPts &&
++                    (verifiedFixtureTail || exactRepeatedAacTail)) {
+                     result.discardedVerifiedTerminalMetadata = true;
+                     output.bytes.clear();
+                     output.frames = 0;
+@@ -492,6 +516,12 @@
+                     }
+                     lastOutputPts = rawPts;
+                     result.decodedFrames += output.frames;
++                    if (allowRepeatedTail) {
++                        recordedAacTail = output.bytes.size() == lastDecodedAacBlock.size();
++                        if (recordedAacTail) {
++                            std::copy(output.bytes.begin(), output.bytes.end(), lastDecodedAacBlock.begin());
++                        }
++                    }
+                 }
+                 if (output.eos && expected &&
+                     (result.inputPackets != expected->accessUnits || result.decodedFrames != expected->pcmFrames)) {
+diff --git a/entry/src/main/cpp/systemdemux/ContinuousAudio.h b/entry/src/main/cpp/systemdemux/ContinuousAudio.h
+--- a/entry/src/main/cpp/systemdemux/ContinuousAudio.h
++++ b/entry/src/main/cpp/systemdemux/ContinuousAudio.h
+@@ -95,6 +95,7 @@
+     AudioPtsPrecision ptsPrecision = AudioPtsPrecision::Microseconds;
+     bool requestFast = true;
+     AudioPauseObserver onPaused = nullptr;
++    bool matchRepeatedAacLcTail = false;
+ };
+ 
+ // Run on the decode worker with an already selected local AAC track. The caller
+diff --git a/entry/src/main/cpp/systemdemux/LocalAudioPlayback.cpp b/entry/src/main/cpp/systemdemux/LocalAudioPlayback.cpp
+--- a/entry/src/main/cpp/systemdemux/LocalAudioPlayback.cpp
++++ b/entry/src/main/cpp/systemdemux/LocalAudioPlayback.cpp
+@@ -208,6 +208,8 @@
+     options.onPaused = OnPaused;
+     options.ptsPrecision = admission_.ptsPrecision;
+     options.requestFast = false;
++    // A verified AAC-LC ASC with frameLengthFlag clear establishes 1024 samples per complete access unit.
++    options.matchRepeatedAacLcTail = IsStereoLcConfig(config_.audioSpecificConfig);
+     ContinuousAudioResult result;
+     // Each owned demuxer starts at media generation zero. admission.generation
+     // identifies the route externally and never substitutes for decoder generations.
+diff --git a/entry/src/main/ets/pages/ProbePage.ets b/entry/src/main/ets/pages/ProbePage.ets
+--- a/entry/src/main/ets/pages/ProbePage.ets
++++ b/entry/src/main/ets/pages/ProbePage.ets
+@@ -312,7 +312,12 @@
+     this.positionText = this.formatTime(snapshot.positionUs === undefined ? -1 : snapshot.positionUs / 1000) +
+       ' / ' + this.formatTime(snapshot.durationUs < 0 ? -1 : snapshot.durationUs / 1000);
+     if (snapshot.error !== undefined) {
+-      this.errorText = 'native local code=' + snapshot.error.code;
++      const detail: string = 'native local code=' + snapshot.error.code + ' operation=' + snapshot.error.operation;
++      if (this.errorText !== detail) {
++        hilog.error(DOMAIN, TAG, 'native local playback code=%{public}d native=%{public}d errno=%{public}d operation=%{public}s',
++          snapshot.error.code, snapshot.error.nativeCode, snapshot.error.systemError, snapshot.error.operation);
++        this.errorText = detail;
++      }
+     }
+   }
+ 

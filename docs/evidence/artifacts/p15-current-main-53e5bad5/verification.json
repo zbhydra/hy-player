@@ -1,0 +1,16 @@
+{
+  "status": "PARTIAL",
+  "bookmarkMs": 11875,
+  "continueWatchingMs": 33958,
+  "deleted": true,
+  "jumpVerified": false,
+  "exportVerified": false,
+  "originalRestored": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+  "rawSha256": {
+    "bookmark-added.json": "a2a4b5c60ccf709eb516d2cf1b70f8ec018232043ebab79e8d55eeb8c1b4429e",
+    "resume-after-cold.json": "7f56cc097d04faa70deae7b919726a0ca66d1b8dffd309f67812614032f3e32d",
+    "bookmark-deleted.json": "053fb22dbee65c4d6f14e15c598879039b4a3ec9bba22fb45d8905ba9de81691",
+    "restored-main.json": "892552a3669c416e4fccf95666e86579f38d30bc4de0eaba8a5ccff8ecd810e2",
+    "stop-and-hdc.json": "dc36305429b89e649a7550c3e2da3445c65d289b2652d6e0c0cbd4c56600b443"
+  }
+}

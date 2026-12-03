@@ -1,0 +1,2 @@
+11-25 16:44:33.605  3628  3628 I A00000/HYMETRIC: HYMETRIC event=prepared gen=1 open_to_prepared_ms=345 duration_ms=75000 video=320x180
+11-25 16:44:33.692  3628  3628 I A00000/HYMETRIC: HYMETRIC event=first_frame gen=1 open_to_first_frame_ms=432

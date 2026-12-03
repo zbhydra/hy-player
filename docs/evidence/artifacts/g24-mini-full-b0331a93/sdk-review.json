@@ -1,0 +1,245 @@
+{
+  "signedM0RegressionCandidate": "b0331a9353b70f51b66859957ea38500696bc4c1f1615ecad12f819298eeb1a1",
+  "recommendation": "GO",
+  "deviceBehaviorObserved": false,
+  "sdkPackageSeal": "952a6253fa913a0e081d14d23e75a61e95a33dc4ed7bed6389d0a21202fadc4b",
+  "g24SourceSeal": "25786d300f732818d82f06be2526af6b780b0b7f208f229130b75838c5fb18ea",
+  "combinedSourceSha256": "d2caca36dae5e417d924875fe25437d6c8e99374d476b4889e55934852d55fca",
+  "signatures": {
+    "packages": {
+      "main_5d42": {
+        "sha256": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+        "bytes": 24765386,
+        "verifyAppExit": 0,
+        "verifyProfileExit": 0,
+        "certificateSha256": "c8786c2f7995832244532be868b61abf3911dc3072e928e82530f6b4f713ce4d",
+        "profileSha256": "3eea99d1b2a1836db3558c1b04730d027aa73eb954f437b4f58033a7a128a25f",
+        "authorisedDeviceCount": 1,
+        "bundle": "com.hy.player"
+      },
+      "legacy_e147": {
+        "sha256": "e14761e53d440c05017eea3508790a609ad61fb68ae68a4f71735fbe82309310",
+        "bytes": 24766014,
+        "verifyAppExit": 0,
+        "verifyProfileExit": 0,
+        "certificateSha256": "c8786c2f7995832244532be868b61abf3911dc3072e928e82530f6b4f713ce4d",
+        "profileSha256": "3eea99d1b2a1836db3558c1b04730d027aa73eb954f437b4f58033a7a128a25f",
+        "authorisedDeviceCount": 1,
+        "bundle": "com.hy.player"
+      },
+      "mini_v3_b033": {
+        "sha256": "b0331a9353b70f51b66859957ea38500696bc4c1f1615ecad12f819298eeb1a1",
+        "bytes": 24856674,
+        "verifyAppExit": 0,
+        "verifyProfileExit": 0,
+        "certificateSha256": "c8786c2f7995832244532be868b61abf3911dc3072e928e82530f6b4f713ce4d",
+        "profileSha256": "3eea99d1b2a1836db3558c1b04730d027aa73eb954f437b4f58033a7a128a25f",
+        "authorisedDeviceCount": 1,
+        "bundle": "com.hy.player"
+      }
+    },
+    "sameEmbeddedProfileAndCertChainBytes": true,
+    "temporaryVerificationFilesRemoved": true
+  },
+  "buildsAndPayloads": {
+    "verifiedArchiveEntries": 24,
+    "sourceCount": 2071,
+    "mainCount": 2069,
+    "compiledLogLines": {
+      "debug": {
+        "Finished :entry:default@CompileArkTS": 1207,
+        "Finished :entry:default@PackageHap": 1210,
+        "BUILD SUCCESSFUL": 1217
+      },
+      "release": {
+        "Finished :entry:default@CompileArkTS": 1160,
+        "Finished :entry:default@PackageHap": 1165,
+        "BUILD SUCCESSFUL": 1172
+      }
+    },
+    "compiledLocales": {
+      "base": {
+        "action_pause": "暂停",
+        "player_mini_expand": "展开至全屏"
+      },
+      "en_US": {
+        "action_pause": "Pause",
+        "player_mini_expand": "Full screen"
+      },
+      "zh_Hant": {
+        "action_pause": "暫停",
+        "player_mini_expand": "展開至全螢幕"
+      }
+    },
+    "payloads": {
+      "debug": {
+        "sha256": "b037ad4fb4c50c35e324aab92206dd4de790964ec840313eaa5e172c37672c70",
+        "members": 36,
+        "permissionNames": [
+          "ohos.permission.FILE_ACCESS_PERSIST",
+          "ohos.permission.GET_NETWORK_INFO",
+          "ohos.permission.INTERNET",
+          "ohos.permission.KEEP_BACKGROUND_RUNNING",
+          "ohos.permission.PRIVACY_WINDOW",
+          "ohos.permission.VIBRATE"
+        ],
+        "unchangedNativeCount": 8,
+        "nativeBuildIdOnlyMembers": [
+          "libs/arm64-v8a/libcapability.so",
+          "libs/arm64-v8a/libsubtitlepgs.so",
+          "libs/x86_64/libcapability.so",
+          "libs/x86_64/libsubtitlepgs.so"
+        ],
+        "resourceIndexSha256": "c6a28fd7525c050e04b338fbf6aad28d16d88eb346d555068957f377770b093b",
+        "resourceIdDeltas": {
+          "descriptionId": [
+            16777606,
+            16777607
+          ],
+          "startWindowIconId": [
+            16778432,
+            16778434
+          ],
+          "startWindowBackgroundId": [
+            16778402,
+            16778404
+          ]
+        },
+        "abcSha256": "29f00f404527a1c3dbc2844dcf8de989d8c191087c4f719c93eee23b706e175c",
+        "changedPayloads": [
+          "ets/modules.abc",
+          "ets/sourceMaps.map",
+          "libs/arm64-v8a/libcapability.so",
+          "libs/arm64-v8a/libsubtitlepgs.so",
+          "libs/x86_64/libcapability.so",
+          "libs/x86_64/libsubtitlepgs.so",
+          "module.json",
+          "resources.index"
+        ],
+        "pages": [
+          "pages/CapabilityPage",
+          "pages/DownloadsPage",
+          "pages/HomePage",
+          "pages/Index",
+          "pages/NetworkDiagnosticsPage",
+          "pages/PlaybackDiagnosticsPage",
+          "pages/PlayerPage",
+          "pages/PrivacyLockPage",
+          "pages/ProbePage",
+          "pages/SettingsPage",
+          "pages/SurfaceLeasePage",
+          "pages/WifiTransferPage"
+        ]
+      },
+      "release": {
+        "sha256": "7a670b52c95c0d5496b185911a12e7da342618c4f450313dc8071c62bb1b05fc",
+        "members": 22,
+        "permissionNames": [
+          "ohos.permission.FILE_ACCESS_PERSIST",
+          "ohos.permission.GET_NETWORK_INFO",
+          "ohos.permission.INTERNET",
+          "ohos.permission.KEEP_BACKGROUND_RUNNING",
+          "ohos.permission.PRIVACY_WINDOW",
+          "ohos.permission.VIBRATE"
+        ],
+        "unchangedNativeCount": 12,
+        "nativeBuildIdOnlyMembers": [],
+        "resourceIndexSha256": "c6a28fd7525c050e04b338fbf6aad28d16d88eb346d555068957f377770b093b",
+        "resourceIdDeltas": {
+          "descriptionId": [
+            16777606,
+            16777607
+          ],
+          "startWindowIconId": [
+            16778432,
+            16778434
+          ],
+          "startWindowBackgroundId": [
+            16778402,
+            16778404
+          ]
+        },
+        "abcSha256": "68403c17052a01a281da81ec519af63b14295d4bfc1a1aa62a5f577a3c545f0d",
+        "changedPayloads": [
+          "ets/modules.abc",
+          "module.json",
+          "resources.index"
+        ],
+        "pages": [
+          "pages/CapabilityPage",
+          "pages/DownloadsPage",
+          "pages/HomePage",
+          "pages/Index",
+          "pages/NetworkDiagnosticsPage",
+          "pages/PlaybackDiagnosticsPage",
+          "pages/PlayerPage",
+          "pages/PrivacyLockPage",
+          "pages/SettingsPage",
+          "pages/WifiTransferPage"
+        ]
+      }
+    }
+  },
+  "compiledPaths": {
+    "debug": {
+      "abcSha256": "29f00f404527a1c3dbc2844dcf8de989d8c191087c4f719c93eee23b706e175c",
+      "stageSharedLocalStorage": true,
+      "publicVideoAndLegacyFallback": true,
+      "legacyRouteClosure": "any &entry.src.main.ets.features.library.PlaybackHandoff&.#~@7<@d*#(any a0, any a1, any a2, any a3) <static>",
+      "singleIndexPlayerSite": "any &entry.src.main.ets.pages.Index&.#~@0>@9*^1*@a*#^1(any a0, any a1, any a2, any a3, any a4) <static>",
+      "miniModeReadsSameProperty": true,
+      "canvasPositionPercent36": true,
+      "pendingWindowGuard": true,
+      "probeModules": [
+        "pages.ProbePage",
+        "pages.SurfaceLeasePage"
+      ],
+      "hls": {
+        "returned": false,
+        "jumpTargets": [
+          "jump_label_0",
+          "jump_label_2"
+        ],
+        "calledTransport": false
+      },
+      "singleCompiledSurfaceFactory": "any &entry.src.main.ets.features.player.PlayerView&.#~@4>@85*#^2(any a0, any a1, any a2, any a3, any a4) <static>"
+    },
+    "release": {
+      "abcSha256": "68403c17052a01a281da81ec519af63b14295d4bfc1a1aa62a5f577a3c545f0d",
+      "stageSharedLocalStorage": true,
+      "publicVideoAndLegacyFallback": true,
+      "legacyRouteClosure": "any &entry.src.main.ets.features.library.PlaybackHandoff&.#~@7<@d*#(any a0, any a1, any a2, any a3) <static>",
+      "singleIndexPlayerSite": "any &entry.src.main.ets.pages.Index&.#~@0>@9*^1*@a*#^1(any a0, any a1, any a2, any a3, any a4) <static>",
+      "miniModeReadsSameProperty": true,
+      "canvasPositionPercent36": true,
+      "pendingWindowGuard": true,
+      "probeModules": [],
+      "hls": {
+        "returned": false,
+        "jumpTargets": [
+          "jump_label_0",
+          "jump_label_1"
+        ],
+        "calledTransport": false
+      },
+      "singleCompiledSurfaceFactory": "any &entry.src.main.ets.features.player.PlayerView&.#~@4>@85*#^2(any a0, any a1, any a2, any a3, any a4) <static>"
+    },
+    "temporaryDisassemblyRemoved": true
+  },
+  "symbolIdsReadFromPackages": {
+    "debug": {
+      "string action_pause": "0x1000022",
+      "string module_desc": "0x1000187",
+      "string player_mini_expand": "0x100030a",
+      "color start_window_background": "0x10004a4",
+      "media startIcon": "0x10004c2"
+    },
+    "release": {
+      "string action_pause": "0x1000022",
+      "string module_desc": "0x1000187",
+      "string player_mini_expand": "0x100030a",
+      "color start_window_background": "0x10004a4",
+      "media startIcon": "0x10004c2"
+    }
+  }
+}

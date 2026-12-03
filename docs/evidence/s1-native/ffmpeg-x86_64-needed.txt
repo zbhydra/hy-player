@@ -1,0 +1,6 @@
+libavcodec.so.63: libswresample.so.7,libavutil.so.61,libc.so
+libavcodec.so.63.1.102: libswresample.so.7,libavutil.so.61,libc.so
+libavformat.so.63: libavcodec.so.63,libavutil.so.61,libz.so,libc.so
+libavformat.so.63.1.102: libavcodec.so.63,libavutil.so.61,libz.so,libc.so
+libavutil.so.61: libc.so
+libavutil.so.61.1.102: libc.so

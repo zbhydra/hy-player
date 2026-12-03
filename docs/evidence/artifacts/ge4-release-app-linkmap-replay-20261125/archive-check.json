@@ -1,0 +1,54 @@
+{
+  "originalCaptureManifest": {
+    "source": ".tmp/ge4-release-app-linkmap-replay-20261125/SHA256SUMS",
+    "sha256": "d1bf89a91603182b7a7354c2294934a26a069846f3d7fff065e2e889440fb0e9",
+    "bytes": 1167,
+    "entries": 12,
+    "memberBase": ".tmp/ge4-release-app-linkmap-replay-20261125"
+  },
+  "originalCaptureReadme": {
+    "source": ".tmp/ge4-release-app-linkmap-replay-20261125/README.md",
+    "sha256": "36bf7d59dc85e04c3ead2c998d25c955170c327396e3cf076f43ccca454dc87b",
+    "bytes": 1144
+  },
+  "historicalDeliveryIndex": {
+    "source": "docs/evidence/artifacts/ge4-f303-delivery-materials-20261124/delivery-index.json",
+    "sha256": "d8c1f84a7bf21b892704a1244a63a5f279f13263a74629ac4b43198f2924f3b5",
+    "bytes": 186826
+  },
+  "releaseUnsignedHap": {
+    "source": ".tmp/main-sample-import-commit-sdk-20261125/hyplayer-sample-import-commit-release-unsigned.hap",
+    "sha256": "52a03ef730acf27d294afeba193e5e5b7741a100789252d677a3c4686249244f",
+    "bytes": 16165574
+  },
+  "independentReplay": {
+    "targetCount": 4,
+    "mapsMatched": 4,
+    "extractionLogsMatched": 4,
+    "archiveReviewTools": [
+      "llvm-ar t",
+      "llvm-ar p"
+    ],
+    "orderedExtractions": 106,
+    "distinctArchiveMembers": 64
+  },
+  "recheckedArchiveFacts": {
+    "historicalUnstrippedElfFiles": 4,
+    "originalAppObjects": 12,
+    "replayedStrippedElfMatchesInHap": 4,
+    "removedScratchLogicalBytes": 12610661
+  },
+  "copiedFrom": {
+    "archive-members.json": ".tmp/ge4-release-app-linkmap-replay-20261125/archive-members.json",
+    "arm64-v8a-libcapability.so.map.gz": ".tmp/ge4-release-app-linkmap-replay-20261125/arm64-v8a-libcapability.so.map.gz",
+    "arm64-v8a-libcapability.so.why-extract.tsv": ".tmp/ge4-release-app-linkmap-replay-20261125/arm64-v8a-libcapability.so.why-extract.tsv",
+    "arm64-v8a-libsubtitlepgs.so.map.gz": ".tmp/ge4-release-app-linkmap-replay-20261125/arm64-v8a-libsubtitlepgs.so.map.gz",
+    "arm64-v8a-libsubtitlepgs.so.why-extract.tsv": ".tmp/ge4-release-app-linkmap-replay-20261125/arm64-v8a-libsubtitlepgs.so.why-extract.tsv",
+    "replay-receipt.json": ".tmp/ge4-release-app-linkmap-replay-20261125/replay-receipt.json",
+    "replay-release-links.py": ".tmp/ge4-release-app-linkmap-replay-20261125/replay-release-links.py",
+    "x86_64-libcapability.so.map.gz": ".tmp/ge4-release-app-linkmap-replay-20261125/x86_64-libcapability.so.map.gz",
+    "x86_64-libcapability.so.why-extract.tsv": ".tmp/ge4-release-app-linkmap-replay-20261125/x86_64-libcapability.so.why-extract.tsv",
+    "x86_64-libsubtitlepgs.so.map.gz": ".tmp/ge4-release-app-linkmap-replay-20261125/x86_64-libsubtitlepgs.so.map.gz",
+    "x86_64-libsubtitlepgs.so.why-extract.tsv": ".tmp/ge4-release-app-linkmap-replay-20261125/x86_64-libsubtitlepgs.so.why-extract.tsv"
+  }
+}

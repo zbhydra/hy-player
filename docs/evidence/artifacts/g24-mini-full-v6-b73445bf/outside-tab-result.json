@@ -1,0 +1,16 @@
+{
+  "filesControl": {
+    "id": "",
+    "type": "Text",
+    "text": "导入文件",
+    "description": "",
+    "bounds": "[90,395][1190,451]",
+    "visible": "true",
+    "enabled": "true",
+    "hostWindowId": "29",
+    "accessibilityId": "464",
+    "className": null,
+    "selected": "false"
+  },
+  "miniStillVisible": true
+}

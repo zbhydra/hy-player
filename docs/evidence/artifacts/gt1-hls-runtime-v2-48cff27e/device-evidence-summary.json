@@ -1,0 +1,339 @@
+{
+  "signedHapSha256": "48cff27eef69e43e4cbd44a47e2dfd8ea2c0ac4d818b069140e1cb5d0208d110",
+  "api": 26,
+  "abi": "x86_64",
+  "pid": 3623,
+  "scope": "Approved M0 isolated local VOD fixture and real UI controls",
+  "natural": {
+    "run": "1",
+    "source": "04bd25b0bd024eefbb2eab70c26583b2",
+    "startTap": {
+      "label": "Play fixture",
+      "point": [
+        227,
+        1024
+      ],
+      "ack": "No Error",
+      "hostAt": "2026-11-24T16:01:42.552+08:00",
+      "hostDurationMs": 721
+    },
+    "nativeDeliveries": [
+      {
+        "resource": "root.m3u8",
+        "fixture": "master.m3u8",
+        "sdkId": 1,
+        "sdkBytes": 118,
+        "originalBytes": 125,
+        "sdkRead": "11-24 16:01:43.538",
+        "sdkFinish": "11-24 16:01:43.575"
+      },
+      {
+        "resource": "r1.m3u8",
+        "fixture": "rendition.m3u8",
+        "sdkId": 2,
+        "sdkBytes": 333,
+        "originalBytes": 397,
+        "sdkRead": "11-24 16:01:43.685",
+        "sdkFinish": "11-24 16:01:43.699"
+      },
+      {
+        "resource": "r2.ts",
+        "fixture": "segment-00.ts",
+        "sdkId": 3,
+        "sdkBytes": 46248,
+        "originalBytes": 46248,
+        "sdkRead": "11-24 16:01:43.733",
+        "sdkFinish": "11-24 16:01:43.791"
+      },
+      {
+        "resource": "r3.ts",
+        "fixture": "segment-01.ts",
+        "sdkId": 4,
+        "sdkBytes": 46248,
+        "originalBytes": 46248,
+        "sdkRead": "11-24 16:01:43.800",
+        "sdkFinish": "11-24 16:01:43.827"
+      },
+      {
+        "resource": "r4.ts",
+        "fixture": "segment-02.ts",
+        "sdkId": 5,
+        "sdkBytes": 50196,
+        "originalBytes": 50196,
+        "sdkRead": "11-24 16:01:43.832",
+        "sdkFinish": "11-24 16:01:43.858"
+      },
+      {
+        "resource": "r5.ts",
+        "fixture": "segment-03.ts",
+        "sdkId": 6,
+        "sdkBytes": 53768,
+        "originalBytes": 53768,
+        "sdkRead": "11-24 16:01:43.863",
+        "sdkFinish": "11-24 16:01:43.885"
+      },
+      {
+        "resource": "r6.ts",
+        "fixture": "segment-04.ts",
+        "sdkId": 7,
+        "sdkBytes": 49256,
+        "originalBytes": 49256,
+        "sdkRead": "11-24 16:01:43.890",
+        "sdkFinish": "11-24 16:01:43.913"
+      },
+      {
+        "resource": "r7.ts",
+        "fixture": "segment-05.ts",
+        "sdkId": 8,
+        "sdkBytes": 48316,
+        "originalBytes": 48316,
+        "sdkRead": "11-24 16:01:43.915",
+        "sdkFinish": "11-24 16:01:43.935"
+      },
+      {
+        "resource": "r8.ts",
+        "fixture": "segment-06.ts",
+        "sdkId": 9,
+        "sdkBytes": 53016,
+        "originalBytes": 53016,
+        "sdkRead": "11-24 16:01:43.940",
+        "sdkFinish": "11-24 16:01:43.967"
+      },
+      {
+        "resource": "r9.ts",
+        "fixture": "segment-07.ts",
+        "sdkId": 10,
+        "sdkBytes": 53204,
+        "originalBytes": 53204,
+        "sdkRead": "11-24 16:01:43.968",
+        "sdkFinish": "11-24 16:01:43.990"
+      }
+    ],
+    "activeSegmentCloseThenAnotherOpen": [
+      {
+        "closed": "r2.ts",
+        "sdkCloseAt": "11-24 16:01:43.792",
+        "following": "r3.ts",
+        "followingOpenAt": "11-24 16:01:43.793"
+      },
+      {
+        "closed": "r3.ts",
+        "sdkCloseAt": "11-24 16:01:43.829",
+        "following": "r4.ts",
+        "followingOpenAt": "11-24 16:01:43.830"
+      },
+      {
+        "closed": "r4.ts",
+        "sdkCloseAt": "11-24 16:01:43.858",
+        "following": "r5.ts",
+        "followingOpenAt": "11-24 16:01:43.859"
+      },
+      {
+        "closed": "r5.ts",
+        "sdkCloseAt": "11-24 16:01:43.885",
+        "following": "r6.ts",
+        "followingOpenAt": "11-24 16:01:43.888"
+      },
+      {
+        "closed": "r6.ts",
+        "sdkCloseAt": "11-24 16:01:43.913",
+        "following": "r7.ts",
+        "followingOpenAt": "11-24 16:01:43.914"
+      },
+      {
+        "closed": "r7.ts",
+        "sdkCloseAt": "11-24 16:01:43.936",
+        "following": "r8.ts",
+        "followingOpenAt": "11-24 16:01:43.936"
+      },
+      {
+        "closed": "r8.ts",
+        "sdkCloseAt": "11-24 16:01:43.967",
+        "following": "r9.ts",
+        "followingOpenAt": "11-24 16:01:43.967"
+      }
+    ],
+    "retiredWithoutObservedNativeClose": [
+      "r1.m3u8",
+      "r9.ts"
+    ],
+    "firstFrame": "11-24 16:01:45.900  3623  3623 I A00000/Gt1HlsRuntime: run=1 event=firstFrame width=320 height=180 positionMs=0",
+    "completed": "11-24 16:01:53.561  3623  3623 I A00000/Gt1HlsRuntime: run=1 event=completed durationMs=8000",
+    "renderedCanvas": {
+      "takenAtHost": "2026-11-24T16:01:45.973+08:00",
+      "file": "surface.png",
+      "bounds": [
+        54,
+        278,
+        1266,
+        848
+      ],
+      "brightSaturatedPixelsAt64x36": 1833,
+      "sha256": "9deabce9b3eb3a3d6d503c55d09d1abef2ffcfec396c81ad838806b886aa560e",
+      "fixtureVisualTimecodeMs": 750,
+      "fixtureVisualFrameNumber": 18,
+      "path": "natural/playing-surface/surface.png"
+    }
+  },
+  "seek": {
+    "run": "2",
+    "tap": {
+      "label": "Seek to 5 s",
+      "point": [
+        223,
+        1174
+      ],
+      "ack": "No Error",
+      "hostAt": "2026-11-24T16:03:49.354+08:00",
+      "hostDurationMs": 395
+    },
+    "sdkCommand": "11-24 16:03:49.705  3623  3623 I A00000/AvProbe: seek(5000, SEEK_CLOSEST) from=1674ms duration=8000ms reason=verified",
+    "sdkResult": "11-24 16:03:50.141  3623  3623 I A00000/AvProbe: seekDone requested=5000ms actual=5000ms state=playing",
+    "playbackAdvancing": [
+      "11-24 16:03:51.116  3623  3623 I A00000/AvProbe: timeUpdate position=6025ms duration=8000ms",
+      "11-24 16:03:52.130  3623  3623 I A00000/AvProbe: timeUpdate position=7030ms duration=8000ms"
+    ],
+    "renderedCanvas": {
+      "takenAtHost": "2026-11-24T16:03:50.191+08:00",
+      "file": "surface.png",
+      "bounds": [
+        54,
+        278,
+        1266,
+        848
+      ],
+      "brightSaturatedPixelsAt64x36": 1817,
+      "sha256": "546975f73e3723ebc8d38312353ea049c64f28ef79037195c2f260ae8d0f4505",
+      "fixtureVisualTimecodeMs": 5417,
+      "fixtureVisualFrameNumber": 130,
+      "path": "seek/after-seek-surface/surface.png"
+    }
+  },
+  "heldStop": {
+    "run": "3",
+    "oldSource": "5af050d0d7664414aae0d8af8f315c3b",
+    "sdkId": 3,
+    "fixtureRequest": "11-24 16:04:18.531  3623  3623 I A00000/Gt1HlsRuntime: run=3 event=fixtureRequest fixtureId=26 file=segment-00.ts delayMs=8000",
+    "fixtureDestroy": "11-24 16:04:19.849  3623  3623 I A00000/Gt1HlsRuntime: run=3 event=fixtureDestroy fixtureId=26 file=segment-00.ts wasPending=true",
+    "retirement": "11-24 16:04:19.849  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=planRetired withoutNativeClose=2",
+    "sdkClose": "11-24 16:04:19.851  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeClose id=3 file=r2.ts retired=true reads=1 acceptedBytes=0 finished=false",
+    "retiredLateOpenOrReadEvents": [
+      "11-24 16:04:19.851  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeOpen id=0 file=r3.ts retired=true",
+      "11-24 16:04:19.852  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeOpen id=0 file=r3.ts retired=true",
+      "11-24 16:04:19.853  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeOpen id=0 file=r3.ts retired=true",
+      "11-24 16:04:19.860  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeOpen id=0 file=r3.ts retired=true",
+      "11-24 16:04:19.861  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeOpen id=0 file=r3.ts retired=true",
+      "11-24 16:04:19.861  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeOpen id=0 file=r3.ts retired=true",
+      "11-24 16:04:19.862  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeOpen id=0 file=r3.ts retired=true",
+      "11-24 16:04:19.879  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeOpen id=0 file=r3.ts retired=true",
+      "11-24 16:04:19.885  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeOpen id=0 file=r3.ts retired=true",
+      "11-24 16:04:19.887  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeOpen id=0 file=r3.ts retired=true",
+      "11-24 16:04:19.891  3623  3623 I A00000/Gt1RuntimeLoader: source=5af050d0d7664414aae0d8af8f315c3b event=nativeRead id=3 file=unknown offset=0 length=-1 retired=true"
+    ],
+    "oldSdkAcceptedBytes": 0,
+    "observedBeyondHoldWindow": true,
+    "tap": {
+      "label": "Stop",
+      "point": [
+        154,
+        1324
+      ],
+      "ack": "No Error",
+      "hostAt": "2026-11-24T16:04:19.515+08:00",
+      "hostDurationMs": 389
+    },
+    "stopAck": "11-24 16:04:19.862  3623  3623 I A00000/Gt1HlsRuntime: run=3 event=stopAck state=idle",
+    "sdkResetFromInitialized": [
+      "11-24 16:04:19.849  3623  3623 I A00000/AvProbe: reset() call state=initialized",
+      "11-24 16:04:19.862  3623  3623 I A00000/AvProbe: reset() resolved state=idle"
+    ],
+    "requestToActionMs": 1317
+  },
+  "heldSwitch": {
+    "run": "4",
+    "oldSource": "5a71ca9dc330418b99ca5b9508c02743",
+    "sdkId": 3,
+    "fixtureRequest": "11-24 16:04:34.543  3623  3623 I A00000/Gt1HlsRuntime: run=4 event=fixtureRequest fixtureId=29 file=segment-00.ts delayMs=8000",
+    "fixtureDestroy": "11-24 16:04:36.342  3623  3623 I A00000/Gt1HlsRuntime: run=4 event=fixtureDestroy fixtureId=29 file=segment-00.ts wasPending=true",
+    "retirement": "11-24 16:04:36.342  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=planRetired withoutNativeClose=2",
+    "sdkClose": "11-24 16:04:36.364  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=nativeClose id=3 file=r2.ts retired=true reads=1 acceptedBytes=0 finished=false",
+    "retiredLateOpenOrReadEvents": [
+      "11-24 16:04:36.365  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=nativeOpen id=0 file=r3.ts retired=true",
+      "11-24 16:04:36.365  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=nativeOpen id=0 file=r3.ts retired=true",
+      "11-24 16:04:36.366  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=nativeOpen id=0 file=r3.ts retired=true",
+      "11-24 16:04:36.367  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=nativeOpen id=0 file=r3.ts retired=true",
+      "11-24 16:04:36.369  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=nativeOpen id=0 file=r3.ts retired=true",
+      "11-24 16:04:36.371  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=nativeOpen id=0 file=r3.ts retired=true",
+      "11-24 16:04:36.399  3623  3623 I A00000/Gt1RuntimeLoader: [a92ab545145b520, 0, 0] source=5a71ca9dc330418b99ca5b9508c02743 event=nativeOpen id=0 file=r3.ts retired=true",
+      "11-24 16:04:36.411  3623  3623 I A00000/Gt1RuntimeLoader: [a92ab545145b520, 0, 0] source=5a71ca9dc330418b99ca5b9508c02743 event=nativeOpen id=0 file=r3.ts retired=true",
+      "11-24 16:04:36.412  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=nativeOpen id=0 file=r3.ts retired=true",
+      "11-24 16:04:36.413  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=nativeOpen id=0 file=r3.ts retired=true",
+      "11-24 16:04:36.414  3623  3623 I A00000/Gt1RuntimeLoader: source=5a71ca9dc330418b99ca5b9508c02743 event=nativeRead id=3 file=unknown offset=0 length=-1 retired=true"
+    ],
+    "oldSdkAcceptedBytes": 0,
+    "observedBeyondHoldWindow": true,
+    "tap": {
+      "label": "Switch fixture",
+      "point": [
+        617,
+        1174
+      ],
+      "ack": "No Error",
+      "hostAt": "2026-11-24T16:04:35.977+08:00",
+      "hostDurationMs": 423
+    },
+    "replacementRun": "5",
+    "replacementSource": "94a1dfb69f1044ab9de1533f36c97dbd",
+    "replacementFirstFrame": "11-24 16:04:53.056  3623  3623 I A00000/Gt1HlsRuntime: run=5 event=firstFrame width=320 height=180 positionMs=0",
+    "replacementStartToFirstFrameMs": 16716,
+    "replacementFirstLeafDelivery": "11-24 16:04:36.522  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeData id=3 file=r2.ts offset=0 offered=46248 accepted=46248",
+    "replacementFirstLeafFinish": "11-24 16:04:36.542  3623  3623 I A00000/Gt1RuntimeLoader: source=94a1dfb69f1044ab9de1533f36c97dbd event=nativeFinish id=3 file=r2.ts status=0 bytes=46248",
+    "renderedCanvas": {
+      "takenAtHost": "2026-11-24T16:04:53.099+08:00",
+      "file": "surface.png",
+      "bounds": [
+        54,
+        278,
+        1266,
+        848
+      ],
+      "brightSaturatedPixelsAt64x36": 1838,
+      "sha256": "7c4983e3177af8c8276599d797c2ff7bfcfa5c07a2a0e69afd884d6984bd50cd",
+      "fixtureVisualTimecodeMs": 833,
+      "fixtureVisualFrameNumber": 20,
+      "path": "held-switch/replacement-surface/surface.png"
+    },
+    "requestToActionMs": 1797
+  },
+  "joinedRelease": {
+    "run": "6",
+    "tap": {
+      "label": "Release twice",
+      "point": [
+        477,
+        1324
+      ],
+      "ack": "No Error",
+      "hostAt": "2026-11-24T16:05:06.870+08:00",
+      "hostDurationMs": 490
+    },
+    "joined": "11-24 16:05:07.318  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=releaseRequest reason=button joined=true",
+    "oneSdkCall": "11-24 16:05:07.318  3623  3623 I A00000/AvProbe: release() call",
+    "resolved": "11-24 16:05:07.504  3623  3623 I A00000/AvProbe: release() resolved attempt=0",
+    "ack": "11-24 16:05:07.504  3623  3623 I A00000/Gt1HlsRuntime: run=6 event=releaseAck state=released"
+  },
+  "mainAndProbeCleanup": {
+    "probeAbsent": true,
+    "layoutAbsent": true,
+    "temporarySurfaceAbsent": true,
+    "retainedMainSignedAssociation": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b",
+    "mainMetadataReadOnlyBeforeAfter": {
+      "bundleName": "com.hy.player",
+      "versionName": "1.0.0",
+      "versionCode": 1000000,
+      "debug": true
+    },
+    "mainMetadataReadOnlyMatches": true
+  },
+  "shutdownReceiptSha256": "3f5699abc2d1ab4c34fbafa85844ece03d53b05c294c426a320dc592913eb8b5"
+}

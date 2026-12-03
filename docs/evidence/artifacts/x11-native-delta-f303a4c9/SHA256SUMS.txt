@@ -1,0 +1,3 @@
+09ad463c2dc25c8293b047475a8030fcec812e7bc01c2d1c628cc61f58f0c528  inputs.json
+d599433f7bb02801c9155451fd826e7f52f5a270e90effb2d3ec578b1bab834c  native-delta.json
+6d4ba0e7465ec3ab035e39fae5b8421f8f2b991cbc2efad024c1bd8a9ebaca22  sign-verification-derived.txt

@@ -1,0 +1,48 @@
+{
+  "at": "2026-11-23T18:08:21.924+08:00",
+  "fixture": "P15-M0-owned-clock-20261123.mp4",
+  "sdkAnchor": {
+    "requestedMs": 11933,
+    "actualMs": 11933,
+    "line": "11-23 18:03:52.499  8784  8784 I A00000/AvProbe: seekDone requested=11933ms actual=11933ms state=paused"
+  },
+  "note": "P15-owned-note-20261123",
+  "visibleTimestamp": "0:11",
+  "row": [
+    {
+      "text": "书签",
+      "type": "Text",
+      "id": "",
+      "bounds": "[51,1401][1094,1461]",
+      "enabled": "true"
+    },
+    {
+      "text": "0:11",
+      "type": "Text",
+      "id": "",
+      "bounds": "[81,1824][1119,1870]",
+      "enabled": "true"
+    },
+    {
+      "text": "P15-owned-note-20261123",
+      "type": "Text",
+      "id": "",
+      "bounds": "[81,1876][1119,1915]",
+      "enabled": "true"
+    },
+    {
+      "text": "删除",
+      "type": "Text",
+      "id": "",
+      "bounds": "[1143,1803][1257,1935]",
+      "enabled": "true"
+    },
+    {
+      "text": "导出 JSON",
+      "type": "Button",
+      "id": "",
+      "bounds": "[518,1989][803,2121]",
+      "enabled": "true"
+    }
+  ]
+}

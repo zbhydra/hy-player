@@ -1,0 +1,26 @@
+{
+  "removed": [
+    {
+      "directory": "sdk-project",
+      "files": 2736,
+      "bytes": 291528415,
+      "detachedJunctions": 4
+    },
+    {
+      "directory": "hvigor-user",
+      "files": 1077,
+      "bytes": 17526431,
+      "detachedJunctions": 2
+    }
+  ],
+  "candidateSourceSha256": "4bd36b0006b401c4969de878c6a1560c9e23446db883742c79aacd515552946c",
+  "mainBaselineSha256": "877fcbe00beb03429d42aa7365f1ae998a0d4970419366bce74deff78bbf0016",
+  "v1FailedStageSha256": "a6739a1f3b32abc8e1e940b85990619a64109d7114ecf45e6240f9a16e20ec0b",
+  "sdkNativeMetadataSha256": "3dbc4a06ffd3b1be6b45c3c346a7900ca42f8a81a5b0454dc7f5cc1e5a9509a8",
+  "retainedPackageSha256": {
+    "hyplayer-g24-player-view-v2-debug-signed.hap": "e14761e53d440c05017eea3508790a609ad61fb68ae68a4f71735fbe82309310",
+    "hyplayer-g24-player-view-v2-debug-unsigned.hap": "0b8091e9604f7f8b44f7b8aee6c84f6cc38dc30b035cf85f69d44736cbf83580",
+    "hyplayer-g24-player-view-v2-release-unsigned.hap": "8c9a4dddb1768123793e0cfb68f8a065a19e1acde5707a03ffd7fd4240b90e3c"
+  },
+  "completedAt": "2026-11-25T12:44:40+08:00"
+}

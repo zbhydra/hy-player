@@ -1,0 +1,12 @@
+11-23 22:01:01.760  4580  4793 I A00000/S14AssProbe: worker id=17 command=1 ok=1 closed=0
+11-23 22:01:01.771  4580  4580 I A00000/S14AssProbe: readback sample_ms=1150 format=3 alpha=2 stride=436 bytes=17876
+11-23 22:01:01.900  4580  4580 I A00000/S14AssProbe: pixels sample_ms=1150 width=320 x=102 y=82 crop_width=109 crop_height=41 covered=1573 partial=547 crc=7c1e6246
+11-23 22:01:04.982  4580  4793 I A00000/S14AssProbe: worker id=18 command=1 ok=1 closed=0
+11-23 22:01:05.102  4580  4580 I A00000/S14AssProbe: native_sample sample_ms=600 crc=7f786563 covered=1578 first=0,0,0,0
+11-23 22:01:05.104  4580  4580 I A00000/S14AssProbe: readback sample_ms=600 format=3 alpha=2 stride=432 bytes=18144
+11-23 22:01:05.221  4580  4580 I A00000/S14AssProbe: pixel_compare sample_ms=600 crc=7f786563 different_bytes=0 first_byte=-1 source=0,0,0,0 actual=0,0,0,0
+11-23 22:01:05.222  4580  4580 I A00000/S14AssProbe: pixels sample_ms=600 width=320 x=65 y=57 crop_width=108 crop_height=42 covered=1578 partial=549 crc=7f786563
+11-23 22:01:08.383  4580  4580 I A00000/S14AssProbe: clear sample_ms=1950
+11-23 22:02:25.737  4580  4793 I A00000/S14AssProbe: worker id=20 command=1 ok=1 closed=0
+11-23 22:02:25.740  4580  4580 I A00000/S14AssProbe: readback sample_ms=600 format=3 alpha=2 stride=804 bytes=53868
+11-23 22:02:26.179  4580  4580 I A00000/S14AssProbe: pixels sample_ms=600 width=640 x=130 y=115 crop_width=201 crop_height=67 covered=5975 partial=1464 crc=2596ba65

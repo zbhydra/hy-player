@@ -1,0 +1,89 @@
+{
+  "sourceManifests": {
+    ".tmp/k15-continuous-av-audio-tail-device-20261125/preflight-environment.sha256": {
+      "sha256": "a1e4fe42d1c770b3a3df0438d930f959b5dbbad64ca0695afc76790e0e1c28f5",
+      "entries": 9
+    },
+    ".tmp/k15-continuous-av-audio-tail-device-20261125/device-artifacts.sha256": {
+      "sha256": "70ba97c8eea15f7686841f1cc04408ce6857eb1f8145df959fbc73b0fa0e3d5f",
+      "entries": 6
+    },
+    ".tmp/k15-continuous-av-audio-tail-device-owned-port-20261125/device-artifacts.sha256": {
+      "sha256": "a6f10a5cf479592bf9cd7e2678e00d989aee7f28652fa03fcd903a478b9525a8",
+      "entries": 29
+    },
+    ".tmp/k15-continuous-av-audio-tail-device-owned-port-20261125/scope-evidence.sha256": {
+      "sha256": "2cbcf7fbbebcf53b05e58528dcf0d5ae04e7f1efc06517303f1e0677c81ef5af",
+      "entries": 2
+    },
+    ".tmp/k15-continuous-av-audio-tail-device-owned-port-review-20261125/SHA256SUMS": {
+      "sha256": "beb12199e1e3d910127c335a417adc879676c16de6c86b649139fcc3d4eec72b",
+      "entries": 2
+    },
+    ".tmp/k15-continuous-av-audio-tail-sdk-20261125/SHA256SUMS": {
+      "sha256": "84bc7300c823513f9bcd0951b6aba04e5b42570689678f6ed6fab557ea09a5b4",
+      "entries": 25
+    }
+  },
+  "signedProbe": {
+    "path": ".tmp/k15-continuous-av-audio-tail-sdk-20261125/k15-continuous-av-audio-tail-signed.hap",
+    "sha256": "762a45b8d7a9a1feea2b6b2b77ea5e14b53c9ec39b95ba64f98c078e50c6fb6f",
+    "bytes": 1605062
+  },
+  "fixtureSha256": "b2f90b819767a6e47cbf784aede47796c97e841085dd87af2393cafacdcab6b0",
+  "rawDevice": {
+    "pid": 4281,
+    "logSha256": "7d01f9a2ac11a196b5f8851a7b7e76dec3793e453a400d2a74ada38708f36105",
+    "logLines": 21,
+    "capturedDiagnosticImages": 2,
+    "evaluatedPairing": false,
+    "userStopObserved": false
+  },
+  "scope": {
+    "ownedEndpoint": "127.0.0.1:14151",
+    "officialStopAt": "2026-11-25T12:16:12.322+08:00",
+    "activeOwnedListenerAbsent": true,
+    "verboseOfflineDiscoveryRemains": true,
+    "scopedRemoveBody": "[Fail]No target available",
+    "otherInstancesAndTargetsPreserved": true
+  },
+  "retainedMainGuestAssociation": "5d420a6798790a5a3cb9a85f59b31bc03fb110f134dafeee48c1d5fe73125340",
+  "copiedSourceFiles": {
+    "endpoint-binding.json": {
+      "path": ".tmp/k15-continuous-av-audio-tail-device-owned-port-20261125/endpoint-binding.json",
+      "sha256": "82af34a0757e490fd09ab5e110b9fb6b8ed94604373005c4c856de6cb9f56ba7"
+    },
+    "raw-hilog.log": {
+      "path": ".tmp/k15-continuous-av-audio-tail-device-owned-port-20261125/raw-hilog.log",
+      "sha256": "7d01f9a2ac11a196b5f8851a7b7e76dec3793e453a400d2a74ada38708f36105"
+    },
+    "natural-start-click.json": {
+      "path": ".tmp/k15-continuous-av-audio-tail-device-owned-port-20261125/natural-start-click.json",
+      "sha256": "1ee6046a584f359ba2f406b3cc79e0cff4212975eb61bc7bb0879515398f6fef"
+    },
+    "cleanup-before-stop.json": {
+      "path": ".tmp/k15-continuous-av-audio-tail-device-owned-port-20261125/cleanup-before-stop.json",
+      "sha256": "776384d35acf923dbe2ca5e31853443fe85eb2c8b9717ee4912769c696d50494"
+    },
+    "stop-and-hdc.json": {
+      "path": ".tmp/k15-continuous-av-audio-tail-device-owned-port-20261125/stop-and-hdc.json",
+      "sha256": "5958b8c1023a22b7c0ee5093d87206b58d7f10a2d4dc11c2401e1eb9f0dcd722"
+    },
+    "owned-tconn-remove.json": {
+      "path": ".tmp/k15-continuous-av-audio-tail-device-owned-port-20261125/owned-tconn-remove.json",
+      "sha256": "38937744f1267fe03bd358298b53d9074eb9b2b6b024796649865efb56285153"
+    },
+    "environment-preflight-block.json": {
+      "path": ".tmp/k15-continuous-av-audio-tail-device-20261125/environment-preflight-block.json",
+      "sha256": "bb3d9e18a4fb5438210d2e20499ec6b62b38ac568eecacdc6a801adbabb0add9"
+    },
+    "device-review.json": {
+      "path": ".tmp/k15-continuous-av-audio-tail-device-owned-port-review-20261125/review.json",
+      "sha256": "7f3257236a17aa10beeb94d1fe11638e068618a826d004ba03c47c3006dc9dcf"
+    },
+    "package-proof.json": {
+      "path": ".tmp/k15-continuous-av-audio-tail-sdk-20261125/package-proof.json",
+      "sha256": "8d3c3fc35ef4e2eb5e6bc258c3296a1f1c1405a0cb9b9c313ce4bacecc9a88a2"
+    }
+  }
+}

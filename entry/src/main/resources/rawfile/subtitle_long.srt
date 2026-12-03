@@ -1,0 +1,13 @@
+1
+00:00:00,200 --> 00:00:02,800
+这是一条非常长的字幕文本，用于验证播放器在窄屏上的自动换行与两行截断能力。字幕应当保持在安全区内，不遮挡顶部返回按钮和底部控制面板，同时在双字幕模式下与副字幕保持间距。This long line also mixes English words to exercise wrapping, ellipsis and line-height behavior without breaking the playback overlay or blocking gestures.
+
+2
+00:00:02,700 --> 00:00:04,900
+重叠字幕：较长的第二句用于观察多 cue 同时激活时的行数上限。
+
+3
+00:00:03,000 --> 00:00:04,900
+第一行
+第二行
+第三行（应被截断）

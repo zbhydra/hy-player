@@ -1,0 +1,50 @@
+{
+  "package_sha256": "4de089afb6778b8927725cd0ded9b89d83e08d3d7dfdef930623c6a62bfcc030",
+  "sdk_api": 26,
+  "build_duration_ms": 24058,
+  "source_count": 2049,
+  "reviewed_scope_file_count": 13,
+  "system_file_picker_local_media": true,
+  "global_preference": "stop",
+  "saved_playlist_preference": "sequential",
+  "cases": {
+    "saved_list_a_file_exit": {
+      "opened_fd_durations_ms": [
+        12000
+      ],
+      "natural_eos": true,
+      "returned_to_original_saved_list": true
+    },
+    "saved_list_a_file_inherit": {
+      "opened_fd_durations_ms": [
+        12000,
+        15000
+      ],
+      "auto_advanced_to_b": true,
+      "tail_next_enabled": false
+    },
+    "a_from_all_after_restoring_inherit": {
+      "opened_fd_durations_ms": [
+        12000
+      ],
+      "ended_card": true,
+      "global_stop": true
+    }
+  },
+  "host": {
+    "explicit_main_source_root_passed": 66,
+    "main_player_page_sha256": "d963126f087ea99bae05a563b74a4dab21304c842da9be802b174f23fc1c67f2",
+    "main_player_controller_sha256": "49b61476a374b5117036e8fc77666947e5ffcc2cdab760f2eb595cc7e5e737de",
+    "explicit_staged_l12_candidate_suite_passed": 90,
+    "older_l12_shuffle_fixture_arkts_and_resource_files_matching_hap_snapshot": 151,
+    "older_s06_review_snapshot_arkts_and_resource_files_matching_hap_snapshot": 152
+  },
+  "cleanup": {
+    "global_stop_restored": true,
+    "only_local_confirmed": true,
+    "system_language_preserved": true,
+    "owned_list_media_and_files_removed": true,
+    "target_and_forwarding_empty": true,
+    "emulator_stopped": true
+  }
+}

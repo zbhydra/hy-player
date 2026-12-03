@@ -1,0 +1,10 @@
+L-13 HTTPS API 26 simulator, 2026-11-22
+M3U: HTTPS selection default false. Selected one item, saved, and reopened after restart.
+Only-local mode showed the network opt-in prompt. Playback followed explicit consent.
+22:11:25.675 startRenderFrame.
+22:11:30.372 playing -> ended. UI position 0:05 / 0:05.
+Full fixture URL present in list: false. Full fixture URL present in selected app/AVPlayer logs: false.
+Portable backup readable and nonempty: true.
+Full URL present: false. Media path present: false. Test list name present: false. playbackAlias present: false.
+Private library data unavailable in the device-side check.
+Test items and temporary backup cleared. Network restored to only local.

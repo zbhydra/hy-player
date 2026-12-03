@@ -1,0 +1,23 @@
+{
+  "pid": "3049",
+  "beforeWindowMs": 8697,
+  "observedPlayingClockMs": [
+    9420,
+    10056,
+    11083,
+    12089,
+    13098,
+    14010,
+    15006,
+    16071,
+    17078,
+    18049,
+    19080
+  ],
+  "skipButtonClockMs": 19080,
+  "storedOutMs": [
+    18066,
+    33697
+  ],
+  "seekEventsDuringNaturalEntry": 0
+}

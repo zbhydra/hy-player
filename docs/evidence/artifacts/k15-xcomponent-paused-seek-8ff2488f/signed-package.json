@@ -1,0 +1,96 @@
+{
+  "sha256": "8ff2488fc7f8417f4fcf5987f109c5ef14ec6a328277225f3ccdf69d202cb254",
+  "bundle": "com.hyplayer.k15surfaceprobe",
+  "compatibleApi": 20,
+  "targetApi": 26,
+  "permissions": [],
+  "fixtureSha256": "b2f90b819767a6e47cbf784aede47796c97e841085dd87af2393cafacdcab6b0",
+  "bytecodeSha256": "38a87a6784b2fae405ee06becd1812046b0857b68d26955a92972c2a61e32e7c",
+  "abi": {
+    "arm64-v8a": {
+      "sha256": "935c8495a8038f47776d28d0e882b60c57221d8f70816291f6704bc039f7661b",
+      "needed": [
+        "libdeviceinfo_ndk.z.so",
+        "libnative_media_avsource.so",
+        "libnative_media_avdemuxer.so",
+        "libnative_media_core.so",
+        "libnative_media_codecbase.so",
+        "libnative_media_vdec.so",
+        "libnative_window.so",
+        "libace_napi.z.so",
+        "libc.so"
+      ],
+      "relro": {
+        "offset": 503952,
+        "start": 536720,
+        "fileSize": 20336,
+        "memorySize": 20336,
+        "flags": "R",
+        "alignment": 1
+      },
+      "filePageGaps": {
+        "4096": [],
+        "16384": []
+      },
+      "now": true,
+      "nonExecutableStack": true,
+      "writableExecutableLoads": 0,
+      "loadAlignment": 16384
+    },
+    "x86_64": {
+      "sha256": "79a97ffd75fc4aca485122dffb28b233308be264ceec79f745ef69c7f6aed62f",
+      "needed": [
+        "libdeviceinfo_ndk.z.so",
+        "libnative_media_avsource.so",
+        "libnative_media_avdemuxer.so",
+        "libnative_media_core.so",
+        "libnative_media_codecbase.so",
+        "libnative_media_vdec.so",
+        "libnative_window.so",
+        "libace_napi.z.so",
+        "libc.so"
+      ],
+      "relro": {
+        "offset": 512240,
+        "start": 545008,
+        "fileSize": 28432,
+        "memorySize": 28432,
+        "flags": "R",
+        "alignment": 1
+      },
+      "filePageGaps": {
+        "4096": [],
+        "16384": []
+      },
+      "now": true,
+      "nonExecutableStack": true,
+      "writableExecutableLoads": 0,
+      "loadAlignment": 16384
+    }
+  },
+  "sourceManifestSha256": "544272eb5285a48976637489bb25e0f156343d6a82b1128191f445f1598e7098",
+  "sourceFiles": 35,
+  "bytes": 1349113,
+  "previousUnsignedSha256": "3be98489db2ad11bba6d7f332ae056fd8be5ded5ef5aad5675df44f30374a05f",
+  "comparedMembers": 11,
+  "changedMembers": [
+    "ets/modules.abc",
+    "ets/sourceMaps.map",
+    "libs/arm64-v8a/libk15surface.so",
+    "libs/x86_64/libk15surface.so"
+  ],
+  "originalAssetsStored": true,
+  "targetMs": 1050,
+  "seekMarker": 13,
+  "expectedSeekPtsUs": 1083333,
+  "unsignedSha256": "6db445d58aafc9193131258bf16a4cda8de11186f80ad3bc8469d915ec107eb7",
+  "profileSourceSha256": "c83db18b814da1b2fb89e7d1c3032906532dcbb2e6f499743cab6d0d1dee0fe3",
+  "applicationCertChainSha256": "c8786c2f7995832244532be868b61abf3911dc3072e928e82530f6b4f713ce4d",
+  "sameDebugProfileBytes": true,
+  "sameDebugProfilePermissions": true,
+  "authorizedDebugDevices": 1,
+  "verifiedApp": true,
+  "verifiedProfile": true,
+  "signedEntriesMatchingUnsigned": 11,
+  "sdkExtraArchiveEntry": ".pages.info"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "entry",
+  "version": "1.0.0",
+  "description": "HyPlayer entry module.",
+  "main": "",
+  "author": "",
+  "license": "",
+  "dependencies": {
+    "libcapability.so": "file:./src/main/cpp/capability/types/libcapability",
+    "libsubtitlepgs.so": "file:./src/main/cpp/subtitlepgs/types/libsubtitlepgs"
+  }
+}

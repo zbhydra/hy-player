@@ -1,0 +1,8 @@
+4d8bbd781c456309234900e11da0fe769bf67054a6f81745ff0386c96b3f1af3  k10-x07-bdf6cd3a-device-check.json
+
+# Source build provenance (files retained with the run)
+0cf9f931031faf59edab823045ce682e27d89915d9ffad53af9f0730138665d4  source-before-build.sha256
+0cf9f931031faf59edab823045ce682e27d89915d9ffad53af9f0730138665d4  source-after-build.sha256
+7d542ac9b61457a757ffb6ec75b6fe2fc68867e7265f5c4b43f07b9b033ac8a9  merged-owned.sha256
+557da08f7cc4dabeed9fe39a18907128ea6c196a6b8a719130302f2260671233  k10-debug-unsigned.hap
+bdf6cd3a11f418e281862e8f3022ea9467211abe7e07a812673f0a2f4ed3ab8a  k10-debug-signed.hap

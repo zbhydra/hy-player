@@ -1,0 +1,112 @@
+{
+  "promotedProvenance": {
+    "path": "docs/evidence/artifacts/x11-native-sbom-b28ab668/native-provenance.json",
+    "sha256": "288aba8a68b710a56156ffaf8e5a10853cc5fc131f01f5cfe4612db5876eeea5"
+  },
+  "signedHap": {
+    "path": ".tmp/p12-v3-main-device-20261123/p12-v3-main-debug-signed.hap",
+    "sha256": "b28ab6685e0efc31d9f8b939472a3a8a7b893cfb4fa6637a97ab40ee0d3587f7"
+  },
+  "sourceManifest": {
+    "path": ".tmp/p12-v3-main-device-20261123/source-after-debug.sha256",
+    "sha256": "546e47722cd7bf491184b3bef72d62a1829b53a34c684ee7c3a6d06ff49b0198"
+  },
+  "abi": {
+    "arm64-v8a": {
+      "ffmpegVersion": "9.0.2",
+      "sourceArchive": {
+        "path": "entry/src/main/cpp/thirdparty/sources/ffmpeg-9.0.2.tar.xz",
+        "sha256": "8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e"
+      },
+      "configPins": {
+        "entry/src/main/cpp/thirdparty/arm64-v8a/build-info/ffmpeg/config.h": "4305943de6b5961e7ac197388fa710ace9d81db822e32bae4f280b87d1d8ee34",
+        "entry/src/main/cpp/thirdparty/arm64-v8a/build-info/ffmpeg/config_components.h": "07053ead50e3bb058f2b3c8bde19a7187a808f61f297a127a4655680185d5e38"
+      },
+      "macros": {
+        "NETWORK": 0,
+        "MBEDTLS": 0,
+        "OPENSSL": 0,
+        "GNUTLS": 0,
+        "HLS_DEMUXER": 0,
+        "HLS_MUXER": 0,
+        "RTSP_DEMUXER": 0,
+        "RTSP_MUXER": 0,
+        "TLS_PROTOCOL": 0,
+        "HTTP_PROTOCOL": 0,
+        "HTTPS_PROTOCOL": 0,
+        "RTMP_PROTOCOL": 0,
+        "RTP_PROTOCOL": 0,
+        "TCP_PROTOCOL": 0,
+        "UDP_PROTOCOL": 0,
+        "FILE_PROTOCOL": 1,
+        "PIPE_PROTOCOL": 1
+      },
+      "allEnabledFfmpegProtocols": [
+        "CONFIG_FILE_PROTOCOL",
+        "CONFIG_PIPE_PROTOCOL"
+      ],
+      "bundledSha256": {
+        "libavcodec.so.63": "a815889f964b6b9fe44a039cd08bd00b4015b7a949000bbe578f3c5370e45820",
+        "libavformat.so.63": "d901737c3c3175729ca239b8fec33594313856cc82a34291116727dc9a6588a1",
+        "libavutil.so.61": "3321f76b7e97ddd60ea61a8139d8a4226794d766692b866525eec02540401208",
+        "libcapability.so": "e766cc7850e6897659d0be1a59810d662aa6e2cfb94ad116c887e675df62b238",
+        "libsubtitlepgs.so": "af9855f9de9a0d580d22efe523e36bc7eff9d19f83cc8c5a3467436c53ecafb2",
+        "libswresample.so.7": "6e82b13f93c4c54c32d39e483cb1afc8bbe2fad30ebe63558447d2f4d38e3356"
+      }
+    },
+    "x86_64": {
+      "ffmpegVersion": "9.0.2",
+      "sourceArchive": {
+        "path": "entry/src/main/cpp/thirdparty/sources/ffmpeg-9.0.2.tar.xz",
+        "sha256": "8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e"
+      },
+      "configPins": {
+        "entry/src/main/cpp/thirdparty/x86_64/build-info/ffmpeg/config.h": "e831c9dad6b11ac0be0254b0010d5283215c6fbb379aa90e04daadeb1e6d4a19",
+        "entry/src/main/cpp/thirdparty/x86_64/build-info/ffmpeg/config_components.h": "07053ead50e3bb058f2b3c8bde19a7187a808f61f297a127a4655680185d5e38"
+      },
+      "macros": {
+        "NETWORK": 0,
+        "MBEDTLS": 0,
+        "OPENSSL": 0,
+        "GNUTLS": 0,
+        "HLS_DEMUXER": 0,
+        "HLS_MUXER": 0,
+        "RTSP_DEMUXER": 0,
+        "RTSP_MUXER": 0,
+        "TLS_PROTOCOL": 0,
+        "HTTP_PROTOCOL": 0,
+        "HTTPS_PROTOCOL": 0,
+        "RTMP_PROTOCOL": 0,
+        "RTP_PROTOCOL": 0,
+        "TCP_PROTOCOL": 0,
+        "UDP_PROTOCOL": 0,
+        "FILE_PROTOCOL": 1,
+        "PIPE_PROTOCOL": 1
+      },
+      "allEnabledFfmpegProtocols": [
+        "CONFIG_FILE_PROTOCOL",
+        "CONFIG_PIPE_PROTOCOL"
+      ],
+      "bundledSha256": {
+        "libavcodec.so.63": "47d51b6d540d664954da5de3e63dea5d47a0a2c580260646571d6bf1aa26ee61",
+        "libavformat.so.63": "8e91ebfd0cb172466c8b2917afffce78266852834a2b6866a2fbd7599e20203b",
+        "libavutil.so.61": "0172b5e23e54625f803af9ae151a0769f18be0dcd193d667157920155bb97001",
+        "libcapability.so": "260d3435fe4784e5840dc01013d6338467e470d27cd75dd252952cc1185d756c",
+        "libsubtitlepgs.so": "7e0c723feb0d099ffab539aa1293aec61a0e2a7931e092ce0c390c5ce0ebb5c0",
+        "libswresample.so.7": "1e970938a61b34dacb83864c1adb24f1b39267238cb5f6ff0923c1cd0d166902"
+      }
+    }
+  },
+  "promotedSboms": {
+    "arm64-v8a": {
+      "path": "docs/evidence/artifacts/x11-native-sbom-b28ab668/SBOM-arm64-v8a.cdx.json",
+      "sha256": "e692014d9cdd3e27eec2644f3437d72a504c4a327357d106c6206bdaba2175eb",
+      "ffmpegPurl": "pkg:generic/ffmpeg@9.0.2"
+    },
+    "x86_64": {
+      "path": "docs/evidence/artifacts/x11-native-sbom-b28ab668/SBOM-x86_64.cdx.json",
+      "sha256": "b24d7434ad5ffca444247cfa137767cfc055d7f3a44cd785fb4ba68457d3d718",
+      "ffmpegPurl": "pkg:generic/ffmpeg@9.0.2"
+    }
+  }
+}

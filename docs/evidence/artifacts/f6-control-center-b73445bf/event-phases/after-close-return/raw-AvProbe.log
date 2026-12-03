@@ -1,0 +1,25 @@
+11-25 16:44:33.605  3628  3628 I A00000/AvProbe: play() call state=prepared reason=user
+11-25 16:44:33.692  3628  3628 I A00000/AvProbe: startRenderFrame (first frame handed to display module)
+11-25 16:44:33.730  3628  3628 I A00000/AvProbe: stateChange playing reason=USER
+11-25 16:44:33.730  3628  3628 I A00000/AvProbe: PLAYER state ready -> playing
+11-25 16:44:34.586  3628  3628 I A00000/AvProbe: timeUpdate position=1042ms duration=75000ms
+11-25 16:44:35.597  3628  3628 I A00000/AvProbe: timeUpdate position=2081ms duration=75000ms
+11-25 16:44:36.513  3628  3628 I A00000/AvProbe: timeUpdate position=3070ms duration=75000ms
+11-25 16:44:37.528  3628  3628 I A00000/AvProbe: timeUpdate position=4018ms duration=75000ms
+11-25 16:44:38.540  3628  3628 I A00000/AvProbe: timeUpdate position=5025ms duration=75000ms
+11-25 16:44:39.560  3628  3628 I A00000/AvProbe: timeUpdate position=6082ms duration=75000ms
+11-25 16:44:40.050  3628  3628 I A00000/AvProbe: stateChange paused reason=USER
+11-25 16:44:40.051  3628  3628 I A00000/AvProbe: PLAYER state playing -> paused
+11-25 16:44:50.147  3628  3628 I A00000/AvProbe: play() call state=paused reason=user
+11-25 16:44:50.265  3628  3628 I A00000/AvProbe: stateChange playing reason=USER
+11-25 16:44:50.265  3628  3628 I A00000/AvProbe: PLAYER state paused -> playing
+11-25 16:44:50.571  3628  3628 I A00000/AvProbe: timeUpdate position=7171ms duration=75000ms
+11-25 16:44:51.515  3628  3628 I A00000/AvProbe: timeUpdate position=8079ms duration=75000ms
+11-25 16:44:52.437  3628  3628 I A00000/AvProbe: timeUpdate position=9016ms duration=75000ms
+11-25 16:44:53.460  3628  3628 I A00000/AvProbe: timeUpdate position=10038ms duration=75000ms
+11-25 16:44:54.489  3628  3628 I A00000/AvProbe: timeUpdate position=11096ms duration=75000ms
+11-25 16:44:55.407  3628  3628 I A00000/AvProbe: timeUpdate position=12022ms duration=75000ms
+11-25 16:44:56.242  3628  3628 I A00000/AvProbe: release() requested; queued behind in-flight operations
+11-25 16:44:56.252  3628  3628 I A00000/AvProbe: release() call
+11-25 16:44:56.446  3628  3628 I A00000/AvProbe: release() resolved attempt=0
+11-25 16:44:56.446  3628  3628 I A00000/AvProbe: PLAYER state releasing -> released release

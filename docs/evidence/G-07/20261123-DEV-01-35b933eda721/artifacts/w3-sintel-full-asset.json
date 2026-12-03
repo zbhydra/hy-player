@@ -1,0 +1,62 @@
+{
+  "checkedAt": "2026-11-23T14:08:07.091+08:00",
+  "url": "https://media.w3.org/2010/05/sintel/trailer.mp4",
+  "documentation": "https://www.w3.org/2010/05/video/mediaevents.html",
+  "rightsSource": "https://durian.blender.org/sharing/",
+  "rights": "Creative Commons Attribution 3.0",
+  "creator": "Blender Foundation",
+  "normalTrustedTLS": true,
+  "redirectsFollowed": 0,
+  "hostTransport": "curl.exe using default trust and direct HTTPS",
+  "retryReason": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)",
+  "HEAD": {
+    "status": 200,
+    "headers": {
+      "Content-Length": "4372373",
+      "Content-Type": "video/mp4",
+      "Content-Encoding": null,
+      "ETag": "\"42b795-4867d5fcac1c0\"",
+      "Last-Modified": "Thu, 13 May 2010 17:49:03 GMT",
+      "Accept-Ranges": "bytes"
+    }
+  },
+  "GET": {
+    "status": 200,
+    "headers": {
+      "Content-Length": "4372373",
+      "Content-Type": "video/mp4",
+      "Content-Encoding": null,
+      "ETag": "\"42b795-4867d5fcac1c0\"",
+      "Last-Modified": "Thu, 13 May 2010 17:49:03 GMT",
+      "Accept-Ranges": "bytes"
+    }
+  },
+  "identityHeaderComparison": {
+    "Content-Length": "matching",
+    "Content-Type": "matching",
+    "ETag": "matching",
+    "Last-Modified": "matching"
+  },
+  "wholeAssetBytes": 4372373,
+  "wholeAssetSha256": "b670602fa00934ca27c4351bb0efe7ea7a07fae57284e44226025eeed7c51254",
+  "avplayerPreparedDurationMs": 52209,
+  "ffprobe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 854,
+        "height": 480
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio"
+      }
+    ],
+    "format": {
+      "duration": "52.208333"
+    }
+  }
+}

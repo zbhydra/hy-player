@@ -1,0 +1,448 @@
+{
+  "scope": "Native ELF inventory for the pinned signed debug HAP",
+  "inputs": {
+    "signedHap": {
+      "path": ".tmp/p12-v3-main-device-20261123/p12-v3-main-debug-signed.hap",
+      "sha256": "b28ab6685e0efc31d9f8b939472a3a8a7b893cfb4fa6637a97ab40ee0d3587f7"
+    },
+    "unsignedHap": {
+      "path": ".tmp/p12-v3-main-device-20261123/p12-v3-main-debug-unsigned.hap",
+      "sha256": "c1d022b2163a6f4ffc08c87674e85fc2fa6d31306ec72abd0c3d48091151181a"
+    },
+    "sourceManifest": {
+      "path": ".tmp/p12-v3-main-device-20261123/source-after-debug.sha256",
+      "sha256": "546e47722cd7bf491184b3bef72d62a1829b53a34c684ee7c3a6d06ff49b0198"
+    },
+    "debugPackageProof": {
+      "path": ".tmp/p12-v3-main-device-20261123/package-debug-proof.json",
+      "sha256": "dfc273c98116b4398cbd7f33a65c604f1c83c4180250e3686affa0a2211c7dca"
+    },
+    "signVerification": {
+      "path": ".tmp/p12-v3-main-device-20261123/sign-result.log",
+      "sha256": "609ba3f397bfb1d51f01f902f9525f6e93e094eb7f891a8375c2f350a4d86fa0"
+    }
+  },
+  "unsignedEntryCount": 36,
+  "signedAddedEntries": [
+    ".pages.info"
+  ],
+  "sourceManifestEntryCount": 2062,
+  "app": {
+    "bundleName": "com.hy.player",
+    "versionName": "1.0.0",
+    "versionCode": 1000000,
+    "debug": true,
+    "compileSdkVersion": "26.0.0.105",
+    "minAPIVersion": 60000020,
+    "targetAPIVersion": 260000026
+  },
+  "sdkToolchain": {
+    "sdkVersion": "26.0.0.105",
+    "appCxxLinkSetting": "c++_static",
+    "appCxxLinkSettingSource": {
+      "path": "entry/build-profile.json5",
+      "sha256": "980e29fb49753bcac3226712773b14ce57ffb616c1a918a9c37a8af57cb620f6"
+    },
+    "availableLlvmNotice": {
+      "sdkRelativePath": "llvm/NOTICE",
+      "sha256": "636907296da575ead84810f7caa8a3c804c4416b7ef8290e3ee103277195bc04"
+    },
+    "staticArchiveMemberAttribution": "pending"
+  },
+  "abis": {
+    "arm64-v8a": {
+      "ffmpeg": {
+        "version": "9.0.2",
+        "sourceUrl": "https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz",
+        "source": {
+          "path": "entry/src/main/cpp/thirdparty/sources/ffmpeg-9.0.2.tar.xz",
+          "sha256": "8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e"
+        },
+        "license": "LGPL-2.1-or-later",
+        "licenseFiles": {
+          "entry/src/main/cpp/thirdparty/licenses/ffmpeg/COPYING.LGPLv2.1": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30",
+          "entry/src/main/cpp/thirdparty/licenses/ffmpeg/COPYING.LGPLv3": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
+          "entry/src/main/cpp/thirdparty/licenses/ffmpeg/LICENSE.md": "2e1d16c72fd74e12063776371da757322f8b77589386532f4fd8634bde7de1af"
+        },
+        "configureFlags": [
+          "--target-os=linux",
+          "--arch=aarch64",
+          "--cpu=armv8-a",
+          "--enable-cross-compile",
+          "--enable-shared",
+          "--disable-static",
+          "--disable-gpl",
+          "--disable-nonfree",
+          "--disable-autodetect",
+          "--disable-network",
+          "--disable-everything",
+          "--enable-zlib",
+          "--enable-demuxer=mov,matroska,avi,asf,flv,mpegps,mpegts,sup,vobsub,ogg,wav,flac,mp3,aac",
+          "--enable-parser=h264,hevc,mpeg4video,mpegvideo,aac,ac3,dca,flac,opus,vorbis,mpegaudio",
+          "--enable-bsf=h264_mp4toannexb,hevc_mp4toannexb,aac_adtstoasc",
+          "--enable-decoder=h264,hevc,mpeg4,mpeg2video,vc1,wmv3,rv40,aac,ac3,eac3,dca,flac,opus,vorbis,mp3,pcm_s16le,pcm_s24le,pcm_s32le,pcm_f32le,pcm_alaw,pcm_mulaw,pgssub,dvdsub",
+          "--enable-protocol=file,pipe",
+          "--disable-programs",
+          "--disable-doc",
+          "--disable-debug",
+          "--disable-avdevice",
+          "--disable-avfilter",
+          "--disable-hardcoded-tables",
+          "--extra-cflags=-O2 -fPIC -ffunction-sections -fdata-sections",
+          "--extra-ldflags=-fuse-ld=lld --rtlib=compiler-rt -Wl,--gc-sections -Wl,-z,relro,-z,now -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384 -Wl,--enable-new-dtags -Wl,--exclude-libs,ALL",
+          "--cc=ohos-clang-arm64.sh"
+        ],
+        "configuration": {
+          "CONFIG_GPL": "0",
+          "CONFIG_NONFREE": "0",
+          "CONFIG_VERSION3": "0",
+          "CONFIG_NETWORK": "0",
+          "CONFIG_SHARED": "1",
+          "CONFIG_STATIC": "0",
+          "CONFIG_LIBASS": "0",
+          "CONFIG_FILE_PROTOCOL": "1",
+          "CONFIG_PIPE_PROTOCOL": "1"
+        },
+        "configPins": {
+          "entry/src/main/cpp/thirdparty/arm64-v8a/build-info/ffmpeg.txt": "9901a76fce39a84180d18406534c58aedb98cf61458c5c7e78b2e65adee7fcd5",
+          "entry/src/main/cpp/thirdparty/arm64-v8a/build-info/ffmpeg/config.h": "4305943de6b5961e7ac197388fa710ace9d81db822e32bae4f280b87d1d8ee34",
+          "entry/src/main/cpp/thirdparty/arm64-v8a/build-info/ffmpeg/config_components.h": "07053ead50e3bb058f2b3c8bde19a7187a808f61f297a127a4655680185d5e38",
+          "entry/src/main/cpp/thirdparty/arm64-v8a/build-info/ffmpeg/config.mak": "d0efbc564fe03b33b7b3ceb595b6ddefec3ee5a071bb74357c8530a866312fec",
+          "entry/src/main/cpp/thirdparty/arm64-v8a/build-info/ffmpeg/config.log": "e61aa6e856debdb246b3cfcd9fe76b17976fe124d7f9fce18f3cc86d25c4b7cb"
+        },
+        "artifactManifest": {
+          "path": "entry/src/main/cpp/thirdparty/arm64-v8a/ARTIFACTS.sha256",
+          "sha256": "fe9d27f85518de0682d2723801e2ff4a906142501c38e749ae87c7152f0ced0c"
+        },
+        "clang": "OHOS (dev) clang version 15.0.4 (llvm-project 00dcd9ccdb860908f60ff11b32239084b0908a08)"
+      },
+      "bundledFiles": {
+        "libavcodec.so.63": {
+          "machine": "AArch64",
+          "soname": "libavcodec.so.63",
+          "needed": [
+            "libswresample.so.7",
+            "libavutil.so.61",
+            "libc.so"
+          ],
+          "path": "libs/arm64-v8a/libavcodec.so.63",
+          "bytes": 3760304,
+          "sha256": "a815889f964b6b9fe44a039cd08bd00b4015b7a949000bbe578f3c5370e45820",
+          "embeddedLicenseLabel": "LGPL version 2.1 or later"
+        },
+        "libavformat.so.63": {
+          "machine": "AArch64",
+          "soname": "libavformat.so.63",
+          "needed": [
+            "libavcodec.so.63",
+            "libavutil.so.61",
+            "libz.so",
+            "libc.so"
+          ],
+          "path": "libs/arm64-v8a/libavformat.so.63",
+          "bytes": 600288,
+          "sha256": "d901737c3c3175729ca239b8fec33594313856cc82a34291116727dc9a6588a1",
+          "embeddedLicenseLabel": "LGPL version 2.1 or later"
+        },
+        "libavutil.so.61": {
+          "machine": "AArch64",
+          "soname": "libavutil.so.61",
+          "needed": [
+            "libc.so"
+          ],
+          "path": "libs/arm64-v8a/libavutil.so.61",
+          "bytes": 685176,
+          "sha256": "3321f76b7e97ddd60ea61a8139d8a4226794d766692b866525eec02540401208",
+          "embeddedLicenseLabel": "LGPL version 2.1 or later"
+        },
+        "libcapability.so": {
+          "machine": "AArch64",
+          "soname": "libcapability.so",
+          "needed": [
+            "libace_napi.z.so",
+            "libhilog_ndk.z.so",
+            "libdeviceinfo_ndk.z.so",
+            "libnative_media_codecbase.so",
+            "libnative_media_core.so",
+            "libc.so"
+          ],
+          "gnuBuildId": "d813a4c390cb946b7dfbd9e8dbae3064862a0bb6",
+          "path": "libs/arm64-v8a/libcapability.so",
+          "bytes": 518320,
+          "sha256": "e766cc7850e6897659d0be1a59810d662aa6e2cfb94ad116c887e675df62b238",
+          "sourceManifestPins": {
+            "entry/src/main/cpp/capability/CMakeLists.txt": "7ea3b34a33e26b27942889be2031ff71ba21ac0fd6a2e38a8b6accc6a3e32666",
+            "entry/src/main/cpp/capability/capability_query.cpp": "6142740d14a001fc1bcb05b43abfa8f55f50d158afb2808d644d415c0c140f99",
+            "entry/src/main/cpp/capability/capability_query.h": "ef3b27f4829d510fbb9621583e5ab7d9964b29b743260c9f6d51d9a206a5a97e",
+            "entry/src/main/cpp/capability/napi_init.cpp": "90c5cfd8091b219e5b8ed475d5386d5919d1e80aceeaa31a8ec72a39d6c48ff2",
+            "entry/src/main/cpp/capability/types/libcapability/index.d.ts": "89a03814763d8ae87c1b77976bc3b8508bcc593b44fd79a5a00eb4aa52bca4a9",
+            "entry/src/main/cpp/capability/types/libcapability/oh-package.json5": "f4f48315c7090b97138e779dfe22f4a0a29f6934fc9b60a162b34dc794a623dd"
+          },
+          "bindingPackageVersion": "1.0.0"
+        },
+        "libsubtitlepgs.so": {
+          "machine": "AArch64",
+          "soname": "libsubtitlepgs.so",
+          "needed": [
+            "libavformat.so.63",
+            "libavcodec.so.63",
+            "libavutil.so.61",
+            "libswresample.so.7",
+            "libace_napi.z.so",
+            "libc.so"
+          ],
+          "gnuBuildId": "00cc89a91d60333ca37c50feedacea94317404d3",
+          "path": "libs/arm64-v8a/libsubtitlepgs.so",
+          "bytes": 575928,
+          "sha256": "af9855f9de9a0d580d22efe523e36bc7eff9d19f83cc8c5a3467436c53ecafb2",
+          "sourceManifestPins": {
+            "entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp": "3ea8362da9accee93071560aa17be03325a6ff0f8def09c62932d4c7c39d24d0",
+            "entry/src/main/cpp/networkdemux/ReadOnlyAvio.h": "69d84b7e96cca414805e24e2f07ce25cc63a50074da8e5605b0866898f93f4f9",
+            "entry/src/main/cpp/subtitlepgs/CMakeLists.txt": "7982432b103f649a52859ed0a040fa466dba711d821049b58b9a7f4cc7e750e3",
+            "entry/src/main/cpp/subtitlepgs/PgsNapi.cpp": "8365bb0c867f32ed2cdd5dfa9824272900222169c26208afac9ba2fe4c9b9327",
+            "entry/src/main/cpp/subtitlepgs/PgsTrack.cpp": "bf3eaf37fe5beee76416a380856040ee8da3c2ad144d912fc2d5c76dfd55edfa",
+            "entry/src/main/cpp/subtitlepgs/PgsTrack.h": "fc7213b494e78426e69fed43dfd76c726a2f07950c55b73f33194a5adbb3e8e2",
+            "entry/src/main/cpp/subtitlepgs/VobSubPair.cpp": "72685e067d5413addbf171883f0db7b79dfd1560ed1f577e31917d63f2403401",
+            "entry/src/main/cpp/subtitlepgs/VobSubPair.h": "3c03dc76cc5265f3b58a4c31f3a9ced926f1e97991dd930caa2bb4e0fec7f398",
+            "entry/src/main/cpp/subtitlepgs/relro-padding.ld": "eaf4f62277223469aba8dd4843cc9cbe8fd4737288fc2c04b836811e3fe20cd6",
+            "entry/src/main/cpp/subtitlepgs/types/libsubtitlepgs/index.d.ts": "f484ab911e3af3dea29747e4248a2bf5dec2ba3da6203228a37d3d7837e62b3e",
+            "entry/src/main/cpp/subtitlepgs/types/libsubtitlepgs/oh-package.json5": "446723807c5c49f169a2692db934ebbc5e6c263c0a53cf1d65302ccbb2c240c1"
+          },
+          "bindingPackageVersion": "1.0.0"
+        },
+        "libswresample.so.7": {
+          "machine": "AArch64",
+          "soname": "libswresample.so.7",
+          "needed": [
+            "libavutil.so.61",
+            "libc.so"
+          ],
+          "path": "libs/arm64-v8a/libswresample.so.7",
+          "bytes": 92056,
+          "sha256": "6e82b13f93c4c54c32d39e483cb1afc8bbe2fad30ebe63558447d2f4d38e3356",
+          "embeddedLicenseLabel": "LGPL version 2.1 or later"
+        }
+      },
+      "sdkExternalStubs": {
+        "libace_napi.z.so": [
+          "sysroot/usr/lib/aarch64-linux-ohos/libace_napi.z.so"
+        ],
+        "libc.so": [
+          "sysroot/usr/lib/aarch64-linux-ohos/libc.so"
+        ],
+        "libdeviceinfo_ndk.z.so": [
+          "sysroot/usr/lib/aarch64-linux-ohos/libdeviceinfo_ndk.z.so"
+        ],
+        "libhilog_ndk.z.so": [
+          "sysroot/usr/lib/aarch64-linux-ohos/libhilog_ndk.z.so"
+        ],
+        "libnative_media_codecbase.so": [
+          "sysroot/usr/lib/aarch64-linux-ohos/libnative_media_codecbase.so"
+        ],
+        "libnative_media_core.so": [
+          "sysroot/usr/lib/aarch64-linux-ohos/libnative_media_core.so"
+        ],
+        "libz.so": [
+          "sysroot/usr/lib/aarch64-linux-ohos/libz.so"
+        ]
+      }
+    },
+    "x86_64": {
+      "ffmpeg": {
+        "version": "9.0.2",
+        "sourceUrl": "https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz",
+        "source": {
+          "path": "entry/src/main/cpp/thirdparty/sources/ffmpeg-9.0.2.tar.xz",
+          "sha256": "8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e"
+        },
+        "license": "LGPL-2.1-or-later",
+        "licenseFiles": {
+          "entry/src/main/cpp/thirdparty/licenses/ffmpeg/COPYING.LGPLv2.1": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30",
+          "entry/src/main/cpp/thirdparty/licenses/ffmpeg/COPYING.LGPLv3": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
+          "entry/src/main/cpp/thirdparty/licenses/ffmpeg/LICENSE.md": "2e1d16c72fd74e12063776371da757322f8b77589386532f4fd8634bde7de1af"
+        },
+        "configureFlags": [
+          "--target-os=linux",
+          "--arch=x86_64",
+          "--cpu=x86-64",
+          "--enable-cross-compile",
+          "--enable-shared",
+          "--disable-static",
+          "--disable-gpl",
+          "--disable-nonfree",
+          "--disable-autodetect",
+          "--disable-network",
+          "--disable-everything",
+          "--enable-zlib",
+          "--enable-demuxer=mov,matroska,avi,asf,flv,mpegps,mpegts,sup,vobsub,ogg,wav,flac,mp3,aac",
+          "--enable-parser=h264,hevc,mpeg4video,mpegvideo,aac,ac3,dca,flac,opus,vorbis,mpegaudio",
+          "--enable-bsf=h264_mp4toannexb,hevc_mp4toannexb,aac_adtstoasc",
+          "--enable-decoder=h264,hevc,mpeg4,mpeg2video,vc1,wmv3,rv40,aac,ac3,eac3,dca,flac,opus,vorbis,mp3,pcm_s16le,pcm_s24le,pcm_s32le,pcm_f32le,pcm_alaw,pcm_mulaw,pgssub,dvdsub",
+          "--enable-protocol=file,pipe",
+          "--disable-programs",
+          "--disable-doc",
+          "--disable-debug",
+          "--disable-avdevice",
+          "--disable-avfilter",
+          "--disable-hardcoded-tables",
+          "--extra-cflags=-O2 -fPIC -ffunction-sections -fdata-sections",
+          "--extra-ldflags=-fuse-ld=lld --rtlib=compiler-rt -Wl,--gc-sections -Wl,-z,relro,-z,now -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384 -Wl,--enable-new-dtags -Wl,--exclude-libs,ALL",
+          "--cc=ohos-clang-x86_64.sh"
+        ],
+        "configuration": {
+          "CONFIG_GPL": "0",
+          "CONFIG_NONFREE": "0",
+          "CONFIG_VERSION3": "0",
+          "CONFIG_NETWORK": "0",
+          "CONFIG_SHARED": "1",
+          "CONFIG_STATIC": "0",
+          "CONFIG_LIBASS": "0",
+          "CONFIG_FILE_PROTOCOL": "1",
+          "CONFIG_PIPE_PROTOCOL": "1"
+        },
+        "configPins": {
+          "entry/src/main/cpp/thirdparty/x86_64/build-info/ffmpeg.txt": "67bfc6c2002563a46543e3790258bfc78ab746762c5cd94e0a2772e927857977",
+          "entry/src/main/cpp/thirdparty/x86_64/build-info/ffmpeg/config.h": "e831c9dad6b11ac0be0254b0010d5283215c6fbb379aa90e04daadeb1e6d4a19",
+          "entry/src/main/cpp/thirdparty/x86_64/build-info/ffmpeg/config_components.h": "07053ead50e3bb058f2b3c8bde19a7187a808f61f297a127a4655680185d5e38",
+          "entry/src/main/cpp/thirdparty/x86_64/build-info/ffmpeg/config.mak": "3d90cfaf78112d2f0ff1b2aaceabd7953180755c84af2da09754bb3b24a0882d",
+          "entry/src/main/cpp/thirdparty/x86_64/build-info/ffmpeg/config.log": "e2513305dda58c94127fc3250c55391de2f8d038f3b2c3f04c87a3a8afa55a11"
+        },
+        "artifactManifest": {
+          "path": "entry/src/main/cpp/thirdparty/x86_64/ARTIFACTS.sha256",
+          "sha256": "c3de97094d9c9b6b2cfcb40d6fa85f991d1306555cc11209d0bf1e60cbd2d3d3"
+        },
+        "clang": "OHOS (dev) clang version 15.0.4 (llvm-project 00dcd9ccdb860908f60ff11b32239084b0908a08)"
+      },
+      "bundledFiles": {
+        "libavcodec.so.63": {
+          "machine": "Advanced Micro Devices X86-64",
+          "soname": "libavcodec.so.63",
+          "needed": [
+            "libswresample.so.7",
+            "libavutil.so.61",
+            "libc.so"
+          ],
+          "path": "libs/x86_64/libavcodec.so.63",
+          "bytes": 5003368,
+          "sha256": "47d51b6d540d664954da5de3e63dea5d47a0a2c580260646571d6bf1aa26ee61",
+          "embeddedLicenseLabel": "LGPL version 2.1 or later"
+        },
+        "libavformat.so.63": {
+          "machine": "Advanced Micro Devices X86-64",
+          "soname": "libavformat.so.63",
+          "needed": [
+            "libavcodec.so.63",
+            "libavutil.so.61",
+            "libz.so",
+            "libc.so"
+          ],
+          "path": "libs/x86_64/libavformat.so.63",
+          "bytes": 630024,
+          "sha256": "8e91ebfd0cb172466c8b2917afffce78266852834a2b6866a2fbd7599e20203b",
+          "embeddedLicenseLabel": "LGPL version 2.1 or later"
+        },
+        "libavutil.so.61": {
+          "machine": "Advanced Micro Devices X86-64",
+          "soname": "libavutil.so.61",
+          "needed": [
+            "libc.so"
+          ],
+          "path": "libs/x86_64/libavutil.so.61",
+          "bytes": 836992,
+          "sha256": "0172b5e23e54625f803af9ae151a0769f18be0dcd193d667157920155bb97001",
+          "embeddedLicenseLabel": "LGPL version 2.1 or later"
+        },
+        "libcapability.so": {
+          "machine": "Advanced Micro Devices X86-64",
+          "soname": "libcapability.so",
+          "needed": [
+            "libace_napi.z.so",
+            "libhilog_ndk.z.so",
+            "libdeviceinfo_ndk.z.so",
+            "libnative_media_codecbase.so",
+            "libnative_media_core.so",
+            "libc.so"
+          ],
+          "gnuBuildId": "dc16311f0cd6c094b22eacbd388f7759d48f854e",
+          "path": "libs/x86_64/libcapability.so",
+          "bytes": 524424,
+          "sha256": "260d3435fe4784e5840dc01013d6338467e470d27cd75dd252952cc1185d756c",
+          "sourceManifestPins": {
+            "entry/src/main/cpp/capability/CMakeLists.txt": "7ea3b34a33e26b27942889be2031ff71ba21ac0fd6a2e38a8b6accc6a3e32666",
+            "entry/src/main/cpp/capability/capability_query.cpp": "6142740d14a001fc1bcb05b43abfa8f55f50d158afb2808d644d415c0c140f99",
+            "entry/src/main/cpp/capability/capability_query.h": "ef3b27f4829d510fbb9621583e5ab7d9964b29b743260c9f6d51d9a206a5a97e",
+            "entry/src/main/cpp/capability/napi_init.cpp": "90c5cfd8091b219e5b8ed475d5386d5919d1e80aceeaa31a8ec72a39d6c48ff2",
+            "entry/src/main/cpp/capability/types/libcapability/index.d.ts": "89a03814763d8ae87c1b77976bc3b8508bcc593b44fd79a5a00eb4aa52bca4a9",
+            "entry/src/main/cpp/capability/types/libcapability/oh-package.json5": "f4f48315c7090b97138e779dfe22f4a0a29f6934fc9b60a162b34dc794a623dd"
+          },
+          "bindingPackageVersion": "1.0.0"
+        },
+        "libsubtitlepgs.so": {
+          "machine": "Advanced Micro Devices X86-64",
+          "soname": "libsubtitlepgs.so",
+          "needed": [
+            "libavformat.so.63",
+            "libavcodec.so.63",
+            "libavutil.so.61",
+            "libswresample.so.7",
+            "libace_napi.z.so",
+            "libc.so"
+          ],
+          "gnuBuildId": "5fe9bb16b947101ca1c6ab9375ac455ac04f4c84",
+          "path": "libs/x86_64/libsubtitlepgs.so",
+          "bytes": 592320,
+          "sha256": "7e0c723feb0d099ffab539aa1293aec61a0e2a7931e092ce0c390c5ce0ebb5c0",
+          "sourceManifestPins": {
+            "entry/src/main/cpp/networkdemux/ReadOnlyAvio.cpp": "3ea8362da9accee93071560aa17be03325a6ff0f8def09c62932d4c7c39d24d0",
+            "entry/src/main/cpp/networkdemux/ReadOnlyAvio.h": "69d84b7e96cca414805e24e2f07ce25cc63a50074da8e5605b0866898f93f4f9",
+            "entry/src/main/cpp/subtitlepgs/CMakeLists.txt": "7982432b103f649a52859ed0a040fa466dba711d821049b58b9a7f4cc7e750e3",
+            "entry/src/main/cpp/subtitlepgs/PgsNapi.cpp": "8365bb0c867f32ed2cdd5dfa9824272900222169c26208afac9ba2fe4c9b9327",
+            "entry/src/main/cpp/subtitlepgs/PgsTrack.cpp": "bf3eaf37fe5beee76416a380856040ee8da3c2ad144d912fc2d5c76dfd55edfa",
+            "entry/src/main/cpp/subtitlepgs/PgsTrack.h": "fc7213b494e78426e69fed43dfd76c726a2f07950c55b73f33194a5adbb3e8e2",
+            "entry/src/main/cpp/subtitlepgs/VobSubPair.cpp": "72685e067d5413addbf171883f0db7b79dfd1560ed1f577e31917d63f2403401",
+            "entry/src/main/cpp/subtitlepgs/VobSubPair.h": "3c03dc76cc5265f3b58a4c31f3a9ced926f1e97991dd930caa2bb4e0fec7f398",
+            "entry/src/main/cpp/subtitlepgs/relro-padding.ld": "eaf4f62277223469aba8dd4843cc9cbe8fd4737288fc2c04b836811e3fe20cd6",
+            "entry/src/main/cpp/subtitlepgs/types/libsubtitlepgs/index.d.ts": "f484ab911e3af3dea29747e4248a2bf5dec2ba3da6203228a37d3d7837e62b3e",
+            "entry/src/main/cpp/subtitlepgs/types/libsubtitlepgs/oh-package.json5": "446723807c5c49f169a2692db934ebbc5e6c263c0a53cf1d65302ccbb2c240c1"
+          },
+          "bindingPackageVersion": "1.0.0"
+        },
+        "libswresample.so.7": {
+          "machine": "Advanced Micro Devices X86-64",
+          "soname": "libswresample.so.7",
+          "needed": [
+            "libavutil.so.61",
+            "libc.so"
+          ],
+          "path": "libs/x86_64/libswresample.so.7",
+          "bytes": 135656,
+          "sha256": "1e970938a61b34dacb83864c1adb24f1b39267238cb5f6ff0923c1cd0d166902",
+          "embeddedLicenseLabel": "LGPL version 2.1 or later"
+        }
+      },
+      "sdkExternalStubs": {
+        "libace_napi.z.so": [
+          "sysroot/usr/lib/x86_64-linux-ohos/libace_napi.z.so"
+        ],
+        "libc.so": [
+          "sysroot/usr/lib/x86_64-linux-ohos/libc.so"
+        ],
+        "libdeviceinfo_ndk.z.so": [
+          "sysroot/usr/lib/x86_64-linux-ohos/libdeviceinfo_ndk.z.so"
+        ],
+        "libhilog_ndk.z.so": [
+          "sysroot/usr/lib/x86_64-linux-ohos/libhilog_ndk.z.so"
+        ],
+        "libnative_media_codecbase.so": [
+          "sysroot/usr/lib/x86_64-linux-ohos/libnative_media_codecbase.so"
+        ],
+        "libnative_media_core.so": [
+          "sysroot/usr/lib/x86_64-linux-ohos/libnative_media_core.so"
+        ],
+        "libz.so": [
+          "sysroot/usr/lib/x86_64-linux-ohos/libz.so"
+        ]
+      }
+    }
+  }
+}

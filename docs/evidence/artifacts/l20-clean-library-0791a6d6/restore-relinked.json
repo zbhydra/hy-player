@@ -1,0 +1,17 @@
+{
+  "at": "2026-11-23T19:27:01.810+08:00",
+  "foreground": {
+    "bundle": "com.dynoai.hyplayer.l20backup",
+    "pid": "3185",
+    "focusWindow": "28",
+    "windowName": "l20backup0"
+  },
+  "matchLog": {
+    "matched": 2,
+    "skipped": 0,
+    "traceLine": "11-23 19:27:01.680  3185  3185 I A00000/BackupService: backup restored matched=2 skipped=0"
+  },
+  "backupSha256": "de54f2509366ee624ba5cd68f2858cc2457eb0ef716480c33dda356636576b63",
+  "defaultSpeedBefore": 1.0,
+  "priorMissingRestoreSettingsVisible": 1.5
+}

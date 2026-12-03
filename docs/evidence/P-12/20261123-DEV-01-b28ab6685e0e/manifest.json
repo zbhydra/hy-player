@@ -1,0 +1,299 @@
+{
+  "schema": "hyplayer-evidence/v1",
+  "caseId": "TC-P12-001",
+  "featureIds": [
+    "P-12"
+  ],
+  "level": "E",
+  "status": "PASS",
+  "buildId": "b28ab6685e0efc31d9f8b939472a3a8a7b893cfb4fa6637a97ab40ee0d3587f7",
+  "bundleVersion": "1.0.0",
+  "bundleVersionCode": 1000000,
+  "buildInputsSha256": "546e47722cd7bf491184b3bef72d62a1829b53a34c684ee7c3a6d06ff49b0198",
+  "deviceId": "DEV-01",
+  "device": {
+    "source": "emulator",
+    "deviceType": "phone",
+    "productModel": "DevEco Emulator M0_Phone_Land",
+    "sdkApiVersion": 26,
+    "chipset": "x86_64"
+  },
+  "asset": {
+    "id": "HyPlayer-S13-S06-Clock.mp4",
+    "sha256": "0aaca2b62892ed10c4fa399fd551b263ca35a9d05321f0c0a92416ce03143ea3",
+    "bytes": 10303009,
+    "durationSec": 48,
+    "width": 640,
+    "height": 360,
+    "videoCodec": "H.264",
+    "companion": {
+      "id": "HyPlayer-S12-Control.mp4",
+      "outputName": "M0Fixture-9f73f4c8-S12-Control.mp4",
+      "originalOwnedFixture": "HyPlayer-S12-20261123/HyPlayer-S12-Control.mp4",
+      "sha256": "55fbee10723b3079df8c41a1c203ad0d0e12dd037dadfea470a3d00967083c8b",
+      "bytes": 11236,
+      "durationSec": 6,
+      "width": 1280,
+      "height": 720,
+      "videoCodec": "H.264"
+    }
+  },
+  "networkProfile": "none",
+  "case": {
+    "name": "跳过片头/片尾、误跳撤销",
+    "steps": [
+      "通过系统保存选择器导出两份合成片，再从主应用的系统文件选择器导入。",
+      "在独立的两项播放列表中设置顺序播放。播放首项，用播放器按钮保存片头和片尾。",
+      "点按「跳过片尾」及「撤销」，核对原片源与恢复位置。另一轮点按「跳过片尾」并等待，核对下一项首帧。",
+      "强制停止主应用并重新打开原库项目。核对两组标记，点按「跳过片头」及「撤销」。"
+    ],
+    "expected": "按钮/记忆/撤销正确"
+  },
+  "result": {
+    "assertions": [
+      {
+        "name": "播放器保存片头 0:04–0:09 与片尾 0:19–0:25。强制停止后在新进程打开同一库项目，两段标记均保留。",
+        "passed": true
+      },
+      {
+        "name": "两项顺序播放列表中，点按「跳过片尾」，2.001 秒后派发撤销点击，2.312 秒时取得点击确认。SDK 的实际位置依次为 47,800、0、21,083 ms。跳转前为 21,111 ms。6.704 秒后仍为原片源。",
+        "passed": true
+      },
+      {
+        "name": "另一轮未点撤销。SDK 实际跳至 47,829 ms，以这次 seekDone 为起点，5.176 秒后只打开一次下一项，5.416 秒后 SDK 报告首帧。",
+        "passed": true
+      },
+      {
+        "name": "冷启动后同一视频提供「跳过片头」与「撤销」。跳过输入后 1.648 秒取得撤销点击确认。跳转实际到 9,541 ms，撤销实际到 5,342 ms，跳转前为 5,378 ms。",
+        "passed": true
+      }
+    ],
+    "notes": "本次记录覆盖 DEV-01 上同一签名包中的本地合成片。包身份通过宿主散列、SDK 验签、成功安装记录和设备上的 bundle 元数据核对。取样使用启用的界面控件、点击反馈、PID 日志和首帧事件。"
+  },
+  "artifacts": [
+    {
+      "type": "report",
+      "path": "artifacts/build/merged-source-proof.json",
+      "sha256": "12f93f4386ba55335c37f4a7a4e829c760de6832431af35f64fdee89eb62373e"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/build/source-after-build.sha256",
+      "sha256": "546e47722cd7bf491184b3bef72d62a1829b53a34c684ee7c3a6d06ff49b0198"
+    },
+    {
+      "type": "log",
+      "path": "artifacts/build/sign-result.log",
+      "sha256": "609ba3f397bfb1d51f01f902f9525f6e93e094eb7f891a8375c2f350a4d86fa0"
+    },
+    {
+      "type": "log",
+      "path": "artifacts/build/emulator-start.log",
+      "sha256": "7a62246c19fb8f77b9e9b260d5b6c027c4b022be02dd0fa0b644bad73db051cf"
+    },
+    {
+      "type": "log",
+      "path": "artifacts/build/main-install.log",
+      "sha256": "20486aef8329243a938eb331ec2310b18a10cd7768780c626c307293e23bc65c"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/build/main-baseline.json",
+      "sha256": "c888d215fa7ad81ee52aff19f551594714d1b233ab10d689ad19eea4811f0d4a"
+    },
+    {
+      "type": "log",
+      "path": "artifacts/build/helper-install.log",
+      "sha256": "424c4d59c09cc106428bb01163f929c87f507d022e871803dd68139762bc99e2"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/fixtures/save-1-attempt.json",
+      "sha256": "c4795283fbdf82023f0245b66e945d366f8bf59814a8d00bfb67ff2496f326ab"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/fixtures/save-3-attempt.json",
+      "sha256": "0a7c8dce7c5803df5cde04b9f1d1eff8f9e9f1f556b890ea652dce75c6d8329f"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/fixtures/save-1-root-move-receipt.json",
+      "sha256": "a4c811877a0785d91af24bb54d66e881ccb8d7ed84bcc41763d45319d355c3d5"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/fixtures/save-3-root-move-receipt.json",
+      "sha256": "35ee1cab61cacfc81ab5fbebade96ca90b97b872a31186a665330f2722b1299e"
+    },
+    {
+      "type": "layout",
+      "path": "artifacts/fixtures/owned-1-picker-root.json",
+      "sha256": "24aa4fcd8894504e9334c33a072e2d8da18ffb1d307666ea87e76af8122797ac"
+    },
+    {
+      "type": "layout",
+      "path": "artifacts/fixtures/owned-3-picker-root.json",
+      "sha256": "7c27183245cc8a6e1d3c2873383bb35641bbff0b5f4870f921691e18c5fe51db"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/fixtures/library-imports.json",
+      "sha256": "172056288fe314e42adf0478f4b47eb5a6134081db6e0cc0305bfa431e995257"
+    },
+    {
+      "type": "layout",
+      "path": "artifacts/playback/owned-playlist-next.json",
+      "sha256": "e1627e914de7a2f9129923ab0dae5f0ef2d7a4bd0a13c6fda029d106a455004f"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/playback/p12/baseline.json",
+      "sha256": "803494624a824374a27bddbfb51de7cebfb126e93651fb741092b918bde56f67"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/playback/p12/marked-ranges.json",
+      "sha256": "7513a81afff886f4415f842d4d60f845cb3aa67592cfa475e85223949c1f40ff"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/playback/p12/relaunch.json",
+      "sha256": "1d2a34d4a2445c841a2bad5c2787d5f90fed88febd5e5f2ed5a6e2400e3c652e"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/playback/initial-local-play.json",
+      "sha256": "778ab77b981433a2fe91786b6739fabe19bebbddaf40be4fd808114c71add850"
+    },
+    {
+      "type": "log",
+      "path": "artifacts/playback/initial-local-player.log",
+      "sha256": "cce51bf7b1c2fd669ff5be01ef262a417bee9101562e5a6ab6254f165f341ce2"
+    },
+    {
+      "type": "layout",
+      "path": "artifacts/playback/undo-next/actions.json",
+      "sha256": "3010d5c2ec81bfd30981b04022a90929997616bce6062e1e3bf33b93e0c264eb"
+    },
+    {
+      "type": "log",
+      "path": "artifacts/playback/undo-next/av.log",
+      "sha256": "671673edc1891278b0e54d3087f9111f9d8aba4824f3b1d63ff14d00c7289746"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/playback/undo-next/result.json",
+      "sha256": "43b223f8569c5cc95a9c885bfe1fb9918eb66b306c9593e273ace7f61b01965e"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/playback/undo-next-after-deadline.json",
+      "sha256": "b15fa35575b1cf6fe836aa2b079237c6fa5a79b7871b141240bc75beef6e0dfa"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/playback/expiry-origin-local-play.json",
+      "sha256": "d3a6189e342a88332badfbba20f1bea00fd4482a47b6d9844857c473771990f2"
+    },
+    {
+      "type": "layout",
+      "path": "artifacts/playback/expiry-actions.json",
+      "sha256": "6e719a5c4afb8c988ce3ac64433fc62c210512bb6f631edc0f3bb4f4d015786a"
+    },
+    {
+      "type": "log",
+      "path": "artifacts/playback/expiry-av.log",
+      "sha256": "7f8d57b00e65f02a381169ec1b908ca6075008113ca0b2f1556b0ea36a498881"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/playback/expiry-result.json",
+      "sha256": "e9eaae1e60dc1c29c32084052bb8e5c869486fc29bcdbb55117c6ef0769c0360"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/playback/p12-relaunch-local-play.json",
+      "sha256": "175c9bf9e8fc5c863629b6f8b7de835cb07f804d4158e969edd2bfe94382e630"
+    },
+    {
+      "type": "log",
+      "path": "artifacts/playback/p12-relaunch-local-player.log",
+      "sha256": "29ff218f53d3bc3e824ca55c2f85b7aa26cd1786d0fc4e725a4b4f469b471c11"
+    },
+    {
+      "type": "layout",
+      "path": "artifacts/playback/undo-intro/actions.json",
+      "sha256": "efd167092b8b50bbfe13f69eb6d078c2814a2b5ba48bf50e883e2bfa4c0e6c86"
+    },
+    {
+      "type": "log",
+      "path": "artifacts/playback/undo-intro/av.log",
+      "sha256": "13bc3256a355262f38199442936ffdbf394a5262ed78f05503aa4029aecfe231"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/playback/undo-intro/result.json",
+      "sha256": "9274039996f972ec29cb71c01b7f40c9cdf73550ee41c2826eb2a2a4c3f9b574"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/playback/undo-intro-after-deadline.json",
+      "sha256": "2f097a797b212cfbda88d9f99d5b0edf62911c2208cbe1de5837ad9aba12a2a1"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/cleanup/owned-playlist-removed.json",
+      "sha256": "e5691dfe961be3056a12a18e6754d340dfbc1eb1db062d2d2929322404e52294"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/cleanup/main-restored.json",
+      "sha256": "ec7f5ceee65956c41863c186f5c21d49326c0dfafe47b29df812d894bf5ba4e1"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/cleanup/delete-1-receipt.json",
+      "sha256": "a2e812ecb69cf51439118cc7b14b63288ecac2744dcb84a2b8ca7e7a8f48e603"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/cleanup/delete-3-receipt.json",
+      "sha256": "d920fb24609378e8df0956a492b64948badc8d660b55c4fcfc8766839142bc6d"
+    },
+    {
+      "type": "log",
+      "path": "artifacts/cleanup/helper-uninstall.log",
+      "sha256": "016717810ef9e43200977c799b79daad95bbd8d9c10f46e3d1027b51c85b71d6"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/cleanup/cleanup-scope.json",
+      "sha256": "a0c92ff1ef0c82f72e81e1e947079573bfa98fac680ff86946a9b013fca4aa59"
+    },
+    {
+      "type": "log",
+      "path": "artifacts/cleanup/emulator-stop.log",
+      "sha256": "cb5a937410a232dce698c8f84ca48cf66a6ea02019e57274b32b00ed660c9f7e"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/fixtures/verified-inputs.json",
+      "sha256": "de7786c345841a1c94ac95830c99b0b491dfc6cb52092e205e4f648b3c9d31da"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/build/evidence-summary.json",
+      "sha256": "70c1d01c2a998368fd8a79256bea7132c04089f7aab71f094ceb21e5bdee8a50"
+    },
+    {
+      "type": "report",
+      "path": "artifacts/build/raw-evidence.sha256",
+      "sha256": "625d58ff205f76e20acea5e00738c9d6b6b7cb10645e065771e701a54c4eb27b"
+    }
+  ],
+  "executor": "M0 integration device runner (device.py and collect.py)",
+  "date": "2026-11-23T17:42:47.501+08:00",
+  "reviewer": "integrated_audit (independent evidence review)",
+  "redactionVersion": "r1"
+}

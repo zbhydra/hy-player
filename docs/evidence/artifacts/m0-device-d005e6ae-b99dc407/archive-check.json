@@ -1,0 +1,127 @@
+{
+  "d005BuildManifest": {
+    "source": ".tmp/gt1-hls-main-closed-sdk-20261124/SHA256SUMS",
+    "sha256": "97319d706a3bbd12d47c629406ca06a07fc2aeeb587f1c2216dafcc63ff2cae0",
+    "entries": 22,
+    "memberBase": ".tmp/gt1-hls-main-closed-sdk-20261124"
+  },
+  "d005CandidateSourceManifest": {
+    "source": ".tmp/gt1-hls-main-closed-sdk-20261124/candidate-source.sha256",
+    "sha256": "048acdbc6f5f77f4722064ccf2d9e206cbbd45180d606c121a1f0e850b5c9846",
+    "entries": 2069
+  },
+  "d005DeviceManifest": {
+    "source": ".tmp/gt1-hls-main-closed-sdk-20261124/device/device-artifacts.sha256",
+    "sha256": "379fb9cf676544ea4266aa81b78dfc652545d59a1c7f2b56fffab366970228f5",
+    "entries": 51,
+    "memberBase": ".tmp/gt1-hls-main-closed-sdk-20261124/device"
+  },
+  "d005SignedPackage": {
+    "source": ".tmp/gt1-hls-main-closed-sdk-20261124/hyplayer-hls-closed-debug-signed.hap",
+    "sha256": "d005e6ae911af2adefddf45c1faaf58e539affa5e9ae23fc756d3d94a7732c53"
+  },
+  "e13RestoredSignedPackage": {
+    "source": ".tmp/k15-engine-a-release-main-20261124/hyplayer-release-join-debug-signed.hap",
+    "sha256": "e13a07e212b8d34a6902a1a6138f9409bfcbb1ab1d7a3b37f53400d98ac0336b"
+  },
+  "e13SourceAfterBuild": {
+    "source": ".tmp/k15-engine-a-release-main-20261124/source-after-build.sha256",
+    "sha256": "244c2d0dcda99c2856036c347e81d5300101c26fb5bfbd00ce2db6ceea9292b6",
+    "entries": 2062
+  },
+  "b99BuildManifest": {
+    "source": ".tmp/k15-controller-local-surface-sdk-20261124/SHA256SUMS",
+    "sha256": "8d0fd80719ede695feee6c4e95e0a9ff1e937af10769d098f3e25735a078d9b1",
+    "entries": 23,
+    "memberBase": ".tmp/k15-controller-local-surface-sdk-20261124"
+  },
+  "b99SourceManifest": {
+    "source": ".tmp/k15-controller-local-surface-sdk-20261124/source.sha256",
+    "sha256": "3e1465fda099f99838fa4ed97f1b0661b5485ba846f6d21383acf103c1c6cacf",
+    "entries": 188
+  },
+  "b99DeviceManifest": {
+    "source": ".tmp/k15-controller-local-surface-sdk-20261124/device/device-artifacts.sha256",
+    "sha256": "fa41aa92b05b04440a5299792d98f2cf3043c2ae8a9d7b9d66e4a4d17dcc80fb",
+    "entries": 26,
+    "memberBase": ".tmp/k15-controller-local-surface-sdk-20261124/device"
+  },
+  "b99SignedPackage": {
+    "source": ".tmp/k15-controller-local-surface-sdk-20261124/k15-local-probe-signed.hap",
+    "sha256": "b99dc40716b6e687b1d697ab8db72624544028072d567d68fc4fddc0fd9aa6b3"
+  },
+  "sharedOfficialStop": {
+    "archivedAs": "d005/stop-and-hdc.json",
+    "source": ".tmp/gt1-hls-main-closed-sdk-20261124/device/stop-and-hdc.json",
+    "sha256": "9795168719043d6f3781a93aac87fa8c049be70861a50c1e833c66f218a41301"
+  },
+  "d005DialogSource": {
+    "collector": {
+      "source": ".tmp/gt1-hls-main-closed-sdk-20261124/device/ui_main.py",
+      "sha256": "340441d33f03e0548322f43e84ff140940d8dd38163197e87c3c92895aba2dac"
+    },
+    "collectorMatcher": "127.0.0.1/a/master.m3u8",
+    "dialogResource": {
+      "source": ".tmp/gt1-hls-main-checked-entry-20261124/overlay/entry/src/main/ets/pages/Index.ets",
+      "sha256": "61b79c4e22448ead12e42995f3ae9d44a59a3fe4b782744355391e8f2ffae206"
+    },
+    "dialogArgument": "request.target",
+    "parserMember": "entry/src/main/ets/features/share/ExternalOpenParser.ets",
+    "parserSha256": "e90e9d1c49633deaa355d11df0091a18b5ecde33ebaf893f77bff6e1492b4d09",
+    "parserAssignment": "request.target = target.host;",
+    "matchingParserBytesRecoveredFrom": {
+      "source": ".tmp/gt1-hls-authorized-entry-sdk-20261124/probe/entry/src/main/ets/features/share/ExternalOpenParser.ets",
+      "sha256": "8104083ada5723806d0a9a2199a151e29ee7069e9f183572ac9d0dc4afc7ef91"
+    },
+    "probeOnlyChangesReverted": [
+      "fixture import",
+      "bundle authority",
+      "probe deep-link branch"
+    ]
+  },
+  "copies": {
+    "b99/b-after-local-choice/case-receipt.json": ".tmp/k15-controller-local-surface-sdk-20261124/device/b-after-local-choice/case-receipt.json",
+    "b99/b-after-local-choice/choose-local-click.json": ".tmp/k15-controller-local-surface-sdk-20261124/device/b-after-local-choice/choose-local-click.json",
+    "b99/b-after-local-choice/open-b-fixture-click.json": ".tmp/k15-controller-local-surface-sdk-20261124/device/b-after-local-choice/open-b-fixture-click.json",
+    "b99/b-after-local-choice/ring-by-tag.json": ".tmp/k15-controller-local-surface-sdk-20261124/device/b-after-local-choice/ring-by-tag.json",
+    "b99/cleanup-before-stop.json": ".tmp/k15-controller-local-surface-sdk-20261124/device/cleanup-before-stop.json",
+    "b99/cleanup.json": ".tmp/k15-controller-local-surface-sdk-20261124/cleanup.json",
+    "b99/device-evidence-summary.json": ".tmp/k15-controller-local-surface-sdk-20261124/device/device-evidence-summary.json",
+    "b99/package-proof.json": ".tmp/k15-controller-local-surface-sdk-20261124/package-proof.json",
+    "b99/preflight.json": ".tmp/k15-controller-local-surface-sdk-20261124/device/preflight.json",
+    "b99/probe-uninstall.log": ".tmp/k15-controller-local-surface-sdk-20261124/device/probe-uninstall.log",
+    "b99/sample-import-scoped.log": ".tmp/k15-controller-local-surface-sdk-20261124/device/sample-import-scoped.log",
+    "b99/sdk-signing.log": ".tmp/k15-controller-local-surface-sdk-20261124/sdk-signing.log",
+    "d005/build-proof.json": ".tmp/gt1-hls-main-closed-sdk-20261124/build-proof.json",
+    "d005/candidate-launch.log": ".tmp/gt1-hls-main-closed-sdk-20261124/device/candidate-launch.log",
+    "d005/cleanup.json": ".tmp/gt1-hls-main-closed-sdk-20261124/cleanup.json",
+    "d005/closed-dialog-followup/case-receipt.json": ".tmp/gt1-hls-main-closed-sdk-20261124/device/closed-dialog-followup/case-receipt.json",
+    "d005/closed-dialog-followup/raw-hilog.log": ".tmp/gt1-hls-main-closed-sdk-20261124/device/closed-dialog-followup/raw-hilog.log",
+    "d005/closed-dialog-followup/want-ack.json": ".tmp/gt1-hls-main-closed-sdk-20261124/device/closed-dialog-followup/want-ack.json",
+    "d005/d005-installed.json": ".tmp/gt1-hls-main-closed-sdk-20261124/device/d005-installed.json",
+    "d005/device-evidence-summary.json": ".tmp/gt1-hls-main-closed-sdk-20261124/device/device-evidence-summary.json",
+    "d005/import-owned-built-in-click.json": ".tmp/gt1-hls-main-closed-sdk-20261124/device/import-owned-built-in-click.json",
+    "d005/main-install-r.log": ".tmp/gt1-hls-main-closed-sdk-20261124/device/main-install-r.log",
+    "d005/main-lifecycle-scoped.log": ".tmp/gt1-hls-main-closed-sdk-20261124/device/main-lifecycle-scoped.log",
+    "d005/owned-paths-clean.json": ".tmp/gt1-hls-main-closed-sdk-20261124/device/owned-paths-clean.json",
+    "d005/rollback-e13.json": ".tmp/gt1-hls-main-closed-sdk-20261124/device/rollback-e13.json",
+    "d005/rollback-install-r.log": ".tmp/gt1-hls-main-closed-sdk-20261124/device/rollback-install-r.log",
+    "d005/rollback-local-restored.json": ".tmp/gt1-hls-main-closed-sdk-20261124/device/rollback-local-restored.json",
+    "d005/sdk-signing.log": ".tmp/gt1-hls-main-closed-sdk-20261124/sdk-signing.log",
+    "d005/signed-debug-proof.json": ".tmp/gt1-hls-main-closed-sdk-20261124/signed-debug-proof.json",
+    "d005/stop-and-hdc.json": ".tmp/gt1-hls-main-closed-sdk-20261124/device/stop-and-hdc.json",
+    "diagnosis/package-comparison.json": ".tmp/d005-sample-diagnosis-20261124/package-comparison.json"
+  },
+  "identicalDeviceRecords": [
+    {
+      "archivedAs": "d005/closed-dialog-followup/case-receipt.json",
+      "source": ".tmp/gt1-hls-main-closed-sdk-20261124/device/closed-dialog/case-receipt.json",
+      "sha256": "d1ed8a03c707b29ba9672f156da3a1ae16bf44f5398a45cd7e64d693f44071aa"
+    },
+    {
+      "archivedAs": "d005/closed-dialog-followup/raw-hilog.log",
+      "source": ".tmp/gt1-hls-main-closed-sdk-20261124/device/closed-dialog/raw-hilog.log",
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+    }
+  ]
+}

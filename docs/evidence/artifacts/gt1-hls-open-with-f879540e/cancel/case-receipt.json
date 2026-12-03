@@ -1,0 +1,26 @@
+{
+  "pid": 4415,
+  "signedHapSha256": "f879540e0fc81a1bf912f4d40d26c4d9d0e1d774ecbeef9b85f95a7dc1ef6cd9",
+  "case": "cancel",
+  "action": "ohos.want.action.viewData",
+  "fixedWant": "hyplayeropenprobe://open/play?url=https%3A%2F%2Fhls-fixture.invalid%2Fa%2Fmaster.m3u8&title=Local%20sample",
+  "newWant": "11-24 18:04:51.075  4415  4415 I A00000/EntryAbility: [a92ab16142d9634, dc2af0, c8508b] Ability onNewWant",
+  "queued": "11-24 18:04:51.080  4415  4415 I A00000/ExternalOpen: [a92ab16142d9634, dc2af0, c8508b] external open queued kind=network",
+  "dialog": "11-24 18:04:51.160  4415  4415 I A00000/HlsOpenProbe: [a92ab16142d9634, a80847, 32e3a65] event=dialog offer=1",
+  "dialogScreenshot": {
+    "file": "surface.png",
+    "bounds": [
+      168,
+      821,
+      1152,
+      1411
+    ],
+    "brightSaturatedPixelsAt64x36": 228,
+    "sha256": "ebfca36cc49b80c7fd48cf9b6dfde91b09370744d08a3f7162d7f6fb7d75f356"
+  },
+  "decision": "11-24 18:04:56.305  4415  4415 I A00000/HlsOpenProbe: event=decision choice=cancel",
+  "logs": {
+    "records": 4,
+    "sha256": "2527f32380954a76a1cfae083fddbd0acd3d37bf4dacb0504e4327b63223fa75"
+  }
+}

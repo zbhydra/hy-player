@@ -1,0 +1,6 @@
+11-23 16:23:02.944 27727 27727 I A00000/AvProbe: stateChange playing reason=USER
+11-23 16:23:04.769 27727 27727 I A00000/AvProbe: seekDone requested=47800ms actual=47800ms state=playing
+11-23 16:23:05.052 27727 27727 I A00000/AvProbe: stateChange completed reason=USER
+11-23 16:23:05.899 27727 27727 I A00000/AvProbe: stateChange paused reason=USER
+11-23 16:23:05.901 27727 27727 I A00000/AvProbe: seekDone requested=0ms actual=41ms state=paused
+11-23 16:23:05.971 27727 27727 I A00000/AvProbe: stateChange playing reason=USER

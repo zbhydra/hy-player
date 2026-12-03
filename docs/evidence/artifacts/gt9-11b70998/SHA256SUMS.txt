@@ -1,0 +1,3 @@
+4a7b6df82ff716677eced354a688e4c4164bbd839a906d1a79aa5d9dc73e40f3  vibrate-association.json
+57eeff26a99bcc022e38dba8891b11271c914524878bd84c2d4ae89cde638a35  vibrate-hap-module-redacted.json
+e3b481b3a2dd7e39c9a51ab1119cf84fe2777896ecaf729e03d4ec15f0aabe44  vibrate-bm-redacted.json

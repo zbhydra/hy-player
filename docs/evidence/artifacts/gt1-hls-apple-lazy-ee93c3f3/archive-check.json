@@ -1,0 +1,54 @@
+{
+  "review": "Independent read-only verification of the positive playback and the separate root-stage failure, limited to the observed application and SDK records.",
+  "originalBuildArchive": {
+    "entriesChecked": 50,
+    "sha256": "059363681714a19ee4552f945356e2b9d0565e6dcb1c80cd835a9e966791ded4"
+  },
+  "originalSourceArchive": {
+    "entriesChecked": 38,
+    "sha256": "8d527ce2e57b92216a72dad51657ca1b8afaef143d20fac40b571b31af5277e5"
+  },
+  "positiveDeviceArchive": {
+    "entriesChecked": 22,
+    "sha256": "d07bce3e05f6b1fe8c074c73be405da2d8d05cee58eb7ee7f13db67ab7403130",
+    "summarySha256": "403f9c3d04d4e6cb2b4dc7df6d3929df050d77a904e3eeccadda6557c1b805a9",
+    "rawLines": 62
+  },
+  "negativeDeviceArchive": {
+    "entriesChecked": 22,
+    "sha256": "bea3e20d0927e79ff09ac50db75dac6c7d308040d2a0bffa3e9f1065ac320e7e",
+    "summarySha256": "fea32c5db26d1ec5e9c3643993923c22136ec839596377b3d6875dc6473c468b",
+    "rawLines": 9
+  },
+  "sharedCleanupReceipt": {
+    "path": "cleanup-before-stop.json",
+    "sha256": "f32e1021e09dc5c9c7aee9b253de4871c5c4ca1ee9c099cf652e127a632bb647",
+    "sameBytesInBothOriginalArchives": true
+  },
+  "retainedSignedHap": {
+    "path": ".tmp/gt1-hls-apple-lazy-20261124/gt1-hls-apple-lazy-signed.hap",
+    "sha256": "ee93c3f386a39834b2dd7476fc76a7900a1a110f2a5dc076b89df38d6392ecfc",
+    "unsignedSha256": "d47dd5a4a6a103e289a4b6f82e1a4c4a739af9f6e9061150c0195ddd0e9089d2"
+  },
+  "positiveReview": {
+    "lastSdkFinishToPreparedMs": 13122,
+    "surfaceConfirmedFrameCounter": "000024",
+    "segmentGetsFollowTheirSdkReadsInLogOrder": true,
+    "sdkIdsWithActualClose": [
+      2,
+      3
+    ],
+    "sdkIdsWithForceDisposeAndNoObservedNativeClose": [
+      1,
+      4
+    ]
+  },
+  "negativeReview": {
+    "sameRootSha256AsPositive": true,
+    "firstFailureAtMs": 157,
+    "reportedPhase": "apple-plan",
+    "reportedCode": "-1",
+    "samePidObservationAfterConsentMs": 49926,
+    "specificCauseEstablished": false
+  }
+}

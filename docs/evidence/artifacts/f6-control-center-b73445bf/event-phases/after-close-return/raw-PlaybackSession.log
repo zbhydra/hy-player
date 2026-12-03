@@ -1,0 +1,5 @@
+11-25 16:44:38.643  3628  3628 I A00000/PlaybackSession: heartbeat state=playing pos=5149ms dur=75000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=false task=running
+11-25 16:44:50.146  3628  3628 I A00000/PlaybackSession: AVSession command received: play
+11-25 16:44:50.275  3628  3628 I A00000/PlaybackSession: heartbeat state=playing pos=6620ms dur=75000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=false task=stopped
+11-25 16:44:55.312  3628  3628 I A00000/PlaybackSession: heartbeat state=playing pos=11902ms dur=75000ms speed=1 tracks=2 audio=true userPaused=false focus=none bg=false task=running
+11-25 16:44:56.238  3628  3628 I A00000/PlaybackSession: controller unbound

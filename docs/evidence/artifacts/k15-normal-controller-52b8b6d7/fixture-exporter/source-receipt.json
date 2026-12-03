@@ -1,0 +1,25 @@
+{
+  "sourceCount": 19,
+  "candidateSourceSha256": "8dfa057102a08a3d44760ee13c466e19ef3d3257c24f677889dca55242d96d93",
+  "templateSourceCount": 22,
+  "templateSourceSha256": "a1af3f3d4d628c25a610c5eeb44244c4303f1ca43d30e091f723cd28c7f32238",
+  "templateSignedSha256": "ce7f6a14a7f5a4aaae6f098bcc6fed394e0c94c58d88df0e68338f2fd212e46d",
+  "templateUnsignedSha256": "8a8d66fdae4023a5fee3def096fbe23c0b4ed807394000d0aad4bd8e0b87cf3c",
+  "changedPages": {
+    "entry/src/main/ets/pages/Index.ets": "aa2abfe05e67046761a3352dbcc3f449b7562592a7002749ea0d80e2a1316d8a",
+    "entry/src/main/ets/pages/OwnedFixtures.ets": "a589e118fcf4e632f837d4192f492e4b54aad6e2881efdecf671859694be5a2a"
+  },
+  "removedTemplateAssets": [
+    "entry/src/main/resources/rawfile/HyL13-1124-BOM.m3u8",
+    "entry/src/main/resources/rawfile/HyL13-1124-GBK.pls",
+    "entry/src/main/resources/rawfile/L13-1124-A.mp4",
+    "entry/src/main/resources/rawfile/L13-1124-B.mp4"
+  ],
+  "fixture": {
+    "name": "hyplayer-k15-normal-44100-7f184397.mka",
+    "sha256": "7f184397840a4d31c786c4929ec89823af459bacb292c276274eaa380d104ebe",
+    "bytes": 25272
+  },
+  "sdkNative": "26.0.0.105",
+  "sdkMetadataSha256": "3dbc4a06ffd3b1be6b45c3c346a7900ca42f8a81a5b0454dc7f5cc1e5a9509a8"
+}

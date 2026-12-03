@@ -1,0 +1,154 @@
+{
+  "bundle": "com.hyplayer.k15avsync",
+  "debug": true,
+  "permissionCount": 0,
+  "compatibleApi": 20,
+  "targetApi": 26,
+  "fixtureBytes": 74990,
+  "fixtureSha256": "b2f90b819767a6e47cbf784aede47796c97e841085dd87af2393cafacdcab6b0",
+  "priorSignedSha256": "9a2b4f3edd1f2c32ccaff9765560ca9a4a2deaaf507b93363c1ce0d5292c7ed2",
+  "rawUnsignedSha256": "60a8a8e37aad7c2b1e9897b58e5901896e5183d4c110eabb85a79960713779f4",
+  "rawBuildElf": {
+    "x86_64": {
+      "sha256": "7028725e653fe382ca9572fa584f89feac12c29c9b610d4afa5704d5b2ec779f",
+      "bytes": 701400,
+      "loadAlignment": 16384,
+      "noWriteExecute": true,
+      "nonExecutableStack": true,
+      "relroFileGaps": {
+        "4096": [
+          "0xb3000"
+        ],
+        "16384": []
+      },
+      "needed": [
+        "libace_napi.z.so",
+        "libc.so",
+        "libdeviceinfo_ndk.z.so",
+        "libhilog_ndk.z.so",
+        "libimage_receiver.so",
+        "libnative_buffer.so",
+        "libnative_media_acodec.so",
+        "libnative_media_avdemuxer.so",
+        "libnative_media_avsource.so",
+        "libnative_media_codecbase.so",
+        "libnative_media_core.so",
+        "libnative_media_vdec.so",
+        "libnative_window.so",
+        "libohaudio.so",
+        "libohimage.so",
+        "librawfile.z.so"
+      ],
+      "bindNow": true
+    },
+    "arm64-v8a": {
+      "sha256": "5b76748f05537999b117a45e4fea7b75f24edab71ef9ea7a1324df4872f725e7",
+      "bytes": 692368,
+      "loadAlignment": 16384,
+      "noWriteExecute": true,
+      "nonExecutableStack": true,
+      "relroFileGaps": {
+        "4096": [
+          "0xb1000",
+          "0xb2000",
+          "0xb3000"
+        ],
+        "16384": []
+      },
+      "needed": [
+        "libace_napi.z.so",
+        "libc.so",
+        "libdeviceinfo_ndk.z.so",
+        "libhilog_ndk.z.so",
+        "libimage_receiver.so",
+        "libnative_buffer.so",
+        "libnative_media_acodec.so",
+        "libnative_media_avdemuxer.so",
+        "libnative_media_avsource.so",
+        "libnative_media_codecbase.so",
+        "libnative_media_core.so",
+        "libnative_media_vdec.so",
+        "libnative_window.so",
+        "libohaudio.so",
+        "libohimage.so",
+        "librawfile.z.so"
+      ],
+      "bindNow": true
+    }
+  },
+  "linkedElf": {
+    "x86_64": {
+      "sha256": "2e0cb335bf46639729eefd0b4976b8fb2f77be628326a64e7b7ddbd6d8cec802",
+      "bytes": 706888,
+      "loadAlignment": 16384,
+      "noWriteExecute": true,
+      "nonExecutableStack": true,
+      "relroFileGaps": {
+        "4096": [],
+        "16384": []
+      },
+      "needed": [
+        "libace_napi.z.so",
+        "libc.so",
+        "libdeviceinfo_ndk.z.so",
+        "libhilog_ndk.z.so",
+        "libimage_receiver.so",
+        "libnative_buffer.so",
+        "libnative_media_acodec.so",
+        "libnative_media_avdemuxer.so",
+        "libnative_media_avsource.so",
+        "libnative_media_codecbase.so",
+        "libnative_media_core.so",
+        "libnative_media_vdec.so",
+        "libnative_window.so",
+        "libohaudio.so",
+        "libohimage.so",
+        "librawfile.z.so"
+      ],
+      "bindNow": true
+    },
+    "arm64-v8a": {
+      "sha256": "12868d111eef54b409696fbd478f756baf8e9a820cf773c983ce3c4bbd790b0c",
+      "bytes": 706888,
+      "loadAlignment": 16384,
+      "noWriteExecute": true,
+      "nonExecutableStack": true,
+      "relroFileGaps": {
+        "4096": [],
+        "16384": []
+      },
+      "needed": [
+        "libace_napi.z.so",
+        "libc.so",
+        "libdeviceinfo_ndk.z.so",
+        "libhilog_ndk.z.so",
+        "libimage_receiver.so",
+        "libnative_buffer.so",
+        "libnative_media_acodec.so",
+        "libnative_media_avdemuxer.so",
+        "libnative_media_avsource.so",
+        "libnative_media_codecbase.so",
+        "libnative_media_core.so",
+        "libnative_media_vdec.so",
+        "libnative_window.so",
+        "libohaudio.so",
+        "libohimage.so",
+        "librawfile.z.so"
+      ],
+      "bindNow": true
+    }
+  },
+  "baseSourceManifestSha256": "e4b489ea3cc037bf7e9c1701e5153dc41bb125ec24ba31b8e87198486afb7abd",
+  "builtSourceManifestSha256": "08a7e05430b227ff64785925bb8f103c938a6f415ba36a6a2e79bb657e4151bb",
+  "sourceCount": 42,
+  "unsignedSha256": "db373d6cb169e259b330e12c6b7de08cde1282224b8b4ca69b47f35242761df2",
+  "unsignedBytes": 1528463,
+  "signedSha256": "246ac20263dbd16be6a80167d424fcfc1ff61696cf28fc9748b4cfbca42cfeed",
+  "signedBytes": 1588837,
+  "sdkAddedPagesIndexSha256": "7edd595fd45f8753546200f6d34786947c9d666af7cbb959ebe5865e9b34cb31",
+  "sdkVerifyAppPassed": true,
+  "sdkVerifyProfilePassed": true,
+  "sameProfileBytesAndCertChain": true,
+  "authorizedDebugDevices": 1,
+  "applicationCertChainSha256": "c8786c2f7995832244532be868b61abf3911dc3072e928e82530f6b4f713ce4d"
+}

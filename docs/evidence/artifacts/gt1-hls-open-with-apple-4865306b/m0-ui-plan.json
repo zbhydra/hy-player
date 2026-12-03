@@ -1,0 +1,37 @@
+{
+  "signedInputSha256": "4865306b82e0c1a212dc8d7b7356a3cc1c8d4679d7540804e67d5ea1545f54c7",
+  "package": "com.dynoai.hyplayer.hlsapplepreviewprobe",
+  "ability": "EntryAbility",
+  "scheme": "hyplayerapplepreview",
+  "approvedPlaylist": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear1/prog_index.m3u8",
+  "previewChoice": {
+    "base": "?? HLS?????",
+    "zh_Hant": "?? HLS?????",
+    "en_US": "Preview HLS (first 3 segments)"
+  },
+  "trialSequence": [
+    "Open the isolated app and apply the existing network consent through the privacy UI.",
+    "Deliver a viewData Want for the approved playlist through the dedicated scheme. Observe the choice before any sdkDispatch.",
+    "Choose Cancel once and verify a return to Index with zero sdkDispatch.",
+    "Deliver the same approved Want again and tap the preview choice once.",
+    "Capture the root and leaf ordinal logs, and match an observed rendered first frame to the current session.",
+    "Leave the preview through the player UI. Record the release and any pending request settlement."
+  ],
+  "limits": {
+    "playlistRequests": 1,
+    "allowedLeafOrdinals": [
+      1,
+      2,
+      3
+    ],
+    "attemptsPerLeaf": 1,
+    "maxPendingLeaves": 2
+  },
+  "evidence": [
+    "UI decision and first-frame capture",
+    "process and preview session",
+    "numeric dispatch, response, guard, and destroy observations",
+    "confirmation that the checked engine received a synthetic root"
+  ],
+  "status": "Prepared for a separately authorized device trial."
+}

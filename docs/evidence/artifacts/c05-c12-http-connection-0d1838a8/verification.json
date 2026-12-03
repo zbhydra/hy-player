@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-26",
+  "result": "PASS_INDEPENDENT_HOST_REPLAY",
+  "sourceSeal": "97ca098bd2287596a5cad05ad2fbdb1afa94db56a32b3edbbce1ff15b1bc2342",
+  "independentSourceMembers": 8,
+  "candidateSourceSha256": "0d1838a8cab242ce2cd41f994f29146fea56bac2d9ae0e2c393cd6c997686b2e",
+  "tests": {
+    "request": 15,
+    "authority": 15,
+    "cast": 27,
+    "adapter": 6,
+    "observation": 5,
+    "connection": 15
+  },
+  "controlledAdditionalCastPasses": 27,
+  "scope": "Bounded HTTP request head framing, response serialization and one accepted socket adapter.",
+  "sdkPending": false,
+  "platformSocketExecutionVerified": false,
+  "listenerAttachedToProduct": false,
+  "peerPolicyVerified": false,
+  "sdkSeal": "49ced5827a2c50c300ddaf082e0a2527626b4de6aebb1d31bb2ad9214452b8bf",
+  "sdkMembers": 31,
+  "exactUnsignedPackageSha256": {
+    "debug": "3c1c3a2b41afbbed4ff459910ed903cf0a234d4482682483cbd7d379565f9799",
+    "release": "6f531f9b1d134dee70cfb4d74eaaed68814263fbdd56955e412e8c9aadc1ff58"
+  },
+  "sdkForcedImportValidated": true,
+  "cleanedSdkBuildBytes": 371612633
+}

@@ -1,0 +1,59 @@
+{
+  "sourceCount": 2073,
+  "candidateSha256": "9e708f4119c9edbf8917ea42061ace33c6b4e0a868ba8d540cc0d15d84f7642b",
+  "controlCount": 2071,
+  "controlSourceSha256": "2848d87b153e2a10145a4845b7444262997329b2859cfdeba299c78adf2c4da0",
+  "sdkVersion": "26.0.0.105",
+  "outputs": {
+    "debug": {
+      "unsignedPackageSha256": "e25156a184db72d826ae34ee0b2e9bb0a0d595214f0fec93ef8eaa2dea452b7e",
+      "bytes": 24787007,
+      "abcSha256": "b54b54c808d5461a4d0e5da96531fcfd00cdec5e3ce9334f21cc22ad92c4bb90",
+      "controlAbcSha256": "738aab08f9292a724820e921385932c0fc8cb2fc965fad5ee1938d21880a7b33",
+      "zipMembers": 36,
+      "defaultPreparationEnabled": false,
+      "normalStartupCallerArgs": 1,
+      "originalJsonReadPreserved": true,
+      "readonlyReturnsBeforeSchemaInitialization": true,
+      "readsMarkerAndListsWithSingleSelect": true,
+      "modifiedMembers": [
+        "ets/modules.abc",
+        "ets/sourceMaps.map",
+        "libs/arm64-v8a/libcapability.so",
+        "libs/arm64-v8a/libsubtitlepgs.so",
+        "libs/x86_64/libcapability.so",
+        "libs/x86_64/libsubtitlepgs.so"
+      ]
+    },
+    "release": {
+      "unsignedPackageSha256": "a17619f5250fd2631d926b190f161f0f1a667526a0a905733f9e2cfc46978354",
+      "bytes": 16279739,
+      "abcSha256": "8cefa95cdd59df1a9b3f140822aa34985bf48784b99fcf4a13cbc0698655b1a5",
+      "controlAbcSha256": "4ecd5b5ce34a52706eef87935c6913b96a3cc58b81d9c3aa300a36fe37ed8d76",
+      "zipMembers": 22,
+      "defaultPreparationEnabled": false,
+      "normalStartupCallerArgs": 1,
+      "originalJsonReadPreserved": true,
+      "readonlyReturnsBeforeSchemaInitialization": true,
+      "readsMarkerAndListsWithSingleSelect": true,
+      "modifiedMembers": [
+        "ets/modules.abc"
+      ]
+    }
+  },
+  "sourceHostCases": {
+    "migration": 17,
+    "originalLockTransaction": 16
+  },
+  "independentMigrationHostReplay": {
+    "passed": 17,
+    "exitCode": 0
+  },
+  "actualDeviceMigrationObserved": false,
+  "cleanup": {
+    "regenerableBytes": 310956273,
+    "files": 3825,
+    "privateJunctions": 6,
+    "buildFoldersAbsent": true
+  }
+}

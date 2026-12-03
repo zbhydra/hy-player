@@ -1,0 +1,72 @@
+{
+  "emulator": "M0_Phone_Land",
+  "launch": "Emulator.exe -start M0_Phone_Land -bootMode coldboot -noWindow",
+  "emulatorVersion": "26.0.0.402",
+  "hdcVersion": "3.2.0f",
+  "configurationHotBoot": false,
+  "baseline": {
+    "hostPid": 34732,
+    "bridgeListen": "qemu.log:31270 at 13:53:11.703",
+    "launcherBootComplete": "Emulator.log:7086 at 13:54:13.019",
+    "firstRecordedHdcReadySecondsAfterStart": 311.6,
+    "launcherInitiallyNotInitialized": [
+      "Emulator.log:7090",
+      "Emulator.log:7092"
+    ]
+  },
+  "priorColdBoots": [
+    {
+      "hostPid": 32548,
+      "lastActiveHdcCheck": {
+        "at": "2026-11-24T14:45:50.2224713+08:00",
+        "ownedHostPid": 32548,
+        "hdcTargets": "[Empty]",
+        "loopbackControlListenerObserved": false,
+        "recordSource": "host CLI inventory before the first official stop"
+      },
+      "bridgeBindFailure": "qemu.log:31570 at 14:40:29.024: can't bind on socket port 5555 100",
+      "launcherGuestWait": "Emulator.log:7180 at 14:47:04.147: wait for guest os boot completed"
+    },
+    {
+      "hostPid": 35400,
+      "lastActiveHdcCheck": {
+        "at": "2026-11-24T14:54:38.2416957+08:00",
+        "namedIsRunning": "true",
+        "ownedHostPid": 35400,
+        "ownedProcessCpuSeconds": 913.578125,
+        "hdcTargets": "[Empty]",
+        "loopbackControlListenerObserved": false,
+        "launcher": "Windows Hypervisor Platform accelerator is operational"
+      },
+      "bridgeListen": "qemu.log:31712 at 14:50:17.567",
+      "launcherBootComplete": "Emulator.log:7232 at 14:55:27.200",
+      "launcherBootCompleteSecondsAfterStart": 452.092,
+      "launcherInitiallyNotInitialized": [
+        "Emulator.log:7236",
+        "Emulator.log:7237"
+      ],
+      "launcherStillUnidentified": "Emulator.log:7246 at 14:55:40.491, 13.291 s after launcher boot complete"
+    }
+  ],
+  "recovery": {
+    "result": "official-target-and-guest-boot-ready",
+    "ownedHostPid": 7248,
+    "guestBootWindowSeconds": 680,
+    "postBootRegistrationWindowSeconds": 220,
+    "finalSecondsAfterStart": 122.8,
+    "lastState": {
+      "hDcTargets": "127.0.0.1:5555",
+      "bootCompleted": "true",
+      "loopback5555Listening": null,
+      "launcherGuestBootComplete": true
+    },
+    "launcherBootComplete": {
+      "source": "Emulator.log",
+      "time": "2026-11-24T15:16:21.266+08:00",
+      "secondsAfterStart": 81.322,
+      "event": "guest-boot-complete"
+    }
+  },
+  "bridgeLogWatchSha256": "34efe5baefbe17b118c005968aab3e064123f60b5bf3b05acbfd4d24dc8adde6",
+  "interpretation": "The first attempt recorded a bridge bind failure. The second bound and booted the guest after the final active HDC sample. The recovered boot took about 41.5 seconds from the launcher boot marker to authoritative SDK HDC readiness. The underlying cause of the first bind failure remains undetermined."
+}

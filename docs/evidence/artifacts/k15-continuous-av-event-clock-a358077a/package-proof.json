@@ -1,0 +1,22 @@
+{
+  "signedSha256": "a358077a12fec6ebd85cd4738cbd53b2fd390f89444522951a1cf3e9e9c9861f",
+  "signedBytes": 1605069,
+  "sdkAddedPagesIndexSha256": "2fb527e1ab8f0a406b8f85c61e3052f37af328ea4453b29532a47c2df9715a14",
+  "sdkVerifyAppPassed": true,
+  "sdkVerifyProfilePassed": true,
+  "sameProfileBytesAndCertChain": true,
+  "authorizedDebugDevices": 1,
+  "certificateSha256": "c8786c2f7995832244532be868b61abf3911dc3072e928e82530f6b4f713ce4d",
+  "profileSha256": "861bb815f4229249036540b39d94f69852534e06198ef3a8ec0782aa842b2e5b",
+  "unsignedSha256": "32aee5d273e922bd67e88123212e6c2cc6710d1f74890d6f20c41631c6578d57",
+  "unsignedBytes": 1545035,
+  "bundle": "com.hyplayer.k15avsync",
+  "compatibleApi": 20,
+  "targetApi": 26,
+  "permissions": [],
+  "fixtureBytes": 74990,
+  "fixtureSha256": "b2f90b819767a6e47cbf784aede47796c97e841085dd87af2393cafacdcab6b0",
+  "priorSignedSha256": "e4dff197f017d9a6e1f0e02347b7dab5f29a1c0f72182d5437554753439c8e2c",
+  "sourceManifestSha256": "76a515f5961142ec31ffd93807853c47f9edab2e6db2278c9d43409191863c69",
+  "sourceCount": 43
+}
