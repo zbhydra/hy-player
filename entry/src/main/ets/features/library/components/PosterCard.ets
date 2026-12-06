@@ -37,7 +37,6 @@ export struct PosterCard {
   private entered: boolean = false;
   onOpen: (entry: MediaEntry) => void = (entry: MediaEntry): void => {};
   onLongPress: (entry: MediaEntry) => void = (entry: MediaEntry): void => {};
-  onToggleFavorite: (entry: MediaEntry) => void = (entry: MediaEntry): void => {};
 
   aboutToAppear(): void {
     if (this.shouldAnimateEntrance()) {
@@ -228,23 +227,6 @@ export struct PosterCard {
   }
 
   @Builder
-  private favoriteButton() {
-    Stack({ alignContent: Alignment.Center }) {
-      Text(this.entry.favorite ? '★' : '☆')
-        .fontSize(20)
-        .fontColor(this.entry.favorite ? $r('app.color.favorite') : Color.White)
-    }
-    .width(44)
-    .height(44)
-    .borderRadius(22)
-    .backgroundColor('#4D000000')
-    .accessibilityText(this.entry.favorite ? $r('app.string.favorite_remove') : $r('app.string.favorite_add'))
-    .onClick(() => {
-      this.onToggleFavorite(this.entry);
-    })
-  }
-
-  @Builder
   private coverLayer() {
     Stack({ alignContent: Alignment.Center }) {
       Stack({ alignContent: Alignment.Center }) {
@@ -328,13 +310,6 @@ export struct PosterCard {
       }
       .width('100%')
       .height('100%')
-      .hitTestBehavior(HitTestMode.Transparent)
-      Stack({ alignContent: Alignment.TopEnd }) {
-        this.favoriteButton()
-      }
-      .width('100%')
-      .height('100%')
-      .padding({ right: 6, top: 6 })
       .hitTestBehavior(HitTestMode.Transparent)
       if (this.hasProgress()) {
         Stack({ alignContent: Alignment.Start }) {

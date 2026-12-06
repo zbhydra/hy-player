@@ -6,6 +6,8 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 import { AdaptivePerformanceService } from '../../core/performance/AdaptivePerformanceService';
 import { PerformanceTier, thumbnailPrefetchLimit } from '../../core/performance/AdaptivePolicy';
 import { LibraryRepository, MediaEntry, MediaType, MetadataUpdate, ThumbnailState } from '../../data/LibraryRepository';
+import { isDirectMediaId } from '../folders/DirectMedia';
+import { FolderAccessService } from '../folders/FolderAccessService';
 import { ThumbnailDiskCache } from './ThumbnailDiskCache';
 import { ThumbnailMemoryCache } from './ThumbnailMemoryCache';
 import { readMediaDetails, writeAlbumCover, writeVideoFrame } from './ThumbnailRenderer';
@@ -42,7 +44,8 @@ class ViewportRetry {
 }
 
 function eligible(entry: MediaEntry): boolean {
-  return !entry.privateItem && !entry.missing && entry.sandboxPath.length > 0 &&
+  return !entry.missing && entry.sandboxPath.length > 0 &&
+    (!isDirectMediaId(entry.id) || FolderAccessService.instance().isAccessible(entry.sandboxPath)) &&
     (entry.mediaType === MediaType.VIDEO || entry.mediaType === MediaType.AUDIO);
 }
 
@@ -336,7 +339,8 @@ export class MetadataService {
     const end: number = Math.min(entries.length, this.scanIndex + SCAN_BATCH);
     while (this.scanIndex < end) {
       const entry: MediaEntry = entries[this.scanIndex++];
-      if (needsWork(entry, false) && (this.prefetchCount > 0 || entry.metadataState === 0)) {
+      // Large folders are read only around the visible rows; each result saves the whole library.
+      if (!isDirectMediaId(entry.id) && needsWork(entry, false) && (this.prefetchCount > 0 || entry.metadataState === 0)) {
         return entry.id;
       }
       if (this.prefetchCount > 0 && eligible(entry) && entry.thumbnailState === ThumbnailState.RETRY &&
@@ -534,6 +538,10 @@ export class MetadataService {
       if (!canContinue()) {
         return false;
       }
+      if (!exists && isDirectMediaId(id)) {
+        // Only a folder scan decides that an original is gone.
+        return false;
+      }
       if (!exists) {
         update.missing = true;
         update.metadataState = 2;
@@ -573,6 +581,9 @@ export class MetadataService {
       if (error.code === FILE_MISSING) {
         await this.discardThumbnail(thumb);
         thumb = '';
+        if (isDirectMediaId(id)) {
+          return false;
+        }
         update.missing = true;
         update.metadataState = 2;
         update.thumbnailState = undefined;

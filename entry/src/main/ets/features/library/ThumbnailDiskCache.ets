@@ -69,7 +69,7 @@ export class ThumbnailDiskCache {
   setVisible(entries: MediaEntry[]): void {
     const protectedPaths: Set<string> = new Set<string>();
     for (const entry of entries) {
-      if (!entry.privateItem && entry.thumbPath.length > 0) {
+      if (entry.thumbPath.length > 0) {
         protectedPaths.add(entry.thumbPath);
         this.touch(entry.thumbPath);
       }
@@ -196,9 +196,6 @@ export class ThumbnailDiskCache {
     for (const entry of this.repo.rawItems()) {
       reserved.add(entry.posterPath);
       reserved.add(entry.sandboxPath);
-      if (entry.privateItem) {
-        reserved.add(entry.thumbPath);
-      }
     }
     const mayRemove = (path: string): boolean => path !== keep && stillActive() && !this.held.has(path) &&
       !this.protectedPaths.has(path) && !reserved.has(path);

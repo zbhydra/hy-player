@@ -9,18 +9,19 @@
 
 export class PlayerColors {
   static readonly PAGE_BG: string = '#000000';
-  /** Top/bottom scrims keep white labels readable over bright frames (review F2). */
-  static readonly SCRIM_TOP: string = '#CC000000';
-  static readonly SCRIM_BOTTOM: string = '#E6000000';
+  /**
+   * Edge-docked top/bottom scrims: strongest at the screen edge, fading toward
+   * the video so labels stay readable without boxing out the picture.
+   */
+  static readonly SCRIM_TOP: string = '#8C000000';
+  static readonly SCRIM_BOTTOM: string = '#99000000';
+  static readonly SCRIM_MID: string = '#40000000';
   static readonly SCRIM_CLEAR: string = '#00000000';
   static readonly SURFACE_PANEL: string = '#F21C1C1C';
   static readonly SURFACE_CHIP: string = '#33FFFFFF';
   static readonly SURFACE_CHIP_ACTIVE: string = '#4D5AA7FF';
   /** Dark capsule behind OSD controls so bright video frames cannot wash out labels. */
-  static readonly CONTROL_CHIP: string = '#99000000';
-  /** Title/progress capsules: 60-65% black over the scrim, enough for white text. */
-  static readonly CONTROL_BAR_BG: string = '#A6000000';
-  static readonly CONTROL_PANEL_BG: string = '#A6000000';
+  static readonly CONTROL_CHIP: string = '#4D000000';
   static readonly BORDER: string = '#33FFFFFF';
   static readonly BORDER_STRONG: string = '#66FFFFFF';
   static readonly TEXT_PRIMARY: string = '#FFFFFF';

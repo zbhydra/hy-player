@@ -4,9 +4,8 @@ import { BusinessError, deviceInfo } from '@kit.BasicServicesKit';
 import { AnimatorOptions, AnimatorResult, curves, LengthMetrics, promptAction, router } from '@kit.ArkUI';
 import { i18n } from '@kit.LocalizationKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { LibraryRepository, MediaEntry, PrivateMediaChange } from '../data/LibraryRepository';
+import { LibraryRepository, MediaEntry } from '../data/LibraryRepository';
 import { NetworkRepository } from '../data/NetworkRepository';
-import { QueueRetentionStore } from '../data/QueueRetentionStore';
 import { CompletionBehavior, LanguageMode, SettingsRepository, ThemeMode } from '../data/SettingsRepository';
 import { TmdbSettingsPanel } from '../features/library/TmdbPanels';
 import { LockNavigator } from '../features/privacy/LockNavigator';
@@ -14,7 +13,6 @@ import { PrivacyLockService, PinSetupResult } from '../features/privacy/PrivacyL
 import { NetworkConsentMode, PrivacyConsentService } from '../features/privacy/PrivacyConsentService';
 import { CredentialStore, WebDavForgetResult } from '../features/network/CredentialStore';
 import { WebDavServerRecord } from '../features/network/NetworkTypes';
-import { PrivacyWindow } from '../features/privacy/PrivacyWindow';
 import { CacheClearResult, CacheService } from '../features/settings/CacheService';
 import { BackupService } from '../features/backup/BackupService';
 import { BackupDocument, BackupExportResult, BackupFailure } from '../features/backup/BackupTypes';
@@ -109,13 +107,8 @@ export struct SettingsContent {
   @State private pinNew: string = '';
   @State private pinConfirm: string = '';
   @State private pinError: Resource | string = '';
-  @State private showPrivate: boolean = false;
-  @State private privateEntries: MediaEntry[] = [];
-  @State private privateBusy: boolean = false;
   @State private networkBusy: boolean = false;
   @State private forgetBusy: boolean = false;
-  @State private queueRetentionBusy: boolean = false;
-  @StorageProp('queue.retention.enabled') queueRetentionEnabled: boolean = false;
   @StorageProp('privacy.network.mode') networkMode: number = NetworkConsentMode.UNDECIDED;
   @StorageProp('privacy.network.saved') networkSaved: boolean = true;
   @StorageLink('privacy.background.seq') @Watch('onPrivacyBackground') backgroundSeq: number = 0;
@@ -125,12 +118,8 @@ export struct SettingsContent {
   private consent: PrivacyConsentService = PrivacyConsentService.instance();
   private backup: BackupService = BackupService.instance();
   private pendingRestore: BackupDocument | undefined = undefined;
-  private repo: LibraryRepository = LibraryRepository.instance();
   private context: common.UIAbilityContext | undefined = undefined;
   private settingsListener: (() => void) | undefined = undefined;
-  private libraryListener: (() => void) | undefined = undefined;
-  private privateOverlayOwner: number = 0;
-  private mountedPrivateOverlay: number = 0;
   private forgetConfirmation: number = 0;
 
   aboutToAppear(): void {
@@ -144,16 +133,6 @@ export struct SettingsContent {
     };
     this.settingsListener = listener;
     this.settings.addListener(listener);
-    const libraryListener = (): void => {
-      this.refreshPrivateEntries();
-    };
-    this.libraryListener = libraryListener;
-    this.repo.addListener(libraryListener);
-    this.repo.init(context).then((): void => {
-      this.refreshPrivateEntries();
-    }).catch((err: BusinessError): void => {
-      hilog.warn(DOMAIN, TAG, 'privacy library init failed code=%{public}d', err.code);
-    });
     this.refreshSettings();
     this.refreshLock();
     this.loadVersion();
@@ -172,12 +151,6 @@ export struct SettingsContent {
       this.settings.removeListener(listener);
     }
     this.settingsListener = undefined;
-    const libraryListener: (() => void) | undefined = this.libraryListener;
-    if (libraryListener !== undefined) {
-      this.repo.removeListener(libraryListener);
-    }
-    this.libraryListener = undefined;
-    this.closePrivateManager();
     this.closePinDialog();
     this.showTmdbSettings = false;
     this.context = undefined;
@@ -186,18 +159,11 @@ export struct SettingsContent {
   onPrivacyBackground(): void {
     this.invalidateForgetConfirmation();
     this.showTmdbSettings = false;
-    this.closePrivateManager();
     this.closePinDialog();
   }
 
   private refreshLock(): void {
     this.lockEnabled = this.privacyLock.isEnabled();
-  }
-
-  private refreshPrivateEntries(): void {
-    if (this.showPrivate) {
-      this.privateEntries = this.repo.privateItems();
-    }
   }
 
   private openPinDialog(mode: string): void {
@@ -210,8 +176,6 @@ export struct SettingsContent {
     this.pinConfirm = '';
     this.pinError = '';
     this.showPinDialog = true;
-    // PIN setup is masked input, not the lock/private page; window privacy mode
-    // is reserved for the lock page and the private-items manager.
   }
 
   private closePinDialog(): void {
@@ -289,57 +253,6 @@ export struct SettingsContent {
       $r('app.string.privacy_lock_saved_toast'));
   }
 
-  private async openPrivateManager(): Promise<void> {
-    const session: number = this.privacyLock.foregroundSession();
-    if (session < 0 || this.privateOverlayOwner !== 0 || this.canOpenSensitiveOverlay?.() === false) {
-      return;
-    }
-    const owner: number = PrivacyWindow.holdPrivateOverlay();
-    this.privateOverlayOwner = owner;
-    const protectedWindow: boolean = await PrivacyWindow.protectPrivateOverlay(owner);
-    if (this.privateOverlayOwner !== owner) {
-      return;
-    }
-    if (!protectedWindow || session !== this.privacyLock.foregroundSession()) {
-      this.closePrivateManager();
-      if (session === this.privacyLock.foregroundSession()) {
-        this.toast($r('app.string.privacy_window_enable_failed'));
-      }
-      return;
-    }
-    this.privateEntries = this.repo.privateItems();
-    this.showPrivate = true;
-  }
-
-  private closePrivateManager(): void {
-    const owner: number = this.privateOverlayOwner;
-    this.showPrivate = false;
-    this.privateEntries = [];
-    this.privateOverlayOwner = 0;
-    if (this.mountedPrivateOverlay !== owner) {
-      PrivacyWindow.releasePrivateOverlay(owner);
-    }
-  }
-
-  private async unprivateEntry(entry: MediaEntry): Promise<void> {
-    if (this.privateBusy || !this.showPrivate) {
-      return;
-    }
-    this.privateBusy = true;
-    const owner: number = this.privateOverlayOwner;
-    const result: PrivateMediaChange = await this.repo.setPrivateAndWait([entry.id], false);
-    this.privateBusy = false;
-    if (this.privateOverlayOwner !== owner) {
-      return;
-    }
-    this.refreshPrivateEntries();
-    if (!result.ok) {
-      this.toast($r('app.string.library_save_failed'));
-    } else if (result.changed > 0) {
-      this.toast($r('app.string.private_unmarked', result.changed));
-    }
-  }
-
   private refreshSettings(): void {
     this.themeMode = this.settings.settings.themeMode;
     this.language = this.settings.settings.language;
@@ -369,8 +282,7 @@ export struct SettingsContent {
 
   private openCapability(): void {
     if (this.onOpenCapability !== undefined) {
-      if (this.privateOverlayOwner === 0 && this.mountedPrivateOverlay === 0 &&
-        !this.showPrivate && !this.showPinDialog && !this.showLicenses && !this.showTmdbSettings) {
+      if (!this.showPinDialog && !this.showLicenses && !this.showTmdbSettings) {
         this.onOpenCapability();
       }
       return;
@@ -378,18 +290,6 @@ export struct SettingsContent {
     router.pushUrl({ url: 'pages/CapabilityPage' }).catch((err: BusinessError): void => {
       hilog.warn(DOMAIN, TAG, 'capability page push failed code=%{public}d', err.code);
     });
-  }
-
-  private async setQueueRetention(enabled: boolean): Promise<void> {
-    if (this.queueRetentionBusy || this.context === undefined || this.privacyLock.foregroundSession() < 0) {
-      return;
-    }
-    this.queueRetentionBusy = true;
-    const saved: boolean = await QueueRetentionStore.instance().setEnabled(enabled);
-    this.queueRetentionBusy = false;
-    if (!saved && this.context !== undefined) {
-      this.toast($r('app.string.queue_retention_save_failed'));
-    }
   }
 
   private async saveNetworkChoice(allowed: boolean): Promise<void> {
@@ -651,7 +551,6 @@ export struct SettingsContent {
       this.pendingRestore = undefined;
       this.toast($r('app.string.backup_restore_done'));
       this.refreshSettings();
-      this.refreshPrivateEntries();
     } catch (err) {
       const key: string = err instanceof BackupFailure ? err.key : 'restore';
       this.toast(this.backupErrorText(key));
@@ -991,34 +890,6 @@ export struct SettingsContent {
           this.openPinDialog('change');
         })
       }
-      Divider().color($r('app.color.divider'))
-      Row({ space: 8 }) {
-        Column({ space: 2 }) {
-          Text($r('app.string.privacy_private_items'))
-            .fontSize($r('app.float.body_font_size'))
-            .fontColor($r('app.color.text_primary'))
-            .width('100%')
-          Text($r('app.string.privacy_private_items_desc'))
-            .fontSize($r('app.float.micro_font_size'))
-            .fontColor($r('app.color.text_secondary'))
-            .maxLines(2)
-            .textOverflow({ overflow: TextOverflow.Ellipsis })
-            .width('100%')
-        }
-        .layoutWeight(1)
-        .alignItems(HorizontalAlign.Start)
-        Text(this.privateEntries.length.toString())
-          .fontSize($r('app.float.caption_font_size'))
-          .fontColor($r('app.color.text_secondary'))
-        Text('›')
-          .fontSize(20)
-          .fontColor($r('app.color.text_tertiary'))
-      }
-      .width('100%')
-      .height(56)
-      .onClick((): void => {
-        this.openPrivateManager();
-      })
       Text(this.lockEnabled ? $r('app.string.privacy_lock_status_on') :
         $r('app.string.privacy_lock_status_off'))
         .fontSize($r('app.float.micro_font_size'))
@@ -1133,111 +1004,6 @@ export struct SettingsContent {
     .justifyContent(FlexAlign.Center)
   }
 
-  @Builder
-  private privateOverlay(owner: number) {
-    Column() {
-      Column({ space: 12 }) {
-        Row({ space: 8 }) {
-          Text($r('app.string.privacy_private_items'))
-            .fontSize($r('app.float.h2_font_size'))
-            .fontWeight(FontWeight.Bold)
-            .fontColor($r('app.color.text_primary'))
-            .layoutWeight(1)
-          Text('×')
-            .fontSize(24)
-            .fontColor($r('app.color.text_secondary'))
-            .width(44)
-            .height(44)
-            .textAlign(TextAlign.Center)
-            .accessibilityText($r('app.string.action_close'))
-            .onClick((): void => {
-              this.closePrivateManager();
-            })
-        }
-        .width('100%')
-        Text($r('app.string.privacy_private_items_manage_desc'))
-          .fontSize($r('app.float.micro_font_size'))
-          .fontColor($r('app.color.text_secondary'))
-          .width('100%')
-          .maxLines(3)
-        if (this.privateEntries.length === 0) {
-          Text($r('app.string.privacy_private_empty'))
-            .fontSize($r('app.float.body_font_size'))
-            .fontColor($r('app.color.text_secondary'))
-            .width('100%')
-            .textAlign(TextAlign.Center)
-            .margin({ top: 20, bottom: 20 })
-        } else {
-          List({ space: 6 }) {
-            ForEach(this.privateEntries, (entry: MediaEntry) => {
-              ListItem() {
-                Row({ space: 8 }) {
-                  Column({ space: 2 }) {
-                    Text(entry.title)
-                      .fontSize($r('app.float.body_font_size'))
-                      .fontColor($r('app.color.text_primary'))
-                      .maxLines(1)
-                      .textOverflow({ overflow: TextOverflow.Ellipsis })
-                      .width('100%')
-                    Text(formatBytes(entry.size))
-                      .fontSize($r('app.float.micro_font_size'))
-                      .fontColor($r('app.color.text_secondary'))
-                      .width('100%')
-                  }
-                  .layoutWeight(1)
-                  .alignItems(HorizontalAlign.Start)
-                  Text($r('app.string.private_unmark'))
-                    .fontSize($r('app.float.caption_font_size'))
-                    .fontColor($r('app.color.accent'))
-                    .height(44)
-                    .padding({ left: 10, right: 10 })
-                    .textAlign(TextAlign.Center)
-                    .onClick((): void => {
-                      this.unprivateEntry(entry);
-                    })
-                }
-                .width('100%')
-                .padding({ left: 10, right: 6, top: 4, bottom: 4 })
-                .backgroundColor(this.amoled ? $r('app.color.amoled_surface_secondary') : $r('app.color.surface_secondary'))
-                .borderRadius($r('app.float.radius_s'))
-              }
-            }, (entry: MediaEntry): string => 'private-' + entry.id)
-          }
-          .width('100%')
-          .height(280)
-          .scrollBar(BarState.Off)
-        }
-        Button($r('app.string.action_close'))
-          .height(44)
-          .width('100%')
-          .onClick((): void => {
-            this.closePrivateManager();
-          })
-      }
-      .width('90%')
-      .constraintSize({ maxWidth: 520 })
-      .padding(20)
-      .backgroundColor(this.amoled ? $r('app.color.amoled_overlay_card') : $r('app.color.overlay_card'))
-      .borderRadius($r('app.float.radius_l'))
-      .border({ width: this.amoled ? 1 : 0, color: $r('app.color.amoled_edge') })
-      .shadow({ radius: this.amoled ? 0 : 20, color: '#33000000', offsetY: this.amoled ? 0 : 6 })
-    }
-    .width('100%')
-    .height('100%')
-    .padding(16)
-    .backgroundColor($r('app.color.scrim'))
-    .justifyContent(FlexAlign.Center)
-    .onAppear((): void => {
-      this.mountedPrivateOverlay = owner;
-    })
-    .onDisAppear((): void => {
-      if (this.mountedPrivateOverlay === owner) {
-        this.mountedPrivateOverlay = 0;
-      }
-      PrivacyWindow.releasePrivateOverlay(owner);
-    })
-  }
-
   build() {
     Stack() {
       Scroll() {
@@ -1344,18 +1110,6 @@ export struct SettingsContent {
                   })
               }
               .width('100%')
-              .padding({ top: 8, bottom: 8 })
-              Row({ space: 12 }) {
-                this.settingRow($r('app.string.queue_retention_keep'), $r('app.string.queue_retention_keep_desc'))
-                Toggle({ type: ToggleType.Switch, isOn: this.queueRetentionEnabled })
-                  .selectedColor($r('app.color.accent'))
-                  .enabled(!this.queueRetentionBusy)
-                  .accessibilityText($r('app.string.queue_retention_keep'))
-                  .accessibilityChecked(this.queueRetentionEnabled)
-                  .onChange((enabled: boolean): void => { this.setQueueRetention(enabled); })
-              }
-              .width('100%')
-              .constraintSize({ minHeight: 44 })
               .padding({ top: 8, bottom: 8 })
               Row({ space: 12 }) {
                 this.settingRow($r('app.string.playback_haptics'), $r('app.string.playback_haptics_desc'))
@@ -1641,9 +1395,6 @@ export struct SettingsContent {
       }
       if (this.showPinDialog) {
         this.pinOverlay()
-      }
-      if (this.showPrivate) {
-        this.privateOverlay(this.privateOverlayOwner)
       }
       if (this.showTmdbSettings) {
         TmdbSettingsPanel({

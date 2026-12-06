@@ -364,8 +364,6 @@ export class BackupService {
       const entry: MediaEntry = plan.items[i];
       if (entry.playbackAlias.length > 0) {
         networkIds.add(entry.id);
-      }
-      if (entry.privateItem || entry.playbackAlias.length > 0) {
         retainedIds.add(entry.id);
         continue;
       }
@@ -524,7 +522,7 @@ export class BackupService {
     const omittedIds: Set<string> = new Set<string>();
     for (let i = 0; i < entries.length; i++) {
       const entry: MediaEntry = entries[i];
-      if (entry.privateItem || entry.playbackAlias.length > 0) {
+      if (entry.playbackAlias.length > 0) {
         omittedIds.add(entry.id);
         continue;
       }
@@ -767,7 +765,8 @@ export class BackupService {
       await this.clearRestoreJournal();
     } catch (err) {
       const e: BusinessError = err as BusinessError;
-      hilog.warn(DOMAIN, TAG, 'backup recovery failed code=%{public}d', e.code ?? 0);
+      hilog.warn(DOMAIN, TAG, 'backup recovery failed code=%{public}d ready=%{public}s', e.code ?? 0,
+        this.repo.isReady() ? 'true' : 'false');
       throw new BackupFailure('recovery');
     }
   }

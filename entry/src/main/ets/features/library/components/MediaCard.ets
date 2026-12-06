@@ -9,14 +9,9 @@ export struct MediaCard {
   @Prop grid: boolean = false;
   @Prop selected: boolean = false;
   @Prop selectionMode: boolean = false;
-  @Prop showRemove: boolean = false;
-  /** Collection detail reuses the remove action with collection wording. */
-  @Prop removeCollection: boolean = false;
   @State private thumbFailed: boolean = false;
   onOpen: (entry: MediaEntry) => void = (entry: MediaEntry): void => {};
   onLongPress: (entry: MediaEntry) => void = (entry: MediaEntry): void => {};
-  onToggleFavorite: (entry: MediaEntry) => void = (entry: MediaEntry): void => {};
-  onRemove: (entry: MediaEntry) => void = (entry: MediaEntry): void => {};
 
   private typeLabel(): Resource {
     if (this.entry.mediaType === MediaType.VIDEO) {
@@ -178,19 +173,6 @@ export struct MediaCard {
       }
       .layoutWeight(1)
       .alignItems(HorizontalAlign.Start)
-      if (this.showRemove) {
-        Text(this.removeCollection ? $r('app.string.collection_remove') : $r('app.string.playlist_remove'))
-          .fontSize($r('app.float.micro_font_size'))
-          .fontColor($r('app.color.danger'))
-          .height(44)
-          .padding({ left: 8, right: 8 })
-          .textAlign(TextAlign.Center)
-          .onClick(() => {
-            this.onRemove(this.entry);
-          })
-      } else {
-        this.favoriteButton()
-      }
     }
     .width('100%')
     .padding({ left: $r('app.float.spacing_m'), right: $r('app.float.spacing_s'), top: 8, bottom: 8 })
@@ -225,7 +207,6 @@ export struct MediaCard {
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
           .layoutWeight(1)
-        this.favoriteButton()
       }
       .width('100%')
       if (this.entry.positionMs > 0 && this.entry.durationMs > 0) {
@@ -244,20 +225,6 @@ export struct MediaCard {
     .backgroundColor(this.amoled ? $r('app.color.amoled_surface') : $r('app.color.surface'))
     .borderRadius($r('app.float.radius_m'))
     .border({ width: this.selected ? 1.5 : 0, color: $r('app.color.accent') })
-  }
-
-  @Builder
-  private favoriteButton() {
-    Text(this.entry.favorite ? '★' : '☆')
-      .fontSize(20)
-      .fontColor(this.entry.favorite ? $r('app.color.favorite') : $r('app.color.text_tertiary'))
-      .width(44)
-      .height(44)
-      .textAlign(TextAlign.Center)
-      .accessibilityText(this.entry.favorite ? $r('app.string.favorite_remove') : $r('app.string.favorite_add'))
-      .onClick(() => {
-        this.onToggleFavorite(this.entry);
-      })
   }
 
   build() {

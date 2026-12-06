@@ -172,9 +172,6 @@ export class DownloadService {
   }
 
   private visible(record: DownloadRecord, expected: MediaEntry | undefined, linked: MediaEntry | undefined): boolean {
-    if (expected?.privateItem === true || linked?.privateItem === true) {
-      return false;
-    }
     // A deleted library item can no longer tell us whether its previous title was private.
     return expected !== undefined || linked !== undefined ||
       (record.completedAt <= 0 && record.state !== DownloadState.COMPLETED);

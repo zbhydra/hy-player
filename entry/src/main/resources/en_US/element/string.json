@@ -249,10 +249,6 @@
       "value": "Library"
     },
     {
-      "name": "nav_files",
-      "value": "Files"
-    },
-    {
       "name": "nav_network",
       "value": "Network"
     },
@@ -293,10 +289,6 @@
       "value": "Done"
     },
     {
-      "name": "action_import",
-      "value": "Import"
-    },
-    {
       "name": "action_play",
       "value": "Play"
     },
@@ -329,10 +321,6 @@
       "value": "Library"
     },
     {
-      "name": "library_subtitle",
-      "value": "Local files are copied into the app sandbox for offline playback"
-    },
-    {
       "name": "library_count",
       "value": "%d items"
     },
@@ -342,11 +330,7 @@
     },
     {
       "name": "library_empty_body",
-      "value": "Import video or audio from the file, photo or audio picker. Imported files are copied into the app sandbox."
-    },
-    {
-      "name": "library_empty_action",
-      "value": "Import media"
+      "value": "Add a folder. Its videos and audio appear here without being copied."
     },
     {
       "name": "search_placeholder",
@@ -405,26 +389,6 @@
       "value": "Recent"
     },
     {
-      "name": "filter_continue",
-      "value": "Continue"
-    },
-    {
-      "name": "filter_favorites",
-      "value": "Favorites"
-    },
-    {
-      "name": "filter_playlists",
-      "value": "Playlists"
-    },
-    {
-      "name": "filter_collections",
-      "value": "Collections"
-    },
-    {
-      "name": "continue_watching",
-      "value": "Continue watching"
-    },
-    {
       "name": "recent_played",
       "value": "Recently played"
     },
@@ -437,152 +401,8 @@
       "value": "Playlists"
     },
     {
-      "name": "playlist_count",
-      "value": "%d items"
-    },
-    {
-      "name": "playlist_new",
-      "value": "New playlist"
-    },
-    {
-      "name": "playlist_name_hint",
-      "value": "Playlist name"
-    },
-    {
-      "name": "playlist_empty_title",
-      "value": "No playlists yet"
-    },
-    {
-      "name": "playlist_empty_body",
-      "value": "Create a playlist to order items from your library."
-    },
-    {
-      "name": "playlist_detail_empty",
-      "value": "This playlist is empty. Long-press items in the library and add them here."
-    },
-    {
-      "name": "playlist_delete_confirm_title",
-      "value": "Delete playlist?"
-    },
-    {
-      "name": "playlist_delete_confirm_body",
-      "value": "Only the playlist is deleted. Media files are kept."
-    },
-    {
-      "name": "playlist_remove",
-      "value": "Remove from playlist"
-    },
-    {
-      "name": "playlist_remove_confirm_body",
-      "value": "Remove this item from the current playlist?"
-    },
-    {
       "name": "collections",
       "value": "Collections"
-    },
-    {
-      "name": "collection_new",
-      "value": "New collection"
-    },
-    {
-      "name": "collection_rename",
-      "value": "Rename collection"
-    },
-    {
-      "name": "collection_name_hint",
-      "value": "Collection name"
-    },
-    {
-      "name": "collection_empty_title",
-      "value": "No collections yet"
-    },
-    {
-      "name": "collection_empty_body",
-      "value": "Group items into collections; an item can belong to several."
-    },
-    {
-      "name": "collection_detail_empty",
-      "value": "This collection is empty. Long-press items in the library and add them here."
-    },
-    {
-      "name": "collection_hidden",
-      "value": "Content hidden"
-    },
-    {
-      "name": "collection_hidden_body",
-      "value": "Items in this collection are marked private."
-    },
-    {
-      "name": "collection_delete_confirm_title",
-      "value": "Delete collection?"
-    },
-    {
-      "name": "collection_delete_confirm_body",
-      "value": "Only the collection is deleted. Media files, playlists and other collections are kept."
-    },
-    {
-      "name": "collection_remove",
-      "value": "Remove from collection"
-    },
-    {
-      "name": "collection_remove_confirm_body",
-      "value": "Remove this item from the current collection?"
-    },
-    {
-      "name": "add_to_collection_title",
-      "value": "Add to collection"
-    },
-    {
-      "name": "add_to_collection_empty",
-      "value": "No collections yet. Create one first."
-    },
-    {
-      "name": "add_to_collection_confirm",
-      "value": "Add"
-    },
-    {
-      "name": "selection_add_collection",
-      "value": "Add to collection"
-    },
-    {
-      "name": "collection_created",
-      "value": "Collection created"
-    },
-    {
-      "name": "collection_name_empty",
-      "value": "Collection name cannot be empty"
-    },
-    {
-      "name": "collection_name_duplicate",
-      "value": "A collection with this name already exists"
-    },
-    {
-      "name": "collection_limit",
-      "value": "Collection limit reached"
-    },
-    {
-      "name": "collection_rename_failed",
-      "value": "Collection not found or cannot be renamed"
-    },
-    {
-      "name": "collection_save_failed",
-      "value": "Could not save the collection. Try again."
-    },
-    {
-      "name": "collection_action_failed",
-      "value": "Collection was not found or was deleted"
-    },
-    {
-      "name": "collection_busy",
-      "value": "Backup restore is in progress. Try again later."
-    },
-    {
-      "name": "collection_move_up",
-      "value": "Move up"
-    },
-    {
-      "name": "collection_move_down",
-      "value": "Move down"
     },
     {
       "name": "add_to_playlist_title",
@@ -591,10 +411,6 @@
     {
       "name": "add_to_playlist_empty",
       "value": "No playlists yet. Create one first."
-    },
-    {
-      "name": "add_to_playlist_confirm",
-      "value": "Add"
     },
     {
       "name": "selected_count",
@@ -741,14 +557,6 @@
       "value": "Subtitle files cannot be played on their own yet"
     },
     {
-      "name": "favorite_add",
-      "value": "Favorite"
-    },
-    {
-      "name": "favorite_remove",
-      "value": "Unfavorite"
-    },
-    {
       "name": "resume_position",
       "value": "Resume at %s"
     },
@@ -759,178 +567,6 @@
     {
       "name": "unknown_duration",
       "value": "Unknown duration"
-    },
-    {
-      "name": "files_title",
-      "value": "Files"
-    },
-    {
-      "name": "files_subtitle",
-      "value": "Import through system pickers; files are copied into the app sandbox"
-    },
-    {
-      "name": "import_documents",
-      "value": "Import files"
-    },
-    {
-      "name": "import_documents_desc",
-      "value": "Choose one or more video, audio or subtitle files"
-    },
-    {
-      "name": "import_folder",
-      "value": "Import folder"
-    },
-    {
-      "name": "import_folder_desc",
-      "value": "Scan the selected folder and copy media (no directory tree)"
-    },
-    {
-      "name": "import_photos",
-      "value": "Import videos from Gallery"
-    },
-    {
-      "name": "import_photos_desc",
-      "value": "System gallery picker; no photo library permission requested"
-    },
-    {
-      "name": "import_audio",
-      "value": "Import audio"
-    },
-    {
-      "name": "import_audio_desc",
-      "value": "System audio picker; copied into the sandbox"
-    },
-    {
-      "name": "import_sample",
-      "value": "Import sample media"
-    },
-    {
-      "name": "import_sample_desc",
-      "value": "Packaged rawfile sample to verify import, metadata and playback"
-    },
-    {
-      "name": "import_sample_video",
-      "value": "Sample video (non-Picker)"
-    },
-    {
-      "name": "import_sample_video_desc",
-      "value": "75s packaged video using the same sandbox copy, metadata and playback path; not a system Picker result"
-    },
-    {
-      "name": "import_sample_audio",
-      "value": "Sample audio (non-Picker)"
-    },
-    {
-      "name": "import_sample_audio_desc",
-      "value": "90s packaged audio for import, favorite, playlist and resume testing; not a system Picker result"
-    },
-    {
-      "name": "import_note",
-      "value": "Original files are never modified or deleted; playback uses the sandbox copy. Partial .part files are cleaned on cancel or failure. Sample buttons are a non-Picker test path."
-    },
-    {
-      "name": "import_active",
-      "value": "Importing"
-    },
-    {
-      "name": "import_cancel",
-      "value": "Cancel import"
-    },
-    {
-      "name": "import_current",
-      "value": "Importing: %s"
-    },
-    {
-      "name": "import_summary",
-      "value": "Done %d · Failed %d · Skipped %d"
-    },
-    {
-      "name": "import_job_done",
-      "value": "Done"
-    },
-    {
-      "name": "import_job_failed",
-      "value": "Failed"
-    },
-    {
-      "name": "import_job_skipped",
-      "value": "Skipped"
-    },
-    {
-      "name": "import_job_cancelled",
-      "value": "Cancelled"
-    },
-    {
-      "name": "import_job_queued",
-      "value": "Queued"
-    },
-    {
-      "name": "import_job_copying",
-      "value": "Copying"
-    },
-    {
-      "name": "import_detail_permission",
-      "value": "No read permission. Pick again or use file import."
-    },
-    {
-      "name": "import_detail_picker",
-      "value": "System picker unavailable or cancelled"
-    },
-    {
-      "name": "import_detail_photo",
-      "value": "The gallery URI cannot be copied directly. Use file import instead."
-    },
-    {
-      "name": "import_detail_folder",
-      "value": "Cannot read this folder (system limit or authorization revoked)"
-    },
-    {
-      "name": "import_detail_folder_empty",
-      "value": "No importable media in the selected folder"
-    },
-    {
-      "name": "import_detail_unsupported",
-      "value": "Unsupported file type"
-    },
-    {
-      "name": "import_detail_duplicate",
-      "value": "Already in the library; skipped"
-    },
-    {
-      "name": "import_detail_space",
-      "value": "Not enough storage"
-    },
-    {
-      "name": "import_detail_copy",
-      "value": "Copy failed; temporary file cleaned up"
-    },
-    {
-      "name": "import_detail_cancelled",
-      "value": "Cancelled"
-    },
-    {
-      "name": "import_detail_folder_skipped",
-      "value": "Directory entry skipped"
-    },
-    {
-      "name": "files_recent",
-      "value": "Recently imported"
-    },
-    {
-      "name": "files_empty_title",
-      "value": "Nothing imported yet"
-    },
-    {
-      "name": "files_empty_body",
-      "value": "Use an entry above, or import the packaged sample to verify the pipeline."
-    },
-    {
-      "name": "files_go_library",
-      "value": "Open library"
-    },
-    {
-      "name": "import_close",
-      "value": "Collapse"
     },
     {
       "name": "network_title",
@@ -1129,14 +765,6 @@
       "value": "Continue unfinished media from the last position"
     },
     {
-      "name": "continue_watching_setting",
-      "value": "Show continue watching"
-    },
-    {
-      "name": "continue_watching_desc",
-      "value": "Show items watched for at least 30 seconds"
-    },
-    {
       "name": "performance_title",
       "value": "Library performance"
     },
@@ -1285,10 +913,6 @@
       "value": "File is missing"
     },
     {
-      "name": "toast_playlist_created",
-      "value": "Playlist created"
-    },
-    {
       "name": "toast_added_count",
       "value": "Added %d items"
     },
@@ -1309,10 +933,6 @@
       "value": "Theme change failed"
     },
     {
-      "name": "toast_import_started",
-      "value": "Import started"
-    },
-    {
       "name": "toast_selected_none",
       "value": "Select items first"
     },
@@ -1321,16 +941,8 @@
       "value": "Operation failed (%d)"
     },
     {
-      "name": "a11y_import",
-      "value": "Import media"
-    },
-    {
       "name": "a11y_search",
       "value": "Search media"
-    },
-    {
-      "name": "a11y_favorite",
-      "value": "Favorite"
     },
     {
       "name": "a11y_grid_toggle",
@@ -1365,22 +977,6 @@
       "value": "Media you play will appear here."
     },
     {
-      "name": "empty_continue_title",
-      "value": "Nothing to continue"
-    },
-    {
-      "name": "empty_continue_body",
-      "value": "Items watched for at least 30 seconds and not finished will appear here."
-    },
-    {
-      "name": "empty_favorites_title",
-      "value": "No favorites yet"
-    },
-    {
-      "name": "empty_favorites_body",
-      "value": "Tap the star on an item to favorite it."
-    },
-    {
       "name": "default_speed_desc",
       "value": "Applied when playback starts"
     },
@@ -1391,10 +987,6 @@
     {
       "name": "shell_library_subtitle",
       "value": "Local media and playback history arrive in a later task"
-    },
-    {
-      "name": "shell_files_subtitle",
-      "value": "File selection and import arrive in a later task"
     },
     {
       "name": "settings_scope_note",
@@ -2070,11 +1662,7 @@
     },
     {
       "name": "open_error_copy",
-      "value": "Could not import this file"
-    },
-    {
-      "name": "open_error_private",
-      "value": "This file is private and can’t be opened from another app."
+      "value": "Could not open this file"
     },
     {
       "name": "privacy_webdav_clear_action",
@@ -2201,20 +1789,12 @@
       "value": "Share"
     },
     {
-      "name": "action_private",
-      "value": "Private"
-    },
-    {
       "name": "share_partial",
       "value": "Prepared %d items for sharing. Skipped %d."
     },
     {
       "name": "share_panel_opened",
       "value": "System share opened"
-    },
-    {
-      "name": "share_error_private",
-      "value": "Private items cannot be shared"
     },
     {
       "name": "share_error_no_file",
@@ -2241,22 +1821,6 @@
       "value": "Removed from the library. Some files still need to be cleaned up."
     },
     {
-      "name": "private_unchanged",
-      "value": "Privacy state unchanged"
-    },
-    {
-      "name": "private_marked",
-      "value": "Marked %d item(s) private"
-    },
-    {
-      "name": "private_unmarked",
-      "value": "Removed privacy from %d item(s)"
-    },
-    {
-      "name": "private_unmark",
-      "value": "Make public"
-    },
-    {
       "name": "group_privacy",
       "value": "Privacy"
     },
@@ -2271,14 +1835,6 @@
     {
       "name": "privacy_change_pin",
       "value": "Change PIN"
-    },
-    {
-      "name": "privacy_private_items",
-      "value": "Private items"
-    },
-    {
-      "name": "privacy_private_items_desc",
-      "value": "Private items are hidden from library, search, history and continue watching"
     },
     {
       "name": "privacy_lock_status_on",
@@ -2351,14 +1907,6 @@
     {
       "name": "privacy_lock_disable_action",
       "value": "Turn off"
-    },
-    {
-      "name": "privacy_private_items_manage_desc",
-      "value": "Private items are only flagged in metadata; files are not moved or encrypted. They reappear after making them public."
-    },
-    {
-      "name": "privacy_private_empty",
-      "value": "No private media yet"
     },
     {
       "name": "network_reenter_password",
@@ -3805,220 +3353,8 @@
       "value": "Import list"
     },
     {
-      "name": "playlist_import_title",
-      "value": "Import playlist?"
-    },
-    {
-      "name": "playlist_import_summary",
-      "value": "%d matched · %d unavailable · %d online · %d invalid paths · %d duplicates"
-    },
-    {
-      "name": "playlist_import_http_blocked",
-      "value": "%d HTTP links are unavailable. Select HTTPS links."
-    },
-    {
-      "name": "playlist_import_links_too_long",
-      "value": "%d links are too long to store securely."
-    },
-    {
-      "name": "playlist_import_link_storage_failed",
-      "value": "Couldn’t store the selected links securely. Unlock your device and try again."
-    },
-    {
       "name": "playlist_link_credential_unavailable",
       "value": "Couldn’t read this link. Unlock your device and try again, or import the link again."
-    },
-    {
-      "name": "playlist_import_folder_links",
-      "value": "To import online links, switch to Use library matches."
-    },
-    {
-      "name": "playlist_item_https",
-      "value": "HTTPS link"
-    },
-    {
-      "name": "playlist_export_local_scope",
-      "value": "Choose a format for the local items. Online links stay on this device."
-    },
-    {
-      "name": "playlist_export_links_only",
-      "value": "This list contains online links. You can export local items."
-    },
-    {
-      "name": "playlist_import_select_all",
-      "value": "Select all"
-    },
-    {
-      "name": "playlist_import_clear_selection",
-      "value": "Clear selection"
-    },
-    {
-      "name": "playlist_import_added",
-      "value": "%d imported"
-    },
-    {
-      "name": "playlist_import_partial",
-      "value": "%d imported, %d unavailable"
-    },
-    {
-      "name": "playlist_import_action",
-      "value": "Import"
-    },
-    {
-      "name": "playlist_import_choose_folder",
-      "value": "Choose media folder"
-    },
-    {
-      "name": "playlist_import_folder_tip",
-      "value": "Relative paths start from the selected folder. This is usually the folder containing the playlist."
-    },
-    {
-      "name": "playlist_import_root_selected",
-      "value": "Media folder %1$s"
-    },
-    {
-      "name": "playlist_import_link_media",
-      "value": "Link media files"
-    },
-    {
-      "name": "playlist_import_link_tip",
-      "value": "Select multiple audio or video files. If a file doesn’t match its path in the playlist, choose it on the corresponding row."
-    },
-    {
-      "name": "playlist_import_choose_files",
-      "value": "Choose media files"
-    },
-    {
-      "name": "playlist_import_link_file",
-      "value": "Choose file"
-    },
-    {
-      "name": "playlist_import_link_file_for",
-      "value": "Choose a file for %1$s"
-    },
-    {
-      "name": "playlist_import_change_file",
-      "value": "Change file"
-    },
-    {
-      "name": "playlist_import_linked_file",
-      "value": "Linked to %1$s"
-    },
-    {
-      "name": "playlist_import_file_matches_incomplete",
-      "value": "%1$d files couldn’t be linked. Choose each file on its playlist row."
-    },
-    {
-      "name": "playlist_import_link_unavailable",
-      "value": "This file couldn’t be read or is already linked to another row. Choose a different local media file."
-    },
-    {
-      "name": "playlist_import_file_picker_failed",
-      "value": "The selected files are unavailable. Open the system file picker again."
-    },
-    {
-      "name": "playlist_import_library_matches",
-      "value": "Use library matches"
-    },
-    {
-      "name": "playlist_import_checking_folder",
-      "value": "Checking folder…"
-    },
-    {
-      "name": "playlist_import_folder_unavailable",
-      "value": "The selected folder couldn’t be read. Choose an accessible local folder."
-    },
-    {
-      "name": "playlist_import_copy_action",
-      "value": "Copy and import"
-    },
-    {
-      "name": "playlist_import_copy_progress",
-      "value": "Processed %1$d of %2$d"
-    },
-    {
-      "name": "playlist_import_copy_cancelled",
-      "value": "Import stopped. Any files already copied remain in your library."
-    },
-    {
-      "name": "playlist_import_copy_busy",
-      "value": "The library is importing files. Try again when the import finishes."
-    },
-    {
-      "name": "playlist_import_copies_failed",
-      "value": "The selected files couldn’t be imported. Check storage space and file access."
-    },
-    {
-      "name": "playlist_import_empty",
-      "value": "Nothing to import"
-    },
-    {
-      "name": "playlist_import_failed",
-      "value": "Could not parse the playlist"
-    },
-    {
-      "name": "playlist_import_size",
-      "value": "Playlist is too large"
-    },
-    {
-      "name": "playlist_import_encoding",
-      "value": "Unsupported playlist encoding"
-    },
-    {
-      "name": "playlist_export",
-      "value": "Export"
-    },
-    {
-      "name": "playlist_export_title",
-      "value": "Export playlist"
-    },
-    {
-      "name": "collection_export_title",
-      "value": "Export collection"
-    },
-    {
-      "name": "favorites_export_title",
-      "value": "Export favorites"
-    },
-    {
-      "name": "collection_exported",
-      "value": "Collection exported"
-    },
-    {
-      "name": "favorites_exported",
-      "value": "Favorites exported"
-    },
-    {
-      "name": "playlist_export_body",
-      "value": "Choose a format. Only file names are written; no sandbox paths or credentials."
-    },
-    {
-      "name": "export_empty",
-      "value": "Nothing to export"
-    },
-    {
-      "name": "playlist_export_m3u8",
-      "value": "M3U8"
-    },
-    {
-      "name": "playlist_export_pls",
-      "value": "PLS"
-    },
-    {
-      "name": "playlist_export_write",
-      "value": "Could not write the playlist"
-    },
-    {
-      "name": "playlist_export_picker",
-      "value": "Could not open the file dialog"
-    },
-    {
-      "name": "toast_playlist_imported",
-      "value": "Playlist imported"
-    },
-    {
-      "name": "toast_playlist_exported",
-      "value": "Playlist exported"
     },
     {
       "name": "privacy_pin_interrupted",
@@ -4721,100 +4057,88 @@
       "value": "Subtitle files are off and embedded subtitles are hidden in the player. The system hasn’t confirmed that the track is off."
     },
     {
-      "name": "queue_retention_keep",
-      "value": "Keep playback queue"
-    },
-    {
-      "name": "queue_retention_keep_desc",
-      "value": "Save your queue of local audio and video from the library. Turn this off to clear the saved queue."
-    },
-    {
-      "name": "queue_retention_save_failed",
-      "value": "Couldn't save your queue setting. Try again."
-    },
-    {
-      "name": "queue_retention_play_saved",
-      "value": "Play saved queue"
-    },
-    {
-      "name": "queue_retention_saved_count",
-      "value": "Saved items: %d"
-    },
-    {
-      "name": "queue_retention_skipped",
-      "value": "Skipped %d unavailable queue items"
-    },
-    {
-      "name": "queue_retention_corrupt",
-      "value": "The saved queue couldn't be read."
-    },
-    {
-      "name": "queue_retention_restore_failed",
-      "value": "Couldn't play the saved queue. Try again."
-    },
-    {
-      "name": "playlist_lock_card",
-      "value": "Locked playlist"
-    },
-    {
-      "name": "playlist_lock_enable",
-      "value": "Lock playlist"
-    },
-    {
-      "name": "playlist_lock_open",
-      "value": "Unlock playlist"
-    },
-    {
-      "name": "playlist_lock_remove",
-      "value": "Remove playlist lock"
-    },
-    {
-      "name": "playlist_lock_enable_note",
-      "value": "Once setup finishes, viewing this playlist requires a PIN. Media files stay unencrypted. If setup is interrupted, retry with the original PIN."
-    },
-    {
-      "name": "playlist_lock_remove_note",
-      "value": "Anyone who can open the library will be able to view this playlist without a PIN."
-    },
-    {
-      "name": "playlist_lock_pin",
-      "value": "Playlist PIN"
-    },
-    {
-      "name": "playlist_lock_repeat_pin",
-      "value": "Re-enter PIN"
-    },
-    {
-      "name": "playlist_lock_pin_rule",
-      "value": "Enter 4 to 6 digits."
-    },
-    {
-      "name": "playlist_lock_mismatch",
-      "value": "The PINs do not match."
-    },
-    {
-      "name": "playlist_lock_pin_incorrect",
-      "value": "Incorrect PIN. Try again."
-    },
-    {
-      "name": "playlist_lock_retry_later",
-      "value": "Too many attempts. Try again later."
-    },
-    {
-      "name": "playlist_lock_unavailable",
-      "value": "Could not confirm playlist lock status. Try again."
-    },
-    {
-      "name": "playlist_lock_empty",
-      "value": "There are no items to show in this playlist."
-    },
-    {
       "name": "theme_amoled",
       "value": "AMOLED black"
     },
     {
       "name": "theme_save_failed",
       "value": "Could not save the theme. Try again."
+    },
+    {
+      "name": "nav_folders",
+      "value": "Folders"
+    },
+    {
+      "name": "folders_title",
+      "value": "Media folders"
+    },
+    {
+      "name": "folders_count",
+      "value": "%d media files"
+    },
+    {
+      "name": "folders_empty_title",
+      "value": "Choose your video folder"
+    },
+    {
+      "name": "folders_empty_body",
+      "value": "Download is a good choice. Every folder with media is listed, and original files play in place without being copied or changed."
+    },
+    {
+      "name": "folders_add",
+      "value": "Add folder"
+    },
+    {
+      "name": "folders_refresh",
+      "value": "Refresh"
+    },
+    {
+      "name": "folders_roots",
+      "value": "Authorized locations"
+    },
+    {
+      "name": "folders_remove",
+      "value": "Remove"
+    },
+    {
+      "name": "folders_remove_note",
+      "value": "This only removes it from the list. No files are deleted."
+    },
+    {
+      "name": "folders_denied",
+      "value": "Access expired. Choose this folder again."
+    },
+    {
+      "name": "folders_missing",
+      "value": "Folder not found"
+    },
+    {
+      "name": "folders_reauthorize",
+      "value": "Reauthorize"
+    },
+    {
+      "name": "folders_none",
+      "value": "No media files found"
+    },
+    {
+      "name": "folders_truncated",
+      "value": "Too many items; the list is incomplete"
+    },
+    {
+      "name": "folders_temporary",
+      "value": "Access could not be saved. Choose the folder again after restarting."
+    },
+    {
+      "name": "folders_pick_failed",
+      "value": "Could not open the folder picker"
+    },
+    {
+      "name": "folders_different",
+      "value": "That is a different folder. Nothing was changed."
+    },
+    {
+      "name": "folders_delete_note",
+      "value": "These are original files in your folders and will not be deleted. To remove them from the library, remove the folder under Folders."
     }
   ]
 }

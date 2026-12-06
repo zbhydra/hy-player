@@ -74,7 +74,7 @@ export class FramePreviewService {
     let generator: media.AVImageGenerator | undefined = undefined;
     try {
       file = await fs.open(path, fs.OpenMode.READ_ONLY);
-      const stat: fs.Stat = await fs.stat(path);
+      const stat: fs.Stat = await fs.stat(file.fd);
       if (stat.size <= 0) {
         throw new Error('empty preview source');
       }

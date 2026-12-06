@@ -31,7 +31,7 @@ function buildQueueView(snapshot: PlaylistQueueSnapshot, entries: MediaEntry[], 
   videoLabel: string, audioLabel: string): QueueView {
   const visible: Map<string, MediaEntry> = new Map<string, MediaEntry>();
   for (const entry of entries) {
-    if (!entry.privateItem && isPlayable(entry)) {
+    if (isPlayable(entry)) {
       visible.set(entry.id, entry);
     }
   }

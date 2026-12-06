@@ -209,7 +209,7 @@ export class ThumbnailMemoryCache {
 
   private current(id: string, path: string): boolean {
     const entry: MediaEntry | undefined = this.repo.findEntry(id);
-    return entry !== undefined && !entry.privateItem && entry.thumbPath === path &&
+    return entry !== undefined && entry.thumbPath === path &&
       this.repo.isGeneratedThumbnail(path, id);
   }
 

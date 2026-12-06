@@ -6,6 +6,7 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 import { util } from '@kit.ArkTS';
 import { isPlaylistUrlAlias, parsePlaylistUrl, PlaylistLinkDraft, PlaylistUrl, playlistUrlFitsStorage } from
   '../core/player/PlaylistUrl';
+import { isDirectMediaId } from '../features/folders/DirectMedia';
 import { CredentialStore } from '../features/network/CredentialStore';
 import {
   ImportedPlaylistSnapshot, PlaylistBackupRestoreResult, PlaylistLinkedImportResult, PlaylistLockRepository, PlaylistLockResult,
@@ -28,6 +29,8 @@ const MAX_COLLECTIONS: number = 1000;
 const MAX_COLLECTION_NAME: number = 50;
 const MAX_COLLECTION_ITEMS: number = 10000;
 const PLAYLIST_STAT_BATCH: number = 32;
+const AUTHORITY_ATTEMPTS: number = 4;
+const AUTHORITY_RETRY_MS: number = 300;
 
 export enum MediaType {
   VIDEO = 'video',
@@ -76,11 +79,6 @@ export class MediaEntry {
   completionBehavior: CompletionBehavior | undefined = undefined;
   favorite: boolean = false;
   missing: boolean = false;
-  /**
-   * M1 privacy lock: metadata-only private flag. The sandbox file is not moved
-   * or encrypted; every library/search/history entry point must filter it.
-   */
-  privateItem: boolean = false;
   sourcePersisted: boolean = false;
   metadataState: number = 0;
   thumbPath: string = '';
@@ -136,12 +134,6 @@ export class ImportedEntryCommit {
   error: string = '';
 }
 
-export class PrivateMediaChange {
-  ok: boolean = false;
-  changed: number = 0;
-  error: string = '';
-}
-
 export class MediaDeleteResult {
   error: string = '';
   cleanupPending: boolean = false;
@@ -161,12 +153,12 @@ class MediaEditCommit {
 }
 
 export function allowsTmdbMatch(entry: MediaEntry): boolean {
-  return !entry.privateItem && entry.playbackAlias.length === 0 && entry.mediaType === MediaType.VIDEO &&
+  return entry.playbackAlias.length === 0 && entry.mediaType === MediaType.VIDEO &&
     (entry.scrapeSource.length === 0 || entry.scrapeSource === 'tmdb');
 }
 
 export function canUseInPlaylistFile(entry: MediaEntry): boolean {
-  return !entry.privateItem && !entry.missing && entry.sandboxPath.length > 0;
+  return !entry.missing && entry.sandboxPath.length > 0;
 }
 
 export class Playlist {
@@ -229,7 +221,6 @@ interface SandboxFileObservation {
   id: string;
   path: string;
   wasMissing: boolean;
-  wasPrivate: boolean;
   missing: boolean;
 }
 
@@ -296,7 +287,6 @@ function cloneEntry(source: MediaEntry): MediaEntry {
   entry.completionBehavior = source.completionBehavior;
   entry.favorite = source.favorite;
   entry.missing = source.missing;
-  entry.privateItem = source.privateItem;
   entry.sourcePersisted = source.sourcePersisted;
   entry.metadataState = source.metadataState;
   entry.thumbPath = source.thumbPath;
@@ -382,7 +372,6 @@ function normalizeEntry(raw: MediaEntry): MediaEntry {
   entry.favorite = raw.favorite === true;
   entry.missing = raw.missing === true ||
     (entry.sandboxPath.length === 0 && playbackAlias.length > 0 && entry.playbackAlias.length === 0);
-  entry.privateItem = raw.privateItem === true;
   entry.sourcePersisted = raw.sourcePersisted === true;
   entry.metadataState = numberOr(raw.metadataState, 0);
   entry.thumbPath = stringOr(raw.thumbPath, '');
@@ -502,9 +491,13 @@ export class LibraryRepository {
     }
     this.usePlaylistRemovalJournal = usePlaylistRemovalJournal === true;
     this.preparePlaylistMigration = preparePlaylistMigration === true || this.usePlaylistRemovalJournal;
-    this.initPromise = this.doInit(context, preparePlaylistMigration === undefined &&
-      usePlaylistRemovalJournal === undefined);
-    return this.initPromise;
+    const started: Promise<void> = this.doInit(context, preparePlaylistMigration === undefined &&
+      usePlaylistRemovalJournal === undefined).catch((err: Error): void => {
+      this.initPromise = undefined;
+      throw err;
+    });
+    this.initPromise = started;
+    return started;
   }
 
   isReady(): boolean {
@@ -520,20 +513,32 @@ export class LibraryRepository {
     this.thumbDir = this.filesDir + '/thumbnails';
     this.coverDir = this.filesDir + '/covers';
     if (followAdoptionMarker) {
-      try {
-        const adopted: boolean = await this.hasPlaylistAdoptionMarker(this.filesDir + '/' + PLAYLIST_ADOPTION_FILE);
-        if (!adopted) {
-          await this.confirmNoAdoptedPlaylistStore(context);
+      for (let attempt: number = 1; ; attempt++) {
+        try {
+          const adopted: boolean = await this.hasPlaylistAdoptionMarker(this.filesDir + '/' + PLAYLIST_ADOPTION_FILE);
+          if (!adopted) {
+            await this.confirmNoAdoptedPlaylistStore(context);
+          }
+          this.usePlaylistRemovalJournal = adopted;
+          this.preparePlaylistMigration = adopted;
+          break;
+        } catch (err) {
+          hilog.warn(DOMAIN, TAG, 'saved playlist authority could not be confirmed attempt=%{public}d code=%{public}d',
+            attempt, (err as BusinessError).code ?? 0);
+          if (attempt < AUTHORITY_ATTEMPTS) {
+            await new Promise<void>((resolve): void => {
+              setTimeout((): void => resolve(), AUTHORITY_RETRY_MS);
+            });
+            continue;
+          }
+          // Refuse legacy reads and writes while the playlist authority is ambiguous.
+          this.usePlaylistRemovalJournal = true;
+          this.libraryReadUnconfirmed = true;
+          // The next init, such as the retry button, checks again instead of keeping this failure.
+          this.initPromise = undefined;
+          this.notify();
+          return;
         }
-        this.usePlaylistRemovalJournal = adopted;
-        this.preparePlaylistMigration = adopted;
-      } catch (err) {
-        // Refuse legacy reads and writes while the playlist authority is ambiguous.
-        this.usePlaylistRemovalJournal = true;
-        this.libraryReadUnconfirmed = true;
-        this.notify();
-        hilog.warn(DOMAIN, TAG, 'saved playlist authority could not be confirmed');
-        return;
       }
     }
     await this.ensureDir(this.mediaDir);
@@ -634,13 +639,13 @@ export class LibraryRepository {
     try {
       const observations: SandboxFileObservation[] = [];
       for (const entry of this.data.items.slice()) {
-        if (entry.playbackAlias.length > 0 || touched.has(entry)) {
+        // Originals in granted folders are checked by the folder scan.
+        if (entry.playbackAlias.length > 0 || isDirectMediaId(entry.id) || touched.has(entry)) {
           continue;
         }
         const id: string = entry.id;
         const path: string = entry.sandboxPath;
         const wasMissing: boolean = entry.missing;
-        const wasPrivate: boolean = entry.privateItem;
         let missing: boolean = true;
         if (path.length > 0) {
           try {
@@ -653,8 +658,7 @@ export class LibraryRepository {
           return 0;
         }
         if (missing !== wasMissing && !touched.has(entry)) {
-          observations.push({ entry: entry, id: id, path: path, wasMissing: wasMissing, wasPrivate: wasPrivate,
-            missing: missing });
+          observations.push({ entry: entry, id: id, path: path, wasMissing: wasMissing, missing: missing });
         }
       }
       if (observations.length === 0) {
@@ -672,8 +676,7 @@ export class LibraryRepository {
       for (const observation of observations) {
         const entry: MediaEntry | undefined = byId.get(observation.id);
         if (entry !== observation.entry || touched.has(entry) || entry.sandboxPath !== observation.path ||
-          entry.playbackAlias.length > 0 || entry.missing !== observation.wasMissing ||
-          entry.privateItem !== observation.wasPrivate) {
+          entry.playbackAlias.length > 0 || entry.missing !== observation.wasMissing) {
           continue;
         }
         entry.missing = observation.missing;
@@ -1796,9 +1799,6 @@ export class LibraryRepository {
       if (uri.length === 0 || entry.sourceUri !== uri) {
         continue;
       }
-      if (entry.privateItem) {
-        return entry;
-      }
       if (entry.size === size && entry.mtime === mtime && (best === undefined || best.missing)) {
         best = entry;
       }
@@ -1810,7 +1810,7 @@ export class LibraryRepository {
     let missing: MediaEntry | undefined = undefined;
     for (let i = 0; i < this.data.items.length; i++) {
       const entry: MediaEntry = this.data.items[i];
-      if (entry.playbackAlias.length > 0) {
+      if (entry.playbackAlias.length > 0 || isDirectMediaId(entry.id)) {
         continue;
       }
       if (entry.size !== size || (entry.fileName !== fileName &&
@@ -1846,9 +1846,6 @@ export class LibraryRepository {
         return blocker;
       }
       const entry: MediaEntry | undefined = this.data.items.find((item: MediaEntry) => item.id === id);
-      if (entry?.privateItem === true) {
-        return 'private';
-      }
       if ((entry !== undefined && entry.sandboxPath !== sandboxPath) ||
         this.data.items.some((item: MediaEntry) => item.id !== id && item.sandboxPath === sandboxPath)) {
         return 'conflict';
@@ -1883,10 +1880,6 @@ export class LibraryRepository {
       const existing: MediaEntry | undefined = playlistSource ?
         this.matchPlaylistMedia(entry.sourceUri, entry.size, entry.mtime) :
         (deduplicate ? this.matchImport(entry.fileName, entry.size, entry.sourceUri) : byId);
-      if (playlistSource && existing?.privateItem === true) {
-        result.error = 'unavailable';
-        return result;
-      }
       if (deduplicate && existing !== undefined && !existing.missing) {
         result.duplicate = true;
         result.entry = cloneEntry(existing);
@@ -1922,7 +1915,7 @@ export class LibraryRepository {
           this.sandboxValidationChanges?.add(latest);
           this.replaceMediaFile(latest, entry);
           result.entry = cloneEntry(latest);
-          if (!latest.privateItem && oldThumbnail !== latest.thumbPath &&
+          if (oldThumbnail !== latest.thumbPath &&
             this.isGeneratedThumbnail(oldThumbnail, latest.id)) {
             this.pendingFileCleanup.add(oldThumbnail);
             await this.cleanPendingFiles();
@@ -1954,6 +1947,65 @@ export class LibraryRepository {
       target.thumbPath = '';
     }
     target.missing = false;
+  }
+
+  /**
+   * Mirrors the originals in granted folders. Records are never removed here, so a folder that is
+   * granted again gets its history back. Only paths the scan really covered can become missing.
+   */
+  syncReferences(found: MediaEntry[], covered: (path: string) => boolean): void {
+    // The newest scan runs last, so it also wins after a restore.
+    if (this.deferDuringRestore((): void => this.syncReferences(found, covered)) || !this.isReady()) {
+      return;
+    }
+    const byId: Map<string, MediaEntry> = new Map<string, MediaEntry>();
+    for (const entry of found) {
+      byId.set(entry.id, entry);
+    }
+    let changed: boolean = false;
+    for (const entry of this.data.items) {
+      if (!isDirectMediaId(entry.id)) {
+        continue;
+      }
+      const source: MediaEntry | undefined = byId.get(entry.id);
+      byId.delete(entry.id);
+      if (source === undefined) {
+        if (!entry.missing && covered(entry.sandboxPath)) {
+          this.sandboxValidationChanges?.add(entry);
+          entry.missing = true;
+          changed = true;
+        }
+        continue;
+      }
+      if (!entry.missing && this.sameMetadataSource(entry, source)) {
+        continue;
+      }
+      if (!this.sameMetadataSource(entry, source)) {
+        const oldThumbnail: string = entry.thumbPath;
+        this.replaceMediaFile(entry, source);
+        entry.durationMs = 0;
+        entry.positionMs = 0;
+        entry.completed = false;
+        if (this.isGeneratedThumbnail(oldThumbnail, entry.id)) {
+          this.pendingFileCleanup.add(oldThumbnail);
+        }
+      }
+      entry.missing = false;
+      changed = true;
+    }
+    byId.forEach((entry: MediaEntry): void => {
+      this.data.items.push(entry);
+      changed = true;
+    });
+    if (changed) {
+      this.queueSave();
+      this.notify();
+      if (this.pendingFileCleanup.size > 0) {
+        this.enqueueWrite<void>((): Promise<void> => this.cleanPendingFiles()).catch((): void => {
+          hilog.warn(DOMAIN, TAG, 'replaced thumbnail cleanup failed');
+        });
+      }
+    }
   }
 
   addEntry(entry: MediaEntry): void {
@@ -2105,7 +2157,7 @@ export class LibraryRepository {
   }
 
   private retireLegacyThumbnail(library: LibraryData, entry: MediaEntry): void {
-    if (!entry.privateItem && this.isLegacyThumbnail(entry.thumbPath, entry.id) &&
+    if (this.isLegacyThumbnail(entry.thumbPath, entry.id) &&
       !library.thumbnailCleanup.some((file: ThumbnailCleanup): boolean => file.path === entry.thumbPath)) {
       library.thumbnailCleanup.push(new ThumbnailCleanup(entry.thumbPath, entry.id));
     }
@@ -2174,7 +2226,7 @@ export class LibraryRepository {
         if (!requested.has(entry.thumbPath)) {
           continue;
         }
-        if (entry.privateItem || !evictLinked || !this.isGeneratedThumbnail(entry.thumbPath, entry.id)) {
+        if (!evictLinked || !this.isGeneratedThumbnail(entry.thumbPath, entry.id)) {
           blocked.add(entry.thumbPath);
         } else if (mayRemove(entry.thumbPath)) {
           managed.add(entry.thumbPath);
@@ -2244,8 +2296,7 @@ export class LibraryRepository {
         return result;
       }
       const index: number = this.data.items.findIndex((item: MediaEntry) => item.id === entryId);
-      if (index < 0 || this.data.items[index].privateItem ||
-        (accepts !== undefined && !accepts(this.data.items[index]))) {
+      if (index < 0 || (accepts !== undefined && !accepts(this.data.items[index]))) {
         result.error = 'missing';
         return result;
       }
@@ -2263,9 +2314,13 @@ export class LibraryRepository {
       }
       this.data.thumbnailCleanup = changes.thumbnailCleanup;
       const latest: MediaEntry | undefined = this.data.items.find((item: MediaEntry) => item.id === entryId);
-      if (latest !== undefined) {
-        edit(latest);
+      // A folder scan may have replaced the file while the write was pending.
+      if (latest === undefined || (accepts !== undefined && !accepts(latest))) {
+        result.error = 'missing';
+        this.queueSave();
+        return result;
       }
+      edit(latest);
       result.previous = previous;
       this.notify();
       return result;
@@ -2337,57 +2392,6 @@ export class LibraryRepository {
       }
     }
     return false;
-  }
-
-  setPrivateAndWait(ids: string[], privateItem: boolean): Promise<PrivateMediaChange> {
-    const selected: Set<string> = new Set<string>(ids);
-    return this.enqueueWrite<PrivateMediaChange>(async (): Promise<PrivateMediaChange> => {
-      const result: PrivateMediaChange = new PrivateMediaChange();
-      result.error = this.writeBlocker();
-      if (result.error.length > 0) {
-        return result;
-      }
-      const changes: LibraryData = this.stageLibrary();
-      const changedIds: Set<string> = new Set<string>();
-      for (let i = 0; i < changes.items.length; i++) {
-        const item: MediaEntry = changes.items[i];
-        if (selected.has(item.id) && item.privateItem !== privateItem) {
-          const updated: MediaEntry = cloneEntry(item);
-          updated.privateItem = privateItem;
-          changes.items[i] = updated;
-          changedIds.add(item.id);
-        }
-      }
-      if (changedIds.size === 0) {
-        result.ok = true;
-        return result;
-      }
-      if (!(await this.tryWriteData(changes))) {
-        result.error = 'save';
-        return result;
-      }
-      for (let i = 0; i < this.data.items.length; i++) {
-        if (changedIds.has(this.data.items[i].id)) {
-          const entry: MediaEntry = this.data.items[i];
-          this.sandboxValidationChanges?.add(entry);
-          entry.privateItem = privateItem;
-          result.changed++;
-        }
-      }
-      result.ok = true;
-      this.notify();
-      return result;
-    });
-  }
-
-  privateItems(): MediaEntry[] {
-    const result: MediaEntry[] = [];
-    for (let i = 0; i < this.data.items.length; i++) {
-      if (this.data.items[i].privateItem) {
-        result.push(cloneEntry(this.data.items[i]));
-      }
-    }
-    return result;
   }
 
   markOpened(id: string): void {
@@ -2464,7 +2468,7 @@ export class LibraryRepository {
 
   async clearThumbnails(): Promise<void> {
     const paths: string[] = this.data.items.filter((entry: MediaEntry): boolean =>
-      !entry.privateItem && this.isGeneratedThumbnail(entry.thumbPath, entry.id))
+      this.isGeneratedThumbnail(entry.thumbPath, entry.id))
       .map((entry: MediaEntry): string => entry.thumbPath);
     for (let index: number = 0; index < paths.length && this.metadataWorkReady(); index += 16) {
       await this.reclaimGeneratedThumbnails(paths.slice(index, index + 16), true, (_path: string): boolean => true);
@@ -2482,7 +2486,7 @@ export class LibraryRepository {
       const selected: Set<string> = new Set<string>();
       for (let i = 0; i < this.data.items.length; i++) {
         const entry: MediaEntry = this.data.items[i];
-        if (!entry.privateItem && requested.has(entry.id)) {
+        if (requested.has(entry.id) && !isDirectMediaId(entry.id)) {
           selected.add(entry.id);
         }
       }
@@ -2735,7 +2739,7 @@ export class LibraryRepository {
   canImportPlaylistEntry(entry: MediaEntry): boolean {
     return entry.id.length > 0 && canUseInPlaylistFile(entry) &&
       (entry.mediaType === MediaType.VIDEO || entry.mediaType === MediaType.AUDIO) &&
-      pathInside(entry.sandboxPath, this.mediaDir);
+      (isDirectMediaId(entry.id) || pathInside(entry.sandboxPath, this.mediaDir));
   }
 
   commitImportedPlaylist(name: string, ids: string[],
@@ -2798,7 +2802,7 @@ export class LibraryRepository {
       if (linkDrafts.size > 0) {
         for (const item of this.data.items) {
           const alias: string = item.playbackAlias;
-          if (alias.length > 0 && (item.privateItem || !byAlias.has(alias))) {
+          if (alias.length > 0 && !byAlias.has(alias)) {
             byAlias.set(alias, item);
           }
         }
@@ -2816,7 +2820,7 @@ export class LibraryRepository {
           continue;
         }
         const existing: MediaEntry | undefined = byAlias.get(link.alias);
-        if (existing?.privateItem === true || existing?.missing === true) {
+        if (existing?.missing === true) {
           continue;
         }
         attempted.add(link.alias);
@@ -2859,7 +2863,7 @@ export class LibraryRepository {
       for (const id of requested) {
         if (linkDrafts.has(id)) {
           const entry: MediaEntry | undefined = saved.get(id);
-          if (entry === undefined || entry.privateItem || entry.missing) {
+          if (entry === undefined || entry.missing) {
             result.unavailableIds.push(id);
           } else {
             matched.add(entry.id);
@@ -3072,7 +3076,7 @@ export class LibraryRepository {
       }
       const index: number = this.data.items.findIndex((entry: MediaEntry): boolean => entry.id === expected.id);
       const entry: MediaEntry | undefined = this.data.items[index];
-      if (entry === undefined || entry.privateItem || entry.missing || entry.sandboxPath !== expected.sandboxPath ||
+      if (entry === undefined || entry.missing || entry.sandboxPath !== expected.sandboxPath ||
         entry.playbackAlias !== expected.playbackAlias || entry.fingerprint !== expected.fingerprint ||
         (behavior !== undefined && normalizeCompletionOverride(behavior) === undefined)) {
         return false;
@@ -3214,9 +3218,7 @@ export class LibraryRepository {
   private availablePlaylistMembers(requested: string[]): string[] {
     const present: Set<string> = new Set<string>();
     for (const item of this.data.items) {
-      if (!this.usePlaylistRemovalJournal || !item.privateItem) {
-        present.add(item.id);
-      }
+      present.add(item.id);
     }
     return Array.from(new Set<string>(requested)).filter((id: string): boolean => present.has(id));
   }

@@ -7,6 +7,7 @@ import { PlaybackSessionService } from '../core/session/PlaybackSessionService';
 import { F6_PROBE_ENABLED, SessionProbe } from '../core/session/SessionProbe';
 import { QueueRetentionStore } from '../data/QueueRetentionStore';
 import { SettingsRepository, ThemeMode } from '../data/SettingsRepository';
+import { DirectThumbnailService } from '../features/folders/DirectThumbnailService';
 import { MetadataService } from '../features/library/MetadataService';
 import { PlaybackDiagnosticExport } from '../features/player/PlaybackDiagnosticExport';
 import { WINDOW_PLAYBACK_STORAGE_KEY, WindowPlaybackAdmission } from '../features/player/WindowPlaybackAdmission';
@@ -129,6 +130,7 @@ export default class EntryAbility extends UIAbility {
     }
     this.updateWindowTheme();
     MetadataService.instance().setForeground(true);
+    DirectThumbnailService.instance().setForeground(true);
     if (this.contentLoaded) {
       LockNavigator.ensure(this.uiContext());
     }
@@ -138,6 +140,7 @@ export default class EntryAbility extends UIAbility {
   onBackground(): void {
     hilog.info(DOMAIN, TAG, '%{public}s', 'Ability onBackground');
     MetadataService.instance().setForeground(false);
+    DirectThumbnailService.instance().setForeground(false);
     PrivacyWindow.setForeground(false);
     this.playlistProtectionWindow?.suspend();
     PlaybackSessionService.getInstance().onAppBackground();

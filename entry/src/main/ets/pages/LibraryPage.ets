@@ -5,48 +5,29 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 import { PerformanceTier, thumbnailPrefetchLimit } from '../core/performance/AdaptivePolicy';
 import {
   allowsTmdbMatch,
-  canUseInPlaylistFile,
-  Collection,
-  CollectionOpResult,
   LibraryRepository,
   MediaDeleteResult,
   MediaEntry,
-  MediaType,
-  Playlist,
-  PlaylistCreateResult,
-  PlaylistImportCommit,
-  PrivateMediaChange
+  MediaType
 } from '../data/LibraryRepository';
 import { ListViewMode, SettingsRepository, SortMode } from '../data/SettingsRepository';
-import { QueueRetentionStore, RetainedQueue, RetainedQueueAvailability } from '../data/QueueRetentionStore';
+import { isDirectMediaId } from '../features/folders/DirectMedia';
+import { addFolder } from '../features/folders/FolderPicker';
+import { FoldersView } from '../features/folders/FoldersView';
 import { ImportService } from '../features/library/ImportService';
 import { MetadataService } from '../features/library/MetadataService';
 import { CoverApplyResult, NfoApplyResult, NfoService } from '../features/library/NfoService';
 import { TmdbBatchPanel } from '../features/library/TmdbBatchPanel';
 import { TmdbMatchPanel } from '../features/library/TmdbPanels';
-import {
-  PlaylistFailure,
-  PlaylistFileService,
-  PlaylistImportResult
-} from '../features/library/PlaylistFileService';
-import { PlaylistImportPreview } from '../features/library/PlaylistImportPreview';
 import { LibraryPlayback, PlaybackPresentation } from '../features/library/PlaybackHandoff';
-import { COMPLETION_BEHAVIORS, completionOverrideIndex, completionOverrideLabel, completionOverrideOptions } from
-  '../features/settings/SettingsCatalog';
 import { MediaCard } from '../features/library/components/MediaCard';
 import { PosterCard } from '../features/library/components/PosterCard';
 import { PosterDataSource } from '../features/library/components/PosterDataSource';
 import { RECENT_PAGE_SIZE, RecentKey, RecentLibraryIndex, RecentListWindow } from '../features/library/RecentLibraryIndex';
-import { PrivateMediaService } from '../features/privacy/PrivateMediaService';
-import { PrivacyLockService } from '../features/privacy/PrivacyLockService';
-import { PlaylistLockPanel } from '../features/privacy/PlaylistLockPanel';
-import { PLAYLIST_PROTECTION_CONTROLS, PlaylistLockWindow } from '../features/privacy/PlaylistLockWindow';
 import { NetworkConsentError } from '../features/privacy/NetworkConsentHttp';
 import { ShareError, ShareResult, ShareService } from '../features/share/ShareService';
 import {
   filterByMode,
-  formatDate,
-  isContinueWatching,
   matchesQuery,
   sortEntries
 } from '../features/library/Formatters';
@@ -58,17 +39,16 @@ import {
 } from '../theme/Tokens';
 
 const DOMAIN: number = 0x0000;
+const FOLDERS_MODE: number = 6;
 const TAG: string = 'LibraryPage';
 const POSTER_ENTER_WINDOW_MS: number = 600;
 const POSTER_SKELETON_CELLS: number[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 const RECENT_PAGE_PREFETCH: number = 10;
 
-/** Empty-state action slot: import CTA, playlist CTA, or no button. */
+/** Empty-state action slot: folder CTA or no button. */
 enum EmptyAction {
-  IMPORT = 0,
-  NEW_PLAYLIST = 1,
-  NEW_COLLECTION = 2,
-  NONE = 3
+  ADD_FOLDER = 0,
+  NONE = 1
 }
 
 @Component
@@ -78,16 +58,10 @@ export struct LibraryPage {
   @State private entries: MediaEntry[] = [];
   @State private visibleEntries: MediaEntry[] = [];
   @State private recentListPaged: boolean = false;
-  @State private playlistsValue: Playlist[] = [];
-  @State private lockedPlaylistIds: string[] = [];
-  @State private playlistProtectionId: string = '';
-  @State private playlistProtectionEnroll: boolean = false;
-  private playlistProtectionWindow: PlaylistLockWindow | undefined = undefined;
-  private readonly dismissPlaylistProtection: () => void = (): void => { this.playlistProtectionId = ''; };
-  private playlistProtectionRead: number = 0;
-  private playlistProtectionVisible: boolean = false;
-  @State private collectionsValue: Collection[] = [];
-  @State private mode: number = 0;
+  /** FOLDERS_MODE lists granted folders; other modes filter library items. */
+  @State private mode: number = FOLDERS_MODE;
+  @State private folderOpen: boolean = false;
+  @Prop tabActive: boolean = false;
   @State private searchText: string = '';
   @State private query: string = '';
   @State private sortMode: string = SortMode.RECENT_ADDED;
@@ -96,41 +70,15 @@ export struct LibraryPage {
   @StorageProp('performance.tier') @Watch('onPerformanceTierChanged')
   private performanceTier: PerformanceTier = PerformanceTier.MEDIUM;
   @State private libraryReady: boolean = false;
-  @StorageProp('queue.retention.revision') @Watch('refreshRetainedQueue') retainedQueueRevision: number = 0;
-  @StorageProp('privacy.locked') @Watch('refreshRetainedQueue') retainedQueueLocked: boolean = false;
-  @StorageProp('privacy.background.seq') @Watch('refreshRetainedQueue') retainedQueueBackground: number = 0;
-  @State private retainedQueueCount: number = 0;
-  @State private retainedQueueSkipped: number = 0;
-  @State private retainedQueueCorrupt: boolean = false;
-  @State private retainedQueueBusy: boolean = false;
   @State private posterEnterWindow: boolean = false;
   @State private selectionMode: boolean = false;
   @State private selectedIds: string[] = [];
   @State private deletingEntries: boolean = false;
-  @State private privateBusy: boolean = false;
-  @State private activePlaylistId: string = '';
-  @State private activePlaylistName: string = '';
-  @State private playlistCompletionIndex: number = 0;
-  @State private playlistCompletionSaving: boolean = false;
-  @State private activeCollectionId: string = '';
-  @State private activeCollectionName: string = '';
   @State private nfoBusy: boolean = false;
   @State private coverBusy: boolean = false;
   @State private showCoverPicker: boolean = false;
   @State private tmdbEntryId: string = '';
   @State private tmdbBatchIds: string[] = [];
-  @State private showCreate: boolean = false;
-  @State private showAddTo: boolean = false;
-  @State private showAddToCollection: boolean = false;
-  @State private collectionBusy: boolean = false;
-  @State private createRename: boolean = false;
-  @State private createThenAdd: boolean = false;
-  @State private createCollection: boolean = false;
-  /** Shared name field for the playlist/collection create-or-rename dialog. */
-  @State private playlistName: string = '';
-  @State private playlistFileBusy: boolean = false;
-  @State private playlistPreview: PlaylistImportResult | undefined = undefined;
-  private visibleLibraryIds: Set<string> = new Set<string>();
   @State private contentOpacity: number = 0;
   /**
    * Bumped when this page becomes visible again (e.g. returning from the
@@ -138,16 +86,13 @@ export struct LibraryPage {
    * cheap moment to rebuild them with the latest resume progress.
    */
   @State private visibilityEpoch: number = 0;
-  onOpenFiles: () => void = (): void => {};
   presentRootPlayback: PlaybackPresentation | undefined = undefined;
 
   private repo: LibraryRepository = LibraryRepository.instance();
   private settings: SettingsRepository = SettingsRepository.instance();
   private importService: ImportService = ImportService.instance();
-  private playlistFiles: PlaylistFileService = PlaylistFileService.instance();
   private metadata: MetadataService = MetadataService.instance();
   private nfoService: NfoService = NfoService.instance();
-  private privateMedia: PrivateMediaService = PrivateMediaService.instance();
   private posterSource: PosterDataSource = new PosterDataSource();
   private recentSource: PosterDataSource = new PosterDataSource();
   private recentIndex: RecentLibraryIndex = RecentLibraryIndex.instance();
@@ -160,31 +105,13 @@ export struct LibraryPage {
   private thumbnailViewportKey: string = '';
   private thumbnailFirst: number = 0;
   private thumbnailLast: number = 11;
-  /** Invalidates an in-flight create/rename when the dialog is
-   * reopened or cancelled, so a late write cannot close a newer dialog. */
-  private createToken: number = 0;
-  private playlistCreateToken: number = -1;
-  private playlistCreateName: string = '';
-  private playlistCreateMembers: string[] = [];
-  /** Identifies the current add panel and its selection. */
-  private addToken: number = 0;
-  private playlistWriteBusy: boolean = false;
   /** False after aboutToDisappear; async callbacks must not touch UI state. */
   private pageAlive: boolean = true;
-  private retentionVisible: boolean = false;
-  private retentionRead: number = 0;
-  private retainedAvailability: RetainedQueueAvailability | undefined = undefined;
-  private verifiedRetainedIds: string[] = [];
   private foldable: boolean = false;
   private deviceType: string = '';
 
   aboutToAppear(): void {
     this.pageAlive = true;
-    if (PLAYLIST_PROTECTION_CONTROLS) {
-      this.playlistProtectionWindow = PlaylistLockWindow.fromContext(this.getUIContext());
-      this.playlistProtectionWindow?.track(this.dismissPlaylistProtection);
-    }
-    this.collectionBusy = false;
     const context: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
     this.settings.initSync(context);
     this.importService.setContext(context);
@@ -246,21 +173,11 @@ export struct LibraryPage {
     // lock); invalidate their UI callbacks so they cannot toast or update
     // detached component state. The repository step itself still completes.
     this.pageAlive = false;
-    this.dismissPlaylistProtection();
-    this.playlistProtectionWindow?.remove(this.dismissPlaylistProtection);
-    this.playlistProtectionWindow = undefined;
-    this.playlistProtectionVisible = false;
-    this.playlistProtectionRead++;
     this.recentWindow = undefined;
     this.recentSource.setItems([]);
-    this.retentionVisible = false;
-    this.retentionRead++;
     this.showThumbnailArea(false);
     this.tmdbEntryId = '';
     this.tmdbBatchIds = [];
-    this.playlistPreview = undefined;
-    this.createToken++;
-    this.addToken++;
     this.repo.removeListener(this.libraryListener);
     this.settings.removeListener(this.settingsListener);
     if (this.searchTimer >= 0) {
@@ -270,82 +187,6 @@ export struct LibraryPage {
     if (this.posterEnterTimer >= 0) {
       clearTimeout(this.posterEnterTimer);
       this.posterEnterTimer = -1;
-    }
-  }
-
-  private refreshRetainedQueue(): void {
-    this.readRetainedQueue(false);
-  }
-
-  private readRetainedQueue(onlyIfChanged: boolean): void {
-    if (!this.pageAlive || !this.libraryReady || !this.retentionVisible ||
-      PrivacyLockService.instance().foregroundSession() < 0) {
-      this.retentionRead++;
-      this.retainedAvailability = undefined;
-      this.verifiedRetainedIds = [];
-      this.retainedQueueCount = 0;
-      this.retainedQueueSkipped = 0;
-      this.retainedQueueCorrupt = false;
-      return;
-    }
-    const store: QueueRetentionStore = QueueRetentionStore.instance();
-    const availability: RetainedQueueAvailability = store.availability();
-    const previous: RetainedQueueAvailability | undefined = this.retainedAvailability;
-    if (onlyIfChanged && availability.matches(previous)) {
-      return;
-    }
-    const read: number = ++this.retentionRead;
-    this.retainedAvailability = availability;
-    this.verifiedRetainedIds = this.verifiedRetainedIds.filter((id: string): boolean =>
-      availability.sameSource(id, previous));
-    this.retainedQueueCount = this.verifiedRetainedIds.length;
-    this.retainedQueueSkipped = availability.skipped;
-    this.retainedQueueCorrupt = availability.corrupt;
-    if (availability.count === 0) {
-      return;
-    }
-    const active = (): boolean => this.pageAlive && this.retentionVisible && read === this.retentionRead;
-    store.restore(active).then((queue: RetainedQueue | undefined): void => {
-      if (active() && queue !== undefined) {
-        this.applyRetainedQueueSummary(queue);
-      }
-    });
-  }
-
-  private applyRetainedQueueSummary(queue: RetainedQueue): void {
-    this.verifiedRetainedIds = queue.ids;
-    this.retainedQueueCount = queue.ids.length;
-    this.retainedQueueSkipped = queue.skipped;
-    this.retainedQueueCorrupt = queue.corrupt;
-  }
-
-  private async playRetainedQueue(): Promise<void> {
-    if (this.retainedQueueBusy || !this.pageAlive || !this.retentionVisible) {
-      return;
-    }
-    this.retainedQueueBusy = true;
-    const read: number = this.retentionRead;
-    const active = (): boolean => this.pageAlive && this.retentionVisible;
-    try {
-      const queue: RetainedQueue | undefined = await QueueRetentionStore.instance().restore(active);
-      if (!active() || queue === undefined) {
-        return;
-      }
-      if (read === this.retentionRead) {
-        this.retentionRead++;
-        this.applyRetainedQueueSummary(queue);
-      }
-      if (queue.ids.length > 0 && !await LibraryPlayback.resumeQueue(this.getUIContext(), queue) && active()) {
-        this.toast($r('app.string.queue_retention_restore_failed'));
-      }
-    } catch (err) {
-      if (active()) {
-        this.toast($r('app.string.queue_retention_restore_failed'));
-      }
-    } finally {
-      if (this.pageAlive) {
-        this.retainedQueueBusy = false;
-      }
     }
   }
 
@@ -410,45 +251,18 @@ export struct LibraryPage {
     this.posterEnterWindow = false;
   }
 
+  /** Folder files that are gone or no longer granted keep their record, but are not listed. */
+  private listed(entry: MediaEntry): boolean {
+    return !entry.missing || !isDirectMediaId(entry.id);
+  }
+
   private refresh(): void {
-    // Private items are hidden at the data boundary of this page: list, search,
-    // recent, continue-watching, favorites and playlist details all derive from
-    // this filtered array (or skip private ids in playlistEntries()).
     const hadVisible: boolean = this.visibleEntries.length > 0;
-    this.entries = this.privateMedia.visible(this.repo.items());
-    this.readRetainedQueue(true);
-    this.visibleLibraryIds = new Set<string>();
-    for (let i = 0; i < this.entries.length; i++) {
-      this.visibleLibraryIds.add(this.entries[i].id);
-    }
-    this.playlistsValue = this.repo.playlists();
-    this.refreshLockedPlaylists();
-    this.collectionsValue = this.repo.collections();
-    if (this.activePlaylistId.length > 0) {
-      const playlist: Playlist | undefined = this.repo.findPlaylist(this.activePlaylistId);
-      if (playlist === undefined) {
-        this.activePlaylistId = '';
-        this.activePlaylistName = '';
-      } else {
-        this.activePlaylistName = playlist.name;
-        this.playlistCompletionIndex = completionOverrideIndex(playlist.completionBehavior);
-      }
-    }
-    if (this.activeCollectionId.length > 0) {
-      const collection: Collection | undefined = this.repo.findCollection(this.activeCollectionId);
-      if (collection === undefined) {
-        this.activeCollectionId = '';
-        this.activeCollectionName = '';
-      } else {
-        this.activeCollectionName = collection.name;
-      }
-    }
+    this.entries = this.repo.items().filter((entry: MediaEntry): boolean => this.listed(entry));
     const keptSelection: string[] = [];
     for (let i = 0; i < this.selectedIds.length; i++) {
       const selected: MediaEntry | undefined = this.repo.findEntry(this.selectedIds[i]);
-      // A hidden/private item must not keep an actionable selection behind
-      // the filtered library view.
-      if (selected !== undefined && !selected.privateItem) {
+      if (selected !== undefined && this.listed(selected)) {
         keptSelection.push(this.selectedIds[i]);
       }
     }
@@ -460,28 +274,8 @@ export struct LibraryPage {
   }
 
   private rebuildVisible(): void {
-    if (this.mode === 5) {
-      this.visibleEntries = this.activeCollectionId.length > 0 ?
-        this.collectionEntries(this.activeCollectionId) : [];
-      this.syncPosterSource();
-      return;
-    }
-    if (this.mode === 4) {
-      if (this.activePlaylistId.length > 0) {
-        let list: MediaEntry[] = this.playlistEntries();
-        if (this.query.trim().length > 0) {
-          const filtered: MediaEntry[] = [];
-          for (let i = 0; i < list.length; i++) {
-            if (matchesQuery(list[i], this.query)) {
-              filtered.push(list[i]);
-            }
-          }
-          list = filtered;
-        }
-        this.visibleEntries = list;
-      } else {
-        this.visibleEntries = [];
-      }
+    if (this.mode === FOLDERS_MODE) {
+      this.visibleEntries = [];
       this.syncPosterSource();
       return;
     }
@@ -496,13 +290,13 @@ export struct LibraryPage {
       }
       list = filtered;
     }
-    this.visibleEntries = sortEntries(list, this.sortMode);
+    this.visibleEntries = sortEntries(list, this.mode === 1 ? SortMode.LAST_PLAYED : this.sortMode);
     this.syncPosterSource();
   }
 
   /**
    * LazyForEach only re-diffs keys when its data source notifies. The poster
-   * key includes the fields that change card content (favorite, missing,
+   * key includes the fields that change card content (missing,
    * selection, visibility epoch), so a reload re-creates just those cards.
    */
   private syncPosterSource(): void {
@@ -632,22 +426,21 @@ export struct LibraryPage {
 
   private showThumbnailArea(visible: boolean): void {
     this.thumbnailAreaVisible = visible;
-    this.metadata.setLibraryVisible(visible);
+    this.metadata.setLibraryVisible(visible && this.mode !== FOLDERS_MODE);
     if (visible) {
       this.syncThumbnailViewport(false);
     }
   }
 
   private thumbnailViewportKind(): string {
-    return this.mode === 4 ? 'playlist' : (this.mode === 5 ? 'collection' : this.viewMode);
+    return this.viewMode;
   }
 
   private syncThumbnailViewport(moved: boolean): void {
-    if (!this.pageAlive || !this.thumbnailAreaVisible || !this.libraryReady) {
+    if (!this.pageAlive || !this.thumbnailAreaVisible || !this.libraryReady || this.mode === FOLDERS_MODE) {
       return;
     }
-    const key: string = this.thumbnailViewportKind() + '|' + this.mode + '|' + this.activePlaylistId + '|' +
-      this.activeCollectionId + '|' + this.sortMode + '|' + this.query;
+    const key: string = this.thumbnailViewportKind() + '|' + this.mode + '|' + this.sortMode + '|' + this.query;
     if (this.thumbnailViewportKey !== key) {
       this.thumbnailViewportKey = key;
       this.thumbnailFirst = 0;
@@ -670,81 +463,11 @@ export struct LibraryPage {
     }
   }
 
-  /** Count only entries that are visible (not private) for playlist cards. */
-  private visiblePlaylistCount(playlist: Playlist): number {
-    let count: number = 0;
-    for (let i = 0; i < playlist.itemIds.length; i++) {
-      if (this.visibleLibraryIds.has(playlist.itemIds[i])) {
-        count++;
-      }
-    }
-    return count;
-  }
-
-  /** Count only entries that are visible (not private) for collection cards. */
-  private visibleCollectionCount(collection: Collection): number {
-    let count: number = 0;
-    for (let i = 0; i < collection.itemIds.length; i++) {
-      if (this.visibleLibraryIds.has(collection.itemIds[i])) {
-        count++;
-      }
-    }
-    return count;
-  }
-
-  /**
-   * L-10 privacy: collection detail resolves ids against the visible library,
-   * so private entries never render (and private-only collections look empty).
-   */
-  private collectionEntries(collectionId: string): MediaEntry[] {
-    const collection: Collection | undefined = this.repo.findCollection(collectionId);
-    if (collection === undefined) {
-      return [];
-    }
-    const resolved: MediaEntry[] = this.repo.entriesByIds(collection.itemIds);
-    const result: MediaEntry[] = [];
-    for (let i = 0; i < resolved.length; i++) {
-      if (!resolved[i].privateItem && this.visibleLibraryIds.has(resolved[i].id)) {
-        result.push(resolved[i]);
-      }
-    }
-    return result;
-  }
-
-  private playlistEntries(): MediaEntry[] {
-    const playlist: Playlist | undefined = this.repo.findPlaylist(this.activePlaylistId);
-    if (playlist === undefined) {
-      return [];
-    }
-    const resolved: MediaEntry[] = this.repo.entriesByIds(playlist.itemIds);
-    const result: MediaEntry[] = [];
-    for (let i = 0; i < resolved.length; i++) {
-      if (!resolved[i].privateItem) {
-        result.push(resolved[i]);
-      }
-    }
-    return result;
-  }
-
-  private continueEntries(): MediaEntry[] {
-    if (!this.settings.settings.continueWatching || this.mode !== 0 || this.activePlaylistId.length > 0) {
-      return [];
-    }
-    const list: MediaEntry[] = [];
-    for (let i = 0; i < this.entries.length; i++) {
-      if (isContinueWatching(this.entries[i])) {
-        list.push(this.entries[i]);
-      }
-    }
-    const sorted: MediaEntry[] = sortEntries(list, SortMode.LAST_PLAYED);
-    return sorted.slice(0, 6);
-  }
-
   private cardKey(prefix: string, entry: MediaEntry): string {
     // Do not include positionMs: playback progress is written every 5 s and
     // would otherwise rebuild every card in the list. Progress is refreshed
     // once when the library page becomes visible again (visibilityEpoch).
-    return prefix + entry.id + '|' + entry.thumbPath + '|' + entry.favorite + '|' +
+    return prefix + entry.id + '|' + entry.thumbPath + '|' +
       entry.metadataState + '|' + entry.thumbnailState + '|' + entry.durationMs + '|' + entry.title + '|' + entry.size + '|' +
       entry.year + '|' + entry.rating + '|' + entry.genre + '|' + entry.plot + '|' +
       entry.completed + '|' + entry.missing + '|' + this.visibilityEpoch;
@@ -758,14 +481,7 @@ export struct LibraryPage {
     return this.selectedIds.indexOf(id) >= 0;
   }
 
-  private inListDetail(): boolean {
-    return this.activePlaylistId.length > 0 || this.activeCollectionId.length > 0;
-  }
-
   private toggleSelection(entry: MediaEntry): void {
-    if (this.inListDetail()) {
-      return;
-    }
     this.selectionMode = true;
     const index: number = this.selectedIds.indexOf(entry.id);
     if (index >= 0) {
@@ -783,7 +499,7 @@ export struct LibraryPage {
     this.syncPosterSource();
   }
 
-  private async playEntry(entry: MediaEntry, list: MediaEntry[], persistentPlaylistId: string = ''): Promise<void> {
+  private async playEntry(entry: MediaEntry, list: MediaEntry[]): Promise<void> {
     if (entry.mediaType === MediaType.SUBTITLE || entry.mediaType === MediaType.OTHER) {
       this.toast($r('app.string.subtitle_not_playable'));
       return;
@@ -804,11 +520,8 @@ export struct LibraryPage {
       queue = [entry];
     }
     try {
-      const opened: boolean = persistentPlaylistId.length > 0 ?
-        found && this.activePlaylistId === persistentPlaylistId &&
-          await LibraryPlayback.launchPlaylist(this.getUIContext(), queue, entry, persistentPlaylistId) :
-        await LibraryPlayback.launch(this.getUIContext(), queue, entry, '', (): boolean => this.pageAlive,
-          entry.mediaType === MediaType.VIDEO && entry.playbackAlias.length === 0 && !entry.privateItem ?
+      const opened: boolean = await LibraryPlayback.launch(this.getUIContext(), queue, entry, '', (): boolean => this.pageAlive,
+          entry.mediaType === MediaType.VIDEO && entry.playbackAlias.length === 0 ?
             this.presentRootPlayback : undefined);
       if (!opened) {
         this.toast($r('app.string.toast_playback_failed'));
@@ -817,10 +530,6 @@ export struct LibraryPage {
       this.toast(err instanceof NetworkConsentError ? $r('app.string.privacy_network_off') :
         $r('app.string.toast_playback_failed'));
     }
-  }
-
-  private toggleFavorite(entry: MediaEntry): void {
-    this.repo.toggleFavorite(entry.id);
   }
 
   private selectedEntries(): MediaEntry[] {
@@ -990,9 +699,6 @@ export struct LibraryPage {
   }
 
   private shareErrorText(error: string): Resource {
-    if (error === ShareError.PRIVATE) {
-      return $r('app.string.share_error_private');
-    }
     if (error === ShareError.NO_FILE || error === ShareError.MISSING) {
       return $r('app.string.share_error_no_file');
     }
@@ -1005,139 +711,12 @@ export struct LibraryPage {
     return $r('app.string.share_error_failed');
   }
 
-  private async markPrivateSelected(): Promise<void> {
-    if (this.privateBusy) {
-      return;
-    }
-    const ids: string[] = this.selectedIds.slice();
-    if (ids.length === 0) {
-      this.toast($r('app.string.toast_selected_none'));
-      return;
-    }
-    this.privateBusy = true;
-    try {
-      const result: PrivateMediaChange = await this.privateMedia.setPrivate(ids, true);
-      if (!this.pageAlive) {
-        return;
-      }
-      if (!result.ok) {
-        this.toast($r('app.string.library_save_failed'));
-        return;
-      }
-      if (result.changed === 0) {
-        this.toast($r('app.string.private_unchanged'));
-      } else {
-        this.toast($r('app.string.private_marked', result.changed));
-      }
-      if (this.selectedIds.length === 0) {
-        this.exitSelection();
-      }
-    } finally {
-      this.privateBusy = false;
-    }
-  }
-
-  private refreshLockedPlaylists(): void {
-    if (!PLAYLIST_PROTECTION_CONTROLS || this.playlistProtectionWindow === undefined) {
-      return;
-    }
-    const request: number = ++this.playlistProtectionRead;
-    this.repo.lockedPlaylistIds().then((ids: string[]): void => {
-      if (this.pageAlive && request === this.playlistProtectionRead) {
-        this.lockedPlaylistIds = ids;
-      }
-    }).catch((): void => {
-      if (this.pageAlive && request === this.playlistProtectionRead) {
-        this.lockedPlaylistIds = [];
-      }
-    });
-  }
-
-  private canUsePlaylistProtection(): boolean {
-    return PLAYLIST_PROTECTION_CONTROLS && this.pageAlive && this.playlistProtectionVisible && this.mode === 4 &&
-      this.playlistProtectionWindow?.isActive() === true && this.repo.playlistAuthorityReady() &&
-      PrivacyLockService.instance().foregroundSession() >= 0;
-  }
-
-  private startPlaylistProtection(id: string, enroll: boolean): void {
-    if (id.length === 0 || !this.canUsePlaylistProtection()) {
-      return;
-    }
-    this.playlistProtectionEnroll = enroll;
-    this.playlistProtectionId = id;
-  }
-
-  private openPlaylist(id: string): void {
-    const playlist: Playlist | undefined = this.repo.findPlaylist(id);
-    if (playlist === undefined) {
-      return;
-    }
-    this.activePlaylistId = id;
-    this.activePlaylistName = playlist.name;
-    this.playlistCompletionIndex = completionOverrideIndex(playlist.completionBehavior);
-    this.activeCollectionId = '';
-    this.activeCollectionName = '';
-    this.mode = 4;
-    this.rebuildVisible();
-  }
-
-  private closePlaylist(): void {
-    this.activePlaylistId = '';
-    this.activePlaylistName = '';
-    this.rebuildVisible();
-  }
-
-  private async setPlaylistCompletion(index: number): Promise<void> {
-    const id: string = this.activePlaylistId;
-    const lock: PrivacyLockService = PrivacyLockService.instance();
-    const session: number = lock.foregroundSession();
-    const active = (): boolean => this.pageAlive && this.mode === 4 && this.activePlaylistId === id &&
-      id.length > 0 && session >= 0 && lock.foregroundSession() === session;
-    if (this.playlistCompletionSaving || index < 0 || index > COMPLETION_BEHAVIORS.length || !active()) {
-      return;
-    }
-    this.playlistCompletionSaving = true;
-    try {
-      const saved: boolean = await this.repo.setPlaylistCompletionBehavior(id,
-        index === 0 ? undefined : COMPLETION_BEHAVIORS[index - 1], active);
-      if (active()) {
-        this.playlistCompletionIndex = completionOverrideIndex(this.repo.findPlaylist(id)?.completionBehavior);
-        if (!saved) {
-          this.toast($r('app.string.library_save_failed'));
-        }
-      }
-    } finally {
-      this.playlistCompletionSaving = false;
-    }
-  }
-
-  private openCollection(id: string): void {
-    const collection: Collection | undefined = this.repo.findCollection(id);
-    if (collection === undefined) {
-      return;
-    }
-    this.activeCollectionId = id;
-    this.activeCollectionName = collection.name;
-    this.activePlaylistId = '';
-    this.activePlaylistName = '';
-    this.mode = 5;
-    this.rebuildVisible();
-  }
-
-  private closeCollection(): void {
-    this.activeCollectionId = '';
-    this.activeCollectionName = '';
-    this.rebuildVisible();
-  }
-
   private selectMode(index: number): void {
     this.mode = index;
-    this.activePlaylistId = '';
-    this.activePlaylistName = '';
-    this.activeCollectionId = '';
-    this.activeCollectionName = '';
+    this.folderOpen = false;
     this.exitSelection();
     this.rebuildVisible();
+    this.showThumbnailArea(this.thumbnailAreaVisible);
   }
 
   private changeSort(mode: string): void {
@@ -1222,7 +801,7 @@ export struct LibraryPage {
     // card to rebuild. Progress itself is refreshed via visibilityEpoch when
     // the page becomes visible again (playback happens on another page).
     return 'poster-' + entry.id + '|' + entry.posterPath + '|' + entry.thumbPath + '|' +
-      entry.thumbnailState + '|' + entry.favorite + '|' + entry.missing + '|' + entry.durationMs + '|' + entry.size + '|' +
+      entry.thumbnailState + '|' + entry.missing + '|' + entry.durationMs + '|' + entry.size + '|' +
       entry.completed + '|' + entry.title + '|' + entry.fileName + '|' +
       entry.year + '|' + entry.rating + '|' + entry.genre + '|' + entry.plot + '|' +
       (this.selectionMode ? 's1' : 's0') + (this.isSelected(entry.id) ? 'x1' : 'x0') + '|' +
@@ -1230,12 +809,6 @@ export struct LibraryPage {
   }
 
   private headerCountText(): Resource {
-    if (this.mode === 4 && this.activePlaylistId.length === 0) {
-      return $r('app.string.playlist_count', this.playlistsValue.length);
-    }
-    if (this.mode === 5 && this.activeCollectionId.length === 0) {
-      return $r('app.string.playlist_count', this.collectionsValue.length);
-    }
     return $r('app.string.library_count', this.visibleEntries.length);
   }
 
@@ -1264,6 +837,11 @@ export struct LibraryPage {
       this.toast($r('app.string.toast_selected_none'));
       return;
     }
+    const owned: string[] = ids.filter((id: string): boolean => !isDirectMediaId(id));
+    if (owned.length === 0) {
+      this.toast($r('app.string.folders_delete_note'));
+      return;
+    }
     AlertDialog.show({
       title: $r('app.string.selection_delete_confirm_title'),
       message: $r('app.string.selection_delete_confirm_body'),
@@ -1275,7 +853,7 @@ export struct LibraryPage {
         value: $r('app.string.action_delete'),
         fontColor: $r('app.color.danger'),
         action: (): void => {
-          this.deleteSelected(ids);
+          this.deleteSelected(owned);
         }
       }
     });
@@ -1306,193 +884,6 @@ export struct LibraryPage {
     }
   }
 
-  private confirmDeletePlaylist(): void {
-    const id: string = this.activePlaylistId;
-    AlertDialog.show({
-      title: $r('app.string.playlist_delete_confirm_title'),
-      message: $r('app.string.playlist_delete_confirm_body'),
-      primaryButton: {
-        value: $r('app.string.action_cancel'),
-        action: (): void => {}
-      },
-      secondaryButton: {
-        value: $r('app.string.action_delete'),
-        fontColor: $r('app.color.danger'),
-        action: (): void => {
-          this.deleteSavedPlaylist(id);
-        }
-      }
-    });
-  }
-
-  private async deleteSavedPlaylist(id: string): Promise<void> {
-    const lock: PrivacyLockService = PrivacyLockService.instance();
-    const session: number = lock.foregroundSession();
-    const active = (): boolean => this.pageAlive && this.mode === 4 && this.activePlaylistId === id &&
-      id.length > 0 && session >= 0 && lock.foregroundSession() === session;
-    if (this.playlistWriteBusy || !active()) {
-      return;
-    }
-    this.playlistWriteBusy = true;
-    try {
-      const deleted: boolean = await this.repo.deletePlaylist(id, active);
-      if (active()) {
-        if (deleted) {
-          this.closePlaylist();
-        } else {
-          this.toast($r('app.string.library_save_failed'));
-        }
-      }
-    } finally {
-      this.playlistWriteBusy = false;
-    }
-  }
-
-  private confirmDeleteCollection(): void {
-    const id: string = this.activeCollectionId;
-    AlertDialog.show({
-      title: $r('app.string.collection_delete_confirm_title'),
-      message: $r('app.string.collection_delete_confirm_body'),
-      primaryButton: {
-        value: $r('app.string.action_cancel'),
-        action: (): void => {}
-      },
-      secondaryButton: {
-        value: $r('app.string.action_delete'),
-        fontColor: $r('app.color.danger'),
-        action: (): void => {
-          this.deleteCollection(id);
-        }
-      }
-    });
-  }
-
-  private async deleteCollection(id: string): Promise<void> {
-    if (this.collectionBusy) {
-      return;
-    }
-    this.collectionBusy = true;
-    try {
-      const result: CollectionOpResult = await this.repo.deleteCollection(id);
-      if (!this.pageAlive) {
-        return;
-      }
-      if (!result.ok) {
-        this.toast(this.collectionOpErrorText(result.error));
-        return;
-      }
-      if (this.activeCollectionId === id) {
-        this.activeCollectionId = '';
-        this.activeCollectionName = '';
-        this.mode = 5;
-        this.rebuildVisible();
-      }
-    } finally {
-      if (this.pageAlive) {
-        this.collectionBusy = false;
-      }
-    }
-  }
-
-  private confirmRemoveFromActiveList(entry: MediaEntry): void {
-    const playlistId: string = this.activePlaylistId;
-    const collectionId: string = this.activeCollectionId;
-    const fromCollection: boolean = collectionId.length > 0;
-    AlertDialog.show({
-      title: fromCollection ? $r('app.string.collection_remove') : $r('app.string.playlist_remove'),
-      message: fromCollection ? $r('app.string.collection_remove_confirm_body') :
-        $r('app.string.playlist_remove_confirm_body'),
-      primaryButton: {
-        value: $r('app.string.action_cancel'),
-        action: (): void => {}
-      },
-      secondaryButton: {
-        value: $r('app.string.action_delete'),
-        fontColor: $r('app.color.danger'),
-        action: (): void => {
-          if (fromCollection) {
-            this.removeFromCollection(collectionId, entry.id);
-          } else {
-            this.removeFromSavedPlaylist(playlistId, entry.id);
-          }
-        }
-      }
-    });
-  }
-
-  private async removeFromSavedPlaylist(playlistId: string, mediaId: string): Promise<void> {
-    const lock: PrivacyLockService = PrivacyLockService.instance();
-    const session: number = lock.foregroundSession();
-    const active = (): boolean => this.pageAlive && this.mode === 4 && this.activePlaylistId === playlistId &&
-      playlistId.length > 0 && session >= 0 && lock.foregroundSession() === session;
-    if (this.playlistWriteBusy || !active()) {
-      return;
-    }
-    this.playlistWriteBusy = true;
-    try {
-      const removed: boolean = await this.repo.removeFromPlaylist(playlistId, mediaId, active);
-      if (!removed && active()) {
-        this.toast($r('app.string.library_save_failed'));
-      }
-    } finally {
-      this.playlistWriteBusy = false;
-    }
-  }
-
-  private async removeFromCollection(collectionId: string, mediaId: string): Promise<void> {
-    if (this.collectionBusy) {
-      return;
-    }
-    this.collectionBusy = true;
-    try {
-      const result: CollectionOpResult = await this.repo.removeFromCollection(collectionId, mediaId);
-      if (!this.pageAlive) {
-        return;
-      }
-      if (!result.ok) {
-        this.toast(this.collectionOpErrorText(result.error));
-      }
-    } finally {
-      if (this.pageAlive) {
-        this.collectionBusy = false;
-      }
-    }
-  }
-
-  private async moveCollectionItem(entry: MediaEntry, delta: number): Promise<void> {
-    // ForEach may keep callbacks holding an older MediaEntry clone after a
-    // refresh, so locate the current row by id rather than object identity.
-    let index: number = -1;
-    for (let i = 0; i < this.visibleEntries.length; i++) {
-      if (this.visibleEntries[i].id === entry.id) {
-        index = i;
-        break;
-      }
-    }
-    const target: number = index + delta;
-    if (index < 0 || target < 0 || target >= this.visibleEntries.length) {
-      return;
-    }
-    if (this.collectionBusy) {
-      return;
-    }
-    this.collectionBusy = true;
-    try {
-      const result: CollectionOpResult = await this.repo.swapCollectionItems(this.activeCollectionId,
-        entry.id, this.visibleEntries[target].id);
-      if (!this.pageAlive) {
-        return;
-      }
-      if (!result.ok) {
-        this.toast(this.collectionOpErrorText(result.error));
-      }
-    } finally {
-      if (this.pageAlive) {
-        this.collectionBusy = false;
-      }
-    }
-  }
-
   private async regenerateSelectedThumb(): Promise<void> {
     if (this.selectedIds.length !== 1 || this.coverBusy || this.nfoBusy) {
       return;
@@ -1510,417 +901,6 @@ export struct LibraryPage {
       this.toast($r('app.string.cover_regenerate_failed'));
     } finally {
       this.coverBusy = false;
-    }
-  }
-
-  private resourceText(resource: Resource): string {
-    try {
-      const context: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
-      return context.resourceManager.getStringSync(resource.id);
-    } catch (err) {
-      return '';
-    }
-  }
-
-  private playlistFileError(err: BusinessError): Resource {
-    const key: string = err instanceof PlaylistFailure ? (err as PlaylistFailure).key : 'read';
-    if (key === 'size') {
-      return $r('app.string.playlist_import_size');
-    }
-    if (key === 'encoding') {
-      return $r('app.string.playlist_import_encoding');
-    }
-    if (key === 'write') {
-      return $r('app.string.playlist_export_write');
-    }
-    if (key === 'emptyExport') {
-      return $r('app.string.export_empty');
-    }
-    if (key === 'picker') {
-      return $r('app.string.playlist_export_picker');
-    }
-    return $r('app.string.playlist_import_failed');
-  }
-
-  private async importPlaylistFile(): Promise<void> {
-    if (this.playlistFileBusy || this.playlistPreview !== undefined) {
-      return;
-    }
-    const context: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
-    this.playlistFileBusy = true;
-    try {
-      const result: PlaylistImportResult | undefined = await this.playlistFiles.pickAndParse(context);
-      if (result === undefined || !this.pageAlive) {
-        return;
-      }
-      if (result.total === 0) {
-        this.toast($r('app.string.playlist_import_empty'));
-        return;
-      }
-      this.playlistPreview = result;
-    } catch (err) {
-      const e: BusinessError = err as BusinessError;
-      hilog.warn(DOMAIN, TAG, 'playlist import failed code=%{public}d', e.code);
-      if (this.pageAlive) {
-        this.toast(this.playlistFileError(e));
-      }
-    } finally {
-      this.playlistFileBusy = false;
-    }
-  }
-
-  private finishPlaylistImport(result: PlaylistImportCommit): void {
-    this.playlistPreview = undefined;
-    this.mode = 4;
-    this.closePlaylist();
-    const unavailable: number = result.unavailableIds.length + result.copyFailures;
-    this.toast(unavailable === 0 ? $r('app.string.playlist_import_added', result.added) :
-      $r('app.string.playlist_import_partial', result.added, unavailable));
-  }
-
-  private playlistFileEntries(): MediaEntry[] {
-    const result: MediaEntry[] = [];
-    const playlist: Playlist | undefined = this.repo.findPlaylist(this.activePlaylistId);
-    if (playlist === undefined) {
-      return result;
-    }
-    const resolved: MediaEntry[] = this.repo.entriesByIds(playlist.itemIds);
-    for (let i = 0; i < resolved.length; i++) {
-      if (!resolved[i].privateItem) {
-        result.push(resolved[i]);
-      }
-    }
-    return result;
-  }
-
-  private showPlaylistExportDialog(): void {
-    const id: string = this.activePlaylistId;
-    this.showExportDialog($r('app.string.playlist_export_title'), this.activePlaylistName,
-      this.playlistFileEntries(), $r('app.string.toast_playlist_exported'),
-      (): string[] => this.repo.findPlaylist(id)?.itemIds ?? []);
-  }
-
-  private showCollectionExportDialog(): void {
-    const id: string = this.activeCollectionId;
-    this.showExportDialog($r('app.string.collection_export_title'), this.activeCollectionName,
-      this.visibleEntries, $r('app.string.collection_exported'),
-      (): string[] => this.repo.findCollection(id)?.itemIds ?? []);
-  }
-
-  private showFavoritesExportDialog(): void {
-    this.showExportDialog($r('app.string.favorites_export_title'), this.resourceText($r('app.string.favorites')),
-      this.favoriteEntries(), $r('app.string.favorites_exported'), (): string[] =>
-        this.repo.rawItems().filter((entry: MediaEntry): boolean => entry.favorite)
-          .map((entry: MediaEntry): string => entry.id));
-  }
-
-  private favoriteEntries(): MediaEntry[] {
-    const result: MediaEntry[] = [];
-    for (let i = 0; i < this.entries.length; i++) {
-      if (this.entries[i].favorite) {
-        result.push(this.entries[i]);
-      }
-    }
-    return result;
-  }
-
-  /** L-13 export writer reused by playlists, collections and favorites. */
-  private showExportDialog(title: Resource, name: string, entries: MediaEntry[],
-    done: Resource, getMemberIds: () => string[]): void {
-    if (this.playlistFileBusy) {
-      return;
-    }
-    const available: MediaEntry[] = entries.filter(canUseInPlaylistFile);
-    const hasLinks: boolean = entries.some((entry: MediaEntry): boolean =>
-      !entry.privateItem && entry.playbackAlias.length > 0);
-    if (available.length === 0) {
-      this.toast(hasLinks ? $r('app.string.playlist_export_links_only') : $r('app.string.export_empty'));
-      return;
-    }
-    AlertDialog.show({
-      title: title,
-      message: hasLinks ? $r('app.string.playlist_export_local_scope') : $r('app.string.playlist_export_body'),
-      buttons: [
-        {
-          value: $r('app.string.action_cancel'),
-          action: (): void => {}
-        },
-        {
-          value: $r('app.string.playlist_export_pls'),
-          action: (): void => {
-            this.exportNamed(name, available, 'pls', done, getMemberIds);
-          }
-        },
-        {
-          value: $r('app.string.playlist_export_m3u8'),
-          action: (): void => {
-            this.exportNamed(name, available, 'm3u8', done, getMemberIds);
-          }
-        }
-      ]
-    });
-  }
-
-  private async exportNamed(name: string, entries: MediaEntry[], format: string,
-    done: Resource, getMemberIds: () => string[]): Promise<void> {
-    if (this.playlistFileBusy) {
-      return;
-    }
-    const context: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
-    this.playlistFileBusy = true;
-    try {
-      const fileName: string | undefined = await this.playlistFiles.exportPlaylist(context,
-        name, entries, format, getMemberIds);
-      if (fileName !== undefined) {
-        this.toast(done);
-      }
-    } catch (err) {
-      const e: BusinessError = err as BusinessError;
-      hilog.warn(DOMAIN, TAG, 'playlist export failed code=%{public}d', e.code);
-      this.toast(this.playlistFileError(e));
-    } finally {
-      this.playlistFileBusy = false;
-    }
-  }
-
-  private openCreateDialog(rename: boolean, thenAdd: boolean, forCollection: boolean = false): void {
-    this.createToken++;
-    this.playlistCreateMembers = [];
-    this.addToken++;
-    this.createRename = rename;
-    this.createThenAdd = thenAdd;
-    this.createCollection = forCollection;
-    this.playlistName = rename ? (forCollection ? this.activeCollectionName : this.activePlaylistName) : '';
-    this.showCreate = true;
-    this.showAddTo = false;
-    this.showAddToCollection = false;
-  }
-
-  private submitCreate(): void {
-    const name: string = this.playlistName.trim();
-    if (name.length === 0) {
-      return;
-    }
-    if (this.createCollection) {
-      this.submitCollectionCreate(name);
-      return;
-    }
-    this.submitSavedPlaylist(name);
-  }
-
-  private async submitSavedPlaylist(name: string): Promise<void> {
-    const token: number = this.createToken;
-    const renaming: boolean = this.createRename;
-    const id: string = this.activePlaylistId;
-    const lock: PrivacyLockService = PrivacyLockService.instance();
-    const session: number = lock.foregroundSession();
-    const active = (): boolean => this.pageAlive && this.showCreate && this.createToken === token &&
-      session >= 0 && lock.foregroundSession() === session &&
-      (!renaming || (this.activePlaylistId === id && id.length > 0));
-    if (this.playlistWriteBusy || !active()) {
-      return;
-    }
-    this.playlistWriteBusy = true;
-    try {
-      if (renaming) {
-        const updated: Playlist | undefined = await this.repo.renamePlaylist(id, name, active);
-        if (!active()) {
-          return;
-        }
-        if (updated === undefined) {
-          this.toast($r('app.string.library_save_failed'));
-          return;
-        }
-        this.activePlaylistName = updated.name;
-      } else {
-        if (this.playlistCreateToken !== token || this.playlistCreateName !== name) {
-          this.playlistCreateToken = token;
-          this.playlistCreateName = name;
-          this.playlistCreateMembers = this.createThenAdd ? this.selectedIds.slice() : [];
-        }
-        const members: string[] = this.playlistCreateMembers;
-        const created: PlaylistCreateResult | undefined = await this.repo.createPlaylist(name, members, active);
-        if (!active()) {
-          return;
-        }
-        if (created === undefined) {
-          this.toast($r('app.string.library_save_failed'));
-          return;
-        }
-        this.toast($r('app.string.toast_playlist_created'));
-        if (members.length > 0) {
-          this.toast($r('app.string.toast_added_count', created.added));
-          this.exitSelection();
-        }
-      }
-      this.showCreate = false;
-      this.playlistName = '';
-      this.createThenAdd = false;
-      this.playlistCreateMembers = [];
-    } finally {
-      this.playlistWriteBusy = false;
-    }
-  }
-
-  private async submitCollectionCreate(name: string): Promise<void> {
-    if (this.collectionBusy) {
-      return;
-    }
-    // Capture everything the request needs. The dialog can be cancelled and
-    // reopened while the write is in flight; a late result must not mutate a
-    // newer dialog's state or auto-open a collection behind another page.
-    const token: number = this.createToken;
-    const renaming: boolean = this.createRename;
-    const thenAdd: boolean = this.createThenAdd;
-    const collectionId: string = this.activeCollectionId;
-    const selected: string[] = this.selectedIds.slice();
-    this.collectionBusy = true;
-    try {
-      if (renaming) {
-        const renamed: CollectionOpResult = await this.repo.renameCollection(collectionId, name);
-        if (token !== this.createToken) {
-          return;
-        }
-        if (!renamed.ok) {
-          this.toast(this.collectionOpErrorText(renamed.error));
-          return;
-        }
-        this.activeCollectionName = renamed.collection !== undefined ? renamed.collection.name : name;
-        this.showCreate = false;
-        this.playlistName = '';
-        this.createCollection = false;
-        return;
-      }
-      const result: CollectionOpResult = await this.repo.createCollection(name);
-      if (!result.ok || result.collection === undefined) {
-        if (token === this.createToken) {
-          this.toast(this.collectionOpErrorText(result.error));
-        }
-        return;
-      }
-      const created: Collection = result.collection;
-      if (thenAdd && selected.length > 0) {
-        // "Create and add" is one submitted operation: finish the add even if
-        // the dialog was cancelled/reopened while the create was writing. The
-        // token only guards UI updates, never the business step.
-        const added: CollectionOpResult = await this.repo.addToCollection(created.id, selected);
-        if (token !== this.createToken) {
-          return;
-        }
-        this.toast($r('app.string.collection_created'));
-        this.toast(added.ok ? $r('app.string.toast_added_count', added.added) :
-          this.collectionOpErrorText(added.error));
-        if (added.ok) {
-          this.exitSelection();
-        }
-      } else {
-        if (token !== this.createToken) {
-          return;
-        }
-        this.toast($r('app.string.collection_created'));
-        if (this.mode === 5) {
-          // Only auto-open if the user is still on the collections tab; an
-          // async write must not yank them back from another tab.
-          this.openCollection(created.id);
-        }
-      }
-      if (token !== this.createToken) {
-        return;
-      }
-      this.showCreate = false;
-      this.playlistName = '';
-      this.createThenAdd = false;
-      this.createCollection = false;
-    } finally {
-      if (this.pageAlive) {
-        this.collectionBusy = false;
-      }
-    }
-  }
-
-  private collectionOpErrorText(key: string): Resource {
-    if (key === 'save') {
-      return $r('app.string.collection_save_failed');
-    }
-    if (key === 'missing') {
-      return $r('app.string.collection_action_failed');
-    }
-    if (key === 'busy') {
-      return $r('app.string.collection_busy');
-    }
-    return this.collectionErrorText(key);
-  }
-
-  private collectionErrorText(key: string): Resource {
-    if (key === 'duplicate') {
-      return $r('app.string.collection_name_duplicate');
-    }
-    if (key === 'limit') {
-      return $r('app.string.collection_limit');
-    }
-    if (key === 'missing') {
-      return $r('app.string.collection_rename_failed');
-    }
-    return $r('app.string.collection_name_empty');
-  }
-
-  private async addSelectedToPlaylist(playlist: Playlist): Promise<void> {
-    if (this.selectedIds.length === 0) {
-      this.toast($r('app.string.toast_selected_none'));
-      return;
-    }
-    const token: number = this.addToken;
-    const lock: PrivacyLockService = PrivacyLockService.instance();
-    const session: number = lock.foregroundSession();
-    const active = (): boolean => this.pageAlive && this.showAddTo && this.addToken === token &&
-      session >= 0 && lock.foregroundSession() === session;
-    if (this.playlistWriteBusy || !active()) {
-      return;
-    }
-    this.playlistWriteBusy = true;
-    try {
-      const added: number | undefined = await this.repo.addToPlaylist(playlist.id, this.selectedIds, active);
-      if (!active()) {
-        return;
-      }
-      if (added === undefined) {
-        this.toast($r('app.string.library_save_failed'));
-        return;
-      }
-      this.toast($r('app.string.toast_added_count', added));
-      this.showAddTo = false;
-      this.exitSelection();
-    } finally {
-      this.playlistWriteBusy = false;
-    }
-  }
-
-  private async addSelectedToCollection(collection: Collection): Promise<void> {
-    if (this.selectedIds.length === 0) {
-      this.toast($r('app.string.toast_selected_none'));
-      return;
-    }
-    if (this.collectionBusy) {
-      return;
-    }
-    const token: number = this.addToken;
-    const selected: string[] = this.selectedIds.slice();
-    this.collectionBusy = true;
-    try {
-      const added: CollectionOpResult = await this.repo.addToCollection(collection.id, selected);
-      if (token !== this.addToken) {
-        return;
-      }
-      this.toast(added.ok ? $r('app.string.toast_added_count', added.added) :
-        this.collectionOpErrorText(added.error));
-      if (added.ok && this.showAddToCollection) {
-        this.showAddToCollection = false;
-        this.exitSelection();
-      }
-    } finally {
-      if (this.pageAlive) {
-        this.collectionBusy = false;
-      }
     }
   }
 
@@ -1950,30 +930,27 @@ export struct LibraryPage {
               .fontSize($r('app.float.h1_font_size'))
               .fontWeight(FontWeight.Bold)
               .fontColor($r('app.color.text_primary'))
-            Text(this.headerCountText())
-              .fontSize($r('app.float.caption_font_size'))
-              .fontColor($r('app.color.text_tertiary'))
+            if (this.mode !== FOLDERS_MODE) {
+              Text(this.headerCountText())
+                .fontSize($r('app.float.caption_font_size'))
+                .fontColor($r('app.color.text_tertiary'))
+            }
           }
           .width('100%')
-          Text($r('app.string.library_subtitle'))
-            .fontSize($r('app.float.micro_font_size'))
-            .fontColor($r('app.color.text_secondary'))
-            .maxLines(1)
-            .textOverflow({ overflow: TextOverflow.Ellipsis })
-            .width('100%')
         }
         .layoutWeight(1)
         .alignItems(HorizontalAlign.Start)
-        Button($r('app.string.action_import'))
+        Button($r('app.string.folders_add'))
           .height(44)
           .fontSize($r('app.float.caption_font_size'))
           .backgroundColor($r('app.color.accent'))
           .fontColor($r('app.color.surface'))
           .onClick((): void => {
-            this.onOpenFiles();
+            addFolder(this.getUIContext());
           })
       }
       .width('100%')
+      if (this.mode !== FOLDERS_MODE) {
       Row({ space: 8 }) {
         Search({ value: this.searchText, placeholder: $r('app.string.search_placeholder') })
           .layoutWeight(1)
@@ -1993,6 +970,7 @@ export struct LibraryPage {
             }, 180);
           })
           .accessibilityText($r('app.string.a11y_search'))
+        if (this.mode !== 1) {
         Text(this.sortLabel())
           .fontSize($r('app.float.caption_font_size'))
           .fontColor($r('app.color.text_secondary'))
@@ -2002,6 +980,7 @@ export struct LibraryPage {
           .backgroundColor($r('app.color.chip_background'))
           .borderRadius($r('app.float.radius_s'))
           .bindMenu(this.sortMenu())
+        }
         Text(this.viewGlyph())
           .fontSize(20)
           .fontColor($r('app.color.text_secondary'))
@@ -2014,7 +993,7 @@ export struct LibraryPage {
           .onClick((): void => {
             this.toggleView();
           })
-        if (!this.selectionMode && this.mode !== 4 && this.mode !== 5 && this.entries.length > 0) {
+        if (!this.selectionMode && this.entries.length > 0) {
           Text($r('app.string.action_select'))
             .fontSize($r('app.float.micro_font_size'))
             .fontColor($r('app.color.text_secondary'))
@@ -2032,6 +1011,7 @@ export struct LibraryPage {
         }
       }
       .width('100%')
+      }
     }
     .width('100%')
     .padding({ left: 16, right: 16, top: 12, bottom: 8 })
@@ -2056,12 +1036,9 @@ export struct LibraryPage {
   @Builder
   private filterChips() {
     Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.Start, alignItems: ItemAlign.Center }) {
+      this.chip($r('app.string.nav_folders'), FOLDERS_MODE)
       this.chip($r('app.string.filter_all'), 0)
       this.chip($r('app.string.filter_recent'), 1)
-      this.chip($r('app.string.filter_continue'), 2)
-      this.chip($r('app.string.filter_favorites'), 3)
-      this.chip($r('app.string.filter_playlists'), 4)
-      this.chip($r('app.string.filter_collections'), 5)
       if (this.mode === 0 && !this.selectionMode && this.canBatchMatch(false)) {
         Button($r('app.string.tmdb_batch_library'))
           .height(44)
@@ -2079,7 +1056,7 @@ export struct LibraryPage {
   }
 
   @Builder
-  private emptyState(title: Resource, body: Resource, action: EmptyAction = EmptyAction.IMPORT) {
+  private emptyState(title: Resource, body: Resource, action: EmptyAction = EmptyAction.ADD_FOLDER) {
     Column({ space: 8 }) {
       Text(title)
         .fontSize($r('app.float.h2_font_size'))
@@ -2091,29 +1068,13 @@ export struct LibraryPage {
         .fontColor($r('app.color.text_secondary'))
         .textAlign(TextAlign.Center)
         .maxLines(4)
-      if (action === EmptyAction.IMPORT) {
-        Button($r('app.string.action_import'))
+      if (action === EmptyAction.ADD_FOLDER) {
+        Button($r('app.string.folders_add'))
           .height(44)
           .fontSize($r('app.float.caption_font_size'))
           .margin({ top: 8 })
           .onClick((): void => {
-            this.onOpenFiles();
-          })
-      } else if (action === EmptyAction.NEW_PLAYLIST) {
-        Button($r('app.string.playlist_new'))
-          .height(44)
-          .fontSize($r('app.float.caption_font_size'))
-          .margin({ top: 8 })
-          .onClick((): void => {
-            this.openCreateDialog(false, false);
-          })
-      } else if (action === EmptyAction.NEW_COLLECTION) {
-        Button($r('app.string.collection_new'))
-          .height(44)
-          .fontSize($r('app.float.caption_font_size'))
-          .margin({ top: 8 })
-          .onClick((): void => {
-            this.openCreateDialog(false, false, true);
+            addFolder(this.getUIContext());
           })
       }
     }
@@ -2124,60 +1085,19 @@ export struct LibraryPage {
   }
 
   @Builder
-  private mediaCard(entry: MediaEntry, grid: boolean, showRemove: boolean, persistentPlaylistId: string = '') {
+  private mediaCard(entry: MediaEntry, grid: boolean) {
     MediaCard({
       entry: entry,
       grid: grid,
       selected: this.isSelected(entry.id),
-      selectionMode: this.selectionMode && !this.inListDetail(),
-      showRemove: showRemove,
-      removeCollection: this.activeCollectionId.length > 0,
+      selectionMode: this.selectionMode,
       onOpen: (item: MediaEntry): void => {
-        this.playEntry(item, this.visibleEntries, persistentPlaylistId);
+        this.playEntry(item, this.visibleEntries);
       },
       onLongPress: (item: MediaEntry): void => {
         this.toggleSelection(item);
-      },
-      onToggleFavorite: (item: MediaEntry): void => {
-        this.toggleFavorite(item);
-      },
-      onRemove: (item: MediaEntry): void => {
-        this.confirmRemoveFromActiveList(item);
       }
     })
-  }
-
-  @Builder
-  private continueSection() {
-    if (this.continueEntries().length > 0) {
-      Column({ space: 6 }) {
-        Text($r('app.string.continue_watching'))
-          .fontSize($r('app.float.body_font_size'))
-          .fontWeight(FontWeight.Medium)
-          .fontColor($r('app.color.text_primary'))
-          .width('100%')
-          .padding({ left: 16 })
-        Scroll() {
-          Row({ space: 12 }) {
-            ForEach(this.continueEntries(), (entry: MediaEntry) => {
-              Column() {
-                this.mediaCard(entry, true, false)
-              }
-              .width(180)
-            }, (entry: MediaEntry): string => this.cardKey('continue-', entry))
-          }
-          .width('100%')
-          .justifyContent(FlexAlign.Start)
-          .padding({ left: 16, right: 16 })
-        }
-        .width('100%')
-        .scrollable(ScrollDirection.Horizontal)
-        .scrollBar(BarState.Off)
-      }
-      .width('100%')
-      .alignItems(HorizontalAlign.Start)
-      .margin({ bottom: 10 })
-    }
   }
 
   @Builder
@@ -2185,7 +1105,7 @@ export struct LibraryPage {
     PosterCard({
       entry: entry,
       selected: this.isSelected(entry.id),
-      selectionMode: this.selectionMode && !this.inListDetail(),
+      selectionMode: this.selectionMode,
       animateEntrance: this.posterEnterWindow,
       entranceRow: row,
       reduceMotion: this.reduceMotion || this.performanceTier === PerformanceTier.LOW,
@@ -2194,9 +1114,6 @@ export struct LibraryPage {
       },
       onLongPress: (item: MediaEntry): void => {
         this.toggleSelection(item);
-      },
-      onToggleFavorite: (item: MediaEntry): void => {
-        this.toggleFavorite(item);
       }
     })
   }
@@ -2253,7 +1170,7 @@ export struct LibraryPage {
   }
 
   @Builder
-  private posterEmptyState(title: Resource, body: Resource, action: EmptyAction = EmptyAction.IMPORT) {
+  private posterEmptyState(title: Resource, body: Resource, action: EmptyAction = EmptyAction.ADD_FOLDER) {
     Stack({ alignContent: Alignment.Center }) {
       this.posterSkeletonGrid()
       Column({ space: 8 }) {
@@ -2267,21 +1184,13 @@ export struct LibraryPage {
           .fontColor($r('app.color.text_secondary'))
           .textAlign(TextAlign.Center)
           .maxLines(4)
-        if (action === EmptyAction.IMPORT) {
-          Button($r('app.string.action_import'))
+        if (action === EmptyAction.ADD_FOLDER) {
+          Button($r('app.string.folders_add'))
             .height(44)
             .fontSize($r('app.float.caption_font_size'))
             .margin({ top: 8 })
             .onClick((): void => {
-              this.onOpenFiles();
-            })
-        } else if (action === EmptyAction.NEW_PLAYLIST) {
-          Button($r('app.string.playlist_new'))
-            .height(44)
-            .fontSize($r('app.float.caption_font_size'))
-            .margin({ top: 8 })
-            .onClick((): void => {
-              this.openCreateDialog(false, false);
+              addFolder(this.getUIContext());
             })
         }
       }
@@ -2307,12 +1216,6 @@ export struct LibraryPage {
     if (this.mode === 1) {
       return 2;
     }
-    if (this.mode === 2) {
-      return 3;
-    }
-    if (this.mode === 3) {
-      return 4;
-    }
     return 0;
   }
 
@@ -2326,50 +1229,20 @@ export struct LibraryPage {
       }
     } else if (spec === 2) {
       if (poster) {
-        this.posterEmptyState($r('app.string.empty_recent_title'), $r('app.string.empty_recent_body'))
+        this.posterEmptyState($r('app.string.empty_recent_title'), $r('app.string.empty_recent_body'), EmptyAction.NONE)
       } else {
-        this.emptyState($r('app.string.empty_recent_title'), $r('app.string.empty_recent_body'))
-      }
-    } else if (spec === 3) {
-      if (poster) {
-        this.posterEmptyState($r('app.string.empty_continue_title'), $r('app.string.empty_continue_body'))
-      } else {
-        this.emptyState($r('app.string.empty_continue_title'), $r('app.string.empty_continue_body'))
-      }
-    } else if (spec === 4) {
-      if (poster) {
-        this.posterEmptyState($r('app.string.empty_favorites_title'), $r('app.string.empty_favorites_body'))
-      } else {
-        this.emptyState($r('app.string.empty_favorites_title'), $r('app.string.empty_favorites_body'))
+        this.emptyState($r('app.string.empty_recent_title'), $r('app.string.empty_recent_body'), EmptyAction.NONE)
       }
     } else if (poster) {
-      this.posterEmptyState($r('app.string.search_empty_title'), $r('app.string.search_empty_body'))
+      this.posterEmptyState($r('app.string.search_empty_title'), $r('app.string.search_empty_body'), EmptyAction.NONE)
     } else {
-      this.emptyState($r('app.string.search_empty_title'), $r('app.string.search_empty_body'))
+      this.emptyState($r('app.string.search_empty_title'), $r('app.string.search_empty_body'), EmptyAction.NONE)
     }
   }
 
   @Builder
   private mediaArea() {
     Column() {
-      if (this.mode === 3 && !this.selectionMode && this.visibleEntries.length > 0) {
-        Row() {
-          Text($r('app.string.playlist_export'))
-            .fontSize($r('app.float.micro_font_size'))
-            .fontColor($r('app.color.accent'))
-            .height(44)
-            .padding({ left: 8, right: 8 })
-            .textAlign(TextAlign.Center)
-            .enabled(!this.playlistFileBusy)
-            .onClick((): void => {
-              this.showFavoritesExportDialog();
-            })
-        }
-        .width('100%')
-        .padding({ left: 8, right: 16 })
-        .justifyContent(FlexAlign.End)
-      }
-      this.continueSection()
       if (!this.libraryReady && this.viewMode === ListViewMode.POSTER && this.visibleEntries.length === 0) {
         Column() {
           this.posterSkeletonGrid()
@@ -2382,9 +1255,9 @@ export struct LibraryPage {
         this.posterGrid()
       } else if (this.viewMode === ListViewMode.GRID) {
         Grid() {
-          ForEach(this.visibleEntries, (entry: MediaEntry) => {
+          LazyForEach(this.posterSource, (entry: MediaEntry) => {
             GridItem() {
-              this.mediaCard(entry, true, false)
+              this.mediaCard(entry, true)
             }
           }, (entry: MediaEntry): string => this.cardKey('grid-', entry))
         }
@@ -2401,13 +1274,13 @@ export struct LibraryPage {
           if (this.recentListPaged) {
             LazyForEach(this.recentSource, (entry: MediaEntry) => {
               ListItem() {
-                this.mediaCard(entry, false, false)
+                this.mediaCard(entry, false)
               }
             }, (entry: MediaEntry): string => this.cardKey('list-', entry))
           } else {
-            ForEach(this.visibleEntries, (entry: MediaEntry) => {
+            LazyForEach(this.posterSource, (entry: MediaEntry) => {
               ListItem() {
-                this.mediaCard(entry, false, false)
+                this.mediaCard(entry, false)
               }
             }, (entry: MediaEntry): string => this.cardKey('list-', entry))
           }
@@ -2417,420 +1290,6 @@ export struct LibraryPage {
         .scrollBar(BarState.Off)
         .layoutWeight(1)
         .padding({ left: 16, right: 16, bottom: 16 })
-      }
-    }
-    .width('100%')
-    .layoutWeight(1)
-  }
-
-  @Builder
-  private playlistCard(playlist: Playlist) {
-    Column({ space: 6 }) {
-      Row()
-        .width(30)
-        .height(4)
-        .borderRadius(2)
-        .backgroundColor($r('app.color.accent'))
-      Text(playlist.name)
-        .fontSize($r('app.float.body_font_size'))
-        .fontWeight(FontWeight.Medium)
-        .fontColor($r('app.color.text_primary'))
-        .maxLines(2)
-        .textOverflow({ overflow: TextOverflow.Ellipsis })
-        .width('100%')
-      Text($r('app.string.playlist_count', this.visiblePlaylistCount(playlist)))
-        .fontSize($r('app.float.micro_font_size'))
-        .fontColor($r('app.color.text_secondary'))
-        .width('100%')
-      Text(formatDate(playlist.updatedAt))
-        .fontSize($r('app.float.micro_font_size'))
-        .fontColor($r('app.color.text_tertiary'))
-        .width('100%')
-    }
-    .width('100%')
-    .padding(14)
-    .backgroundColor(this.amoled ? $r('app.color.amoled_surface') : $r('app.color.surface'))
-    .borderRadius($r('app.float.radius_m'))
-    .alignItems(HorizontalAlign.Start)
-    .onClick((): void => {
-      this.openPlaylist(playlist.id);
-    })
-  }
-
-  @Builder
-  private playlistsArea() {
-    Column() {
-      Row({ space: 8 }) {
-        Text($r('app.string.playlists'))
-          .fontSize($r('app.float.h2_font_size'))
-          .fontWeight(FontWeight.Medium)
-          .fontColor($r('app.color.text_primary'))
-          .layoutWeight(1)
-        Button($r('app.string.playlist_import'))
-          .height(44)
-          .fontSize($r('app.float.caption_font_size'))
-          .enabled(!this.playlistFileBusy)
-          .onClick((): void => {
-            this.importPlaylistFile();
-          })
-        if (this.playlistsValue.length > 0 || this.lockedPlaylistIds.length > 0) {
-          Button($r('app.string.playlist_new'))
-            .height(44)
-            .fontSize($r('app.float.caption_font_size'))
-            .onClick((): void => {
-              this.openCreateDialog(false, false);
-            })
-        }
-      }
-      .width('100%')
-      .padding({ left: 16, right: 16, bottom: 8 })
-      if (this.playlistsValue.length === 0 && this.lockedPlaylistIds.length === 0) {
-        this.emptyState($r('app.string.playlist_empty_title'), $r('app.string.playlist_empty_body'),
-          EmptyAction.NEW_PLAYLIST)
-      } else {
-        Grid() {
-          ForEach(this.playlistsValue, (playlist: Playlist) => {
-            GridItem() {
-              this.playlistCard(playlist)
-            }
-          }, (playlist: Playlist): string => 'playlist-' + playlist.id)
-          ForEach(this.lockedPlaylistIds, (id: string) => {
-            GridItem() {
-              Button($r('app.string.playlist_lock_card'))
-                .width('100%')
-                .height(68)
-                .onClick((): void => this.startPlaylistProtection(id, false))
-            }
-          }, (id: string): string => 'locked-' + id)
-        }
-        .columnsTemplate(this.gridTemplate())
-        .columnsGap(12)
-        .rowsGap(12)
-        .layoutWeight(1)
-        .padding({ left: 16, right: 16, bottom: 16 })
-        .scrollBar(BarState.Off)
-      }
-    }
-    .width('100%')
-    .layoutWeight(1)
-  }
-
-  @Builder
-  private collectionCard(collection: Collection) {
-    Column({ space: 6 }) {
-      Row()
-        .width(30)
-        .height(4)
-        .borderRadius(2)
-        .backgroundColor($r('app.color.accent'))
-      Text(collection.name)
-        .fontSize($r('app.float.body_font_size'))
-        .fontWeight(FontWeight.Medium)
-        .fontColor($r('app.color.text_primary'))
-        .maxLines(2)
-        .textOverflow({ overflow: TextOverflow.Ellipsis })
-        .width('100%')
-      Text($r('app.string.playlist_count', this.visibleCollectionCount(collection)))
-        .fontSize($r('app.float.micro_font_size'))
-        .fontColor($r('app.color.text_secondary'))
-        .width('100%')
-      Text(formatDate(collection.updatedAt))
-        .fontSize($r('app.float.micro_font_size'))
-        .fontColor($r('app.color.text_tertiary'))
-        .width('100%')
-    }
-    .width('100%')
-    .padding(14)
-    .backgroundColor(this.amoled ? $r('app.color.amoled_surface') : $r('app.color.surface'))
-    .borderRadius($r('app.float.radius_m'))
-    .alignItems(HorizontalAlign.Start)
-    .onClick((): void => {
-      this.openCollection(collection.id);
-    })
-  }
-
-  @Builder
-  private collectionsArea() {
-    Column() {
-      Row({ space: 8 }) {
-        Text($r('app.string.collections'))
-          .fontSize($r('app.float.h2_font_size'))
-          .fontWeight(FontWeight.Medium)
-          .fontColor($r('app.color.text_primary'))
-          .layoutWeight(1)
-        if (this.collectionsValue.length > 0) {
-          Button($r('app.string.collection_new'))
-            .height(44)
-            .fontSize($r('app.float.caption_font_size'))
-            .onClick((): void => {
-              this.openCreateDialog(false, false, true);
-            })
-        }
-      }
-      .width('100%')
-      .padding({ left: 16, right: 16, bottom: 8 })
-      if (this.collectionsValue.length === 0) {
-        this.emptyState($r('app.string.collection_empty_title'), $r('app.string.collection_empty_body'),
-          EmptyAction.NEW_COLLECTION)
-      } else {
-        Grid() {
-          ForEach(this.collectionsValue, (collection: Collection) => {
-            GridItem() {
-              this.collectionCard(collection)
-            }
-          }, (collection: Collection): string => 'collection-' + collection.id + '|' + collection.name +
-            '|' + this.visibleCollectionCount(collection).toString() + '|' + collection.updatedAt.toString())
-        }
-        .columnsTemplate(this.gridTemplate())
-        .columnsGap(12)
-        .rowsGap(12)
-        .layoutWeight(1)
-        .padding({ left: 16, right: 16, bottom: 16 })
-        .scrollBar(BarState.Off)
-      }
-    }
-    .width('100%')
-    .layoutWeight(1)
-  }
-
-  @Builder
-  private collectionItem(entry: MediaEntry, index: number) {
-    Row({ space: 6 }) {
-      Column() {
-        this.mediaCard(entry, false, true)
-      }
-      .layoutWeight(1)
-      Column({ space: 4 }) {
-        Text('↑')
-          .fontSize(20)
-          .fontColor($r('app.color.text_secondary'))
-          .width(36)
-          .height(44)
-          .textAlign(TextAlign.Center)
-          .backgroundColor($r('app.color.chip_background'))
-          .borderRadius($r('app.float.radius_s'))
-          .opacity(index > 0 ? 1 : 0.3)
-          .enabled(index > 0)
-          .accessibilityText($r('app.string.collection_move_up'))
-          .onClick((): void => {
-            this.moveCollectionItem(entry, -1);
-          })
-        Text('↓')
-          .fontSize(20)
-          .fontColor($r('app.color.text_secondary'))
-          .width(36)
-          .height(44)
-          .textAlign(TextAlign.Center)
-          .backgroundColor($r('app.color.chip_background'))
-          .borderRadius($r('app.float.radius_s'))
-          .opacity(index + 1 < this.visibleEntries.length ? 1 : 0.3)
-          .enabled(index + 1 < this.visibleEntries.length)
-          .accessibilityText($r('app.string.collection_move_down'))
-          .onClick((): void => {
-            this.moveCollectionItem(entry, 1);
-          })
-      }
-      .width(36)
-    }
-    .width('100%')
-  }
-
-  @Builder
-  private collectionDetail() {
-    Column() {
-      Row({ space: 8 }) {
-        Text('‹')
-          .fontSize(28)
-          .fontColor($r('app.color.text_primary'))
-          .width(44)
-          .height(44)
-          .textAlign(TextAlign.Center)
-          .accessibilityText($r('app.string.action_back'))
-          .onClick((): void => {
-            this.closeCollection();
-          })
-        Column({ space: 2 }) {
-          Text(this.activeCollectionName)
-            .fontSize($r('app.float.h2_font_size'))
-            .fontWeight(FontWeight.Medium)
-            .fontColor($r('app.color.text_primary'))
-            .maxLines(1)
-            .textOverflow({ overflow: TextOverflow.Ellipsis })
-          Text($r('app.string.library_count', this.visibleEntries.length))
-            .fontSize($r('app.float.micro_font_size'))
-            .fontColor($r('app.color.text_secondary'))
-        }
-        .layoutWeight(1)
-        .alignItems(HorizontalAlign.Start)
-        Text($r('app.string.playlist_export'))
-          .fontSize($r('app.float.micro_font_size'))
-          .fontColor($r('app.color.accent'))
-          .height(44)
-          .padding({ left: 8, right: 8 })
-          .textAlign(TextAlign.Center)
-          .enabled(!this.playlistFileBusy)
-          .onClick((): void => {
-            this.showCollectionExportDialog();
-          })
-        Text($r('app.string.action_rename'))
-          .fontSize($r('app.float.micro_font_size'))
-          .fontColor($r('app.color.accent'))
-          .height(44)
-          .padding({ left: 8, right: 8 })
-          .textAlign(TextAlign.Center)
-          .onClick((): void => {
-            this.openCreateDialog(true, false, true);
-          })
-        Text($r('app.string.action_delete'))
-          .fontSize($r('app.float.micro_font_size'))
-          .fontColor($r('app.color.danger'))
-          .height(44)
-          .padding({ left: 8, right: 8 })
-          .textAlign(TextAlign.Center)
-          .onClick((): void => {
-            this.confirmDeleteCollection();
-          })
-      }
-      .width('100%')
-      .padding({ left: 12, right: 12, bottom: 4 })
-      if (this.visibleEntries.length > 0) {
-        Button($r('app.string.action_play'))
-          .height(44)
-          .fontSize($r('app.float.caption_font_size'))
-          .margin({ left: 16, right: 16, bottom: 8 })
-          .onClick((): void => {
-            const first: MediaEntry = this.visibleEntries[0];
-            this.playEntry(first, this.visibleEntries);
-          })
-      }
-      if (this.visibleEntries.length === 0) {
-        // Do not distinguish "truly empty" from "all members are private":
-        // doing so would reveal that hidden items belong to this collection.
-        this.emptyState($r('app.string.collection_empty_title'), $r('app.string.collection_detail_empty'),
-          EmptyAction.NONE)
-      } else {
-        List({ space: 8 }) {
-          ForEach(this.visibleEntries, (entry: MediaEntry, index: number) => {
-            ListItem() {
-              this.collectionItem(entry, index)
-            }
-          }, (entry: MediaEntry): string => this.cardKey('col-', entry))
-        }
-        .onScrollIndex((first: number, last: number): void => this.onThumbnailScroll('collection', first, last))
-        .layoutWeight(1)
-        .padding({ left: 16, right: 16, bottom: 16 })
-        .scrollBar(BarState.Off)
-      }
-    }
-    .width('100%')
-    .layoutWeight(1)
-  }
-
-  @Builder
-  private playlistDetail() {
-    Column() {
-      Row({ space: 8 }) {
-        Text('‹')
-          .fontSize(28)
-          .fontColor($r('app.color.text_primary'))
-          .width(44)
-          .height(44)
-          .textAlign(TextAlign.Center)
-          .accessibilityText($r('app.string.action_back'))
-          .onClick((): void => {
-            this.closePlaylist();
-          })
-        Column({ space: 2 }) {
-          Text(this.activePlaylistName)
-            .fontSize($r('app.float.h2_font_size'))
-            .fontWeight(FontWeight.Medium)
-            .fontColor($r('app.color.text_primary'))
-            .maxLines(1)
-            .textOverflow({ overflow: TextOverflow.Ellipsis })
-          Text($r('app.string.library_count', this.visibleEntries.length))
-            .fontSize($r('app.float.micro_font_size'))
-            .fontColor($r('app.color.text_secondary'))
-        }
-        .layoutWeight(1)
-        .alignItems(HorizontalAlign.Start)
-        Text($r('app.string.playlist_export'))
-          .fontSize($r('app.float.micro_font_size'))
-          .fontColor($r('app.color.accent'))
-          .height(44)
-          .padding({ left: 8, right: 8 })
-          .textAlign(TextAlign.Center)
-          .enabled(!this.playlistFileBusy)
-          .onClick((): void => {
-            this.showPlaylistExportDialog();
-          })
-        Text($r('app.string.action_rename'))
-          .fontSize($r('app.float.micro_font_size'))
-          .fontColor($r('app.color.accent'))
-          .height(44)
-          .padding({ left: 8, right: 8 })
-          .textAlign(TextAlign.Center)
-          .onClick((): void => {
-            this.openCreateDialog(true, false);
-          })
-        Text($r('app.string.action_delete'))
-          .fontSize($r('app.float.micro_font_size'))
-          .fontColor($r('app.color.danger'))
-          .height(44)
-          .padding({ left: 8, right: 8 })
-          .textAlign(TextAlign.Center)
-          .onClick((): void => {
-            this.confirmDeletePlaylist();
-          })
-      }
-      .width('100%')
-      .padding({ left: 12, right: 12, bottom: 4 })
-      Row({ space: 8 }) {
-        if (PLAYLIST_PROTECTION_CONTROLS && this.playlistProtectionWindow !== undefined &&
-          this.repo.playlistAuthorityReady()) {
-          Button($r('app.string.playlist_lock_enable'))
-            .height(44)
-            .onClick((): void => this.startPlaylistProtection(this.activePlaylistId, true))
-        }
-        Text($r('app.string.playback_completion_playlist'))
-          .fontSize($r('app.float.caption_font_size'))
-          .fontColor($r('app.color.text_primary'))
-          .layoutWeight(1)
-        Select(completionOverrideOptions($r('app.string.playback_completion_playlist_inherit')))
-          .selected(this.playlistCompletionIndex)
-          .value(completionOverrideLabel(this.playlistCompletionIndex,
-            $r('app.string.playback_completion_playlist_inherit')))
-          .height(44)
-          .enabled(!this.playlistCompletionSaving)
-          .accessibilityText($r('app.string.playback_completion_playlist'))
-          .onSelect((index: number): void => { this.setPlaylistCompletion(index); })
-      }
-      .width('100%')
-      .padding({ left: 16, right: 16, bottom: 8 })
-      if (this.visibleEntries.length > 0) {
-        Button($r('app.string.action_play'))
-          .height(44)
-          .fontSize($r('app.float.caption_font_size'))
-          .margin({ left: 16, right: 16, bottom: 8 })
-          .onClick((): void => {
-            const first: MediaEntry = this.visibleEntries[0];
-            this.playEntry(first, this.visibleEntries, this.activePlaylistId);
-          })
-      }
-      if (this.visibleEntries.length === 0) {
-        this.emptyState($r('app.string.playlist_empty_title'), $r('app.string.playlist_detail_empty'),
-          EmptyAction.NONE)
-      } else {
-        List({ space: 8 }) {
-          ForEach(this.visibleEntries, (entry: MediaEntry) => {
-            ListItem() {
-              this.mediaCard(entry, false, true, this.activePlaylistId)
-            }
-          }, (entry: MediaEntry): string => this.cardKey('pl-' + this.activePlaylistId + '-', entry))
-        }
-        .onScrollIndex((first: number, last: number): void => this.onThumbnailScroll('playlist', first, last))
-        .layoutWeight(1)
-        .padding({ left: 16, right: 16, bottom: 16 })
-        .scrollBar(BarState.Off)
       }
     }
     .width('100%')
@@ -2907,29 +1366,6 @@ export struct LibraryPage {
             .onClick((): void => {
               this.shareSelected();
             })
-          Button($r('app.string.action_private'))
-            .height(44)
-            .fontSize($r('app.float.micro_font_size'))
-            .padding({ left: 10, right: 10 })
-            .enabled(!this.privateBusy)
-            .onClick((): void => {
-              this.markPrivateSelected();
-            })
-          Button($r('app.string.selection_add_playlist'))
-            .height(44)
-            .fontSize($r('app.float.micro_font_size'))
-            .padding({ left: 10, right: 10 })
-            .onClick((): void => {
-              this.showAddTo = true;
-            })
-          Button($r('app.string.selection_add_collection'))
-            .height(44)
-            .fontSize($r('app.float.micro_font_size'))
-            .padding({ left: 10, right: 10 })
-            .onClick((): void => {
-              this.addToken++;
-              this.showAddToCollection = true;
-            })
           Button($r('app.string.action_delete'))
             .height(44)
             .fontSize($r('app.float.micro_font_size'))
@@ -2961,63 +1397,6 @@ export struct LibraryPage {
     .padding({ top: 2, bottom: 2 })
     .backgroundColor(this.amoled ? $r('app.color.amoled_surface_elevated') : $r('app.color.surface_elevated'))
     .border({ width: { top: 1 }, color: $r('app.color.divider') })
-  }
-
-  @Builder
-  private createOverlay() {
-    Column() {
-      Column({ space: 12 }) {
-        Text(this.createCollection ?
-          (this.createRename ? $r('app.string.collection_rename') : $r('app.string.collection_new')) :
-          (this.createRename ? $r('app.string.action_rename') : $r('app.string.playlist_new')))
-          .fontSize($r('app.float.h2_font_size'))
-          .fontWeight(FontWeight.Bold)
-          .fontColor($r('app.color.text_primary'))
-        TextInput({ text: this.playlistName,
-          placeholder: this.createCollection ? $r('app.string.collection_name_hint') :
-            $r('app.string.playlist_name_hint') })
-          .height(44)
-          .backgroundColor($r('app.color.input_background'))
-          .fontColor($r('app.color.text_primary'))
-          .placeholderColor($r('app.color.text_tertiary'))
-          .onChange((value: string): void => {
-            this.playlistName = value;
-          })
-        Row({ space: 8 }) {
-          Button($r('app.string.action_cancel'))
-            .height(44)
-            .layoutWeight(1)
-            .backgroundColor($r('app.color.chip_background'))
-            .fontColor($r('app.color.text_primary'))
-            .onClick((): void => {
-              this.createToken++;
-              this.showCreate = false;
-              this.playlistName = '';
-              this.createThenAdd = false;
-              this.createCollection = false;
-            })
-          Button(this.createRename ? $r('app.string.action_confirm') : $r('app.string.action_create'))
-            .height(44)
-            .layoutWeight(1)
-            .onClick((): void => {
-              this.submitCreate();
-            })
-        }
-        .width('100%')
-      }
-      .width('100%')
-      .constraintSize({ maxWidth: 420 })
-      .padding(20)
-      .backgroundColor(this.amoled ? $r('app.color.amoled_overlay_card') : $r('app.color.overlay_card'))
-      .borderRadius($r('app.float.radius_l'))
-      .border({ width: this.amoled ? 1 : 0, color: $r('app.color.amoled_edge') })
-      .shadow({ radius: this.amoled ? 0 : 20, color: '#33000000', offsetY: this.amoled ? 0 : 6 })
-    }
-    .width('100%')
-    .height('100%')
-    .padding(24)
-    .backgroundColor($r('app.color.scrim'))
-    .justifyContent(FlexAlign.Center)
   }
 
   @Builder
@@ -3072,225 +1451,27 @@ export struct LibraryPage {
   }
 
   @Builder
-  private addOverlay() {
-    Column() {
-      Column({ space: 10 }) {
-        Text($r('app.string.add_to_playlist_title'))
-          .fontSize($r('app.float.h2_font_size'))
-          .fontWeight(FontWeight.Bold)
-          .fontColor($r('app.color.text_primary'))
-          .width('100%')
-        if (this.playlistsValue.length === 0) {
-          Text($r('app.string.add_to_playlist_empty'))
-            .fontSize($r('app.float.caption_font_size'))
-            .fontColor($r('app.color.text_secondary'))
-            .width('100%')
-          Button($r('app.string.playlist_new'))
-            .height(44)
-            .onClick((): void => {
-              this.openCreateDialog(false, true);
-            })
-        } else {
-          List({ space: 4 }) {
-            ForEach(this.playlistsValue, (playlist: Playlist) => {
-              ListItem() {
-                Row() {
-                  Column({ space: 2 }) {
-                    Text(playlist.name)
-                      .fontSize($r('app.float.body_font_size'))
-                      .fontColor($r('app.color.text_primary'))
-                      .maxLines(1)
-                      .textOverflow({ overflow: TextOverflow.Ellipsis })
-                    Text($r('app.string.playlist_count', this.visiblePlaylistCount(playlist)))
-                      .fontSize($r('app.float.micro_font_size'))
-                      .fontColor($r('app.color.text_secondary'))
-                  }
-                  .layoutWeight(1)
-                  .alignItems(HorizontalAlign.Start)
-                  Text($r('app.string.add_to_playlist_confirm'))
-                    .fontSize($r('app.float.caption_font_size'))
-                    .fontColor($r('app.color.accent'))
-                    .height(44)
-                    .padding({ left: 10, right: 10 })
-                    .textAlign(TextAlign.Center)
-                }
-                .width('100%')
-                .padding({ left: 12, right: 8 })
-                .borderRadius($r('app.float.radius_s'))
-                .onClick((): void => {
-                  this.addSelectedToPlaylist(playlist);
-                })
-              }
-            }, (playlist: Playlist): string => 'add-' + playlist.id)
-          }
-          .width('100%')
-          .height(220)
-          .scrollBar(BarState.Off)
-          Button($r('app.string.action_cancel'))
-            .height(44)
-            .width('100%')
-            .backgroundColor($r('app.color.chip_background'))
-            .fontColor($r('app.color.text_primary'))
-            .onClick((): void => {
-              this.showAddTo = false;
-            })
-        }
-      }
-      .width('100%')
-      .constraintSize({ maxWidth: 420 })
-      .padding(20)
-      .backgroundColor(this.amoled ? $r('app.color.amoled_overlay_card') : $r('app.color.overlay_card'))
-      .borderRadius($r('app.float.radius_l'))
-      .border({ width: this.amoled ? 1 : 0, color: $r('app.color.amoled_edge') })
-      .shadow({ radius: this.amoled ? 0 : 20, color: '#33000000', offsetY: this.amoled ? 0 : 6 })
-    }
-    .width('100%')
-    .height('100%')
-    .padding(24)
-    .backgroundColor($r('app.color.scrim'))
-    .justifyContent(FlexAlign.Center)
-  }
-
-  @Builder
-  private addCollectionOverlay() {
-    Column() {
-      Column({ space: 10 }) {
-        Text($r('app.string.add_to_collection_title'))
-          .fontSize($r('app.float.h2_font_size'))
-          .fontWeight(FontWeight.Bold)
-          .fontColor($r('app.color.text_primary'))
-          .width('100%')
-        if (this.collectionsValue.length === 0) {
-          Text($r('app.string.add_to_collection_empty'))
-            .fontSize($r('app.float.caption_font_size'))
-            .fontColor($r('app.color.text_secondary'))
-            .width('100%')
-          Button($r('app.string.collection_new'))
-            .height(44)
-            .onClick((): void => {
-              this.openCreateDialog(false, true, true);
-            })
-        } else {
-          List({ space: 4 }) {
-            ForEach(this.collectionsValue, (collection: Collection) => {
-              ListItem() {
-                Row() {
-                  Column({ space: 2 }) {
-                    Text(collection.name)
-                      .fontSize($r('app.float.body_font_size'))
-                      .fontColor($r('app.color.text_primary'))
-                      .maxLines(1)
-                      .textOverflow({ overflow: TextOverflow.Ellipsis })
-                    Text($r('app.string.playlist_count', this.visibleCollectionCount(collection)))
-                      .fontSize($r('app.float.micro_font_size'))
-                      .fontColor($r('app.color.text_secondary'))
-                  }
-                  .layoutWeight(1)
-                  .alignItems(HorizontalAlign.Start)
-                  Text($r('app.string.add_to_collection_confirm'))
-                    .fontSize($r('app.float.caption_font_size'))
-                    .fontColor($r('app.color.accent'))
-                    .height(44)
-                    .padding({ left: 10, right: 10 })
-                    .textAlign(TextAlign.Center)
-                }
-                .width('100%')
-                .padding({ left: 12, right: 8 })
-                .borderRadius($r('app.float.radius_s'))
-                .onClick((): void => {
-                  this.addSelectedToCollection(collection);
-                })
-              }
-            }, (collection: Collection): string => 'add-col-' + collection.id + '|' + collection.name +
-              '|' + this.visibleCollectionCount(collection).toString() + '|' + collection.updatedAt.toString())
-          }
-          .width('100%')
-          .height(220)
-          .scrollBar(BarState.Off)
-          Button($r('app.string.action_cancel'))
-            .height(44)
-            .width('100%')
-            .backgroundColor($r('app.color.chip_background'))
-            .fontColor($r('app.color.text_primary'))
-            .onClick((): void => {
-              this.addToken++;
-              this.showAddToCollection = false;
-            })
-        }
-      }
-      .width('100%')
-      .constraintSize({ maxWidth: 420 })
-      .padding(20)
-      .backgroundColor(this.amoled ? $r('app.color.amoled_overlay_card') : $r('app.color.overlay_card'))
-      .borderRadius($r('app.float.radius_l'))
-      .border({ width: this.amoled ? 1 : 0, color: $r('app.color.amoled_edge') })
-      .shadow({ radius: this.amoled ? 0 : 20, color: '#33000000', offsetY: this.amoled ? 0 : 6 })
-    }
-    .width('100%')
-    .height('100%')
-    .padding(24)
-    .backgroundColor($r('app.color.scrim'))
-    .justifyContent(FlexAlign.Center)
-  }
-
-  @Builder
-  private retainedQueueSection() {
-    Column({ space: 4 }) {
-      if (this.retainedQueueCorrupt) {
-        Text($r('app.string.queue_retention_corrupt'))
-          .fontSize($r('app.float.caption_font_size'))
-          .fontColor($r('app.color.text_secondary'))
-      }
-      if (this.retainedQueueCount > 0) {
-        Row({ space: 8 }) {
-          Text($r('app.string.queue_retention_saved_count', this.retainedQueueCount))
-            .layoutWeight(1)
-            .fontSize($r('app.float.caption_font_size'))
-            .fontColor($r('app.color.text_secondary'))
-          Button($r('app.string.queue_retention_play_saved'), { type: ButtonType.Capsule })
-            .height(44)
-            .enabled(!this.retainedQueueBusy)
-            .onClick((): void => { this.playRetainedQueue(); })
-        }
-        .width('100%')
-      }
-      if (this.retainedQueueSkipped > 0) {
-        Text($r('app.string.queue_retention_skipped', this.retainedQueueSkipped))
-          .fontSize($r('app.float.caption_font_size'))
-          .fontColor($r('app.color.text_secondary'))
-      }
-    }
-    .width('100%')
-    .padding({ top: 6, bottom: 6, left: 16, right: 16 })
-    .alignItems(HorizontalAlign.Start)
-  }
-
-  @Builder
   private libraryContent() {
     Stack() {
       Column() {
-        this.header()
-        if (!this.selectionMode && !this.inListDetail() &&
-          (this.retainedQueueCount > 0 || this.retainedQueueSkipped > 0 || this.retainedQueueCorrupt)) {
-          this.retainedQueueSection()
+        if (this.mode !== FOLDERS_MODE || !this.folderOpen) {
+          this.header()
         }
-        this.filterChips()
-        if (this.mode === 5) {
-          if (this.activeCollectionId.length > 0) {
-            this.collectionDetail()
-          } else {
-            this.collectionsArea()
-          }
-        } else if (this.mode === 4) {
-          if (this.activePlaylistId.length > 0) {
-            this.playlistDetail()
-          } else {
-            this.playlistsArea()
-          }
+        if (this.mode !== FOLDERS_MODE || !this.folderOpen) {
+          this.filterChips()
+        }
+        if (this.mode === FOLDERS_MODE) {
+          FoldersView({
+            active: this.tabActive,
+            onDetail: (open: boolean): void => {
+              this.folderOpen = open;
+            }
+          })
+            .layoutWeight(1)
         } else {
           this.mediaArea()
         }
-        if (this.selectionMode && !this.inListDetail() && this.mode !== 4 && this.mode !== 5) {
+        if (this.selectionMode) {
           this.selectionBar()
         }
       }
@@ -3298,15 +1479,6 @@ export struct LibraryPage {
       .height('100%')
       .backgroundColor(this.amoled ? $r('app.color.amoled_page_background') : $r('app.color.page_background'))
       .opacity(this.contentOpacity)
-      if (this.showCreate) {
-        this.createOverlay()
-      }
-      if (this.showAddTo) {
-        this.addOverlay()
-      }
-      if (this.showAddToCollection) {
-        this.addCollectionOverlay()
-      }
       if (this.showCoverPicker) {
         this.coverSourceOverlay()
       }
@@ -3332,20 +1504,7 @@ export struct LibraryPage {
 
   build() {
     Stack() {
-      if (this.playlistProtectionId.length > 0) {
-        PlaylistLockPanel({
-          playlistId: this.playlistProtectionId,
-          enroll: this.playlistProtectionEnroll,
-          windowCurrent: (): boolean => this.playlistProtectionId.length > 0 && this.canUsePlaylistProtection(),
-          onClose: this.dismissPlaylistProtection
-        })
-      } else if (this.playlistPreview !== undefined) {
-        PlaylistImportPreview({
-          preview: this.playlistPreview,
-          onCancel: (): void => { this.playlistPreview = undefined; },
-          onImported: (result: PlaylistImportCommit): void => this.finishPlaylistImport(result)
-        })
-      } else if (this.tmdbBatchIds.length > 0) {
+      if (this.tmdbBatchIds.length > 0) {
         TmdbBatchPanel({
           entryIds: this.tmdbBatchIds,
           onClose: (): void => { this.tmdbBatchIds = []; }
@@ -3357,22 +1516,13 @@ export struct LibraryPage {
     .width('100%')
     .height('100%')
     .onVisibleAreaChange([0.0, 0.9], (isVisible: boolean, currentRatio: number): void => {
-      this.playlistProtectionVisible = isVisible && currentRatio > 0.5;
-      if (!this.playlistProtectionVisible && this.playlistProtectionId.length > 0) {
-        this.dismissPlaylistProtection();
-      }
       if (!isVisible) {
-        this.retentionVisible = false;
-        this.retentionRead++;
         this.showThumbnailArea(false);
         this.tmdbEntryId = '';
         this.tmdbBatchIds = [];
-        this.playlistPreview = undefined;
       }
       if (isVisible && currentRatio > 0.5) {
-        this.retentionVisible = true;
-        this.refreshRetainedQueue();
-        if (this.playlistPreview === undefined && this.tmdbBatchIds.length === 0) {
+        if (this.tmdbBatchIds.length === 0) {
           this.showThumbnailArea(true);
         }
         // Refresh resume progress once when returning from the player; while

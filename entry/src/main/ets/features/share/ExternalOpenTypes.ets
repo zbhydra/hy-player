@@ -25,7 +25,6 @@ export enum ExternalOpenError {
   UNSUPPORTED_TYPE = 'open_error_type',
   PERMISSION = 'open_error_permission',
   COPY = 'open_error_copy',
-  PRIVATE = 'open_error_private',
   NETWORK_DISABLED = 'privacy_network_off',
   ROUTE = 'open_error_route'
 }

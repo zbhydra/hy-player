@@ -1,16 +1,13 @@
 import { common } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
-import { fileIo as fs, ListFileOptions, fileShare, fileUri, picker, statfs } from '@kit.CoreFileKit';
-import { photoAccessHelper } from '@kit.MediaLibraryKit';
+import { fileIo as fs, fileUri, statfs } from '@kit.CoreFileKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { util } from '@kit.ArkTS';
-import { DEBUG_DIAGNOSTICS_ENABLED } from '../../core/DebugBuild';
 import {
-  ImportedEntryCommit, LibraryRepository, MediaEntry, MediaType, PlaylistImportCommit
+  ImportedEntryCommit, LibraryRepository, MediaEntry, MediaType
 } from '../../data/LibraryRepository';
 import { fingerprintFor } from './MediaFingerprint';
 import { MetadataService } from './MetadataService';
-import { PlaylistLocalFile } from './PlaylistMediaFolder';
 import {
   extensionOf,
   isSupportedMediaFile,
@@ -24,8 +21,6 @@ const DOMAIN: number = 0x0000;
 const TAG: string = 'ImportService';
 const CHUNK_SIZE: number = 1024 * 1024;
 const FREE_SPACE_RESERVE: number = 100 * 1024 * 1024;
-const MAX_FOLDER_FILES: number = 300;
-const MAX_FOLDER_DEPTH: number = 8;
 
 export class ImportJobState {
   id: string = '';
@@ -80,7 +75,7 @@ function cloneJob(job: ImportJobState): ImportJobState {
 }
 
 /**
- * Picker -> sandbox copy pipeline. Files are copied into filesDir/media with a
+ * Copy pipeline for files the app receives itself, such as Wi-Fi transfers. Files are copied into filesDir/media with a
  * .part temp file. The sandbox copy is the playback source after the library
  * commit. Failed or cancelled imports remove the copy they created.
  */
@@ -197,196 +192,6 @@ export class ImportService {
     return job;
   }
 
-  private failBatch(key: string, code: number): void {
-    this.state.errorKey = key;
-    this.state.errorCode = code;
-    this.finishBatch();
-  }
-
-  /** Document picker: FILE mode or FOLDER mode (folder contents are copied flat). */
-  async pickDocuments(folderMode: boolean): Promise<void> {
-    if (this.state.active) {
-      return;
-    }
-    const context: common.UIAbilityContext | undefined = this.context;
-    if (context === undefined) {
-      this.failBatch('picker', 0);
-      return;
-    }
-    try {
-      const documentPicker: picker.DocumentViewPicker = new picker.DocumentViewPicker(context);
-      const options: picker.DocumentSelectOptions = new picker.DocumentSelectOptions();
-      options.maxSelectNumber = folderMode ? 1 : 100;
-      options.selectMode = folderMode ? picker.DocumentSelectMode.FOLDER : picker.DocumentSelectMode.FILE;
-      if (!folderMode) {
-        options.fileSuffixFilters = [
-          '视频|.mp4,.mkv,.mov,.ts,.m4v,.webm,.avi',
-          '音频|.mp3,.flac,.m4a,.aac,.wav,.ogg,.opus',
-          '字幕|.srt,.ass,.ssa,.vtt,.smi,.sub,.ttml'
-        ];
-      }
-      const uris: string[] = await documentPicker.select(options);
-      if (uris.length === 0) {
-        return;
-      }
-      if (folderMode) {
-        await this.importFolderUris(uris);
-      } else {
-        await this.importUris(uris);
-      }
-    } catch (err) {
-      const e: BusinessError = err as BusinessError;
-      hilog.warn(DOMAIN, TAG, 'document picker failed code=%{public}d', e.code);
-      if (e.code === 13900012 || e.code === 201) {
-        this.failBatch('permission', e.code);
-      } else {
-        this.failBatch('picker', e.code);
-      }
-    }
-  }
-
-  async pickPhotos(): Promise<void> {
-    if (this.state.active) {
-      return;
-    }
-    try {
-      const photoPicker: photoAccessHelper.PhotoViewPicker = new photoAccessHelper.PhotoViewPicker();
-      const options: photoAccessHelper.PhotoSelectOptions = new photoAccessHelper.PhotoSelectOptions();
-      options.MIMEType = photoAccessHelper.PhotoViewMIMETypes.VIDEO_TYPE;
-      options.maxSelectNumber = 50;
-      options.isOriginalSupported = true;
-      const result: photoAccessHelper.PhotoSelectResult = await photoPicker.select(options);
-      if (result.photoUris.length === 0) {
-        return;
-      }
-      await this.importUris(result.photoUris);
-    } catch (err) {
-      const e: BusinessError = err as BusinessError;
-      hilog.warn(DOMAIN, TAG, 'photo picker failed code=%{public}d', e.code);
-      this.failBatch(e.code === 201 || e.code === 13900012 ? 'permission' : 'photoPicker', e.code);
-    }
-  }
-
-  async pickAudio(): Promise<void> {
-    if (this.state.active) {
-      return;
-    }
-    const context: common.UIAbilityContext | undefined = this.context;
-    if (context === undefined) {
-      this.failBatch('picker', 0);
-      return;
-    }
-    try {
-      const audioPicker: picker.AudioViewPicker = new picker.AudioViewPicker(context);
-      const options: picker.AudioSelectOptions = new picker.AudioSelectOptions();
-      options.maxSelectNumber = 50;
-      const uris: string[] = await audioPicker.select(options);
-      if (uris.length === 0) {
-        return;
-      }
-      await this.importUris(uris);
-    } catch (err) {
-      const e: BusinessError = err as BusinessError;
-      hilog.warn(DOMAIN, TAG, 'audio picker failed code=%{public}d', e.code);
-      this.failBatch(e.code === 201 || e.code === 13900012 ? 'permission' : 'picker', e.code);
-    }
-  }
-
-  private async importFolderUris(uris: string[]): Promise<void> {
-    const files: string[] = [];
-    for (let i = 0; i < uris.length; i++) {
-      const root: string = uris[i];
-      await this.persistPermission(root);
-      try {
-        await this.collectFolder(root, 0, files);
-      } catch (err) {
-        const e: BusinessError = err as BusinessError;
-        hilog.warn(DOMAIN, TAG, 'folder listing failed code=%{public}d', e.code);
-        this.resetBatch(1);
-        const job: ImportJobState = this.pushJob(root);
-        job.state = 'failed';
-        job.detailKey = 'folder';
-        job.detailCode = e.code;
-        this.state.failed = 1;
-        this.finishBatch();
-        return;
-      }
-    }
-    if (files.length === 0) {
-      this.resetBatch(1);
-      const job: ImportJobState = this.pushJob('');
-      job.state = 'skipped';
-      job.detailKey = 'folderEmpty';
-      this.state.skipped = 1;
-      this.finishBatch();
-      return;
-    }
-    await this.importUris(files);
-  }
-
-  private async collectFolder(root: string, depth: number, output: string[]): Promise<void> {
-    if (depth > MAX_FOLDER_DEPTH || output.length >= MAX_FOLDER_FILES) {
-      return;
-    }
-    const base: string = this.directoryUri(root);
-    const listOptions: ListFileOptions = { listNum: 500 };
-    const names: string[] = await fs.listFile(root, listOptions);
-    for (let i = 0; i < names.length && output.length < MAX_FOLDER_FILES; i++) {
-      const name: string = names[i];
-      const encoded: string = base + encodeURIComponent(name);
-      const raw: string = base + name;
-      let childUri: string = encoded;
-      let info: fs.Stat | undefined = undefined;
-      try {
-        info = await fs.stat(encoded);
-      } catch (err) {
-        try {
-          info = await fs.stat(raw);
-          childUri = raw;
-        } catch (rawErr) {
-          hilog.warn(DOMAIN, TAG, 'folder child stat failed');
-        }
-      }
-      if (info === undefined) {
-        continue;
-      }
-      if (info.isDirectory()) {
-        await this.collectFolder(childUri, depth + 1, output);
-      } else if (info.isFile() && isSupportedMediaFile(name)) {
-        output.push(childUri);
-      }
-    }
-  }
-
-  private directoryUri(uri: string): string {
-    try {
-      const full: string = new fileUri.FileUri(uri).getFullDirectoryUri();
-      if (full.endsWith('/')) {
-        return full;
-      }
-      return full + '/';
-    } catch (err) {
-      return uri.endsWith('/') ? uri : uri + '/';
-    }
-  }
-
-  private async persistPermission(uri: string): Promise<boolean> {
-    try {
-      const policy: fileShare.PolicyInfo = {
-        uri: uri,
-        operationMode: fileShare.OperationMode.READ_MODE
-      };
-      await fileShare.persistPermission([policy]);
-      return true;
-    } catch (err) {
-      const e: BusinessError = err as BusinessError;
-      // 201 = permission not declared; 13900001/13900042/PolicyErrorCode may
-      // mean this URI cannot be persisted. The sandbox copy still works.
-      hilog.info(DOMAIN, TAG, 'persistPermission skipped code=%{public}d', e.code);
-      return false;
-    }
-  }
-
   /** L-18: import already-downloaded sandbox files (Wi-Fi inbox). */
   async importPaths(paths: string[]): Promise<string[]> {
     if (paths.length === 0 || this.state.active) {
@@ -423,59 +228,10 @@ export class ImportService {
     return imported;
   }
 
-  async commitPlaylistFiles(name: string, sources: (PlaylistLocalFile | string)[], isOpen: () => boolean,
-    onProgress: (processed: number) => void, onCommit: () => void): Promise<PlaylistImportCommit> {
-    const failure: PlaylistImportCommit = new PlaylistImportCommit();
-    if (this.state.active) {
-      failure.error = 'copyBusy';
-      return failure;
-    }
-    if (!isOpen()) {
-      failure.error = 'cancelled';
-      return failure;
-    }
-    const ids: string[] = [];
-    this.resetBatch(sources.filter((source: PlaylistLocalFile | string): boolean => typeof source !== 'string').length);
-    const isActive = (): boolean => isOpen() && !this.cancelRequested;
-    try {
-      for (let index: number = 0; index < sources.length && isActive(); index++) {
-        const source: PlaylistLocalFile | string = sources[index];
-        if (typeof source === 'string') {
-          ids.push(source);
-        } else {
-          const job: ImportJobState = new ImportJobState();
-          this.state.currentProgress = 0;
-          await this.importOne(source.uri, source, isOpen, job);
-          const entry: MediaEntry | undefined = job.mediaId.length > 0 ? this.repo.findEntry(job.mediaId) : undefined;
-          if (entry !== undefined && this.repo.canImportPlaylistEntry(entry) &&
-            (job.state === 'done' || job.detailKey === 'duplicate')) {
-            ids.push(entry.id);
-          } else {
-            failure.copyFailures++;
-          }
-        }
-        if (isActive()) {
-          onProgress(index + 1);
-        }
-      }
-      if (!isActive() || ids.length === 0) {
-        failure.error = isActive() ? 'copy' : 'cancelled';
-        return failure;
-      }
-      onCommit();
-      const result: PlaylistImportCommit = await this.repo.commitImportedPlaylist(name, ids, isActive);
-      result.copyFailures = failure.copyFailures;
-      return result;
-    } finally {
-      this.finishBatch();
-    }
-  }
-
-  private async importOne(uri: string, playlistSource?: PlaylistLocalFile, isOpen?: () => boolean,
-    existingJob?: ImportJobState): Promise<boolean> {
-    const fileName: string = playlistSource?.name ?? this.displayName(uri);
-    const job: ImportJobState = existingJob ?? this.pushJob(fileName);
-    const isActive = (): boolean => !this.cancelRequested && (isOpen === undefined || isOpen());
+  private async importOne(uri: string): Promise<boolean> {
+    const fileName: string = this.displayName(uri);
+    const job: ImportJobState = this.pushJob(fileName);
+    const isActive = (): boolean => !this.cancelRequested;
     this.notify();
     const mediaType: string = mediaTypeFromName(fileName);
     if (!isSupportedMediaFile(fileName)) {
@@ -494,15 +250,6 @@ export class ImportService {
     try {
       let size: number = 0;
       let mtime: number = 0;
-      if (playlistSource !== undefined) {
-        sourceFile = await playlistSource.open(isActive);
-        const sourceStat: fs.Stat = await fs.stat(sourceFile.fd);
-        if (!playlistSource.matches(sourceStat)) {
-          throw new Error('playlist source changed');
-        }
-        size = sourceStat.size;
-        mtime = sourceStat.mtime;
-      } else {
         try {
           const sourceStat: fs.Stat = await fs.stat(uri);
           if (sourceStat.isDirectory()) {
@@ -518,15 +265,10 @@ export class ImportService {
           const e: BusinessError = statErr as BusinessError;
           hilog.info(DOMAIN, TAG, 'source stat unavailable code=%{public}d, copy will verify', e.code);
         }
-      }
-      const duplicate: MediaEntry | undefined = playlistSource === undefined ?
-        (size > 0 ? this.repo.findDuplicate(fileName, size, uri) : undefined) :
-        this.repo.findPlaylistMediaDuplicate(uri, size, mtime);
+      const duplicate: MediaEntry | undefined = size > 0 ?
+        this.repo.findDuplicate(fileName, size, uri) : undefined;
       if (duplicate !== undefined) {
-        if (playlistSource !== undefined && duplicate.privateItem) {
-          throw new Error('playlist source unavailable');
-        }
-        this.linkJobToMedia(job, duplicate, playlistSource === undefined);
+        this.linkJobToMedia(job, duplicate);
         if (!duplicate.missing) {
           this.skipDuplicate(job);
           return false;
@@ -556,11 +298,7 @@ export class ImportService {
       job.state = 'copying';
       job.progress = 0;
       this.notify();
-      const copied: number = await this.copyStream(sourceFile.fd, destFile.fd, size, job, isActive,
-        playlistSource !== undefined);
-      if (playlistSource !== undefined && !playlistSource.matches(await fs.stat(sourceFile.fd))) {
-        throw new Error('playlist source changed');
-      }
+      const copied: number = await this.copyStream(sourceFile.fd, destFile.fd, size, job, isActive);
       await fs.fsync(destFile.fd);
       await fs.close(destFile);
       destFile = undefined;
@@ -588,12 +326,11 @@ export class ImportService {
       entry.mtime = mtime;
       entry.dateAdded = Date.now();
       entry.fingerprint = await fingerprintFor(fileName, entry.size, mtime, uri);
-      entry.sourcePersisted = playlistSource === undefined && await this.persistPermission(uri);
       entry.metadataState = 0;
       if (mediaType === MediaType.SUBTITLE) {
         entry.metadataState = 1;
       }
-      committed = await this.commitCopy(entry, job, playlistSource !== undefined, isActive);
+      committed = await this.commitCopy(entry, job, isActive);
       return committed;
     } catch (err) {
       let key: string = 'copy';
@@ -651,10 +388,8 @@ export class ImportService {
     this.state.skipped++;
   }
 
-  private async commitCopy(entry: MediaEntry, job: ImportJobState, playlistSource: boolean,
-    isActive: () => boolean): Promise<boolean> {
-    const commit: ImportedEntryCommit = playlistSource ? await this.repo.commitPlaylistMediaEntry(entry, isActive) :
-      await this.repo.commitImportedEntry(entry, isActive);
+  private async commitCopy(entry: MediaEntry, job: ImportJobState, isActive: () => boolean): Promise<boolean> {
+    const commit: ImportedEntryCommit = await this.repo.commitImportedEntry(entry, isActive);
     const saved: MediaEntry | undefined = commit.entry;
     if (saved === undefined) {
       if (commit.error === 'cancelled') {
@@ -665,7 +400,7 @@ export class ImportService {
       this.state.failed++;
       return false;
     }
-    this.linkJobToMedia(job, saved, !playlistSource);
+    this.linkJobToMedia(job, saved);
     if (commit.duplicate) {
       this.skipDuplicate(job);
       return false;
@@ -771,96 +506,6 @@ export class ImportService {
       return decodeURIComponent(tail);
     } catch (decodeErr) {
       return tail;
-    }
-  }
-
-  /**
-   * Test affordance permitted by the F4/F5 task when the system picker cannot
-   * be automated: copy a packaged rawfile through the normal sandbox and
-   * metadata path. The UI labels these buttons as "non-Picker sample" and they
-   * are not a substitute for Document/Photo/Audio picker evidence.
-   */
-  async importRawfileSample(kind: string = 'video'): Promise<void> {
-    if (!DEBUG_DIAGNOSTICS_ENABLED || this.state.active) {
-      return;
-    }
-    const context: common.UIAbilityContext | undefined = this.context;
-    if (context === undefined) {
-      this.failBatch('picker', 0);
-      return;
-    }
-    const audio: boolean = kind === 'audio';
-    const rawName: string = audio ? 'sample_audio_90s.mp3' : 'sample_video_75s.mp4';
-    const fileName: string = rawName;
-    const sourceTag: string = 'rawfile:' + rawName;
-    this.resetBatch(1);
-    const job: ImportJobState = this.pushJob(fileName);
-    let partPath: string = '';
-    let destPath: string = '';
-    let promoted: boolean = false;
-    let committed: boolean = false;
-    try {
-      const content: Uint8Array = await context.resourceManager.getRawFileContent(rawName);
-      const bytes: ArrayBuffer = content.buffer.slice(content.byteOffset, content.byteOffset + content.byteLength);
-      const existing: MediaEntry | undefined = this.repo.findDuplicate(fileName, bytes.byteLength, sourceTag);
-      if (existing !== undefined) {
-        this.linkJobToMedia(job, existing);
-        if (!existing.missing) {
-          this.skipDuplicate(job);
-          return;
-        }
-      }
-      const id: string = this.newId();
-      const destDir: string = this.repo.mediaDirPath() + '/' + nowMonthFolder();
-      await this.ensureDir(destDir);
-      destPath = destDir + '/' + id + '_' + fileName;
-      partPath = destPath + '.part';
-      const dst: fs.File = await fs.open(partPath,
-        fs.OpenMode.CREATE | fs.OpenMode.WRITE_ONLY | fs.OpenMode.TRUNC);
-      try {
-        if (await fs.write(dst.fd, bytes) !== bytes.byteLength) {
-          throw new Error('sample write incomplete');
-        }
-        await fs.fsync(dst.fd);
-      } finally {
-        await fs.close(dst);
-      }
-      await fs.rename(partPath, destPath);
-      promoted = true;
-      const entry: MediaEntry = new MediaEntry();
-      entry.id = id;
-      entry.fileName = fileName;
-      entry.title = audio ? '示例音频（非 Picker）' : '示例视频（非 Picker）';
-      entry.sandboxPath = destPath;
-      entry.sourceUri = sourceTag;
-      entry.mediaType = audio ? MediaType.AUDIO : MediaType.VIDEO;
-      entry.size = bytes.byteLength;
-      entry.mtime = Date.now();
-      entry.dateAdded = Date.now();
-      entry.fingerprint = await fingerprintFor(fileName, entry.size, entry.mtime, sourceTag);
-      entry.sourcePersisted = false;
-      entry.metadataState = 0;
-      committed = await this.commitCopy(entry, job, false, (): boolean => !this.cancelRequested);
-      if (committed) {
-        hilog.info(DOMAIN, TAG, 'sample import done kind=%{public}s bytes=%{public}d', kind, entry.size);
-      }
-    } catch (err) {
-      if (err instanceof ImportCancelledError) {
-        job.state = 'cancelled';
-        job.detailKey = 'cancelled';
-      } else {
-        const e: BusinessError = err as BusinessError;
-        job.state = 'failed';
-        job.detailKey = importFailureKey(e.code !== undefined ? e.code : 0);
-        job.detailCode = e.code !== undefined ? e.code : 0;
-        this.state.failed = 1;
-        hilog.error(DOMAIN, TAG, 'sample import failed code=%{public}d', e.code);
-      }
-    } finally {
-      if (!committed) {
-        await this.cleanupCopy(promoted ? destPath : partPath);
-      }
-      this.finishBatch();
     }
   }
 }

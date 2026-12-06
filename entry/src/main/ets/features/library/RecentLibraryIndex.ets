@@ -51,7 +51,7 @@ export class RecentListWindow {
     }
     for (let index: number = 0; index < keys.length; index++) {
       if (keys[index].id !== expected[index].id || keys[index].dateAdded !== expected[index].dateAdded ||
-        keys[index].rank !== -(offset + index) || expected[index].privateItem) {
+        keys[index].rank !== -(offset + index)) {
         return undefined;
       }
     }
@@ -110,7 +110,7 @@ export class RecentLibraryIndex {
     }
     const unique: Set<string> = new Set<string>();
     for (const entry of entries) {
-      if (entry.privateItem || entry.id.length === 0 || unique.has(entry.id) || !Number.isFinite(entry.dateAdded)) {
+      if (entry.id.length === 0 || unique.has(entry.id) || !Number.isFinite(entry.dateAdded)) {
         return undefined;
       }
       unique.add(entry.id);

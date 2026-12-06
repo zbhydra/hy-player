@@ -3,7 +3,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 import { fileIo as fs } from '@kit.CoreFileKit';
 import { UIContext } from '@kit.ArkUI';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { ImportedEntryCommit, LibraryRepository, MediaEntry, MediaType } from '../../data/LibraryRepository';
+import { LibraryRepository, MediaType } from '../../data/LibraryRepository';
 import { SettingsRepository } from '../../data/SettingsRepository';
 import {
   LibraryPlayback,
@@ -12,8 +12,8 @@ import {
   PlaybackUrlSource
 } from '../library/PlaybackHandoff';
 import { WindowPlaybackAdmission, WindowPlaybackOwner } from '../player/WindowPlaybackAdmission';
-import { MetadataService } from '../library/MetadataService';
-import { extensionOf, mediaTypeFromName, nowMonthFolder, sanitizeBaseName } from '../library/Formatters';
+import { DirectMediaFile } from '../folders/DirectMedia';
+import { mediaTypeFromName } from '../library/Formatters';
 import { LockNavigator } from '../privacy/LockNavigator';
 import { PrivacyConsentService } from '../privacy/PrivacyConsentService';
 import { PrivacyLockService } from '../privacy/PrivacyLockService';
@@ -29,7 +29,6 @@ import {
 
 const DOMAIN: number = 0x0000;
 const TAG: string = 'ExternalOpen';
-const CHUNK_SIZE: number = 1024 * 1024;
 const MAX_QUEUE: number = 8;
 const DEFERRED: string = 'deferred';
 
@@ -45,11 +44,11 @@ class QueuedOpen {
 
 class LocalOpen {
   error: string;
-  entry: MediaEntry | undefined;
+  file: DirectMediaFile | undefined;
 
-  constructor(error: string, entry?: MediaEntry) {
+  constructor(error: string, file?: DirectMediaFile) {
     this.error = error;
-    this.entry = entry;
+    this.file = file;
   }
 }
 
@@ -219,10 +218,10 @@ export class ExternalOpenService {
     if (!active()) {
       return DEFERRED;
     }
-    if (resolved.entry === undefined) {
+    if (resolved.file === undefined) {
       return resolved.error;
     }
-    return this.handoffLocal(uiContext, resolved.entry, pending, active);
+    return this.handoffLocal(uiContext, resolved.file, pending, active);
   }
 
   private async resolveLocal(context: common.UIAbilityContext, request: ExternalOpenRequest,
@@ -234,14 +233,13 @@ export class ExternalOpenService {
     }
 
     let sourceFile: fs.File | undefined = undefined;
-    let destFile: fs.File | undefined = undefined;
-    let cleanupPath: string = '';
     try {
       await this.repo.init(context);
       if (!active()) {
         return new LocalOpen(DEFERRED);
       }
-      const stat: fs.Stat = await fs.stat(request.uri);
+      sourceFile = await fs.open(request.uri, fs.OpenMode.READ_ONLY);
+      const stat: fs.Stat = await fs.stat(sourceFile.fd);
       if (!active()) {
         return new LocalOpen(DEFERRED);
       }
@@ -251,127 +249,28 @@ export class ExternalOpenService {
       if (stat.size <= 0) {
         return new LocalOpen(ExternalOpenError.INVALID);
       }
-      const findMatch = (): MediaEntry | undefined => this.repo.findDuplicate(fileName, stat.size, request.uri);
-      const duplicate: MediaEntry | undefined = findMatch();
-      if (duplicate?.privateItem === true) {
-        return new LocalOpen(ExternalOpenError.PRIVATE);
-      }
-      if (duplicate !== undefined && !duplicate.missing) {
-        const exists: boolean = await fs.access(duplicate.sandboxPath);
-        if (!active()) {
-          return new LocalOpen(DEFERRED);
-        }
-        const current: MediaEntry | undefined = this.repo.findEntry(duplicate.id);
-        if (current?.privateItem === true) {
-          return new LocalOpen(ExternalOpenError.PRIVATE);
-        }
-        if (current !== undefined && current.sandboxPath === duplicate.sandboxPath && !current.missing) {
-          if (exists) {
-            return new LocalOpen(ExternalOpenError.NONE, current);
-          }
-          this.repo.markMissing(current.id, true);
-        }
-      }
-
-      const id: string = 'x' + Date.now().toString(36) + Math.floor(Math.random() * 1000000).toString(36);
-      const dir: string = this.repo.mediaDirPath() + '/' + nowMonthFolder();
-      if (!(await fs.access(dir))) {
-        try {
-          await fs.mkdir(dir, true);
-        } catch (err) {
-          if (!(await fs.access(dir))) {
-            throw err as Error;
-          }
-        }
-      }
-      if (!active()) {
-        return new LocalOpen(DEFERRED);
-      }
-      const destPath: string = dir + '/' + id + '_' + sanitizeBaseName(fileName);
-      const partPath: string = destPath + '.part';
-      sourceFile = await fs.open(request.uri, fs.OpenMode.READ_ONLY);
-      destFile = await fs.open(partPath, fs.OpenMode.CREATE | fs.OpenMode.WRITE_ONLY | fs.OpenMode.TRUNC);
-      cleanupPath = partPath;
-      const copied: number = await ExternalOpenService.copyStream(sourceFile.fd, destFile.fd, active);
-      if (!active()) {
-        return new LocalOpen(DEFERRED);
-      }
-      if (copied !== stat.size) {
-        return new LocalOpen(ExternalOpenError.COPY);
-      }
-      await fs.fsync(destFile.fd);
-      await fs.close(destFile);
-      destFile = undefined;
-      await fs.close(sourceFile);
-      sourceFile = undefined;
-      if (!active()) {
-        return new LocalOpen(DEFERRED);
-      }
-      await fs.rename(partPath, destPath);
-      cleanupPath = destPath;
-      if (!active()) {
-        return new LocalOpen(DEFERRED);
-      }
-      if (findMatch()?.privateItem === true) {
-        return new LocalOpen(ExternalOpenError.PRIVATE);
-      }
-
-      const created: MediaEntry = new MediaEntry();
-      created.id = id;
-      created.fileName = fileName;
-      created.title = request.title.length > 0 ? request.title : ExternalOpenService.titleOf(fileName);
-      created.sandboxPath = destPath;
-      created.sourceUri = request.uri;
-      created.mediaType = mediaType;
-      created.size = stat.size;
-      created.mtime = stat.mtime;
-      created.dateAdded = Date.now();
-      const committed: ImportedEntryCommit = await this.repo.commitImportedEntry(created,
-        (): boolean => active() && findMatch()?.privateItem !== true);
-      const entry: MediaEntry | undefined = committed.entry;
-      if (entry === undefined) {
-        if (committed.error === 'cancelled') {
-          return new LocalOpen(!active() ? DEFERRED : ExternalOpenError.PRIVATE);
-        }
-        return new LocalOpen(ExternalOpenError.COPY);
-      }
-      if (!committed.duplicate) {
-        cleanupPath = '';
-        MetadataService.instance().enqueue(entry);
-        hilog.info(DOMAIN, TAG, 'external file imported type=%{public}s bytes=%{public}d', mediaType, stat.size);
-      }
-      return new LocalOpen(ExternalOpenError.NONE, entry);
+      // The granted original is played in place, even if an older import copied it.
+      const file: DirectMediaFile = new DirectMediaFile();
+      file.location = request.uri;
+      file.name = fileName;
+      file.mediaType = mediaType;
+      file.size = stat.size;
+      file.mtime = stat.mtime;
+      return new LocalOpen(ExternalOpenError.NONE, file);
     } catch (err) {
       const e: BusinessError = err as BusinessError;
-      hilog.warn(DOMAIN, TAG, 'external file import failed code=%{public}d', e.code ?? 0);
+      hilog.warn(DOMAIN, TAG, 'external file open failed code=%{public}d', e.code ?? 0);
       if (e.code === 201 || e.code === 13900001 || e.code === 13900012) {
         return new LocalOpen(ExternalOpenError.PERMISSION);
       }
       return new LocalOpen(ExternalOpenError.COPY);
     } finally {
       await ExternalOpenService.closeFile(sourceFile);
-      await ExternalOpenService.closeFile(destFile);
-      if (cleanupPath.length > 0) {
-        try {
-          await fs.unlink(cleanupPath);
-        } catch (err) {
-          const e: BusinessError = err as BusinessError;
-          hilog.warn(DOMAIN, TAG, 'external import cleanup failed code=%{public}d', e.code);
-        }
-      }
     }
   }
 
-  private async handoffLocal(uiContext: UIContext, entry: MediaEntry, pending: QueuedOpen,
+  private async handoffLocal(uiContext: UIContext, file: DirectMediaFile, pending: QueuedOpen,
     active: () => boolean): Promise<string> {
-    const mayOpen = (): boolean => {
-      const current: MediaEntry | undefined = this.repo.findEntry(entry.id);
-      return current !== undefined && !current.privateItem && !current.missing &&
-        current.sandboxPath === entry.sandboxPath;
-    };
-    if (!mayOpen()) {
-      return this.repo.findEntry(entry.id)?.privateItem ? ExternalOpenError.PRIVATE : ExternalOpenError.COPY;
-    }
     const request: PlaybackLaunchRequest = new PlaybackLaunchRequest();
     request.defaultSpeed = SettingsRepository.instance().settings.defaultSpeed;
     let startupError: string = ExternalOpenError.NONE;
@@ -381,42 +280,24 @@ export class ExternalOpenService {
         return false;
       }
       if (started) {
-        return active() && mayOpen();
+        return active();
       }
       if (!active()) {
         startupError = DEFERRED;
         this.requeueInterrupted(pending);
         return false;
       }
-      if (!mayOpen()) {
-        startupError = this.repo.findEntry(entry.id)?.privateItem ?
-          ExternalOpenError.PRIVATE : ExternalOpenError.COPY;
-        if (this.queue.indexOf(pending) < 0) {
-          this.lastError = startupError;
-          this.listener?.();
-        }
-        return false;
-      }
       return true;
     };
     request.onStarted = (): void => {
       started = true;
-      this.repo.markOpened(entry.id);
     };
-    const item: PlaybackQueueItem = new PlaybackQueueItem();
-    item.id = entry.id;
-    item.title = entry.title;
-    item.fileName = entry.fileName;
-    item.path = entry.sandboxPath;
-    item.durationMs = entry.durationMs;
-    item.startPositionMs = pending.request.startMs;
+    const item: PlaybackQueueItem = LibraryPlayback.directSourceFor(file, pending.request.title);
+    item.startPositionMs = pending.request.startMs > 0 ? pending.request.startMs : LibraryPlayback.savedPosition(item.id);
     request.items.push(item);
-    const error: string = await this.routeToPlayer(uiContext, request, active, mayOpen);
+    const error: string = await this.routeToPlayer(uiContext, request, active);
     if (startupError.length > 0) {
       return startupError;
-    }
-    if (error === ExternalOpenError.ROUTE && !mayOpen()) {
-      return this.repo.findEntry(entry.id)?.privateItem ? ExternalOpenError.PRIVATE : ExternalOpenError.COPY;
     }
     return error;
   }
@@ -527,11 +408,6 @@ export class ExternalOpenService {
     }
   }
 
-  private static titleOf(fileName: string): string {
-    const ext: string = extensionOf(fileName);
-    return ext.length > 0 ? fileName.substring(0, fileName.length - ext.length - 1) : fileName;
-  }
-
   private static async closeFile(file: fs.File | undefined): Promise<void> {
     if (file !== undefined) {
       try {
@@ -541,27 +417,5 @@ export class ExternalOpenService {
         hilog.warn(DOMAIN, TAG, 'external file close failed code=%{public}d', e.code);
       }
     }
-  }
-
-  private static async copyStream(sourceFd: number, destFd: number, active: () => boolean): Promise<number> {
-    const buffer: ArrayBuffer = new ArrayBuffer(CHUNK_SIZE);
-    let copied: number = 0;
-    while (active()) {
-      const read: number = await fs.read(sourceFd, buffer);
-      if (read <= 0) {
-        break;
-      }
-      const chunk: ArrayBuffer = buffer.slice(0, read);
-      let written: number = 0;
-      while (active() && written < read) {
-        const count: number = await fs.write(destFd, chunk.slice(written));
-        if (count <= 0) {
-          throw new Error('External media write returned zero');
-        }
-        written += count;
-      }
-      copied += written;
-    }
-    return copied;
   }
 }

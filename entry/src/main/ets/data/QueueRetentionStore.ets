@@ -271,7 +271,7 @@ export class QueueRetentionStore {
 
   isEligible(entry: MediaEntry): boolean {
     const root: string = LibraryRepository.instance().mediaDirPath();
-    if (root.length === 0 || entry.privateItem || entry.missing || entry.playbackAlias.length !== 0 ||
+    if (root.length === 0 || entry.missing || entry.playbackAlias.length !== 0 ||
       (entry.mediaType !== 'video' && entry.mediaType !== 'audio') || !this.validId(entry.id) ||
       !entry.sandboxPath.startsWith(root + '/')) {
       return false;

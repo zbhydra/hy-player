@@ -8,8 +8,11 @@ import { PlaylistOrder } from '../../core/player/PlaylistShuffle';
 import { LibraryRepository, MediaEntry, Playlist } from '../../data/LibraryRepository';
 import { QueueRetentionStore, RetainedQueue } from '../../data/QueueRetentionStore';
 import { AppSettings, SettingsRepository } from '../../data/SettingsRepository';
+import { DirectMediaFile, directMediaId, isDirectMediaId } from '../folders/DirectMedia';
+import { FolderAccessService } from '../folders/FolderAccessService';
 import { CredentialStore } from '../network/CredentialStore';
 import { NetworkConsentError } from '../privacy/NetworkConsentHttp';
+import { stripExtension } from './Formatters';
 import { WindowPlaybackAdmission, WindowPlaybackOwner } from '../player/WindowPlaybackAdmission';
 import { PrivacyConsentService } from '../privacy/PrivacyConsentService';
 import { PrivacyLockService } from '../privacy/PrivacyLockService';
@@ -42,6 +45,8 @@ export class PlaybackLaunchRequest {
   defaultSpeed: number = 1.0;
   urlSource: PlaybackUrlSource | undefined = undefined;
   liveItem: MediaItem | undefined = undefined;
+  /** Present when items form a queue of direct files; checked before each switch. */
+  canOpenIndex: ((index: number) => boolean) | undefined = undefined;
   checkedHls: AuthorizedHlsSelection | undefined = undefined;
   canStart: (() => boolean) | undefined = undefined;
   onStarted: (() => void) | undefined = undefined;
@@ -218,26 +223,37 @@ export class LibraryPlayback {
     const sandboxPath: string = clicked.sandboxPath;
     const active = (): boolean => {
       const latest: MediaEntry | undefined = repo.findEntry(clicked.id);
-      return session >= 0 && lock.foregroundSession() === session && latest !== undefined && !latest.privateItem &&
-        !latest.missing && latest.sandboxPath === sandboxPath && latest.playbackAlias.length === 0 && canLaunch?.() !== false;
+      return session >= 0 && lock.foregroundSession() === session && latest !== undefined && !latest.missing && latest.sandboxPath === sandboxPath && latest.playbackAlias.length === 0 && canLaunch?.() !== false;
     };
     if (!active()) {
       return false;
     }
+    // Folder scans decide whether an original is missing; here it may only lack an active grant.
+    const direct: boolean = isDirectMediaId(clicked.id);
+    let exists: boolean = false;
     try {
-      const exists: boolean = await fs.access(sandboxPath);
-      if (!exists) {
-        repo.markMissing(clicked.id, true);
-        return false;
+      if (direct) {
+        await FolderAccessService.instance().ensureAccess(sandboxPath);
       }
+      exists = await fs.access(sandboxPath);
     } catch (err) {
-      repo.markMissing(clicked.id, true);
+      exists = false;
+    }
+    if (!exists) {
+      if (!direct) {
+        repo.markMissing(clicked.id, true);
+      }
       return false;
     }
     const request: PlaybackLaunchRequest = LibraryPlayback.buildRequest(entries, clicked, settings.settings);
     if (request.items.length === 0) {
       return false;
     }
+    request.canOpenIndex = (index: number): boolean => {
+      const item: MediaEntry | undefined = repo.findEntry(request.items[index]?.id ?? '');
+      return item !== undefined && LibraryPlayback.canQueue(item) && item.playbackAlias.length === 0 &&
+        item.sandboxPath === request.items[index].path;
+    };
     const params: Record<string, Object> = {
       'from': 'library',
       'index': request.index,
@@ -251,9 +267,51 @@ export class LibraryPlayback {
     return routed;
   }
 
+  /** Plays a granted file in place. It is never copied. */
+  static async launchDirect(context: UIContext, files: DirectMediaFile[], file: DirectMediaFile): Promise<boolean> {
+    const lock: PrivacyLockService = PrivacyLockService.instance();
+    const session: number = lock.foregroundSession();
+    const active = (): boolean => session >= 0 && lock.foregroundSession() === session;
+    if (!active()) {
+      return false;
+    }
+    const request: PlaybackLaunchRequest = new PlaybackLaunchRequest();
+    request.defaultSpeed = SettingsRepository.instance().settings.defaultSpeed;
+    const queue: DirectMediaFile[] = files.filter((item: DirectMediaFile): boolean => item.mediaType === file.mediaType);
+    request.index = queue.findIndex((item: DirectMediaFile): boolean => item.location === file.location);
+    if (request.index < 0) {
+      return false;
+    }
+    request.items = queue.map((item: DirectMediaFile): PlaybackQueueItem => LibraryPlayback.directSourceFor(item));
+    request.items[request.index].startPositionMs = LibraryPlayback.savedPosition(request.items[request.index].id);
+    request.canOpenIndex = (index: number): boolean => index >= 0 && index < queue.length;
+    const routed: boolean = await LibraryPlayback.routeInWindow(context, request, { 'from': 'folders' }, active,
+      WindowPlaybackAdmission.routeOrigin(context));
+    if (routed) {
+      LibraryRepository.instance().markOpened(directMediaId(file.location));
+    }
+    return routed;
+  }
+
+  /** Where playback of a library item should continue now. */
+  static savedPosition(id: string): number {
+    const entry: MediaEntry | undefined = LibraryRepository.instance().findEntry(id);
+    return entry === undefined ? 0 :
+      LibraryPlayback.startPosition(entry, SettingsRepository.instance().settings.autoResume);
+  }
+
+  static directSourceFor(file: DirectMediaFile, title: string = ''): PlaybackQueueItem {
+    const item: PlaybackQueueItem = new PlaybackQueueItem();
+    item.id = directMediaId(file.location);
+    item.title = title.length > 0 ? title : stripExtension(file.name);
+    item.fileName = file.name;
+    item.path = file.location;
+    return item;
+  }
+
   private static async launchNetwork(context: UIContext, entry: MediaEntry, settings: AppSettings,
     origin: () => boolean, canLaunch?: () => boolean): Promise<boolean> {
-    if (!isPlaylistUrlAlias(entry.playbackAlias) || entry.privateItem || entry.missing) {
+    if (!isPlaylistUrlAlias(entry.playbackAlias) || entry.missing) {
       return false;
     }
     const consent: PrivacyConsentService = PrivacyConsentService.instance();
@@ -270,7 +328,7 @@ export class LibraryPlayback {
         return false;
       }
       const latest: MediaEntry | undefined = repo.findEntry(entry.id);
-      return latest?.playbackAlias === entry.playbackAlias && !latest.privateItem && !latest.missing;
+      return latest?.playbackAlias === entry.playbackAlias && !latest.missing;
     };
     const request: PlaybackLaunchRequest = new PlaybackLaunchRequest();
     request.urlSource = LibraryPlayback.urlSourceFor(entry, settings.autoResume);
@@ -329,7 +387,7 @@ export class LibraryPlayback {
       return opened === undefined ? undefined : new ResolvedPlaylistItem(opened.mediaItem, stillAvailable, opened);
     } catch (err) {
       if ((err as BusinessError).code === FILE_MISSING) {
-        if (stillAvailable()) {
+        if (stillAvailable() && !isDirectMediaId(entry.id)) {
           repo.markMissing(entry.id, true);
         }
         return undefined;
@@ -452,7 +510,8 @@ export class LibraryPlayback {
     let clickedIndex: number = 0;
     for (let i = 0; i < entries.length; i++) {
       const entry: MediaEntry = entries[i];
-      if (!LibraryPlayback.isVideoOrAudio(entry) || entry.missing || entry.playbackAlias.length > 0) {
+      if (!LibraryPlayback.isVideoOrAudio(entry) || entry.mediaType !== clicked.mediaType || entry.missing ||
+        entry.playbackAlias.length > 0) {
         continue;
       }
       if (entry.id === clicked.id) {
@@ -476,7 +535,7 @@ export class LibraryPlayback {
   }
 
   private static canQueue(entry: MediaEntry): boolean {
-    return entry.id.length > 0 && LibraryPlayback.isVideoOrAudio(entry) && !entry.privateItem && !entry.missing &&
+    return entry.id.length > 0 && LibraryPlayback.isVideoOrAudio(entry) && !entry.missing &&
       (entry.playbackAlias.length > 0 ? isPlaylistUrlAlias(entry.playbackAlias) : entry.sandboxPath.length > 0);
   }
 
@@ -514,6 +573,12 @@ export class LibraryPlayback {
     active: () => boolean = (): boolean => true, localOnly: boolean = false): Promise<OpenedPlaybackItem | undefined> {
     if (!active()) {
       return undefined;
+    }
+    if (isDirectMediaId(item.id)) {
+      await FolderAccessService.instance().ensureAccess(item.path);
+      if (!active()) {
+        return undefined;
+      }
     }
     const mode: number = localOnly ? fs.OpenMode.READ_ONLY | fs.OpenMode.NOFOLLOW : fs.OpenMode.READ_ONLY;
     const file: fs.File = await fs.open(item.path, mode);

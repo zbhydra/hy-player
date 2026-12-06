@@ -5,6 +5,8 @@ import { uniformTypeDescriptor } from '@kit.ArkData';
 import { systemShare } from '@kit.ShareKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { LibraryRepository, MediaEntry, MediaType } from '../../data/LibraryRepository';
+import { isDirectMediaId } from '../folders/DirectMedia';
+import { FolderAccessService } from '../folders/FolderAccessService';
 import { PrivacyLockService } from '../privacy/PrivacyLockService';
 
 const DOMAIN: number = 0x0000;
@@ -15,7 +17,6 @@ const ACTION_SEND_DATA: string = 'ohos.want.action.sendData';
 export enum ShareError {
   NONE = '',
   UNSUPPORTED = 'share_error_unsupported',
-  PRIVATE = 'share_error_private',
   NO_FILE = 'share_error_no_file',
   MISSING = 'share_error_missing',
   IPC = 'share_error_ipc',
@@ -54,14 +55,8 @@ export class ShareService {
       return result;
     }
     const available: MediaEntry[] = [];
-    let privateCount: number = 0;
     for (let i = 0; i < entries.length; i++) {
       const entry: MediaEntry = entries[i];
-      if (entry.privateItem) {
-        result.skipped++;
-        privateCount++;
-        continue;
-      }
       if (entry.mediaType !== MediaType.VIDEO && entry.mediaType !== MediaType.AUDIO) {
         result.skipped++;
         continue;
@@ -72,6 +67,9 @@ export class ShareService {
       }
       let exists: boolean = false;
       try {
+        if (isDirectMediaId(entry.id)) {
+          await FolderAccessService.instance().ensureAccess(entry.sandboxPath);
+        }
         exists = await fs.access(entry.sandboxPath);
       } catch (err) {
         exists = false;
@@ -95,11 +93,6 @@ export class ShareService {
         result.skipped++;
         continue;
       }
-      if (current.privateItem) {
-        result.skipped++;
-        privateCount++;
-        continue;
-      }
       try {
         const record: systemShare.SharedRecord = {
           utd: current.mediaType === MediaType.VIDEO ?
@@ -117,7 +110,7 @@ export class ShareService {
     }
 
     if (records.length === 0) {
-      result.error = privateCount > 0 ? ShareError.PRIVATE : ShareError.NO_FILE;
+      result.error = ShareError.NO_FILE;
       return result;
     }
     if (!ShareService.canUseSystemShare()) {

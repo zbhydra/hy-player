@@ -34,6 +34,7 @@ const DOMAIN: number = 0x0000;
 const TAG: string = 'AvProbe';
 
 const LOSS_RESUME_WATCHDOG_MS: number = 1500;
+const DISPLAY_HOLD_MAX_MS: number = 5000;
 const ERROR_DEDUPE_MS: number = 1000;
 const LOADER_ERROR_EVENT_GRACE_MS: number = 150;
 // A concrete source error (e.g. 5411007/404) is followed by a generic
@@ -220,6 +221,10 @@ export class AvPlayerEngine implements PlaybackEngine {
   /** True once the current AVPlayer may hold a source; switches recreate it. */
   private sourceAssigned: boolean = false;
   private pendingStartMs: number = 0;
+  /** Display-only target of a pending seek or resume start; -1 when none. Never read by playback logic. */
+  private displayHoldMs: number = -1;
+  /** A hold older than this is ignored, so a seek that never reports back cannot freeze the display. */
+  private displayHoldSetAt: number = 0;
   private lastLogSecond: number = -1;
 
   private positionMs: number = 0;
@@ -351,6 +356,9 @@ export class AvPlayerEngine implements PlaybackEngine {
       snap.live = spec.isLive();
     }
     snap.positionMs = this.positionMs;
+    snap.displayPositionMs = this.displayHoldMs >= 0 && !this.sourceTransitioning &&
+      Date.now() - this.displayHoldSetAt < DISPLAY_HOLD_MAX_MS && this.appState !== PlayerState.IDLE &&
+      this.appState !== PlayerState.ERROR && this.appState !== PlayerState.ENDED ? this.displayHoldMs : this.positionMs;
     snap.durationMs = this.durationMs;
     snap.bufferedPercent = this.bufferedPercent;
     snap.speed = this.speedValue;
@@ -460,6 +468,9 @@ export class AvPlayerEngine implements PlaybackEngine {
         return;
       }
       this.positionMs = Math.round(timeMs);
+      if (!this.seeking) {
+        this.displayHoldMs = -1;
+      }
       const durationMs: number = this.readDuration(p);
       if (durationMs > 0) {
         this.durationMs = durationMs;
@@ -723,6 +734,7 @@ export class AvPlayerEngine implements PlaybackEngine {
       this.settleResumeAfterSurfaceLoss(p, 'paused-state');
     } else if (state === 'completed') {
       this.clearEmbeddedSubtitles();
+      this.displayHoldMs = -1;
       this.log('completed position=' + this.positionOf(p) + 'ms');
       this.resumeAfterSurfaceLost = false;
       this.clearLossWatchdog();
@@ -733,6 +745,7 @@ export class AvPlayerEngine implements PlaybackEngine {
       this.clearEmbeddedSubtitles();
       this.log('AVPlayer stopped');
       this.seeking = false;
+      this.displayHoldMs = -1;
       this.pendingSeekMs = -1;
       this.pendingSeekRequestId = -1;
       this.buffering = false;
@@ -901,7 +914,9 @@ export class AvPlayerEngine implements PlaybackEngine {
     } else if (this.pendingStartMs > 0) {
       const start: number = this.pendingStartMs;
       this.pendingStartMs = 0;
-      this.seekInternal(p, start, 'resume-position', false, false);
+      if (this.seekInternal(p, start, 'resume-position', false, false) < 0) {
+        this.displayHoldMs = -1;
+      }
     }
     if (this.autoPlay) {
       this.autoPlay = false;
@@ -918,6 +933,7 @@ export class AvPlayerEngine implements PlaybackEngine {
     this.pendingSeekMs = -1;
     this.pendingSeekRequestId = -1;
     this.seeking = false;
+    this.displayHoldMs = -1;
     this.positionMs = actualMs >= 0 ? actualMs : this.positionOf(p);
     this.embedded.finishSeek(requestId, this.positionMs);
     const next: PlayerState = this.buffering ? PlayerState.BUFFERING : this.mapAvState(p.state);
@@ -1035,6 +1051,7 @@ export class AvPlayerEngine implements PlaybackEngine {
     }
     this.lastError = error;
     this.lastErrorAtMs = Date.now();
+    this.displayHoldMs = -1;
     this.metrics.onError(error.code, error.stage, error.category, error.message,
       this.sourceGeneration);
     this.log('on(error) code=' + err.code + ' stage=' + error.stage);
@@ -1111,6 +1128,7 @@ export class AvPlayerEngine implements PlaybackEngine {
     const stage: PlayerErrorStage = this.errorStageForState();
     this.sourcePhase = 'failed';
     this.sourceTransitioning = true;
+    this.displayHoldMs = -1;
     this.initializedIntent = -1;
     this.lastState = p.state;
     this.ownedResolved?.loader?.dispose();
@@ -1376,6 +1394,7 @@ export class AvPlayerEngine implements PlaybackEngine {
     this.pendingSeekMs = -1;
     this.pendingStartMs = 0;
     this.seeking = false;
+    this.displayHoldMs = -1;
     this.buffering = false;
     this.firstFrameRendered = false;
     this.positionMs = 0;
@@ -1416,6 +1435,7 @@ export class AvPlayerEngine implements PlaybackEngine {
     this.pendingSeekMs = -1;
     this.pendingSeekRequestId = -1;
     this.seeking = false;
+    this.displayHoldMs = -1;
     try {
       await p.release();
     } catch (err) {
@@ -1528,6 +1548,7 @@ export class AvPlayerEngine implements PlaybackEngine {
     this.sourceAssigned = false;
     this.sourceTransitioning = false;
     this.sourcePhase = 'idle';
+    this.displayHoldMs = -1;
     this.setState(PlayerState.IDLE, 'startup-cancelled');
   }
 
@@ -1748,6 +1769,8 @@ export class AvPlayerEngine implements PlaybackEngine {
         // beginOpen() resets pendingStartMs, so the resume target must be
         // captured after it (F4 continue-watching / surface recovery reopen).
         this.pendingStartMs = spec.isLive() ? 0 : Math.max(0, openOptions.startPositionMs);
+        this.displayHoldMs = this.pendingStartMs > 0 ? this.pendingStartMs : -1;
+        this.displayHoldSetAt = Date.now();
         this.initializedIntent = openIntent;
         if (startup !== undefined && !startup.verify()) {
           this.cancelUnassignedOpen();
@@ -2581,6 +2604,8 @@ export class AvPlayerEngine implements PlaybackEngine {
     const requestId: number = ++this.seekRequestSeq;
     this.pendingSeekMs = target;
     this.pendingSeekRequestId = requestId;
+    this.displayHoldMs = target;
+    this.displayHoldSetAt = Date.now();
     this.positionBeforeSeekMs = trackState ? this.positionMs : target;
     this.seeking = true;
     this.embedded.beginSeek(requestId, target);
@@ -2602,6 +2627,7 @@ export class AvPlayerEngine implements PlaybackEngine {
       this.pendingSeekMs = -1;
       this.pendingSeekRequestId = -1;
       this.seeking = false;
+      this.displayHoldMs = -1;
       this.embedded.cancelSeek(requestId, this.positionOf(p));
       this.bindEmbeddedSubtitles(p);
       this.metrics.onSeekFailed(e.code, this.sourceGeneration);
@@ -2633,6 +2659,8 @@ export class AvPlayerEngine implements PlaybackEngine {
     }
     if (p.state === 'initialized') {
       this.pendingStartMs = Math.max(0, targetMs);
+      this.displayHoldMs = this.pendingStartMs;
+      this.displayHoldSetAt = Date.now();
       this.log('seek deferred to prepared target=' + targetMs);
       return -1;
     }
@@ -2668,6 +2696,7 @@ export class AvPlayerEngine implements PlaybackEngine {
     this.pendingSeekMs = -1;
     this.pendingSeekRequestId = -1;
     this.seeking = false;
+    this.displayHoldMs = -1;
     this.embedded.cancelSeek(requestId, this.positionOf(p));
     this.bindEmbeddedSubtitles(p);
     this.setState(this.buffering ? PlayerState.BUFFERING : this.mapAvState(p.state), 'seek-timeout');
@@ -2709,6 +2738,7 @@ export class AvPlayerEngine implements PlaybackEngine {
   private resetPlaybackFieldsForNewSource(): void {
     this.clearEmbeddedSubtitles();
     this.positionMs = 0;
+    this.displayHoldMs = -1;
     this.durationMs = -1;
     this.bufferedPercent = -1;
     this.videoW = 0;
@@ -3366,6 +3396,7 @@ export class AvPlayerEngine implements PlaybackEngine {
         this.timedOutSeekPositionMs = -1;
         this.pendingStartMs = 0;
         this.seeking = false;
+        this.displayHoldMs = -1;
         this.buffering = false;
         this.resumeAfterSurfaceLost = false;
         this.lossPauseInFlight = false;

@@ -52,6 +52,8 @@ import {
   playerShortcutForKey
 } from './PlayerShortcuts';
 import { ScreenshotResult, ScreenshotService } from './ScreenshotService';
+import { OsdIconButton } from './OsdIconButton';
+import { isDirectMediaId } from '../folders/DirectMedia';
 import { LibraryRepository, MediaEntry, MediaType, Playlist } from '../../data/LibraryRepository';
 import { CompletionBehavior, SettingsRepository } from '../../data/SettingsRepository';
 import { COMPLETION_BEHAVIORS, completionOverrideIndex, completionOverrideLabel, completionOverrideOptions } from
@@ -394,6 +396,13 @@ export struct PlayerView {
   private retrySurfaceOnBound: ((event: PlayerEvent) => void) | undefined = undefined;
   private disposed: boolean = false;
   private libraryOpened: OpenedPlaybackItem | undefined = undefined;
+  private directRequest: PlaybackLaunchRequest | undefined = undefined;
+  @State private directIndex: number = 0;
+  @State private directCount: number = 0;
+  @State private directSwitching: boolean = false;
+  /** The item and size whose orientation was applied; a manual rotation lasts until these change. */
+  private orientationKey: string = '';
+  private orientationChoice: window.Orientation = window.Orientation.AUTO_ROTATION;
   private outgoingLibraryFile: OpenedPlaybackItem | undefined = undefined;
   private playlistSpeed: number = 1;
   private playlistOpenSequence: number = 0;
@@ -471,6 +480,8 @@ export struct PlayerView {
   private abSeekInFlight: boolean = false;
   private seekRequestSeq: number = 0;
   private seekInFlight: boolean = false;
+  /** Where the thumb stays while seekTo() is queued or running; -1 when no seek is pending. */
+  private seekHoldMs: number = -1;
   private sliderSeekItem: MediaItem | undefined = undefined;
   private sliderSeekMoved: boolean = false;
   private lastFrameStepAtMs: number = 0;
@@ -513,6 +524,8 @@ export struct PlayerView {
   @State private sourceText: string = 'none';
   @State private livePlayback: boolean = false;
   @State private positionMs: number = 0;
+  /** What the slider and time labels show: a pending seek target, else positionMs. Logic reads positionMs. */
+  @State private shownPositionMs: number = 0;
   @State private durationMs: number = -1;
   @State private sliderValue: number = 0;
   @State private sliderMax: number = 1;
@@ -651,6 +664,8 @@ export struct PlayerView {
   @State private viewWidthVp: number = 360;
   @State private viewHeightVp: number = 800;
   @State private safeTop: number = PlayerSizes.SAFE_TOP_FALLBACK;
+  /** Raw top system/cutout inset (no fallback); 0 when the status bar is hidden. */
+  @State private systemTopVp: number = 0;
   @State private safeBottom: number = PlayerSizes.SAFE_BOTTOM_FALLBACK;
   @State private safeLeft: number = PlayerSizes.SAFE_SIDE_FALLBACK;
   @State private safeRight: number = PlayerSizes.SAFE_SIDE_FALLBACK;
@@ -770,7 +785,7 @@ export struct PlayerView {
       return;
     }
     const current: MediaEntry | undefined = LibraryRepository.instance().findEntry(opened.mediaItem.id);
-    if (current === undefined || current.privateItem || current.missing || current.sandboxPath !== opened.path ||
+    if (current === undefined || current.missing || current.sandboxPath !== opened.path ||
       current.playbackAlias.length > 0) {
       this.privatePlaybackHidden = true;
       this.onInlineMotionInvalidated();
@@ -877,8 +892,8 @@ export struct PlayerView {
     this.updateConfirmationSound();
     const win: window.Window | undefined = this.win;
     if (win !== undefined) {
-      this.applyImmersive(win);
       this.inlineImmersiveDeferred = false;
+      this.applyImmersive(win);
       this.updateAvoidAreas();
       this.updateKeepScreenOn();
     }
@@ -1068,18 +1083,27 @@ export struct PlayerView {
       return;
     }
     if (request !== undefined && request.items.length > 0) {
+      if (request.canOpenIndex !== undefined) {
+        this.directRequest = request;
+        this.directIndex = request.index;
+        this.directCount = request.items.length;
+        // No switch may start before the first descriptor has been handed over or closed.
+        this.directSwitching = true;
+      }
       this.openLibraryRequest(request).catch((err: BusinessError) => {
         if (request?.canStart?.() === false || this.disposed) {
           return;
         }
         this.logError('library open failed', err);
-        if (DEBUG_DIAGNOSTICS_ENABLED) {
+        if (DEBUG_DIAGNOSTICS_ENABLED && !request.items.some((item): boolean => isDirectMediaId(item.id))) {
           this.showToast('媒体打开失败，回退到示例');
           this.openRouteSource();
         } else if (this.currentItemId.length === 0) {
           this.launchError = this.resourceText(err.code === FILE_NOT_FOUND ? $r('app.string.toast_file_missing') :
             $r('app.string.player_error_io'));
         }
+      }).finally((): void => {
+        this.directSwitching = false;
       });
       return;
     }
@@ -1087,6 +1111,9 @@ export struct PlayerView {
   }
 
   private canMovePlaylist(direction: number): boolean {
+    if (this.directCount > 0) {
+      return !this.directSwitching && this.openableDirect(this.directIndex + direction, direction) >= 0;
+    }
     if (this.playlistSwitching || direction === this.shuffleReservedDirection) {
       return false;
     }
@@ -1098,6 +1125,11 @@ export struct PlayerView {
   }
 
   private movePlaylist(direction: number): void {
+    if (this.directCount > 0) {
+      this.cancelCompletion(true);
+      this.openDirectIndex(this.openableDirect(this.directIndex + direction, direction));
+      return;
+    }
     if (direction === this.shuffleReservedDirection) {
       return;
     }
@@ -1105,6 +1137,80 @@ export struct PlayerView {
     if (this.canMovePlaylist(direction)) {
       const navigation: ShuffleNavigation | undefined = this.controller?.shuffleNavigation(direction, direction > 0);
       this.openPlaylistIndex(navigation ?? (this.playlistIndex + direction), direction);
+    }
+  }
+
+  /** First item from index onwards that may still be opened, or -1. */
+  private openableDirect(index: number, direction: number, wrap: boolean = false): number {
+    const request: PlaybackLaunchRequest | undefined = this.directRequest;
+    for (let tried = 0; request !== undefined && tried < this.directCount; tried++) {
+      const next: number = index + direction * tried;
+      const target: number = wrap ? (next + this.directCount) % this.directCount : next;
+      if (target < 0 || target >= this.directCount) {
+        return -1;
+      }
+      if (request.canOpenIndex?.(target) === true) {
+        return target;
+      }
+    }
+    return -1;
+  }
+
+  /** Switches inside a folder. The old descriptor is closed only after the player let go of it. */
+  private async openDirectIndex(index: number): Promise<void> {
+    const request: PlaybackLaunchRequest | undefined = this.directRequest;
+    const controller: PlayerController | undefined = this.controller;
+    const session: number = PrivacyLockService.instance().foregroundSession();
+    const owner: WindowPlaybackOwner | undefined = this.owner;
+    if (owner === undefined || request === undefined || controller === undefined || this.directSwitching || this.disposed || session < 0 ||
+      index < 0 || index >= this.directCount) {
+      return;
+    }
+    if (request.canOpenIndex?.(index) !== true) {
+      this.showToast(this.resourceText($r('app.string.toast_playback_failed')));
+      return;
+    }
+    const active = (): boolean => !this.disposed && !this.pageHidden && this.controller === controller &&
+      PrivacyLockService.instance().foregroundSession() === session && this.admission?.isCurrent(owner) === true;
+    this.directSwitching = true;
+    try {
+      if (controller.canReportProgress() && !controller.isSourceTransitioning()) {
+        LibraryPlayback.saveNow(controller.snapshot());
+      }
+      await controller.reset();
+      if (this.disposed) {
+        return;
+      }
+      const opened: OpenedPlaybackItem | undefined = this.libraryOpened;
+      if (opened !== undefined && controller.ownsFileDescriptor(opened.file.fd)) {
+        throw new Error('previous direct source is still in use');
+      }
+      this.closePreviewSource();
+      this.resetZoom(false);
+      this.closeLibraryFile();
+      this.launchError = '';
+      this.directIndex = index;
+      // A new request per switch: an earlier one must never see this index or this check.
+      const next: PlaybackLaunchRequest = new PlaybackLaunchRequest();
+      request.items[index].startPositionMs = LibraryPlayback.savedPosition(request.items[index].id);
+      next.items = request.items;
+      next.index = index;
+      next.defaultSpeed = request.defaultSpeed;
+      next.canStart = (): boolean => active() && request.canOpenIndex?.(index) === true;
+      await this.openLibraryRequest(next);
+      if (this.libraryOpened === undefined && !this.disposed) {
+        // The player was already reset, so an interrupted switch needs a visible way out.
+        this.launchError = this.resourceText($r('app.string.toast_playback_failed'));
+      }
+    } catch (err) {
+      const error: BusinessError = err as BusinessError;
+      this.logError('direct switch failed', error);
+      if (!this.disposed) {
+        this.launchError = this.resourceText(error.code === FILE_NOT_FOUND ? $r('app.string.toast_file_missing') :
+          $r('app.string.player_error_io'));
+      }
+    } finally {
+      this.directSwitching = false;
     }
   }
 
@@ -1166,7 +1272,7 @@ export struct PlayerView {
     const networkAllowed: boolean = PrivacyConsentService.instance().allowsNetwork();
     const availableIds: Set<string> = new Set<string>();
     for (const entry of LibraryRepository.instance().rawItems()) {
-      if (controller.playlistIndexOf(entry.id) >= 0 && isPlayable(entry) && !entry.privateItem && !entry.missing &&
+      if (controller.playlistIndexOf(entry.id) >= 0 && isPlayable(entry) && !entry.missing &&
         (entry.playbackAlias.length === 0 || networkAllowed)) {
         availableIds.add(entry.id);
       }
@@ -1182,7 +1288,7 @@ export struct PlayerView {
     const snapshot: PlaylistQueueSnapshot = this.queuePanelSnapshot;
     const index: number = snapshot.ids.indexOf(id);
     const entry: MediaEntry | undefined = LibraryRepository.instance().findEntry(id);
-    if (index < 0 || id === snapshot.currentId || entry === undefined || entry.privateItem || entry.missing) {
+    if (index < 0 || id === snapshot.currentId || entry === undefined || entry.missing) {
       return;
     }
     this.cancelCompletion(true);
@@ -1197,8 +1303,8 @@ export struct PlayerView {
     const repo: LibraryRepository = LibraryRepository.instance();
     const entry: MediaEntry | undefined = repo.findEntry(id);
     const neighbor: MediaEntry | undefined = neighborId.length > 0 ? repo.findEntry(neighborId) : undefined;
-    if (entry === undefined || entry.privateItem || !isPlayable(entry) ||
-      (neighborId.length > 0 && (neighbor === undefined || neighbor.privateItem || !isPlayable(neighbor)))) {
+    if (entry === undefined || !isPlayable(entry) ||
+      (neighborId.length > 0 && (neighbor === undefined || !isPlayable(neighbor)))) {
       return false;
     }
     if (controller.playlistIdAt(controller.currentIndex) === id) {
@@ -1256,7 +1362,7 @@ export struct PlayerView {
     const wanted: Set<string> = new Set<string>(ids);
     const visible: Map<string, MediaEntry> = new Map<string, MediaEntry>();
     for (const entry of LibraryRepository.instance().rawItems()) {
-      if (wanted.has(entry.id) && !entry.privateItem && isPlayable(entry)) {
+      if (wanted.has(entry.id) && isPlayable(entry)) {
         visible.set(entry.id, entry);
       }
     }
@@ -1818,6 +1924,7 @@ export struct PlayerView {
     this.clearAb(true);
     this.mediaInfoRows = [];
     controller.setQueue([item], 0);
+    this.seekHoldMs = -1;
     this.titleText = item.title;
     this.currentItemId = item.id;
     this.refreshSkipMarks(item.id);
@@ -2122,9 +2229,7 @@ export struct PlayerView {
 
   private applyImmersive(win: window.Window): void {
     this.applyImmersiveLayout(win);
-    win.setPreferredOrientation(window.Orientation.AUTO_ROTATION).catch((err: BusinessError) => {
-      this.log('auto orientation failed code=' + err.code);
-    });
+    this.applyOrientationChoice(win);
   }
 
   private applyImmersiveLayout(win: window.Window): void {
@@ -2155,7 +2260,7 @@ export struct PlayerView {
     }
     if (this.inlineImmersiveDeferred) {
       this.inlineImmersiveDeferred = false;
-      this.applyImmersiveLayout(win);
+      this.applyImmersive(win);
     }
   }
 
@@ -2314,7 +2419,8 @@ export struct PlayerView {
         cutout.visible ? cutout.rightRect.width : 0,
         gesture.visible ? gesture.rightRect.width : 0);
       const ctx: UIContext = this.getUIContext();
-      this.safeTop = Math.max(PlayerSizes.SAFE_TOP_FALLBACK, ctx.px2vp(topPx));
+      this.systemTopVp = ctx.px2vp(topPx);
+      this.safeTop = Math.max(PlayerSizes.SAFE_TOP_FALLBACK, this.systemTopVp);
       this.safeBottom = Math.max(PlayerSizes.SAFE_BOTTOM_FALLBACK, ctx.px2vp(bottomPx));
       this.safeLeft = Math.max(PlayerSizes.SAFE_SIDE_FALLBACK, ctx.px2vp(leftPx));
       this.safeRight = Math.max(PlayerSizes.SAFE_SIDE_FALLBACK, ctx.px2vp(rightPx));
@@ -2324,6 +2430,7 @@ export struct PlayerView {
       this.recomputeSubtitleLayout();
     } catch (err) {
       this.logError('read avoid areas failed', err as BusinessError);
+      this.systemTopVp = PlayerSizes.SAFE_TOP_FALLBACK;
       this.safeTop = PlayerSizes.SAFE_TOP_FALLBACK;
       this.safeBottom = PlayerSizes.SAFE_BOTTOM_FALLBACK;
       this.safeLeft = PlayerSizes.SAFE_SIDE_FALLBACK;
@@ -2391,11 +2498,61 @@ export struct PlayerView {
       $r('app.string.player_keep_screen_disabled')));
   }
 
+  /** Turns the window to match the video once per item. Desktop windows and the mini player are left alone. */
+  private followVideoOrientation(snap: PlaybackSnapshot): void {
+    if (snap.itemId.length === 0) {
+      return;
+    }
+    const sized: boolean = snap.videoWidth > 0 && snap.videoHeight > 0;
+    // Audio has no size. Wait until it plays, so that a video still being prepared is not mistaken for it.
+    if (!sized && snap.state !== PlayerState.ENDED &&
+      (snap.state !== PlayerState.PLAYING || snap.positionMs < 1500)) {
+      return;
+    }
+    const key: string = snap.itemId + '|' + snap.videoWidth + 'x' + snap.videoHeight;
+    if (key === this.orientationKey) {
+      return;
+    }
+    this.orientationKey = key;
+    this.orientationChoice = snap.videoWidth > snap.videoHeight ? window.Orientation.AUTO_ROTATION_LANDSCAPE :
+      (snap.videoWidth < snap.videoHeight ? window.Orientation.PORTRAIT : window.Orientation.AUTO_ROTATION);
+    const win: window.Window | undefined = this.win;
+    if (win !== undefined) {
+      this.applyOrientationChoice(win);
+    }
+  }
+
+  /** False while the page must not turn the window; showing it or finishing the motion applies the choice. */
+  private mayTurnWindow(): boolean {
+    if (this.disposed || this.pageHidden || this.privacyLocked) {
+      return false;
+    }
+    if (this.inlineMotionPending()) {
+      this.inlineImmersiveDeferred = true;
+      return false;
+    }
+    return true;
+  }
+
+  private applyOrientationChoice(win: window.Window): void {
+    if (!this.mayTurnWindow()) {
+      return;
+    }
+    const choice: window.Orientation = this.inlineMini || this.usesDesktopWindow(win) ?
+      window.Orientation.AUTO_ROTATION : this.orientationChoice;
+    win.setPreferredOrientation(choice).catch((err: BusinessError) => {
+      this.log('auto orientation failed code=' + err.code);
+    });
+  }
+
   private applyOrientation(landscape: boolean): void {
     let win: window.Window | undefined = this.win;
     if (win === undefined) {
       const context: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
       window.getLastWindow(context).then((created: window.Window): void => {
+        if (this.disposed) {
+          return;
+        }
         this.win = created;
         this.applyOrientationTo(created, landscape);
       }).catch((err: BusinessError) => {
@@ -2408,7 +2565,14 @@ export struct PlayerView {
   }
 
   private applyOrientationTo(win: window.Window, landscape: boolean): void {
-    const target: window.Orientation = landscape ? window.Orientation.LANDSCAPE : window.Orientation.PORTRAIT;
+    if (this.inlineMini || this.usesDesktopWindow(win)) {
+      return;
+    }
+    const target: window.Orientation = landscape ? window.Orientation.AUTO_ROTATION_LANDSCAPE : window.Orientation.PORTRAIT;
+    this.orientationChoice = target;
+    if (!this.mayTurnWindow()) {
+      return;
+    }
     this.log('ACTION orientation=' + (landscape ? 'LANDSCAPE' : 'PORTRAIT'));
     win.setPreferredOrientation(target).then((): void => {
       this.log('ORIENTATION applied=' + (landscape ? 'LANDSCAPE' : 'PORTRAIT'));
@@ -2659,8 +2823,10 @@ export struct PlayerView {
       this.videoHeightPx = snap.videoHeight;
       this.updateVideoFrame();
     }
+    this.followVideoOrientation(snap);
     if (snap.itemId.length > 0 && snap.itemId !== this.currentItemId) {
       this.currentItemId = snap.itemId;
+      this.seekHoldMs = -1;
       this.closePreviewSource();
       if (this.activeSheet === PlayerSheetKind.BOOKMARK) {
         this.refreshBookmarks();
@@ -2679,10 +2845,7 @@ export struct PlayerView {
     }
     this.updateSurfaceInfo(snap);
     this.updateTracks(event, snap);
-    if (!this.dragging) {
-      this.positionMs = snap.positionMs;
-      this.sliderValue = Math.max(0, Math.min(snap.positionMs, this.sliderMax));
-    }
+    this.applyPosition(snap);
     if (event.kind === PlayerEventKind.ERROR && event.error !== undefined &&
       event.error.code !== 5400102) {
       this.concreteError = event.error;
@@ -2832,8 +2995,12 @@ export struct PlayerView {
       behavior === CompletionBehavior.REPEAT_PLAYLIST;
     const shuffle: ShuffleNavigation | undefined = followsQueue ?
       controller.shuffleNavigation(1, behavior === CompletionBehavior.REPEAT_PLAYLIST) : undefined;
-    const target: number | ShuffleNavigation = shuffle ??
-      CompletionPolicy.nextIndex(behavior, controller.currentIndex, this.playlistSize);
+    const planned: number | ShuffleNavigation = shuffle ??
+      CompletionPolicy.nextIndex(behavior, this.directCount > 0 ? this.directIndex : controller.currentIndex,
+        this.directCount > 0 ? this.directCount : this.playlistSize);
+    const target: number | ShuffleNavigation = followsQueue && this.directCount > 0 &&
+      typeof planned === 'number' && planned >= 0 ?
+      this.openableDirect(planned, 1, behavior === CompletionBehavior.REPEAT_PLAYLIST) : planned;
     if (behavior !== CompletionBehavior.REPEAT_ITEM && behavior !== CompletionBehavior.EXIT &&
       (typeof target === 'number' ? target < 0 : target.peek() === undefined)) {
       return;
@@ -2846,7 +3013,13 @@ export struct PlayerView {
     const atEnd = (): boolean => samePlayback() && controller.state === PlayerState.ENDED &&
       controller.engineState === 'completed' && !controller.isSourceTransitioning();
     const next = (): void => {
-      if (atEnd()) {
+      if (atEnd() && this.directCount > 0) {
+        if (typeof target === 'number') {
+          // The target may have become unavailable during the countdown.
+          this.openDirectIndex(followsQueue ?
+            this.openableDirect(target, 1, behavior === CompletionBehavior.REPEAT_PLAYLIST) : target);
+        }
+      } else if (atEnd()) {
         this.openPlaylistIndex(target, 0, -1, 0, allowed);
       }
     };
@@ -2873,7 +3046,7 @@ export struct PlayerView {
 
   private completionEntry(item: MediaItem): MediaEntry | undefined {
     const entry: MediaEntry | undefined = LibraryRepository.instance().findEntry(item.id);
-    if (entry === undefined || entry.privateItem || entry.missing) {
+    if (entry === undefined || entry.missing) {
       return undefined;
     }
     if (entry.playbackAlias.length > 0) {
@@ -2955,7 +3128,8 @@ export struct PlayerView {
     behavior: CompletionBehavior, entry: MediaEntry | undefined, playlist: Playlist | undefined): () => boolean {
     const active: () => boolean = this.completionScope(controller, item);
     const repo: LibraryRepository = LibraryRepository.instance();
-    const fromLibrary: boolean = this.playlistSize > 0 || this.libraryOpened?.mediaItem === item ||
+    const fromLibrary: boolean = this.playlistSize > 0 ||
+      (this.libraryOpened?.mediaItem === item && !isDirectMediaId(item.id)) ||
       (item.spec.kind === MediaKind.URL && item.spec.stableKey === item.id);
     return (): boolean => {
       if (!active()) {
@@ -2969,9 +3143,9 @@ export struct PlayerView {
         return false;
       }
       if (entry === undefined) {
-        return !fromLibrary && latest === undefined;
+        return !fromLibrary && (latest === undefined || isDirectMediaId(item.id));
       }
-      return latest !== undefined && !latest.privateItem && !latest.missing &&
+      return latest !== undefined && !latest.missing &&
         latest.sandboxPath === entry.sandboxPath && latest.playbackAlias === entry.playbackAlias &&
         latest.fingerprint === entry.fingerprint && latest.completionBehavior === entry.completionBehavior &&
         (controller.currentItem !== item || this.completionEntry(item) !== undefined);
@@ -3484,7 +3658,7 @@ export struct PlayerView {
       this.log('AB set-A rejected: source not seekable');
       return;
     }
-    const error: string = this.abLoop.setA(this.displayPositionMs(), this.durationMs);
+    const error: string = this.abLoop.setA(this.dragging ? this.dragPreviewMs : this.positionMs, this.durationMs);
     if (error.length > 0) {
       this.showToast(this.resourceText($r('app.string.player_ab_unavailable')));
       return;
@@ -3502,7 +3676,7 @@ export struct PlayerView {
       this.log('AB set-B rejected: source not seekable');
       return;
     }
-    const error: string = this.abLoop.setB(this.displayPositionMs(), this.durationMs);
+    const error: string = this.abLoop.setB(this.dragging ? this.dragPreviewMs : this.positionMs, this.durationMs);
     if (error.length > 0) {
       const feedback: string = this.abLoop.hasA() ?
         this.resourceText($r('app.string.player_ab_gap'), String(AbLoopState.MIN_GAP_MS / 1000)) :
@@ -4768,6 +4942,18 @@ export struct PlayerView {
     });
   }
 
+  /** Positions reported before a pending seek lands are stale; showing them makes the thumb jump back. */
+  private applyPosition(snap: PlaybackSnapshot): void {
+    if (this.dragging) {
+      return;
+    }
+    this.positionMs = snap.positionMs;
+    // ENDED stays allowed: seekTo() applies the hold before a seek from the end leaves ENDED.
+    this.shownPositionMs = this.seekHoldMs >= 0 && snap.state !== PlayerState.ERROR &&
+      snap.state !== PlayerState.IDLE ? this.seekHoldMs : snap.displayPositionMs;
+    this.sliderValue = this.durationMs > 0 ? clamp(this.shownPositionMs, 0, this.sliderMax) : 0;
+  }
+
   private async seekTo(targetMs: number, reason: string): Promise<boolean> {
     const controller: PlayerController | undefined = this.controller;
     if (controller === undefined || this.disposed || this.livePlayback) {
@@ -4778,6 +4964,8 @@ export struct PlayerView {
     const itemId: string = this.currentItemId;
     const request: number = ++this.seekRequestSeq;
     this.seekInFlight = true;
+    this.seekHoldMs = target;
+    this.applyPosition(controller.snapshot());
     this.pgsPresenter.suspend();
     const cancelled = (): boolean => this.disposed || this.controller !== controller ||
       this.currentItemId !== itemId || request !== this.seekRequestSeq;
@@ -4790,14 +4978,12 @@ export struct PlayerView {
     }
     if (request === this.seekRequestSeq) {
       this.seekInFlight = false;
+      this.seekHoldMs = -1;
     }
     if (cancelled()) {
       return false;
     }
-    if (!this.dragging) {
-      this.positionMs = controller.snapshot().positionMs;
-      this.sliderValue = Math.max(0, Math.min(this.positionMs, this.sliderMax));
-    }
+    this.applyPosition(controller.snapshot());
     this.refreshPgsSubtitle(this.positionMs);
     if (!confirmed) {
       this.showToast('定位失败');
@@ -4863,7 +5049,7 @@ export struct PlayerView {
     if (action.queueIndex >= 0) {
       const entry: MediaEntry | undefined = LibraryRepository.instance().findEntry(action.item.id);
       if (controller.playlistIdAt(action.queueIndex) !== action.item.id || entry === undefined ||
-        entry.privateItem || entry.missing) {
+        entry.missing) {
         return;
       }
     }
@@ -4927,7 +5113,7 @@ export struct PlayerView {
         return false;
       }
       const entry: MediaEntry | undefined = repo.findEntry(action.item.id);
-      return entry !== undefined && entry.mediaType === MediaType.VIDEO && !entry.privateItem && !entry.missing &&
+      return entry !== undefined && entry.mediaType === MediaType.VIDEO && !entry.missing &&
         entry.playbackAlias.length === 0 && entry.sandboxPath === opened.path;
     };
     const restoreSurface = (event: PlayerEvent): void => {
@@ -5082,7 +5268,9 @@ export struct PlayerView {
     this.bufferingUi = false;
     this.pendingDefaultSpeed = 0;
     this.tracks = [];
+    this.seekHoldMs = -1;
     this.positionMs = 0;
+    this.shownPositionMs = 0;
     this.sliderValue = 0;
     this.durationMs = -1;
     this.livePlayback = item.spec.isLive();
@@ -5099,6 +5287,9 @@ export struct PlayerView {
   }
 
   private toggleOrientation(): void {
+    if (this.inlineMini || (this.win !== undefined && this.usesDesktopWindow(this.win))) {
+      return;
+    }
     const wantLandscape: boolean = !this.isLandscape;
     this.hideOsd(true);
     this.showToast(wantLandscape ? '正在切换横屏…' : '正在切换竖屏…');
@@ -5880,7 +6071,7 @@ export struct PlayerView {
   private onPanCancel(): void {
     if (this.dragging) {
       this.dragging = false;
-      this.sliderValue = this.positionMs;
+      this.sliderValue = this.durationMs > 0 ? clamp(this.shownPositionMs, 0, this.sliderMax) : 0;
       this.hideHud(0);
     } else if (this.gestureAxis === GestureAxis.VERTICAL) {
       this.hideHud(0);
@@ -6839,7 +7030,7 @@ export struct PlayerView {
   }
 
   private displayPositionMs(): number {
-    return this.dragging ? this.dragPreviewMs : this.positionMs;
+    return this.dragging ? this.dragPreviewMs : this.shownPositionMs;
   }
 
   private timeLabel(): string {
@@ -6854,7 +7045,7 @@ export struct PlayerView {
   private sourceSubtitle(): string {
     const source: string = oneLine(this.sourceText);
     const title: string = oneLine(this.titleText);
-    if (source.length === 0 || source === title) {
+    if (source.length === 0 || source === title || source === MediaKind.FD) {
       return '';
     }
     return source;
@@ -6872,7 +7063,9 @@ export struct PlayerView {
   }
 
   private topPadding(): number {
-    return this.safeTop + (this.isLandscape ? 4 : 8);
+    // Landscape fullscreen hides the status bar: dock the top bar to the edge
+    // instead of reserving the portrait status-bar fallback.
+    return this.isLandscape ? Math.max(6, this.systemTopVp) : this.safeTop + 8;
   }
 
   private sidePadding(): number {
@@ -6881,6 +7074,13 @@ export struct PlayerView {
 
   private controlGap(): number {
     return this.isLandscape ? 10 : 8;
+  }
+
+  /** Preferred spacing, reduced when five buttons would not fit. */
+  private actionSpacing(): number {
+    const available: number = this.windowWidthVp - this.safeLeft - this.safeRight - 2 * this.sidePadding() - 20;
+    const fitting: number = (available - 5 * PlayerSizes.TOUCH_TARGET) / 4;
+    return Math.max(2, Math.min(this.isLandscape ? 24 : 16, fitting));
   }
 
   private contentMaxWidth(): number {
@@ -6904,7 +7104,7 @@ export struct PlayerView {
           (this.stateText === PlayerState.READY ? '准备播放…' : '加载中…'))
           .fontSize(15)
           .fontColor(PlayerColors.TEXT_PRIMARY)
-        Text(oneLine(this.sourceText))
+        Text(this.sourceSubtitle())
           .fontSize(11)
           .fontColor(PlayerColors.TEXT_TERTIARY)
           .maxLines(1)
@@ -6991,7 +7191,7 @@ export struct PlayerView {
           })
           .accessibilityText(this.livePlayback ?
             this.resourceText($r('app.string.player_live_reconnect_a11y')) : '从头重播')
-        if (this.playlistSize > 1) {
+        if (this.playlistSize > 1 || this.directCount > 1) {
           this.playlistButtons()
         }
         if (this.completionSeconds > 0 || this.completionCancelled) {
@@ -7104,7 +7304,7 @@ export struct PlayerView {
               this.showToast(this.resourceText($r('app.string.playback_diagnostics_open_failed')));
             });
           })
-        if (this.playlistSize > 1) {
+        if (this.playlistSize > 1 || this.directCount > 1) {
           this.playlistButtons()
         }
       }
@@ -8953,13 +9153,13 @@ export struct PlayerView {
   @Builder
   private topBar() {
     Row({ space: 8 }) {
-      Button($r('app.string.action_back'))
+      Button() {
+        SymbolGlyph($r('sys.symbol.chevron_left')).fontSize(22).fontColor([PlayerColors.TEXT_PRIMARY])
+      }
+        .type(ButtonType.Circle)
+        .width(PlayerSizes.TOUCH_TARGET)
         .height(PlayerSizes.TOUCH_TARGET)
-        .fontSize(13)
-        .fontColor(PlayerColors.TEXT_PRIMARY)
         .backgroundColor(PlayerColors.CONTROL_CHIP)
-        .borderRadius(22)
-        .border({ width: 1, color: PlayerColors.BORDER })
         .onClick((): void => {
           this.goBack();
         })
@@ -9005,13 +9205,16 @@ export struct PlayerView {
           .maxFontScale(1.0)
           .accessibilityText($r('app.string.player_sleep_chip_a11y', this.sleepRemainingLabel()))
       }
-      Button($r('app.string.player_sheet_more_title'))
+      if (this.isLandscape) {
+        this.toolRow()
+      }
+      Button() {
+        Text('⋯').fontSize(24).fontColor(PlayerColors.TEXT_PRIMARY)
+      }
+        .type(ButtonType.Circle)
+        .width(PlayerSizes.TOUCH_TARGET)
         .height(PlayerSizes.TOUCH_TARGET)
-        .fontSize(13)
-        .fontColor(PlayerColors.TEXT_PRIMARY)
         .backgroundColor(PlayerColors.CONTROL_CHIP)
-        .borderRadius(22)
-        .border({ width: 1, color: PlayerColors.BORDER })
         .onClick((): void => {
           this.openSheet(PlayerSheetKind.MORE);
         })
@@ -9020,9 +9223,6 @@ export struct PlayerView {
     .width('100%')
     .constraintSize({ maxWidth: this.contentMaxWidth() })
     .height(PlayerSizes.TOP_BAR_HEIGHT)
-    .padding({ left: 6, right: 6 })
-    .backgroundColor(PlayerColors.CONTROL_BAR_BG)
-    .borderRadius(14)
   }
 
   @Builder
@@ -9104,7 +9304,7 @@ export struct PlayerView {
     }
     this.sliderSeekItem = undefined;
     this.dragging = false;
-    this.sliderValue = Math.max(0, Math.min(this.positionMs, this.sliderMax));
+    this.sliderValue = this.durationMs > 0 ? clamp(this.shownPositionMs, 0, this.sliderMax) : 0;
     this.hideDragPreview();
     this.hideHud(0);
   }
@@ -9150,7 +9350,7 @@ export struct PlayerView {
       this.dragging = false;
       this.dragPreviewMs = value;
       this.hideDragPreview();
-      this.positionMs = value;
+      this.shownPositionMs = value;
       this.seekTo(value, 'slider');
       this.hideHud(400);
       this.showOsd(true);
@@ -9239,91 +9439,89 @@ export struct PlayerView {
     return Math.max(1, (endMs - startMs) / this.durationMs * 10000);
   }
 
+  /** Less frequent actions, shown at the top. */
   @Builder
-  private actionRow() {
+  private toolRow() {
     Row({ space: this.controlGap() }) {
       Button(formatSpeed(this.speedValue))
         .height(PlayerSizes.TOUCH_TARGET)
         .width(50)
         .fontSize(12)
-        .fontColor(Math.abs(this.speedValue - 1) > 0.001 ?
-          PlayerColors.ACCENT : PlayerColors.TEXT_PRIMARY)
+        .fontColor(Math.abs(this.speedValue - 1) > 0.001 ? PlayerColors.ACCENT : PlayerColors.TEXT_PRIMARY)
         .backgroundColor(Math.abs(this.speedValue - 1) > 0.001 ?
           PlayerColors.SURFACE_CHIP_ACTIVE : PlayerColors.CONTROL_CHIP)
-        .borderRadius(10)
-        .border({
-          width: 1,
-          color: Math.abs(this.speedValue - 1) > 0.001 ? PlayerColors.ACCENT : PlayerColors.BORDER
-        })
-      .padding({ left: 0, right: 0 })
+        .borderRadius(22)
+        .padding({ left: 0, right: 0 })
         .onClick((): void => {
           this.openSheet(PlayerSheetKind.SPEED);
         })
         .accessibilityText('倍速 ' + formatSpeed(this.speedValue))
-      this.osdButton('音轨', '打开音轨面板', false, (): void => {
+      OsdIconButton({ icon: $r('sys.symbol.music_note_list'), label: '打开音轨面板', active: false, usable: true, action: (): void => {
         this.openSheet(PlayerSheetKind.AUDIO);
-      })
-      this.osdButton('字幕', '打开字幕面板', this.subtitleActive(), (): void => {
+      } })
+      OsdIconButton({ icon: $r('sys.symbol.ellipsis_message'), label: '打开字幕面板', active: this.subtitleActive(), usable: true, action: (): void => {
         this.openSheet(PlayerSheetKind.SUBTITLE);
-      })
-      this.osdButton('比例', '画面比例 ' + this.videoFitLabel(),
-        this.videoFitMode !== VideoFitMode.CONTAIN, (): void => {
+      } })
+      OsdIconButton({ icon: $r('sys.symbol.aspectratio'), label: '画面比例 ' + this.videoFitLabel(), active: this.videoFitMode !== VideoFitMode.CONTAIN, usable: true, action: (): void => {
           this.openSheet(PlayerSheetKind.RATIO);
-        })
-      this.osdButton('锁定', '锁定播放器触摸', this.locked, (): void => {
+        } })
+      OsdIconButton({ icon: $r('sys.symbol.lock'), label: '锁定播放器触摸', active: this.locked, usable: true, action: (): void => {
         this.setLocked(true);
-      })
+      } })
+    }
+    .height(PlayerSizes.TOUCH_TARGET)
+    .justifyContent(FlexAlign.End)
+  }
+
+  /** Frequent actions, shown at the bottom. */
+  @Builder
+  private actionRow() {
+    Row({ space: this.actionSpacing() }) {
+      OsdIconButton({ icon: $r('sys.symbol.backward_end_fill'), label: '上一个视频', active: false, usable: this.canMovePlaylist(-1), action: (): void => {
+        this.movePlaylist(-1);
+      } })
+      OsdIconButton({ icon: $r('sys.symbol.gobackward_10'), label: '快退 10 秒', active: false, usable: this.durationMs > 0, action: (): void => {
+        this.seekByShortcut(-10000);
+      } })
+      OsdIconButton({ icon: $r('sys.symbol.goforward_10'), label: '快进 10 秒', active: false, usable: this.durationMs > 0, action: (): void => {
+        this.seekByShortcut(10000);
+      } })
+      OsdIconButton({ icon: $r('sys.symbol.forward_end_fill'), label: '下一个视频', active: false, usable: this.canMovePlaylist(1), action: (): void => {
+        this.movePlaylist(1);
+      } })
+      OsdIconButton({ icon: $r('sys.symbol.screen_rotation'), label: '旋转屏幕', active: false, usable: true, action: (): void => {
+        this.toggleOrientation();
+      } })
     }
     .width('100%')
-    .height(PlayerSizes.TOUCH_TARGET)
-    .justifyContent(FlexAlign.Start)
+    .height(48)
+    .justifyContent(FlexAlign.Center)
   }
 
   @Builder
   private playlistButtons() {
-    Row({ space: 8 }) {
-      Button($r('app.string.player_playlist_previous'))
-        .constraintSize({ minHeight: PlayerSizes.TOUCH_TARGET })
-        .fontColor(PlayerColors.TEXT_PRIMARY)
-        .backgroundColor(PlayerColors.CONTROL_CHIP)
-        .enabled(this.canMovePlaylist(-1))
-        .onClick((): void => this.movePlaylist(-1))
-      Button($r('app.string.player_playlist_next'))
-        .constraintSize({ minHeight: PlayerSizes.TOUCH_TARGET })
-        .fontColor(PlayerColors.TEXT_PRIMARY)
-        .backgroundColor(PlayerColors.CONTROL_CHIP)
-        .enabled(this.canMovePlaylist(1))
-        .onClick((): void => this.movePlaylist(1))
+    Row({ space: 16 }) {
+      OsdIconButton({ icon: $r('sys.symbol.backward_end_fill'), label: '上一个视频', active: false, usable: this.canMovePlaylist(-1), action: (): void => {
+        this.movePlaylist(-1);
+      } })
+      OsdIconButton({ icon: $r('sys.symbol.forward_end_fill'), label: '下一个视频', active: false, usable: this.canMovePlaylist(1), action: (): void => {
+        this.movePlaylist(1);
+      } })
     }
     .width('100%')
     .justifyContent(FlexAlign.Center)
   }
 
   @Builder
-  private osdButton(label: string, a11y: string, active: boolean, action: () => void) {
-    Button(label)
-      .height(PlayerSizes.TOUCH_TARGET)
-      .width(46)
-      .fontSize(12)
-      .fontColor(active ? PlayerColors.ACCENT : PlayerColors.TEXT_PRIMARY)
-      .backgroundColor(active ? PlayerColors.SURFACE_CHIP_ACTIVE : PlayerColors.CONTROL_CHIP)
-      .borderRadius(10)
-      .border({ width: 1, color: active ? PlayerColors.ACCENT : PlayerColors.BORDER })
-      .padding({ left: 0, right: 0 })
-      .onClick((): void => {
-        action();
-      })
-      .accessibilityText(a11y)
-  }
-
-  @Builder
   private osdLayer() {
     Column() {
-      Row() {
+      Column({ space: 6 }) {
         this.topBar()
+        if (!this.isLandscape) {
+          this.toolRow()
+        }
       }
       .width('100%')
-      .justifyContent(FlexAlign.Center)
       .padding({
         left: this.safeLeft + this.sidePadding(),
         right: this.safeRight + this.sidePadding(),
@@ -9332,7 +9530,7 @@ export struct PlayerView {
       })
       .linearGradient({
         angle: 180,
-        colors: [[PlayerColors.SCRIM_TOP, 0], [PlayerColors.SCRIM_CLEAR, 1]]
+        colors: [[PlayerColors.SCRIM_TOP, 0], [PlayerColors.SCRIM_MID, 0.6], [PlayerColors.SCRIM_CLEAR, 1]]
       })
       .translate({ y: this.oneHandOffset() })
 
@@ -9361,16 +9559,10 @@ export struct PlayerView {
           } else {
             this.progressRow()
           }
-          if (this.playlistSize > 1 && !this.ended && !this.hasError()) {
-            this.playlistButtons()
-          }
           this.actionRow()
         }
         .width('100%')
         .constraintSize({ maxWidth: this.contentMaxWidth() })
-        .padding({ left: 10, right: 10, top: 8, bottom: 6 })
-        .backgroundColor(PlayerColors.CONTROL_PANEL_BG)
-        .borderRadius(16)
         .alignSelf(ItemAlign.Center)
       }
       .width('100%')
@@ -9382,7 +9574,7 @@ export struct PlayerView {
       })
       .linearGradient({
         angle: 180,
-        colors: [[PlayerColors.SCRIM_CLEAR, 0], [PlayerColors.SCRIM_BOTTOM, 1]]
+        colors: [[PlayerColors.SCRIM_CLEAR, 0], [PlayerColors.SCRIM_MID, 0.4], [PlayerColors.SCRIM_BOTTOM, 1]]
       })
       .onAreaChange((_oldArea: Area, area: Area): void => {
         this.updateBottomControlArea(area);
@@ -9608,11 +9800,11 @@ export struct PlayerView {
         .maxLines(1)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
       if (this.durationMs > 0) {
-        Progress({ value: clamp(this.positionMs, 0, this.durationMs), total: this.durationMs, type: ProgressType.Linear })
+        Progress({ value: clamp(this.shownPositionMs, 0, this.durationMs), total: this.durationMs, type: ProgressType.Linear })
           .width('100%')
           .height(2)
           .color(PlayerColors.ACCENT)
-          .accessibilityText(formatTimeWithDuration(this.positionMs, this.durationMs))
+          .accessibilityText(formatTimeWithDuration(this.shownPositionMs, this.durationMs))
       }
       Row() {
         this.miniControl(this.playing ? 'Ⅱ' : '▶', this.playing ? $r('app.string.action_pause') : $r('app.string.action_play'),

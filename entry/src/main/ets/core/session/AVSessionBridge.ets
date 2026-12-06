@@ -3,7 +3,6 @@ import { avSession } from '@kit.AVSessionKit';
 import { BusinessError, deviceInfo } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { KeyEvent } from '@kit.InputKit';
-import { LibraryRepository, MediaEntry } from '../../data/LibraryRepository';
 import { PlaybackSnapshot } from '../player/PlayerTypes';
 import {
   clampSpeed,
@@ -167,29 +166,22 @@ export class AVSessionBridge {
    * is intentionally omitted (nullable); the system shows the app icon.
    */
   private async updateMetadata(session: avSession.AVSession, snapshot: PlaybackSnapshot): Promise<void> {
-    // Private library items must not leak their title/artist into the media
-    // center, lock screen or notification. The asset id stays stable so
-    // session controls keep working; only display metadata is masked.
-    const entry: MediaEntry | undefined = LibraryRepository.instance().findEntry(snapshot.itemId);
-    const isPrivate: boolean = entry !== undefined && entry.privateItem;
-    const displayTitle: string = isPrivate ? '私密媒体' : (snapshot.title.length > 0 ? snapshot.title : 'HyPlayer');
-    const signature: string = snapshot.itemId + '|' + displayTitle + '|' +
-      (isPrivate ? 'private' : 'public') + '|' + snapshot.durationMs;
+    const displayTitle: string = snapshot.title.length > 0 ? snapshot.title : 'HyPlayer';
+    const signature: string = snapshot.itemId + '|' + displayTitle + '|' + snapshot.durationMs;
     if (signature === this.lastMetadataSignature) {
       return;
     }
     const metadata: avSession.AVMetadata = {
       assetId: stableAssetId(snapshot.itemId),
       title: displayTitle,
-      artist: isPrivate ? '' : 'HyPlayer'
+      artist: 'HyPlayer'
     };
     if (snapshot.durationMs > 0) {
       metadata.duration = snapshot.durationMs;
     }
     if (await this.writeMetadata(session, metadata)) {
       this.lastMetadataSignature = signature;
-      hilog.info(DOMAIN, TAG, 'metadata private=%{public}s duration=%{public}d',
-        isPrivate ? 'true' : 'false', snapshot.durationMs);
+      hilog.info(DOMAIN, TAG, 'metadata duration=%{public}d', snapshot.durationMs);
     }
   }
 

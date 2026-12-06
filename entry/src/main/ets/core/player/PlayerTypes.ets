@@ -390,6 +390,8 @@ export class PlaybackSnapshot {
   sourceLabel: string = 'none';
   live: boolean = false;
   positionMs: number = 0;
+  /** The target while a seek or a resume start is pending, otherwise positionMs. For display only. */
+  displayPositionMs: number = 0;
   durationMs: number = -1;
   bufferedPercent: number = -1;
   speed: number = 1;

@@ -249,10 +249,6 @@
       "value": "媒體庫"
     },
     {
-      "name": "nav_files",
-      "value": "檔案"
-    },
-    {
       "name": "nav_network",
       "value": "網路"
     },
@@ -293,10 +289,6 @@
       "value": "完成"
     },
     {
-      "name": "action_import",
-      "value": "匯入"
-    },
-    {
       "name": "action_play",
       "value": "播放"
     },
@@ -329,10 +321,6 @@
       "value": "媒體庫"
     },
     {
-      "name": "library_subtitle",
-      "value": "匯入時會將檔案複製到應用程式沙箱，可離線播放。"
-    },
-    {
       "name": "library_count",
       "value": "共 %d 項"
     },
@@ -342,11 +330,7 @@
     },
     {
       "name": "library_empty_body",
-      "value": "使用檔案、相簿或音訊選取器匯入影片和音訊。匯入時會將檔案複製到應用程式沙箱。"
-    },
-    {
-      "name": "library_empty_action",
-      "value": "匯入媒體"
+      "value": "新增資料夾後，其中的影片和音訊會直接顯示在這裡，不會複製。"
     },
     {
       "name": "search_placeholder",
@@ -405,26 +389,6 @@
       "value": "最近播放"
     },
     {
-      "name": "filter_continue",
-      "value": "繼續觀看"
-    },
-    {
-      "name": "filter_favorites",
-      "value": "收藏"
-    },
-    {
-      "name": "filter_playlists",
-      "value": "播放清單"
-    },
-    {
-      "name": "filter_collections",
-      "value": "合集"
-    },
-    {
-      "name": "continue_watching",
-      "value": "繼續觀看"
-    },
-    {
       "name": "recent_played",
       "value": "最近播放"
     },
@@ -437,152 +401,8 @@
       "value": "播放清單"
     },
     {
-      "name": "playlist_count",
-      "value": "%d 項"
-    },
-    {
-      "name": "playlist_new",
-      "value": "建立播放清單"
-    },
-    {
-      "name": "playlist_name_hint",
-      "value": "播放清單名稱"
-    },
-    {
-      "name": "playlist_empty_title",
-      "value": "尚無播放清單"
-    },
-    {
-      "name": "playlist_empty_body",
-      "value": "建立播放清單，在清單中排列媒體庫的項目。"
-    },
-    {
-      "name": "playlist_detail_empty",
-      "value": "播放清單目前沒有項目。在媒體庫長按並選取項目，即可加入清單。"
-    },
-    {
-      "name": "playlist_delete_confirm_title",
-      "value": "刪除播放清單？"
-    },
-    {
-      "name": "playlist_delete_confirm_body",
-      "value": "只會刪除播放清單。媒體檔案會保留。"
-    },
-    {
-      "name": "playlist_remove",
-      "value": "從播放清單移除"
-    },
-    {
-      "name": "playlist_remove_confirm_body",
-      "value": "要從這份播放清單移除此項目嗎？"
-    },
-    {
       "name": "collections",
       "value": "合集"
-    },
-    {
-      "name": "collection_new",
-      "value": "建立合集"
-    },
-    {
-      "name": "collection_rename",
-      "value": "重新命名合集"
-    },
-    {
-      "name": "collection_name_hint",
-      "value": "合集名稱"
-    },
-    {
-      "name": "collection_empty_title",
-      "value": "尚無合集"
-    },
-    {
-      "name": "collection_empty_body",
-      "value": "將項目加入合集。同一項目可以放在多個合集。"
-    },
-    {
-      "name": "collection_detail_empty",
-      "value": "合集目前沒有項目。在媒體庫長按並選取項目，即可加入合集。"
-    },
-    {
-      "name": "collection_hidden",
-      "value": "內容已隱藏"
-    },
-    {
-      "name": "collection_hidden_body",
-      "value": "合集中的項目已被設為私密。"
-    },
-    {
-      "name": "collection_delete_confirm_title",
-      "value": "刪除合集？"
-    },
-    {
-      "name": "collection_delete_confirm_body",
-      "value": "只會刪除這個合集。媒體檔案、播放清單及其他合集會保留。"
-    },
-    {
-      "name": "collection_remove",
-      "value": "從合集移除"
-    },
-    {
-      "name": "collection_remove_confirm_body",
-      "value": "要從這個合集移除此項目嗎？"
-    },
-    {
-      "name": "add_to_collection_title",
-      "value": "加入合集"
-    },
-    {
-      "name": "add_to_collection_empty",
-      "value": "尚無合集。請先建立一個。"
-    },
-    {
-      "name": "add_to_collection_confirm",
-      "value": "加入"
-    },
-    {
-      "name": "selection_add_collection",
-      "value": "加入合集"
-    },
-    {
-      "name": "collection_created",
-      "value": "已建立合集"
-    },
-    {
-      "name": "collection_name_empty",
-      "value": "請輸入合集名稱"
-    },
-    {
-      "name": "collection_name_duplicate",
-      "value": "已有同名合集"
-    },
-    {
-      "name": "collection_limit",
-      "value": "合集數量已達上限"
-    },
-    {
-      "name": "collection_rename_failed",
-      "value": "找不到合集，或無法重新命名。"
-    },
-    {
-      "name": "collection_save_failed",
-      "value": "無法儲存合集。請再試一次。"
-    },
-    {
-      "name": "collection_action_failed",
-      "value": "找不到合集"
-    },
-    {
-      "name": "collection_busy",
-      "value": "正在還原備份。請稍後再試。"
-    },
-    {
-      "name": "collection_move_up",
-      "value": "上移"
-    },
-    {
-      "name": "collection_move_down",
-      "value": "下移"
     },
     {
       "name": "add_to_playlist_title",
@@ -591,10 +411,6 @@
     {
       "name": "add_to_playlist_empty",
       "value": "尚無播放清單。請先建立一份。"
-    },
-    {
-      "name": "add_to_playlist_confirm",
-      "value": "加入"
     },
     {
       "name": "selected_count",
@@ -741,14 +557,6 @@
       "value": "請在播放影片時使用字幕檔。"
     },
     {
-      "name": "favorite_add",
-      "value": "收藏"
-    },
-    {
-      "name": "favorite_remove",
-      "value": "取消收藏"
-    },
-    {
       "name": "resume_position",
       "value": "上次播放到 %s"
     },
@@ -759,178 +567,6 @@
     {
       "name": "unknown_duration",
       "value": "未知長度"
-    },
-    {
-      "name": "files_title",
-      "value": "檔案"
-    },
-    {
-      "name": "files_subtitle",
-      "value": "透過系統選取器匯入檔案並複製到應用程式沙箱。"
-    },
-    {
-      "name": "import_documents",
-      "value": "匯入檔案"
-    },
-    {
-      "name": "import_documents_desc",
-      "value": "選擇一或多個影片、音訊或字幕檔案"
-    },
-    {
-      "name": "import_folder",
-      "value": "匯入資料夾"
-    },
-    {
-      "name": "import_folder_desc",
-      "value": "掃描所選資料夾並複製其中的媒體，僅匯入媒體檔案。"
-    },
-    {
-      "name": "import_photos",
-      "value": "從相簿匯入影片"
-    },
-    {
-      "name": "import_photos_desc",
-      "value": "透過系統相簿選取器匯入，無需相簿讀取權限。"
-    },
-    {
-      "name": "import_audio",
-      "value": "匯入音訊"
-    },
-    {
-      "name": "import_audio_desc",
-      "value": "透過系統音訊選取器匯入並複製到沙箱。"
-    },
-    {
-      "name": "import_sample",
-      "value": "匯入範例媒體"
-    },
-    {
-      "name": "import_sample_desc",
-      "value": "使用 rawfile 內建範例測試匯入、中繼資料和播放。"
-    },
-    {
-      "name": "import_sample_video",
-      "value": "內建範例影片"
-    },
-    {
-      "name": "import_sample_video_desc",
-      "value": "75 秒內建影片，用來測試沙箱複製、中繼資料和播放。"
-    },
-    {
-      "name": "import_sample_audio",
-      "value": "內建範例音訊"
-    },
-    {
-      "name": "import_sample_audio_desc",
-      "value": "90 秒內建音訊，用來測試匯入、收藏、播放清單和續播。"
-    },
-    {
-      "name": "import_note",
-      "value": "匯入後會播放應用程式沙箱中的副本。原始檔案會保留。取消或匯入失敗時會清除未完成的 .part 暫存檔。範例可直接匯入。"
-    },
-    {
-      "name": "import_active",
-      "value": "正在匯入"
-    },
-    {
-      "name": "import_cancel",
-      "value": "取消匯入"
-    },
-    {
-      "name": "import_current",
-      "value": "正在匯入：%s"
-    },
-    {
-      "name": "import_summary",
-      "value": "完成 %d · 失敗 %d · 略過 %d"
-    },
-    {
-      "name": "import_job_done",
-      "value": "完成"
-    },
-    {
-      "name": "import_job_failed",
-      "value": "失敗"
-    },
-    {
-      "name": "import_job_skipped",
-      "value": "略過"
-    },
-    {
-      "name": "import_job_cancelled",
-      "value": "已取消"
-    },
-    {
-      "name": "import_job_queued",
-      "value": "等待中"
-    },
-    {
-      "name": "import_job_copying",
-      "value": "複製中"
-    },
-    {
-      "name": "import_detail_permission",
-      "value": "沒有讀取權限。請重新選取，或改用「匯入檔案」。"
-    },
-    {
-      "name": "import_detail_picker",
-      "value": "無法使用系統選取器，或選取已取消。"
-    },
-    {
-      "name": "import_detail_photo",
-      "value": "無法從相簿複製這個 URI 的檔案。請改用「匯入檔案」。"
-    },
-    {
-      "name": "import_detail_folder",
-      "value": "系統限制或授權已失效，無法讀取這個資料夾。"
-    },
-    {
-      "name": "import_detail_folder_empty",
-      "value": "所選資料夾中沒有可匯入的媒體"
-    },
-    {
-      "name": "import_detail_unsupported",
-      "value": "無法匯入此檔案類型"
-    },
-    {
-      "name": "import_detail_duplicate",
-      "value": "此檔案已在媒體庫中，已略過。"
-    },
-    {
-      "name": "import_detail_space",
-      "value": "儲存空間不足"
-    },
-    {
-      "name": "import_detail_copy",
-      "value": "複製失敗，已清除暫存檔。"
-    },
-    {
-      "name": "import_detail_cancelled",
-      "value": "已取消"
-    },
-    {
-      "name": "import_detail_folder_skipped",
-      "value": "已略過目錄項目"
-    },
-    {
-      "name": "files_recent",
-      "value": "最近匯入"
-    },
-    {
-      "name": "files_empty_title",
-      "value": "尚未匯入檔案"
-    },
-    {
-      "name": "files_empty_body",
-      "value": "使用上方選項匯入媒體，或匯入內建範例。"
-    },
-    {
-      "name": "files_go_library",
-      "value": "開啟媒體庫"
-    },
-    {
-      "name": "import_close",
-      "value": "收起"
     },
     {
       "name": "network_title",
@@ -1129,14 +765,6 @@
       "value": "從上次位置繼續播放未看完的媒體"
     },
     {
-      "name": "continue_watching_setting",
-      "value": "顯示「繼續觀看」"
-    },
-    {
-      "name": "continue_watching_desc",
-      "value": "在媒體庫顯示已觀看至少 30 秒的項目"
-    },
-    {
       "name": "performance_title",
       "value": "媒體庫效能"
     },
@@ -1285,10 +913,6 @@
       "value": "檔案遺失，無法播放"
     },
     {
-      "name": "toast_playlist_created",
-      "value": "播放清單已建立"
-    },
-    {
       "name": "toast_added_count",
       "value": "已加入 %d 項"
     },
@@ -1309,10 +933,6 @@
       "value": "主題切換失敗"
     },
     {
-      "name": "toast_import_started",
-      "value": "已開始匯入"
-    },
-    {
       "name": "toast_selected_none",
       "value": "請先選取項目"
     },
@@ -1321,16 +941,8 @@
       "value": "操作失敗（%d）"
     },
     {
-      "name": "a11y_import",
-      "value": "匯入媒體"
-    },
-    {
       "name": "a11y_search",
       "value": "搜尋媒體"
-    },
-    {
-      "name": "a11y_favorite",
-      "value": "收藏"
     },
     {
       "name": "a11y_grid_toggle",
@@ -1365,22 +977,6 @@
       "value": "這裡會顯示播放過的媒體。"
     },
     {
-      "name": "empty_continue_title",
-      "value": "沒有待續播的內容"
-    },
-    {
-      "name": "empty_continue_body",
-      "value": "這裡會顯示已觀看至少 30 秒且尚未看完的項目。"
-    },
-    {
-      "name": "empty_favorites_title",
-      "value": "尚無收藏"
-    },
-    {
-      "name": "empty_favorites_body",
-      "value": "點一下項目上的星號即可加入收藏。"
-    },
-    {
       "name": "default_speed_desc",
       "value": "開始播放時套用"
     },
@@ -1391,10 +987,6 @@
     {
       "name": "shell_library_subtitle",
       "value": "將於後續開發加入本機媒體和播放記錄"
-    },
-    {
-      "name": "shell_files_subtitle",
-      "value": "將於後續開發加入檔案選取和匯入"
     },
     {
       "name": "settings_scope_note",
@@ -2070,11 +1662,7 @@
     },
     {
       "name": "open_error_copy",
-      "value": "無法匯入該檔案"
-    },
-    {
-      "name": "open_error_private",
-      "value": "這是私密項目，無法從其他應用程式開啟。"
+      "value": "無法開啟該檔案"
     },
     {
       "name": "privacy_webdav_clear_action",
@@ -2201,20 +1789,12 @@
       "value": "分享"
     },
     {
-      "name": "action_private",
-      "value": "私密"
-    },
-    {
       "name": "share_partial",
       "value": "已準備分享 %d 項，略過 %d 項。"
     },
     {
       "name": "share_panel_opened",
       "value": "已開啟系統分享面板"
-    },
-    {
-      "name": "share_error_private",
-      "value": "無法分享私密項目"
     },
     {
       "name": "share_error_no_file",
@@ -2241,22 +1821,6 @@
       "value": "已從媒體庫移除項目，部分檔案仍待清除。"
     },
     {
-      "name": "private_unchanged",
-      "value": "私密狀態維持原設定"
-    },
-    {
-      "name": "private_marked",
-      "value": "已將 %d 項設為私密"
-    },
-    {
-      "name": "private_unmarked",
-      "value": "已取消 %d 項的私密標記"
-    },
-    {
-      "name": "private_unmark",
-      "value": "取消私密"
-    },
-    {
       "name": "group_privacy",
       "value": "隱私"
     },
@@ -2271,14 +1835,6 @@
     {
       "name": "privacy_change_pin",
       "value": "變更 PIN"
-    },
-    {
-      "name": "privacy_private_items",
-      "value": "私密項目"
-    },
-    {
-      "name": "privacy_private_items_desc",
-      "value": "私密項目會從媒體庫、搜尋結果、播放記錄和「繼續觀看」中隱藏。"
     },
     {
       "name": "privacy_lock_status_on",
@@ -2351,14 +1907,6 @@
     {
       "name": "privacy_lock_disable_action",
       "value": "關閉"
-    },
-    {
-      "name": "privacy_private_items_manage_desc",
-      "value": "私密標記會儲存在中繼資料中。檔案會留在原處，也不會加密。取消私密標記後，項目會重新顯示在媒體庫。"
-    },
-    {
-      "name": "privacy_private_empty",
-      "value": "尚無私密媒體"
     },
     {
       "name": "network_reenter_password",
@@ -3805,220 +3353,8 @@
       "value": "匯入播放清單"
     },
     {
-      "name": "playlist_import_title",
-      "value": "匯入播放清單？"
-    },
-    {
-      "name": "playlist_import_summary",
-      "value": "已比對 %d 項 · 無法使用 %d 項 · 網路連結 %d 項 · 無效路徑 %d 項 · 重複 %d 項"
-    },
-    {
-      "name": "playlist_import_http_blocked",
-      "value": "%d 個 HTTP 連結不可用。請選擇 HTTPS 連結。"
-    },
-    {
-      "name": "playlist_import_links_too_long",
-      "value": "%d 個連結過長，無法安全儲存。"
-    },
-    {
-      "name": "playlist_import_link_storage_failed",
-      "value": "無法安全地儲存所選連結。請解鎖裝置後再試一次。"
-    },
-    {
       "name": "playlist_link_credential_unavailable",
       "value": "無法讀取此連結。請解鎖裝置後再試一次，或重新匯入連結。"
-    },
-    {
-      "name": "playlist_import_folder_links",
-      "value": "若要匯入網路連結，請切換至「以媒體庫比對」。"
-    },
-    {
-      "name": "playlist_item_https",
-      "value": "HTTPS 連結"
-    },
-    {
-      "name": "playlist_export_local_scope",
-      "value": "選擇本機項目的匯出格式。網路連結會留在此裝置。"
-    },
-    {
-      "name": "playlist_export_links_only",
-      "value": "這份清單只有網路連結。請先加入可匯出的本機項目。"
-    },
-    {
-      "name": "playlist_import_select_all",
-      "value": "全選"
-    },
-    {
-      "name": "playlist_import_clear_selection",
-      "value": "清除選取"
-    },
-    {
-      "name": "playlist_import_added",
-      "value": "已匯入 %d 項"
-    },
-    {
-      "name": "playlist_import_partial",
-      "value": "已匯入 %d 項，另有 %d 項無法匯入。"
-    },
-    {
-      "name": "playlist_import_action",
-      "value": "匯入"
-    },
-    {
-      "name": "playlist_import_choose_folder",
-      "value": "選擇媒體資料夾"
-    },
-    {
-      "name": "playlist_import_folder_tip",
-      "value": "相對路徑從所選資料夾開始計算。通常可選擇播放清單所在的資料夾。"
-    },
-    {
-      "name": "playlist_import_root_selected",
-      "value": "媒體資料夾 %1$s"
-    },
-    {
-      "name": "playlist_import_link_media",
-      "value": "連結媒體檔案"
-    },
-    {
-      "name": "playlist_import_link_tip",
-      "value": "可一次選取多個音訊或影片檔案。如果檔案的路徑與播放清單不符，請在對應項目個別選取檔案。"
-    },
-    {
-      "name": "playlist_import_choose_files",
-      "value": "選擇媒體檔案"
-    },
-    {
-      "name": "playlist_import_link_file",
-      "value": "選取檔案"
-    },
-    {
-      "name": "playlist_import_link_file_for",
-      "value": "為 %1$s 選取檔案"
-    },
-    {
-      "name": "playlist_import_change_file",
-      "value": "更換檔案"
-    },
-    {
-      "name": "playlist_import_linked_file",
-      "value": "已連結至 %1$s"
-    },
-    {
-      "name": "playlist_import_file_matches_incomplete",
-      "value": "有 %1$d 個檔案無法連結。請在播放清單中對應的項目選取檔案。"
-    },
-    {
-      "name": "playlist_import_link_unavailable",
-      "value": "無法讀取此檔案，或檔案已連結至其他項目。請選取另一個本機媒體檔案。"
-    },
-    {
-      "name": "playlist_import_file_picker_failed",
-      "value": "無法取得所選檔案。請重新開啟系統檔案選取器。"
-    },
-    {
-      "name": "playlist_import_library_matches",
-      "value": "以媒體庫比對"
-    },
-    {
-      "name": "playlist_import_checking_folder",
-      "value": "正在檢查資料夾…"
-    },
-    {
-      "name": "playlist_import_folder_unavailable",
-      "value": "無法讀取所選資料夾。請選擇可存取的本機資料夾。"
-    },
-    {
-      "name": "playlist_import_copy_action",
-      "value": "複製並匯入"
-    },
-    {
-      "name": "playlist_import_copy_progress",
-      "value": "已處理 %1$d / %2$d 項"
-    },
-    {
-      "name": "playlist_import_copy_cancelled",
-      "value": "已停止匯入。已複製的檔案會留在媒體庫。"
-    },
-    {
-      "name": "playlist_import_copy_busy",
-      "value": "媒體庫正在匯入檔案。請在匯入完成後再試一次。"
-    },
-    {
-      "name": "playlist_import_copies_failed",
-      "value": "無法匯入所選檔案。請檢查儲存空間和檔案存取權限。"
-    },
-    {
-      "name": "playlist_import_empty",
-      "value": "沒有可匯入的項目"
-    },
-    {
-      "name": "playlist_import_failed",
-      "value": "無法解析播放清單"
-    },
-    {
-      "name": "playlist_import_size",
-      "value": "播放清單檔案過大，或項目數量超過上限。"
-    },
-    {
-      "name": "playlist_import_encoding",
-      "value": "不支援這份播放清單的文字編碼"
-    },
-    {
-      "name": "playlist_export",
-      "value": "匯出"
-    },
-    {
-      "name": "playlist_export_title",
-      "value": "匯出播放清單"
-    },
-    {
-      "name": "collection_export_title",
-      "value": "匯出合集"
-    },
-    {
-      "name": "favorites_export_title",
-      "value": "匯出收藏"
-    },
-    {
-      "name": "collection_exported",
-      "value": "已匯出合集"
-    },
-    {
-      "name": "favorites_exported",
-      "value": "已匯出收藏"
-    },
-    {
-      "name": "playlist_export_body",
-      "value": "請選擇格式。清單中會使用檔名表示檔案路徑。沙箱路徑與登入憑證會留在此裝置。"
-    },
-    {
-      "name": "export_empty",
-      "value": "沒有可匯出的項目"
-    },
-    {
-      "name": "playlist_export_m3u8",
-      "value": "M3U8"
-    },
-    {
-      "name": "playlist_export_pls",
-      "value": "PLS"
-    },
-    {
-      "name": "playlist_export_write",
-      "value": "無法寫入播放清單"
-    },
-    {
-      "name": "playlist_export_picker",
-      "value": "無法開啟檔案選取器"
-    },
-    {
-      "name": "toast_playlist_imported",
-      "value": "已匯入播放清單"
-    },
-    {
-      "name": "toast_playlist_exported",
-      "value": "已匯出播放清單"
     },
     {
       "name": "privacy_pin_interrupted",
@@ -4721,100 +4057,88 @@
       "value": "已關閉字幕檔案並隱藏內嵌字幕。系統未確認關閉該軌。"
     },
     {
-      "name": "queue_retention_keep",
-      "value": "保留播放佇列"
-    },
-    {
-      "name": "queue_retention_keep_desc",
-      "value": "儲存媒體庫中的本機音訊和影片佇列。關閉後會清除已保留的佇列。"
-    },
-    {
-      "name": "queue_retention_save_failed",
-      "value": "無法儲存佇列設定，請重試。"
-    },
-    {
-      "name": "queue_retention_play_saved",
-      "value": "播放已保留的佇列"
-    },
-    {
-      "name": "queue_retention_saved_count",
-      "value": "已保留 %d 個項目"
-    },
-    {
-      "name": "queue_retention_skipped",
-      "value": "已略過 %d 個無法使用的佇列項目"
-    },
-    {
-      "name": "queue_retention_corrupt",
-      "value": "無法讀取已保留的佇列。"
-    },
-    {
-      "name": "queue_retention_restore_failed",
-      "value": "無法播放已保留的佇列，請重試。"
-    },
-    {
-      "name": "playlist_lock_card",
-      "value": "已上鎖的播放清單"
-    },
-    {
-      "name": "playlist_lock_enable",
-      "value": "為播放清單上鎖"
-    },
-    {
-      "name": "playlist_lock_open",
-      "value": "解鎖播放清單"
-    },
-    {
-      "name": "playlist_lock_remove",
-      "value": "移除播放清單鎖"
-    },
-    {
-      "name": "playlist_lock_enable_note",
-      "value": "上鎖完成後，查看播放清單需要輸入 PIN。媒體檔案不會加密。設定中斷時，請用原 PIN 重試。"
-    },
-    {
-      "name": "playlist_lock_remove_note",
-      "value": "移除鎖定後，無需 PIN 即可查看播放清單及其中的項目。"
-    },
-    {
-      "name": "playlist_lock_pin",
-      "value": "播放清單 PIN"
-    },
-    {
-      "name": "playlist_lock_repeat_pin",
-      "value": "再次輸入 PIN"
-    },
-    {
-      "name": "playlist_lock_pin_rule",
-      "value": "請輸入 4 到 6 位數字。"
-    },
-    {
-      "name": "playlist_lock_mismatch",
-      "value": "兩次輸入的 PIN 不一致。"
-    },
-    {
-      "name": "playlist_lock_pin_incorrect",
-      "value": "PIN 不正確，請重試。"
-    },
-    {
-      "name": "playlist_lock_retry_later",
-      "value": "嘗試次數過多，請稍後再試。"
-    },
-    {
-      "name": "playlist_lock_unavailable",
-      "value": "無法驗證播放清單鎖的狀態。請重試。"
-    },
-    {
-      "name": "playlist_lock_empty",
-      "value": "此清單沒有可顯示的項目。"
-    },
-    {
       "name": "theme_amoled",
       "value": "AMOLED 純黑"
     },
     {
       "name": "theme_save_failed",
       "value": "無法儲存主題，請重試。"
+    },
+    {
+      "name": "nav_folders",
+      "value": "資料夾"
+    },
+    {
+      "name": "folders_title",
+      "value": "媒體資料夾"
+    },
+    {
+      "name": "folders_count",
+      "value": "%d 個媒體"
+    },
+    {
+      "name": "folders_empty_title",
+      "value": "選擇存放影片的資料夾"
+    },
+    {
+      "name": "folders_empty_body",
+      "value": "建議選擇「下載」。應用程式會列出其中所有含媒體的資料夾，直接播放原檔案，不複製、不修改。"
+    },
+    {
+      "name": "folders_add",
+      "value": "新增資料夾"
+    },
+    {
+      "name": "folders_refresh",
+      "value": "重新整理"
+    },
+    {
+      "name": "folders_roots",
+      "value": "已授權的位置"
+    },
+    {
+      "name": "folders_remove",
+      "value": "移除"
+    },
+    {
+      "name": "folders_remove_note",
+      "value": "只從清單中移除，不會刪除任何檔案。"
+    },
+    {
+      "name": "folders_denied",
+      "value": "授權已失效，請重新選擇此資料夾"
+    },
+    {
+      "name": "folders_missing",
+      "value": "找不到此資料夾"
+    },
+    {
+      "name": "folders_reauthorize",
+      "value": "重新授權"
+    },
+    {
+      "name": "folders_none",
+      "value": "找不到媒體檔案"
+    },
+    {
+      "name": "folders_truncated",
+      "value": "內容過多，未全部列出"
+    },
+    {
+      "name": "folders_temporary",
+      "value": "授權無法儲存，結束應用程式後需要重新選擇"
+    },
+    {
+      "name": "folders_pick_failed",
+      "value": "無法開啟資料夾選取器"
+    },
+    {
+      "name": "folders_different",
+      "value": "選擇的不是同一個資料夾，未做變更"
+    },
+    {
+      "name": "folders_delete_note",
+      "value": "這些是資料夾中的原始檔案，不會被刪除。若要從媒體庫移除，請在「資料夾」中移除對應資料夾。"
     }
   ]
 }

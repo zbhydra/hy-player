@@ -4,6 +4,7 @@ import { BusinessError, deviceInfo, systemDateTime } from '@kit.BasicServicesKit
 import { AnimatorOptions, AnimatorResult, curves, FrameCallback, promptAction, uiObserver } from '@kit.ArkUI';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { PerformanceTier } from '../core/performance/AdaptivePolicy';
+import { FolderAccessService } from '../features/folders/FolderAccessService';
 import { SettingsRepository } from '../data/SettingsRepository';
 import { BackupService } from '../features/backup/BackupService';
 import { LockNavigator } from '../features/privacy/LockNavigator';
@@ -153,7 +154,12 @@ struct Index {
   }
 
   onBackPress(): boolean {
-    if (this.locked || this.inlineMini || this.inlineRoutes.length === 0) {
+    if (!this.locked && (this.inlineMini || this.inlineRoutes.length === 0)) {
+      const closeFolder: (() => void) | undefined = FolderAccessService.instance().backHandler;
+      closeFolder?.();
+      return closeFolder !== undefined;
+    }
+    if (this.locked) {
       return false;
     }
     return this.inlineLifecycle?.back() === true || this.changeInlineMode(this.inlineRoutes[0], true);
@@ -677,9 +683,6 @@ struct Index {
     }
     if (error === ExternalOpenError.COPY) {
       return $r('app.string.open_error_copy');
-    }
-    if (error === ExternalOpenError.PRIVATE) {
-      return $r('app.string.open_error_private');
     }
     if (error === ExternalOpenError.ROUTE) {
       return $r('app.string.open_error_route');

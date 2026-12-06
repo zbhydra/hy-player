@@ -3,7 +3,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 import { display, window } from '@kit.ArkUI';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { SettingsRepository } from '../data/SettingsRepository';
-import { FilesView } from '../features/library/FilesView';
+import { DirectThumbnailService } from '../features/folders/DirectThumbnailService';
 import type { PlaybackPresentation } from '../features/library/PlaybackHandoff';
 import { NetworkView } from '../features/network/NetworkView';
 import { LayoutTokens, MotionTokens, ShellClass, shellClassFor } from '../theme/Tokens';
@@ -21,14 +21,14 @@ const TAG: string = 'HomePage';
  * - >= 840vp: tablet/2in1 side rail + content area
  * - foldables always stay in the phone (bottom tab) class
  *
- * The library and file tabs render the F4 media library and import views;
+ * The library tab lists granted folders and the media library;
  * the network tab renders WebDAV/DLNA browsing/playback (experimental).
  */
 @Component
 export struct HomeContent {
   @StorageProp('appearance.amoled') private amoled: boolean = false;
   presentRootPlayback: PlaybackPresentation | undefined = undefined;
-  @Prop credentialActionsVisible: boolean = true;
+  @Prop @Watch('onCoveredChanged') credentialActionsVisible: boolean = true;
   @State private currentTab: number = 0;
   @State private expanded: boolean = false;
   @State private medium: boolean = false;
@@ -41,7 +41,12 @@ export struct HomeContent {
   private settings: SettingsRepository = SettingsRepository.instance();
   private settingsListener: (() => void) | undefined = undefined;
 
+  private onCoveredChanged(): void {
+    DirectThumbnailService.instance().setCovered(!this.credentialActionsVisible);
+  }
+
   aboutToAppear(): void {
+    this.onCoveredChanged();
     const context: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
     this.settings.initSync(context);
     this.reduceMotion = this.settings.settings.reduceMotion;
@@ -110,12 +115,12 @@ export struct HomeContent {
   }
 
   @Builder
-  private tabItem(index: number, label: Resource, glyph: string) {
+  private tabItem(index: number, label: Resource, icon: Resource) {
     Column() {
       Column({ space: 2 }) {
-        Text(glyph)
-          .fontSize(18)
-          .fontColor(this.currentTab === index ? $r('app.color.tab_selected') : $r('app.color.tab_unselected'))
+        SymbolGlyph(icon)
+          .fontSize(22)
+          .fontColor([this.currentTab === index ? $r('app.color.tab_selected') : $r('app.color.tab_unselected')])
         Text(label)
           .fontSize($r('app.float.tab_font_size'))
           .fontColor(this.currentTab === index ? $r('app.color.tab_selected') : $r('app.color.tab_unselected'))
@@ -153,17 +158,9 @@ export struct HomeContent {
     .alignItems(HorizontalAlign.Start)
   }
 
-  private switchTab(index: number): void {
-    if (this.currentTab === index) {
-      return;
-    }
-    this.currentTab = index;
-    this.tabsController.changeIndex(index);
-  }
-
   @Builder
   private networkTab() {
-    NetworkView({ credentialActionsVisible: this.credentialActionsVisible && this.currentTab === 2 })
+    NetworkView({ credentialActionsVisible: this.credentialActionsVisible && this.currentTab === 1 })
   }
 
   build() {
@@ -173,32 +170,21 @@ export struct HomeContent {
     }) {
       TabContent() {
         LibraryPage({
-          presentRootPlayback: this.presentRootPlayback,
-          onOpenFiles: (): void => {
-            this.switchTab(1);
-          }
+          tabActive: this.currentTab === 0,
+          presentRootPlayback: this.presentRootPlayback
         })
       }
-      .tabBar(this.tabItem(0, $r('app.string.nav_library'), '▤'))
-
-      TabContent() {
-        FilesView({
-          onOpenLibrary: (): void => {
-            this.switchTab(0);
-          }
-        })
-      }
-      .tabBar(this.tabItem(1, $r('app.string.nav_files'), '▣'))
+      .tabBar(this.tabItem(0, $r('app.string.nav_library'), $r('sys.symbol.film')))
 
       TabContent() {
         this.networkTab()
       }
-      .tabBar(this.tabItem(2, $r('app.string.nav_network'), '◎'))
+      .tabBar(this.tabItem(1, $r('app.string.nav_network'), $r('sys.symbol.worldclock')))
 
       TabContent() {
-        SettingsContent({ credentialActionsVisible: this.credentialActionsVisible && this.currentTab === 3 })
+        SettingsContent({ credentialActionsVisible: this.credentialActionsVisible && this.currentTab === 2 })
       }
-      .tabBar(this.tabItem(3, $r('app.string.nav_me'), '◉'))
+      .tabBar(this.tabItem(2, $r('app.string.nav_me'), $r('sys.symbol.person')))
     }
     .vertical(this.expanded)
     .barMode(this.expanded ? BarMode.Scrollable : BarMode.Fixed)
