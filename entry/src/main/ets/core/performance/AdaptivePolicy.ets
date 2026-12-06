@@ -58,13 +58,16 @@ export class AdaptivePolicy {
     }
     const canPromoteNow: boolean = this.changes === 0 && !this.promotionNeedsStableWindow &&
       currentPressure !== ThermalPressure.HOT && currentPressure !== ThermalPressure.OVERHEATED;
-    if (!this.isLimited() && (canPromoteNow || this.automatic > tier)) {
+    if (this.automatic > tier || (!this.isLimited() && canPromoteNow)) {
       this.automatic = tier;
     }
     this.baseline = tier;
   }
 
   observe(now: number, pressure: ThermalPressure): void {
+    if (!Number.isFinite(now)) {
+      return;
+    }
     if (this.lastSample < 0 || now < this.lastSample || now - this.lastSample > MAX_SAMPLE_GAP_MS) {
       this.normalSince = -1;
     }
@@ -93,14 +96,12 @@ export class AdaptivePolicy {
     if (pressure === ThermalPressure.OVERHEATED && this.automatic > PerformanceTier.LOW) {
       this.change(now, PerformanceTier.LOW);
     } else if (pressure === ThermalPressure.HOT && this.automatic > PerformanceTier.LOW) {
-      const next: PerformanceTier = this.automatic === PerformanceTier.HIGH ?
-        PerformanceTier.MEDIUM : PerformanceTier.LOW;
-      this.change(now, next);
+      this.change(now, this.automatic === PerformanceTier.HIGH ? PerformanceTier.MEDIUM : PerformanceTier.LOW);
     } else if (this.normalSince >= 0 && now - this.normalSince >= STABLE_TIME_MS &&
       this.automatic < this.baseline) {
       const next: PerformanceTier = this.automatic === PerformanceTier.LOW ?
         PerformanceTier.MEDIUM : PerformanceTier.HIGH;
-      this.change(now, next);
+      this.change(now, next > this.baseline ? this.baseline : next);
     }
   }
 
@@ -117,11 +118,11 @@ export class AdaptivePolicy {
   }
 
   tier(now: number): PerformanceTier {
-    return this.hasOverride(now) ? PerformanceTier.HIGH : this.automatic;
+    return this.hasOverride(now) ? this.baseline : this.automatic;
   }
 
   hasOverride(now: number): boolean {
-    return now < this.overrideUntil;
+    return Number.isFinite(now) && now < this.overrideUntil;
   }
 
   isLimited(): boolean {
@@ -133,7 +134,7 @@ export class AdaptivePolicy {
   }
 
   restore(now: number): void {
-    if (!this.isOverheated()) {
+    if (!this.isOverheated() && Number.isFinite(now)) {
       this.overrideUntil = now + RESTORE_TIME_MS;
       this.normalSince = -1;
     }

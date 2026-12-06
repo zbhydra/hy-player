@@ -87,7 +87,8 @@ export class WindowPlaybackAdmission {
     const id: Object | undefined = params?.[WINDOW_PLAYBACK_ROUTE_KEY];
     let owner: WindowPlaybackOwner | undefined = this.current;
     if (id === undefined) {
-      if (!this.running || inline || owner !== undefined || params?.['handoffId'] !== undefined || !canStart()) {
+      if (!this.running || inline || owner !== undefined ||
+        params?.['handoffId'] !== undefined || params?.['directPlaybackId'] !== undefined || !canStart()) {
         return undefined;
       }
       owner = new WindowPlaybackOwner(++this.revision, false, canStart);

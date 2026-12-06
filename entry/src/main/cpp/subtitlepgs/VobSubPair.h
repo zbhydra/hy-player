@@ -1,7 +1,7 @@
 #ifndef HYPLAYER_VOBSUB_PAIR_H
 #define HYPLAYER_VOBSUB_PAIR_H
 
-#include "NetworkDemuxer.h"
+#include "ReadOnlyAvio.h"
 #include "PgsTrack.h"
 
 #include <memory>

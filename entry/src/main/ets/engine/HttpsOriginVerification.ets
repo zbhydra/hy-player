@@ -102,8 +102,12 @@ export class HttpsOriginVerification {
     return remaining;
   }
 
+  private isStillActive(): boolean {
+    return !this.cancelled && this.active?.() === true;
+  }
+
   canCommit(): boolean {
-    if (this.cancelled || this.active?.() !== true) {
+    if (!this.isStillActive()) {
       return false;
     }
     this.requireRemainingMs();
@@ -125,7 +129,9 @@ export class HttpsOriginVerification {
     const timer: number = setTimeout((): void => this.abortPending(), this.requireRemainingMs());
     const unsubscribe: () => void = consent.onRevoked((): void => this.cancel());
     try {
-      const status: number = await Promise.race([interrupted, this.head(origin, epoch)]);
+      const headPromise: Promise<number> = this.head(origin, epoch);
+      headPromise.catch((): void => {});
+      const status: number = await Promise.race([interrupted, headPromise]);
       if (!this.canCommit()) {
         return false;
       }
@@ -135,7 +141,7 @@ export class HttpsOriginVerification {
       }
       return true;
     } catch (err) {
-      if (!this.canCommit()) {
+      if (!this.isStillActive()) {
         return false;
       }
       if (err instanceof MediaResolveError) {

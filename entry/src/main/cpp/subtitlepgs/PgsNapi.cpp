@@ -307,7 +307,7 @@ napi_value ReadFrame(napi_env env, napi_callback_info info)
     napi_value args[2] {};
     double timeMs = 0;
     if (napi_get_cb_info(env, info, &count, args, nullptr, nullptr) != napi_ok || count != 2 ||
-        !GetInteger(env, args[1], 9000000000000.0, timeMs)) {
+        !GetInteger(env, args[1], 8999999999999.0, timeMs)) {
         return Fail(env);
     }
     SessionRef session = ReadSession(env, args[0]);

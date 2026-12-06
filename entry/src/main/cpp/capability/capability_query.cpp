@@ -321,12 +321,20 @@ bool IsVvcTenBitProfile(int32_t profile)
 {
     switch (profile) {
         case VVC_PROFILE_MAIN_10:
+        case VVC_PROFILE_MAIN_12:
         case VVC_PROFILE_MAIN_12_INTRA:
         case VVC_PROFILE_MULTI_MAIN_10:
         case VVC_PROFILE_MAIN_10_444:
+        case VVC_PROFILE_MAIN_12_444:
+        case VVC_PROFILE_MAIN_16_444:
+        case VVC_PROFILE_MAIN_12_444_INTRA:
+        case VVC_PROFILE_MAIN_16_444_INTRA:
         case VVC_PROFILE_MULTI_MAIN_10_444:
         case VVC_PROFILE_MAIN_10_STILL:
+        case VVC_PROFILE_MAIN_12_STILL:
         case VVC_PROFILE_MAIN_10_444_STILL:
+        case VVC_PROFILE_MAIN_12_444_STILL:
+        case VVC_PROFILE_MAIN_16_444_STILL:
             return true;
         default:
             return false;
@@ -417,14 +425,17 @@ Slot ReadSlot(const std::string &mime, const Candidate &candidate)
     }
 
     OH_AVRange range = { 0, 0 };
+    bool widthKnown = false;
+    bool heightKnown = false;
     if (OH_AVCapability_GetVideoWidthRange(capability, &range) == AV_ERR_OK) {
         slot.maxWidth = range.maxVal;
-        slot.sizeKnown = true;
+        widthKnown = true;
     }
     if (OH_AVCapability_GetVideoHeightRange(capability, &range) == AV_ERR_OK) {
         slot.maxHeight = range.maxVal;
-        slot.sizeKnown = true;
+        heightKnown = true;
     }
+    slot.sizeKnown = widthKnown && heightKnown;
     if (OH_AVCapability_GetVideoFrameRateRange(capability, &range) == AV_ERR_OK) {
         slot.maxFrameRate = range.maxVal;
     }

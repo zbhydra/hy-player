@@ -48,7 +48,6 @@ async function saveFrame(pixelMap: image.PixelMap, target: string, canContinue: 
     try {
       const setting: image.PackingOption = { format: 'image/webp', quality: 75 };
       await packer.packToFile(pixelMap, destination.fd, setting);
-      await fs.fsync(destination.fd);
     } finally {
       await fs.close(destination);
     }
@@ -82,6 +81,7 @@ async function fetchVideoFrame(generator: media.AVImageGenerator, timeUs: number
     }
     return pixels;
   });
+  capture.catch((): void => {});
   const timeout: Promise<image.PixelMap> = new Promise<image.PixelMap>((resolve, reject): void => {
     timer = setTimeout((): void => {
       expired = true;

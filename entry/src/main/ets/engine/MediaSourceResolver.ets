@@ -10,9 +10,7 @@ import {
   PlaybackError,
   PlayerErrorStage
 } from '../core/player/PlayerTypes';
-import { ByteReadError, ByteReadFailure, SeekableByteSource } from '../core/player/SeekableByteSource';
-import { CheckedHlsSession } from './CheckedHlsSession';
-import { HlsPlanError } from './HlsVodResourcePlan';
+import { ByteReadFailure, SeekableByteSource } from '../core/player/SeekableByteSource';
 import { SeekableMediaLoader } from './SeekableMediaLoader';
 
 const DOMAIN: number = 0x0000;
@@ -59,7 +57,6 @@ export class ResolvedMedia {
   useMediaSource: boolean = false;
   byteSource: SeekableByteSource | undefined = undefined;
   loader: SeekableMediaLoader | undefined = undefined;
-  checkedHls: CheckedHlsSession | undefined = undefined;
   private releaseHook: (() => Promise<void>) | undefined = undefined;
   private released: boolean = false;
 
@@ -106,10 +103,7 @@ export class MediaSourceResolver {
     this.context = context;
   }
 
-  async resolve(spec: MediaSpec, allowSeekable: boolean = true, checkedHls?: CheckedHlsSession): Promise<ResolvedMedia> {
-    if (spec.checkedHls !== undefined) {
-      return this.resolveCheckedHls(spec, checkedHls);
-    }
+  async resolve(spec: MediaSpec, allowSeekable: boolean = true): Promise<ResolvedMedia> {
     if (spec.kind === MediaKind.RAWFILE) {
       return this.resolveRawfile(spec);
     }
@@ -123,9 +117,6 @@ export class MediaSourceResolver {
     if (!resolved.useMediaSource) {
       throw new MediaResolveError(5400102, PlayerErrorStage.OPEN,
         'createMediaSource requested for a non-MediaSource resolved source');
-    }
-    if (resolved.checkedHls !== undefined) {
-      return resolved.checkedHls.createMediaSource(onReadFailure);
     }
     const byteSource: SeekableByteSource | undefined = resolved.byteSource;
     if (byteSource === undefined) {
@@ -177,26 +168,6 @@ export class MediaSourceResolver {
     resolved.length = spec.length;
     hilog.info(DOMAIN, TAG, 'resolved fd off=%{public}d len=%{public}d', spec.offset, spec.length);
     return resolved;
-  }
-
-  private async resolveCheckedHls(spec: MediaSpec, session?: CheckedHlsSession): Promise<ResolvedMedia> {
-    if (session === undefined || spec.checkedHls !== session.authorization || spec.url !== session.rootUrl ||
-      spec.kind !== MediaKind.URL || !spec.isHls() || spec.isLive() || spec.hasHeaders()) {
-      throw new MediaResolveError(801, PlayerErrorStage.OPEN, 'Checked HLS requires an authorized HTTPS playlist');
-    }
-    try {
-      const rootId: string = await session.acquire();
-      const resolved: ResolvedMedia = new ResolvedMedia(spec);
-      resolved.url = rootId;
-      resolved.useMediaSource = true;
-      resolved.checkedHls = session;
-      resolved.setReleaseHook(async (): Promise<void> => { session.retire(); });
-      return resolved;
-    } catch (err) {
-      const code: number = err instanceof HlsPlanError ? 801 :
-        err instanceof ByteReadError ? mediaReadErrorCode(err.failure) : 5400103;
-      throw new MediaResolveError(code, PlayerErrorStage.OPEN, 'Checked HLS playlist unavailable');
-    }
   }
 
   private resolveUrl(spec: MediaSpec, allowSeekable: boolean): ResolvedMedia {

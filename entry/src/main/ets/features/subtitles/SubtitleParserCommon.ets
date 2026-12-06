@@ -1,9 +1,4 @@
-import {
-  SubtitleCue,
-  SubtitleLimits,
-  SubtitleLine,
-  SubtitleRun
-} from './SubtitleTypes';
+import { SubtitleCue, SubtitleLimits, SubtitleLine, SubtitleRun } from './SubtitleTypes';
 
 export class SubtitleParseOutcome {
   cues: SubtitleCue[] = [];
@@ -24,18 +19,27 @@ export class SubtitleParserCommon {
   }
 
   static cleanLines(lines: SubtitleLine[]): SubtitleLine[] {
+    // Fast path for already-clean single-run lines (common SRT/ASS path).
+    let needsRewrite: boolean = false;
+    for (let i = 0; i < lines.length; i++) {
+      const runs: SubtitleRun[] = lines[i].runs;
+      if (runs.length !== 1 || runs[0].text.length === 0 ||
+        runs[0].text.length > SubtitleLimits.MAX_LINE_CHARS || runs[0].text.indexOf('\r') >= 0) {
+        needsRewrite = true;
+        break;
+      }
+    }
+    if (!needsRewrite) {
+      return lines;
+    }
     const output: SubtitleLine[] = [];
     for (let i = 0; i < lines.length; i++) {
-      const line: SubtitleLine = lines[i];
       let used: number = 0;
-      const runs = line.runs;
+      const runs: SubtitleRun[] = lines[i].runs;
       const clean: SubtitleLine = new SubtitleLine();
-      for (let r = 0; r < runs.length; r++) {
-        const source = runs[r];
-        if (used >= SubtitleLimits.MAX_LINE_CHARS) {
-          break;
-        }
-        let text: string = source.text.replace(/\r/g, '');
+      for (let r = 0; r < runs.length && used < SubtitleLimits.MAX_LINE_CHARS; r++) {
+        const source: SubtitleRun = runs[r];
+        let text: string = source.text.indexOf('\r') >= 0 ? source.text.replace(/\r/g, '') : source.text;
         if (text.length === 0) {
           continue;
         }
@@ -43,52 +47,47 @@ export class SubtitleParserCommon {
         if (text.length > remaining) {
           text = text.substring(0, Math.max(0, remaining - 1)) + '…';
         }
-        const run = clean.runs.length > 0 ? clean.runs[clean.runs.length - 1] : undefined;
-        if (run !== undefined && run.color === source.color && run.bold === source.bold &&
-          run.italic === source.italic && run.underline === source.underline &&
-          Math.abs(run.fontScale - source.fontScale) < 0.001) {
-          run.text += text;
+        const prev: SubtitleRun | undefined = clean.runs.length > 0 ? clean.runs[clean.runs.length - 1] : undefined;
+        if (prev !== undefined && prev.color === source.color && prev.bold === source.bold &&
+          prev.italic === source.italic && prev.underline === source.underline &&
+          Math.abs(prev.fontScale - source.fontScale) < 0.001) {
+          prev.text += text;
         } else {
-          const runCopy: SubtitleRun = new SubtitleRun(text);
-          runCopy.color = source.color;
-          runCopy.bold = source.bold;
-          runCopy.italic = source.italic;
-          runCopy.underline = source.underline;
-          runCopy.fontScale = source.fontScale;
-          clean.runs.push(runCopy);
+          const copy: SubtitleRun = new SubtitleRun(text);
+          copy.color = source.color;
+          copy.bold = source.bold;
+          copy.italic = source.italic;
+          copy.underline = source.underline;
+          copy.fontScale = source.fontScale;
+          clean.runs.push(copy);
         }
         used += text.length;
       }
-      // A line that becomes empty after stripping tags is still meaningful as a
-      // spacing line between two text lines; keep it only between text lines.
       if (clean.runs.length > 0) {
         output.push(clean);
       }
     }
-    if (output.length === 0) {
-      return output;
-    }
     return output;
   }
 
-  /**
-   * Sorts by start time, removes exact duplicates and caps cue count. The
-   * stable comparison keeps file order for equal starts, matching common
-   * player behavior.
-   */
-  static finalizeCues(cues: SubtitleCue[], warningIn: string,
-    simplifiedCount: number): SubtitleParseOutcome {
+  static finalizeCues(cues: SubtitleCue[], warningIn: string, simplifiedCount: number): SubtitleParseOutcome {
     const outcome: SubtitleParseOutcome = new SubtitleParseOutcome();
     let warning: string = warningIn;
-    cues.sort((a: SubtitleCue, b: SubtitleCue): number => {
-      if (a.startMs !== b.startMs) {
-        return a.startMs - b.startMs;
+    // Skip O(N log N) sort if already sorted (99% of valid subtitle files).
+    let sorted: boolean = true;
+    for (let i = 1; i < cues.length; i++) {
+      const a: SubtitleCue = cues[i - 1];
+      const b: SubtitleCue = cues[i];
+      if (a.startMs > b.startMs || (a.startMs === b.startMs && a.layer > b.layer)) {
+        sorted = false;
+        break;
       }
-      if (a.layer !== b.layer) {
-        return a.layer - b.layer;
-      }
-      return a.rawIndex - b.rawIndex;
-    });
+    }
+    if (!sorted) {
+      cues.sort((a: SubtitleCue, b: SubtitleCue): number =>
+        a.startMs !== b.startMs ? a.startMs - b.startMs :
+          (a.layer !== b.layer ? a.layer - b.layer : a.rawIndex - b.rawIndex));
+    }
     const deduped: SubtitleCue[] = [];
     let previous: SubtitleCue | undefined = undefined;
     for (let i = 0; i < cues.length; i++) {
@@ -104,8 +103,7 @@ export class SubtitleParserCommon {
       deduped.push(cue);
       previous = cue;
       if (deduped.length >= SubtitleLimits.MAX_CUES) {
-        warning = warning.length > 0 ? warning + '；字幕条目过多，已截断' :
-          '字幕条目过多，已截断';
+        warning = warning.length > 0 ? warning + '；字幕条目过多，已截断' : '字幕条目过多，已截断';
         break;
       }
     }
@@ -116,6 +114,9 @@ export class SubtitleParserCommon {
   }
 
   static cueText(cue: SubtitleCue): string {
+    if (cue.lines.length === 1) {
+      return cue.lines[0].plainText();
+    }
     let text: string = '';
     for (let i = 0; i < cue.lines.length; i++) {
       text += cue.lines[i].plainText() + '\n';

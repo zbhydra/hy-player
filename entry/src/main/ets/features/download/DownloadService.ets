@@ -1,5 +1,5 @@
 import { common } from '@kit.AbilityKit';
-import { BusinessError, request } from '@kit.BasicServicesKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 import { fileIo as fs, fileUri, hash, statfs } from '@kit.CoreFileKit';
 import { connection } from '@kit.NetworkKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
@@ -29,28 +29,19 @@ const FILE_NOT_FOUND: number = 13900002;
 const ENQUEUE_LOCK: string = '';
 
 class DownloadRun {
-  networkEpoch: number = -1;
-  stopped: boolean = false;
-  stream: DownloadStream | undefined = undefined;
-  systemTask: request.DownloadTask | undefined = undefined;
-  finishSystem: (code: number) => void = (): void => {};
-  netId: number = 0;
-  lastProgressAt: number = 0;
+  networkEpoch: number = -1; stopped: boolean = false; stream: DownloadStream | undefined = undefined;
+  netId: number = 0; lastProgressAt: number = 0;
 }
 
 export class DownloadService {
   private static instanceValue: DownloadService | undefined = undefined;
-
   static instance(): DownloadService {
-    if (DownloadService.instanceValue === undefined) {
-      DownloadService.instanceValue = new DownloadService();
-    }
+    if (DownloadService.instanceValue === undefined) { DownloadService.instanceValue = new DownloadService(); }
     return DownloadService.instanceValue;
   }
 
   private repo: DownloadRepository = DownloadRepository.instance();
   private library: LibraryRepository = LibraryRepository.instance();
-  private context: common.UIAbilityContext | undefined = undefined;
   private consent: PrivacyConsentService = PrivacyConsentService.instance();
   private consentStop: Promise<void> | undefined = undefined;
   private initPromise: Promise<void> | undefined = undefined;
@@ -62,898 +53,487 @@ export class DownloadService {
   private runs: Map<string, DownloadRun> = new Map<string, DownloadRun>();
   private headers: Map<string, Record<string, string>> = new Map<string, Record<string, string>>();
   private locks: Map<string, Promise<void>> = new Map<string, Promise<void>>();
-  // The system download service rejects both staging targets on the API 26 emulator.
-  private systemBroken: boolean = true;
 
-  constructor() {
-    this.consent.onRevoked((): void => this.revokeNetwork());
-  }
+  constructor() { this.consent.onRevoked((): void => this.revokeNetwork()); }
 
   async init(context: common.UIAbilityContext): Promise<void> {
     if (this.initPromise === undefined) {
-      this.initPromise = this.doInit(context).catch((err: Error): void => {
-        this.initPromise = undefined;
-        throw err;
-      });
+      this.initPromise = this.doInit(context).catch((err: Error): void => { this.initPromise = undefined; throw err; });
     }
     return this.initPromise;
   }
 
   private async doInit(context: common.UIAbilityContext): Promise<void> {
-    this.context = context;
     await this.repo.init(context);
     await this.library.init(context);
-    const records: DownloadRecord[] = this.repo.refs().slice();
     const stale: DownloadRecord[] = [];
     let interrupted: boolean = false;
-    for (let i = 0; i < records.length; i++) {
-      const record: DownloadRecord = records[i];
-      if (record.state === DownloadState.RUNNING || record.state === DownloadState.QUEUED) {
-        record.state = DownloadState.PAUSED;
-        record.interrupted = true;
-        record.errorKey = DownloadErrorKey.INTERRUPTED;
-        interrupted = true;
+    for (const r of this.repo.refs().slice()) {
+      if (r.state === DownloadState.RUNNING || r.state === DownloadState.QUEUED) {
+        r.state = DownloadState.PAUSED; r.interrupted = true; r.errorKey = DownloadErrorKey.INTERRUPTED; interrupted = true;
       }
-      await this.deleteIncoming(record);
-      await this.reconcileRecord(record, stale).catch((err: Error): void => this.reportReconcileError(record, err));
+      await this.deleteIncoming(r);
+      await this.reconcileRecord(r, stale).catch((err: Error): void => this.reportReconcileError(r, err));
     }
     if (this.library.isReady()) {
-      const expiredIds: string[] = stale.filter((record: DownloadRecord): boolean => !this.hasLinkedEntry(record))
-        .map((record: DownloadRecord): string => record.id);
-      if (expiredIds.length > 0) {
-        await this.repo.removeAndSave(expiredIds).catch((): void => {});
-      }
+      const expired: string[] = stale.filter((r: DownloadRecord): boolean => !this.hasLinkedEntry(r)).map((r: DownloadRecord): string => r.id);
+      if (expired.length > 0) { await this.repo.removeAndSave(expired).catch((): void => {}); }
     }
     if (interrupted) {
-      try {
-        await this.repo.saveNow();
-      } catch (err) {
-        this.repo.refs().forEach((record: DownloadRecord): void => {
-          if (record.state !== DownloadState.COMPLETED && record.interrupted) {
-            record.errorKey = DownloadErrorKey.SAVE;
-          }
-        });
+      try { await this.repo.saveNow(); } catch (_err) {
+        this.repo.refs().forEach((r: DownloadRecord): void => { if (r.state !== DownloadState.COMPLETED && r.interrupted) { r.errorKey = DownloadErrorKey.SAVE; } });
       }
     }
-    this.library.addListener((): void => {
-      this.repo.notify();
-      this.refresh().catch((): void => {});
-    });
-    this.initDone = true;
-    this.repo.notify();
+    this.library.addListener((): void => { this.repo.notify(); this.refresh().catch((): void => {}); });
+    this.initDone = true; this.repo.notify();
   }
 
-  isReady(): boolean {
-    return this.initDone;
-  }
-
-  addListener(listener: () => void): void {
-    this.repo.addListener(listener);
-  }
-
-  removeListener(listener: () => void): void {
-    this.repo.removeListener(listener);
-  }
+  isReady(): boolean { return this.initDone; }
+  addListener(l: () => void): void { this.repo.addListener(l); }
+  removeListener(l: () => void): void { this.repo.removeListener(l); }
+  activeCount(): number { return this.initDone ? this.repo.activeCount() : 0; }
 
   records(): DownloadRecord[] {
-    if (!this.initDone) {
-      return [];
-    }
-    const records: DownloadRecord[] = this.repo.list();
+    if (!this.initDone) { return []; }
+    const list: DownloadRecord[] = this.repo.list();
     const ids: string[] = [];
-    records.forEach((record: DownloadRecord): void => {
-      ids.push(this.mediaId(record));
-      if (record.mediaId.length > 0 && record.mediaId !== this.mediaId(record)) {
-        ids.push(record.mediaId);
-      }
+    list.forEach((r: DownloadRecord): void => {
+      const mid: string = this.mediaId(r);
+      ids.push(mid);
+      if (r.mediaId.length > 0 && r.mediaId !== mid) { ids.push(r.mediaId); }
     });
     const entries: Map<string, MediaEntry> = new Map<string, MediaEntry>();
-    this.library.entriesByIds(ids).forEach((entry: MediaEntry): void => {
-      entries.set(entry.id, entry);
-    });
-    return records.filter((record: DownloadRecord): boolean => {
-      return this.visible(record, entries.get(this.mediaId(record)), entries.get(record.mediaId));
-    });
-  }
-
-  activeCount(): number {
-    return this.initDone ? this.repo.activeCount() : 0;
+    this.library.entriesByIds(ids).forEach((e: MediaEntry): void => { entries.set(e.id, e); });
+    return list.filter((r: DownloadRecord): boolean => this.visible(r, entries.get(this.mediaId(r)), entries.get(r.mediaId)));
   }
 
   canAccess(id: string): boolean {
-    const record: DownloadRecord | undefined = this.repo.find(id);
-    if (!this.initDone || record === undefined) {
-      return false;
-    }
-    const expected: MediaEntry | undefined = this.library.findEntry(this.mediaId(record));
-    const linked: MediaEntry | undefined = record.mediaId.length > 0 && record.mediaId !== this.mediaId(record) ?
-      this.library.findEntry(record.mediaId) : expected;
-    return this.visible(record, expected, linked);
+    const r: DownloadRecord | undefined = this.repo.find(id);
+    if (!this.initDone || r === undefined) { return false; }
+    const exp: MediaEntry | undefined = this.library.findEntry(this.mediaId(r));
+    const lnk: MediaEntry | undefined = r.mediaId.length > 0 && r.mediaId !== this.mediaId(r) ? this.library.findEntry(r.mediaId) : exp;
+    return this.visible(r, exp, lnk);
   }
 
-  private visible(record: DownloadRecord, expected: MediaEntry | undefined, linked: MediaEntry | undefined): boolean {
-    // A deleted library item can no longer tell us whether its previous title was private.
-    return expected !== undefined || linked !== undefined ||
-      (record.completedAt <= 0 && record.state !== DownloadState.COMPLETED);
+  private visible(r: DownloadRecord, exp: MediaEntry | undefined, lnk: MediaEntry | undefined): boolean {
+    return exp !== undefined || lnk !== undefined || (r.completedAt <= 0 && r.state !== DownloadState.COMPLETED);
   }
 
   async playbackEntry(id: string): Promise<MediaEntry | undefined> {
     await this.reconcileId(id);
-    const record: DownloadRecord | undefined = this.repo.find(id);
-    if (record === undefined || record.state !== DownloadState.COMPLETED || record.removePending || !this.canAccess(id)) {
-      return undefined;
-    }
-    return this.matchedEntry(record);
+    const r: DownloadRecord | undefined = this.repo.find(id);
+    return (r !== undefined && r.state === DownloadState.COMPLETED && !r.removePending && this.canAccess(id)) ? this.matchedEntry(r) : undefined;
   }
 
   canPlay(id: string, path: string): boolean {
-    const record: DownloadRecord | undefined = this.repo.find(id);
-    return record !== undefined && record.state === DownloadState.COMPLETED && !record.removePending &&
-      record.filePath === path &&
-      this.canAccess(id) && this.matchedEntry(record) !== undefined;
+    const r: DownloadRecord | undefined = this.repo.find(id);
+    return r !== undefined && r.state === DownloadState.COMPLETED && !r.removePending &&
+      r.filePath === path && this.canAccess(id) && this.matchedEntry(r) !== undefined;
   }
 
   refresh(): Promise<void> {
-    if (!this.initDone) {
-      return Promise.resolve();
-    }
-    if (this.reconciliation !== undefined) {
-      this.reconcileAgain = true;
-      return this.reconciliation;
-    }
-    this.reconciliation = this.reconcileChanges().finally((): void => {
-      this.reconciliation = undefined;
-    });
+    if (!this.initDone) { return Promise.resolve(); }
+    if (this.reconciliation !== undefined) { this.reconcileAgain = true; return this.reconciliation; }
+    this.reconciliation = this.reconcileChanges().finally((): void => { this.reconciliation = undefined; });
     return this.reconciliation;
   }
 
   private async reconcileChanges(): Promise<void> {
     do {
       this.reconcileAgain = false;
-      await this.reconcileAll();
+      const list: DownloadRecord[] = this.repo.refs().filter((r: DownloadRecord): boolean =>
+        r.state === DownloadState.COMPLETED || r.completedAt > 0 || r.finalizePending || r.removePending);
+      await Promise.all(list.map(async (r: DownloadRecord): Promise<void> => {
+        try { await this.reconcileId(r.id); } catch (err) { this.reportReconcileError(r, err as Error); }
+      }));
     } while (this.reconcileAgain);
-  }
-
-  private async reconcileAll(): Promise<void> {
-    const records: DownloadRecord[] = this.repo.refs().filter((record: DownloadRecord): boolean =>
-      record.state === DownloadState.COMPLETED || record.completedAt > 0 || record.finalizePending || record.removePending);
-    await Promise.all(records.map(async (record: DownloadRecord): Promise<void> => {
-      try {
-        await this.reconcileId(record.id);
-      } catch (err) {
-        this.reportReconcileError(record, err as Error);
-      }
-    }));
   }
 
   private async reconcileId(id: string): Promise<void> {
     const release: () => void = await this.acquireLock(id);
     try {
-      const record: DownloadRecord | undefined = this.repo.find(id);
-      if (record !== undefined && record.state !== DownloadState.RUNNING) {
-        await this.reconcileRecord(record);
-      }
-    } finally {
-      release();
-    }
+      const r: DownloadRecord | undefined = this.repo.find(id);
+      if (r !== undefined && r.state !== DownloadState.RUNNING) { await this.reconcileRecord(r); }
+    } finally { release(); }
   }
 
-  private mediaId(record: DownloadRecord): string {
-    return 'dl-' + record.id;
+  private mediaId(r: DownloadRecord): string { return 'dl-' + r.id; }
+
+  private matchedEntry(r: DownloadRecord): MediaEntry | undefined {
+    const e: MediaEntry | undefined = this.library.findEntry(this.mediaId(r));
+    return (e === undefined || e.missing || e.sandboxPath !== this.repo.offlinePath(r) || (r.mediaId.length > 0 && r.mediaId !== e.id)) ? undefined : e;
   }
 
-  private matchedEntry(record: DownloadRecord): MediaEntry | undefined {
-    const entry: MediaEntry | undefined = this.library.findEntry(this.mediaId(record));
-    if (entry === undefined || entry.missing || entry.sandboxPath !== this.repo.offlinePath(record) ||
-      (record.mediaId.length > 0 && record.mediaId !== entry.id)) {
-      return undefined;
-    }
-    return entry;
-  }
-
-  private async reconcileRecord(record: DownloadRecord, stale?: DownloadRecord[]): Promise<void> {
-    if (record.removePending) {
-      await this.finishRemoval(record);
-      return;
-    }
-    const entry: MediaEntry | undefined = this.matchedEntry(record);
-    if (entry !== undefined && (record.finalizePending || record.state === DownloadState.COMPLETED ||
-      record.transport.length > 0)) {
+  private async reconcileRecord(r: DownloadRecord, stale?: DownloadRecord[]): Promise<void> {
+    if (r.removePending) { await this.finishRemoval(r); return; }
+    const entry: MediaEntry | undefined = this.matchedEntry(r);
+    if (entry !== undefined && (r.finalizePending || r.state === DownloadState.COMPLETED || r.transport.length > 0)) {
       const size: number = await this.fileSize(entry.sandboxPath);
-      const current: MediaEntry | undefined = this.matchedEntry(record);
-      if (current !== undefined && size > 0 && size === current.size &&
-        (record.total <= 0 || record.total === size)) {
-        if (record.state !== DownloadState.COMPLETED || record.filePath !== entry.sandboxPath ||
-          record.mediaId !== entry.id || record.finalizePending) {
-          await this.saveCompletion(record, current, size);
+      const cur: MediaEntry | undefined = this.matchedEntry(r);
+      if (cur !== undefined && size > 0 && size === cur.size && (r.total <= 0 || r.total === size)) {
+        if (r.state !== DownloadState.COMPLETED || r.filePath !== entry.sandboxPath || r.mediaId !== entry.id || r.finalizePending) {
+          await this.saveCompletion(r, cur, size);
         }
         return;
       }
     }
-    if (record.finalizePending) {
-      const target: string = this.repo.offlinePath(record);
-      const targetSize: number = await this.fileSize(target);
-      const stagedSize: number = record.filePath !== target && this.repo.ownsPath(record, record.filePath) ?
-        await this.fileSize(record.filePath) : 0;
-      if (record.total <= 0 || (targetSize !== record.total && stagedSize !== record.total)) {
-        record.finalizePending = false;
-        record.state = DownloadState.FAILED;
-        record.errorKey = DownloadErrorKey.FILE;
-        record.bytes = 0;
-        record.total = 0;
-        record.updatedAt = Date.now();
-        await this.saveState(record);
+    if (r.finalizePending) {
+      const target: string = this.repo.offlinePath(r);
+      const tSz: number = await this.fileSize(target);
+      const sSz: number = r.filePath !== target && this.repo.ownsPath(r, r.filePath) ? await this.fileSize(r.filePath) : 0;
+      if (r.total <= 0 || (tSz !== r.total && sSz !== r.total)) {
+        r.finalizePending = false; r.state = DownloadState.FAILED; r.errorKey = DownloadErrorKey.FILE;
+        r.bytes = 0; r.total = 0; r.updatedAt = Date.now();
+        await this.saveState(r);
       }
-    } else if ((record.state === DownloadState.COMPLETED || record.completedAt > 0) &&
-      await this.isStaleCompletion(record)) {
-      if (stale === undefined) {
-        await this.repo.removeAndSave([record.id]);
-      } else {
-        stale.push(record);
-      }
-    } else if (record.state === DownloadState.COMPLETED) {
-      record.completedAt = record.completedAt > 0 ? record.completedAt : Date.now();
-      record.state = DownloadState.FAILED;
-      record.errorKey = DownloadErrorKey.FILE;
-      record.updatedAt = Date.now();
-      this.repo.notify();
-      await this.repo.saveNow();
+    } else if ((r.state === DownloadState.COMPLETED || r.completedAt > 0) && await this.isStaleCompletion(r)) {
+      if (stale === undefined) { await this.repo.removeAndSave([r.id]); } else { stale.push(r); }
+    } else if (r.state === DownloadState.COMPLETED) {
+      r.completedAt = r.completedAt > 0 ? r.completedAt : Date.now();
+      r.state = DownloadState.FAILED; r.errorKey = DownloadErrorKey.FILE; r.updatedAt = Date.now();
+      this.repo.notify(); await this.repo.saveNow();
     }
   }
 
-  private hasLinkedEntry(record: DownloadRecord): boolean {
-    const expected: string = this.mediaId(record);
-    return this.library.findEntry(expected) !== undefined ||
-      (record.mediaId.length > 0 && record.mediaId !== expected && this.library.findEntry(record.mediaId) !== undefined);
+  private hasLinkedEntry(r: DownloadRecord): boolean {
+    const exp: string = this.mediaId(r);
+    return this.library.findEntry(exp) !== undefined || (r.mediaId.length > 0 && r.mediaId !== exp && this.library.findEntry(r.mediaId) !== undefined);
   }
 
-  private async isStaleCompletion(record: DownloadRecord): Promise<boolean> {
-    if (!this.library.isReady() || this.hasLinkedEntry(record) || !this.repo.ownsPath(record, record.filePath)) {
-      return false;
+  private async isStaleCompletion(r: DownloadRecord): Promise<boolean> {
+    if (!this.library.isReady() || this.hasLinkedEntry(r) || !this.repo.ownsPath(r, r.filePath)) { return false; }
+    const off: string = this.repo.offlinePath(r);
+    for (const p of [off, off + '.part', this.repo.stagingPath(r, false), this.repo.stagingPath(r, true), this.repo.incomingPath(r)]) {
+      try { await fs.lstat(p); return false; } catch (err) { if ((err as BusinessError).code !== FILE_NOT_FOUND) { return false; } }
     }
-    const offlinePath: string = this.repo.offlinePath(record);
-    const paths: string[] = [offlinePath, offlinePath + '.part', this.repo.stagingPath(record, false),
-      this.repo.stagingPath(record, true), this.repo.incomingPath(record)];
-    for (let i = 0; i < paths.length; i++) {
-      try {
-        await fs.lstat(paths[i]);
-        return false;
-      } catch (err) {
-        if ((err as BusinessError).code !== FILE_NOT_FOUND) {
-          return false;
-        }
-      }
-    }
-    return this.library.isReady() && !this.hasLinkedEntry(record);
+    return this.library.isReady() && !this.hasLinkedEntry(r);
   }
 
-  private reportReconcileError(record: DownloadRecord, err: Error): void {
-    if (this.repo.find(record.id) !== record) {
-      return;
-    }
-    const key: string = err instanceof DownloadFailure ? err.key : DownloadErrorKey.FILE;
-    hilog.warn(DOMAIN, TAG, 'reconcile failed id=%{public}s reason=%{public}s', record.id, key);
-    if ((record.finalizePending || record.removePending) && record.state !== DownloadState.RUNNING) {
-      record.state = DownloadState.FAILED;
-      record.errorKey = key;
+  private reportReconcileError(r: DownloadRecord, err: Error): void {
+    if (this.repo.find(r.id) !== r) { return; }
+    if ((r.finalizePending || r.removePending) && r.state !== DownloadState.RUNNING) {
+      r.state = DownloadState.FAILED; r.errorKey = err instanceof DownloadFailure ? err.key : DownloadErrorKey.FILE;
       this.repo.notify();
     }
   }
 
   async offlineFreeSpace(): Promise<number> {
-    try {
-      return await statfs.getFreeSize(this.repo.offlineDirPath());
-    } catch (err) {
-      hilog.warn(DOMAIN, TAG, 'could not check download storage');
-      return 0;
-    }
+    try { return await statfs.getFreeSize(this.repo.offlineDirPath()); } catch (_err) { return 0; }
   }
 
   async enqueue(input: DownloadRequest): Promise<DownloadRecord> {
     const epoch: number = this.consent.networkEpoch();
     this.checkNetworkConsent(epoch);
-    if (!this.initDone) {
-      throw new DownloadFailure(DownloadErrorKey.INTERRUPTED);
-    }
-    const validated = validateDownload(input);
+    if (!this.initDone) { throw new DownloadFailure(DownloadErrorKey.INTERRUPTED); }
+    const v = validateDownload(input);
     const checksum: string = normalizeChecksum(input.expectedSha256);
     const free: number = await this.offlineFreeSpace();
-    const needed: number = input.size > 0 ? input.size + FREE_SPACE_RESERVE : UNKNOWN_SIZE_RESERVE;
-    if (free > 0 && free < needed) {
+    if (free < (input.size > 0 ? input.size + FREE_SPACE_RESERVE : UNKNOWN_SIZE_RESERVE)) {
       throw new DownloadFailure(DownloadErrorKey.SPACE);
     }
     const release: () => void = await this.acquireLock(ENQUEUE_LOCK);
     try {
-      await this.checkDuplicate(validated.url);
+      await this.checkDuplicate(v.url);
       this.checkNetworkConsent(epoch);
-      const retained: DownloadRecord[] = this.repo.refs().filter((task: DownloadRecord): boolean =>
-        task.completedAt <= 0 || task.state === DownloadState.COMPLETED || this.hasLinkedEntry(task));
-      if (retained.length >= MAX_TASKS) {
+      if (this.repo.refs().filter((t: DownloadRecord): boolean =>
+        t.completedAt <= 0 || t.state === DownloadState.COMPLETED || this.hasLinkedEntry(t)).length >= MAX_TASKS) {
         throw new DownloadFailure(DownloadErrorKey.TASK_LIMIT);
       }
       const now: number = Date.now();
-      const record: DownloadRecord = new DownloadRecord();
-      do {
-        record.id = 'dl' + now.toString(36) + Math.floor(Math.random() * 1000000).toString(36);
-      } while (this.repo.find(record.id) !== undefined || this.library.findEntry(this.mediaId(record)) !== undefined);
-      record.title = validated.title;
-      record.fileName = validated.fileName;
-      record.url = validated.url;
-      record.extension = validated.extension;
-      record.filePath = this.repo.stagingPath(record, this.systemBroken);
-      if (!this.repo.ownsPath(record, record.filePath)) {
-        throw new DownloadFailure(DownloadErrorKey.UNSUPPORTED_TYPE);
-      }
-      record.createdAt = now;
-      record.updatedAt = now;
-      record.expectedSha256 = checksum;
-      record.mime = validated.mime;
-      record.mediaType = validated.mediaType;
-      record.source = input.source;
-      await this.repo.addAndSave(record);
+      const r: DownloadRecord = new DownloadRecord();
+      do { r.id = 'dl' + now.toString(36) + Math.floor(Math.random() * 1000000).toString(36); }
+      while (this.repo.find(r.id) !== undefined || this.library.findEntry(this.mediaId(r)) !== undefined);
+      r.title = v.title; r.fileName = v.fileName; r.url = v.url; r.extension = v.extension;
+      r.filePath = this.repo.stagingPath(r, true);
+      if (!this.repo.ownsPath(r, r.filePath)) { throw new DownloadFailure(DownloadErrorKey.UNSUPPORTED_TYPE); }
+      r.createdAt = now; r.updatedAt = now; r.expectedSha256 = checksum;
+      r.mime = v.mime; r.mediaType = v.mediaType; r.source = input.source;
+      await this.repo.addAndSave(r);
       if (!this.consent.isCurrent(epoch)) {
-        await this.pauseRun(record.id, DownloadErrorKey.NETWORK_DISABLED);
+        await this.pauseRun(r.id, DownloadErrorKey.NETWORK_DISABLED);
         throw new DownloadFailure(DownloadErrorKey.NETWORK_DISABLED);
       }
-      if (input.header !== undefined && Object.keys(input.header).length > 0) {
-        this.headers.set(record.id, input.header);
-      }
+      if (input.header !== undefined && Object.keys(input.header).length > 0) { this.headers.set(r.id, input.header); }
       this.pump();
-      return record;
-    } finally {
-      release();
-    }
+      return r;
+    } finally { release(); }
   }
 
   private async checkDuplicate(url: string, except: string = ''): Promise<void> {
-    const records: DownloadRecord[] = this.repo.refs().filter((record: DownloadRecord): boolean =>
-      record.id !== except && record.url === url);
-    for (let i = 0; i < records.length; i++) {
-      const id: string = records[i].id;
-      await this.reconcileId(id);
-      const record: DownloadRecord | undefined = this.repo.find(id);
-      if (record !== undefined && (record.state !== DownloadState.FAILED || record.finalizePending ||
-        record.removePending)) {
+    for (const item of this.repo.refs().filter((r: DownloadRecord): boolean => r.id !== except && r.url === url)) {
+      await this.reconcileId(item.id);
+      const r: DownloadRecord | undefined = this.repo.find(item.id);
+      if (r !== undefined && (r.state !== DownloadState.FAILED || r.finalizePending || r.removePending)) {
         throw new DownloadFailure(DownloadErrorKey.DUPLICATE);
       }
     }
   }
 
   private async acquireLock(id: string): Promise<() => void> {
-    const previous: Promise<void> = this.locks.get(id) ?? Promise.resolve();
+    const prev: Promise<void> = this.locks.get(id) ?? Promise.resolve();
     let release: () => void = (): void => {};
-    const current: Promise<void> = new Promise<void>((resolve: () => void): void => {
-      release = resolve;
-    });
-    const tail: Promise<void> = previous.then((): Promise<void> => current);
+    const cur: Promise<void> = new Promise<void>((resolve: () => void): void => { release = resolve; });
+    const tail: Promise<void> = prev.then((): Promise<void> => cur);
     this.locks.set(id, tail);
-    await previous;
-    return (): void => {
-      release();
-      if (this.locks.get(id) === tail) {
-        this.locks.delete(id);
-      }
-    };
+    await prev;
+    return (): void => { release(); if (this.locks.get(id) === tail) { this.locks.delete(id); } };
   }
 
   private pump(): void {
     const epoch: number = this.consent.networkEpoch();
-    if (epoch < 0 || this.consentStop !== undefined || !this.initDone || this.runs.size >= MAX_CONCURRENT) {
-      return;
-    }
-    const queued: DownloadRecord[] = this.repo.refs().filter((record: DownloadRecord): boolean =>
-      record.state === DownloadState.QUEUED && !this.runs.has(record.id));
-    queued.sort((left: DownloadRecord, right: DownloadRecord): number => left.createdAt - right.createdAt);
+    if (epoch < 0 || this.consentStop !== undefined || !this.initDone || this.runs.size >= MAX_CONCURRENT) { return; }
+    const queued: DownloadRecord[] = this.repo.refs().filter((r: DownloadRecord): boolean => r.state === DownloadState.QUEUED && !this.runs.has(r.id));
+    queued.sort((a: DownloadRecord, b: DownloadRecord): number => a.createdAt - b.createdAt);
     for (let i = 0; i < queued.length && this.runs.size < MAX_CONCURRENT; i++) {
-      const record: DownloadRecord = queued[i];
+      const r: DownloadRecord = queued[i];
       const run: DownloadRun = new DownloadRun();
       run.networkEpoch = epoch;
-      this.runs.set(record.id, run);
-      this.start(record, run).catch((err: Error): Promise<void> => {
-        return this.failRun(record, run, err);
-      }).finally((): void => {
-        this.runs.delete(record.id);
+      this.runs.set(r.id, run);
+      this.start(r, run).catch((err: Error): Promise<void> => this.failRun(r, run, err)).finally((): void => {
+        if (this.runs.get(r.id) === run) { this.runs.delete(r.id); }
         this.pump();
       }).catch((): void => {});
     }
   }
 
-  private running(record: DownloadRecord, run: DownloadRun): boolean {
-    return this.repo.find(record.id) === record && record.state === DownloadState.RUNNING &&
-      this.runs.get(record.id) === run && !run.stopped && this.consent.isCurrent(run.networkEpoch);
+  private running(r: DownloadRecord, run: DownloadRun): boolean {
+    return this.repo.find(r.id) === r && r.state === DownloadState.RUNNING &&
+      this.runs.get(r.id) === run && !run.stopped && this.consent.isCurrent(run.networkEpoch);
   }
 
-  private async start(record: DownloadRecord, run: DownloadRun): Promise<void> {
-    const release: () => void = await this.acquireLock(record.id);
+  private async start(r: DownloadRecord, run: DownloadRun): Promise<void> {
+    const release: () => void = await this.acquireLock(r.id);
     try {
-      if (record.state !== DownloadState.QUEUED || this.repo.find(record.id) !== record || run.stopped ||
-        !this.consent.isCurrent(run.networkEpoch)) {
-        return;
-      }
-      record.state = DownloadState.RUNNING;
-      record.errorKey = '';
-      record.errorCode = 0;
-      record.interrupted = false;
-      record.updatedAt = Date.now();
-      this.repo.notify();
-      await this.repo.saveNow();
-    } finally {
-      release();
-    }
-    if (record.finalizePending || (!this.systemBroken && await this.receiveSystem(record, run))) {
-      await this.finalize(record, run);
-    } else {
-      await this.receiveStream(record, run);
-    }
+      if (r.state !== DownloadState.QUEUED || this.repo.find(r.id) !== r || run.stopped || !this.consent.isCurrent(run.networkEpoch)) { return; }
+      r.state = DownloadState.RUNNING; r.errorKey = ''; r.errorCode = 0; r.interrupted = false; r.updatedAt = Date.now();
+      this.repo.notify(); await this.repo.saveNow();
+    } finally { release(); }
+    if (r.finalizePending) { await this.finalize(r, run); } else { await this.receiveStream(r, run); }
   }
 
-  private async receiveSystem(record: DownloadRecord, run: DownloadRun): Promise<boolean> {
-    const release: () => void = await this.acquireLock(record.id);
-    let complete: Promise<number>;
+  private async receiveStream(r: DownloadRecord, run: DownloadRun): Promise<void> {
+    const partial: string = this.repo.stagingPath(r, true);
+    const incoming: string = this.repo.incomingPath(r);
+    const auth: Record<string, string> | undefined = this.headers.get(r.id);
+    let canRange: boolean = auth === undefined;
+    let partBytes: number = 0; let partTotal: number = 0; let etag: string = '';
+    const release: () => void = await this.acquireLock(r.id);
     try {
-      if (!this.running(record, run) || this.context === undefined) {
-        return true;
-      }
-      record.transport = 'system';
-      record.filePath = this.repo.stagingPath(record, false);
-      await this.deleteFile(record, record.filePath);
-      if (!this.running(record, run)) {
-        return true;
-      }
-      const config: request.DownloadConfig = {
-        url: record.url,
-        enableMetered: false,
-        enableRoaming: false,
-        networkType: request.NETWORK_WIFI,
-        header: this.headers.get(record.id),
-        filePath: record.filePath,
-        background: true,
-        title: record.title,
-        description: 'HyPlayer offline download'
-      };
-      try {
-        run.systemTask = await request.downloadFile(this.context, config);
-      } catch (err) {
-        const code: number = (err as BusinessError).code;
-        if (code === 13400001 || code === 13400002 || code === 13400003 || code === 401) {
-          this.systemBroken = true;
-          return false;
-        }
-        throw new DownloadFailure(this.errorKeyFor(code));
-      }
-      if (!this.running(record, run)) {
-        await this.stopRun(run);
-        return true;
-      }
-      const task: request.DownloadTask = run.systemTask;
-      complete = new Promise<number>((resolve: (code: number) => void): void => {
-        run.finishSystem = resolve;
-      });
-      task.on('progress', (received: number, total: number): void => this.progress(record, run, received, total));
-      task.on('complete', (): void => run.finishSystem(0));
-      task.on('fail', (code: number): void => run.finishSystem(code));
-      task.getTaskInfo().then((info: request.DownloadInfo): void => {
-        this.progress(record, run, info.downloadedBytes, info.downloadTotalBytes);
-        if (info.status === request.SESSION_SUCCESSFUL) {
-          run.finishSystem(0);
-        } else if (info.status === request.SESSION_FAILED) {
-          run.finishSystem(info.failedReason);
-        }
-      }).catch((): void => {});
-    } finally {
-      release();
-    }
-    const code: number = await complete;
-    if (code !== 0 && this.running(record, run)) {
-      throw new DownloadFailure(this.errorKeyFor(code));
-    }
-    return true;
-  }
-
-  private async receiveStream(record: DownloadRecord, run: DownloadRun): Promise<void> {
-    const partial: string = this.repo.stagingPath(record, true);
-    const incoming: string = this.repo.incomingPath(record);
-    const auth: Record<string, string> | undefined = this.headers.get(record.id);
-    let canRequestRange: boolean = auth === undefined;
-    let partBytes: number = 0;
-    let partTotal: number = 0;
-    let etag: string = '';
-    const release: () => void = await this.acquireLock(record.id);
-    try {
-      if (!this.running(record, run)) {
-        return;
-      }
-      if (canRequestRange && record.transport === 'stream' && record.filePath === partial &&
-        strongEtag(record.resumeEtag) && Number.isSafeInteger(record.total) && record.total > 0) {
+      if (!this.running(r, run)) { return; }
+      if (canRange && r.transport === 'stream' && r.filePath === partial && strongEtag(r.resumeEtag) && Number.isSafeInteger(r.total) && r.total > 0) {
         const actual: number = await this.fileSize(partial);
-        if (actual > 0 && actual <= record.total) {
-          partBytes = actual;
-          partTotal = record.total;
-          etag = record.resumeEtag;
-        }
+        if (actual > 0 && actual <= r.total) { partBytes = actual; partTotal = r.total; etag = r.resumeEtag; }
       }
-      if (etag.length === 0 && record.resumeEtag.length > 0) {
-        record.resumeEtag = '';
-        await this.repo.saveNow();
-      }
-      record.filePath = partial;
-      record.transport = 'stream';
-      record.bytes = partBytes;
-      record.total = partTotal;
-      record.resumeEtag = etag;
-      await this.deleteIncoming(record);
-    } finally {
-      release();
-    }
-    while (this.running(record, run) && (partTotal === 0 || partBytes < partTotal)) {
+      if (etag.length === 0 && r.resumeEtag.length > 0) { r.resumeEtag = ''; await this.repo.saveNow(); }
+      r.filePath = partial; r.transport = 'stream'; r.bytes = partBytes; r.total = partTotal; r.resumeEtag = etag;
+      await this.deleteIncoming(r);
+    } finally { release(); }
+
+    while (this.running(r, run) && (partTotal === 0 || partBytes < partTotal)) {
       const netId: number = await this.eligibleWifi();
-      if (!this.running(record, run)) {
-        return;
-      }
-      if (netId === 0 || (run.netId > 0 && run.netId !== netId)) {
-        await this.pauseOnNetwork(record.id, run);
-        return;
-      }
+      if (!this.running(r, run)) { return; }
+      if (netId === 0 || (run.netId > 0 && run.netId !== netId)) { await this.pauseRun(r.id, DownloadErrorKey.WIFI, run); return; }
       run.netId = netId;
       const header: Record<string, string> = this.streamHeaders(auth);
-      const end: number = canRequestRange ? Math.min(Number.MAX_SAFE_INTEGER, partBytes + RANGE_CHUNK_BYTES - 1) : -1;
-      if (canRequestRange) {
-        header['Range'] = 'bytes=' + partBytes + '-' + end;
-        if (etag.length > 0) {
-          header['If-Range'] = etag;
-        }
-      }
+      const end: number = canRange ? Math.min(Number.MAX_SAFE_INTEGER, partBytes + RANGE_CHUNK_BYTES - 1) : -1;
+      if (canRange) { header['Range'] = 'bytes=' + partBytes + '-' + end; if (etag.length > 0) { header['If-Range'] = etag; } }
       const stream: DownloadStream = new DownloadStream();
       run.stream = stream;
-      const response: DownloadResponse = await stream.receive(record.url, incoming, header,
-        (bytes: number, total: number, ranged: boolean): void => {
-          this.progress(record, run, (ranged ? partBytes : 0) + bytes, total);
-        });
-      const finish: () => void = await this.acquireLock(record.id);
+      const res: DownloadResponse = await stream.receive(r.url, incoming, header,
+        (bytes: number, total: number, ranged: boolean): void => this.progress(r, run, (ranged ? partBytes : 0) + bytes, total));
+      const finish: () => void = await this.acquireLock(r.id);
       try {
-        if (!this.running(record, run)) {
-          return;
-        }
+        if (!this.running(r, run)) { return; }
         run.stream = undefined;
-        const reason: string = this.responseError(response);
-        if (reason.length > 0) {
-          throw new DownloadFailure(reason);
-        }
-        if (response.bytes <= 0 || await this.fileSize(incoming) !== response.bytes) {
-          throw new DownloadFailure(DownloadErrorKey.SIZE);
-        }
-        if (response.status === 206) {
-          const range: DownloadRange | undefined = responseRange(response, partBytes, end, etag, partTotal);
+        const reason: string = this.responseError(res);
+        if (reason.length > 0) { throw new DownloadFailure(reason); }
+        if (res.bytes <= 0 || await this.fileSize(incoming) !== res.bytes) { throw new DownloadFailure(DownloadErrorKey.SIZE); }
+        if (res.status === 206) {
+          const range: DownloadRange | undefined = responseRange(res, partBytes, end, etag, partTotal);
           if (range === undefined) {
-            if (partBytes === 0 && canRequestRange) {
-              canRequestRange = false;
-              await this.deleteIncoming(record);
-              continue;
-            }
+            if (partBytes === 0 && canRange) { canRange = false; await this.deleteIncoming(r); continue; }
             throw new DownloadFailure(DownloadErrorKey.SIZE);
           }
-          if (partBytes === 0) {
-            await this.replacePartial(record, partial, incoming);
-          } else {
-            await this.appendRange(partial, incoming, partBytes, response.bytes);
-            await this.deleteIncoming(record);
-          }
-          partBytes += response.bytes;
-          partTotal = range.total;
-          etag = range.etag;
+          if (partBytes === 0) { await this.replacePartial(r, partial, incoming); }
+          else { await this.appendRange(partial, incoming, partBytes, res.bytes); await this.deleteIncoming(r); }
+          partBytes += res.bytes; partTotal = range.total; etag = range.etag;
         } else {
-          const length: number = responseLength(response.headers);
-          if (response.headers['content-range'] !== undefined ||
-            (response.headers['content-length'] !== undefined && length !== response.bytes)) {
+          if (res.headers['content-range'] !== undefined ||
+            (res.headers['content-length'] !== undefined && responseLength(res.headers) !== res.bytes)) {
             throw new DownloadFailure(DownloadErrorKey.SIZE);
           }
-          await this.replacePartial(record, partial, incoming);
-          partBytes = response.bytes;
-          partTotal = response.bytes;
-          etag = '';
+          await this.replacePartial(r, partial, incoming);
+          partBytes = res.bytes; partTotal = res.bytes; etag = '';
         }
-        record.resumeEtag = etag;
-        record.bytes = partBytes;
-        record.total = partTotal;
-        record.updatedAt = Date.now();
-        await this.repo.saveNow();
-        this.repo.notify();
-      } finally {
-        finish();
-      }
+        r.resumeEtag = etag; r.bytes = partBytes; r.total = partTotal; r.updatedAt = Date.now();
+        await this.repo.saveNow(); this.repo.notify();
+      } finally { finish(); }
     }
     run.netId = 0;
-    await this.finalize(record, run);
+    await this.finalize(r, run);
   }
 
   private streamHeaders(auth: Record<string, string> | undefined): Record<string, string> {
-    const headers: Record<string, string> = { 'Accept-Encoding': 'identity' };
+    const h: Record<string, string> = { 'Accept-Encoding': 'identity' };
     if (auth !== undefined) {
-      Object.keys(auth).forEach((key: string): void => {
-        const field: string = key.toLowerCase();
-        if (field !== 'accept-encoding' && field !== 'range' && field !== 'if-range') {
-          headers[key] = auth[key];
-        }
-      });
+      for (const k of Object.keys(auth)) {
+        const f: string = k.toLowerCase();
+        if (f !== 'accept-encoding' && f !== 'range' && f !== 'if-range') { h[k] = auth[k]; }
+      }
     }
-    return headers;
+    return h;
   }
 
-  private responseError(response: DownloadResponse): string {
-    if (response.status !== 200 && response.status !== 206) {
-      return this.errorKeyFor(response.status);
-    }
-    const type: string = (response.headers['content-type'] ?? '').toLowerCase();
-    if (type.includes('mpegurl')) {
-      return DownloadErrorKey.HLS;
-    }
-    if (type.includes('dash+xml')) {
-      return DownloadErrorKey.DASH;
-    }
-    return isIdentityResponse(response.headers) ? '' : DownloadErrorKey.SIZE;
+  private responseError(res: DownloadResponse): string {
+    if (res.status !== 200 && res.status !== 206) { return this.errorKeyFor(res.status); }
+    const t: string = (res.headers['content-type'] ?? '').toLowerCase();
+    if (t.includes('mpegurl')) { return DownloadErrorKey.HLS; }
+    if (t.includes('dash+xml')) { return DownloadErrorKey.DASH; }
+    return isIdentityResponse(res.headers) ? '' : DownloadErrorKey.SIZE;
   }
 
-  private async replacePartial(record: DownloadRecord, partial: string, incoming: string): Promise<void> {
-    if (record.resumeEtag.length > 0) {
-      // Invalidate the old validator before replacing its corresponding bytes.
-      record.resumeEtag = '';
-      record.bytes = 0;
-      record.total = 0;
-      await this.repo.saveNow();
-    }
+  private async replacePartial(r: DownloadRecord, partial: string, incoming: string): Promise<void> {
+    if (r.resumeEtag.length > 0) { r.resumeEtag = ''; r.bytes = 0; r.total = 0; await this.repo.saveNow(); }
     await fs.rename(incoming, partial);
   }
 
   private async appendRange(partial: string, incoming: string, base: number, bytes: number): Promise<void> {
-    if (await this.fileSize(partial) !== base) {
-      throw new DownloadFailure(DownloadErrorKey.SIZE);
-    }
-    const source: fs.File = await fs.open(incoming, fs.OpenMode.READ_ONLY);
+    if (await this.fileSize(partial) !== base) { throw new DownloadFailure(DownloadErrorKey.SIZE); }
+    const src: fs.File = await fs.open(incoming, fs.OpenMode.READ_ONLY);
     try {
-      const destination: fs.File = await fs.open(partial, fs.OpenMode.WRITE_ONLY | fs.OpenMode.APPEND);
+      const dst: fs.File = await fs.open(partial, fs.OpenMode.WRITE_ONLY | fs.OpenMode.APPEND);
       try {
-        const buffer: ArrayBuffer = new ArrayBuffer(256 * 1024);
-        let offset: number = 0;
-        while (offset < bytes) {
-          const size: number = Math.min(buffer.byteLength, bytes - offset);
-          const count: number = await fs.read(source.fd, buffer, { offset: offset, length: size });
-          if (count <= 0 || await fs.write(destination.fd, buffer, { length: count }) !== count) {
-            throw new DownloadFailure(DownloadErrorKey.FILE);
-          }
-          offset += count;
+        const buf: ArrayBuffer = new ArrayBuffer(256 * 1024);
+        let off: number = 0;
+        while (off < bytes) {
+          const cnt: number = await fs.read(src.fd, buf, { offset: off, length: Math.min(buf.byteLength, bytes - off) });
+          if (cnt <= 0 || await fs.write(dst.fd, buf, { length: cnt }) !== cnt) { throw new DownloadFailure(DownloadErrorKey.FILE); }
+          off += cnt;
         }
-        await fs.fsync(destination.fd);
-      } finally {
-        await fs.close(destination);
-      }
-    } finally {
-      await fs.close(source);
-    }
+        await fs.fsync(dst.fd);
+      } finally { await fs.close(dst); }
+    } finally { await fs.close(src); }
   }
 
-  private progress(record: DownloadRecord, run: DownloadRun, bytes: number, total: number): void {
-    if (!this.running(record, run)) {
-      return;
-    }
-    record.bytes = Math.max(0, bytes);
-    if (record.transport === 'system') {
-      record.total = Math.max(0, total);
-    } else if (record.resumeEtag.length === 0 && total > 0) {
-      record.total = total;
-    }
+  private progress(r: DownloadRecord, run: DownloadRun, bytes: number, total: number): void {
+    if (!this.running(r, run)) { return; }
+    r.bytes = Math.max(0, bytes);
+    if (r.resumeEtag.length === 0 && total > 0) { r.total = total; }
     const now: number = Date.now();
-    if (now - run.lastProgressAt >= PROGRESS_NOTIFY_MS) {
-      run.lastProgressAt = now;
-      this.repo.notify();
-    }
+    if (now - run.lastProgressAt >= PROGRESS_NOTIFY_MS) { run.lastProgressAt = now; this.repo.notify(); }
   }
 
-  private async finalize(record: DownloadRecord, run: DownloadRun): Promise<void> {
-    const release: () => void = await this.acquireLock(record.id);
+  private async finalize(r: DownloadRecord, run: DownloadRun): Promise<void> {
+    const release: () => void = await this.acquireLock(r.id);
     try {
-      if (!this.running(record, run)) {
-        return;
-      }
-      const target: string = this.repo.offlinePath(record);
-      let filePath: string = record.filePath;
-      if (record.finalizePending && this.repo.ownsPath(record, filePath) &&
-        await this.fileSize(filePath) !== record.total) {
-        filePath = target;
-      }
-      if (!this.repo.ownsPath(record, filePath) || !this.canAccess(record.id)) {
-        throw new DownloadFailure(DownloadErrorKey.FILE);
-      }
+      if (!this.running(r, run)) { return; }
+      const target: string = this.repo.offlinePath(r);
+      let filePath: string = r.filePath;
+      if (r.finalizePending && this.repo.ownsPath(r, filePath) && await this.fileSize(filePath) !== r.total) { filePath = target; }
+      if (!this.repo.ownsPath(r, filePath) || !this.canAccess(r.id)) { throw new DownloadFailure(DownloadErrorKey.FILE); }
       const size: number = await this.fileSize(filePath);
-      if (size <= 0 || (record.total > 0 && size !== record.total)) {
-        throw new DownloadFailure(DownloadErrorKey.SIZE);
-      }
+      if (size <= 0 || (r.total > 0 && size !== r.total)) { throw new DownloadFailure(DownloadErrorKey.SIZE); }
       let digest: string;
-      try {
-        digest = (await hash.hash(filePath, 'sha256')).toLowerCase();
-      } catch (err) {
-        throw new DownloadFailure(DownloadErrorKey.FILE);
-      }
-      const required: string = record.finalizePending ? record.sha256 : record.expectedSha256;
-      if (required.length > 0 && digest !== required) {
-        if (!record.finalizePending && record.retryCount === 0) {
-          await this.deleteFile(record, filePath);
-          await this.repo.updateAndSave(record, (next: DownloadRecord): void => {
-            this.queueRecord(next, true);
-            next.retryCount = 1;
-          });
+      try { digest = (await hash.hash(filePath, 'sha256')).toLowerCase(); } catch (_err) { throw new DownloadFailure(DownloadErrorKey.FILE); }
+      const req: string = r.finalizePending ? r.sha256 : r.expectedSha256;
+      if (req.length > 0 && digest !== req) {
+        if (!r.finalizePending && r.retryCount === 0) {
+          await this.deleteFile(r, filePath);
+          await this.repo.updateAndSave(r, (next: DownloadRecord): void => { this.queueRecord(next, true); next.retryCount = 1; });
           return;
         }
         throw new DownloadFailure(DownloadErrorKey.CHECKSUM);
       }
-      if (!record.finalizePending) {
-        record.bytes = size;
-        record.total = size;
-        record.sha256 = digest;
-        record.resumeEtag = '';
-        record.finalizePending = true;
-        try {
-          await this.repo.saveNow();
-        } catch (err) {
-          record.finalizePending = false;
-          throw err as Error;
-        }
+      if (!r.finalizePending) {
+        r.bytes = size; r.total = size; r.sha256 = digest; r.resumeEtag = ''; r.finalizePending = true;
+        try { await this.repo.saveNow(); } catch (err) { r.finalizePending = false; throw err as Error; }
       }
-      if (!this.canAccess(record.id)) {
-        throw new DownloadFailure(DownloadErrorKey.INTERRUPTED);
-      }
-      if (filePath !== target) {
-        await fs.rename(filePath, target);
-      }
-      record.filePath = target;
-      const entry: MediaEntry = await this.makeEntry(record, size);
+      if (!this.canAccess(r.id)) { throw new DownloadFailure(DownloadErrorKey.INTERRUPTED); }
+      if (filePath !== target) { await fs.rename(filePath, target); }
+      r.filePath = target;
+      const entry: MediaEntry = new MediaEntry();
+      entry.id = this.mediaId(r); entry.fileName = r.fileName; entry.title = stripExtension(r.fileName) || r.title;
+      entry.sandboxPath = target; entry.sourceUri = fileUri.getUriFromPath(target);
+      entry.mediaType = r.mediaType || mediaTypeFromName(r.fileName);
+      entry.size = size; entry.mtime = Date.now(); entry.dateAdded = entry.mtime;
+      entry.fingerprint = await fingerprintFor(r.fileName, size, entry.mtime, entry.sourceUri);
       const commit: ImportedEntryCommit = await this.library.commitOfflineEntry(entry);
       if (commit.entry === undefined || commit.entry.id !== entry.id || commit.entry.sandboxPath !== target) {
         throw new DownloadFailure(DownloadErrorKey.LIBRARY);
       }
-      await this.saveCompletion(record, commit.entry, size);
-      this.headers.delete(record.id);
+      await this.saveCompletion(r, commit.entry, size);
+      this.headers.delete(r.id);
       MetadataService.instance().enqueue(commit.entry);
-    } finally {
-      release();
-    }
+    } finally { release(); }
   }
 
-  private async makeEntry(record: DownloadRecord, size: number): Promise<MediaEntry> {
-    const entry: MediaEntry = new MediaEntry();
-    entry.id = this.mediaId(record);
-    entry.fileName = record.fileName;
-    const baseName: string = stripExtension(record.fileName);
-    entry.title = baseName.length > 0 ? baseName : record.title;
-    entry.sandboxPath = this.repo.offlinePath(record);
-    entry.sourceUri = fileUri.getUriFromPath(entry.sandboxPath);
-    entry.mediaType = record.mediaType.length > 0 ? record.mediaType : mediaTypeFromName(record.fileName);
-    entry.size = size;
-    entry.mtime = Date.now();
-    entry.dateAdded = entry.mtime;
-    entry.fingerprint = await fingerprintFor(record.fileName, size, entry.mtime, entry.sourceUri);
-    return entry;
-  }
-
-  private saveCompletion(record: DownloadRecord, entry: MediaEntry, size: number): Promise<void> {
-    return this.repo.updateAndSave(record, (next: DownloadRecord): void => {
-      next.filePath = entry.sandboxPath;
-      next.mediaId = entry.id;
-      next.bytes = size;
-      next.total = size;
-      next.state = DownloadState.COMPLETED;
-      next.completedAt = next.completedAt > 0 ? next.completedAt : Date.now();
-      next.updatedAt = next.completedAt;
-      next.errorKey = '';
-      next.errorCode = 0;
-      next.interrupted = false;
-      next.finalizePending = false;
-      next.resumeEtag = '';
+  private saveCompletion(r: DownloadRecord, entry: MediaEntry, size: number): Promise<void> {
+    return this.repo.updateAndSave(r, (n: DownloadRecord): void => {
+      n.filePath = entry.sandboxPath; n.mediaId = entry.id; n.bytes = size; n.total = size;
+      n.state = DownloadState.COMPLETED; n.completedAt = n.completedAt > 0 ? n.completedAt : Date.now();
+      n.updatedAt = n.completedAt; n.errorKey = ''; n.errorCode = 0;
+      n.interrupted = false; n.finalizePending = false; n.resumeEtag = '';
     });
   }
 
-  private async failRun(record: DownloadRecord, run: DownloadRun, err: Error): Promise<void> {
-    const release: () => void = await this.acquireLock(record.id);
+  private async failRun(r: DownloadRecord, run: DownloadRun, err: Error): Promise<void> {
+    const release: () => void = await this.acquireLock(r.id);
     try {
-      if (!this.running(record, run)) {
-        return;
-      }
+      if (!this.running(r, run)) { return; }
       const code: number = (err as BusinessError).code ?? 0;
       const key: string = err instanceof DownloadFailure ? err.key : this.errorKeyFor(code);
-      hilog.warn(DOMAIN, TAG, 'download failed id=%{public}s reason=%{public}s code=%{public}d',
-        record.id, key, code);
-      await this.deleteIncoming(record);
-      record.state = key === DownloadErrorKey.NETWORK || key === DownloadErrorKey.WIFI ?
-        DownloadState.PAUSED : DownloadState.FAILED;
-      record.errorKey = key;
-      record.errorCode = code;
-      if (record.transport === 'stream' && !record.finalizePending) {
-        record.bytes = await this.checkpointBytes(record).catch((): number => 0);
-      }
-      record.updatedAt = Date.now();
-      await this.saveState(record);
-    } finally {
-      release();
-    }
+      hilog.warn(DOMAIN, TAG, 'download failed id=%{public}s reason=%{public}s code=%{public}d', r.id, key, code);
+      await this.deleteIncoming(r);
+      r.state = key === DownloadErrorKey.NETWORK || key === DownloadErrorKey.WIFI ? DownloadState.PAUSED : DownloadState.FAILED;
+      r.errorKey = key; r.errorCode = code;
+      if (r.transport === 'stream' && !r.finalizePending) { r.bytes = await this.checkpointBytes(r).catch((): number => 0); }
+      r.updatedAt = Date.now();
+      await this.saveState(r);
+    } finally { release(); }
   }
 
   private errorKeyFor(code: number): string {
-    if (code === 403 || code === 401) {
-      return DownloadErrorKey.HTTP_403;
-    }
-    if (code === 404) {
-      return DownloadErrorKey.HTTP_404;
-    }
-    if (code >= 500 && code <= 599) {
-      return DownloadErrorKey.SERVER;
-    }
-    if (code === 416) {
-      return DownloadErrorKey.SIZE;
-    }
-    if (code === 13400001 || (code >= 13900001 && code < 14000000)) {
-      return DownloadErrorKey.FILE;
-    }
-    if (code === 13400002) {
-      return DownloadErrorKey.PATH;
-    }
-    if (code === 13400003) {
-      return DownloadErrorKey.SERVICE;
-    }
+    if (code === 403 || code === 401) { return DownloadErrorKey.HTTP_403; }
+    if (code === 404) { return DownloadErrorKey.HTTP_404; }
+    if (code >= 500 && code <= 599) { return DownloadErrorKey.SERVER; }
+    if (code === 416) { return DownloadErrorKey.SIZE; }
+    if (code === 13400001 || (code >= 13900001 && code < 14000000)) { return DownloadErrorKey.FILE; }
+    if (code === 13400002) { return DownloadErrorKey.PATH; }
+    if (code === 13400003) { return DownloadErrorKey.SERVICE; }
     if (code === 0 || code === 201 || code === 2300006 || code === 2300007 ||
-      code === 2300018 || code === 2300028 || code === 2300055 || code === 2300056) {
-      return DownloadErrorKey.NETWORK;
-    }
+      code === 2300018 || code === 2300028 || code === 2300055 || code === 2300056) { return DownloadErrorKey.NETWORK; }
     return DownloadErrorKey.UNKNOWN;
   }
 
-  async pause(id: string): Promise<boolean> {
-    return this.pauseRun(id);
-  }
-
-  private pauseOnNetwork(id: string, run: DownloadRun): Promise<boolean> {
-    return this.pauseRun(id, DownloadErrorKey.WIFI, run);
-  }
+  async pause(id: string): Promise<boolean> { return this.pauseRun(id); }
 
   private async pauseRun(id: string, reason: string = '', expectedRun?: DownloadRun): Promise<boolean> {
+    const activeRun: DownloadRun | undefined = this.runs.get(id);
+    if (activeRun !== undefined && (expectedRun === undefined || activeRun === expectedRun)) {
+      activeRun.stopped = true; activeRun.stream?.stop(reason);
+    }
     const release: () => void = await this.acquireLock(id);
     try {
-      const record: DownloadRecord | undefined = this.repo.find(id);
+      const r: DownloadRecord | undefined = this.repo.find(id);
       const run: DownloadRun | undefined = this.runs.get(id);
       const revoked: boolean = reason === DownloadErrorKey.NETWORK_DISABLED;
-      if (record === undefined || (record.state !== DownloadState.RUNNING &&
-        !(revoked && record.state === DownloadState.QUEUED)) ||
-        (!revoked && expectedRun === undefined && !this.canAccess(id)) ||
-        (expectedRun !== undefined && run !== expectedRun)) {
-        return false;
-      }
-      await this.stopRun(run);
-      await this.deleteIncoming(record);
-      record.state = DownloadState.PAUSED;
-      record.errorKey = reason;
-      record.updatedAt = Date.now();
+      if (r === undefined || (r.state !== DownloadState.RUNNING && r.state !== DownloadState.QUEUED) ||
+        (!revoked && expectedRun === undefined && !this.canAccess(id)) || (expectedRun !== undefined && run !== expectedRun)) { return false; }
+      this.stopRun(run);
+      await this.deleteIncoming(r);
+      r.state = DownloadState.PAUSED; r.errorKey = reason; r.updatedAt = Date.now();
       try {
-        if (record.transport === 'stream' && !record.finalizePending) {
-          record.bytes = await this.checkpointBytes(record);
-        }
+        if (r.transport === 'stream' && !r.finalizePending) { r.bytes = await this.checkpointBytes(r); }
       } catch (err) {
-        record.errorKey = DownloadErrorKey.FILE;
-        record.bytes = 0;
-        await this.saveState(record);
-        throw err as Error;
+        r.errorKey = DownloadErrorKey.FILE; r.bytes = 0; await this.saveState(r); throw err as Error;
       }
-      await this.saveState(record);
+      await this.saveState(r);
       return true;
-    } finally {
-      release();
-    }
+    } finally { release(); }
   }
 
-  async resume(id: string): Promise<boolean> {
-    return this.requeue(id, DownloadState.PAUSED);
-  }
-
-  async retry(id: string): Promise<boolean> {
-    return this.requeue(id, DownloadState.FAILED);
-  }
+  async resume(id: string): Promise<boolean> { return this.requeue(id, DownloadState.PAUSED); }
+  async retry(id: string): Promise<boolean> { return this.requeue(id, DownloadState.FAILED); }
 
   private async requeue(id: string, fromState: string): Promise<boolean> {
     const epoch: number = this.consent.networkEpoch();
@@ -961,327 +541,177 @@ export class DownloadService {
     const serial: () => void = await this.acquireLock(ENQUEUE_LOCK);
     try {
       const initial: DownloadRecord | undefined = this.repo.find(id);
-      if (initial === undefined || !this.canAccess(id)) {
-        return false;
-      }
+      if (initial === undefined || !this.canAccess(id)) { return false; }
       await this.checkDuplicate(initial.url, id);
       const release: () => void = await this.acquireLock(id);
       try {
-        const record: DownloadRecord | undefined = this.repo.find(id);
-        if (record === undefined || record.state !== fromState || record.removePending || !this.canAccess(id)) {
-          return false;
-        }
-        const canResume: boolean = record.finalizePending || await this.eligibleWifi() !== 0;
+        const r: DownloadRecord | undefined = this.repo.find(id);
+        if (r === undefined || r.state !== fromState || r.removePending || !this.canAccess(id)) { return false; }
+        const canResume: boolean = r.finalizePending || await this.eligibleWifi() !== 0;
         this.checkNetworkConsent(epoch);
-        if (!canResume) {
-          throw new DownloadFailure(DownloadErrorKey.WIFI);
-        }
-        if (!this.canAccess(id)) {
-          return false;
-        }
-        if (record.completedAt > 0) {
-          await this.detachEntry(record);
-        }
-        await this.repo.updateAndSave(record, (next: DownloadRecord): void => {
-          this.queueRecord(next, (next.errorKey === DownloadErrorKey.SIZE ||
-            next.errorKey === DownloadErrorKey.CHECKSUM || next.completedAt > 0) && !next.finalizePending);
+        if (!canResume) { throw new DownloadFailure(DownloadErrorKey.WIFI); }
+        if (!this.canAccess(id)) { return false; }
+        if (r.completedAt > 0) { await this.detachEntry(r); }
+        await this.repo.updateAndSave(r, (n: DownloadRecord): void => {
+          this.queueRecord(n, (n.errorKey === DownloadErrorKey.SIZE || n.errorKey === DownloadErrorKey.CHECKSUM || n.completedAt > 0) && !n.finalizePending);
         });
         if (!this.consent.isCurrent(epoch)) {
-          const queued: DownloadRecord | undefined = this.repo.find(id);
-          if (queued !== undefined && queued.state === DownloadState.QUEUED) {
-            queued.state = DownloadState.PAUSED;
-            queued.errorKey = DownloadErrorKey.NETWORK_DISABLED;
-            await this.saveState(queued);
+          const q: DownloadRecord | undefined = this.repo.find(id);
+          if (q !== undefined && q.state === DownloadState.QUEUED) {
+            q.state = DownloadState.PAUSED; q.errorKey = DownloadErrorKey.NETWORK_DISABLED; await this.saveState(q);
           }
           throw new DownloadFailure(DownloadErrorKey.NETWORK_DISABLED);
         }
         this.pump();
         return true;
-      } finally {
-        release();
-      }
-    } finally {
-      serial();
-    }
+      } finally { release(); }
+    } finally { serial(); }
   }
 
-  private queueRecord(record: DownloadRecord, clearCheckpoint: boolean): void {
-    record.state = DownloadState.QUEUED;
-    record.completedAt = 0;
-    record.errorKey = '';
-    record.errorCode = 0;
-    record.interrupted = false;
-    record.retryCount = 0;
-    record.updatedAt = Date.now();
-    if (clearCheckpoint) {
-      record.resumeEtag = '';
-      record.bytes = 0;
-      record.total = 0;
-    }
+  private queueRecord(r: DownloadRecord, clear: boolean): void {
+    r.state = DownloadState.QUEUED; r.completedAt = 0; r.errorKey = ''; r.errorCode = 0;
+    r.interrupted = false; r.retryCount = 0; r.updatedAt = Date.now();
+    if (clear) { r.resumeEtag = ''; r.bytes = 0; r.total = 0; }
   }
 
-  async cancel(id: string): Promise<void> {
-    await this.remove(id);
-  }
+  async cancel(id: string): Promise<void> { await this.remove(id); }
 
   async remove(id: string): Promise<void> {
+    this.stopRun(this.runs.get(id));
     const release: () => void = await this.acquireLock(id);
     try {
-      const record: DownloadRecord | undefined = this.repo.find(id);
-      if (record === undefined || !this.canAccess(id)) {
-        return;
+      const r: DownloadRecord | undefined = this.repo.find(id);
+      if (r === undefined || !this.canAccess(id)) { return; }
+      this.stopRun(this.runs.get(id));
+      if (r.state === DownloadState.RUNNING || r.state === DownloadState.QUEUED) { r.state = DownloadState.PAUSED; r.updatedAt = Date.now(); }
+      if (!r.removePending) {
+        r.removePending = true;
+        try { await this.saveState(r); } catch (err) { r.removePending = false; this.repo.notify(); throw err as Error; }
       }
-      await this.stopRun(this.runs.get(id));
-      if (record.state === DownloadState.RUNNING || record.state === DownloadState.QUEUED) {
-        record.state = DownloadState.PAUSED;
-        record.updatedAt = Date.now();
-      }
-      if (!record.removePending) {
-        record.removePending = true;
-        try {
-          await this.saveState(record);
-        } catch (err) {
-          record.removePending = false;
-          this.repo.notify();
-          throw err as Error;
-        }
-      }
-      try {
-        await this.finishRemoval(record);
-      } catch (err) {
-        this.reportReconcileError(record, err as Error);
-        throw err as Error;
-      }
-    } finally {
-      release();
-      this.pump();
-    }
+      try { await this.finishRemoval(r); } catch (err) { this.reportReconcileError(r, err as Error); throw err as Error; }
+    } finally { release(); this.pump(); }
   }
 
-  private async finishRemoval(record: DownloadRecord): Promise<void> {
-    try {
-      await this.detachEntry(record);
-    } catch (err) {
-      // The library still references the media after a rejected detach.
-      record.removePending = false;
-      await this.saveState(record);
-      throw err as Error;
+  private async finishRemoval(r: DownloadRecord): Promise<void> {
+    try { await this.detachEntry(r); } catch (err) { r.removePending = false; await this.saveState(r); throw err as Error; }
+    for (const p of [this.repo.incomingPath(r), this.repo.stagingPath(r, true), this.repo.stagingPath(r, false), this.repo.offlinePath(r)]) {
+      await this.deleteFile(r, p);
     }
-    await this.deleteFile(record, this.repo.incomingPath(record));
-    await this.deleteFile(record, this.repo.stagingPath(record, true));
-    await this.deleteFile(record, this.repo.stagingPath(record, false));
-    await this.deleteFile(record, this.repo.offlinePath(record));
-    this.headers.delete(record.id);
-    await this.repo.removeAndSave([record.id]);
+    this.headers.delete(r.id);
+    await this.repo.removeAndSave([r.id]);
   }
 
-  private async detachEntry(record: DownloadRecord): Promise<void> {
-    const error: string = await this.library.removeOfflineEntry(this.mediaId(record), this.repo.offlinePath(record));
-    if (error.length > 0) {
-      throw new DownloadFailure(error === 'private' ? DownloadErrorKey.INTERRUPTED : DownloadErrorKey.LIBRARY);
-    }
+  private async detachEntry(r: DownloadRecord): Promise<void> {
+    const err: string = await this.library.removeOfflineEntry(this.mediaId(r), this.repo.offlinePath(r));
+    if (err.length > 0) { throw new DownloadFailure(err === 'private' ? DownloadErrorKey.INTERRUPTED : DownloadErrorKey.LIBRARY); }
   }
 
-  private async stopRun(run: DownloadRun | undefined): Promise<void> {
-    if (run === undefined) {
-      return;
-    }
-    const task: request.DownloadTask | undefined = run.systemTask;
-    if (task !== undefined) {
-      if (!await task.delete()) {
-        throw new DownloadFailure(DownloadErrorKey.SERVICE);
-      }
-      run.systemTask = undefined;
-      run.finishSystem(0);
-    }
-    run.stopped = true;
-    run.stream?.stop();
+  private stopRun(run: DownloadRun | undefined): void { if (run !== undefined) { run.stopped = true; run.stream?.stop(); } }
+
+  private async saveState(r: DownloadRecord): Promise<void> {
+    try { await this.repo.saveNow(); } catch (err) { r.errorKey = DownloadErrorKey.SAVE; throw err as Error; } finally { this.repo.notify(); }
   }
 
-  private async saveState(record: DownloadRecord): Promise<void> {
-    try {
-      await this.repo.saveNow();
-    } catch (err) {
-      record.errorKey = DownloadErrorKey.SAVE;
-      throw err as Error;
-    } finally {
-      this.repo.notify();
-    }
-  }
-
-  private async checkpointBytes(record: DownloadRecord): Promise<number> {
-    if (!strongEtag(record.resumeEtag) || record.filePath !== this.repo.stagingPath(record, true)) {
-      return 0;
-    }
-    const size: number = await this.fileSize(record.filePath);
-    return size <= record.total ? size : 0;
+  private async checkpointBytes(r: DownloadRecord): Promise<number> {
+    if (!strongEtag(r.resumeEtag) || r.filePath !== this.repo.stagingPath(r, true)) { return 0; }
+    const sz: number = await this.fileSize(r.filePath);
+    return sz <= r.total ? sz : 0;
   }
 
   private async fileSize(path: string): Promise<number> {
-    try {
-      const stat: fs.Stat = await fs.stat(path);
-      return stat.isFile() ? stat.size : 0;
-    } catch (err) {
-      if ((err as BusinessError).code === FILE_NOT_FOUND) {
-        return 0;
-      }
-      throw new DownloadFailure(DownloadErrorKey.FILE);
-    }
+    try { const st: fs.Stat = await fs.stat(path); return st.isFile() ? st.size : 0; }
+    catch (err) { if ((err as BusinessError).code === FILE_NOT_FOUND) { return 0; } throw new DownloadFailure(DownloadErrorKey.FILE); }
   }
 
-  private async deleteFile(record: DownloadRecord, path: string): Promise<void> {
-    if (!this.repo.ownsPath(record, path)) {
-      throw new DownloadFailure(DownloadErrorKey.PATH);
-    }
-    try {
-      if (await fs.access(path)) {
-        await fs.unlink(path);
-      }
-    } catch (err) {
-      if ((err as BusinessError).code !== FILE_NOT_FOUND) {
-        throw new DownloadFailure(DownloadErrorKey.FILE);
-      }
-    }
+  private async deleteFile(r: DownloadRecord, path: string): Promise<void> {
+    if (!this.repo.ownsPath(r, path)) { throw new DownloadFailure(DownloadErrorKey.PATH); }
+    try { if (await fs.access(path)) { await fs.unlink(path); } }
+    catch (err) { if ((err as BusinessError).code !== FILE_NOT_FOUND) { throw new DownloadFailure(DownloadErrorKey.FILE); } }
   }
 
-  private async deleteIncoming(record: DownloadRecord): Promise<void> {
-    try {
-      await this.deleteFile(record, this.repo.incomingPath(record));
-    } catch (err) {
-      hilog.warn(DOMAIN, TAG, 'incoming cleanup failed id=%{public}s', record.id);
-    }
+  private async deleteIncoming(r: DownloadRecord): Promise<void> {
+    try { await this.deleteFile(r, this.repo.incomingPath(r)); } catch (_err) {}
   }
 
   private async eligibleWifi(): Promise<number> {
-    if (!this.consent.allowsNetwork()) {
-      return 0;
-    }
-    if (this.networkReady === undefined) {
-      this.networkReady = this.watchNetwork();
-    }
+    if (!this.consent.allowsNetwork()) { return 0; }
+    if (this.networkReady === undefined) { this.networkReady = this.watchNetwork(); }
     const monitor: Promise<boolean> = this.networkReady;
-    if (!await monitor) {
-      if (this.networkReady === monitor) {
-        this.networkReady = undefined;
-      }
-      return 0;
-    }
+    if (!await monitor) { if (this.networkReady === monitor) { this.networkReady = undefined; } return 0; }
     return this.wifiNetId();
   }
 
   private async wifiNetId(): Promise<number> {
     try {
-      const handle: connection.NetHandle = await connection.getDefaultNet();
-      if (handle.netId <= 0) {
-        return 0;
-      }
-      const caps: connection.NetCapabilities = await connection.getNetCapabilities(handle);
-      const bearers: connection.NetBearType[] = caps.bearerTypes;
-      const features: connection.NetCap[] = caps.networkCap ?? [];
-      if (bearers.includes(connection.NetBearType.BEARER_WIFI) &&
-        !bearers.includes(connection.NetBearType.BEARER_CELLULAR) &&
-        !bearers.includes(connection.NetBearType.BEARER_VPN) &&
-        features.includes(connection.NetCap.NET_CAPABILITY_NOT_METERED) &&
-        (await connection.getDefaultNet()).netId === handle.netId) {
-        return handle.netId;
-      }
-    } catch (err) {
-      hilog.warn(DOMAIN, TAG, 'could not check download network');
-    }
+      const h: connection.NetHandle = await connection.getDefaultNet();
+      if (h.netId <= 0) { return 0; }
+      const caps: connection.NetCapabilities = await connection.getNetCapabilities(h);
+      const b: connection.NetBearType[] = caps.bearerTypes;
+      const f: connection.NetCap[] = caps.networkCap ?? [];
+      if (b.includes(connection.NetBearType.BEARER_WIFI) && !b.includes(connection.NetBearType.BEARER_CELLULAR) &&
+        !b.includes(connection.NetBearType.BEARER_VPN) && f.includes(connection.NetCap.NET_CAPABILITY_NOT_METERED) &&
+        (await connection.getDefaultNet()).netId === h.netId) { return h.netId; }
+    } catch (_err) {}
     return 0;
   }
 
   private async watchNetwork(): Promise<boolean> {
     const epoch: number = this.consent.networkEpoch();
-    if (epoch < 0) {
-      return false;
-    }
+    if (epoch < 0) { return false; }
     try {
       const net: connection.NetConnection = connection.createNetConnection();
-      net.on('netLost', (handle: connection.NetHandle): void => this.pauseStreamsOnNetwork(handle.netId));
+      net.on('netLost', (h: connection.NetHandle): void => this.pauseStreamsOnNetwork(h.netId));
       net.on('netUnavailable', (): void => this.pauseStreamsOnNetwork(0));
-      net.on('netBlockStatusChange', (status: connection.NetBlockStatusInfo): void => {
-        if (status.blocked) {
-          this.pauseStreamsOnNetwork(status.netHandle.netId);
-        }
-      });
+      net.on('netBlockStatusChange', (s: connection.NetBlockStatusInfo): void => { if (s.blocked) { this.pauseStreamsOnNetwork(s.netHandle.netId); } });
       net.on('netAvailable', (): void => this.verifyNetwork());
       net.on('netCapabilitiesChange', (): void => this.verifyNetwork());
-      const ready: boolean = await new Promise<boolean>((resolve: (value: boolean) => void): void => {
+      const ready: boolean = await new Promise<boolean>((resolve: (v: boolean) => void): void => {
         net.register((err: BusinessError): void => resolve(err === undefined || err === null || err.code === 0));
       });
-      if (ready && this.consent.isCurrent(epoch)) {
-        this.network = net;
-        return true;
-      }
-      if (ready) {
-        net.unregister((): void => {});
-      }
+      if (ready && this.consent.isCurrent(epoch)) { this.network = net; return true; }
+      if (ready) { net.unregister((): void => {}); }
       return false;
-    } catch (err) {
-      return false;
-    }
+    } catch (_err) { return false; }
   }
 
   private verifyNetwork(): void {
-    if (!this.consent.allowsNetwork()) {
-      return;
-    }
+    if (!this.consent.allowsNetwork()) { return; }
     const active: Map<string, DownloadRun> = new Map<string, DownloadRun>(this.runs);
     this.wifiNetId().then((netId: number): void => {
       active.forEach((run: DownloadRun, id: string): void => {
-        if (run.netId > 0 && run.netId !== netId && this.runs.get(id) === run) {
-          this.pauseStreamForWifi(id, run);
-        }
+        if (run.netId > 0 && run.netId !== netId && this.runs.get(id) === run) { this.pauseStreamForWifi(id, run); }
       });
     }).catch((): void => {});
   }
 
   private pauseStreamsOnNetwork(netId: number): void {
     this.runs.forEach((run: DownloadRun, id: string): void => {
-      if (run.netId > 0 && (netId === 0 || run.netId === netId)) {
-        this.pauseStreamForWifi(id, run);
-      }
+      if (run.netId > 0 && (netId === 0 || run.netId === netId)) { this.pauseStreamForWifi(id, run); }
     });
   }
 
   private pauseStreamForWifi(id: string, run: DownloadRun): void {
     run.stream?.stop(DownloadErrorKey.WIFI);
-    this.pauseOnNetwork(id, run).catch((): void => {});
+    this.pauseRun(id, DownloadErrorKey.WIFI, run).catch((): void => {});
   }
 
   private checkNetworkConsent(epoch: number): void {
-    if (!this.consent.isCurrent(epoch)) {
-      throw new DownloadFailure(DownloadErrorKey.NETWORK_DISABLED);
-    }
+    if (!this.consent.isCurrent(epoch)) { throw new DownloadFailure(DownloadErrorKey.NETWORK_DISABLED); }
   }
 
   private revokeNetwork(): void {
-    const monitor: connection.NetConnection | undefined = this.network;
-    this.network = undefined;
-    this.networkReady = undefined;
-    if (monitor !== undefined) {
-      try {
-        monitor.unregister((): void => {});
-      } catch (err) {
-        hilog.warn(DOMAIN, TAG, 'download network monitor stop failed');
-      }
-    }
+    const mon: connection.NetConnection | undefined = this.network;
+    this.network = undefined; this.networkReady = undefined;
+    if (mon !== undefined) { try { mon.unregister((): void => {}); } catch (_err) {} }
     const tasks: Promise<boolean>[] = [];
-    this.repo.refs().forEach((record: DownloadRecord): void => {
-      if (record.state === DownloadState.RUNNING || record.state === DownloadState.QUEUED) {
-        this.runs.get(record.id)?.stream?.stop(DownloadErrorKey.NETWORK_DISABLED);
-        tasks.push(this.pauseRun(record.id, DownloadErrorKey.NETWORK_DISABLED).catch((): boolean => false));
+    this.repo.refs().forEach((r: DownloadRecord): void => {
+      if (r.state === DownloadState.RUNNING || r.state === DownloadState.QUEUED) {
+        this.runs.get(r.id)?.stream?.stop(DownloadErrorKey.NETWORK_DISABLED);
+        tasks.push(this.pauseRun(r.id, DownloadErrorKey.NETWORK_DISABLED).catch((): boolean => false));
       }
     });
-    const previous: Promise<void> = this.consentStop ?? Promise.resolve();
-    const stop: Promise<void> = previous.then(async (): Promise<void> => { await Promise.all(tasks); });
+    const stop: Promise<void> = (this.consentStop ?? Promise.resolve()).then(async (): Promise<void> => { await Promise.all(tasks); });
     this.consentStop = stop;
-    stop.then((): void => {
-      if (this.consentStop === stop) {
-        this.consentStop = undefined;
-        this.pump();
-      }
-    });
+    stop.then((): void => { if (this.consentStop === stop) { this.consentStop = undefined; this.pump(); } });
   }
 }

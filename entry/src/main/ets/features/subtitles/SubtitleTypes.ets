@@ -1,11 +1,3 @@
-/**
- * Text-subtitle model shared by the parsers, index and PlayerPage overlay.
- *
- * Everything here is plain data so the parsers remain usable outside ArkUI
- * (unit tests / future taskpool work). Bitmap subtitles (PGS/VobSub) and full
- * libass effects are intentionally out of scope for M1.
- */
-
 export enum SubtitleFormat {
   SRT = 'srt',
   VTT = 'vtt',
@@ -49,15 +41,12 @@ export class SubtitleLimits {
   static readonly OFFSET_STEPS: number[] = [10, 50, 100];
 }
 
-/** One styled fragment inside a subtitle line. */
 export class SubtitleRun {
   text: string = '';
-  /** #RRGGBB or #AARRGGBB; empty means inherit the cue/user color. */
   color: string = '';
   bold: boolean = false;
   italic: boolean = false;
   underline: boolean = false;
-  /** Relative to the base cue font size; ASS \\fs / \\fscx / \\fscy. */
   fontScale: number = 1;
 
   constructor(text: string = '') {
@@ -69,6 +58,9 @@ export class SubtitleLine {
   runs: SubtitleRun[] = [];
 
   plainText(): string {
+    if (this.runs.length === 1) {
+      return this.runs[0].text;
+    }
     let text: string = '';
     for (let i = 0; i < this.runs.length; i++) {
       text += this.runs[i].text;
@@ -77,32 +69,29 @@ export class SubtitleLine {
   }
 }
 
-/** Unified cue for SRT/VTT/ASS/SSA/SMI/MicroDVD/SubViewer. */
 export class SubtitleCue {
   startMs: number = 0;
   endMs: number = 0;
   lines: SubtitleLine[] = [];
   layer: number = 0;
   styleName: string = '';
-  /** ASS \\an value 1..9; 0 means no explicit anchor. */
   anchor: number = 0;
-  /** ASS \\pos, percent of the script/viewport; -1 means unset. */
   posXPct: number = -1;
   posYPct: number = -1;
   align: SubtitleAlign = SubtitleAlign.CENTER;
-  /** Relative font scale from the ASS style / inline tags. */
   fontSizeScale: number = 1;
   color: string = '';
   bold: boolean = false;
   italic: boolean = false;
-  /** Outline/shadow thickness relative to the viewport height; -1 = inherit. */
   outlineRatio: number = -1;
   shadowRatio: number = -1;
-  /** True when complex ASS tags were stripped but the text was kept. */
   simplified: boolean = false;
   rawIndex: number = 0;
 
   plainText(): string {
+    if (this.lines.length === 1) {
+      return this.lines[0].plainText();
+    }
     let text: string = '';
     for (let i = 0; i < this.lines.length; i++) {
       if (i > 0) {
@@ -128,18 +117,31 @@ export class SubtitleTrack {
   warning: string = '';
   sizeBytes: number = 0;
   embeddedIndex: number = -1;
+  /** Lazily built segment-tree max-end index + exact validity-window display cache. */
+  segTree: Float64Array | undefined = undefined;
+  segBase: number = 0;
+  segCueCount: number = -1;
+  cachedDisplay: SubtitleTrackDisplay | undefined = undefined;
+  cachedFromMs: number = 0;
+  cachedUntilMs: number = -1;
+  cachedOffsetMs: number = 0;
+  cachedColor: string = '';
+  cachedMaxLines: number = 0;
 
   ready(): boolean {
     return this.cues.length > 0;
+  }
+
+  invalidateCache(): void {
+    this.cachedDisplay = undefined;
+    this.cachedUntilMs = -1;
   }
 
   meta(): string {
     if (!this.ready()) {
       return '';
     }
-    const parts: string[] = [];
-    parts.push(this.format.toUpperCase());
-    parts.push(this.cues.length + ' 条');
+    const parts: string[] = [this.format.toUpperCase(), this.cues.length + ' 条'];
     if (this.encoding.length > 0) {
       parts.push(this.encoding.toUpperCase());
     }
@@ -151,7 +153,6 @@ export class SubtitleTrack {
 }
 
 export class SubtitleStyleConfig {
-  /** Font size as a percentage of the viewport height. */
   fontScalePct: number = 3.2;
   color: string = '#FFFFFF';
   outline: boolean = true;
@@ -177,7 +178,6 @@ export class SubtitleStyleConfig {
   }
 }
 
-/** A flat span list; line breaks are represented by "\\n" spans. */
 export class SubtitleSpanItem {
   text: string = '';
   color: string = '';
@@ -206,12 +206,16 @@ export class SubtitleTrackDisplay {
   shadowRatio: number = -1;
   cueStartMs: number = -1;
   cueEndMs: number = -1;
+  private cachedSig: string | undefined = undefined;
 
   hasText(): boolean {
     return this.spans.length > 0;
   }
 
   signature(): string {
+    if (this.cachedSig !== undefined) {
+      return this.cachedSig;
+    }
     let text: string = '';
     for (let i = 0; i < this.spans.length; i++) {
       const span: SubtitleSpanItem = this.spans[i];
@@ -219,10 +223,11 @@ export class SubtitleTrackDisplay {
         (span.italic ? 'i' : '') + (span.underline ? 'u' : '') +
         span.fontScale.toFixed(2) + ';';
     }
-    return text + '#' + this.lineCount + '#' + this.align + '#' + this.color + '#' +
+    this.cachedSig = text + '#' + this.lineCount + '#' + this.align + '#' + this.color + '#' +
       this.fontScale.toFixed(2) + '#' + this.anchor + '#' + this.posXPct.toFixed(1) +
       ',' + this.posYPct.toFixed(1) + '#' + this.outlineRatio.toFixed(3) + '#' +
       this.shadowRatio.toFixed(3) + '#' + this.cueStartMs;
+    return this.cachedSig;
   }
 }
 
@@ -243,35 +248,6 @@ export class SubtitleTrackStatus {
   encoding: string = '';
   cueCount: number = 0;
   embeddedIndex: number = -1;
-}
-
-export class SubtitleDemo {
-  id: string = '';
-  rawfile: string = '';
-  label: string = '';
-  detail: string = '';
-
-  constructor(id: string, rawfile: string, label: string, detail: string) {
-    this.id = id;
-    this.rawfile = rawfile;
-    this.label = label;
-    this.detail = detail;
-  }
-}
-
-export class SubtitleDemoFiles {
-  static readonly ALL: SubtitleDemo[] = [
-    new SubtitleDemo('srt', 'subtitle_demo.srt', '示例 SRT', 'UTF-8 · 主字幕'),
-    new SubtitleDemo('vtt', 'subtitle_secondary.vtt', '示例 VTT', 'UTF-8 · 副字幕'),
-    new SubtitleDemo('ass', 'subtitle_demo.ass', '示例 ASS', '颜色/位置/描边'),
-    new SubtitleDemo('smi', 'subtitle_demo.smi', '示例 SMI', '同步/类样式'),
-    new SubtitleDemo('sub', 'subtitle_demo.sub', '示例 SUB', 'MicroDVD 帧率'),
-    new SubtitleDemo('gbk', 'subtitle_gbk.srt', 'GBK 编码', '中文编码识别'),
-    new SubtitleDemo('big5', 'subtitle_big5.smi', 'Big5 编码', '繁中编码识别'),
-    new SubtitleDemo('utf16le', 'subtitle_utf16le.vtt', 'UTF-16LE', 'BOM 编码识别'),
-    new SubtitleDemo('utf16be', 'subtitle_utf16be.srt', 'UTF-16BE', 'BOM 编码识别'),
-    new SubtitleDemo('long', 'subtitle_long.srt', '长文本/重叠', '换行与截断')
-  ];
 }
 
 export class SubtitlePrefKeys {

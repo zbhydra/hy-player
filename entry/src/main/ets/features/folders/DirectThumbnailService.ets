@@ -1,21 +1,22 @@
 import { fileIo as fs, fileUri } from '@kit.CoreFileKit';
 import { media } from '@kit.MediaKit';
 import { MediaEntry, MediaType, MetadataUpdate } from '../../data/LibraryRepository';
-import { readMediaDetails, writeAlbumCover, writeVideoFrame } from '../library/ThumbnailRenderer';
+import { writeAlbumCover, writeVideoFrame } from '../library/ThumbnailRenderer';
 import { DirectMediaFile, directMediaId } from './DirectMedia';
 
 const MAX_CACHED: number = 1000;
+const MAX_FAILED: number = 2000;
+const WORKER_COUNT: number = 3;
+const PRUNE_EVERY_RENDERS: number = 64;
 
-/** The file is no longer the scanned one. Not a decoding failure. */
-class ThumbnailSkipped extends Error {
-}
+class ThumbnailSkipped extends Error {}
 
 class ThumbnailJob {
   file: DirectMediaFile;
   target: string;
   callbacks: Set<(uri: string) => void> = new Set<(uri: string) => void>();
-  /** The running attempt lost its last row; it must not count as a failure. */
   cancelled: boolean = false;
+  inFlight: boolean = false;
 
   constructor(file: DirectMediaFile, target: string) {
     this.file = file;
@@ -23,7 +24,7 @@ class ThumbnailJob {
   }
 }
 
-/** Renders covers one at a time for rows on screen. The results live in the app cache. */
+/** Renders covers concurrently for visible rows with O(1) disk-hit fast path and deferred pruning. */
 export class DirectThumbnailService {
   private static value: DirectThumbnailService = new DirectThumbnailService();
 
@@ -33,33 +34,36 @@ export class DirectThumbnailService {
 
   private dir: string = '';
   private jobs: Map<string, ThumbnailJob> = new Map<string, ThumbnailJob>();
+  private cachedPaths: Set<string> = new Set<string>();
   private failed: Set<string> = new Set<string>();
-  private running: boolean = false;
+  private activeWorkers: number = 0;
   private visible: boolean = false;
   private foreground: boolean = true;
   private covered: boolean = false;
+  private rendersSincePrune: number = 0;
+  private pruning: boolean = false;
+  private pruneTimer: number = -1;
 
-  /** Covers are rendered only while the list is on screen, never behind playback. */
   setVisible(visible: boolean): void {
     this.visible = visible;
-    this.run();
+    this.pump();
   }
 
   setForeground(foreground: boolean): void {
     this.foreground = foreground;
-    this.run();
+    this.pump();
   }
 
-  /** True while something, such as the full-screen inline player, covers the list. */
   setCovered(covered: boolean): void {
     this.covered = covered;
-    this.run();
+    this.pump();
   }
 
   private get paused(): boolean {
     return this.covered || !this.visible || !this.foreground;
   }
 
+  /** Fast, non-blocking startup init: defers directory indexing & pruning past first frame. */
   initSync(cacheDir: string): void {
     if (this.dir.length > 0) {
       return;
@@ -70,16 +74,34 @@ export class DirectThumbnailService {
         fs.mkdirSync(dir);
       }
       this.dir = dir;
-      this.prune();
-    } catch (err) {
+      this.schedulePrune(1500);
+    } catch (_err) {
       // Rows keep their placeholder.
     }
   }
 
-  /** Returns a cancel function. The callback receives an image URI, or is never called. */
+  /** Called by CacheService when app cache is wiped so the directory heals instead of failing permanently. */
+  onCacheCleared(): void {
+    this.cachedPaths.clear();
+    this.failed.clear();
+    if (this.dir.length > 0) {
+      try {
+        if (!fs.accessSync(this.dir)) {
+          fs.mkdirSync(this.dir);
+        }
+      } catch (_err) {
+        // Recreated lazily on next render.
+      }
+    }
+  }
+
   request(file: DirectMediaFile, callback: (uri: string) => void): () => void {
     const target: string = this.targetFor(file);
     if (target.length === 0 || this.failed.has(target)) {
+      return (): void => {};
+    }
+    if (this.cachedPaths.has(target)) {
+      callback(fileUri.getUriFromPath(target));
       return (): void => {};
     }
     let job: ThumbnailJob | undefined = this.jobs.get(target);
@@ -89,7 +111,7 @@ export class DirectThumbnailService {
     }
     const active: ThumbnailJob = job;
     active.callbacks.add(callback);
-    this.run();
+    this.pump();
     return (): void => {
       active.callbacks.delete(callback);
       if (active.callbacks.size === 0) {
@@ -103,65 +125,114 @@ export class DirectThumbnailService {
       this.dir + '/' + directMediaId(file.location + '|' + file.size + '|' + file.mtime) + '.webp';
   }
 
-  private async run(): Promise<void> {
-    if (this.running) {
-      return;
-    }
-    this.running = true;
-    try {
-      while (this.jobs.size > 0 && !this.paused) {
-        const job: ThumbnailJob = Array.from(this.jobs.values())[0];
-        if (job.callbacks.size === 0) {
-          this.jobs.delete(job.target);
-          continue;
-        }
-        job.cancelled = false;
-        let interrupted: boolean = false;
-        const wanted = (): boolean => {
-          interrupted = interrupted || job.cancelled || this.paused;
-          return !interrupted;
-        };
-        let uri: string = '';
-        let skipped: boolean = false;
-        try {
-          if (await fs.access(job.target) || (await this.renderVerified(job.file, job.target, wanted)).length > 0) {
-            uri = fileUri.getUriFromPath(job.target);
-          }
-        } catch (err) {
-          // Recorded below unless the attempt was interrupted or skipped.
-          skipped = err instanceof ThumbnailSkipped;
-        }
-        if (skipped) {
-          this.jobs.delete(job.target);
-          continue;
-        }
-        if (uri.length === 0 && !wanted()) {
-          // Paused work resumes later; a row that came back gets another attempt.
-          continue;
-        }
-        this.jobs.delete(job.target);
-        if (uri.length === 0) {
-          this.failed.add(job.target);
-        } else {
-          for (const callback of Array.from(job.callbacks)) {
-            callback(uri);
-          }
-        }
+  private nextPendingJob(): ThumbnailJob | undefined {
+    for (const job of this.jobs.values()) {
+      if (!job.inFlight) {
+        return job;
       }
-    } finally {
-      this.running = false;
+    }
+    return undefined;
+  }
+
+  private pump(): void {
+    while (!this.paused && this.activeWorkers < WORKER_COUNT && this.nextPendingJob() !== undefined) {
+      this.activeWorkers++;
+      this.workerLoop().finally((): void => {
+        this.activeWorkers--;
+        if (!this.paused && this.nextPendingJob() !== undefined) {
+          this.pump();
+        }
+      });
     }
   }
 
-  /** A cached cover always belongs to the size and time in its name. */
+  private async workerLoop(): Promise<void> {
+    while (!this.paused) {
+      const job: ThumbnailJob | undefined = this.nextPendingJob();
+      if (job === undefined) {
+        return;
+      }
+      if (job.callbacks.size === 0) {
+        this.jobs.delete(job.target);
+        continue;
+      }
+      job.inFlight = true;
+      job.cancelled = false;
+      let interrupted: boolean = false;
+      const wanted = (): boolean => {
+        interrupted = interrupted || job.cancelled || this.paused;
+        return !interrupted;
+      };
+      let uri: string = '';
+      let skipped: boolean = false;
+      try {
+        if (await fs.access(job.target)) {
+          this.cachedPaths.add(job.target);
+          uri = fileUri.getUriFromPath(job.target);
+        } else if ((await this.renderVerified(job.file, job.target, wanted)).length > 0) {
+          this.cachedPaths.add(job.target);
+          uri = fileUri.getUriFromPath(job.target);
+          this.rendersSincePrune++;
+          if (this.rendersSincePrune >= PRUNE_EVERY_RENDERS) {
+            this.rendersSincePrune = 0;
+            this.schedulePrune(100);
+          }
+        }
+      } catch (err) {
+        skipped = err instanceof ThumbnailSkipped;
+      } finally {
+        job.inFlight = false;
+      }
+      if (skipped) {
+        this.jobs.delete(job.target);
+        continue;
+      }
+      if (uri.length === 0 && !wanted()) {
+        continue;
+      }
+      this.jobs.delete(job.target);
+      if (uri.length === 0) {
+        this.recordFailure(job.target);
+      } else {
+        for (const callback of Array.from(job.callbacks)) {
+          callback(uri);
+        }
+      }
+    }
+  }
+
+  private recordFailure(target: string): void {
+    if (this.failed.size >= MAX_FAILED) {
+      const oldest: string | undefined = this.failed.values().next().value;
+      if (oldest !== undefined) {
+        this.failed.delete(oldest);
+      }
+    }
+    this.failed.add(target);
+  }
+
+  private async ensureCacheDir(): Promise<void> {
+    if (this.dir.length === 0) {
+      return;
+    }
+    try {
+      if (!await fs.access(this.dir)) {
+        await fs.mkdir(this.dir, true);
+      }
+    } catch (_err) {
+      // Write below will surface real I/O errors.
+    }
+  }
+
   private async renderVerified(file: DirectMediaFile, target: string, wanted: () => boolean): Promise<string> {
+    await this.ensureCacheDir();
     const result: string = await this.render(file, target, wanted);
     if (result.length > 0) {
       let same: boolean = false;
       try {
         const info: fs.Stat = await fs.stat(file.location);
         same = info.size === file.size && info.mtime === file.mtime;
-      } catch (err) {
+      } catch (_err) {
         same = false;
       }
       if (!same) {
@@ -180,42 +251,83 @@ export class DirectThumbnailService {
       if (size !== file.size || info.mtime !== file.mtime) {
         throw new ThumbnailSkipped();
       }
-      const update: MetadataUpdate = new MetadataUpdate();
-      const dup: fs.File = fs.dup(source.fd);
-      try {
-        const extractor: media.AVMetadataExtractor = await media.createAVMetadataExtractor();
+      if (file.mediaType === MediaType.AUDIO) {
+        const dup: fs.File = fs.dup(source.fd);
         try {
-          const descriptor: media.AVFileDescriptor = { fd: dup.fd, offset: 0, length: size };
-          extractor.fdSrc = descriptor;
-          await readMediaDetails(extractor, update);
-          if (file.mediaType === MediaType.AUDIO) {
+          const extractor: media.AVMetadataExtractor = await media.createAVMetadataExtractor();
+          try {
+            const descriptor: media.AVFileDescriptor = { fd: dup.fd, offset: 0, length: size };
+            extractor.fdSrc = descriptor;
             return wanted() ? await writeAlbumCover(extractor, false, target, wanted) : '';
+          } finally {
+            await extractor.release().catch((): void => {});
           }
         } finally {
-          await extractor.release().catch((): void => {});
+          await fs.close(dup).catch((): void => {});
         }
-      } finally {
-        await fs.close(dup).catch((): void => {});
       }
-      return wanted() ? await writeVideoFrame(source, size, new MediaEntry(), update, false, target, wanted) : '';
+      return wanted() ?
+        await writeVideoFrame(source, size, new MediaEntry(), new MetadataUpdate(), false, target, wanted) : '';
     } finally {
       await fs.close(source).catch((): void => {});
     }
   }
 
-  private prune(): void {
-    const names: string[] = fs.listFileSync(this.dir);
-    if (names.length <= MAX_CACHED) {
+  private schedulePrune(delayMs: number): void {
+    if (this.pruneTimer >= 0 || this.dir.length === 0) {
       return;
     }
-    const paths: string[] = names.map((name: string): string => this.dir + '/' + name);
-    const times: Map<string, number> = new Map<string, number>();
-    for (const path of paths) {
-      times.set(path, fs.statSync(path).mtime);
+    this.pruneTimer = setTimeout((): void => {
+      this.pruneTimer = -1;
+      this.pruneAsync().catch((): void => {});
+    }, delayMs);
+  }
+
+  private async pruneAsync(): Promise<void> {
+    if (this.pruning || this.dir.length === 0) {
+      return;
     }
-    paths.sort((a: string, b: string): number => (times.get(a) ?? 0) - (times.get(b) ?? 0));
-    for (const path of paths.slice(0, paths.length - MAX_CACHED / 2)) {
-      fs.unlinkSync(path);
+    this.pruning = true;
+    try {
+      let names: string[] = [];
+      try {
+        names = await fs.listFile(this.dir);
+      } catch (_err) {
+        return;
+      }
+      const nextCached: Set<string> = new Set<string>();
+      for (let i = 0; i < names.length; i++) {
+        if (names[i].endsWith('.webp')) {
+          nextCached.add(this.dir + '/' + names[i]);
+        }
+      }
+      this.cachedPaths = nextCached;
+      if (names.length <= MAX_CACHED) {
+        return;
+      }
+      const timed: Array<[string, number]> = [];
+      for (let i = 0; i < names.length; i++) {
+        const path: string = this.dir + '/' + names[i];
+        try {
+          const st: fs.Stat = await fs.lstat(path);
+          timed.push([path, st.mtime]);
+        } catch (_err) {
+          this.cachedPaths.delete(path);
+        }
+      }
+      timed.sort((a: [string, number], b: [string, number]): number => a[1] - b[1]);
+      const evictCount: number = Math.max(0, timed.length - Math.floor(MAX_CACHED / 2));
+      for (let i = 0; i < evictCount; i++) {
+        const path: string = timed[i][0];
+        try {
+          await fs.unlink(path);
+          this.cachedPaths.delete(path);
+        } catch (_err) {
+          // Ignore races with cache clearing or concurrent deletion.
+        }
+      }
+    } finally {
+      this.pruning = false;
     }
   }
 }

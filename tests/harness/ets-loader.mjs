@@ -51,7 +51,27 @@ export function createOhosEnv(options = {}) {
   let fakeNowOffset = 0;
   let ioDelayMs = options.ioDelayMs || 0;
   let failNextWrite = false;
-  let fsCallCounts = { stat: 0, lstat: 0, listFile: 0, read: 0, write: 0, open: 0, access: 0 };
+  let freeBytes = options.freeBytes ?? (4 * 1024 * 1024 * 1024);
+  let failFreeSize = false;
+  let httpHandler = null;
+  let rcpHandler = null;
+  let pickerSaveHandler = null;
+  let avPlayerFactory = null;
+  let avImageGenFactory = null;
+  let surfacePixelMapHandler = null;
+  let capabilityReport = { error: '', codecs: [] };
+  let powerMode = 600;
+  let ringerMode = 2;
+  let streamMuted = false;
+  let streamVolume = 8;
+  let netCapabilities = { bearerTypes: [1] }; // WIFI=1
+  let netAddresses = [{ address: '192.168.1.50' }];
+  const sharedRecords = [];
+  const avSessionLog = { metadata: [], states: [], commands: {} };
+  const bgTaskLog = { starts: 0, stops: 0, running: false };
+  const assetLog = [];
+  const avPlayers = [];
+  let fsCallCounts = { stat: 0, lstat: 0, listFile: 0, read: 0, write: 0, open: 0, access: 0, unlink: 0 };
 
   const delay = () => (ioDelayMs > 0 ? new Promise((r) => setTimeout(r, ioDelayMs)) : Promise.resolve());
 
@@ -78,7 +98,8 @@ export function createOhosEnv(options = {}) {
     READ_WRITE: 0o2,
     CREATE: 0o100,
     TRUNC: 0o1000,
-    APPEND: 0o2000
+    APPEND: 0o2000,
+    NOFOLLOW: 0o400000
   };
 
   const toNodeFlags = (mode = 0) => {
@@ -121,9 +142,13 @@ export function createOhosEnv(options = {}) {
       await delay();
       try { await fs.promises.mkdir(p, { recursive }); } catch (e) { throw wrapFsError(e); }
     },
-    readTextSync(p) {
+    readTextSync(p, opts) {
       fsCallCounts.read++;
-      try { return fs.readFileSync(p, 'utf8'); } catch (e) { throw wrapFsError(e); }
+      try {
+        const text = fs.readFileSync(p, 'utf8');
+        if (opts && typeof opts.length === 'number') return text.slice(0, opts.length);
+        return text;
+      } catch (e) { throw wrapFsError(e); }
     },
     async readText(p) {
       fsCallCounts.read++;
@@ -204,6 +229,7 @@ export function createOhosEnv(options = {}) {
       fileIo.renameSync(oldP, newP);
     },
     unlinkSync(p) {
+      fsCallCounts.unlink++;
       try { fs.unlinkSync(p); } catch (e) { throw wrapFsError(e); }
     },
     async unlink(p) {
@@ -211,7 +237,14 @@ export function createOhosEnv(options = {}) {
       fileIo.unlinkSync(p);
     },
     copyFileSync(src, dst) {
-      try { fs.copyFileSync(src, dst); } catch (e) { throw wrapFsError(e); }
+      try {
+        if (typeof dst === 'number') {
+          const buf = fs.readFileSync(src);
+          fs.writeSync(dst, buf, 0, buf.length);
+        } else {
+          fs.copyFileSync(src, dst);
+        }
+      } catch (e) { throw wrapFsError(e); }
     },
     async copyFile(src, dst) {
       await delay();
@@ -470,11 +503,14 @@ export function createOhosEnv(options = {}) {
           const attrStr = sp < 0 ? '' : body.slice(sp + 1);
           depth++;
           if (tokCb && !tokCb(EventType.START_TAG, makeInfo(depth, name, '', selfClose))) return;
-          if (attrCb && attrStr.length > 0) {
+          const attrWithTagCb = opts.attributeWithTagCallbackFunction;
+          if ((attrCb || attrWithTagCb) && attrStr.length > 0) {
             const re = /([A-Za-z0-9_.:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
             let m;
             while ((m = re.exec(attrStr)) !== null) {
-              if (!attrCb(m[1], decodeEnt(m[2] ?? m[3] ?? ''))) return;
+              const val = decodeEnt(m[2] ?? m[3] ?? '');
+              if (attrCb && !attrCb(m[1], val)) return;
+              if (attrWithTagCb && !attrWithTagCb(name, m[1], val)) return;
             }
           }
           if (selfClose) {
@@ -496,9 +532,148 @@ export function createOhosEnv(options = {}) {
     }
   };
 
+  const makeFakeAVPlayer = () => {
+    const listeners = new Map();
+    const calls = { setMimeType: [], seek: [], play: 0, pause: 0, prepare: 0, reset: 0, stop: 0, release: 0, setVolume: [], setSurfaceId: [], selectTrack: [], deselectTrack: [], addSubtitle: [] };
+    let _surfaceId = '';
+    let _url = '';
+    let _fdSrc = null;
+    let _dataSrc = null;
+    let _mediaSource = null;
+    const p = {
+      id: avPlayers.length + 1,
+      state: 'idle',
+      currentTime: 0,
+      duration: 60000,
+      width: 1920,
+      height: 1080,
+      released: false,
+      calls,
+      tracks: [
+        { track_index: 0, track_type: 1, codec_mime: 'video/avc', width: 1920, height: 1080, frame_rate: 2997 },
+        { track_index: 1, track_type: 0, codec_mime: 'audio/mp4a-latm', language: 'en', sample_rate: 48000, channel_count: 2 }
+      ],
+      on(ev, cb) {
+        if (!listeners.has(ev)) listeners.set(ev, []);
+        listeners.get(ev).push(cb);
+      },
+      off(ev, cb) {
+        if (!listeners.has(ev)) return;
+        if (!cb) listeners.delete(ev);
+        else listeners.set(ev, listeners.get(ev).filter((x) => x !== cb));
+      },
+      emit(ev, ...args) {
+        const list = (listeners.get(ev) || []).slice();
+        for (const cb of list) cb(...args);
+      },
+      get surfaceId() { return _surfaceId; },
+      set surfaceId(v) { _surfaceId = v; calls.setSurfaceId.push(v); },
+      get url() { return _url; },
+      set url(v) {
+        _url = v;
+        if (v) { p.state = 'initialized'; queueMicrotask(() => p.emit('stateChange', 'initialized', 0)); }
+      },
+      get fdSrc() { return _fdSrc; },
+      set fdSrc(v) {
+        _fdSrc = v;
+        if (v) { p.state = 'initialized'; queueMicrotask(() => p.emit('stateChange', 'initialized', 0)); }
+      },
+      get dataSrc() { return _dataSrc; },
+      set dataSrc(v) {
+        _dataSrc = v;
+        if (v) { p.state = 'initialized'; queueMicrotask(() => p.emit('stateChange', 'initialized', 0)); }
+      },
+      async setMediaSource(ms) {
+        _mediaSource = ms;
+        p.state = 'initialized';
+        queueMicrotask(() => p.emit('stateChange', 'initialized', 0));
+      },
+      async prepare() {
+        calls.prepare++;
+        p.state = 'prepared';
+        p.emit('stateChange', 'prepared', 0);
+      },
+      async play() {
+        calls.play++;
+        p.state = 'playing';
+        p.emit('stateChange', 'playing', 0);
+      },
+      async pause() {
+        calls.pause++;
+        p.state = 'paused';
+        p.emit('stateChange', 'paused', 0);
+      },
+      async stop() {
+        calls.stop++;
+        p.state = 'stopped';
+        p.emit('stateChange', 'stopped', 0);
+      },
+      async reset() {
+        calls.reset++;
+        p.state = 'idle';
+        p.emit('stateChange', 'idle', 0);
+      },
+      async release() {
+        calls.release++;
+        p.released = true;
+        p.state = 'released';
+        p.emit('stateChange', 'released', 0);
+      },
+      seek(ms, mode) {
+        calls.seek.push({ ms, mode });
+        p.currentTime = ms;
+        queueMicrotask(() => p.emit('seekDone', ms));
+      },
+      setSpeed() {},
+      setVolume(v) { calls.setVolume.push(v); },
+      async getTrackDescription() { return p.tracks; },
+      async getSelectedTracks() { return [0, 1]; },
+      async selectTrack(idx) { calls.selectTrack.push(idx); },
+      async deselectTrack(idx) { calls.deselectTrack.push(idx); },
+      async addSubtitleFromFd(fd, off, len) { calls.addSubtitle.push({ fd, off, len }); },
+      async addSubtitleFromUrl(u) { calls.addSubtitle.push({ url: u }); }
+    };
+    avPlayers.push(p);
+    return p;
+  };
+
   const kits = {
-    '@kit.CoreFileKit': { fileIo, fileUri, fileShare, picker: { DocumentSelectMode: { FOLDER: 1, FILE: 0 }, DocumentSelectOptions: class {}, DocumentViewPicker: class {} } },
-    '@kit.PerformanceAnalysisKit': { hilog },
+    '@kit.CoreFileKit': {
+      fileIo,
+      fileUri,
+      fileShare,
+      hash: {
+        async hash(filePath, alg) {
+          const data = fs.readFileSync(filePath);
+          return crypto.createHash(alg.toLowerCase()).update(data).digest('hex');
+        }
+      },
+      statfs: {
+        async getFreeSize(_p) {
+          if (failFreeSize) throw makeErr(13900001, 'statfs failed');
+          return freeBytes;
+        },
+        getFreeSizeSync(_p) {
+          if (failFreeSize) throw makeErr(13900001, 'statfs failed');
+          return freeBytes;
+        }
+      },
+      picker: {
+        DocumentSelectMode: { FOLDER: 1, FILE: 0 },
+        DocumentSelectOptions: class {},
+        DocumentSaveOptions: class {},
+        DocumentViewPicker: class {
+          async save(opts) {
+            if (pickerSaveHandler) return pickerSaveHandler(opts);
+            return [];
+          }
+        }
+      }
+    },
+    '@kit.PerformanceAnalysisKit': {
+      hilog,
+      hidebug: { getPss: () => 102400n, getAppVss: () => 204800n }
+    },
     '@kit.BasicServicesKit': {
       BusinessError: Error,
       deviceInfo: { deviceType: 'phone', sdkApiVersion: 26, marketName: 'Test', osFullName: 'HarmonyOS' },
@@ -507,7 +682,18 @@ export function createOhosEnv(options = {}) {
         getUptime: () => Date.now() + fakeNowOffset
       },
       batteryInfo: { batterySOC: 80, chargingStatus: 1 },
-      thermal: { getLevel: () => 0 }
+      thermal: { getLevel: () => 0 },
+      power: {
+        DevicePowerMode: { MODE_NORMAL: 600, MODE_POWER_SAVE: 601, MODE_PERFORMANCE: 602, MODE_EXTREME_POWER_SAVE: 603 },
+        getPowerMode: () => powerMode
+      },
+      pasteboard: { createData: () => ({}), getSystemPasteboard: () => ({ setData: async () => {} }) },
+      zlib: {
+        CompressLevel: { COMPRESS_LEVEL_DEFAULT_COMPRESSION: 0 },
+        MemLevel: { MEM_LEVEL_DEFAULT: 0 },
+        CompressStrategy: { COMPRESS_STRATEGY_DEFAULT_STRATEGY: 0 },
+        async compressFile(src, dst) { fs.copyFileSync(src, dst); }
+      }
     },
     '@kit.ArkTS': {
       util,
@@ -543,6 +729,9 @@ export function createOhosEnv(options = {}) {
         getPreferencesSync: (_ctx, opts) => makePrefs(opts.name),
         getPreferences: async (_ctx, opts) => makePrefs(opts.name)
       },
+      uniformTypeDescriptor: {
+        UniformDataType: { VIDEO: 'general.video', AUDIO: 'general.audio' }
+      },
       relationalStore: {
         SecurityLevel: { S1: 1, S2: 2, S3: 3 },
         TransactionType: { DEFERRED: 0, IMMEDIATE: 1, EXCLUSIVE: 2 },
@@ -551,6 +740,13 @@ export function createOhosEnv(options = {}) {
     },
     '@kit.AbilityKit': {
       common: {},
+      bundleManager: { BundleFlag: { GET_BUNDLE_INFO_DEFAULT: 0 }, getBundleInfoForSelfSync: () => ({ versionName: '1.0.0', versionCode: 1 }) },
+      wantAgent: {
+        OperationType: { START_ABILITY: 2 },
+        WantAgentFlags: { UPDATE_PRESENT_FLAG: 1 },
+        async getWantAgent(info) { return { info }; }
+      },
+      wantConstant: { Flags: { FLAG_AUTH_READ_URI_PERMISSION: 1 } },
       ConfigurationConstant: { ColorMode: { COLOR_MODE_NOT_SET: -1, COLOR_MODE_DARK: 0, COLOR_MODE_LIGHT: 1 } },
       AbilityConstant: { MemoryLevel: { MEMORY_LEVEL_MODERATE: 0, MEMORY_LEVEL_LOW: 1, MEMORY_LEVEL_CRITICAL: 2 } },
       UIAbility: class {}
@@ -564,70 +760,256 @@ export function createOhosEnv(options = {}) {
           SPEED_FORWARD_2_00_X: 6, SPEED_FORWARD_0_25_X: 7, SPEED_FORWARD_3_00_X: 8
         },
         SeekMode: { SEEK_NEXT_SYNC: 0, SEEK_PREV_SYNC: 1, SEEK_CLOSEST: 2 },
+        StateChangeReason: { USER: 1, BACKGROUND: 2 },
+        VideoScaleType: { VIDEO_SCALE_TYPE_FIT: 0, VIDEO_SCALE_TYPE_FIT_CROP: 1, VIDEO_SCALE_TYPE_SCALED_ASPECT: 2 },
         BufferingInfoType: { BUFFERING_START: 1, BUFFERING_END: 2, BUFFERING_PERCENT: 3, CACHED_DURATION: 4 },
         MediaType: { MEDIA_TYPE_AUD: 0, MEDIA_TYPE_VID: 1, MEDIA_TYPE_SUBTITLE: 2 },
+        AVMimeTypes: { APPLICATION_M3U8: 'application/m3u8' },
+        AVImageQueryOptions: { AV_IMAGE_QUERY_CLOSEST_SYNC: 3 },
         MediaDescriptionKey: {
           MD_KEY_TRACK_INDEX: 'track_index', MD_KEY_TRACK_TYPE: 'track_type',
           MD_KEY_CODEC_MIME: 'codec_mime', MD_KEY_LANGUAGE: 'language',
           MD_KEY_TITLE: 'title', MD_KEY_WIDTH: 'width', MD_KEY_HEIGHT: 'height',
-          MD_KEY_BITRATE: 'bitrate', MD_KEY_SAMPLE_RATE: 'sample_rate', MD_KEY_CHANNEL_COUNT: 'channel_count'
+          MD_KEY_BITRATE: 'bitrate', MD_KEY_SAMPLE_RATE: 'sample_rate',
+          MD_KEY_CHANNEL_COUNT: 'channel_count', MD_KEY_FRAME_RATE: 'frame_rate',
+          MD_KEY_SAMPLE_DEPTH: 'sample_depth', MD_KEY_HDR_TYPE: 'hdr_type',
+          MD_KEY_ORIGINAL_WIDTH: 'original_width', MD_KEY_ORIGINAL_HEIGHT: 'original_height'
         },
         LoadingRequestError: {
           LOADING_ERROR_SUCCESS: 0, LOADING_ERROR_NOT_READY: 1, LOADING_ERROR_NO_RESOURCE: 2,
           LOADING_ERROR_INVAILD_HANDLE: 3, LOADING_ERROR_ACCESS_DENIED: 4,
           LOADING_ERROR_ACCESS_TIMEOUT: 5, LOADING_ERROR_AUTHORIZE_FAILED: 6
+        },
+        createMediaSourceWithUrl(u, hdrs) {
+          const mimeCalls = [];
+          return {
+            url: u,
+            headers: hdrs,
+            mimeCalls,
+            setMimeType(m) { mimeCalls.push(m); },
+            setMediaResourceLoaderDelegate(d) { this.delegate = d; }
+          };
+        },
+        async createAVPlayer() {
+          if (avPlayerFactory) return avPlayerFactory(makeFakeAVPlayer);
+          return makeFakeAVPlayer();
+        },
+        async createAVImageGenerator() {
+          if (avImageGenFactory) return avImageGenFactory();
+          return {
+            fdSrc: null,
+            released: false,
+            async fetchFrameByTime(tUs) {
+              return { tUs, released: false, release() { this.released = true; } };
+            },
+            async release() { this.released = true; }
+          };
         }
       }
     },
-    '@kit.AudioKit': { audio: { InterruptHint: { INTERRUPT_HINT_PAUSE: 2, INTERRUPT_HINT_STOP: 3, INTERRUPT_HINT_RESUME: 1, INTERRUPT_HINT_DUCK: 4, INTERRUPT_HINT_UNDUCK: 5 } } },
+    '@kit.AudioKit': {
+      audio: {
+        DEFAULT_VOLUME_GROUP_ID: 0,
+        AudioRingMode: { RINGER_MODE_SILENT: 0, RINGER_MODE_VIBRATE: 1, RINGER_MODE_NORMAL: 2 },
+        StreamUsage: { STREAM_USAGE_MUSIC: 1 },
+        InterruptForceType: { INTERRUPT_FORCE: 0, INTERRUPT_SHARE: 1 },
+        InterruptHint: { INTERRUPT_HINT_PAUSE: 2, INTERRUPT_HINT_STOP: 3, INTERRUPT_HINT_RESUME: 1, INTERRUPT_HINT_DUCK: 4, INTERRUPT_HINT_UNDUCK: 5 },
+        getAudioManager: () => ({
+          getVolumeManager: () => ({
+            getVolumeGroupManagerSync: () => ({ getRingerModeSync: () => ringerMode }),
+            isSystemMutedForStream: () => streamMuted,
+            getVolumeByStream: () => streamVolume
+          })
+        })
+      }
+    },
     '@kit.NetworkKit': {
-      http: { RequestMethod: { GET: 'GET', POST: 'POST', HEAD: 'HEAD', OPTIONS: 'OPTIONS', PUT: 'PUT', DELETE: 'DELETE' }, HttpDataType: { STRING: 0, ARRAY_BUFFER: 2 }, createHttp: () => { throw makeErr(2300000, 'HTTP disabled in unit harness'); } },
-      socket: {},
-      connection: { getDefaultNetSync: () => ({ netId: 0 }) }
+      http: {
+        RequestMethod: { GET: 'GET', POST: 'POST', HEAD: 'HEAD', OPTIONS: 'OPTIONS', PUT: 'PUT', DELETE: 'DELETE' },
+        HttpDataType: { STRING: 0, ARRAY_BUFFER: 2 },
+        createHttp: () => ({
+          _listeners: new Map(),
+          on(ev, cb) { this._listeners.set(ev, cb); },
+          off(ev) { this._listeners.delete(ev); },
+          async request(u, opts) {
+            if (httpHandler) return httpHandler(u, opts, this);
+            throw makeErr(2300000, 'HTTP disabled in unit harness');
+          },
+          async requestInStream(u, opts) {
+            if (httpHandler) return httpHandler(u, opts, this, true);
+            throw makeErr(2300000, 'HTTP stream disabled in unit harness');
+          },
+          destroy() {}
+        })
+      },
+      socket: {
+        constructTCPSocketServerInstance: () => ({ on() {}, off() {}, async listen() {}, async close() {} }),
+        constructUDPSocketInstance: () => ({ on() {}, off() {}, async bind() {}, async send() {}, async close() {} })
+      },
+      connection: {
+        NetBearType: { BEARER_CELLULAR: 0, BEARER_WIFI: 1, BEARER_ETHERNET: 3 },
+        NetCap: { NET_CAPABILITY_NOT_METERED: 11, NET_CAPABILITY_INTERNET: 12 },
+        getDefaultNetSync: () => ({ netId: 100 }),
+        getNetCapabilitiesSync: () => netCapabilities,
+        getConnectionPropertiesSync: () => ({ linkAddresses: netAddresses.map((a) => ({ address: a })) }),
+        createNetConnection: () => ({ on() {}, off() {}, register(cb) { if (cb) cb(undefined); }, unregister(cb) { if (cb) cb(undefined); } })
+      }
     },
     '@kit.AssetStoreKit': {
       asset: {
-        Tag: { ALIAS: 1, SECRET: 2, ACCESSIBILITY: 3, RETURN_TYPE: 4, REQUIRE_PASSWORD_SET: 5 },
-        Accessibility: { DEVICE_FIRST_UNLOCKED: 1 },
+        Tag: { ALIAS: 1, SECRET: 2, ACCESSIBILITY: 3, RETURN_TYPE: 4, REQUIRE_PASSWORD_SET: 5, SYNC_TYPE: 6, CONFLICT_RESOLUTION: 7, DATA_LABEL_CRITICAL_1: 8 },
+        Accessibility: { DEVICE_FIRST_UNLOCKED: 1, DEVICE_UNLOCKED: 2 },
+        SyncType: { NEVER: 0 },
+        ConflictResolution: { OVERWRITE: 0 },
         ReturnType: { ALL: 0, ATTRIBUTES: 1 },
-        async add(q) { assetStore.set(Buffer.from(q.get(1)).toString('utf8'), q.get(2)); },
+        ErrorCode: { NOT_FOUND: 24000002 },
+        async add(q) {
+          const alias = Buffer.from(q.get(1)).toString('utf8');
+          assetLog.push({ op: 'add', alias, syncType: q.get(6), attrs: new Map(q) });
+          assetStore.set(alias, q.get(2));
+        },
         async query(q) {
           const k = Buffer.from(q.get(1)).toString('utf8');
+          assetLog.push({ op: 'query', alias: k });
           if (!assetStore.has(k)) throw makeErr(24000002, 'Not found');
           const m = new Map();
           m.set(2, assetStore.get(k));
           return [m];
         },
-        async remove(q) { assetStore.delete(Buffer.from(q.get(1)).toString('utf8')); }
+        async remove(q) {
+          const k = Buffer.from(q.get(1)).toString('utf8');
+          assetLog.push({ op: 'remove', alias: k, keyCount: q.size });
+          assetStore.delete(k);
+        }
       }
     },
-    '@kit.LocalizationKit': { i18n: { System: { setAppPreferredLanguage: () => {}, getAppPreferredLanguage: () => 'zh-Hans' } } },
-    '@kit.ImageKit': { image: { PixelMapFormat: { RGBA_8888: 3 } } },
+    '@kit.LocalizationKit': {
+      i18n: { System: { setAppPreferredLanguage: () => {}, getAppPreferredLanguage: () => 'zh-Hans' } },
+      intl: { Collator: Intl.Collator },
+      resourceManager: {}
+    },
+    '@kit.ImageKit': {
+      image: {
+        PixelMapFormat: { RGBA_8888: 3 },
+        AlphaType: { UNKNOWN: 0, OPAQUE: 1, PREMUL: 2, UNPREMUL: 3 },
+        async createPixelMap(buf, opts) {
+          return {
+            buf: buf ? new Uint8Array(buf.slice ? buf.slice(0) : buf) : new Uint8Array(0),
+            opts,
+            released: false,
+            async writeBufferToPixels(src) { this.buf = new Uint8Array(src.slice(0)); },
+            async release() { this.released = true; }
+          };
+        },
+        async createPixelMapFromSurface(sid) {
+          if (surfacePixelMapHandler) return surfacePixelMapHandler(sid);
+          return { sid, released: false, async release() { this.released = true; } };
+        },
+        createImagePacker() {
+          return {
+            released: false,
+            async packToFile(_pm, fd) { fs.writeSync(fd, Buffer.from([0x89, 0x50, 0x4e, 0x47])); },
+            async release() { this.released = true; }
+          };
+        }
+      }
+    },
     '@kit.ArkUI': {
       window: { WindowEventType: { WINDOW_ACTIVE: 2, WINDOW_INACTIVE: 3, WINDOW_HIDDEN: 4, WINDOW_DESTROYED: 5 } },
       curves: { springMotion: () => ({}) },
       promptAction: { showToast: () => {} },
+      router: { back() {}, replaceUrl: async () => {}, pushUrl: async () => {}, clear() {}, getLength: () => '1', getState: () => ({ name: 'Index' }) },
       display: { isFoldable: () => false, getDefaultDisplaySync: () => ({ width: 1080, height: 2340 }) }
     },
-    '@kit.AVSessionKit': { avSession: {} },
-    '@kit.BackgroundTasksKit': { backgroundTaskManager: {} },
+    '@kit.AVSessionKit': {
+      avSession: {
+        PlaybackState: {
+          PLAYBACK_STATE_INITIAL: 0, PLAYBACK_STATE_PREPARE: 1, PLAYBACK_STATE_PLAY: 2,
+          PLAYBACK_STATE_PAUSE: 3, PLAYBACK_STATE_FAST_FORWARD: 4, PLAYBACK_STATE_REWIND: 5,
+          PLAYBACK_STATE_STOP: 6, PLAYBACK_STATE_COMPLETED: 7, PLAYBACK_STATE_RELEASED: 8,
+          PLAYBACK_STATE_ERROR: 9, PLAYBACK_STATE_IDLE: 10, PLAYBACK_STATE_BUFFERING: 11
+        },
+        BackgroundPlayMode: { ENABLE_BACKGROUND_PLAY: 1 },
+        async getAVSession() { throw makeErr(6600101, 'none'); },
+        async createAVSession() {
+          return {
+            on(ev, cb) { avSessionLog.commands[ev] = cb; },
+            off(ev) { delete avSessionLog.commands[ev]; },
+            async setLaunchAbility() {},
+            async setBackgroundPlayMode() {},
+            async setAVMetadata(m) { avSessionLog.metadata.push(m); },
+            async setAVPlaybackState(s) { avSessionLog.states.push(s); },
+            async activate() {},
+            async deactivate() {},
+            async destroy() {}
+          };
+        }
+      }
+    },
+    '@kit.BackgroundTasksKit': {
+      backgroundTaskManager: {
+        BackgroundMode: { AUDIO_PLAYBACK: 2 },
+        on() {},
+        off() {},
+        async startBackgroundRunning() { bgTaskLog.starts++; bgTaskLog.running = true; },
+        async stopBackgroundRunning() { bgTaskLog.stops++; bgTaskLog.running = false; }
+      }
+    },
     '@kit.AccessibilityKit': { accessibility: {} },
-    '@kit.InputKit': {},
+    '@kit.InputKit': {
+      KeyCode: {
+        KEYCODE_DPAD_UP: 2012, KEYCODE_DPAD_DOWN: 2013, KEYCODE_DPAD_LEFT: 2014, KEYCODE_DPAD_RIGHT: 2015,
+        KEYCODE_SPACE: 2050, KEYCODE_ESCAPE: 2070, KEYCODE_COMMA: 2064, KEYCODE_PERIOD: 2065,
+        KEYCODE_LEFT_BRACKET: 2072, KEYCODE_RIGHT_BRACKET: 2073,
+        KEYCODE_F: 2022, KEYCODE_L: 2028, KEYCODE_M: 2029,
+        KEYCODE_BUTTON_A: 2301, KEYCODE_BUTTON_L1: 2307, KEYCODE_BUTTON_R1: 2308
+      }
+    },
     '@kit.MediaLibraryKit': {},
-    '@kit.RemoteCommunicationKit': { rcp: {} },
-    '@kit.SensorServiceKit': {},
-    '@kit.ShareKit': {},
+    '@kit.RemoteCommunicationKit': {
+      rcp: {
+        createSession(cfg) {
+          return {
+            cfg,
+            async head(u) { if (rcpHandler) return rcpHandler('HEAD', u, cfg); throw makeErr(1007900001, 'mock'); },
+            async get(u) { if (rcpHandler) return rcpHandler('GET', u, cfg); throw makeErr(1007900001, 'mock'); },
+            async fetch(req) { if (rcpHandler) return rcpHandler(req.method || 'GET', req.url, cfg, req); throw makeErr(1007900001, 'mock'); },
+            cancel() {},
+            close() {}
+          };
+        }
+      }
+    },
+    '@kit.SensorServiceKit': { vibrator: { startVibration: async () => {} } },
+    '@kit.ShareKit': {
+      systemShare: {
+        SelectionMode: { SINGLE: 0, BATCH: 1 },
+        SharedData: class {
+          constructor(first) { this.records = [first]; }
+          addRecord(r) { this.records.push(r); }
+        },
+        ShareController: class {
+          constructor(data) { this.data = data; }
+          async show() { sharedRecords.push(...this.data.records); }
+        }
+      }
+    },
     'entry/BuildProfile': { default: { BUILD_MODE_NAME: 'debug' } },
-    'libcapability.so': { default: { queryCapabilities: () => '{}' } },
-    'libsubtitlepgs.so': { default: {} }
+    'libcapability.so': { default: { getVideoDecoderCapabilities: () => capabilityReport } },
+    'libsubtitlepgs.so': { default: { openPgs: () => ({}), openVobSub: () => ({}), frameAt: async () => ({}), closePgs: () => {} } }
   };
 
   const context = {
     filesDir,
     cacheDir,
+    abilityInfo: { bundleName: 'com.hyplayer', name: 'EntryAbility' },
     config: { colorMode: 1 },
     getApplicationContext() { return { setColorMode: () => {} }; },
-    resourceManager: { getColorByNameSync: () => 0xff000000 }
+    resourceManager: {
+      getColorByNameSync: () => 0xff000000,
+      getStringByNameSync: (k) => k
+    },
+    async startAbility() {}
   };
 
   const moduleCache = new Map();
@@ -739,9 +1121,34 @@ export function createOhosEnv(options = {}) {
     persistedGrants,
     activatedGrants,
     fsCallCounts,
+    avPlayers,
+    sharedRecords,
+    avSessionLog,
+    bgTaskLog,
+    assetStore,
+    assetLog,
+    prefsStores,
     resetFsCounts() { for (const k of Object.keys(fsCallCounts)) fsCallCounts[k] = 0; },
     setIoDelayMs(ms) { ioDelayMs = ms; },
     setFailNextWrite(v) { failNextWrite = v; },
+    setFreeBytes(n, fail = false) { freeBytes = n; failFreeSize = fail; },
+    setHttpHandler(fn) { httpHandler = fn; },
+    setRcpHandler(fn) { rcpHandler = fn; },
+    setPickerSaveHandler(fn) { pickerSaveHandler = fn; },
+    setAvPlayerFactory(fn) { avPlayerFactory = fn; },
+    setAvImageGenFactory(fn) { avImageGenFactory = fn; },
+    setSurfacePixelMapHandler(fn) { surfacePixelMapHandler = fn; },
+    setCapabilityReport(r) { capabilityReport = r; },
+    setPowerState({ power: pm, ringer: rm, muted: mu, volume: vol } = {}) {
+      if (pm !== undefined) powerMode = pm;
+      if (rm !== undefined) ringerMode = rm;
+      if (mu !== undefined) streamMuted = mu;
+      if (vol !== undefined) streamVolume = vol;
+    },
+    setNetState({ caps, addresses } = {}) {
+      if (caps !== undefined) netCapabilities = caps;
+      if (addresses !== undefined) netAddresses = addresses;
+    },
     advanceTimeMs(ms) { fakeNowOffset += ms; },
     cleanup() { fs.rmSync(baseDir, { recursive: true, force: true }); }
   };

@@ -1,10 +1,9 @@
 set(ffmpeg "${CMAKE_CURRENT_SOURCE_DIR}/../thirdparty/${OHOS_ARCH}")
 
-add_library(subtitlepgs SHARED PgsNapi.cpp PgsTrack.cpp VobSubPair.cpp ../networkdemux/ReadOnlyAvio.cpp)
+add_library(subtitlepgs SHARED PgsNapi.cpp PgsTrack.cpp VobSubPair.cpp ReadOnlyAvio.cpp)
 target_compile_features(subtitlepgs PRIVATE cxx_std_17)
 target_compile_options(subtitlepgs PRIVATE -Wall -Wextra -Werror=unguarded-availability -fvisibility=hidden)
 target_include_directories(subtitlepgs SYSTEM PRIVATE "${ffmpeg}/include")
-target_include_directories(subtitlepgs PRIVATE ../networkdemux)
 # Hvigor collects native dependencies from explicit CMake link inputs. Keep the
 # libavcodec runtime dependency in that model as well.
 target_link_libraries(subtitlepgs PRIVATE

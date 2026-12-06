@@ -424,22 +424,29 @@ int ToBitmap(const AVSubtitle &subtitle, const Index &index, Frame &frame)
         rect.nb_colors < 1 || rect.nb_colors > 4 || !rect.data[0] || !rect.data[1]) {
         return AVERROR_INVALIDDATA;
     }
-    Bitmap bitmap {rect.x, rect.y, rect.w, rect.h, std::vector<uint8_t>(static_cast<size_t>(rect.w) * rect.h * 4)};
-    for (int row = 0; row < rect.h; ++row) {
-        for (int column = 0; column < rect.w; ++column) {
-            unsigned i = rect.data[0][row * rect.linesize[0] + column];
-            if (i >= static_cast<unsigned>(rect.nb_colors)) {
+    const size_t width = static_cast<size_t>(rect.w);
+    const size_t height = static_cast<size_t>(rect.h);
+    const size_t stride = static_cast<size_t>(rect.linesize[0]);
+    uint8_t palette[4][4] {};
+    for (int p = 0; p < rect.nb_colors; ++p) {
+        uint32_t argb = 0;
+        std::memcpy(&argb, rect.data[1] + static_cast<size_t>(p) * sizeof(argb), sizeof(argb));
+        const unsigned alpha = argb >> 24;
+        palette[p][0] = static_cast<uint8_t>((((argb >> 16) & 255U) * alpha + 127U) / 255U);
+        palette[p][1] = static_cast<uint8_t>((((argb >> 8) & 255U) * alpha + 127U) / 255U);
+        palette[p][2] = static_cast<uint8_t>(((argb & 255U) * alpha + 127U) / 255U);
+        palette[p][3] = static_cast<uint8_t>(alpha);
+    }
+    Bitmap bitmap {rect.x, rect.y, rect.w, rect.h, std::vector<uint8_t>(width * height * 4)};
+    for (size_t row = 0; row < height; ++row) {
+        const uint8_t *srcRow = rect.data[0] + row * stride;
+        uint8_t *dstRow = bitmap.rgba.data() + row * width * 4;
+        for (size_t column = 0; column < width; ++column) {
+            const unsigned idx = srcRow[column];
+            if (idx >= static_cast<unsigned>(rect.nb_colors)) {
                 return AVERROR_INVALIDDATA;
             }
-            uint32_t argb;
-            std::memcpy(&argb, rect.data[1] + i * sizeof(argb), sizeof(argb));
-            const unsigned alpha = argb >> 24;
-            auto *pixel = &bitmap.rgba[(row * rect.w + column) * 4];
-            for (unsigned channel = 0; channel < 3; ++channel) {
-                const unsigned sample = (argb >> (16 - 8 * channel)) & 255;
-                pixel[channel] = (sample * alpha + 127) / 255;
-            }
-            pixel[3] = alpha;
+            std::memcpy(dstRow + column * 4, palette[idx], 4);
         }
     }
     frame.bitmaps.push_back(std::move(bitmap));

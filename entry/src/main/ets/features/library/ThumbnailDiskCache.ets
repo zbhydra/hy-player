@@ -134,6 +134,11 @@ export class ThumbnailDiskCache {
       this.names = undefined;
       this.linked.clear();
       this.pendingAtScan.clear();
+      for (const path of Array.from(this.held)) {
+        if (!this.files.has(path)) {
+          this.held.delete(path);
+        }
+      }
       this.ready = true;
       this.scanRetryAt = 0;
       this.scanRetryDelay = IO_RETRY_MS;
@@ -166,11 +171,13 @@ export class ThumbnailDiskCache {
     if (!this.ready || this.scanTruncated) {
       return false;
     }
-    const needed: number = this.size + MAX_THUMBNAIL_FILE_BYTES - this.budget;
-    if (needed <= 0) {
-      return true;
+    while (this.size + MAX_THUMBNAIL_FILE_BYTES > this.budget && stillActive()) {
+      const needed: number = this.size + MAX_THUMBNAIL_FILE_BYTES - this.budget;
+      const reclaimed: boolean = await this.reclaim(needed, false, (): boolean => stillActive(), keep);
+      if (!reclaimed) {
+        break;
+      }
     }
-    await this.reclaim(needed, false, (): boolean => stillActive(), keep);
     return this.size + MAX_THUMBNAIL_FILE_BYTES <= this.budget;
   }
 

@@ -13,26 +13,16 @@ import { SettingsContent } from './SettingsPage';
 const DOMAIN: number = 0x0000;
 const TAG: string = 'HomePage';
 
-/**
- * Adaptive shell.
- *
- * - window width < 600vp: phone bottom tabs
- * - 600..840vp: bottom tabs with a wider content column
- * - >= 840vp: tablet/2in1 side rail + content area
- * - foldables always stay in the phone (bottom tab) class
- *
- * The library tab lists granted folders and the media library;
- * the network tab renders WebDAV/DLNA browsing/playback (experimental).
- */
+/** Adaptive shell: phone bottom tabs (<840vp or foldable) vs tablet/2in1 side rail (>=840vp). */
 @Component
 export struct HomeContent {
   @StorageProp('appearance.amoled') private amoled: boolean = false;
   presentRootPlayback: PlaybackPresentation | undefined = undefined;
   @Prop @Watch('onCoveredChanged') credentialActionsVisible: boolean = true;
   @State private currentTab: number = 0;
+  @State private visitedNetwork: boolean = false;
+  @State private visitedSettings: boolean = false;
   @State private expanded: boolean = false;
-  @State private medium: boolean = false;
-  @State private compactHeight: boolean = false;
   @State private reduceMotion: boolean = false;
   private foldable: boolean = false;
   private tabsController: TabsController = new TabsController();
@@ -40,6 +30,8 @@ export struct HomeContent {
   private windowListener: ((size: window.Size) => void) | undefined = undefined;
   private settings: SettingsRepository = SettingsRepository.instance();
   private settingsListener: (() => void) | undefined = undefined;
+  private lastWidthVp: number = 0;
+  private lastHeightVp: number = 0;
 
   private onCoveredChanged(): void {
     DirectThumbnailService.instance().setCovered(!this.credentialActionsVisible);
@@ -60,7 +52,7 @@ export struct HomeContent {
       const defaultDisplay: display.Display = display.getDefaultDisplaySync();
       this.foldable = display.isFoldable();
       this.applyWindowSize(defaultDisplay.width, defaultDisplay.height);
-    } catch (err) {
+    } catch (_err) {
       hilog.warn(DOMAIN, TAG, 'default display read failed');
     }
 
@@ -79,18 +71,14 @@ export struct HomeContent {
   }
 
   aboutToDisappear(): void {
-    const listener: (() => void) | undefined = this.settingsListener;
-    if (listener !== undefined) {
-      this.settings.removeListener(listener);
+    if (this.settingsListener !== undefined) {
+      this.settings.removeListener(this.settingsListener);
+      this.settingsListener = undefined;
     }
-    this.settingsListener = undefined;
-
-    const win: window.Window | undefined = this.win;
-    const windowListener: ((size: window.Size) => void) | undefined = this.windowListener;
-    if (win !== undefined && windowListener !== undefined) {
+    if (this.win !== undefined && this.windowListener !== undefined) {
       try {
-        win.off('windowSizeChange', windowListener);
-      } catch (err) {
+        this.win.off('windowSizeChange', this.windowListener);
+      } catch (_err) {
         hilog.warn(DOMAIN, TAG, 'window unobserve failed');
       }
     }
@@ -104,11 +92,11 @@ export struct HomeContent {
     }
     const widthVp: number = px2vp(widthPx);
     const heightVp: number = px2vp(heightPx);
-    if (widthVp <= 0 || heightVp <= 0) {
+    if (widthVp <= 0 || heightVp <= 0 || (widthVp === this.lastWidthVp && heightVp === this.lastHeightVp)) {
       return;
     }
-    this.medium = widthVp >= LayoutTokens.BREAKPOINT_MEDIUM;
-    this.compactHeight = heightVp < 520;
+    this.lastWidthVp = widthVp;
+    this.lastHeightVp = heightVp;
     this.expanded = shellClassFor(widthVp, this.foldable) === ShellClass.EXPANDED;
     AppStorage.setOrCreate('windowWidthVp', widthVp);
     AppStorage.setOrCreate('windowHeightVp', heightVp);
@@ -140,29 +128,6 @@ export struct HomeContent {
     .accessibilityLevel('yes')
   }
 
-  @Builder
-  private pageHeader(title: Resource, subtitle: Resource) {
-    Column({ space: 3 }) {
-      Text(title)
-        .fontSize($r('app.float.h1_font_size'))
-        .fontWeight(FontWeight.Bold)
-        .fontColor($r('app.color.text_primary'))
-        .width('100%')
-      Text(subtitle)
-        .fontSize($r('app.float.micro_font_size'))
-        .fontColor($r('app.color.text_secondary'))
-        .width('100%')
-    }
-    .width('100%')
-    .padding({ top: 4 })
-    .alignItems(HorizontalAlign.Start)
-  }
-
-  @Builder
-  private networkTab() {
-    NetworkView({ credentialActionsVisible: this.credentialActionsVisible && this.currentTab === 1 })
-  }
-
   build() {
     Tabs({
       barPosition: this.expanded ? BarPosition.Start : BarPosition.End,
@@ -177,12 +142,16 @@ export struct HomeContent {
       .tabBar(this.tabItem(0, $r('app.string.nav_library'), $r('sys.symbol.film')))
 
       TabContent() {
-        this.networkTab()
+        if (this.visitedNetwork || this.currentTab === 1) {
+          NetworkView({ credentialActionsVisible: this.credentialActionsVisible && this.currentTab === 1 })
+        }
       }
       .tabBar(this.tabItem(1, $r('app.string.nav_network'), $r('sys.symbol.worldclock')))
 
       TabContent() {
-        SettingsContent({ credentialActionsVisible: this.credentialActionsVisible && this.currentTab === 2 })
+        if (this.visitedSettings || this.currentTab === 2) {
+          SettingsContent({ credentialActionsVisible: this.credentialActionsVisible && this.currentTab === 2 })
+        }
       }
       .tabBar(this.tabItem(2, $r('app.string.nav_me'), $r('sys.symbol.person')))
     }
@@ -196,32 +165,14 @@ export struct HomeContent {
     .animationDuration(this.reduceMotion ? 0 : MotionTokens.NORMAL)
     .onChange((index: number): void => {
       this.currentTab = index;
+      if (index === 1) {
+        this.visitedNetwork = true;
+      } else if (index === 2) {
+        this.visitedSettings = true;
+      }
     })
     .width('100%')
     .height('100%')
     .backgroundColor(this.amoled ? $r('app.color.amoled_page_background') : $r('app.color.page_background'))
-  }
-}
-
-/** Standalone home route; Index embeds the same content as the app entry. */
-@Entry
-@Component
-struct HomePage {
-  @State private credentialActionsVisible: boolean = false;
-
-  onPageShow(): void {
-    this.credentialActionsVisible = true;
-  }
-
-  onPageHide(): void {
-    this.credentialActionsVisible = false;
-  }
-
-  build() {
-    Column() {
-      HomeContent({ credentialActionsVisible: this.credentialActionsVisible })
-    }
-    .width('100%')
-    .height('100%')
   }
 }

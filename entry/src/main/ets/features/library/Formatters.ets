@@ -1,9 +1,35 @@
+import { intl } from '@kit.LocalizationKit';
 import { MediaEntry, MediaType } from '../../data/LibraryRepository';
 import { SortMode } from '../../data/SettingsRepository';
 
-const VIDEO_EXTENSIONS: string[] = ['mp4', 'mkv', 'mov', 'ts', 'm4v', 'webm', 'avi', 'flv', 'wmv', 'mpg', 'mpeg'];
-const AUDIO_EXTENSIONS: string[] = ['mp3', 'flac', 'm4a', 'aac', 'wav', 'ogg', 'opus', 'ape', 'wma'];
-const SUBTITLE_EXTENSIONS: string[] = ['srt', 'ass', 'ssa', 'vtt', 'smi', 'sub', 'ttml'];
+const EXT_MEDIA_TYPE: Map<string, string> = new Map<string, string>([
+  ['mp4', MediaType.VIDEO], ['mkv', MediaType.VIDEO], ['mov', MediaType.VIDEO], ['ts', MediaType.VIDEO],
+  ['m4v', MediaType.VIDEO], ['webm', MediaType.VIDEO], ['avi', MediaType.VIDEO], ['flv', MediaType.VIDEO],
+  ['wmv', MediaType.VIDEO], ['mpg', MediaType.VIDEO], ['mpeg', MediaType.VIDEO],
+  ['mp3', MediaType.AUDIO], ['flac', MediaType.AUDIO], ['m4a', MediaType.AUDIO], ['aac', MediaType.AUDIO],
+  ['wav', MediaType.AUDIO], ['ogg', MediaType.AUDIO], ['opus', MediaType.AUDIO], ['ape', MediaType.AUDIO],
+  ['wma', MediaType.AUDIO],
+  ['srt', MediaType.SUBTITLE], ['ass', MediaType.SUBTITLE], ['ssa', MediaType.SUBTITLE],
+  ['vtt', MediaType.SUBTITLE], ['smi', MediaType.SUBTITLE], ['sub', MediaType.SUBTITLE],
+  ['ttml', MediaType.SUBTITLE]
+]);
+
+let cachedNameCollator: intl.Collator | undefined = undefined;
+let collatorInitTried: boolean = false;
+
+function nameCollator(): intl.Collator | undefined {
+  if (!collatorInitTried) {
+    collatorInitTried = true;
+    try {
+      cachedNameCollator = new intl.Collator('en-US', { sensitivity: 'base' });
+    } catch (_err) {
+      cachedNameCollator = undefined;
+    }
+  }
+  return cachedNameCollator;
+}
+
+const FORBIDDEN_RE: RegExp = /[\\/:*?"<>|\x00-\x1f\x7f]/g;
 
 export function extensionOf(fileName: string): string {
   const dot: number = fileName.lastIndexOf('.');
@@ -15,24 +41,20 @@ export function extensionOf(fileName: string): string {
 
 export function stripExtension(fileName: string): string {
   const dot: number = fileName.lastIndexOf('.');
-  if (dot <= 0) {
-    return fileName;
-  }
-  return fileName.substring(0, dot);
+  return dot <= 0 ? fileName : fileName.substring(0, dot);
 }
 
 export function mediaTypeFromName(fileName: string): string {
-  const ext: string = extensionOf(fileName);
-  if (VIDEO_EXTENSIONS.indexOf(ext) >= 0) {
-    return MediaType.VIDEO;
+  const dot: number = fileName.lastIndexOf('.');
+  if (dot < 0 || dot === fileName.length - 1) {
+    return MediaType.OTHER;
   }
-  if (AUDIO_EXTENSIONS.indexOf(ext) >= 0) {
-    return MediaType.AUDIO;
+  const raw: string = fileName.substring(dot + 1);
+  const direct: string | undefined = EXT_MEDIA_TYPE.get(raw);
+  if (direct !== undefined) {
+    return direct;
   }
-  if (SUBTITLE_EXTENSIONS.indexOf(ext) >= 0) {
-    return MediaType.SUBTITLE;
-  }
-  return MediaType.OTHER;
+  return EXT_MEDIA_TYPE.get(raw.toLowerCase()) ?? MediaType.OTHER;
 }
 
 export function isSupportedMediaFile(fileName: string): boolean {
@@ -45,7 +67,7 @@ export function isPlayable(entry: MediaEntry): boolean {
 }
 
 export function formatDuration(durationMs: number): string {
-  if (durationMs <= 0) {
+  if (!Number.isFinite(durationMs) || durationMs <= 0) {
     return '--:--';
   }
   const totalSeconds: number = Math.floor(durationMs / 1000);
@@ -54,18 +76,17 @@ export function formatDuration(durationMs: number): string {
   const hours: number = Math.floor(totalSeconds / 3600);
   const secondText: string = seconds < 10 ? '0' + seconds : '' + seconds;
   if (hours > 0) {
-    const minuteText: string = minutes < 10 ? '0' + minutes : '' + minutes;
-    return hours + ':' + minuteText + ':' + secondText;
+    return hours + ':' + (minutes < 10 ? '0' + minutes : '' + minutes) + ':' + secondText;
   }
   return minutes + ':' + secondText;
 }
 
 export function formatSize(size: number): string {
-  if (size <= 0) {
+  if (!Number.isFinite(size) || size <= 0) {
     return '-';
   }
   if (size < 1024) {
-    return size + ' B';
+    return Math.round(size) + ' B';
   }
   const kb: number = size / 1024;
   if (kb < 1024) {
@@ -79,20 +100,21 @@ export function formatSize(size: number): string {
 }
 
 export function formatDate(timestamp: number): string {
-  if (timestamp <= 0) {
+  if (!Number.isFinite(timestamp) || timestamp <= 0) {
     return '-';
   }
   const date: Date = new Date(timestamp);
   const year: number = date.getFullYear();
+  if (!Number.isFinite(year)) {
+    return '-';
+  }
   const month: number = date.getMonth() + 1;
   const day: number = date.getDate();
-  const monthText: string = month < 10 ? '0' + month : '' + month;
-  const dayText: string = day < 10 ? '0' + day : '' + day;
-  return year + '-' + monthText + '-' + dayText;
+  return year + '-' + (month < 10 ? '0' + month : '' + month) + '-' + (day < 10 ? '0' + day : '' + day);
 }
 
 export function progressRatio(entry: MediaEntry): number {
-  if (entry.durationMs <= 0) {
+  if (!Number.isFinite(entry.durationMs) || entry.durationMs <= 0 || !Number.isFinite(entry.positionMs)) {
     return 0;
   }
   return Math.max(0, Math.min(1, entry.positionMs / entry.durationMs));
@@ -100,26 +122,45 @@ export function progressRatio(entry: MediaEntry): number {
 
 export function matchesQuery(entry: MediaEntry, query: string): boolean {
   const clean: string = query.trim().toLowerCase();
-  if (clean.length === 0) {
-    return true;
-  }
-  return entry.title.toLowerCase().indexOf(clean) >= 0 ||
+  return clean.length === 0 || entry.title.toLowerCase().indexOf(clean) >= 0 ||
     entry.fileName.toLowerCase().indexOf(clean) >= 0;
 }
 
 export function isContinueWatching(entry: MediaEntry): boolean {
   return isPlayable(entry) && !entry.missing && !entry.completed &&
-    entry.positionMs >= 30000 && entry.durationMs > 0 &&
-    entry.positionMs < entry.durationMs * 0.95;
+    Number.isFinite(entry.positionMs) && Number.isFinite(entry.durationMs) &&
+    entry.positionMs >= 30000 && entry.durationMs > 0 && entry.positionMs < entry.durationMs * 0.95;
+}
+
+class SortPair {
+  readonly entry: MediaEntry;
+  readonly key: string;
+  constructor(entry: MediaEntry, key: string) {
+    this.entry = entry;
+    this.key = key;
+  }
 }
 
 export function sortEntries(entries: MediaEntry[], mode: string): MediaEntry[] {
-  const result: MediaEntry[] = entries.slice();
   if (mode === SortMode.NAME) {
-    result.sort((a: MediaEntry, b: MediaEntry): number => {
-      return a.title.toLowerCase().localeCompare(b.title.toLowerCase());
-    });
-  } else if (mode === SortMode.DURATION) {
+    const pairs: SortPair[] = new Array<SortPair>(entries.length);
+    for (let i = 0; i < entries.length; i++) {
+      pairs[i] = new SortPair(entries[i], entries[i].title.toLowerCase());
+    }
+    const collator: intl.Collator | undefined = nameCollator();
+    if (collator !== undefined) {
+      pairs.sort((a: SortPair, b: SortPair): number => collator.compare(a.key, b.key));
+    } else {
+      pairs.sort((a: SortPair, b: SortPair): number => (a.key < b.key ? -1 : (a.key > b.key ? 1 : 0)));
+    }
+    const sorted: MediaEntry[] = new Array<MediaEntry>(pairs.length);
+    for (let i = 0; i < pairs.length; i++) {
+      sorted[i] = pairs[i].entry;
+    }
+    return sorted;
+  }
+  const result: MediaEntry[] = entries.slice();
+  if (mode === SortMode.DURATION) {
     result.sort((a: MediaEntry, b: MediaEntry): number => b.durationMs - a.durationMs);
   } else if (mode === SortMode.SIZE) {
     result.sort((a: MediaEntry, b: MediaEntry): number => b.size - a.size);
@@ -132,22 +173,15 @@ export function sortEntries(entries: MediaEntry[], mode: string): MediaEntry[] {
 }
 
 export function filterByMode(entries: MediaEntry[], mode: number): MediaEntry[] {
+  if (mode !== 1 && mode !== 2 && mode !== 3) {
+    return entries.slice();
+  }
   const result: MediaEntry[] = [];
   for (let i = 0; i < entries.length; i++) {
     const entry: MediaEntry = entries[i];
-    if (mode === 1) {
-      if (entry.lastPlayed > 0) {
-        result.push(entry);
-      }
-    } else if (mode === 2) {
-      if (isContinueWatching(entry)) {
-        result.push(entry);
-      }
-    } else if (mode === 3) {
-      if (entry.favorite) {
-        result.push(entry);
-      }
-    } else {
+    if ((mode === 1 && entry.lastPlayed > 0) ||
+      (mode === 2 && isContinueWatching(entry)) ||
+      (mode === 3 && entry.favorite)) {
       result.push(entry);
     }
   }
@@ -155,19 +189,21 @@ export function filterByMode(entries: MediaEntry[], mode: number): MediaEntry[] 
 }
 
 export function sanitizeBaseName(name: string): string {
-  let clean: string = name;
-  const forbidden: string[] = ['\\', '/', ':', '*', '?', '"', '<', '>', '|'];
-  for (let i = 0; i < forbidden.length; i++) {
-    clean = clean.split(forbidden[i]).join('_');
-  }
-  clean = clean.trim();
-  if (clean.length === 0) {
-    clean = 'media';
+  let clean: string = name.replace(FORBIDDEN_RE, '_').trim();
+  if (clean.length === 0 || clean === '.' || clean === '..') {
+    return 'media';
   }
   if (clean.length > 96) {
     const ext: string = extensionOf(clean);
-    const base: string = stripExtension(clean).substring(0, 80);
-    clean = ext.length > 0 ? base + '.' + ext : base;
+    if (ext.length > 0 && ext.length <= 16) {
+      const base: string = stripExtension(clean).substring(0, 96 - ext.length - 1);
+      clean = base.length > 0 ? base + '.' + ext : clean.substring(0, 96);
+    } else {
+      clean = clean.substring(0, 96);
+    }
+  }
+  if (clean === '.' || clean === '..') {
+    return 'media';
   }
   return clean;
 }
@@ -175,6 +211,5 @@ export function sanitizeBaseName(name: string): string {
 export function nowMonthFolder(): string {
   const date: Date = new Date();
   const month: number = date.getMonth() + 1;
-  const monthText: string = month < 10 ? '0' + month : '' + month;
-  return date.getFullYear() + '-' + monthText;
+  return date.getFullYear() + '-' + (month < 10 ? '0' + month : '' + month);
 }

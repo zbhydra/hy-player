@@ -1,5 +1,5 @@
 #include "PgsTrack.h"
-#include "../networkdemux/ReadOnlyAvio.h"
+#include "ReadOnlyAvio.h"
 
 #include <algorithm>
 #include <cerrno>
@@ -233,20 +233,26 @@ int CopyBitmaps(const AVSubtitle &subtitle, int width, int height, Frame &frame)
         }
         bytes += size;
         Bitmap bitmap {rect->x, rect->y, rect->w, rect->h, std::vector<uint8_t>(size)};
+        uint8_t palette[256][4];
+        for (int c = 0; c < rect->nb_colors; ++c) {
+            uint32_t argb;
+            std::memcpy(&argb, rect->data[1] + static_cast<size_t>(c) * sizeof(argb), sizeof(argb));
+            const unsigned alpha = argb >> 24;
+            palette[c][0] = static_cast<uint8_t>((((argb >> 16) & 255) * alpha + 127) / 255);
+            palette[c][1] = static_cast<uint8_t>((((argb >> 8) & 255) * alpha + 127) / 255);
+            palette[c][2] = static_cast<uint8_t>(((argb & 255) * alpha + 127) / 255);
+            palette[c][3] = static_cast<uint8_t>(alpha);
+        }
+        const unsigned nbColors = static_cast<unsigned>(rect->nb_colors);
         for (int row = 0; row < rect->h; ++row) {
+            const uint8_t *src = rect->data[0] + static_cast<size_t>(row) * rect->linesize[0];
+            uint8_t *dst = bitmap.rgba.data() + static_cast<size_t>(row) * rect->w * 4;
             for (int column = 0; column < rect->w; ++column) {
-                unsigned index = rect->data[0][static_cast<size_t>(row) * rect->linesize[0] + column];
-                if (index >= static_cast<unsigned>(rect->nb_colors)) {
+                const unsigned index = src[column];
+                if (index >= nbColors) {
                     return AVERROR_INVALIDDATA;
                 }
-                uint32_t argb;
-                std::memcpy(&argb, rect->data[1] + index * sizeof(argb), sizeof(argb));
-                uint8_t *pixel = &bitmap.rgba[(static_cast<size_t>(row) * rect->w + column) * 4];
-                const unsigned alpha = argb >> 24;
-                pixel[0] = (((argb >> 16) & 255) * alpha + 127) / 255;
-                pixel[1] = (((argb >> 8) & 255) * alpha + 127) / 255;
-                pixel[2] = ((argb & 255) * alpha + 127) / 255;
-                pixel[3] = alpha;
+                std::memcpy(dst + static_cast<size_t>(column) * 4, palette[index], 4);
             }
         }
         frame.bitmaps.push_back(std::move(bitmap));

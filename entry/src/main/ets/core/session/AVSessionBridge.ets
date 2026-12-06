@@ -4,20 +4,11 @@ import { BusinessError, deviceInfo } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { KeyEvent } from '@kit.InputKit';
 import { PlaybackSnapshot } from '../player/PlayerTypes';
-import {
-  clampSpeed,
-  mapPlaybackState,
-  SESSION_TAG,
-  stableAssetId
-} from './SessionTypes';
+import { clampSpeed, mapPlaybackState, SESSION_TAG, stableAssetId } from './SessionTypes';
 
 const DOMAIN: number = 0x0000;
 const TAG: string = 'AVSessionBridge';
 
-/**
- * Commands the bridge forwards to the app. PlaybackSessionService implements
- * this sink; the bridge itself never touches AVPlayer directly.
- */
 export interface SessionCommandSink {
   onSessionPlay(): void;
   onSessionPause(): void;
@@ -29,13 +20,6 @@ export interface SessionCommandSink {
   onSessionKeyEvent(event: KeyEvent): void;
 }
 
-/**
- * Owns the one AVSession of the UIAbility (research 09 C-01/C-02/C-03).
- *
- * A bound player supplies metadata and state before the session is activated.
- * A failure never blocks local playback; PlaybackSessionService falls back to
- * foreground-only playback and records the error.
- */
 export class AVSessionBridge {
   private context: common.UIAbilityContext;
   private sink: SessionCommandSink;
@@ -43,27 +27,19 @@ export class AVSessionBridge {
   private activeValue: boolean = false;
   private commandsRegistered: boolean = false;
   private lastMetadataSignature: string = '';
-  private lastPushedSpeed: number = -1;
   private lastErrorText: string = '';
   private operationChain: Promise<void> = Promise.resolve();
   private bindingRevision: number = 0;
+  private stateRevision: number = 0;
 
   constructor(context: common.UIAbilityContext, sink: SessionCommandSink) {
     this.context = context;
     this.sink = sink;
   }
 
-  isActive(): boolean {
-    return this.activeValue;
-  }
-
-  getSession(): avSession.AVSession | undefined {
-    return this.sessionValue;
-  }
-
-  lastError(): string {
-    return this.lastErrorText;
-  }
+  isActive(): boolean { return this.activeValue; }
+  getSession(): avSession.AVSession | undefined { return this.sessionValue; }
+  lastError(): string { return this.lastErrorText; }
 
   private enqueue(operation: () => Promise<void>): Promise<void> {
     this.operationChain = this.operationChain.then(operation).catch((err: BusinessError): void => {
@@ -82,18 +58,10 @@ export class AVSessionBridge {
     let session: avSession.AVSession | undefined = this.sessionValue;
     if (session === undefined) {
       if (deviceInfo.sdkApiVersion >= 22) {
-        try {
-          session = await avSession.getAVSession(this.context);
-          hilog.info(DOMAIN, TAG, '%{public}s', 'reused existing AVSession');
-        } catch (err) {
-          const e: BusinessError = err as BusinessError;
-          hilog.info(DOMAIN, TAG, 'getAVSession unavailable code=%{public}d, creating new session',
-            e.code);
-        }
+        try { session = await avSession.getAVSession(this.context); } catch (_err) {}
       }
       if (session === undefined) {
         session = await avSession.createAVSession(this.context, SESSION_TAG, 'video');
-        hilog.info(DOMAIN, TAG, '%{public}s', 'created AVSession type=video');
       }
       this.sessionValue = session;
     }
@@ -104,7 +72,6 @@ export class AVSessionBridge {
       if (deviceInfo.sdkApiVersion >= 24) {
         try {
           await session.setBackgroundPlayMode(avSession.BackgroundPlayMode.ENABLE_BACKGROUND_PLAY);
-          hilog.info(DOMAIN, TAG, '%{public}s', 'setBackgroundPlayMode ENABLE_BACKGROUND_PLAY');
         } catch (err) {
           this.recordError('setBackgroundPlayMode', err as BusinessError);
         }
@@ -114,66 +81,39 @@ export class AVSessionBridge {
   }
 
   private registerCommands(session: avSession.AVSession): void {
-    session.on('play', (): void => {
-      this.sink.onSessionPlay();
-    });
-    session.on('pause', (): void => {
-      this.sink.onSessionPause();
-    });
-    session.on('stop', (): void => {
-      this.sink.onSessionStop();
-    });
-    session.on('seek', (time: number): void => {
-      this.sink.onSessionSeek(time);
-    });
-    session.on('fastForward', (time?: number): void => {
-      this.sink.onSessionFastForward(time);
-    });
-    session.on('rewind', (time?: number): void => {
-      this.sink.onSessionRewind(time);
-    });
-    session.on('setSpeed', (speed: number): void => {
-      this.sink.onSessionSetSpeed(speed);
-    });
-    session.on('handleKeyEvent', (event: KeyEvent): void => {
-      this.sink.onSessionKeyEvent(event);
-    });
-    hilog.info(DOMAIN, TAG, '%{public}s',
-      'commands registered: play/pause/stop/seek/fastForward/rewind/setSpeed/handleKeyEvent');
+    session.on('play', (): void => { this.sink.onSessionPlay(); });
+    session.on('pause', (): void => { this.sink.onSessionPause(); });
+    session.on('stop', (): void => { this.sink.onSessionStop(); });
+    session.on('seek', (time: number): void => { this.sink.onSessionSeek(time); });
+    session.on('fastForward', (time?: number): void => { this.sink.onSessionFastForward(time); });
+    session.on('rewind', (time?: number): void => { this.sink.onSessionRewind(time); });
+    session.on('setSpeed', (speed: number): void => { this.sink.onSessionSetSpeed(speed); });
+    session.on('handleKeyEvent', (event: KeyEvent): void => { this.sink.onSessionKeyEvent(event); });
   }
 
   private async setLaunchAbility(session: avSession.AVSession): Promise<void> {
     try {
-      const info: wantAgent.WantAgentInfo = {
-        wants: [{
-          bundleName: this.context.abilityInfo.bundleName,
-          abilityName: this.context.abilityInfo.name
-        }],
+      const agent: WantAgent = await wantAgent.getWantAgent({
+        wants: [{ bundleName: this.context.abilityInfo.bundleName, abilityName: this.context.abilityInfo.name }],
         actionType: wantAgent.OperationType.START_ABILITY,
         requestCode: 6001,
         actionFlags: [wantAgent.WantAgentFlags.UPDATE_PRESENT_FLAG]
-      };
-      const agent: WantAgent = await wantAgent.getWantAgent(info);
+      });
       await session.setLaunchAbility(agent);
-      hilog.info(DOMAIN, TAG, '%{public}s', 'setLaunchAbility ok');
     } catch (err) {
       this.recordError('setLaunchAbility', err as BusinessError);
     }
   }
 
-  /**
-   * Metadata is sent only when the identity/title/duration changes. Cover art
-   * is intentionally omitted (nullable); the system shows the app icon.
-   */
   private async updateMetadata(session: avSession.AVSession, snapshot: PlaybackSnapshot): Promise<void> {
-    const displayTitle: string = snapshot.title.length > 0 ? snapshot.title : 'HyPlayer';
-    const signature: string = snapshot.itemId + '|' + displayTitle + '|' + snapshot.durationMs;
+    const title: string = snapshot.title.length > 0 ? snapshot.title : 'HyPlayer';
+    const signature: string = snapshot.itemId + '|' + title + '|' + snapshot.durationMs;
     if (signature === this.lastMetadataSignature) {
       return;
     }
     const metadata: avSession.AVMetadata = {
       assetId: stableAssetId(snapshot.itemId),
-      title: displayTitle,
+      title: title,
       artist: 'HyPlayer'
     };
     if (snapshot.durationMs > 0) {
@@ -181,7 +121,6 @@ export class AVSessionBridge {
     }
     if (await this.writeMetadata(session, metadata)) {
       this.lastMetadataSignature = signature;
-      hilog.info(DOMAIN, TAG, 'metadata duration=%{public}d', snapshot.durationMs);
     }
   }
 
@@ -203,18 +142,15 @@ export class AVSessionBridge {
     }
   }
 
-  /** One queue orders metadata, playback state and the session lifecycle. */
   pushPlaybackState(snapshot: PlaybackSnapshot, volume: number, muted: boolean): Promise<void> {
     const revision: number = this.bindingRevision;
-    const speed: number = clampSpeed(snapshot.speed);
+    const stateRev: number = ++this.stateRevision;
+    const safeVol: number = Number.isFinite(volume) ? Math.max(0, Math.min(1, volume)) : 1;
     const state: avSession.AVPlaybackState = {
       state: mapPlaybackState(snapshot),
-      speed: speed,
-      position: {
-        elapsedTime: Math.max(0, Math.round(snapshot.positionMs)),
-        updateTime: Date.now()
-      },
-      volume: Math.max(0, Math.min(1, volume)),
+      speed: clampSpeed(snapshot.speed),
+      position: { elapsedTime: Math.max(0, Math.round(snapshot.positionMs)), updateTime: Date.now() },
+      volume: safeVol,
       maxVolume: 1,
       muted: muted
     };
@@ -229,36 +165,30 @@ export class AVSessionBridge {
       state.bufferedTime = Math.round(snapshot.durationMs * snapshot.bufferedPercent / 100);
     }
     return this.enqueue(async (): Promise<void> => {
-      if (revision !== this.bindingRevision || snapshot.itemId.length === 0) {
+      if (revision !== this.bindingRevision || stateRev !== this.stateRevision || snapshot.itemId.length === 0) {
         return;
       }
       const session: avSession.AVSession = await this.ensureSession();
-      if (revision !== this.bindingRevision) {
+      if (revision !== this.bindingRevision || stateRev !== this.stateRevision) {
         return;
       }
       await this.updateMetadata(session, snapshot);
-      if (revision !== this.bindingRevision) {
+      if (revision !== this.bindingRevision || stateRev !== this.stateRevision) {
         return;
       }
       await this.writeState(session, state);
-      if (Math.abs(speed - this.lastPushedSpeed) > 0.001) {
-        this.lastPushedSpeed = speed;
-        hilog.info(DOMAIN, TAG, 'session speed=%{public}s', speed.toFixed(2));
-      }
       if (!this.activeValue && revision === this.bindingRevision && this.lastMetadataSignature.length > 0) {
         await session.activate();
         this.activeValue = true;
-        hilog.info(DOMAIN, TAG, 'AVSession activated tag=%{public}s api=%{public}d',
-          SESSION_TAG, deviceInfo.sdkApiVersion);
       }
     });
   }
 
   endPlayback(): Promise<void> {
     this.bindingRevision++;
+    this.stateRevision++;
     return this.enqueue(async (): Promise<void> => {
       this.lastMetadataSignature = '';
-      this.lastPushedSpeed = -1;
       const session: avSession.AVSession | undefined = this.sessionValue;
       if (session === undefined) {
         return;
@@ -276,18 +206,16 @@ export class AVSessionBridge {
       if (this.activeValue) {
         await session.deactivate();
         this.activeValue = false;
-        hilog.info(DOMAIN, TAG, '%{public}s', 'AVSession deactivated');
       }
     });
   }
 
   destroy(): Promise<void> {
     this.bindingRevision++;
+    this.stateRevision++;
     return this.enqueue(async (): Promise<void> => {
-      const session: avSession.AVSession | undefined = this.sessionValue;
-      if (session !== undefined) {
-        await session.destroy();
-        hilog.info(DOMAIN, TAG, '%{public}s', 'AVSession destroyed');
+      if (this.sessionValue !== undefined) {
+        await this.sessionValue.destroy();
       }
       this.sessionValue = undefined;
       this.activeValue = false;

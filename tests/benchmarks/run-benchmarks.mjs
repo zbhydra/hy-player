@@ -155,14 +155,12 @@ export async function runAllBenchmarks() {
     }
 
     const { SettingsRepository } = env.loadEts('data/SettingsRepository');
-    const { QueueRetentionStore } = env.loadEts('data/QueueRetentionStore');
     const { LibraryRepository } = env.loadEts('data/LibraryRepository');
     const { DirectThumbnailService } = env.loadEts('features/folders/DirectThumbnailService');
     const { sortEntries, filterByMode, matchesQuery } = env.loadEts('features/library/Formatters');
 
-    results.push(await bench('Startup: Settings + QueueRetention initSync', () => {
+    results.push(await bench('Startup: Settings initSync', () => {
       SettingsRepository.instance().initSync(env.context);
-      QueueRetentionStore.instance().initSync(env.filesDir);
     }));
 
     results.push(await bench('Startup: DirectThumbnailService.initSync (1200 cached files)', () => {
@@ -293,8 +291,7 @@ export async function runAllBenchmarks() {
     const { SubtitleParser } = env.loadEts('features/subtitles/SubtitleParser');
     const { SubtitleIndex } = env.loadEts('features/subtitles/SubtitleIndex');
     const { SubtitleStyleConfig } = env.loadEts('features/subtitles/SubtitleTypes');
-    const { PlaylistShuffle, PlaylistOrder } = env.loadEts('core/player/PlaylistShuffle');
-    const { ChapterMatcher } = env.loadEts('features/player/PlaybackExtras');
+    const { ChapterMatcher, MemoryChapterSource, parseChaptersFromSource } = env.loadEts('features/player/PlaybackExtras');
 
     const repo = LibraryRepository.instance();
     await repo.init(env.context);
@@ -324,24 +321,6 @@ export async function runAllBenchmarks() {
       return `spans=${spanTotal}`;
     }));
 
-    // PlaylistShuffle over 5,000 tracks
-    const trackIds = Array.from({ length: 5000 }, (_, i) => `track-${i}`);
-    results.push(await bench('Player: PlaylistShuffle 5000-track 1000 next()+started()', () => {
-      const sh = new PlaylistShuffle(() => 0.42);
-      sh.reset(trackIds);
-      sh.setOrder(PlaylistOrder.SHUFFLE, trackIds[0]);
-      sh.started(trackIds[0]);
-      let steps = 0;
-      for (let i = 0; i < 1000; i++) {
-        const nav = sh.navigation(1, true, trackIds[0]);
-        const target = nav.take();
-        if (!target) break;
-        sh.started(target.id, target);
-        steps++;
-      }
-      return `steps=${steps}`;
-    }));
-
     // Progress persistence hot path: 50 progress updates on 4000-item library
     const targetId = repo.rawItems()[100].id;
     results.push(await bench('Player: 50x LibraryRepository.updateProgress (4000 items)', async () => {
@@ -365,6 +344,68 @@ export async function runAllBenchmarks() {
         return `sum=${sum}`;
       }));
     }
+
+    // MKV SeekHead O(1) chapter jump on 16 MiB MKV (Chapters after 16 MiB of Clusters)
+    {
+      const encVint = (n) => {
+        if (n < 0x7f) return [0x80 | n];
+        if (n < 0x3fff) return [0x40 | (n >> 8), n & 0xff];
+        if (n < 0x1fffff) return [0x20 | (n >> 16), (n >> 8) & 0xff, n & 0xff];
+        return [0x10 | (n >> 24), (n >> 16) & 0xff, (n >> 8) & 0xff, n & 0xff];
+      };
+      const elem = (id, pl) => [...id, ...encVint(pl.length), ...pl];
+      const uBytes = (v) => { const o = []; let x = BigInt(v); do { o.unshift(Number(x & 0xffn)); x >>= 8n; } while (x > 0n); return o; };
+      const atoms = Array.from({ length: 20 }, (_, i) =>
+        elem([0xb6], [...elem([0x91], uBytes(BigInt(i * 60000) * 1_000_000n)), ...elem([0x80], elem([0x85], [...new TextEncoder().encode(`Chapter ${i + 1}`)]))])
+      ).flat();
+      const chapEl = new Uint8Array(elem([0x10, 0x43, 0xa7, 0x70], elem([0x45, 0xb9], atoms)));
+      // 16 x 1 MiB Clusters (~16 MiB)
+      const clusterSize = 1024 * 1024;
+      const singleClusterHeader = new Uint8Array([0x1f, 0x43, 0xb6, 0x75, ...encVint(clusterSize)]);
+      const totalClusterBytes = 16 * (singleClusterHeader.length + clusterSize);
+      const mkSeekHead = (off) => new Uint8Array(elem([0x11, 0x4d, 0x9b, 0x74], elem([0x4d, 0xbb], [...elem([0x53, 0xab], [0x10, 0x43, 0xa7, 0x70]), ...elem([0x53, 0xac], uBytes(off))])));
+      let sh = mkSeekHead(0);
+      let chapOff = sh.length + totalClusterBytes;
+      sh = mkSeekHead(chapOff);
+      if (sh.length + totalClusterBytes !== chapOff) { chapOff = sh.length + totalClusterBytes; sh = mkSeekHead(chapOff); }
+      const ebmlHdr = new Uint8Array(elem([0x1a, 0x45, 0xdf, 0xa3], elem([0x42, 0x82], [...new TextEncoder().encode('matroska')])));
+      const segPayloadLen = sh.length + totalClusterBytes + chapEl.length;
+      const segHdr = new Uint8Array([0x18, 0x53, 0x80, 0x67, ...encVint(segPayloadLen)]);
+      const mkvBuf = new Uint8Array(ebmlHdr.length + segHdr.length + segPayloadLen);
+      let off = 0;
+      mkvBuf.set(ebmlHdr, off); off += ebmlHdr.length;
+      mkvBuf.set(segHdr, off); off += segHdr.length;
+      mkvBuf.set(sh, off); off += sh.length;
+      for (let c = 0; c < 16; c++) { mkvBuf.set(singleClusterHeader, off); off += singleClusterHeader.length + clusterSize; }
+      mkvBuf.set(chapEl, off);
+      let bytesRead = 0;
+      const countingSrc = {
+        size: () => mkvBuf.length,
+        read: async (start, len) => {
+          const end = Math.min(mkvBuf.length, start + len);
+          bytesRead += (end - start);
+          return mkvBuf.subarray(start, end);
+        }
+      };
+      results.push(await bench('Player: MKV SeekHead chapter parse (16 MiB file, Chapters at tail)', async () => {
+        bytesRead = 0;
+        const r = await parseChaptersFromSource(countingSrc);
+        return `chapters=${r.chapters.length}, read=${bytesRead} B (vs ${mkvBuf.length} B linear)`;
+      }, 20));
+    }
+
+    // Compare SubtitleIndex validity-window vs naive O(N) scan over 10,000 playback ticks
+    results.push(await bench('Player (Baseline ref): Naive O(N) cue scan x 10,000 ticks (3000 cues)', () => {
+      let total = 0;
+      const cues = srtTrack.cues;
+      for (let t = 0; t < 10000; t++) {
+        const ms = t * 250;
+        for (let i = 0; i < cues.length; i++) {
+          if (cues[i].startMs <= ms && cues[i].endMs > ms) total++;
+        }
+      }
+      return `hits=${total}`;
+    }));
 
     env.cleanup();
   }

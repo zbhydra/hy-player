@@ -2,6 +2,7 @@ import { common } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { fileIo as fs } from '@kit.CoreFileKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
+import { DirectThumbnailService } from '../folders/DirectThumbnailService';
 
 const DOMAIN: number = 0x0000;
 const TAG: string = 'CacheService';
@@ -10,22 +11,14 @@ const HISTORY_DIR_NAME: string = 'history';
 export class CacheClearResult {
   bytes: number = 0;
   removed: number = 0;
-  /** Library history rows cleared by the caller (playback progress reset). */
   historyEntries: number = 0;
 }
 
-/**
- * Shell-owned cache maintenance.
- *
- * Clears the app cache/temp directories and the reserved `filesDir/history`
- * cache directory when present. Playback history is cleared by SettingsPage
- * through LibraryRepository.clearHistory(); this service never touches the
- * library JSON, imported media, favorites or playlists.
- */
 export class CacheService {
   static async clearHistoryCache(context: common.UIAbilityContext): Promise<CacheClearResult> {
     const result: CacheClearResult = new CacheClearResult();
     await CacheService.clearDirectory(context.cacheDir, result);
+    DirectThumbnailService.instance().onCacheCleared();
     await CacheService.clearDirectory(context.tempDir, result);
     await CacheService.clearDirectory(context.filesDir + '/' + HISTORY_DIR_NAME, result);
     hilog.info(DOMAIN, TAG, 'cache cleared bytes=%{public}d entries=%{public}d',
@@ -34,31 +27,26 @@ export class CacheService {
   }
 
   private static async clearDirectory(path: string, result: CacheClearResult): Promise<void> {
-    let exists: boolean = false;
     try {
-      exists = await fs.access(path);
+      if (!await fs.access(path)) {
+        return;
+      }
     } catch (err) {
-      const e: BusinessError = err as BusinessError;
-      hilog.warn(DOMAIN, TAG, 'access failed code=%{public}d', e.code);
+      hilog.warn(DOMAIN, TAG, 'access failed code=%{public}d', (err as BusinessError).code);
       return;
     }
-    if (!exists) {
-      return;
-    }
-
     let names: string[] = [];
     try {
       names = await fs.listFile(path);
     } catch (err) {
-      const e: BusinessError = err as BusinessError;
-      hilog.warn(DOMAIN, TAG, 'list failed code=%{public}d', e.code);
+      hilog.warn(DOMAIN, TAG, 'list failed code=%{public}d', (err as BusinessError).code);
       return;
     }
-
     for (let i = 0; i < names.length; i++) {
       const child: string = path + '/' + names[i];
       try {
-        const info: fs.Stat = await fs.stat(child);
+        // lstat: never traverse symlinks when measuring or removing cache entries.
+        const info: fs.Stat = await fs.lstat(child);
         if (info.isDirectory()) {
           result.bytes += await CacheService.directorySize(child);
           await fs.rmdir(child);
@@ -68,31 +56,29 @@ export class CacheService {
         }
         result.removed++;
       } catch (err) {
-        const e: BusinessError = err as BusinessError;
-        hilog.warn(DOMAIN, TAG, 'remove failed code=%{public}d', e.code);
+        hilog.warn(DOMAIN, TAG, 'remove failed code=%{public}d', (err as BusinessError).code);
       }
     }
   }
 
-  private static async directorySize(path: string): Promise<number> {
+  private static async directorySize(path: string, depth: number = 0): Promise<number> {
+    if (depth > 16) {
+      return 0;
+    }
     let total: number = 0;
     let names: string[] = [];
     try {
       names = await fs.listFile(path);
-    } catch (err) {
+    } catch (_err) {
       return total;
     }
     for (let i = 0; i < names.length; i++) {
       const child: string = path + '/' + names[i];
       try {
-        const info: fs.Stat = await fs.stat(child);
-        if (info.isDirectory()) {
-          total += await CacheService.directorySize(child);
-        } else {
-          total += info.size;
-        }
-      } catch (err) {
-        // A file may disappear while the cache is being measured; skip it.
+        const info: fs.Stat = await fs.lstat(child);
+        total += info.isDirectory() ? await CacheService.directorySize(child, depth + 1) : info.size;
+      } catch (_err) {
+        // Skip vanished files.
       }
     }
     return total;

@@ -1,16 +1,8 @@
-/**
- * P-15 bookmarks. One JSON document in filesDir, keyed by the library item id.
- * Notes are plain text, capped at 200 chars; at most 1000 bookmarks per item.
- * The file never stores titles, sandbox paths or URLs.
- *
- * Durability: writes go to .tmp, verify the full byte count, swap via a .bak
- * copy, and keep the previous document recoverable if a rename fails.
- */
-
 import { BusinessError } from '@kit.BasicServicesKit';
 import { fileIo as fs } from '@kit.CoreFileKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { util } from '@kit.ArkTS';
+import { recoverBackupSync, writeTextAtomicSync } from '../../data/AtomicFile';
 import { LibraryRepository } from '../../data/LibraryRepository';
 
 const DOMAIN: number = 0x0000;
@@ -39,9 +31,18 @@ class BookmarkData {
   bookmarks: BookmarkEntry[] = [];
 }
 
+function cloneEntry(src: BookmarkEntry): BookmarkEntry {
+  const c: BookmarkEntry = new BookmarkEntry();
+  c.id = src.id;
+  c.itemId = src.itemId;
+  c.timeMs = src.timeMs;
+  c.note = src.note;
+  c.createdAt = src.createdAt;
+  return c;
+}
+
 export class BookmarkRepository {
   private static instanceValue: BookmarkRepository | undefined = undefined;
-
   static instance(): BookmarkRepository {
     if (BookmarkRepository.instanceValue === undefined) {
       BookmarkRepository.instanceValue = new BookmarkRepository();
@@ -55,36 +56,32 @@ export class BookmarkRepository {
   private loadFailed: boolean = false;
 
   private path(): string {
-    return this.repo.filesDirPath() + '/' + FILE_NAME;
+    const dir: string = this.repo.filesDirPath();
+    return dir.length > 0 ? dir + '/' + FILE_NAME : '';
   }
 
-  private backupPath(): string {
-    return this.path() + '.bak';
+  private normItemId(itemId: string): string {
+    return itemId.substring(0, 128);
   }
 
   private ensureLoaded(): boolean {
+    const filePath: string = this.path();
+    if (filePath.length === 0) {
+      return false;
+    }
     if (this.loaded) {
       return !this.loadFailed;
     }
-    this.loaded = true;
     try {
-      // Recover a swap interrupted between backup and final rename.
-      if (!fs.accessSync(this.path()) && fs.accessSync(this.backupPath())) {
-        fs.renameSync(this.backupPath(), this.path());
-      }
-      if (!fs.accessSync(this.path())) {
+      recoverBackupSync(filePath);
+      if (!fs.accessSync(filePath)) {
+        this.loaded = true;
         this.loadFailed = false;
         return true;
       }
-      const text: string = fs.readTextSync(this.path());
-      const parsed: BookmarkData = JSON.parse(text) as BookmarkData;
-      if (parsed === undefined || parsed === null || !Array.isArray(parsed.bookmarks)) {
-        this.loaded = false;
-        this.loadFailed = true;
-        return false;
-      }
-      if (parsed.bookmarks.length > MAX_TOTAL) {
-        this.loaded = false;
+      const parsed: BookmarkData = JSON.parse(fs.readTextSync(filePath)) as BookmarkData;
+      if (parsed === undefined || parsed === null || !Array.isArray(parsed.bookmarks) ||
+        parsed.bookmarks.length > MAX_TOTAL) {
         this.loadFailed = true;
         return false;
       }
@@ -98,12 +95,11 @@ export class BookmarkRepository {
           continue;
         }
         const id: string = raw.id.substring(0, 64);
-        const itemId: string = raw.itemId.substring(0, 128);
+        const itemId: string = this.normItemId(raw.itemId);
         if (id.length === 0 || itemId.length === 0 || ids.has(id) || !Number.isFinite(raw.timeMs)) {
           continue;
         }
-        const count: number = perItem.get(itemId) !== undefined ?
-          (perItem.get(itemId) as number) : 0;
+        const count: number = perItem.get(itemId) ?? 0;
         if (count >= MAX_PER_ITEM) {
           continue;
         }
@@ -119,11 +115,11 @@ export class BookmarkRepository {
         perItem.set(itemId, count + 1);
       }
       this.data = sanitized;
+      this.loaded = true;
       this.loadFailed = false;
       return true;
     } catch (err) {
-      const e: BusinessError = err as BusinessError;
-      hilog.warn(DOMAIN, TAG, 'bookmark load failed code=%{public}d', e.code);
+      hilog.warn(DOMAIN, TAG, 'bookmark load failed code=%{public}d', (err as BusinessError).code);
       this.loaded = false;
       this.loadFailed = true;
       return false;
@@ -131,108 +127,32 @@ export class BookmarkRepository {
   }
 
   private save(): boolean {
-    const tmp: string = this.path() + '.tmp';
-    let file: fs.File | undefined = undefined;
+    const filePath: string = this.path();
+    if (filePath.length === 0) {
+      return false;
+    }
     try {
-      const text: string = JSON.stringify(this.data);
-      const encoded: Uint8Array = new util.TextEncoder().encodeInto(text);
-      file = fs.openSync(tmp, fs.OpenMode.CREATE | fs.OpenMode.WRITE_ONLY | fs.OpenMode.TRUNC);
-      const buffer: ArrayBuffer = encoded.buffer.slice(encoded.byteOffset,
-        encoded.byteOffset + encoded.byteLength);
-      const written: number = fs.writeSync(file.fd, buffer);
-      if (written !== encoded.byteLength) {
-        throw new Error('short write');
-      }
-      fs.fsyncSync(file.fd);
-      fs.closeSync(file);
-      file = undefined;
-      try {
-        fs.renameSync(tmp, this.path());
-        return true;
-      } catch (firstErr) {
-        // Keep a .bak so a failed second rename never destroys the old file.
-        try {
-          if (fs.accessSync(this.backupPath())) {
-            if (!fs.accessSync(this.path())) {
-              // .bak is the only remaining copy; do not delete it.
-              return false;
-            }
-            fs.unlinkSync(this.backupPath());
-          }
-          if (fs.accessSync(this.path())) {
-            fs.renameSync(this.path(), this.backupPath());
-          }
-          fs.renameSync(tmp, this.path());
-          try {
-            if (fs.accessSync(this.backupPath())) {
-              fs.unlinkSync(this.backupPath());
-            }
-          } catch (cleanupErr) {
-            hilog.warn(DOMAIN, TAG, 'bookmark backup cleanup skipped');
-          }
-          return true;
-        } catch (swapErr) {
-          try {
-            if (!fs.accessSync(this.path()) && fs.accessSync(this.backupPath())) {
-              fs.renameSync(this.backupPath(), this.path());
-            }
-          } catch (restoreErr) {
-            hilog.warn(DOMAIN, TAG, 'bookmark restore failed');
-          }
-          hilog.warn(DOMAIN, TAG, 'bookmark save swap failed');
-          return false;
-        }
-      }
+      return writeTextAtomicSync(filePath, JSON.stringify(this.data), true);
     } catch (err) {
-      const e: BusinessError = err as BusinessError;
-      hilog.warn(DOMAIN, TAG, 'bookmark save failed code=%{public}d', e.code);
-      if (file !== undefined) {
-        try {
-          fs.closeSync(file);
-        } catch (closeErr) {
-          hilog.warn(DOMAIN, TAG, 'bookmark close failed');
-        }
-      }
+      hilog.warn(DOMAIN, TAG, 'bookmark save failed code=%{public}d', (err as BusinessError).code);
       return false;
     }
   }
 
-  hasLoadFailure(): boolean {
-    return this.loadFailed;
-  }
+  hasLoadFailure(): boolean { return this.loadFailed; }
 
   list(itemId: string): BookmarkEntry[] {
     if (!this.ensureLoaded()) {
       return [];
     }
+    const key: string = this.normItemId(itemId);
     const result: BookmarkEntry[] = [];
     for (let i = 0; i < this.data.bookmarks.length; i++) {
-      if (this.data.bookmarks[i].itemId === itemId) {
-        const copy: BookmarkEntry = new BookmarkEntry();
-        copy.id = this.data.bookmarks[i].id;
-        copy.itemId = this.data.bookmarks[i].itemId;
-        copy.timeMs = this.data.bookmarks[i].timeMs;
-        copy.note = this.data.bookmarks[i].note;
-        copy.createdAt = this.data.bookmarks[i].createdAt;
-        result.push(copy);
+      if (this.data.bookmarks[i].itemId === key) {
+        result.push(cloneEntry(this.data.bookmarks[i]));
       }
     }
     result.sort((a: BookmarkEntry, b: BookmarkEntry): number => a.timeMs - b.timeMs);
-    return result;
-  }
-
-  private cloneAll(): BookmarkEntry[] {
-    const result: BookmarkEntry[] = [];
-    for (let i = 0; i < this.data.bookmarks.length; i++) {
-      const source: BookmarkEntry = this.data.bookmarks[i];
-      const copy: BookmarkEntry = new BookmarkEntry();
-      copy.id = source.id;
-      copy.itemId = source.itemId;
-      copy.timeMs = source.timeMs;
-      copy.note = source.note;
-      copy.createdAt = source.createdAt;
-      result.push(copy);
-    }
     return result;
   }
 
@@ -240,35 +160,32 @@ export class BookmarkRepository {
     if (!this.ensureLoaded()) {
       return BOOKMARK_LOAD;
     }
-    if (itemId.length === 0 || !Number.isFinite(timeMs)) {
+    const key: string = this.normItemId(itemId);
+    if (key.length === 0 || !Number.isFinite(timeMs)) {
       return BOOKMARK_IO;
     }
     const at: number = Math.max(0, Math.round(timeMs));
     const cleanNote: string = note.replace(/[\r\n]/g, ' ').trim().substring(0, MAX_NOTE);
-    const snapshot: BookmarkEntry[] = this.cloneAll();
+    const snapshot: BookmarkEntry[] = this.data.bookmarks.map(cloneEntry);
     let count: number = 0;
     let matchIndex: number = -1;
     for (let i = 0; i < this.data.bookmarks.length; i++) {
       const entry: BookmarkEntry = this.data.bookmarks[i];
-      if (entry.itemId !== itemId) {
-        continue;
-      }
+      if (entry.itemId !== key) { continue; }
       count++;
-      if (matchIndex < 0 && Math.abs(entry.timeMs - at) <= DEDUPE_MS) {
-        matchIndex = i;
-        continue;
-      }
-      if (matchIndex >= 0 && Math.abs(entry.timeMs - at) <= DEDUPE_MS) {
-        // Fold any other bookmark inside the same window into the first.
-        this.data.bookmarks.splice(i, 1);
-        i--;
-        count--;
+      if (Math.abs(entry.timeMs - at) <= DEDUPE_MS) {
+        if (matchIndex < 0) {
+          matchIndex = i;
+        } else {
+          this.data.bookmarks.splice(i, 1);
+          i--;
+          count--;
+        }
       }
     }
     if (matchIndex >= 0) {
-      const entry: BookmarkEntry = this.data.bookmarks[matchIndex];
-      entry.timeMs = at;
-      entry.note = cleanNote;
+      this.data.bookmarks[matchIndex].timeMs = at;
+      this.data.bookmarks[matchIndex].note = cleanNote;
       if (!this.save()) {
         this.data.bookmarks = snapshot;
         return BOOKMARK_IO;
@@ -279,8 +196,8 @@ export class BookmarkRepository {
       return BOOKMARK_LIMIT;
     }
     const entry: BookmarkEntry = new BookmarkEntry();
-    entry.id = 'bm' + Date.now().toString(36) + Math.floor(Math.random() * 10000).toString(36);
-    entry.itemId = itemId;
+    entry.id = 'bm-' + util.generateRandomUUID(false);
+    entry.itemId = key;
     entry.timeMs = at;
     entry.note = cleanNote;
     entry.createdAt = Date.now();
@@ -296,17 +213,18 @@ export class BookmarkRepository {
     if (!this.ensureLoaded()) {
       return BOOKMARK_LOAD;
     }
+    const key: string = this.normItemId(itemId);
     const kept: BookmarkEntry[] = [];
-    let removed: BookmarkEntry | undefined = undefined;
+    let removed: boolean = false;
     for (let i = 0; i < this.data.bookmarks.length; i++) {
       const entry: BookmarkEntry = this.data.bookmarks[i];
-      if (removed === undefined && entry.id === id && entry.itemId === itemId) {
-        removed = entry;
+      if (!removed && entry.id === id && entry.itemId === key) {
+        removed = true;
       } else {
         kept.push(entry);
       }
     }
-    if (removed === undefined) {
+    if (!removed) {
       return BOOKMARK_IO;
     }
     const previous: BookmarkEntry[] = this.data.bookmarks;
@@ -322,14 +240,9 @@ export class BookmarkRepository {
     if (!this.ensureLoaded()) {
       return undefined;
     }
-    const list: BookmarkEntry[] = this.list(itemId);
-    const rows: string[] = [];
-    for (let i = 0; i < list.length; i++) {
-      const entry: BookmarkEntry = list[i];
-      rows.push('{"timeMs":' + entry.timeMs.toString() + ',"note":' +
-        JSON.stringify(entry.note) + ',"createdAt":' + entry.createdAt.toString() + '}');
-    }
-    return '{"version":1,"itemId":' + JSON.stringify(itemId) + ',"bookmarks":[' +
-      rows.join(',') + ']}';
+    const rows: string[] = this.list(itemId).map((e: BookmarkEntry): string =>
+      '{"timeMs":' + e.timeMs.toString() + ',"note":' + JSON.stringify(e.note) +
+      ',"createdAt":' + e.createdAt.toString() + '}');
+    return '{"version":1,"itemId":' + JSON.stringify(itemId) + ',"bookmarks":[' + rows.join(',') + ']}';
   }
 }

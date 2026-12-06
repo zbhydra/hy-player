@@ -1,11 +1,8 @@
-import { AbilityConstant, Configuration, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
+import { AbilityConstant, common, Configuration, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { UIContext, window } from '@kit.ArkUI';
-import { DEBUG_DIAGNOSTICS_ENABLED } from '../core/DebugBuild';
 import { PlaybackSessionService } from '../core/session/PlaybackSessionService';
-import { F6_PROBE_ENABLED, SessionProbe } from '../core/session/SessionProbe';
-import { QueueRetentionStore } from '../data/QueueRetentionStore';
 import { SettingsRepository, ThemeMode } from '../data/SettingsRepository';
 import { DirectThumbnailService } from '../features/folders/DirectThumbnailService';
 import { MetadataService } from '../features/library/MetadataService';
@@ -15,8 +12,6 @@ import { ExternalOpenService } from '../features/share/ExternalOpenService';
 import { LockNavigator } from '../features/privacy/LockNavigator';
 import { PrivacyConsentService } from '../features/privacy/PrivacyConsentService';
 import { PrivacyLockService } from '../features/privacy/PrivacyLockService';
-import { PLAYLIST_PROTECTION_CONTROLS, PLAYLIST_PROTECTION_WINDOW, PlaylistLockWindow } from
-  '../features/privacy/PlaylistLockWindow';
 import { PrivacyUiState } from '../features/privacy/PrivacyUiState';
 import { PrivacyWindow } from '../features/privacy/PrivacyWindow';
 
@@ -25,66 +20,59 @@ const TAG = 'EntryAbility';
 
 export default class EntryAbility extends UIAbility {
   private windowStageValue: window.WindowStage | undefined = undefined;
-  private playlistProtectionWindow: PlaylistLockWindow | undefined = undefined;
   private contentLoaded: boolean = false;
   private settings: SettingsRepository = SettingsRepository.instance();
   private lastSystemColor: ConfigurationConstant.ColorMode | undefined = undefined;
   private themedWindow: window.Window | undefined = undefined;
+  private appliedThemeKey: string = '';
   private themeTail: Promise<void> = Promise.resolve();
   private themeListener: () => void = (): void => { this.updateWindowTheme(); };
   private playbackAdmission: WindowPlaybackAdmission = new WindowPlaybackAdmission();
+  private deferredTimer: number = -1;
 
-  onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
-    hilog.info(DOMAIN, TAG, '%{public}s', 'Ability onCreate');
+  onCreate(want: Want, _launchParam: AbilityConstant.LaunchParam): void {
     this.lastSystemColor = this.context.config.colorMode;
     this.settings.initSync(this.context);
-    PlaybackDiagnosticExport.instance().prune(this.context.cacheDir);
     PrivacyConsentService.instance().initSync(this.context);
-    // F6: one AVSession + one continuous task owned by the ability, not the page.
-    PlaybackSessionService.getInstance().init(this.context).catch((err: BusinessError) => {
-      hilog.error(DOMAIN, TAG, 'PlaybackSessionService init failed code=%{public}d message=%{public}s',
-        err.code, err.message);
-    });
     // Privacy lock state must be available before the first page paints.
     PrivacyLockService.instance().initSync(this.context);
-    QueueRetentionStore.instance().initSync(this.context.filesDir);
     ExternalOpenService.instance().acceptWant(want);
-    this.handleF6Want(want);
+    // Defer non-critical background init & cache pruning past first frame.
+    const ctx: common.UIAbilityContext = this.context;
+    this.deferredTimer = setTimeout((): void => {
+      this.deferredTimer = -1;
+      PlaybackDiagnosticExport.instance().prune(ctx.cacheDir);
+      PlaybackSessionService.getInstance().init(ctx).catch((err: BusinessError) => {
+        hilog.error(DOMAIN, TAG, 'PlaybackSessionService init failed code=%{public}d', err.code);
+      });
+    }, 300);
   }
 
-  onNewWant(want: Want, launchParam: AbilityConstant.LaunchParam): void {
-    hilog.info(DOMAIN, TAG, '%{public}s', 'Ability onNewWant');
+  onNewWant(want: Want, _launchParam: AbilityConstant.LaunchParam): void {
     ExternalOpenService.instance().acceptWant(want);
-    this.handleF6Want(want);
   }
 
   onDestroy(): void {
-    hilog.info(DOMAIN, TAG, '%{public}s', 'Ability onDestroy');
+    if (this.deferredTimer >= 0) {
+      clearTimeout(this.deferredTimer);
+      this.deferredTimer = -1;
+    }
     MetadataService.instance().setForeground(false);
     PlaybackSessionService.getInstance().shutdown().catch((err: BusinessError) => {
-      hilog.warn(DOMAIN, TAG, 'PlaybackSessionService shutdown failed code=%{public}d message=%{public}s',
-        err.code, err.message);
+      hilog.warn(DOMAIN, TAG, 'PlaybackSessionService shutdown failed code=%{public}d', err.code);
     });
   }
 
   onWindowStageCreate(windowStage: window.WindowStage): void {
-    hilog.info(DOMAIN, TAG, '%{public}s', 'Ability onWindowStageCreate');
     this.windowStageValue = windowStage;
     const mainWindow: window.Window | undefined = this.mainWindow();
     PrivacyWindow.attach(mainWindow);
     this.themedWindow = mainWindow;
+    this.appliedThemeKey = '';
     this.settings.addListener(this.themeListener);
     this.updateWindowTheme();
 
     const storage: LocalStorage = new LocalStorage();
-    if (PLAYLIST_PROTECTION_CONTROLS && mainWindow !== undefined) {
-      try {
-        this.playlistProtectionWindow = new PlaylistLockWindow(mainWindow);
-        storage.setOrCreate(PLAYLIST_PROTECTION_WINDOW, this.playlistProtectionWindow);
-      } catch (err) {
-        hilog.warn(DOMAIN, TAG, 'playlist protection window binding unavailable');
-      }
-    }
     storage.setOrCreate(WINDOW_PLAYBACK_STORAGE_KEY, this.playbackAdmission);
     this.playbackAdmission.activate();
     windowStage.loadContent('pages/Index', storage, (err) => {
@@ -92,23 +80,19 @@ export default class EntryAbility extends UIAbility {
         return;
       }
       if (err.code) {
-        hilog.error(DOMAIN, TAG, 'Failed to load the content. Cause: %{public}s', JSON.stringify(err));
+        hilog.error(DOMAIN, TAG, 'Failed to load content code=%{public}d', err.code);
         return;
       }
-      hilog.info(DOMAIN, TAG, 'Succeeded in loading the content.');
       this.contentLoaded = true;
       this.updateWindowTheme();
     });
-
   }
 
   onWindowStageDestroy(): void {
-    hilog.info(DOMAIN, TAG, '%{public}s', 'Ability onWindowStageDestroy');
     this.settings.removeListener(this.themeListener);
     this.themedWindow = undefined;
+    this.appliedThemeKey = '';
     PrivacyWindow.attach(undefined);
-    this.playlistProtectionWindow?.dispose();
-    this.playlistProtectionWindow = undefined;
     this.windowStageValue = undefined;
     this.contentLoaded = false;
     this.playbackAdmission.suspend().then((closed: boolean): void => {
@@ -119,10 +103,8 @@ export default class EntryAbility extends UIAbility {
   }
 
   onForeground(): void {
-    hilog.info(DOMAIN, TAG, '%{public}s', 'Ability onForeground');
     PlaybackSessionService.getInstance().onAppForeground();
     PrivacyLockService.instance().onForeground();
-    QueueRetentionStore.instance().refreshScope();
     PlaybackDiagnosticExport.instance().onAppForeground(PrivacyLockService.instance().needsLock());
     PrivacyWindow.setForeground(true);
     if (this.settings.effectiveThemeMode() === ThemeMode.SYSTEM) {
@@ -138,11 +120,9 @@ export default class EntryAbility extends UIAbility {
   }
 
   onBackground(): void {
-    hilog.info(DOMAIN, TAG, '%{public}s', 'Ability onBackground');
     MetadataService.instance().setForeground(false);
     DirectThumbnailService.instance().setForeground(false);
     PrivacyWindow.setForeground(false);
-    this.playlistProtectionWindow?.suspend();
     PlaybackSessionService.getInstance().onAppBackground();
     const lock: PrivacyLockService = PrivacyLockService.instance();
     if (lock.isForeground()) {
@@ -170,24 +150,31 @@ export default class EntryAbility extends UIAbility {
     if (owner === undefined) {
       return;
     }
-    const colors = (): window.SystemBarProperties => {
-      const theme: ThemeMode = this.settings.effectiveThemeMode();
-      const dark: boolean = theme === ThemeMode.DARK || theme === ThemeMode.AMOLED ||
-        (theme === ThemeMode.SYSTEM && this.lastSystemColor === ConfigurationConstant.ColorMode.COLOR_MODE_DARK);
-      const background: string = this.colorToken(theme === ThemeMode.AMOLED ? 'amoled_page_background' :
-        (dark ? 'window_dark_background' : 'window_light_background'));
-      const text: string = this.colorToken(dark ? 'window_dark_text' : 'window_light_text');
-      return { statusBarColor: background, statusBarContentColor: text,
-        navigationBarColor: background, navigationBarContentColor: text };
+    const theme: ThemeMode = this.settings.effectiveThemeMode();
+    const dark: boolean = theme === ThemeMode.DARK || theme === ThemeMode.AMOLED ||
+      (theme === ThemeMode.SYSTEM && this.lastSystemColor === ConfigurationConstant.ColorMode.COLOR_MODE_DARK);
+    const key: string = theme + '|' + (dark ? '1' : '0');
+    if (key === this.appliedThemeKey) {
+      return;
+    }
+    this.appliedThemeKey = key;
+    const background: string = this.colorToken(theme === ThemeMode.AMOLED ? 'amoled_page_background' :
+      (dark ? 'window_dark_background' : 'window_light_background'));
+    const text: string = this.colorToken(dark ? 'window_dark_text' : 'window_light_text');
+    const props: window.SystemBarProperties = {
+      statusBarColor: background,
+      statusBarContentColor: text,
+      navigationBarColor: background,
+      navigationBarContentColor: text
     };
     try {
-      owner.setWindowBackgroundColor(colors().statusBarColor ?? '');
-    } catch (err) {
+      owner.setWindowBackgroundColor(background);
+    } catch (_err) {
       hilog.warn(DOMAIN, TAG, 'window background theme is unavailable');
     }
     this.themeTail = this.themeTail.then(async (): Promise<void> => {
       if (this.themedWindow === owner) {
-        await owner.setWindowSystemBarProperties(colors());
+        await owner.setWindowSystemBarProperties(props);
       }
     }).catch((): void => {
       hilog.warn(DOMAIN, TAG, 'system bar theme is unavailable');
@@ -205,7 +192,7 @@ export default class EntryAbility extends UIAbility {
     }
     try {
       return stage.getMainWindowSync();
-    } catch (err) {
+    } catch (_err) {
       return undefined;
     }
   }
@@ -217,30 +204,8 @@ export default class EntryAbility extends UIAbility {
     }
     try {
       return win.getUIContext();
-    } catch (err) {
+    } catch (_err) {
       return undefined;
     }
-  }
-
-  /**
-   * The F6 harness requires a debug build and its explicit opt-in flag.
-   * Commands are documented in docs/evidence/F6-session-background.md.
-   */
-  private handleF6Want(want: Want): void {
-    if (!DEBUG_DIAGNOSTICS_ENABLED || !F6_PROBE_ENABLED) {
-      return;
-    }
-    const parameters: Record<string, Object> | undefined = want.parameters;
-    if (parameters === undefined) {
-      return;
-    }
-    const command: Object | undefined = parameters['f6Command'];
-    if (command === undefined) {
-      return;
-    }
-    SessionProbe.handle(this.context, want).catch((err: BusinessError) => {
-      hilog.error(DOMAIN, TAG, 'F6 probe failed code=%{public}d message=%{public}s',
-        err.code, err.message);
-    });
   }
 }

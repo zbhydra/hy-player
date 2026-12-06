@@ -11,13 +11,7 @@ import { LockNavigator } from '../features/privacy/LockNavigator';
 import { NetworkConsentMode, PrivacyConsentService } from '../features/privacy/PrivacyConsentService';
 import { PrivacyLockService } from '../features/privacy/PrivacyLockService';
 import { ExternalOpenService } from '../features/share/ExternalOpenService';
-import { AuthorizedHlsSelection } from '../features/share/AuthorizedHlsSelection';
-import {
-  ExternalOpenDecision,
-  ExternalOpenError,
-  ExternalOpenKind,
-  ExternalOpenRequest
-} from '../features/share/ExternalOpenTypes';
+import { ExternalOpenDecision, ExternalOpenError, ExternalOpenKind, ExternalOpenRequest } from '../features/share/ExternalOpenTypes';
 import { HomeContent } from './HomePage';
 import {
   INLINE_CHROME_FADE_MS,
@@ -45,33 +39,13 @@ function inlinePlayerSize(bounds: InlinePlayerBounds) {
 
 class InlineMotionFrame extends FrameCallback {
   private readonly sample: (timeNs: number) => void;
-
-  constructor(sample: (timeNs: number) => void) {
-    super();
-    this.sample = sample;
-  }
-
-  onFrame(frameTimeInNano: number): void {
-    this.sample(frameTimeInNano);
-  }
-
+  constructor(sample: (timeNs: number) => void) { super(); this.sample = sample; }
+  onFrame(frameTimeInNano: number): void { this.sample(frameTimeInNano); }
   onIdle(_timeLeftInNano: number): void {}
 }
 
-enum BackupRecoveryState {
-  PENDING,
-  READY,
-  FAILED
-}
+enum BackupRecoveryState { PENDING, READY, FAILED }
 
-/**
- * Application entry. The adaptive shell lives in HomeContent so the same
- * layout can also be registered as pages/HomePage without duplicating it.
- *
- * Index is also the single consumer of external-open requests and the privacy
- * lock gate. While locked it renders a neutral placeholder (no library or
- * player content) and never processes queued deep links.
- */
 @Entry
 @Component
 struct Index {
@@ -98,9 +72,7 @@ struct Index {
   private inlineSystemMotionListening: boolean = false;
   private inlineMotionSettings: SettingsRepository = SettingsRepository.instance();
   private inlineMotionSettingsListener: () => void = (): void => this.onInlineMotionPreferenceChanged();
-  private inlineMotionSystemListener: (reduced: boolean) => void = (_reduced: boolean): void => {
-    this.onInlineMotionPreferenceChanged();
-  };
+  private inlineMotionSystemListener: (reduced: boolean) => void = (): void => this.onInlineMotionPreferenceChanged();
   private inlineLifecycle: PlayerViewLifecycle | undefined = undefined;
   @State private pageVisible: boolean = false;
   private context: common.UIAbilityContext | undefined = undefined;
@@ -131,16 +103,13 @@ struct Index {
       this.external.setListener(listener);
       LockNavigator.setListener(listener);
       const routeListener = (info: uiObserver.RouterPageInfo): void => {
-        if (info.state === uiObserver.RouterPageState.ON_PAGE_SHOW) {
-          this.scheduleExternal();
-        }
+        if (info.state === uiObserver.RouterPageState.ON_PAGE_SHOW) { this.scheduleExternal(); }
       };
       try {
         this.getUIContext().getUIObserver().on('routerPageUpdate', routeListener);
         this.routeListener = routeListener;
       } catch (err) {
-        const e: BusinessError = err as BusinessError;
-        hilog.warn(DOMAIN, TAG, 'external route observer failed code=%{public}d', e.code);
+        hilog.warn(DOMAIN, TAG, 'external route observer failed code=%{public}d', (err as BusinessError).code);
       }
     }
     this.onLockedChanged();
@@ -154,20 +123,17 @@ struct Index {
   }
 
   onBackPress(): boolean {
-    if (!this.locked && (this.inlineMini || this.inlineRoutes.length === 0)) {
+    if (this.locked) { return false; }
+    if (this.inlineMini || this.inlineRoutes.length === 0) {
       const closeFolder: (() => void) | undefined = FolderAccessService.instance().backHandler;
       closeFolder?.();
       return closeFolder !== undefined;
-    }
-    if (this.locked) {
-      return false;
     }
     return this.inlineLifecycle?.back() === true || this.changeInlineMode(this.inlineRoutes[0], true);
   }
 
   aboutToDisappear(): void {
-    this.ready = false;
-    this.pageVisible = false;
+    this.ready = false; this.pageVisible = false;
     this.stopListeningToInlineSystemMotion();
     this.inlineMotionSettings.removeListener(this.inlineMotionSettingsListener);
     this.settleInlineMotion();
@@ -175,9 +141,8 @@ struct Index {
     this.external.setListener(undefined);
     LockNavigator.setListener(undefined);
     this.deferConfirmation?.();
-    const routeListener: ((info: uiObserver.RouterPageInfo) => void) | undefined = this.routeListener;
-    if (routeListener !== undefined) {
-      this.getUIContext().getUIObserver().off('routerPageUpdate', routeListener);
+    if (this.routeListener !== undefined) {
+      this.getUIContext().getUIObserver().off('routerPageUpdate', this.routeListener);
       this.routeListener = undefined;
     }
   }
@@ -187,9 +152,7 @@ struct Index {
       typeof route[WINDOW_PLAYBACK_ROUTE_KEY] !== 'number') {
       return Promise.reject(new Error('Playback window is unavailable'));
     }
-    this.clearInlineMotion();
-    this.inlineLifecycle = undefined;
-    this.inlineMini = false;
+    this.clearInlineMotion(); this.inlineLifecycle = undefined; this.inlineMini = false;
     this.placeInlinePlayer();
     this.inlineRoutes = [route];
     return Promise.resolve();
@@ -201,91 +164,49 @@ struct Index {
   }
 
   private receiveInlineLifecycle(route: Record<string, Object>, lifecycle: PlayerViewLifecycle | undefined): void {
-    if (!this.matchesInlineRoute(route)) {
-      return;
-    }
+    if (!this.matchesInlineRoute(route)) { return; }
     this.inlineLifecycle = lifecycle;
-    if (lifecycle === undefined) {
-      this.settleInlineMotion();
-      return;
-    }
-    if (this.pageVisible) {
-      lifecycle?.show();
-    } else {
-      lifecycle?.hide();
-    }
+    if (lifecycle === undefined) { this.settleInlineMotion(); return; }
+    if (this.pageVisible) { lifecycle.show(); } else { lifecycle.hide(); }
   }
 
   private changeInlineMode(route: Record<string, Object>, mini: boolean): boolean {
-    if (!this.pageVisible || this.locked || !this.matchesInlineRoute(route)) {
-      return false;
-    }
-    if (this.inlineMini === mini) {
-      return true;
-    }
+    if (!this.pageVisible || this.locked || !this.matchesInlineRoute(route)) { return false; }
+    if (this.inlineMini === mini) { return true; }
     const current: (() => boolean) | undefined = this.inlineLifecycle?.captureInlineMotion();
     const full: InlinePlayerBounds = this.boundsForInlineMode(false);
     const small: InlinePlayerBounds = this.boundsForInlineMode(true);
     const before: InlinePlayerBounds = this.inlineMini ? small : full;
     this.inlineMini = mini;
     if (current === undefined || !current() || !InlinePlayerMotion.canAnimate(full, small)) {
-      this.settleInlineMotion();
-      return true;
+      this.settleInlineMotion(); return true;
     }
     const reduced: boolean = this.reduceInlineMotion();
     const next: InlinePlayerMotion = new InlinePlayerMotion(current, full, small, mini, reduced, this.inlineMotionTime());
-    const logSpring = (event: string): void => {
-      const sample: InlinePlayerFrame | undefined = next.latestFrame;
-      const sampleSize: string = sample === undefined ? 'none' : `${sample.width.toFixed(2)}x${sample.height.toFixed(2)}`;
-      const targetSize: string = `${next.target.width.toFixed(2)}x${next.target.height.toFixed(2)}`;
-      const viewport: string = `${this.shellWidthVp.toFixed(2)}x${this.shellHeightVp.toFixed(2)}`;
-      const elapsed: number = this.inlineMotionTime() - next.startedAt;
-      const callbackSeen: boolean = event === 'callback' || next.springFinished;
-      hilog.info(DOMAIN, TAG, 'inline spring observation %{public}s',
-        `event=${event} started_ms=${next.startedAt} elapsed_ms=${elapsed} active=${this.inlineMotion === next ? 1 : 0} ` +
-        `target_mini=${mini ? 1 : 0} callback_seen=${callbackSeen ? 1 : 0} target_frame=${next.hasTargetFrame() ? 1 : 0} ` +
-        `sample_vp=${sampleSize} target_vp=${targetSize} viewport_vp=${viewport}`);
-    };
     this.clearInlineMotion();
     this.inlineMotion = next;
     if (reduced) {
-      this.inlineFrame = undefined;
-      this.inlineChromeOpacity = 0;
-      this.placeInlinePlayer();
-      this.startInlineChromeFade(next);
+      this.inlineFrame = undefined; this.inlineChromeOpacity = 0;
+      this.placeInlinePlayer(); this.startInlineChromeFade(next);
     } else {
-      if (this.inlineFrame === undefined) {
-        next.observe(before.width, before.height);
-        this.inlineFrame = next.latestFrame;
-      }
+      if (this.inlineFrame === undefined) { next.observe(before.width, before.height); this.inlineFrame = next.latestFrame; }
       this.inlineChromeOpacity = 1;
       this.inlineBoundsAnimation = {
         curve: curves.springMotion(mini ? INLINE_COLLAPSE_SPRING_RESPONSE : INLINE_EXPAND_SPRING_RESPONSE, 0.86, 0),
         finishCallbackType: FinishCallbackType.REMOVED,
-        onFinish: (): void => {
-          logSpring('callback');
-          this.inlineMotionFinished(next);
-        }
+        onFinish: (): void => { this.inlineMotionFinished(next); }
       };
       this.inlineBounds = mini ? small : full;
     }
     if (this.inlineMotion === next) {
       next.fallbackTimer = setTimeout((): void => {
-        if (this.inlineMotion === next) {
-          if (!reduced) {
-            logSpring('fallback');
-          }
-          hilog.info(DOMAIN, TAG, 'inline motion fallback elapsed_ms=%{public}d', this.inlineMotionTime() - next.startedAt);
-          this.settleInlineMotion();
-        }
+        if (this.inlineMotion === next) { this.settleInlineMotion(); }
       }, INLINE_MOTION_SETTLE_LIMIT_MS);
     }
     return true;
   }
 
-  private inlineMotionTime(): number {
-    return systemDateTime.getUptime(systemDateTime.TimeType.STARTUP, false);
-  }
+  private inlineMotionTime(): number { return systemDateTime.getUptime(systemDateTime.TimeType.STARTUP, false); }
 
   private boundsForInlineMode(mini: boolean): InlinePlayerBounds {
     return inlinePlayerBounds(mini, this.shellWidthVp, this.shellHeightVp, this.inlineSafeRight,
@@ -293,54 +214,39 @@ struct Index {
   }
 
   private placeInlinePlayer(): void {
-    const bounds: InlinePlayerBounds = this.boundsForInlineMode(this.inlineMini);
+    const b: InlinePlayerBounds = this.boundsForInlineMode(this.inlineMini);
     this.inlineBoundsAnimation = { duration: 0 };
-    this.inlineBounds = new InlinePlayerBounds(bounds.width, bounds.height, bounds.right, bounds.bottom,
-      ++this.inlinePlacementRevision);
+    this.inlineBounds = new InlinePlayerBounds(b.width, b.height, b.right, b.bottom, ++this.inlinePlacementRevision);
   }
 
   private clearInlineMotion(): void {
     const motion: InlinePlayerMotion | undefined = this.inlineMotion;
     this.inlineMotion = undefined;
-    if (motion !== undefined && motion.fallbackTimer >= 0) {
-      clearTimeout(motion.fallbackTimer);
-    }
+    if (motion !== undefined && motion.fallbackTimer >= 0) { clearTimeout(motion.fallbackTimer); }
     const animator: AnimatorResult | undefined = this.inlineChromeAnimator;
     this.inlineChromeAnimator = undefined;
-    try {
-      animator?.cancel();
-    } catch (_err) {
-      // The previous animator can no longer publish opacity or completion.
-    }
+    try { animator?.cancel(); } catch {}
   }
 
   private settleInlineMotion(frame?: InlinePlayerFrame): void {
     const running: boolean = this.inlineMotion !== undefined;
-    this.clearInlineMotion();
-    this.inlineFrame = undefined;
-    this.inlineChromeOpacity = 1;
+    this.clearInlineMotion(); this.inlineFrame = undefined; this.inlineChromeOpacity = 1;
     this.placeInlinePlayer();
-    if (running && this.pageVisible && !this.locked) {
-      this.inlineLifecycle?.flushInlineImmersive(frame);
-    }
+    if (running && this.pageVisible && !this.locked) { this.inlineLifecycle?.flushInlineImmersive(frame); }
   }
 
   private applyInlineShellSize(width: number, height: number): void {
     if (Number.isFinite(width) && width > 0 && Number.isFinite(height) && height > 0 &&
       (this.shellWidthVp !== width || this.shellHeightVp !== height)) {
-      this.shellWidthVp = width;
-      this.shellHeightVp = height;
-      this.settleInlineMotion();
+      this.shellWidthVp = width; this.shellHeightVp = height; this.settleInlineMotion();
     }
   }
 
   private updateInlineInsets(right: number, bottom: number): void {
-    const safeRight: number = Math.max(SpacingTokens.M, right);
-    const safeBottom: number = Math.max(SpacingTokens.M, bottom);
-    if (safeRight !== this.inlineSafeRight || safeBottom !== this.inlineSafeBottom) {
-      this.inlineSafeRight = safeRight;
-      this.inlineSafeBottom = safeBottom;
-      this.settleInlineMotion();
+    const sr: number = Math.max(SpacingTokens.M, right);
+    const sb: number = Math.max(SpacingTokens.M, bottom);
+    if (sr !== this.inlineSafeRight || sb !== this.inlineSafeBottom) {
+      this.inlineSafeRight = sr; this.inlineSafeBottom = sb; this.settleInlineMotion();
     }
   }
 
@@ -351,97 +257,55 @@ struct Index {
 
   private queueInlineFrame(route: Record<string, Object>, width: number, height: number): void {
     const motion: InlinePlayerMotion | undefined = this.inlineMotion;
-    if (motion === undefined || motion.reduced || !this.matchesInlineRoute(route)) {
-      return;
-    }
-    if (!motion.current()) {
-      this.settleInlineMotion();
-      return;
-    }
-    if (!motion.observe(width, height)) {
-      return;
-    }
-    if (motion.springFinished && motion.hasTargetFrame()) {
-      this.inlineMotionFinished(motion);
-      return;
-    }
-    if (motion.framePosted) {
-      return;
-    }
+    if (motion === undefined || motion.reduced || !this.matchesInlineRoute(route)) { return; }
+    if (!motion.current()) { this.settleInlineMotion(); return; }
+    if (!motion.observe(width, height)) { return; }
+    if (motion.springFinished && motion.hasTargetFrame()) { this.inlineMotionFinished(motion); return; }
+    if (motion.framePosted) { return; }
     motion.framePosted = true;
     this.getUIContext().postFrameCallback(new InlineMotionFrame((timeNs: number): void => {
       motion.framePosted = false;
-      if (this.inlineMotion !== motion) {
-        return;
-      }
-      if (!motion.current()) {
-        this.settleInlineMotion();
-        return;
-      }
+      if (this.inlineMotion !== motion) { return; }
+      if (!motion.current()) { this.settleInlineMotion(); return; }
       const frame: InlinePlayerFrame | undefined = motion.takeFrame(timeNs);
-      if (frame !== undefined) {
-        this.inlineFrame = frame;
-      }
+      if (frame !== undefined) { this.inlineFrame = frame; }
     }));
   }
 
   private inlineMotionFinished(motion: InlinePlayerMotion): void {
-    if (this.inlineMotion !== motion) {
-      return;
-    }
-    if (!motion.current()) {
-      this.settleInlineMotion();
-      return;
-    }
+    if (this.inlineMotion !== motion) { return; }
+    if (!motion.current()) { this.settleInlineMotion(); return; }
     if (!motion.reduced) {
       motion.springFinished = true;
-      if (!motion.hasTargetFrame()) {
-        return;
-      }
+      if (!motion.hasTargetFrame()) { return; }
     }
-    hilog.info(DOMAIN, TAG, 'inline motion finish reduced=%{public}d layout_samples=%{public}d elapsed_ms=%{public}d',
-      motion.reduced ? 1 : 0, motion.intermediateFrames, this.inlineMotionTime() - motion.startedAt);
     this.settleInlineMotion(this.inlineMini || motion.reduced ? undefined : motion.latestFrame);
   }
 
   private startInlineChromeFade(motion: InlinePlayerMotion): void {
     const options: AnimatorOptions = {
-      duration: INLINE_CHROME_FADE_MS, easing: 'ease-out', delay: 0, fill: 'forwards', direction: 'normal',
-      iterations: 1, begin: 0, end: 1
+      duration: INLINE_CHROME_FADE_MS, easing: 'ease-out', delay: 0, fill: 'forwards',
+      direction: 'normal', iterations: 1, begin: 0, end: 1
     };
     try {
       const animator: AnimatorResult = this.getUIContext().createAnimator(options);
       animator.onFrame = (value: number): void => {
         if (this.inlineMotion === motion) {
-          if (motion.current()) {
-            this.inlineChromeOpacity = value;
-          } else {
-            this.settleInlineMotion();
-          }
+          if (motion.current()) { this.inlineChromeOpacity = value; } else { this.settleInlineMotion(); }
         }
       };
       animator.onFinish = (): void => {
-        if (this.inlineChromeAnimator === animator) {
-          this.inlineChromeAnimator = undefined;
-        }
+        if (this.inlineChromeAnimator === animator) { this.inlineChromeAnimator = undefined; }
         this.inlineMotionFinished(motion);
       };
       this.inlineChromeAnimator = animator;
       animator.play();
-    } catch (_err) {
-      this.settleInlineMotion();
-    }
+    } catch { this.settleInlineMotion(); }
   }
 
   private reduceInlineMotion(): boolean {
-    if (this.inlineMotionSettings.settings.reduceMotion === true || this.performanceTier === PerformanceTier.LOW) {
-      return true;
-    }
-    try {
-      return deviceInfo.sdkApiVersion >= 23 && accessibility.isAnimationReduceEnabledSync();
-    } catch (_err) {
-      return false;
-    }
+    if (this.inlineMotionSettings.settings.reduceMotion === true || this.performanceTier === PerformanceTier.LOW) { return true; }
+    try { return deviceInfo.sdkApiVersion >= 23 && accessibility.isAnimationReduceEnabledSync(); } catch { return false; }
   }
 
   onInlineMotionPreferenceChanged(): void {
@@ -451,41 +315,23 @@ struct Index {
   }
 
   private listenToInlineSystemMotion(): void {
-    if (deviceInfo.sdkApiVersion < 23 || this.inlineSystemMotionListening) {
-      return;
-    }
-    try {
-      accessibility.onAnimationReduceStateChange(this.inlineMotionSystemListener);
-      this.inlineSystemMotionListening = true;
-    } catch (_err) {
-      // The application switch remains available.
-    }
+    if (deviceInfo.sdkApiVersion < 23 || this.inlineSystemMotionListening) { return; }
+    try { accessibility.onAnimationReduceStateChange(this.inlineMotionSystemListener); this.inlineSystemMotionListening = true; } catch {}
   }
 
   private stopListeningToInlineSystemMotion(): void {
-    if (!this.inlineSystemMotionListening) {
-      return;
-    }
-    try {
-      accessibility.offAnimationReduceStateChange(this.inlineMotionSystemListener);
-      this.inlineSystemMotionListening = false;
-    } catch (_err) {
-      // Retain the registration flag so the next lifecycle pass can retry.
-    }
+    if (!this.inlineSystemMotionListening) { return; }
+    try { accessibility.offAnimationReduceStateChange(this.inlineMotionSystemListener); this.inlineSystemMotionListening = false; } catch {}
   }
 
   private finishInlinePlayback(route: Record<string, Object>): void {
     if (this.matchesInlineRoute(route)) {
-      this.inlineLifecycle = undefined;
-      this.settleInlineMotion();
-      this.inlineRoutes = [];
+      this.inlineLifecycle = undefined; this.settleInlineMotion(); this.inlineRoutes = [];
     }
   }
 
   onLockedChanged(): void {
-    if (!this.ready || this.recoveryState !== BackupRecoveryState.READY) {
-      return;
-    }
+    if (!this.ready || this.recoveryState !== BackupRecoveryState.READY) { return; }
     if (this.locked) {
       this.settleInlineMotion();
       WindowPlaybackAdmission.fromContext(this.getUIContext())?.retireInline();
@@ -495,69 +341,42 @@ struct Index {
   }
 
   onNetworkModeChanged(): void {
-    if (this.networkMode === NetworkConsentMode.NETWORK) {
-      this.scheduleExternal();
-    }
+    if (this.networkMode === NetworkConsentMode.NETWORK) { this.scheduleExternal(); }
   }
 
   private async recoverBackup(): Promise<void> {
     const context: common.UIAbilityContext | undefined = this.context;
-    if (context === undefined || this.recoveringBackup) {
-      return;
-    }
-    this.recoveringBackup = true;
-    this.recoveryState = BackupRecoveryState.PENDING;
+    if (context === undefined || this.recoveringBackup) { return; }
+    this.recoveringBackup = true; this.recoveryState = BackupRecoveryState.PENDING;
     try {
       await BackupService.instance().recoverAtStartup(context);
-      if (this.context === context) {
-        this.recoveryState = BackupRecoveryState.READY;
-        this.onLockedChanged();
-      }
+      if (this.context === context) { this.recoveryState = BackupRecoveryState.READY; this.onLockedChanged(); }
     } catch (err) {
-      const e: BusinessError = err as BusinessError;
-      hilog.warn(DOMAIN, TAG, 'startup backup recovery failed code=%{public}d', e.code ?? 0);
-      if (this.context === context) {
-        this.recoveryState = BackupRecoveryState.FAILED;
-      }
-    } finally {
-      this.recoveringBackup = false;
-    }
+      hilog.warn(DOMAIN, TAG, 'startup backup recovery failed code=%{public}d', (err as BusinessError).code ?? 0);
+      if (this.context === context) { this.recoveryState = BackupRecoveryState.FAILED; }
+    } finally { this.recoveringBackup = false; }
   }
 
   private scheduleExternal(): void {
     if (this.recoveryState !== BackupRecoveryState.READY || !this.external.canProcess()) {
-      this.deferConfirmation?.();
-      return;
+      this.deferConfirmation?.(); return;
     }
-    if (this.scheduled) {
-      return;
-    }
+    if (this.scheduled) { return; }
     this.scheduled = true;
-    Promise.resolve().then((): void => {
-      this.scheduled = false;
-      this.processExternal();
-    });
+    Promise.resolve().then((): void => { this.scheduled = false; this.processExternal(); });
   }
 
   private async processExternal(): Promise<void> {
     const context: common.UIAbilityContext | undefined = this.context;
-    if (!this.ready || this.recoveryState !== BackupRecoveryState.READY || context === undefined ||
-      !this.external.canProcess()) {
-      return;
-    }
+    if (!this.ready || this.recoveryState !== BackupRecoveryState.READY || context === undefined || !this.external.canProcess()) { return; }
     try {
       await this.external.processPending(context, this.getUIContext(),
-        (request: ExternalOpenRequest): Promise<ExternalOpenDecision> => this.confirmExternal(request));
+        (req: ExternalOpenRequest): Promise<ExternalOpenDecision> => this.confirmExternal(req));
       const error: string = this.external.takeError();
-      if (error.length > 0) {
-        this.showError(error);
-      }
+      if (error.length > 0) { this.showError(error); }
     } catch (err) {
-      const e: BusinessError = err as BusinessError;
-      hilog.warn(DOMAIN, TAG, 'external open processing failed code=%{public}d', e.code ?? 0);
-      if (this.external.canProcess()) {
-        this.showError(ExternalOpenError.INVALID);
-      }
+      hilog.warn(DOMAIN, TAG, 'external open failed code=%{public}d', (err as BusinessError).code ?? 0);
+      if (this.external.canProcess()) { this.showError(ExternalOpenError.INVALID); }
     }
   }
 
@@ -565,88 +384,46 @@ struct Index {
     const action = this.getUIContext().getPromptAction();
     const message: Resource = request.kind === ExternalOpenKind.NETWORK ?
       $r('app.string.open_confirm_network', request.target) : $r('app.string.open_confirm_local', request.target);
-    const hlsVod: boolean = request.kind === ExternalOpenKind.NETWORK && AuthorizedHlsSelection.canOffer(request.uri);
-    return new Promise<ExternalOpenDecision>((resolve: (decision: ExternalOpenDecision) => void): void => {
+    return new Promise<ExternalOpenDecision>((resolve: (d: ExternalOpenDecision) => void): void => {
       let dialogId: number | undefined = undefined;
       let settled: boolean = false;
-      const closeDialog = (id: number): void => {
-        try {
-          action.closeCustomDialog(id);
-        } catch (err) {
-          const e: BusinessError = err as BusinessError;
-          hilog.warn(DOMAIN, TAG, 'external confirmation close failed code=%{public}d', e.code);
-        }
-      };
+      const closeDialog = (id: number): void => { try { action.closeCustomDialog(id); } catch {} };
       const finish = (decision: ExternalOpenDecision, dismiss: boolean = true): void => {
-        if (settled) {
-          return;
-        }
-        settled = true;
-        this.deferConfirmation = undefined;
-        if (dismiss && dialogId !== undefined) {
-          closeDialog(dialogId);
-        }
+        if (settled) { return; }
+        settled = true; this.deferConfirmation = undefined;
+        if (dismiss && dialogId !== undefined) { closeDialog(dialogId); }
         resolve(decision);
       };
       this.deferConfirmation = (): void => finish(ExternalOpenDecision.DEFER);
       try {
         action.openCustomDialog({
-          builder: (): void => this.externalConfirmation(message, hlsVod, finish),
+          builder: (): void => this.externalConfirmation(message, finish),
           alignment: DialogAlignment.Center,
           onWillDisappear: (): void => finish(ExternalOpenDecision.CANCEL, false)
-        }).then((id: number): void => {
-          if (settled) {
-            closeDialog(id);
-          } else {
-            dialogId = id;
-          }
-        }).catch((): void => finish(ExternalOpenDecision.FAILED));
-      } catch (err) {
-        finish(ExternalOpenDecision.FAILED);
-      }
+        }).then((id: number): void => { if (settled) { closeDialog(id); } else { dialogId = id; } })
+          .catch((): void => finish(ExternalOpenDecision.FAILED));
+      } catch { finish(ExternalOpenDecision.FAILED); }
     });
   }
 
-  @Builder
-  private externalConfirmation(message: Resource, hlsVod: boolean, finish: (decision: ExternalOpenDecision) => void) {
+  @Builder private externalConfirmation(message: Resource, finish: (decision: ExternalOpenDecision) => void) {
     Column({ space: 16 }) {
-      Text($r('app.string.open_confirm_title'))
-        .fontSize($r('app.float.h2_font_size'))
-        .fontWeight(FontWeight.Medium)
-        .fontColor($r('app.color.text_primary'))
-      Text(message)
-        .fontSize($r('app.float.body_font_size'))
-        .fontColor($r('app.color.text_secondary'))
-        .width('100%')
-        .maxLines(8)
-        .textOverflow({ overflow: TextOverflow.Ellipsis })
+      Text($r('app.string.open_confirm_title')).fontSize($r('app.float.h2_font_size'))
+        .fontWeight(FontWeight.Medium).fontColor($r('app.color.text_primary'))
+      Text(message).fontSize($r('app.float.body_font_size')).fontColor($r('app.color.text_secondary'))
+        .width('100%').maxLines(8).textOverflow({ overflow: TextOverflow.Ellipsis })
       Row({ space: 8 }) {
-        Button($r('app.string.action_cancel'))
-          .layoutWeight(1)
+        Button($r('app.string.action_cancel')).layoutWeight(1)
           .backgroundColor(this.amoled ? $r('app.color.amoled_surface_secondary') : $r('app.color.surface_secondary'))
-          .fontColor($r('app.color.text_primary'))
-          .onClick((): void => finish(ExternalOpenDecision.CANCEL))
-        Button($r('app.string.open_confirm_action'))
-          .layoutWeight(1)
-          .backgroundColor($r('app.color.accent'))
-          .fontColor($r('app.color.surface'))
+          .fontColor($r('app.color.text_primary')).onClick((): void => finish(ExternalOpenDecision.CANCEL))
+        Button($r('app.string.open_confirm_action')).layoutWeight(1)
+          .backgroundColor($r('app.color.accent')).fontColor($r('app.color.surface'))
           .onClick((): void => finish(ExternalOpenDecision.OPEN))
-      }
-      .width('100%')
-      if (hlsVod) {
-        Button($r('app.string.open_confirm_hls_vod'))
-          .width('100%')
-          .backgroundColor(this.amoled ? $r('app.color.amoled_surface_secondary') : $r('app.color.surface_secondary'))
-          .fontColor($r('app.color.text_primary'))
-          .onClick((): void => finish(ExternalOpenDecision.OPEN_HLS_VOD))
-      }
+      }.width('100%')
     }
-    .width('90%')
-    .constraintSize({ maxWidth: 400 })
-    .padding(20)
+    .width('90%').constraintSize({ maxWidth: 400 }).padding(20)
     .backgroundColor(this.amoled ? $r('app.color.amoled_surface') : $r('app.color.surface'))
-    .borderRadius($r('app.float.radius_l'))
-    .alignItems(HorizontalAlign.Start)
+    .borderRadius($r('app.float.radius_l')).alignItems(HorizontalAlign.Start)
   }
 
   private showError(error: string): void {
@@ -654,46 +431,22 @@ struct Index {
   }
 
   private errorText(error: string): Resource {
-    if (error === ExternalOpenError.NETWORK_DISABLED) {
-      return $r('app.string.privacy_network_off');
-    }
-    if (error === ExternalOpenError.SCHEME) {
-      return $r('app.string.open_error_scheme');
-    }
-    if (error === ExternalOpenError.HOST || error === ExternalOpenError.PATH) {
-      return $r('app.string.open_error_host');
-    }
-    if (error === ExternalOpenError.TRAVERSAL) {
-      return $r('app.string.open_error_traversal');
-    }
-    if (error === ExternalOpenError.CREDENTIALS) {
-      return $r('app.string.open_error_credentials');
-    }
-    if (error === ExternalOpenError.FILE_NETWORK) {
-      return $r('app.string.open_error_file_network');
-    }
-    if (error === ExternalOpenError.TOO_LARGE) {
-      return $r('app.string.open_error_too_large');
-    }
-    if (error === ExternalOpenError.UNSUPPORTED_TYPE) {
-      return $r('app.string.open_error_type');
-    }
-    if (error === ExternalOpenError.PERMISSION) {
-      return $r('app.string.open_error_permission');
-    }
-    if (error === ExternalOpenError.COPY) {
-      return $r('app.string.open_error_copy');
-    }
-    if (error === ExternalOpenError.ROUTE) {
-      return $r('app.string.open_error_route');
-    }
+    if (error === ExternalOpenError.NETWORK_DISABLED) { return $r('app.string.privacy_network_off'); }
+    if (error === ExternalOpenError.SCHEME) { return $r('app.string.open_error_scheme'); }
+    if (error === ExternalOpenError.HOST || error === ExternalOpenError.PATH) { return $r('app.string.open_error_host'); }
+    if (error === ExternalOpenError.TRAVERSAL) { return $r('app.string.open_error_traversal'); }
+    if (error === ExternalOpenError.CREDENTIALS) { return $r('app.string.open_error_credentials'); }
+    if (error === ExternalOpenError.FILE_NETWORK) { return $r('app.string.open_error_file_network'); }
+    if (error === ExternalOpenError.TOO_LARGE) { return $r('app.string.open_error_too_large'); }
+    if (error === ExternalOpenError.UNSUPPORTED_TYPE) { return $r('app.string.open_error_type'); }
+    if (error === ExternalOpenError.PERMISSION) { return $r('app.string.open_error_permission'); }
+    if (error === ExternalOpenError.COPY) { return $r('app.string.open_error_copy'); }
+    if (error === ExternalOpenError.ROUTE) { return $r('app.string.open_error_route'); }
     return $r('app.string.open_error_invalid');
   }
 
   private async saveNetworkChoice(allowed: boolean): Promise<void> {
-    if (this.consentBusy || !this.external.canProcess()) {
-      return;
-    }
+    if (this.consentBusy || !this.external.canProcess()) { return; }
     this.consentBusy = true;
     const saved: boolean = await this.consent.setNetworkAllowed(allowed);
     this.consentBusy = false;
@@ -702,94 +455,58 @@ struct Index {
     }
   }
 
-  @Builder
-  private networkNotice() {
+  @Builder private networkNotice() {
     Column({ space: 8 }) {
-      Text($r('app.string.privacy_network_title'))
-        .fontSize($r('app.float.body_font_size'))
-        .fontWeight(FontWeight.Medium)
-        .fontColor($r('app.color.text_primary'))
-      Text($r('app.string.privacy_network_disclosure'))
-        .fontSize($r('app.float.caption_font_size'))
-        .fontColor($r('app.color.text_secondary'))
-        .width('100%')
+      Text($r('app.string.privacy_network_title')).fontSize($r('app.float.body_font_size'))
+        .fontWeight(FontWeight.Medium).fontColor($r('app.color.text_primary'))
+      Text($r('app.string.privacy_network_disclosure')).fontSize($r('app.float.caption_font_size'))
+        .fontColor($r('app.color.text_secondary')).width('100%')
       Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.SpaceBetween }) {
-        Button($r('app.string.privacy_network_local'))
-          .height(44)
-          .margin({ right: 8, top: 4 })
+        Button($r('app.string.privacy_network_local')).height(44).margin({ right: 8, top: 4 })
           .fontColor($r('app.color.text_primary'))
           .backgroundColor(this.amoled ? $r('app.color.amoled_surface_secondary') : $r('app.color.surface_secondary'))
-          .enabled(!this.consentBusy)
-          .onClick((): void => { this.saveNetworkChoice(false); })
-        Button($r('app.string.privacy_network_allow'))
-          .height(44)
-          .margin({ top: 4 })
-          .backgroundColor($r('app.color.accent'))
-          .enabled(!this.consentBusy)
+          .enabled(!this.consentBusy).onClick((): void => { this.saveNetworkChoice(false); })
+        Button($r('app.string.privacy_network_allow')).height(44).margin({ top: 4 })
+          .backgroundColor($r('app.color.accent')).enabled(!this.consentBusy)
           .onClick((): void => { this.saveNetworkChoice(true); })
-      }
-      .width('100%')
+      }.width('100%')
     }
-    .width('100%')
-    .padding(16)
-    .alignItems(HorizontalAlign.Start)
+    .width('100%').padding(16).alignItems(HorizontalAlign.Start)
     .backgroundColor(this.amoled ? $r('app.color.amoled_surface') : $r('app.color.surface'))
   }
 
-  @Builder
-  private shellContent() {
+  @Builder private shellContent() {
     Column() {
       if (this.recoveryState !== BackupRecoveryState.READY) {
         Column({ space: 12 }) {
           if (this.recoveryState === BackupRecoveryState.FAILED) {
-            Text($r('app.string.backup_recovery_failed'))
-              .fontColor($r('app.color.text_primary'))
-              .textAlign(TextAlign.Center)
-            Button($r('app.string.action_retry'))
-              .onClick((): void => { this.recoverBackup(); })
+            Text($r('app.string.backup_recovery_failed')).fontColor($r('app.color.text_primary')).textAlign(TextAlign.Center)
+            Button($r('app.string.action_retry')).onClick((): void => { this.recoverBackup(); })
           } else {
-            LoadingProgress()
-              .width(36)
-              .height(36)
-              .accessibilityText($r('app.string.backup_busy'))
+            LoadingProgress().width(36).height(36).accessibilityText($r('app.string.backup_busy'))
           }
         }
-        .width('100%')
-        .height('100%')
-        .padding(24)
-        .justifyContent(FlexAlign.Center)
+        .width('100%').height('100%').padding(24).justifyContent(FlexAlign.Center)
         .backgroundColor(this.amoled ? $r('app.color.amoled_page_background') : $r('app.color.page_background'))
       } else if (this.locked) {
         Column({ space: 12 }) {
-          Text('🔒')
-            .fontSize(40)
-          Text($r('app.string.privacy_lock_title'))
-            .fontSize($r('app.float.h2_font_size'))
-            .fontWeight(FontWeight.Medium)
-            .fontColor($r('app.color.text_primary'))
-          Text($r('app.string.privacy_locked_placeholder'))
-            .fontSize($r('app.float.caption_font_size'))
-            .fontColor($r('app.color.text_secondary'))
-            .textAlign(TextAlign.Center)
+          Text('🔒').fontSize(40)
+          Text($r('app.string.privacy_lock_title')).fontSize($r('app.float.h2_font_size'))
+            .fontWeight(FontWeight.Medium).fontColor($r('app.color.text_primary'))
+          Text($r('app.string.privacy_locked_placeholder')).fontSize($r('app.float.caption_font_size'))
+            .fontColor($r('app.color.text_secondary')).textAlign(TextAlign.Center)
         }
-        .width('100%')
-        .height('100%')
-        .justifyContent(FlexAlign.Center)
+        .width('100%').height('100%').justifyContent(FlexAlign.Center)
         .backgroundColor(this.amoled ? $r('app.color.amoled_page_background') : $r('app.color.page_background'))
       } else {
-        if (this.networkMode === NetworkConsentMode.UNDECIDED) {
-          this.networkNotice()
-        }
+        if (this.networkMode === NetworkConsentMode.UNDECIDED) { this.networkNotice() }
         HomeContent({
-          credentialActionsVisible: this.pageVisible && !this.locked &&
-            (this.inlineRoutes.length === 0 || this.inlineMini),
+          credentialActionsVisible: this.pageVisible && !this.locked && (this.inlineRoutes.length === 0 || this.inlineMini),
           presentRootPlayback: (params: Record<string, Object>): Promise<void> => this.presentInlinePlayback(params)
         }).layoutWeight(1)
       }
     }
-    .width('100%')
-    .height('100%')
-    .enabled(this.inlineRoutes.length === 0 || this.inlineMini || this.locked)
+    .width('100%').height('100%').enabled(this.inlineRoutes.length === 0 || this.inlineMini || this.locked)
     .accessibilityLevel(this.inlineRoutes.length > 0 && !this.inlineMini && !this.locked ? 'no-hide-descendants' : 'auto')
   }
 
@@ -803,39 +520,26 @@ struct Index {
             inlineMini: this.inlineMini,
             inlineFrame: this.inlineFrame,
             inlineChromeOpacity: this.inlineChromeOpacity,
-            onLifecycle: (lifecycle: PlayerViewLifecycle | undefined): void =>
-              this.receiveInlineLifecycle(route, lifecycle),
+            onLifecycle: (lc: PlayerViewLifecycle | undefined): void => this.receiveInlineLifecycle(route, lc),
             onInlineBack: (): void => { this.changeInlineMode(route, true); },
             onInlineExpand: (): void => { this.changeInlineMode(route, false); },
-            onInlineInsets: (right: number, bottom: number): void => {
-              if (this.matchesInlineRoute(route)) {
-                this.updateInlineInsets(right, bottom);
-              }
-            },
+            onInlineInsets: (r: number, b: number): void => { if (this.matchesInlineRoute(route)) { this.updateInlineInsets(r, b); } },
             inlineMotionPending: (): boolean => this.matchesInlineRoute(route) && this.inlineMotion?.reduced === false,
-            inlineFullAreaIsCurrent: (width: number, height: number): boolean =>
-              this.matchesInlineRoute(route) && this.isCurrentFullInlineArea(width, height),
-            onInlineMotionInvalidated: (): void => {
-              if (this.matchesInlineRoute(route) && this.inlineMotion !== undefined) {
-                this.settleInlineMotion();
-              }
-            },
+            inlineFullAreaIsCurrent: (w: number, h: number): boolean => this.matchesInlineRoute(route) && this.isCurrentFullInlineArea(w, h),
+            onInlineMotionInvalidated: (): void => { if (this.matchesInlineRoute(route) && this.inlineMotion !== undefined) { this.settleInlineMotion(); } },
             onReleased: (): void => this.finishInlinePlayback(route)
-          })
-          .width('100%')
-          .height('100%')
+          }).width('100%').height('100%')
         }
         .inlinePlayerSize(this.inlineBounds)
         .animation(this.inlineBoundsAnimation)
         .visibility(this.locked ? Visibility.Hidden : Visibility.Visible)
-        .onAreaChange((_oldArea: Area, area: Area): void => {
+        .onAreaChange((_old: Area, area: Area): void => {
           this.queueInlineFrame(route, parseFloat(area.width.toString()), parseFloat(area.height.toString()));
         })
       }, (route: Record<string, Object>): string => String(route[WINDOW_PLAYBACK_ROUTE_KEY]))
     }
-    .width('100%')
-    .height('100%')
-    .onAreaChange((_oldArea: Area, area: Area): void => {
+    .width('100%').height('100%')
+    .onAreaChange((_old: Area, area: Area): void => {
       this.applyInlineShellSize(parseFloat(area.width.toString()), parseFloat(area.height.toString()));
     })
   }

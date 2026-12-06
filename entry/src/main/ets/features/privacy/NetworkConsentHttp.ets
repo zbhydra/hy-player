@@ -40,8 +40,15 @@ export async function requestWithConsent(target: string, options: http.HttpReque
     close();
   });
   try {
-    const response: http.HttpResponse = closed ? await interrupted :
-      await Promise.race([request.request(target, options), interrupted]);
+    interrupted.catch((): void => {});
+    let response: http.HttpResponse;
+    if (closed) {
+      response = await interrupted;
+    } else {
+      const reqPromise: Promise<http.HttpResponse> = request.request(target, options);
+      reqPromise.catch((): void => {});
+      response = await Promise.race([reqPromise, interrupted]);
+    }
     if (!consent.isCurrent(epoch)) {
       throw new NetworkConsentError();
     }

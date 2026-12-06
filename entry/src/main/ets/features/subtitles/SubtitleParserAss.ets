@@ -1,37 +1,21 @@
-import {
-  SubtitleAlign,
-  SubtitleCue,
-  SubtitleLine,
-  SubtitleRun
-} from './SubtitleTypes';
-import {
-  SubtitleColor,
-  SubtitleHtmlParser,
-  SubtitleTime
-} from './SubtitleTextUtil';
-import {
-  SubtitleParserCommon,
-  SubtitleParseOutcome
-} from './SubtitleParserCommon';
+import { SubtitleAlign, SubtitleCue, SubtitleLimits, SubtitleLine, SubtitleRun } from './SubtitleTypes';
+import { SubtitleColor, SubtitleHtmlParser, SubtitleTime } from './SubtitleTextUtil';
+import { SubtitleParserCommon, SubtitleParseOutcome } from './SubtitleParserCommon';
 
 class AssStyle {
   name: string = 'Default';
-  fontName: string = '';
   fontSize: number = 48;
-  primaryColor: string = '#FFFFFF';
-  outlineColor: string = '#000000';
-  backColor: string = '#000000';
+  primaryColor: string = '#FFFFFFFF';
+  outlineColor: string = '#FF000000';
+  backColor: string = '#FF000000';
   bold: boolean = false;
   italic: boolean = false;
   underline: boolean = false;
-  strikeOut: boolean = false;
   scaleX: number = 100;
   scaleY: number = 100;
   outline: number = 2;
   shadow: number = 1;
   alignment: number = 2;
-  marginV: number = 0;
-  encoding: number = 1;
 }
 
 class AssScript {
@@ -40,33 +24,29 @@ class AssScript {
   styles: Map<string, AssStyle> = new Map<string, AssStyle>();
   defaultStyle: AssStyle = new AssStyle();
   scaledBorderAndShadow: boolean = true;
-  /** [V4 Styles] uses the legacy 1..11 alignment numbering. */
   legacyStyles: boolean = false;
 }
 
-class AssFieldNames {
-  names: string[] = [];
+class AssFieldMap {
+  count: number = 0;
+  index: Map<string, number> = new Map<string, number>();
+  col(name: string): number { return this.index.get(name) ?? -1; }
+}
 
-  indexOf(name: string): number {
-    const lower: string = name.toLowerCase();
-    for (let i = 0; i < this.names.length; i++) {
-      if (this.names[i].toLowerCase() === lower) {
-        return i;
-      }
-    }
-    return -1;
-  }
+class AssEventCols {
+  count: number = 10; layer: number = 0; start: number = 1; end: number = 2; style: number = 3; text: number = 9;
 }
 
 class AssTextState {
-  color: string = '#FFFFFF';
+  color: string = '#FFFFFFFF';
   alpha: number = 255;
   bold: boolean = false;
   italic: boolean = false;
   underline: boolean = false;
-  /** Absolute scale from the style font size (cue-level). */
+  fontSize: number = 48;
+  scaleX: number = 100;
+  scaleY: number = 100;
   baseScale: number = 1;
-  /** Absolute scale including inline \\fs / \\fscx / \\fscy. */
   fontScale: number = 1;
   outlineRatio: number = 0;
   shadowRatio: number = 0;
@@ -78,668 +58,310 @@ class AssTextState {
   align: SubtitleAlign = SubtitleAlign.CENTER;
 }
 
-class AssTextOutcome {
-  lines: SubtitleLine[] = [];
-  state: AssTextState = new AssTextState();
-}
+const SIMPLIFIED_TAGS: Set<string> = new Set<string>([
+  'k', 'kf', 'ko', 't', 'clip', 'iclip', 'org', 'blur', 'be', 'fr', 'frz', 'fax', 'fay', 'fad'
+]);
+const LEGACY_ALIGN: number[] = [2, 1, 2, 3, 5, 7, 8, 9, 5, 4, 5, 6];
 
-/** ASS/SSA basic parser: Dialogue, style table, colors, \\an/\\pos, cleanup. */
 export class SubtitleParserAss {
   static parse(text: string): SubtitleParseOutcome {
     const script: AssScript = new AssScript();
-    const normalized: string = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
-    const lines: string[] = normalized.split('\n');
-    let section: string = '';
-    let styleFormat: AssFieldNames = new AssFieldNames();
-    let eventFormat: AssFieldNames = new AssFieldNames();
+    const lines: string[] = (text.indexOf('\r') >= 0 ? text.replace(/\r\n?/g, '\n') : text).split('\n');
+    let section: number = 0;
+    let styleFormat: AssFieldMap = new AssFieldMap();
+    let eventCols: AssEventCols = new AssEventCols();
     const cues: SubtitleCue[] = [];
     let simplified: number = 0;
     let rawIndex: number = 0;
 
-    for (let i = 0; i < lines.length; i++) {
+    for (let i = 0; i < lines.length && cues.length < SubtitleLimits.MAX_CUES; i++) {
       const line: string = lines[i].trim();
-      if (line.length === 0) {
+      if (line.length === 0) { continue; }
+      if (line.charCodeAt(0) === 91 && line.charCodeAt(line.length - 1) === 93) {
+        const lower: string = line.toLowerCase();
+        section = lower.indexOf('script info') >= 0 ? 1 :
+          (lower.indexOf('styles') >= 0 ? 2 : (lower.indexOf('events') >= 0 ? 3 : 0));
+        if (section === 2) { script.legacyStyles = lower.indexOf('v4+') < 0; }
         continue;
       }
-      if (line.startsWith('[') && line.endsWith(']')) {
-        section = line.toLowerCase();
-        if (section.indexOf('styles') >= 0) {
-          script.legacyStyles = section.indexOf('v4+') < 0;
-        }
-        continue;
-      }
+      if (section === 0) { continue; }
       const colon: number = line.indexOf(':');
-      if (colon <= 0) {
-        continue;
-      }
-      const key: string = line.substring(0, colon).trim();
+      if (colon <= 0) { continue; }
+      const key: string = line.substring(0, colon).trim().toLowerCase();
       const value: string = line.substring(colon + 1).trim();
-      const lowerKey: string = key.toLowerCase();
-      if (section.indexOf('script info') >= 0) {
-        SubtitleParserAss.applyScriptInfo(script, lowerKey, value);
-        continue;
-      }
-      if (section.indexOf('styles') >= 0) {
-        if (lowerKey === 'format') {
-          styleFormat = SubtitleParserAss.parseFormat(value);
-        } else if (lowerKey === 'style') {
-          const style: AssStyle | undefined = SubtitleParserAss.parseStyle(
-            value, styleFormat, script);
-          if (style !== undefined) {
-            script.styles.set(style.name.toLowerCase(), style);
-            if (style.name.toLowerCase() === 'default') {
-              script.defaultStyle = style;
-            }
-          }
-        }
-        continue;
-      }
-      if (section.indexOf('events') >= 0) {
-        if (lowerKey === 'format') {
-          eventFormat = SubtitleParserAss.parseFormat(value);
-        } else if (lowerKey === 'dialogue') {
-          const cue: SubtitleCue | undefined = SubtitleParserAss.parseDialogue(
-            value, eventFormat, script, rawIndex);
+      if (section === 3) {
+        if (key === 'dialogue') {
+          const cue: SubtitleCue | undefined = SubtitleParserAss.parseDialogue(value, eventCols, script, rawIndex);
           if (cue !== undefined) {
-            if (cue.simplified) {
-              simplified++;
-            }
-            cues.push(cue);
-            rawIndex++;
+            if (cue.simplified) { simplified++; }
+            cues.push(cue); rawIndex++;
+          }
+        } else if (key === 'format') {
+          eventCols = SubtitleParserAss.buildEventCols(SubtitleParserAss.parseFormat(value));
+        }
+      } else if (section === 1) {
+        if (key === 'playresx' || key === 'playresy') {
+          const n: number = parseFloat(value);
+          if (Number.isFinite(n) && n > 0) { if (key === 'playresx') { script.playResX = n; } else { script.playResY = n; } }
+        } else if (key === 'scaledborderandshadow') {
+          script.scaledBorderAndShadow = value.toLowerCase() !== 'no';
+        }
+      } else if (section === 2) {
+        if (key === 'format') { styleFormat = SubtitleParserAss.parseFormat(value); }
+        else if (key === 'style') {
+          const style: AssStyle | undefined = SubtitleParserAss.parseStyle(value, styleFormat);
+          if (style !== undefined) {
+            const k: string = style.name.toLowerCase();
+            script.styles.set(k, style);
+            if (k === 'default') { script.defaultStyle = style; }
           }
         }
-        continue;
       }
-      // [Fonts]/[Graphics]/[Aegisub ...] are intentionally ignored.
     }
-
-    let warning: string = '';
-    if (cues.length === 0) {
-      warning = '未找到有效的 ASS/SSA 对话条目';
-    }
-    return SubtitleParserCommon.finalizeCues(cues, warning, simplified);
+    return SubtitleParserCommon.finalizeCues(cues, cues.length === 0 ? '未找到有效的 ASS/SSA 对话条目' : '', simplified);
   }
 
-  private static applyScriptInfo(script: AssScript, key: string, value: string): void {
-    if (key === 'playresx') {
-      const number: number = parseFloat(value);
-      if (Number.isFinite(number) && number > 0) {
-        script.playResX = number;
-      }
-    } else if (key === 'playresy') {
-      const number: number = parseFloat(value);
-      if (Number.isFinite(number) && number > 0) {
-        script.playResY = number;
-      }
-    } else if (key === 'scaledborderandshadow') {
-      script.scaledBorderAndShadow = value.toLowerCase() !== 'no';
-    }
-  }
-
-  private static parseFormat(value: string): AssFieldNames {
-    const fields: AssFieldNames = new AssFieldNames();
+  private static parseFormat(value: string): AssFieldMap {
+    const map: AssFieldMap = new AssFieldMap();
     const parts: string[] = value.split(',');
-    for (let i = 0; i < parts.length; i++) {
-      fields.names.push(parts[i].trim());
-    }
-    return fields;
+    map.count = parts.length;
+    for (let i = 0; i < parts.length; i++) { map.index.set(parts[i].trim().toLowerCase(), i); }
+    return map;
   }
 
-  private static parseStyle(value: string, format: AssFieldNames,
-    script: AssScript): AssStyle | undefined {
-    const count: number = format.names.length > 0 ? format.names.length : 23;
-    const fields: string[] = SubtitleParserAss.splitFields(value, count);
-    if (fields.length === 0) {
-      return undefined;
-    }
-    const style: AssStyle = new AssStyle();
-    style.name = SubtitleParserAss.field(fields, format, 'name', 'Default');
-    style.fontName = SubtitleParserAss.field(fields, format, 'fontname', '');
-    style.fontSize = SubtitleParserAss.numberField(fields, format, 'fontsize', 48);
-    style.primaryColor = SubtitleParserAss.assColor(
-      SubtitleParserAss.field(fields, format, 'primarycolour', '&H00FFFFFF'), 255);
-    if (style.primaryColor.length === 0) {
-      style.primaryColor = '#FFFFFFFF';
-    }
-    const outlineValue: string = SubtitleParserAss.field(fields, format, 'outlinecolour',
-      SubtitleParserAss.field(fields, format, 'tertiarycolour', '#000000'));
-    style.outlineColor = SubtitleParserAss.assColor(outlineValue, 255);
-    style.backColor = SubtitleParserAss.assColor(
-      SubtitleParserAss.field(fields, format, 'backcolour', '#000000'), 255);
-    style.bold = SubtitleParserAss.boolField(fields, format, 'bold');
-    style.italic = SubtitleParserAss.boolField(fields, format, 'italic');
-    style.underline = SubtitleParserAss.boolField(fields, format, 'underline');
-    style.strikeOut = SubtitleParserAss.boolField(fields, format, 'strikeout');
-    style.scaleX = SubtitleParserAss.numberField(fields, format, 'scalex', 100);
-    style.scaleY = SubtitleParserAss.numberField(fields, format, 'scaley', 100);
-    style.outline = SubtitleParserAss.numberField(fields, format, 'outline', 2);
-    style.shadow = SubtitleParserAss.numberField(fields, format, 'shadow', 1);
-    style.alignment = Math.round(SubtitleParserAss.numberField(fields, format, 'alignment', 2));
-    style.marginV = SubtitleParserAss.numberField(fields, format, 'marginv', 0);
-    style.encoding = SubtitleParserAss.numberField(fields, format, 'encoding', 1);
-    if (style.outline < 0) {
-      style.outline = 0;
-    }
-    if (style.shadow < 0) {
-      style.shadow = 0;
-    }
-    return style;
+  private static buildEventCols(fmt: AssFieldMap): AssEventCols {
+    const c: AssEventCols = new AssEventCols();
+    c.count = fmt.count > 0 ? fmt.count : 10;
+    c.layer = fmt.col('layer'); c.start = fmt.col('start'); c.end = fmt.col('end');
+    c.style = fmt.col('style'); c.text = fmt.col('text');
+    return c;
   }
 
-  private static parseDialogue(value: string, format: AssFieldNames,
-    script: AssScript, rawIndex: number): SubtitleCue | undefined {
-    const count: number = format.names.length > 0 ? format.names.length : 10;
-    const fields: string[] = SubtitleParserAss.splitFields(value, count);
-    if (fields.length < 3) {
-      return undefined;
+  private static parseStyle(value: string, fmt: AssFieldMap): AssStyle | undefined {
+    const fields: string[] = SubtitleParserAss.splitFields(value, fmt.count > 0 ? fmt.count : 23);
+    if (fields.length === 0) { return undefined; }
+    const get = (name: string, fb: string): string => {
+      const idx: number = fmt.col(name);
+      return idx >= 0 && idx < fields.length && fields[idx].length > 0 ? fields[idx] : fb;
+    };
+    const num = (name: string, fb: number): number => {
+      const idx: number = fmt.col(name);
+      if (idx < 0 || idx >= fields.length) { return fb; }
+      const v: number = parseFloat(fields[idx].replace('+', ''));
+      return Number.isFinite(v) ? v : fb;
+    };
+    const bool = (name: string): boolean => { const s: string = get(name, ''); return s === '1' || s === '-1' || s.toLowerCase() === 'true'; };
+    const s: AssStyle = new AssStyle();
+    s.name = get('name', 'Default'); s.fontSize = num('fontsize', 48);
+    s.primaryColor = SubtitleParserAss.assColor(get('primarycolour', '&H00FFFFFF'), 255) || '#FFFFFFFF';
+    s.outlineColor = SubtitleParserAss.assColor(get('outlinecolour', get('tertiarycolour', '#000000')), 255);
+    s.backColor = SubtitleParserAss.assColor(get('backcolour', '#000000'), 255);
+    s.bold = bool('bold'); s.italic = bool('italic'); s.underline = bool('underline');
+    s.scaleX = num('scalex', 100); s.scaleY = num('scaley', 100);
+    s.outline = Math.max(0, num('outline', 2)); s.shadow = Math.max(0, num('shadow', 1));
+    s.alignment = Math.round(num('alignment', 2));
+    return s;
+  }
+
+  private static parseDialogue(value: string, cols: AssEventCols, script: AssScript, rawIndex: number): SubtitleCue | undefined {
+    const fields: string[] = SubtitleParserAss.splitFields(value, cols.count);
+    if (fields.length < 3 || cols.start < 0 || cols.end < 0 || cols.text < 0 ||
+      cols.start >= fields.length || cols.end >= fields.length || cols.text >= fields.length) { return undefined; }
+    const startMs: number = SubtitleTime.parse(fields[cols.start]);
+    const endMs: number = SubtitleTime.parse(fields[cols.end]);
+    if (startMs < 0 || endMs <= startMs) { return undefined; }
+    const styleName: string = cols.style >= 0 && cols.style < fields.length ? fields[cols.style] : 'Default';
+    const style: AssStyle = script.styles.get(styleName.toLowerCase()) ?? script.defaultStyle;
+    const textValue: string = fields[cols.text];
+    const layerRaw: number = cols.layer >= 0 && cols.layer < fields.length ? parseInt(fields[cols.layer], 10) : 0;
+    const state: AssTextState = new AssTextState();
+    SubtitleParserAss.resetState(state, style, script);
+    let parsedLines: SubtitleLine[];
+    if (textValue.indexOf('{') < 0 && textValue.indexOf('\\') < 0 && textValue.indexOf('\n') < 0) {
+      const cleanText: string = textValue.indexOf('\r') >= 0 ? textValue.replace(/\r/g, '') : textValue;
+      if (cleanText.length === 0) { return undefined; }
+      const run: SubtitleRun = new SubtitleRun(cleanText.length > SubtitleLimits.MAX_LINE_CHARS ?
+        cleanText.substring(0, SubtitleLimits.MAX_LINE_CHARS - 1) + '…' : cleanText);
+      run.color = SubtitleColor.withAlpha(state.color, state.alpha);
+      run.bold = state.bold; run.italic = state.italic; run.underline = state.underline;
+      const line: SubtitleLine = new SubtitleLine();
+      line.runs.push(run);
+      parsedLines = [line];
+    } else {
+      parsedLines = SubtitleParserAss.parseDialogueText(textValue, style, script, state);
     }
-    const startText: string = SubtitleParserAss.field(fields, format, 'start', '');
-    const endText: string = SubtitleParserAss.field(fields, format, 'end', '');
-    const startMs: number = SubtitleTime.parse(startText);
-    const endMs: number = SubtitleTime.parse(endText);
-    if (startMs < 0 || endMs <= startMs) {
-      return undefined;
-    }
-    const styleName: string = SubtitleParserAss.field(fields, format, 'style', 'Default');
-    let style: AssStyle | undefined = script.styles.get(styleName.toLowerCase());
-    if (style === undefined) {
-      style = script.defaultStyle;
-    }
-    const textValue: string = SubtitleParserAss.field(fields, format, 'text', '');
-    const layer: number = Math.round(SubtitleParserAss.numberField(fields, format, 'layer', 0));
-    const outcome: AssTextOutcome = SubtitleParserAss.parseDialogueText(
-      textValue, style, script);
-    if (outcome.lines.length === 0) {
-      return undefined;
-    }
-    const cue: SubtitleCue = SubtitleParserCommon.makeCue(
-      startMs, endMs, outcome.lines, rawIndex, layer);
-    cue.styleName = style.name;
-    cue.anchor = outcome.state.anchor;
-    cue.posXPct = outcome.state.posXPct;
-    cue.posYPct = outcome.state.posYPct;
-    cue.align = outcome.state.align;
-    cue.fontSizeScale = SubtitleParserAss.clampScale(outcome.state.baseScale);
-    cue.color = SubtitleColor.withAlpha(outcome.state.color, outcome.state.alpha);
-    cue.bold = outcome.state.bold;
-    cue.italic = outcome.state.italic;
-    cue.outlineRatio = outcome.state.outlineRatio;
-    cue.shadowRatio = outcome.state.shadowRatio;
-    cue.simplified = outcome.state.simplified;
+    if (parsedLines.length === 0) { return undefined; }
+    const cue: SubtitleCue = SubtitleParserCommon.makeCue(startMs, endMs, parsedLines, rawIndex, Number.isFinite(layerRaw) ? layerRaw : 0);
+    cue.styleName = style.name; cue.anchor = state.anchor; cue.posXPct = state.posXPct; cue.posYPct = state.posYPct;
+    cue.align = state.align; cue.fontSizeScale = SubtitleParserAss.clampScale(state.baseScale);
+    cue.color = SubtitleColor.withAlpha(state.color, state.alpha);
+    cue.bold = false; cue.italic = false;
+    cue.outlineRatio = state.outlineRatio; cue.shadowRatio = state.shadowRatio; cue.simplified = state.simplified;
     return cue;
   }
 
-  private static parseDialogueText(text: string, style: AssStyle,
-    script: AssScript): AssTextOutcome {
-    const outcome: AssTextOutcome = new AssTextOutcome();
-    const state: AssTextState = new AssTextState();
-    SubtitleParserAss.resetState(state, style, script);
+  private static parseDialogueText(text: string, style: AssStyle, script: AssScript, state: AssTextState): SubtitleLine[] {
     const lines: SubtitleLine[] = [];
     let current: SubtitleLine = new SubtitleLine();
     let buffer: string = '';
-
     const flush = (): void => {
-      if (buffer.length === 0) {
-        return;
-      }
+      if (buffer.length === 0) { return; }
       const run: SubtitleRun = new SubtitleRun(buffer);
       run.color = SubtitleColor.withAlpha(state.color, state.alpha);
-      run.bold = state.bold;
-      run.italic = state.italic;
-      run.underline = state.underline;
-      run.fontScale = SubtitleParserAss.clampScale(
-        state.fontScale / Math.max(0.1, state.baseScale));
-      SubtitleParserAss.appendRun(current, run);
+      run.bold = state.bold; run.italic = state.italic; run.underline = state.underline;
+      run.fontScale = SubtitleParserAss.clampScale(state.fontScale / Math.max(0.1, state.baseScale));
+      SubtitleHtmlParser.appendRun(current, run);
       buffer = '';
     };
     const newLine = (): void => {
       flush();
-      lines.push(current);
+      if (lines.length < 6) { lines.push(current); }
       current = new SubtitleLine();
-      if (lines.length >= 6) {
-        // Keep a small over-budget window; the render layer caps at 2 lines.
-        return;
-      }
     };
-
-    let i: number = 0;
-    while (i < text.length) {
+    for (let i = 0; i < text.length; ) {
       const ch: string = text.charAt(i);
       if (ch === '{') {
         flush();
         const close: number = text.indexOf('}', i + 1);
-        if (close < 0) {
-          i++;
-          continue;
-        }
-        const block: string = text.substring(i + 1, close);
-        SubtitleParserAss.applyTagBlock(block, state, style, script);
+        if (close < 0) { i++; continue; }
+        SubtitleParserAss.applyTagBlock(text.substring(i + 1, close), state, style, script);
         i = close + 1;
-        continue;
-      }
-      if (ch === '\\' && i + 1 < text.length) {
-        const next: string = text.charAt(i + 1);
-        if (next === 'N' || next === 'n') {
-          flush();
-          newLine();
-          i += 2;
-          continue;
-        }
-        if (next === 'h') {
-          buffer += ' ';
-          i += 2;
-          continue;
-        }
-      }
-      if (ch === '\r') {
-        i++;
-        continue;
-      }
-      if (ch === '\n') {
-        flush();
-        newLine();
-        i++;
-        continue;
-      }
-      if (!state.drawing) {
-        buffer += ch;
-      }
-      i++;
+      } else if (ch === '\\' && i + 1 < text.length && (text.charAt(i + 1) === 'N' || text.charAt(i + 1) === 'n' || text.charAt(i + 1) === 'h')) {
+        if (text.charAt(i + 1) === 'h') { buffer += ' '; } else { newLine(); }
+        i += 2;
+      } else if (ch === '\r') { i++; }
+      else if (ch === '\n') { newLine(); i++; }
+      else { if (!state.drawing) { buffer += ch; } i++; }
     }
     flush();
-    if (current.runs.length > 0) {
-      lines.push(current);
-    }
-    outcome.lines = SubtitleHtmlParser.limitLines(lines);
-    outcome.state = state;
-    return outcome;
+    if (current.runs.length > 0 && lines.length < 6) { lines.push(current); }
+    return SubtitleHtmlParser.limitLines(lines);
+  }
+
+  private static recomputeScale(state: AssTextState, script: AssScript): void {
+    const base: number = (!Number.isFinite(state.fontSize) || state.fontSize <= 0) ? 1 :
+      Math.max(0.35, Math.min(2.8, (state.fontSize / Math.max(1, script.playResY)) / 0.08));
+    state.fontScale = base * Math.sqrt(Math.max(0.1, state.scaleX / 100) * Math.max(0.1, state.scaleY / 100));
   }
 
   private static resetState(state: AssTextState, style: AssStyle, script: AssScript): void {
-    state.color = style.primaryColor;
-    state.alpha = 255;
-    state.bold = style.bold;
-    state.italic = style.italic;
-    state.underline = style.underline;
-    const baseScale: number = SubtitleParserAss.fontScaleOf(style.fontSize, script) *
-      Math.sqrt(Math.max(0.1, style.scaleX / 100) * Math.max(0.1, style.scaleY / 100));
-    state.baseScale = baseScale;
-    state.fontScale = baseScale;
+    state.color = style.primaryColor; state.alpha = 255;
+    state.bold = style.bold; state.italic = style.italic; state.underline = style.underline;
+    state.fontSize = style.fontSize; state.scaleX = style.scaleX; state.scaleY = style.scaleY;
+    SubtitleParserAss.recomputeScale(state, script);
+    state.baseScale = state.fontScale;
     state.outlineRatio = style.outline / Math.max(1, script.playResY);
     state.shadowRatio = style.shadow / Math.max(1, script.playResY);
-    state.anchor = SubtitleParserAss.styleAlignment(style.alignment, script.legacyStyles);
-    state.posXPct = -1;
-    state.posYPct = -1;
-    state.drawing = false;
-    state.simplified = false;
+    const mapped: number = script.legacyStyles ?
+      (style.alignment >= 1 && style.alignment <= 11 ? LEGACY_ALIGN[style.alignment] : 2) : Math.round(style.alignment);
+    state.anchor = mapped >= 1 && mapped <= 9 ? mapped : 2;
+    state.posXPct = -1; state.posYPct = -1; state.drawing = false; state.simplified = false;
     state.align = SubtitleParserAss.alignForAnchor(state.anchor);
   }
 
-  private static applyTagBlock(block: string, state: AssTextState,
-    style: AssStyle, script: AssScript): void {
-    const tags: string[] = SubtitleParserAss.splitTags(block);
-    for (let i = 0; i < tags.length; i++) {
-      SubtitleParserAss.applyTag(tags[i], state, style, script);
-    }
-  }
-
-  private static applyTag(tag: string, state: AssTextState,
-    style: AssStyle, script: AssScript): void {
-    let text: string = tag.trim();
-    if (text.length === 0) {
-      return;
-    }
-    if (text.charAt(0) === '\\') {
-      text = text.substring(1);
-    }
-    const paren: number = text.indexOf('(');
-    let command: string = paren >= 0 ? text.substring(0, paren) : text;
-    let rest: string = paren >= 0 ? text.substring(paren + 1) : '';
-    if (rest.endsWith(')')) {
-      rest = rest.substring(0, rest.length - 1);
-    }
-    const match: RegExpMatchArray | null = command.match(/^([0-9]?[a-z]+)(.*)$/i);
-    if (match === null) {
-      return;
-    }
-    const name: string = match[1].toLowerCase();
-    const arg: string = (rest.length > 0 ? rest : match[2]).trim();
-
-    if (name === 'n' || name === 'N') {
-      return;
-    }
-    if (name === 'an') {
-      const value: number = parseInt(arg, 10);
-      if (value >= 1 && value <= 9) {
-        state.anchor = value;
-        state.align = SubtitleParserAss.alignForAnchor(value);
-      }
-      return;
-    }
-    if (name === 'pos') {
-      const numbers: number[] = SubtitleParserAss.numbersFrom(arg);
-      if (numbers.length >= 2) {
-        state.posXPct = Math.max(0, Math.min(100, numbers[0] * 100 / script.playResX));
-        state.posYPct = Math.max(0, Math.min(100, numbers[1] * 100 / script.playResY));
-      }
-      return;
-    }
-    if (name === 'move') {
-      const numbers: number[] = SubtitleParserAss.numbersFrom(arg);
-      if (numbers.length >= 2) {
-        state.posXPct = Math.max(0, Math.min(100, numbers[0] * 100 / script.playResX));
-        state.posYPct = Math.max(0, Math.min(100, numbers[1] * 100 / script.playResY));
-      }
-      state.simplified = true;
-      return;
-    }
-    if (name === 'b') {
-      state.bold = arg.length === 0 || arg !== '0';
-      return;
-    }
-    if (name === 'i') {
-      state.italic = arg.length === 0 || arg !== '0';
-      return;
-    }
-    if (name === 'u') {
-      state.underline = arg.length === 0 || arg !== '0';
-      return;
-    }
-    if (name === 's') {
-      state.underline = arg.length === 0 || arg !== '0';
-      return;
-    }
-    if (name === 'fs') {
-      const value: number = parseFloat(arg);
-      if (Number.isFinite(value) && value > 0) {
-        state.fontScale = SubtitleParserAss.fontScaleOf(value, script);
-      }
-      return;
-    }
-    if (name === 'fscx') {
-      const value: number = parseFloat(arg);
-      if (Number.isFinite(value) && value > 0) {
-        state.fontScale *= Math.sqrt(Math.max(0.1, value / 100));
-      }
-      state.simplified = true;
-      return;
-    }
-    if (name === 'fscy') {
-      const value: number = parseFloat(arg);
-      if (Number.isFinite(value) && value > 0) {
-        state.fontScale *= Math.sqrt(Math.max(0.1, value / 100));
-      }
-      state.simplified = true;
-      return;
-    }
-    if (name === 'c' || name === '1c' || name === '2c') {
-      const color: string = SubtitleParserAss.assColor(arg, state.alpha);
-      if (color.length > 0) {
-        state.color = color;
-      }
-      return;
-    }
-    if (name === 'alpha' || name === '1a' || name === '2a') {
-      const alpha: number = SubtitleParserAss.parseAlpha(arg);
-      if (alpha >= 0) {
-        state.alpha = 255 - alpha;
-      }
-      return;
-    }
-    if (name === 'bord') {
-      const value: number = parseFloat(arg);
-      if (Number.isFinite(value)) {
-        state.outlineRatio = Math.max(0, value) / Math.max(1, script.playResY);
-      }
-      return;
-    }
-    if (name === 'shad') {
-      const value: number = parseFloat(arg);
-      if (Number.isFinite(value)) {
-        state.shadowRatio = Math.max(0, value) / Math.max(1, script.playResY);
-      }
-      return;
-    }
-    if (name === 'r') {
-      let target: AssStyle | undefined = style;
-      if (arg.length > 0) {
-        target = script.styles.get(arg.toLowerCase());
-      }
-      SubtitleParserAss.resetState(state, target !== undefined ? target : style, script);
-      return;
-    }
-    if (name === 'p') {
-      state.drawing = arg !== '0';
-      return;
-    }
-    if (name === 'k' || name === 'kf' || name === 'ko' || name === 't' ||
-      name === 'clip' || name === 'iclip' || name === 'org' || name === 'blur' ||
-      name === 'be' || name === 'fr' || name === 'frz' || name === 'fax' ||
-      name === 'fay' || name === 'fad') {
-      state.simplified = true;
-      return;
-    }
-    // q/fn/fe/2c/3c/4c and unknown tags are ignored; text is preserved.
-  }
-
-  private static splitTags(block: string): string[] {
-    const tags: string[] = [];
+  private static applyTagBlock(block: string, state: AssTextState, style: AssStyle, script: AssScript): void {
     let start: number = 0;
     let depth: number = 0;
-    for (let i = 0; i < block.length; i++) {
-      const ch: string = block.charAt(i);
-      if (ch === '(') {
-        depth++;
-      } else if (ch === ')') {
-        if (depth > 0) {
-          depth--;
-        }
-      } else if (ch === '\\' && depth === 0) {
-        if (i > start) {
-          tags.push(block.substring(start, i));
-        }
+    for (let i = 0; i <= block.length; i++) {
+      const ch: string = i < block.length ? block.charAt(i) : '\\';
+      if (ch === '(') { depth++; }
+      else if (ch === ')' && depth > 0) { depth--; }
+      else if (ch === '\\' && depth === 0) {
+        if (i > start) { SubtitleParserAss.applyTag(block.substring(start, i), state, style, script); }
         start = i;
       }
     }
-    if (start < block.length) {
-      tags.push(block.substring(start));
-    }
-    return tags;
   }
 
-  private static appendRun(line: SubtitleLine, run: SubtitleRun): void {
-    if (run.text.length === 0) {
-      return;
-    }
-    if (line.runs.length > 0) {
-      const last: SubtitleRun = line.runs[line.runs.length - 1];
-      if (last.color === run.color && last.bold === run.bold &&
-        last.italic === run.italic && last.underline === run.underline &&
-        Math.abs(last.fontScale - run.fontScale) < 0.001) {
-        last.text += run.text;
-        return;
+  private static applyTag(tag: string, state: AssTextState, style: AssStyle, script: AssScript): void {
+    let text: string = tag.trim();
+    if (text.length === 0) { return; }
+    if (text.charCodeAt(0) === 92) { text = text.substring(1); }
+    const paren: number = text.indexOf('(');
+    const command: string = paren >= 0 ? text.substring(0, paren) : text;
+    let rest: string = paren >= 0 ? text.substring(paren + 1) : '';
+    if (rest.endsWith(')')) { rest = rest.substring(0, rest.length - 1); }
+    const match: RegExpMatchArray | null = command.match(/^([0-9]?[a-z]+)(.*)$/i);
+    if (match === null) { return; }
+    const name: string = match[1].toLowerCase();
+    const arg: string = (rest.length > 0 ? rest : match[2]).trim();
+    if (name === 'n') { return; }
+    if (name === 'an') {
+      const v: number = parseInt(arg, 10);
+      if (v >= 1 && v <= 9) { state.anchor = v; state.align = SubtitleParserAss.alignForAnchor(v); }
+    } else if (name === 'pos' || name === 'move') {
+      const nums: number[] = arg.split(',').map((s: string): number => parseFloat(s.trim())).filter((n: number): boolean => Number.isFinite(n));
+      if (nums.length >= 2) {
+        state.posXPct = Math.max(0, Math.min(100, nums[0] * 100 / script.playResX));
+        state.posYPct = Math.max(0, Math.min(100, nums[1] * 100 / script.playResY));
       }
-    }
-    line.runs.push(run);
+      if (name === 'move') { state.simplified = true; }
+    } else if (name === 'b') { state.bold = arg.length === 0 || arg !== '0'; }
+    else if (name === 'i') { state.italic = arg.length === 0 || arg !== '0'; }
+    else if (name === 'u' || name === 's') { state.underline = arg.length === 0 || arg !== '0'; }
+    else if (name === 'fs' || name === 'fscx' || name === 'fscy') {
+      const v: number = parseFloat(arg);
+      if (Number.isFinite(v) && v > 0) {
+        if (name === 'fs') { state.fontSize = v; } else if (name === 'fscx') { state.scaleX = v; } else { state.scaleY = v; }
+        SubtitleParserAss.recomputeScale(state, script);
+      }
+      if (name !== 'fs') { state.simplified = true; }
+    } else if (name === 'c' || name === '1c' || name === '2c') {
+      const color: string = SubtitleParserAss.assColor(arg, state.alpha);
+      if (color.length > 0) { state.color = color; }
+    } else if (name === 'alpha' || name === '1a' || name === '2a') {
+      const clean: string = arg.replace(/^&?[hH]/, '').replace(/&$/, '');
+      const a: number = parseInt(clean, 16);
+      if (Number.isFinite(a)) { state.alpha = 255 - Math.max(0, Math.min(255, a)); }
+    } else if (name === 'bord' || name === 'shad') {
+      const v: number = parseFloat(arg);
+      if (Number.isFinite(v)) {
+        const ratio: number = Math.max(0, v) / Math.max(1, script.playResY);
+        if (name === 'bord') { state.outlineRatio = ratio; } else { state.shadowRatio = ratio; }
+      }
+    } else if (name === 'r') {
+      SubtitleParserAss.resetState(state, (arg.length > 0 ? script.styles.get(arg.toLowerCase()) : undefined) ?? style, script);
+    } else if (name === 'p') { state.drawing = arg !== '0'; }
+    else if (SIMPLIFIED_TAGS.has(name)) { state.simplified = true; }
   }
 
   private static splitFields(value: string, expected: number): string[] {
     const fields: string[] = [];
     let start: number = 0;
     for (let i = 0; i < value.length && fields.length < expected - 1; i++) {
-      if (value.charAt(i) === ',') {
-        fields.push(value.substring(start, i).trim());
-        start = i + 1;
-      }
+      if (value.charCodeAt(i) === 44) { fields.push(value.substring(start, i).trim()); start = i + 1; }
     }
     fields.push(value.substring(start));
     return fields;
   }
 
-  private static field(fields: string[], format: AssFieldNames, name: string,
-    fallback: string): string {
-    const index: number = format.indexOf(name);
-    if (index < 0 || index >= fields.length) {
-      return fallback;
-    }
-    const value: string = fields[index].trim();
-    return value.length > 0 ? value : fallback;
-  }
-
-  private static numberField(fields: string[], format: AssFieldNames,
-    name: string, fallback: number): number {
-    const index: number = format.indexOf(name);
-    if (index < 0 || index >= fields.length) {
-      return fallback;
-    }
-    const value: number = parseFloat(fields[index].replace('+', '').trim());
-    return Number.isFinite(value) ? value : fallback;
-  }
-
-  private static boolField(fields: string[], format: AssFieldNames, name: string): boolean {
-    const index: number = format.indexOf(name);
-    if (index < 0 || index >= fields.length) {
-      return false;
-    }
-    const value: string = fields[index].trim();
-    return value === '1' || value === '-1' || value.toLowerCase() === 'true';
-  }
-
-  private static numbersFrom(value: string): number[] {
-    const output: number[] = [];
-    const parts: string[] = value.split(',');
-    for (let i = 0; i < parts.length; i++) {
-      const number: number = parseFloat(parts[i].trim());
-      if (Number.isFinite(number)) {
-        output.push(number);
-      }
-    }
-    return output;
-  }
-
-  /** Converts &HAABBGGRR or &HBBGGRR to #AARRGGBB. */
   static assColor(value: string, defaultAlpha: number): string {
     let text: string = value.trim();
-    if (text.startsWith('&H') || text.startsWith('&h')) {
-      text = text.substring(2);
-    } else if (text.startsWith('H') || text.startsWith('h')) {
-      text = text.substring(1);
+    let explicitHex: boolean = false;
+    if (text.startsWith('&H') || text.startsWith('&h')) { text = text.substring(2); explicitHex = true; }
+    else if (text.startsWith('H') || text.startsWith('h')) { text = text.substring(1); explicitHex = true; }
+    if (text.endsWith('&')) { text = text.substring(0, text.length - 1); explicitHex = true; }
+    if (text.length === 0) { return ''; }
+    let num: number = -1;
+    let hasAlpha: boolean = false;
+    if (explicitHex || /[a-fA-F]/.test(text)) {
+      if (!/^[0-9a-fA-F]+$/.test(text)) { return ''; }
+      num = parseInt(text, 16); hasAlpha = text.length > 6;
+    } else if (/^-?[0-9]+$/.test(text)) {
+      num = parseInt(text, 10) >>> 0; hasAlpha = num > 0xFFFFFF;
     }
-    if (text.endsWith('&')) {
-      text = text.substring(0, text.length - 1);
-    }
-    if (text.length === 0) {
-      return '';
-    }
-    let number: number = -1;
-    if (/^[0-9a-fA-F]+$/.test(text)) {
-      number = parseInt(text, 16);
-    } else {
-      const decimal: number = parseInt(text, 10);
-      if (Number.isFinite(decimal)) {
-        number = decimal;
-      }
-    }
-    if (number < 0) {
-      return '';
-    }
-    let alpha: number = defaultAlpha;
-    let red: number = number & 0xFF;
-    let green: number = (number >> 8) & 0xFF;
-    let blue: number = (number >> 16) & 0xFF;
-    if (text.length > 6) {
-      const transparency: number = (number >> 24) & 0xFF;
-      alpha = 255 - transparency;
-    }
-    return '#' + SubtitleParserAss.hex(alpha) + SubtitleParserAss.hex(red) +
-      SubtitleParserAss.hex(green) + SubtitleParserAss.hex(blue);
-  }
-
-  private static parseAlpha(value: string): number {
-    let text: string = value.trim();
-    if (text.startsWith('&H') || text.startsWith('&h')) {
-      text = text.substring(2);
-    }
-    if (text.endsWith('&')) {
-      text = text.substring(0, text.length - 1);
-    }
-    const number: number = parseInt(text, 16);
-    return Number.isFinite(number) ? Math.max(0, Math.min(255, number)) : -1;
-  }
-
-  private static hex(value: number): string {
-    const clamped: number = Math.max(0, Math.min(255, Math.round(value)));
-    const text: string = clamped.toString(16).toUpperCase();
-    return text.length === 1 ? '0' + text : text;
-  }
-
-  private static styleAlignment(value: number, legacy: boolean): number {
-    const mapped: number = legacy ? SubtitleParserAss.mapLegacyAlignment(value) : Math.round(value);
-    if (mapped >= 1 && mapped <= 9) {
-      return mapped;
-    }
-    return 2;
-  }
-
-  private static mapLegacyAlignment(value: number): number {
-    if (value >= 1 && value <= 3) {
-      return value;
-    }
-    if (value === 4) {
-      return 5;
-    }
-    if (value === 5) {
-      return 7;
-    }
-    if (value === 6) {
-      return 8;
-    }
-    if (value === 7) {
-      return 9;
-    }
-    if (value === 8) {
-      return 5;
-    }
-    if (value === 9) {
-      return 4;
-    }
-    if (value === 10) {
-      return 5;
-    }
-    if (value === 11) {
-      return 6;
-    }
-    return 2;
+    if (!Number.isFinite(num) || num < 0) { return ''; }
+    const hex = (v: number): string => Math.max(0, Math.min(255, Math.round(v))).toString(16).toUpperCase().padStart(2, '0');
+    const alpha: number = hasAlpha ? 255 - ((num >>> 24) & 0xFF) : defaultAlpha;
+    return '#' + hex(alpha) + hex(num & 0xFF) + hex((num >>> 8) & 0xFF) + hex((num >>> 16) & 0xFF);
   }
 
   private static alignForAnchor(anchor: number): SubtitleAlign {
-    if (anchor === 1 || anchor === 4 || anchor === 7) {
-      return SubtitleAlign.START;
-    }
-    if (anchor === 3 || anchor === 6 || anchor === 9) {
-      return SubtitleAlign.END;
-    }
-    return SubtitleAlign.CENTER;
-  }
-
-  /**
-   * ASS font sizes are authored against PlayResY. Normalize by the script's
-   * actual height so 24px/288p and 64px/720p land near the same visual size;
-   * the 0.08 reference keeps common 24px/288p scripts readable on phones
-   * without the oversized output of a raw 1:1 viewport scale.
-   */
-  private static fontScaleOf(fontSize: number, script: AssScript): number {
-    if (!Number.isFinite(fontSize) || fontSize <= 0) {
-      return 1;
-    }
-    const ratio: number = fontSize / Math.max(1, script.playResY);
-    return Math.max(0.35, Math.min(2.8, ratio / 0.08));
+    if (anchor === 1 || anchor === 4 || anchor === 7) { return SubtitleAlign.START; }
+    return (anchor === 3 || anchor === 6 || anchor === 9) ? SubtitleAlign.END : SubtitleAlign.CENTER;
   }
 
   private static clampScale(value: number): number {
-    if (!Number.isFinite(value) || value <= 0) {
-      return 1;
-    }
-    return Math.max(0.55, Math.min(2.4, value));
+    return !Number.isFinite(value) || value <= 0 ? 1 : Math.max(0.55, Math.min(2.4, value));
   }
 }

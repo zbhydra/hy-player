@@ -1,17 +1,7 @@
-/**
- * P-12 manual intro/outro marks. One JSON document in filesDir keyed by the
- * library item id; no titles, paths or URLs are stored or logged.
- *
- * A mark is a pair of millisecond offsets. Intro/outro may be set
- * independently. Writes use tmp+fsync then a renamed .bak swap; a load
- * failure is fail-closed (marks hidden, saving refused) so a corrupt file is
- * never overwritten silently.
- */
-
 import { BusinessError } from '@kit.BasicServicesKit';
 import { fileIo as fs } from '@kit.CoreFileKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { util } from '@kit.ArkTS';
+import { recoverBackupSync, writeTextAtomicSync } from '../../data/AtomicFile';
 import { LibraryRepository } from '../../data/LibraryRepository';
 
 const DOMAIN: number = 0x0000;
@@ -46,9 +36,19 @@ function validPair(startMs: number, endMs: number): boolean {
     startMs >= 0 && endMs >= startMs + MIN_SEGMENT_MS && endMs <= MAX_MARK_MS;
 }
 
+function cloneSegment(src: SkipSegment): SkipSegment {
+  const c: SkipSegment = new SkipSegment();
+  c.itemId = src.itemId;
+  c.introStartMs = src.introStartMs;
+  c.introEndMs = src.introEndMs;
+  c.outroStartMs = src.outroStartMs;
+  c.outroEndMs = src.outroEndMs;
+  c.updatedAt = src.updatedAt;
+  return c;
+}
+
 export class SkipSegmentRepository {
   private static instanceValue: SkipSegmentRepository | undefined = undefined;
-
   static instance(): SkipSegmentRepository {
     if (SkipSegmentRepository.instanceValue === undefined) {
       SkipSegmentRepository.instanceValue = new SkipSegmentRepository();
@@ -58,39 +58,40 @@ export class SkipSegmentRepository {
 
   private repo: LibraryRepository = LibraryRepository.instance();
   private data: SkipData = new SkipData();
+  private byItem: Map<string, SkipSegment> = new Map<string, SkipSegment>();
   private loaded: boolean = false;
   private loadFailed: boolean = false;
 
   private path(): string {
-    return this.repo.filesDirPath() + '/' + FILE_NAME;
+    const dir: string = this.repo.filesDirPath();
+    return dir.length > 0 ? dir + '/' + FILE_NAME : '';
   }
 
-  private backupPath(): string {
-    return this.path() + '.bak';
+  private rebuildIndex(): void {
+    this.byItem.clear();
+    for (let i = 0; i < this.data.segments.length; i++) {
+      this.byItem.set(this.data.segments[i].itemId, this.data.segments[i]);
+    }
   }
 
   private ensureLoaded(): boolean {
+    const filePath: string = this.path();
+    if (filePath.length === 0) {
+      return false;
+    }
     if (this.loaded) {
       return !this.loadFailed;
     }
-    this.loaded = true;
     try {
-      if (!fs.accessSync(this.path()) && fs.accessSync(this.backupPath())) {
-        fs.renameSync(this.backupPath(), this.path());
-      }
-      if (!fs.accessSync(this.path())) {
+      recoverBackupSync(filePath);
+      if (!fs.accessSync(filePath)) {
+        this.loaded = true;
         this.loadFailed = false;
         return true;
       }
-      const parsed: SkipData = JSON.parse(fs.readTextSync(this.path())) as SkipData;
+      const parsed: SkipData = JSON.parse(fs.readTextSync(filePath)) as SkipData;
       if (parsed === null || parsed === undefined || parsed.version !== 1 ||
-        !Array.isArray(parsed.segments)) {
-        this.loaded = false;
-        this.loadFailed = true;
-        return false;
-      }
-      if (parsed.segments.length > MAX_ITEMS) {
-        this.loaded = false;
+        !Array.isArray(parsed.segments) || parsed.segments.length > MAX_ITEMS) {
         this.loadFailed = true;
         return false;
       }
@@ -98,8 +99,6 @@ export class SkipSegmentRepository {
       const seen: Set<string> = new Set<string>();
       for (let i = 0; i < parsed.segments.length; i++) {
         const raw: SkipSegment = parsed.segments[i];
-        // Fail closed on any malformed record: silently dropping it and then
-        // saving would destroy the user's original document.
         if (raw === null || raw === undefined || typeof raw.itemId !== 'string' ||
           raw.itemId.length === 0 || raw.itemId.length > 128 ||
           typeof raw.updatedAt !== 'number' || !Number.isFinite(raw.updatedAt) ||
@@ -108,7 +107,6 @@ export class SkipSegmentRepository {
           !Number.isFinite(raw.introStartMs) || !Number.isFinite(raw.introEndMs) ||
           !Number.isFinite(raw.outroStartMs) || !Number.isFinite(raw.outroEndMs) ||
           seen.has(raw.itemId)) {
-          this.loaded = false;
           this.loadFailed = true;
           return false;
         }
@@ -120,8 +118,8 @@ export class SkipSegmentRepository {
         const outroEnd: number = outroUnset ? -1 : Math.round(raw.outroEndMs);
         if ((!introUnset && !validPair(introStart, introEnd)) ||
           (!outroUnset && !validPair(outroStart, outroEnd)) ||
-          (introUnset && outroUnset)) {
-          this.loaded = false;
+          (introUnset && outroUnset) ||
+          (!introUnset && !outroUnset && introEnd > outroStart)) {
           this.loadFailed = true;
           return false;
         }
@@ -136,11 +134,12 @@ export class SkipSegmentRepository {
         seen.add(raw.itemId);
       }
       this.data = sanitized;
+      this.rebuildIndex();
+      this.loaded = true;
       this.loadFailed = false;
       return true;
     } catch (err) {
-      const e: BusinessError = err as BusinessError;
-      hilog.warn(DOMAIN, TAG, 'skip load failed code=%{public}d', e.code);
+      hilog.warn(DOMAIN, TAG, 'skip load failed code=%{public}d', (err as BusinessError).code);
       this.loaded = false;
       this.loadFailed = true;
       return false;
@@ -148,108 +147,28 @@ export class SkipSegmentRepository {
   }
 
   private persist(): boolean {
-    const tmp: string = this.path() + '.tmp';
-    let file: fs.File | undefined = undefined;
+    const filePath: string = this.path();
+    if (filePath.length === 0) {
+      return false;
+    }
     try {
-      const text: string = JSON.stringify(this.data);
-      const encoded: Uint8Array = new util.TextEncoder().encodeInto(text);
-      file = fs.openSync(tmp, fs.OpenMode.CREATE | fs.OpenMode.WRITE_ONLY | fs.OpenMode.TRUNC);
-      const buffer: ArrayBuffer = encoded.buffer.slice(encoded.byteOffset,
-        encoded.byteOffset + encoded.byteLength);
-      const written: number = fs.writeSync(file.fd, buffer);
-      if (written !== encoded.byteLength) {
-        throw new Error('short write');
-      }
-      fs.fsyncSync(file.fd);
-      fs.closeSync(file);
-      file = undefined;
-      try {
-        fs.renameSync(tmp, this.path());
-        return true;
-      } catch (renameErr) {
-        // Keep the previous committed document as .bak; never delete the
-        // only remaining valid copy.
-        try {
-          if (fs.accessSync(this.backupPath())) {
-            if (!fs.accessSync(this.path())) {
-              return false;
-            }
-            fs.unlinkSync(this.backupPath());
-          }
-          if (fs.accessSync(this.path())) {
-            fs.renameSync(this.path(), this.backupPath());
-          }
-          fs.renameSync(tmp, this.path());
-          return true;
-        } catch (swapErr) {
-          try {
-            if (!fs.accessSync(this.path()) && fs.accessSync(this.backupPath())) {
-              fs.renameSync(this.backupPath(), this.path());
-            }
-          } catch (restoreErr) {
-            hilog.warn(DOMAIN, TAG, 'skip restore failed');
-          }
-          return false;
-        }
-      }
+      return writeTextAtomicSync(filePath, JSON.stringify(this.data), true);
     } catch (err) {
-      const e: BusinessError = err as BusinessError;
-      hilog.warn(DOMAIN, TAG, 'skip save failed code=%{public}d', e.code);
-      if (file !== undefined) {
-        try {
-          fs.closeSync(file);
-        } catch (closeErr) {
-          hilog.warn(DOMAIN, TAG, 'skip close failed');
-        }
-      }
+      hilog.warn(DOMAIN, TAG, 'skip save failed code=%{public}d', (err as BusinessError).code);
       return false;
     }
   }
 
-  hasLoadFailure(): boolean {
-    return this.ensureLoaded() ? false : true;
-  }
+  hasLoadFailure(): boolean { return !this.ensureLoaded(); }
 
   get(itemId: string): SkipSegment | undefined {
     if (itemId.length === 0 || !this.ensureLoaded()) {
       return undefined;
     }
-    for (let i = 0; i < this.data.segments.length; i++) {
-      if (this.data.segments[i].itemId === itemId) {
-        const copy: SkipSegment = new SkipSegment();
-        copy.itemId = this.data.segments[i].itemId;
-        copy.introStartMs = this.data.segments[i].introStartMs;
-        copy.introEndMs = this.data.segments[i].introEndMs;
-        copy.outroStartMs = this.data.segments[i].outroStartMs;
-        copy.outroEndMs = this.data.segments[i].outroEndMs;
-        copy.updatedAt = this.data.segments[i].updatedAt;
-        return copy;
-      }
-    }
-    return undefined;
+    const found: SkipSegment | undefined = this.byItem.get(itemId);
+    return found !== undefined ? cloneSegment(found) : undefined;
   }
 
-  private cloneAll(): SkipSegment[] {
-    const result: SkipSegment[] = [];
-    for (let i = 0; i < this.data.segments.length; i++) {
-      const source: SkipSegment = this.data.segments[i];
-      const copy: SkipSegment = new SkipSegment();
-      copy.itemId = source.itemId;
-      copy.introStartMs = source.introStartMs;
-      copy.introEndMs = source.introEndMs;
-      copy.outroStartMs = source.outroStartMs;
-      copy.outroEndMs = source.outroEndMs;
-      copy.updatedAt = source.updatedAt;
-      result.push(copy);
-    }
-    return result;
-  }
-
-  /**
-   * Saves both pairs. Pass -1/-1 for "not set". A pair that is present but
-   * invalid rejects the whole update so a typo cannot persist a backwards
-   * segment.
-   */
   save(itemId: string, introStartMs: number, introEndMs: number,
     outroStartMs: number, outroEndMs: number): string {
     if (!this.ensureLoaded()) {
@@ -265,20 +184,15 @@ export class SkipSegmentRepository {
     const outroStart: number = outroUnset ? -1 : Math.round(outroStartMs);
     const outroEnd: number = outroUnset ? -1 : Math.round(outroEndMs);
     if ((!introUnset && !validPair(introStart, introEnd)) ||
-      (!outroUnset && !validPair(outroStart, outroEnd))) {
+      (!outroUnset && !validPair(outroStart, outroEnd)) ||
+      (!introUnset && !outroUnset && introEnd > outroStart)) {
       return SKIP_INVALID;
     }
     if (introUnset && outroUnset) {
       return this.clear(itemId);
     }
-    const snapshot: SkipSegment[] = this.cloneAll();
-    let target: SkipSegment | undefined = undefined;
-    for (let i = 0; i < this.data.segments.length; i++) {
-      if (this.data.segments[i].itemId === itemId) {
-        target = this.data.segments[i];
-        break;
-      }
-    }
+    const snapshot: SkipSegment[] = this.data.segments.map(cloneSegment);
+    let target: SkipSegment | undefined = this.byItem.get(itemId);
     if (target === undefined) {
       if (this.data.segments.length >= MAX_ITEMS) {
         return SKIP_LIMIT;
@@ -286,6 +200,7 @@ export class SkipSegmentRepository {
       target = new SkipSegment();
       target.itemId = itemId;
       this.data.segments.push(target);
+      this.byItem.set(itemId, target);
     }
     target.introStartMs = introStart;
     target.introEndMs = introEnd;
@@ -294,6 +209,7 @@ export class SkipSegmentRepository {
     target.updatedAt = Date.now();
     if (!this.persist()) {
       this.data.segments = snapshot;
+      this.rebuildIndex();
       return SKIP_IO;
     }
     return SKIP_OK;
@@ -303,22 +219,15 @@ export class SkipSegmentRepository {
     if (!this.ensureLoaded()) {
       return SKIP_LOAD;
     }
-    const kept: SkipSegment[] = [];
-    let found: boolean = false;
-    for (let i = 0; i < this.data.segments.length; i++) {
-      if (this.data.segments[i].itemId === itemId) {
-        found = true;
-      } else {
-        kept.push(this.data.segments[i]);
-      }
-    }
-    if (!found) {
+    if (!this.byItem.has(itemId)) {
       return SKIP_OK;
     }
     const snapshot: SkipSegment[] = this.data.segments;
-    this.data.segments = kept;
+    this.data.segments = this.data.segments.filter((s: SkipSegment): boolean => s.itemId !== itemId);
+    this.rebuildIndex();
     if (!this.persist()) {
       this.data.segments = snapshot;
+      this.rebuildIndex();
       return SKIP_IO;
     }
     return SKIP_OK;

@@ -1,12 +1,9 @@
 {
   "src": [
     "pages/Index",
-    "pages/HomePage",
     "pages/SettingsPage",
     "pages/PlayerPage",
     "pages/PrivacyLockPage",
-    "pages/ProbePage",
-    "pages/SurfaceLeasePage",
     "pages/CapabilityPage",
     "pages/DownloadsPage",
     "pages/NetworkDiagnosticsPage",

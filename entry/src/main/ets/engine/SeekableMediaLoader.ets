@@ -4,6 +4,7 @@ import { ByteRead, ByteReadError, ByteReadFailure, SeekableByteReader, SeekableB
 
 const READ_BYTES: number = 512 * 1024;
 const MAX_OPEN_HANDLES: number = 4;
+const CACHE_MAX_BLOCKS: number = 16; // 8 MB LRU block cache across handles
 
 class PendingRead {
   readonly offset: number;
@@ -32,9 +33,7 @@ class PendingRead {
 
   async waitForRead(revision: number): Promise<void> {
     if (this.revision === revision) {
-      await new Promise<void>((resolve: () => void): void => {
-        this.wake = resolve;
-      });
+      await new Promise<void>((resolve: () => void): void => { this.wake = resolve; });
     }
     this.wake = undefined;
   }
@@ -57,7 +56,6 @@ class MediaHandle {
   readonly request: media.MediaSourceLoadingRequest;
   reader: SeekableByteReader | undefined = undefined;
   read: PendingRead | undefined = undefined;
-  block: ReadBlock | undefined = undefined;
   running: boolean = false;
   headerSent: boolean = false;
   eof: boolean = false;
@@ -74,6 +72,7 @@ export class SeekableMediaLoader implements media.MediaSourceLoader {
   private readonly source: SeekableByteSource;
   private readonly onFailure: (failure: ByteReadFailure) => void;
   private readonly handles: Map<number, MediaHandle> = new Map<number, MediaHandle>();
+  private readonly blockCache: Map<number, ReadBlock> = new Map<number, ReadBlock>();
   private stop: () => void = (): void => {};
   private nextId: number = 0;
   private closed: boolean = false;
@@ -83,9 +82,7 @@ export class SeekableMediaLoader implements media.MediaSourceLoader {
     this.url = url;
     this.source = source;
     this.onFailure = onFailure;
-    this.stopped = new Promise<void>((resolve: () => void): void => {
-      this.stop = resolve;
-    });
+    this.stopped = new Promise<void>((resolve: () => void): void => { this.stop = resolve; });
   }
 
   open = (request: media.MediaSourceLoadingRequest): number => {
@@ -100,14 +97,11 @@ export class SeekableMediaLoader implements media.MediaSourceLoader {
 
   read = (id: number, offset: number, length: number): void => {
     const handle: MediaHandle | undefined = this.handles.get(id);
-    if (handle === undefined || this.closed) {
-      return;
-    }
+    if (handle === undefined || this.closed) { return; }
     const valid: boolean = Number.isSafeInteger(offset) && offset >= 0 &&
       Number.isSafeInteger(length) && length >= -1;
     const start: number = valid ? Math.min(offset, this.source.size) : -1;
-    const end: number = length === -1 ? this.source.size :
-      start + Math.min(length, this.source.size - start);
+    const end: number = length === -1 ? this.source.size : start + Math.min(length, this.source.size - start);
     const pending: PendingRead | undefined = handle.read;
     if (valid && pending !== undefined && pending.offset === start && pending.end === end) {
       pending.notifyRead();
@@ -123,13 +117,10 @@ export class SeekableMediaLoader implements media.MediaSourceLoader {
 
   close = (id: number): void => {
     const handle: MediaHandle | undefined = this.handles.get(id);
-    if (handle === undefined) {
-      return;
-    }
+    if (handle === undefined) { return; }
     this.handles.delete(id);
     handle.read?.cancel();
     handle.read = undefined;
-    handle.block = undefined;
     const reader: SeekableByteReader | undefined = handle.reader;
     if (reader !== undefined) {
       Promise.resolve().then((): void => reader.close());
@@ -137,22 +128,51 @@ export class SeekableMediaLoader implements media.MediaSourceLoader {
   };
 
   dispose(): void {
-    if (this.closed) {
-      return;
-    }
+    if (this.closed) { return; }
     this.closed = true;
+    this.blockCache.clear();
     this.handles.forEach((handle: MediaHandle): void => this.close(handle.id));
     this.stop();
   }
 
-  failure(): ByteReadFailure | undefined {
-    return this.failed;
-  }
+  failure(): ByteReadFailure | undefined { return this.failed; }
 
   canFallback(): boolean {
     return !this.closed && this.source.isCurrent() &&
       (this.failed === undefined || this.failed === ByteReadFailure.RANGE_UNSUPPORTED ||
         this.failed === ByteReadFailure.LOADER_REJECTED);
+  }
+
+  private lookupCache(offset: number): ReadBlock | undefined {
+    const aligned: number = Math.floor(offset / READ_BYTES) * READ_BYTES;
+    const direct: ReadBlock | undefined = this.blockCache.get(aligned);
+    if (direct !== undefined && offset >= direct.start && offset < direct.end) {
+      this.blockCache.delete(aligned);
+      this.blockCache.set(aligned, direct);
+      return direct;
+    }
+    let found: ReadBlock | undefined = undefined;
+    let foundKey: number = -1;
+    this.blockCache.forEach((b: ReadBlock, key: number): void => {
+      if (found === undefined && offset >= b.start && offset < b.end) {
+        found = b;
+        foundKey = key;
+      }
+    });
+    if (found !== undefined) {
+      this.blockCache.delete(foundKey);
+      this.blockCache.set(foundKey, found);
+    }
+    return found;
+  }
+
+  private storeCache(block: ReadBlock): void {
+    this.blockCache.delete(block.start);
+    this.blockCache.set(block.start, block);
+    if (this.blockCache.size > CACHE_MAX_BLOCKS) {
+      const oldest: IteratorResult<number> = this.blockCache.keys().next();
+      if (!oldest.done) { this.blockCache.delete(oldest.value); }
+    }
   }
 
   private isActive(handle: MediaHandle, read: PendingRead): boolean {
@@ -170,9 +190,7 @@ export class SeekableMediaLoader implements media.MediaSourceLoader {
             this.fail(handle, err instanceof ByteReadError ? err.failure : ByteReadFailure.IO);
           }
         }
-        if (handle.read === read) {
-          handle.read = undefined;
-        }
+        if (handle.read === read) { handle.read = undefined; }
         read = handle.read;
       }
     } finally {
@@ -181,12 +199,8 @@ export class SeekableMediaLoader implements media.MediaSourceLoader {
   }
 
   private async deliver(handle: MediaHandle, read: PendingRead): Promise<void> {
-    if (read.offset < 0) {
-      throw new ByteReadError(ByteReadFailure.IO);
-    }
-    if (!this.source.isCurrent()) {
-      throw new ByteReadError(ByteReadFailure.UNAVAILABLE);
-    }
+    if (read.offset < 0) { throw new ByteReadError(ByteReadFailure.IO); }
+    if (!this.source.isCurrent()) { throw new ByteReadError(ByteReadFailure.UNAVAILABLE); }
     if (!handle.headerSent) {
       const header: Record<string, string> = {
         'Content-Type': this.source.contentType,
@@ -201,31 +215,20 @@ export class SeekableMediaLoader implements media.MediaSourceLoader {
       handle.request.respondHeader(handle.id, header);
     }
     let offset: number = read.offset;
-    if (offset < this.source.size) {
-      handle.eof = false;
-    }
+    if (offset < this.source.size) { handle.eof = false; }
     while (offset < read.end && this.isActive(handle, read)) {
-      if (!this.source.isCurrent()) {
-        throw new ByteReadError(ByteReadFailure.UNAVAILABLE);
-      }
-      let block: ReadBlock | undefined = handle.block;
-      if (block === undefined || offset < block.start || offset >= block.end) {
+      if (!this.source.isCurrent()) { throw new ByteReadError(ByteReadFailure.UNAVAILABLE); }
+      let block: ReadBlock | undefined = this.lookupCache(offset);
+      if (block === undefined) {
         block = await this.readBlock(handle, read, offset);
-        if (block === undefined || !this.isActive(handle, read)) {
-          return;
-        }
-        handle.block = block;
+        if (block === undefined || !this.isActive(handle, read)) { return; }
+        this.storeCache(block);
       }
       const end: number = Math.min(block.end, read.end);
       const data: ArrayBuffer = offset === block.start && end === block.end ? block.data :
         block.data.slice(offset - block.start, end - block.start);
-      if (!await this.deliverBytes(handle, read, offset, data)) {
-        return;
-      }
+      if (!(await this.deliverBytes(handle, read, offset, data))) { return; }
       offset = end;
-      if (offset === block.end) {
-        handle.block = undefined;
-      }
     }
     if (offset === this.source.size && !handle.eof && this.isActive(handle, read) && this.source.isCurrent()) {
       handle.eof = true;
@@ -234,51 +237,40 @@ export class SeekableMediaLoader implements media.MediaSourceLoader {
   }
 
   private async readBlock(handle: MediaHandle, read: PendingRead, offset: number): Promise<ReadBlock | undefined> {
-    handle.block = undefined;
     const reader: SeekableByteReader = handle.reader ?? this.source.open();
     handle.reader = reader;
-    const length: number = Math.min(READ_BYTES, read.end - offset);
-    const transfer: ByteRead = reader.readAt(offset, length);
+    const alignedStart: number = Math.floor(offset / READ_BYTES) * READ_BYTES;
+    const fetchStart: number = alignedStart <= offset ? alignedStart : offset;
+    const length: number = Math.min(READ_BYTES, this.source.size - fetchStart);
+    const transfer: ByteRead = reader.readAt(fetchStart, length);
     read.transfer = transfer;
     const data: ArrayBuffer = await transfer.result;
     read.transfer = undefined;
-    if (!this.isActive(handle, read)) {
-      return undefined;
-    }
-    if (data.byteLength === 0 || data.byteLength > length) {
+    if (!this.isActive(handle, read)) { return undefined; }
+    if (data.byteLength === 0 || data.byteLength > length || offset >= fetchStart + data.byteLength) {
       throw new ByteReadError(ByteReadFailure.IO);
     }
-    return new ReadBlock(offset, data);
+    return new ReadBlock(fetchStart, data);
   }
 
   private async deliverBytes(handle: MediaHandle, read: PendingRead, offset: number,
     data: ArrayBuffer): Promise<boolean> {
     let delivered: number = 0;
     while (delivered < data.byteLength && this.isActive(handle, read)) {
-      if (!this.source.isCurrent()) {
-        throw new ByteReadError(ByteReadFailure.UNAVAILABLE);
-      }
+      if (!this.source.isCurrent()) { throw new ByteReadError(ByteReadFailure.UNAVAILABLE); }
       const bytes: ArrayBuffer = delivered === 0 ? data : data.slice(delivered);
-      // respondData can reenter read before it returns the buffer status.
       const revision: number = read.revision;
       const accepted: number = handle.request.respondData(handle.id, offset + delivered, bytes);
-      if (accepted === -2) {
-        handle.block = undefined;
-        return false;
-      }
+      if (accepted === -2) { return false; }
       if (accepted === -3 || accepted === 0) {
-        if (this.isActive(handle, read)) {
-          await read.waitForRead(revision);
-        }
+        if (this.isActive(handle, read)) { await read.waitForRead(revision); }
       } else {
         if (!Number.isSafeInteger(accepted) || accepted < 0 || accepted > bytes.byteLength) {
           throw new ByteReadError(ByteReadFailure.LOADER_REJECTED);
         }
         delivered += accepted;
         if (delivered < data.byteLength && this.isActive(handle, read)) {
-          await new Promise<void>((resolve: () => void): void => {
-            setTimeout(resolve, 0);
-          });
+          await Promise.resolve();
         }
       }
     }
@@ -288,23 +280,12 @@ export class SeekableMediaLoader implements media.MediaSourceLoader {
   private fail(handle: MediaHandle, failure: ByteReadFailure): void {
     this.failed = failure;
     let status: media.LoadingRequestError = media.LoadingRequestError.LOADING_ERROR_NOT_READY;
-    if (failure === ByteReadFailure.NOT_FOUND) {
-      status = media.LoadingRequestError.LOADING_ERROR_NO_RESOURCE;
-    } else if (failure === ByteReadFailure.ACCESS_DENIED) {
-      status = media.LoadingRequestError.LOADING_ERROR_ACCESS_DENIED;
-    } else if (failure === ByteReadFailure.AUTHENTICATION) {
-      status = media.LoadingRequestError.LOADING_ERROR_AUTHORIZE_FAILED;
-    } else if (failure === ByteReadFailure.TIMEOUT) {
-      status = media.LoadingRequestError.LOADING_ERROR_ACCESS_TIMEOUT;
-    }
+    if (failure === ByteReadFailure.NOT_FOUND) { status = media.LoadingRequestError.LOADING_ERROR_NO_RESOURCE; }
+    else if (failure === ByteReadFailure.ACCESS_DENIED) { status = media.LoadingRequestError.LOADING_ERROR_ACCESS_DENIED; }
+    else if (failure === ByteReadFailure.AUTHENTICATION) { status = media.LoadingRequestError.LOADING_ERROR_AUTHORIZE_FAILED; }
+    else if (failure === ByteReadFailure.TIMEOUT) { status = media.LoadingRequestError.LOADING_ERROR_ACCESS_TIMEOUT; }
     this.close(handle.id);
-    try {
-      handle.request.finishLoading(handle.id, status);
-    } catch (err) {
-      // The player may release the request while the backend is reporting the failure.
-    }
-    if (!this.closed) {
-      this.onFailure(failure);
-    }
+    try { handle.request.finishLoading(handle.id, status); } catch (_err) {}
+    if (!this.closed) { this.onFailure(failure); }
   }
 }

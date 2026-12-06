@@ -82,6 +82,10 @@ export class CredentialStore {
         return WebDavPasswordResult.FAILED;
       }
       if (!remember) {
+        if (mayExist) {
+          await this.removePersistent(alias).catch((): void => {});
+          repo.setAssetCredentialMayExist(serverId, false);
+        }
         this.memory.set(alias, secret);
         return WebDavPasswordResult.SESSION;
       }
@@ -134,53 +138,6 @@ export class CredentialStore {
     const values: Map<asset.Tag, asset.Value> = this.assetMap(alias, secret);
     values.set(asset.Tag.CONFLICT_RESOLUTION, asset.ConflictResolution.OVERWRITE);
     await asset.add(values);
-  }
-
-  /** Reimport fills a missing secret while preserving the first request bytes. */
-  async ensurePlaylistUrl(alias: string, target: string): Promise<void> {
-    const values: Map<asset.Tag, asset.Value> = this.assetMap(alias, target, PLAYLIST_ASSET_LABEL);
-    values.set(asset.Tag.CONFLICT_RESOLUTION, asset.ConflictResolution.THROW_ERROR);
-    try {
-      await asset.add(values);
-    } catch (err) {
-      const error: BusinessError = err as BusinessError;
-      if (error.code !== asset.ErrorCode.DUPLICATED) {
-        throw new Error('Asset Store write failed');
-      }
-    }
-  }
-
-  async playlistUrlAliases(): Promise<string[]> {
-    const aliases: string[] = [];
-    const query: Map<asset.Tag, asset.Value> = new Map<asset.Tag, asset.Value>();
-    query.set(asset.Tag.DATA_LABEL_CRITICAL_1, encodeText(PLAYLIST_ASSET_LABEL));
-    query.set(asset.Tag.RETURN_TYPE, asset.ReturnType.ATTRIBUTES);
-    query.set(asset.Tag.RETURN_LIMIT, ASSET_QUERY_PAGE);
-    for (let offset: number = 0; offset <= ASSET_QUERY_MAX_OFFSET; offset += ASSET_QUERY_PAGE) {
-      if (offset > 0) {
-        query.set(asset.Tag.RETURN_OFFSET, offset);
-      }
-      let page: asset.AssetMap[];
-      try {
-        page = await asset.query(query);
-      } catch (err) {
-        const error: BusinessError = err as BusinessError;
-        if (error.code === asset.ErrorCode.NOT_FOUND) {
-          return aliases;
-        }
-        throw new Error('Asset Store list failed');
-      }
-      for (const record of page) {
-        const alias: asset.Value | undefined = record.get(asset.Tag.ALIAS);
-        if (alias instanceof Uint8Array) {
-          aliases.push(decodeText(alias));
-        }
-      }
-      if (page.length < ASSET_QUERY_PAGE) {
-        return aliases;
-      }
-    }
-    throw new Error('Asset Store query offset limit reached');
   }
 
   async getPersistent(alias: string): Promise<string | undefined> {

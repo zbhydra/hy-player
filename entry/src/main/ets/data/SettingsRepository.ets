@@ -10,93 +10,40 @@ const PREFS_NAME: string = 'hyplayer_settings';
 const LANGUAGE_KEY: string = 'appearance.language';
 const THEME_KEY: string = 'appearance.theme';
 
-
-export enum ThemeMode {
-  SYSTEM = 'system',
-  LIGHT = 'light',
-  DARK = 'dark',
-  AMOLED = 'amoled'
-}
-
-export function parseThemeMode(value: string | undefined): ThemeMode | undefined {
-  switch (value) {
-    case ThemeMode.SYSTEM: return ThemeMode.SYSTEM;
-    case ThemeMode.LIGHT: return ThemeMode.LIGHT;
-    case ThemeMode.DARK: return ThemeMode.DARK;
-    case ThemeMode.AMOLED: return ThemeMode.AMOLED;
-    default: return undefined;
-  }
-}
-
-export enum LanguageMode {
-  SYSTEM = 'system',
-  ZH_HANS = 'zh-Hans',
-  ZH_HANT = 'zh-Hant',
-  EN_US = 'en-US'
-}
-
-export function parseLanguageMode(value: string | undefined): LanguageMode | undefined {
-  switch (value) {
-    case LanguageMode.SYSTEM: return LanguageMode.SYSTEM;
-    case LanguageMode.ZH_HANS: return LanguageMode.ZH_HANS;
-    case LanguageMode.ZH_HANT: return LanguageMode.ZH_HANT;
-    case LanguageMode.EN_US: return LanguageMode.EN_US;
-    default: return undefined;
-  }
-}
-
-export enum ListViewMode {
-  LIST = 'list',
-  GRID = 'grid',
-  POSTER = 'poster'
-}
-
-export enum SortMode {
-  RECENT_ADDED = 'recentAdded',
-  NAME = 'name',
-  DURATION = 'duration',
-  SIZE = 'size',
-  LAST_PLAYED = 'lastPlayed'
-}
-
+export enum ThemeMode { SYSTEM = 'system', LIGHT = 'light', DARK = 'dark', AMOLED = 'amoled' }
+export enum LanguageMode { SYSTEM = 'system', ZH_HANS = 'zh-Hans', ZH_HANT = 'zh-Hant', EN_US = 'en-US' }
+export enum ListViewMode { LIST = 'list', GRID = 'grid', POSTER = 'poster' }
+export enum SortMode { RECENT_ADDED = 'recentAdded', NAME = 'name', DURATION = 'duration', SIZE = 'size', LAST_PLAYED = 'lastPlayed' }
 export enum CompletionBehavior {
-  STOP = 'stop',
-  ASK = 'ask',
-  NEXT = 'next',
-  REPEAT_ITEM = 'repeatItem',
-  REPEAT_PLAYLIST = 'repeatPlaylist',
-  EXIT = 'exit'
+  STOP = 'stop', ASK = 'ask', NEXT = 'next', REPEAT_ITEM = 'repeatItem', REPEAT_PLAYLIST = 'repeatPlaylist', EXIT = 'exit'
 }
-
 export type SettingsListener = () => void;
 
-/**
- * Older builds stored only "list"/"grid". Anything unknown (a stale or
- * hand-edited preference) falls back to the list instead of leaving the
- * library without a renderable view.
- */
-function normalizeListView(value: string): string {
-  if (value === ListViewMode.GRID || value === ListViewMode.POSTER) {
-    return value;
-  }
-  return ListViewMode.LIST;
-}
+const THEME_MODES: Map<string, ThemeMode> = new Map<string, ThemeMode>([
+  [ThemeMode.SYSTEM, ThemeMode.SYSTEM], [ThemeMode.LIGHT, ThemeMode.LIGHT],
+  [ThemeMode.DARK, ThemeMode.DARK], [ThemeMode.AMOLED, ThemeMode.AMOLED]
+]);
+const LANG_MODES: Map<string, LanguageMode> = new Map<string, LanguageMode>([
+  [LanguageMode.SYSTEM, LanguageMode.SYSTEM], [LanguageMode.ZH_HANS, LanguageMode.ZH_HANS],
+  [LanguageMode.ZH_HANT, LanguageMode.ZH_HANT], [LanguageMode.EN_US, LanguageMode.EN_US]
+]);
+const SORT_MODES: Map<string, SortMode> = new Map<string, SortMode>([
+  [SortMode.NAME, SortMode.NAME], [SortMode.DURATION, SortMode.DURATION],
+  [SortMode.SIZE, SortMode.SIZE], [SortMode.LAST_PLAYED, SortMode.LAST_PLAYED]
+]);
+const COMPLETION_MODES: Map<string, CompletionBehavior> = new Map<string, CompletionBehavior>([
+  [CompletionBehavior.STOP, CompletionBehavior.STOP], [CompletionBehavior.ASK, CompletionBehavior.ASK],
+  [CompletionBehavior.NEXT, CompletionBehavior.NEXT], [CompletionBehavior.REPEAT_ITEM, CompletionBehavior.REPEAT_ITEM],
+  [CompletionBehavior.REPEAT_PLAYLIST, CompletionBehavior.REPEAT_PLAYLIST], [CompletionBehavior.EXIT, CompletionBehavior.EXIT]
+]);
 
-export function normalizeCompletionOverride(value: string | undefined): CompletionBehavior | undefined {
-  switch (value) {
-    case CompletionBehavior.STOP: return CompletionBehavior.STOP;
-    case CompletionBehavior.ASK: return CompletionBehavior.ASK;
-    case CompletionBehavior.NEXT: return CompletionBehavior.NEXT;
-    case CompletionBehavior.REPEAT_ITEM: return CompletionBehavior.REPEAT_ITEM;
-    case CompletionBehavior.REPEAT_PLAYLIST: return CompletionBehavior.REPEAT_PLAYLIST;
-    case CompletionBehavior.EXIT: return CompletionBehavior.EXIT;
-    default: return undefined;
-  }
-}
+export function parseThemeMode(v: string | undefined): ThemeMode | undefined { return v !== undefined ? THEME_MODES.get(v) : undefined; }
+export function parseLanguageMode(v: string | undefined): LanguageMode | undefined { return v !== undefined ? LANG_MODES.get(v) : undefined; }
+export function normalizeSortMode(v: string | undefined): SortMode { return (v !== undefined ? SORT_MODES.get(v) : undefined) ?? SortMode.RECENT_ADDED; }
+export function normalizeCompletionOverride(v: string | undefined): CompletionBehavior | undefined { return v !== undefined ? COMPLETION_MODES.get(v) : undefined; }
+function normalizeListView(v: string): string { return v === ListViewMode.GRID || v === ListViewMode.POSTER ? v : ListViewMode.LIST; }
+export function normalizeDefaultSpeed(v: number): number { return !Number.isFinite(v) || v <= 0 ? 1.0 : Math.max(0.25, Math.min(4.0, v)); }
 
-/**
- * Scalar, user-visible settings. Credentials never live here.
- */
 export class AppSettings {
   themeMode: string = ThemeMode.SYSTEM;
   language: string = LanguageMode.SYSTEM;
@@ -114,11 +61,8 @@ export class AppSettings {
 
 export class SettingsRepository {
   private static instanceValue: SettingsRepository | undefined = undefined;
-
   static instance(): SettingsRepository {
-    if (SettingsRepository.instanceValue === undefined) {
-      SettingsRepository.instanceValue = new SettingsRepository();
-    }
+    if (SettingsRepository.instanceValue === undefined) { SettingsRepository.instanceValue = new SettingsRepository(); }
     return SettingsRepository.instanceValue;
   }
 
@@ -130,362 +74,184 @@ export class SettingsRepository {
   private backupRestoreActive: boolean = false;
   private flushTail: Promise<void> = Promise.resolve();
 
-  /** Synchronous startup path so the saved theme applies before first paint. */
   initSync(context: common.UIAbilityContext): void {
-    if (this.prefs !== undefined) {
-      return;
-    }
+    if (this.prefs !== undefined) { return; }
     this.context = context;
     try {
-      const options: preferences.Options = { name: PREFS_NAME };
-      this.prefs = preferences.getPreferencesSync(context, options);
-      const settings: AppSettings = new AppSettings();
-      settings.themeMode = parseThemeMode(this.prefs.getSync(THEME_KEY, ThemeMode.SYSTEM) as string) ??
-        ThemeMode.SYSTEM;
-      settings.language = parseLanguageMode(this.prefs.getSync(LANGUAGE_KEY, LanguageMode.SYSTEM) as string) ??
-        LanguageMode.SYSTEM;
-      settings.defaultSpeed = this.prefs.getSync('playback.defaultSpeed', 1.0) as number;
-      settings.autoResume = this.prefs.getSync('playback.autoResume', true) as boolean;
-      settings.completionBehavior = normalizeCompletionOverride(
-        this.prefs.getSync('playback.completionBehavior', CompletionBehavior.STOP) as string) ?? CompletionBehavior.STOP;
-      settings.continueWatching = this.prefs.getSync('library.continueWatching', true) as boolean;
-      settings.listView = normalizeListView(
-        this.prefs.getSync('library.view', ListViewMode.LIST) as string);
-      settings.sortMode = this.prefs.getSync('library.sort', SortMode.RECENT_ADDED) as string;
-      settings.reduceMotion = this.prefs.getSync('appearance.reduceMotion', false) as boolean;
-      settings.skipSegmentsEnabled = this.prefs.getSync('playback.skipSegments', true) as boolean;
-      settings.playbackHapticsEnabled = this.prefs.getSync('playback.hapticsEnabled', true) === true;
-      settings.playbackSoundsEnabled = this.prefs.getSync('playback.soundsEnabled', false) === true;
-      this.value = settings;
-      hilog.info(DOMAIN, TAG, 'settings loaded theme=%{public}s lang=%{public}s',
-        settings.themeMode, settings.language);
+      const p: preferences.Preferences = preferences.getPreferencesSync(context, { name: PREFS_NAME });
+      this.prefs = p;
+      const s: AppSettings = new AppSettings();
+      s.themeMode = parseThemeMode(p.getSync(THEME_KEY, ThemeMode.SYSTEM) as string) ?? ThemeMode.SYSTEM;
+      s.language = parseLanguageMode(p.getSync(LANGUAGE_KEY, LanguageMode.SYSTEM) as string) ?? LanguageMode.SYSTEM;
+      s.defaultSpeed = normalizeDefaultSpeed(p.getSync('playback.defaultSpeed', 1.0) as number);
+      s.autoResume = p.getSync('playback.autoResume', true) === true;
+      s.completionBehavior = normalizeCompletionOverride(
+        p.getSync('playback.completionBehavior', CompletionBehavior.STOP) as string) ?? CompletionBehavior.STOP;
+      s.continueWatching = p.getSync('library.continueWatching', true) === true;
+      s.listView = normalizeListView(p.getSync('library.view', ListViewMode.LIST) as string);
+      s.sortMode = normalizeSortMode(p.getSync('library.sort', SortMode.RECENT_ADDED) as string);
+      s.reduceMotion = p.getSync('appearance.reduceMotion', false) === true;
+      s.skipSegmentsEnabled = p.getSync('playback.skipSegments', true) === true;
+      s.playbackHapticsEnabled = p.getSync('playback.hapticsEnabled', true) === true;
+      s.playbackSoundsEnabled = p.getSync('playback.soundsEnabled', false) === true;
+      this.value = s;
     } catch (err) {
-      const e: BusinessError = err as BusinessError;
-      hilog.error(DOMAIN, TAG, 'settings load failed code=%{public}d, defaults used', e.code);
-      this.prefs = undefined;
-      this.value = new AppSettings();
+      hilog.error(DOMAIN, TAG, 'settings load failed code=%{public}d, defaults used', (err as BusinessError).code);
+      this.prefs = undefined; this.value = new AppSettings();
     }
     this.applyTheme();
   }
 
-  get settings(): AppSettings {
-    return this.value;
-  }
-
-  isReady(): boolean {
-    return this.prefs !== undefined;
-  }
-
-  addListener(listener: SettingsListener): void {
-    if (this.listeners.indexOf(listener) < 0) {
-      this.listeners.push(listener);
-    }
-  }
-
-  removeListener(listener: SettingsListener): void {
-    const index: number = this.listeners.indexOf(listener);
-    if (index >= 0) {
-      this.listeners.splice(index, 1);
-    }
-  }
-
-  private notify(): void {
-    const listeners: SettingsListener[] = this.listeners.slice();
-    for (let i = 0; i < listeners.length; i++) {
-      try {
-        listeners[i]();
-      } catch (err) {
-        hilog.warn(DOMAIN, TAG, 'settings listener failed');
-      }
-    }
-  }
+  get settings(): AppSettings { return this.value; }
+  isReady(): boolean { return this.prefs !== undefined; }
+  effectiveThemeMode(): ThemeMode { return this.appliedTheme; }
+  addListener(l: SettingsListener): void { if (this.listeners.indexOf(l) < 0) { this.listeners.push(l); } }
+  removeListener(l: SettingsListener): void { const i: number = this.listeners.indexOf(l); if (i >= 0) { this.listeners.splice(i, 1); } }
+  private notify(): void { for (const l of this.listeners.slice()) { try { l(); } catch (_e) {} } }
 
   private put(key: string, value: string | number | boolean): void {
     const prefs: preferences.Preferences | undefined = this.prefs;
-    if (prefs === undefined) {
-      hilog.warn(DOMAIN, TAG, 'settings preferences unavailable key=%{public}s', key);
-      return;
-    }
+    if (prefs === undefined) { return; }
     try {
       prefs.putSync(key, value);
-      this.flushTail = this.flushTail.then((): Promise<void> => {
-        return prefs.flush();
-      }).catch((err: BusinessError): void => {
-        hilog.warn(DOMAIN, TAG, 'settings flush failed code=%{public}d', err.code);
-      });
+      this.flushTail = this.flushTail.then((): Promise<void> => prefs.flush())
+        .catch((err: BusinessError): void => { hilog.warn(DOMAIN, TAG, 'settings flush failed code=%{public}d', err.code); });
     } catch (err) {
-      const e: BusinessError = err as BusinessError;
-      hilog.error(DOMAIN, TAG, 'settings put failed key=%{public}s code=%{public}d', key, e.code);
+      hilog.error(DOMAIN, TAG, 'settings put failed key=%{public}s code=%{public}d', key, (err as BusinessError).code);
     }
   }
 
-  async beginBackupRestore(): Promise<void> {
-    this.backupRestoreActive = true;
-    await this.flushTail;
+  private setSimple(key: string, value: string | number | boolean, assign: () => void): void {
+    if (this.backupRestoreActive) { return; }
+    assign(); this.put(key, value); this.notify();
   }
 
-  endBackupRestore(): void {
-    this.backupRestoreActive = false;
-  }
+  async beginBackupRestore(): Promise<void> { this.backupRestoreActive = true; await this.flushTail; }
+  endBackupRestore(): void { this.backupRestoreActive = false; }
 
   async writeBackupSettings(next: AppSettings): Promise<void> {
     const prefs: preferences.Preferences | undefined = this.prefs;
-    if (!this.backupRestoreActive || prefs === undefined) {
-      throw new Error('backup settings write unavailable');
-    }
-    prefs.putSync(THEME_KEY, next.themeMode);
-    prefs.putSync(LANGUAGE_KEY, next.language);
-    prefs.putSync('playback.defaultSpeed', next.defaultSpeed);
+    if (!this.backupRestoreActive || prefs === undefined) { throw new Error('backup settings write unavailable'); }
+    prefs.putSync(THEME_KEY, parseThemeMode(next.themeMode) ?? ThemeMode.SYSTEM);
+    prefs.putSync(LANGUAGE_KEY, parseLanguageMode(next.language) ?? LanguageMode.SYSTEM);
+    prefs.putSync('playback.defaultSpeed', normalizeDefaultSpeed(next.defaultSpeed));
     prefs.putSync('playback.autoResume', next.autoResume);
     prefs.putSync('library.continueWatching', next.continueWatching);
-    prefs.putSync('library.view', next.listView);
-    prefs.putSync('library.sort', next.sortMode);
+    prefs.putSync('library.view', normalizeListView(next.listView));
+    prefs.putSync('library.sort', normalizeSortMode(next.sortMode));
     prefs.putSync('appearance.reduceMotion', next.reduceMotion);
     await prefs.flush();
   }
 
   publishBackupSettings(next: AppSettings): void {
+    next.themeMode = parseThemeMode(next.themeMode) ?? ThemeMode.SYSTEM;
+    next.language = parseLanguageMode(next.language) ?? LanguageMode.SYSTEM;
+    next.defaultSpeed = normalizeDefaultSpeed(next.defaultSpeed);
+    next.listView = normalizeListView(next.listView);
+    next.sortMode = normalizeSortMode(next.sortMode);
     next.completionBehavior = this.value.completionBehavior;
     next.playbackHapticsEnabled = this.value.playbackHapticsEnabled;
     next.playbackSoundsEnabled = this.value.playbackSoundsEnabled;
-    this.value = next;
-    this.applyTheme();
-    this.notify();
+    this.value = next; this.applyTheme(); this.notify();
   }
 
   applyBackupLanguage(language: string): void {
-    if (!this.backupRestoreActive || !this.applyLanguage(language)) {
-      throw new Error('backup language unavailable');
-    }
-  }
-
-  effectiveThemeMode(): ThemeMode {
-    return this.appliedTheme;
+    if (!this.backupRestoreActive || !this.applyLanguage(language)) { throw new Error('backup language unavailable'); }
   }
 
   setThemeMode(request: string): Promise<boolean> {
     const mode: ThemeMode | undefined = parseThemeMode(request);
     const prefs: preferences.Preferences | undefined = this.prefs;
-    if (mode === undefined || this.backupRestoreActive || prefs === undefined) {
-      return Promise.resolve(false);
-    }
+    if (mode === undefined || this.backupRestoreActive || prefs === undefined) { return Promise.resolve(false); }
     const saving: Promise<boolean> = this.flushTail.then((): Promise<boolean> => this.saveTheme(prefs, mode));
     this.flushTail = saving.then((): void => {}, (): void => {});
     return saving;
   }
 
   private async saveTheme(prefs: preferences.Preferences, mode: ThemeMode): Promise<boolean> {
-    const previous: string = this.value.themeMode;
-    if (previous !== mode) {
-      try {
-        prefs.putSync(THEME_KEY, mode);
-        await prefs.flush();
-      } catch (err) {
-        try {
-          prefs.putSync(THEME_KEY, previous);
-          await prefs.flush();
-        } catch (rollbackError) {
-          hilog.warn(DOMAIN, TAG, 'theme preference rollback failed');
-        }
-        hilog.warn(DOMAIN, TAG, 'theme preference update failed');
+    const prev: string = this.value.themeMode;
+    if (prev !== mode) {
+      try { prefs.putSync(THEME_KEY, mode); await prefs.flush(); }
+      catch (_err) {
+        try { prefs.putSync(THEME_KEY, prev); await prefs.flush(); } catch (_rb) {}
         return false;
       }
       this.value.themeMode = mode;
     }
-    this.applyTheme();
-    this.notify();
+    this.applyTheme(); this.notify();
     return true;
   }
 
   private applyTheme(): void {
-    const requested: ThemeMode = parseThemeMode(this.value.themeMode) ?? ThemeMode.SYSTEM;
-    if (this.applyColorMode(requested)) {
-      this.appliedTheme = requested;
-    } else if (requested !== ThemeMode.SYSTEM && this.applyColorMode(ThemeMode.SYSTEM)) {
-      this.appliedTheme = ThemeMode.SYSTEM;
-    }
+    const req: ThemeMode = parseThemeMode(this.value.themeMode) ?? ThemeMode.SYSTEM;
+    if (this.applyColorMode(req)) { this.appliedTheme = req; }
+    else if (req !== ThemeMode.SYSTEM && this.applyColorMode(ThemeMode.SYSTEM)) { this.appliedTheme = ThemeMode.SYSTEM; }
     AppStorage.setOrCreate('appearance.amoled', this.appliedTheme === ThemeMode.AMOLED);
   }
 
   private applyColorMode(theme: ThemeMode): boolean {
-    const context: common.UIAbilityContext | undefined = this.context;
-    if (context === undefined) {
-      return false;
-    }
-    let mode: ConfigurationConstant.ColorMode = ConfigurationConstant.ColorMode.COLOR_MODE_NOT_SET;
-    if (theme === ThemeMode.DARK || theme === ThemeMode.AMOLED) {
-      mode = ConfigurationConstant.ColorMode.COLOR_MODE_DARK;
-    } else if (theme === ThemeMode.LIGHT) {
-      mode = ConfigurationConstant.ColorMode.COLOR_MODE_LIGHT;
-    }
-    try {
-      context.getApplicationContext().setColorMode(mode);
-      return true;
-    } catch (err) {
-      const e: BusinessError = err as BusinessError;
-      hilog.error(DOMAIN, TAG, 'setColorMode failed code=%{public}d', e.code);
-      return false;
-    }
+    if (this.context === undefined) { return false; }
+    const mode: ConfigurationConstant.ColorMode = (theme === ThemeMode.DARK || theme === ThemeMode.AMOLED) ?
+      ConfigurationConstant.ColorMode.COLOR_MODE_DARK :
+      (theme === ThemeMode.LIGHT ? ConfigurationConstant.ColorMode.COLOR_MODE_LIGHT : ConfigurationConstant.ColorMode.COLOR_MODE_NOT_SET);
+    try { this.context.getApplicationContext().setColorMode(mode); return true; }
+    catch (err) { hilog.error(DOMAIN, TAG, 'setColorMode failed code=%{public}d', (err as BusinessError).code); return false; }
   }
 
   setLanguage(language: string): Promise<boolean> {
     const mode: LanguageMode | undefined = parseLanguageMode(language);
     const prefs: preferences.Preferences | undefined = this.prefs;
-    if (mode === undefined || this.backupRestoreActive || prefs === undefined) {
-      return Promise.resolve(false);
-    }
+    if (mode === undefined || this.backupRestoreActive || prefs === undefined) { return Promise.resolve(false); }
     const saving: Promise<boolean> = this.flushTail.then((): Promise<boolean> => this.saveLanguage(prefs, mode));
     this.flushTail = saving.then((): void => {}, (): void => {});
     return saving;
   }
 
   private async saveLanguage(prefs: preferences.Preferences, mode: LanguageMode): Promise<boolean> {
-    const previous: string = this.value.language;
-    if (mode === previous) {
-      return true;
-    }
-    let savedPreference: preferences.ValueType | undefined;
-    let needsPreferenceRollback: boolean = false;
-    let applyingLanguage: boolean = false;
+    const prev: string = this.value.language;
+    if (mode === prev) { return true; }
+    let savedPref: preferences.ValueType | undefined;
+    let rollbackPref: boolean = false;
+    let appliedLang: boolean = false;
     try {
-      if (prefs.hasSync(LANGUAGE_KEY)) {
-        savedPreference = prefs.getSync(LANGUAGE_KEY, previous);
-      }
-      needsPreferenceRollback = true;
-      prefs.putSync(LANGUAGE_KEY, mode);
-      await prefs.flush();
-      applyingLanguage = true;
-      if (!this.applyLanguage(mode)) {
-        throw new Error('preferred language unavailable');
-      }
-    } catch (err) {
-      hilog.warn(DOMAIN, TAG, 'language update failed code=%{public}d', (err as BusinessError).code ?? 0);
-      if (applyingLanguage) {
-        this.applyLanguage(previous);
-      }
-      if (needsPreferenceRollback) {
+      if (prefs.hasSync(LANGUAGE_KEY)) { savedPref = prefs.getSync(LANGUAGE_KEY, prev); }
+      rollbackPref = true; prefs.putSync(LANGUAGE_KEY, mode); await prefs.flush();
+      appliedLang = true;
+      if (!this.applyLanguage(mode)) { throw new Error('preferred language unavailable'); }
+    } catch (_err) {
+      if (appliedLang) { this.applyLanguage(prev); }
+      if (rollbackPref) {
         try {
-          if (savedPreference === undefined) {
-            prefs.deleteSync(LANGUAGE_KEY);
-          } else {
-            prefs.putSync(LANGUAGE_KEY, savedPreference);
-          }
+          if (savedPref === undefined) { prefs.deleteSync(LANGUAGE_KEY); } else { prefs.putSync(LANGUAGE_KEY, savedPref); }
           await prefs.flush();
-        } catch (rollbackErr) {
-          hilog.error(DOMAIN, TAG, 'language preference rollback failed code=%{public}d',
-            (rollbackErr as BusinessError).code ?? 0);
-        }
+        } catch (_rb) {}
       }
       return false;
     }
-    this.value.language = mode;
-    this.notify();
+    this.value.language = mode; this.notify();
     return true;
   }
 
   private applyLanguage(language: string): boolean {
-    try {
-      i18n.System.setAppPreferredLanguage(language === LanguageMode.SYSTEM ? 'default' : language);
-      return true;
-    } catch (err) {
-      const e: BusinessError = err as BusinessError;
-      hilog.error(DOMAIN, TAG, 'setAppPreferredLanguage failed code=%{public}d', e.code);
-      return false;
-    }
+    try { i18n.System.setAppPreferredLanguage(language === LanguageMode.SYSTEM ? 'default' : language); return true; }
+    catch (err) { hilog.error(DOMAIN, TAG, 'setAppPreferredLanguage failed code=%{public}d', (err as BusinessError).code); return false; }
   }
 
-  setDefaultSpeed(speed: number): void {
-    if (this.backupRestoreActive) {
-      return;
-    }
-    this.value.defaultSpeed = speed;
-    this.put('playback.defaultSpeed', speed);
-    this.notify();
+  setDefaultSpeed(s: number): void { const n: number = normalizeDefaultSpeed(s); this.setSimple('playback.defaultSpeed', n, (): void => { this.value.defaultSpeed = n; }); }
+  setAutoResume(v: boolean): void { this.setSimple('playback.autoResume', v, (): void => { this.value.autoResume = v; }); }
+  setContinueWatching(v: boolean): void { this.setSimple('library.continueWatching', v, (): void => { this.value.continueWatching = v; }); }
+  setListView(m: string): void { const n: string = normalizeListView(m); this.setSimple('library.view', n, (): void => { this.value.listView = n; }); }
+  setSortMode(m: string): void { const n: SortMode = normalizeSortMode(m); this.setSimple('library.sort', n, (): void => { this.value.sortMode = n; }); }
+  setReduceMotion(v: boolean): void { this.setSimple('appearance.reduceMotion', v, (): void => { this.value.reduceMotion = v; }); }
+  setSkipSegmentsEnabled(v: boolean): void { this.setSimple('playback.skipSegments', v, (): void => { this.value.skipSegmentsEnabled = v; }); }
+  setCompletionBehavior(v: CompletionBehavior): void {
+    const n: CompletionBehavior = normalizeCompletionOverride(v) ?? CompletionBehavior.STOP;
+    if (n !== this.value.completionBehavior) { this.setSimple('playback.completionBehavior', n, (): void => { this.value.completionBehavior = n; }); }
   }
-
-  setAutoResume(enabled: boolean): void {
-    if (this.backupRestoreActive) {
-      return;
-    }
-    this.value.autoResume = enabled;
-    this.put('playback.autoResume', enabled);
-    this.notify();
+  setPlaybackHapticsEnabled(v: boolean): void {
+    if (v !== this.value.playbackHapticsEnabled) { this.setSimple('playback.hapticsEnabled', v, (): void => { this.value.playbackHapticsEnabled = v; }); }
   }
-
-  setCompletionBehavior(value: CompletionBehavior): void {
-    if (this.backupRestoreActive) {
-      return;
-    }
-    const behavior: CompletionBehavior = normalizeCompletionOverride(value) ?? CompletionBehavior.STOP;
-    if (behavior === this.value.completionBehavior) {
-      return;
-    }
-    this.value.completionBehavior = behavior;
-    this.put('playback.completionBehavior', behavior);
-    this.notify();
-  }
-
-  setContinueWatching(enabled: boolean): void {
-    if (this.backupRestoreActive) {
-      return;
-    }
-    this.value.continueWatching = enabled;
-    this.put('library.continueWatching', enabled);
-    this.notify();
-  }
-
-  setListView(mode: string): void {
-    if (this.backupRestoreActive) {
-      return;
-    }
-    const next: string = normalizeListView(mode);
-    this.value.listView = next;
-    this.put('library.view', next);
-    this.notify();
-  }
-
-  setSortMode(mode: string): void {
-    if (this.backupRestoreActive) {
-      return;
-    }
-    this.value.sortMode = mode;
-    this.put('library.sort', mode);
-    this.notify();
-  }
-
-  setReduceMotion(enabled: boolean): void {
-    if (this.backupRestoreActive) {
-      return;
-    }
-    this.value.reduceMotion = enabled;
-    this.put('appearance.reduceMotion', enabled);
-    this.notify();
-  }
-
-  setPlaybackHapticsEnabled(enabled: boolean): void {
-    if (this.backupRestoreActive || this.value.playbackHapticsEnabled === enabled) {
-      return;
-    }
-    this.value.playbackHapticsEnabled = enabled;
-    this.put('playback.hapticsEnabled', enabled);
-    this.notify();
-  }
-
-  setPlaybackSoundsEnabled(enabled: boolean): void {
-    if (this.backupRestoreActive || this.value.playbackSoundsEnabled === enabled) {
-      return;
-    }
-    this.value.playbackSoundsEnabled = enabled;
-    this.put('playback.soundsEnabled', enabled);
-    this.notify();
-  }
-
-  setSkipSegmentsEnabled(enabled: boolean): void {
-    if (this.backupRestoreActive) {
-      return;
-    }
-    this.value.skipSegmentsEnabled = enabled;
-    this.put('playback.skipSegments', enabled);
-    this.notify();
+  setPlaybackSoundsEnabled(v: boolean): void {
+    if (v !== this.value.playbackSoundsEnabled) { this.setSimple('playback.soundsEnabled', v, (): void => { this.value.playbackSoundsEnabled = v; }); }
   }
 }

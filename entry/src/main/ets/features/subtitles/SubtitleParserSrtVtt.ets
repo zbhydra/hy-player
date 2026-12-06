@@ -2,7 +2,7 @@ import {
   SubtitleAlign,
   SubtitleCue,
   SubtitleFormat,
-  SubtitleLine
+  SubtitleLimits
 } from './SubtitleTypes';
 import {
   SubtitleHtmlParser,
@@ -21,17 +21,38 @@ class VttSettings {
   align: SubtitleAlign = SubtitleAlign.CENTER;
   posXPct: number = -1;
   posYPct: number = -1;
-  sizePct: number = -1;
   simplified: boolean = false;
 }
 
-/** SRT and WebVTT parser (P0 text formats). */
+/** Fast SRT and WebVTT parser. */
 export class SubtitleSrtVttParser {
   static parse(format: SubtitleFormat, text: string): SubtitleParseOutcome {
-    if (format === SubtitleFormat.VTT) {
-      return SubtitleSrtVttParser.parseVtt(text);
+    return format === SubtitleFormat.VTT ?
+      SubtitleSrtVttParser.parseVtt(text) : SubtitleSrtVttParser.parseSrt(text);
+  }
+
+  private static parseTimingLine(line: string): [number, number, string] | undefined {
+    const arrow: number = line.indexOf('-->');
+    if (arrow <= 0) {
+      return undefined;
     }
-    return SubtitleSrtVttParser.parseSrt(text);
+    const startMs: number = SubtitleTime.parse(line.substring(0, arrow));
+    if (startMs < 0) {
+      return undefined;
+    }
+    let after: number = arrow + 3;
+    while (after < line.length && line.charCodeAt(after) <= 32) {
+      after++;
+    }
+    let endTokenEnd: number = after;
+    while (endTokenEnd < line.length && line.charCodeAt(endTokenEnd) > 32) {
+      endTokenEnd++;
+    }
+    const endMs: number = SubtitleTime.parse(line.substring(after, endTokenEnd));
+    if (endMs < 0) {
+      return undefined;
+    }
+    return [startMs, endMs, line.substring(endTokenEnd)];
   }
 
   private static parseSrt(text: string): SubtitleParseOutcome {
@@ -40,7 +61,7 @@ export class SubtitleSrtVttParser {
     let simplified: number = 0;
     let i: number = 0;
     let rawIndex: number = 0;
-    while (i < lines.length) {
+    while (i < lines.length && cues.length < SubtitleLimits.MAX_CUES) {
       while (i < lines.length && lines[i].trim().length === 0) {
         i++;
       }
@@ -48,39 +69,36 @@ export class SubtitleSrtVttParser {
         break;
       }
       let timingIndex: number = i;
-      if (TIMING_PATTERN.test(lines[i]) === false) {
-        if (i + 1 < lines.length && TIMING_PATTERN.test(lines[i + 1])) {
-          timingIndex = i + 1;
-        } else {
+      let timing: [number, number, string] | undefined = SubtitleSrtVttParser.parseTimingLine(lines[i]);
+      if (timing === undefined) {
+        if (i + 1 < lines.length) {
+          timing = SubtitleSrtVttParser.parseTimingLine(lines[i + 1]);
+          if (timing !== undefined) {
+            timingIndex = i + 1;
+          }
+        }
+        if (timing === undefined) {
           i++;
           continue;
         }
       }
-      const match: RegExpMatchArray | null = lines[timingIndex].match(TIMING_PATTERN);
-      if (match === null) {
-        i++;
-        continue;
-      }
-      const startMs: number = SubtitleTime.parse(match[1]);
-      const endMs: number = SubtitleTime.parse(match[2]);
+      const startMs: number = timing[0];
+      const endMs: number = timing[1];
       i = timingIndex + 1;
       const textLines: string[] = [];
       while (i < lines.length) {
-        if (lines[i].trim().length === 0) {
+        const cur: string = lines[i];
+        if (cur.trim().length === 0 || (cur.indexOf('-->') >= 0 && SubtitleSrtVttParser.parseTimingLine(cur) !== undefined)) {
           break;
         }
-        if (TIMING_PATTERN.test(lines[i])) {
-          break;
-        }
-        textLines.push(lines[i]);
+        textLines.push(cur);
         i++;
       }
       if (startMs >= 0 && endMs > startMs && textLines.length > 0) {
-        const html: SubtitleHtmlResult = SubtitleHtmlParser.parse(
-          textLines.join('\n'), true);
+        const joined: string = textLines.length === 1 ? textLines[0] : textLines.join('\n');
+        const html: SubtitleHtmlResult = SubtitleHtmlParser.parse(joined, true);
         if (html.lines.length > 0) {
-          const cue: SubtitleCue = SubtitleParserCommon.makeCue(
-            startMs, endMs, html.lines, rawIndex, 0);
+          const cue: SubtitleCue = SubtitleParserCommon.makeCue(startMs, endMs, html.lines, rawIndex, 0);
           SubtitleSrtVttParser.applyAnchor(cue, html.anchor);
           if (html.simplified) {
             cue.simplified = true;
@@ -91,25 +109,21 @@ export class SubtitleSrtVttParser {
         }
       }
     }
-    let warning: string = '';
-    if (cues.length === 0) {
-      warning = '未找到有效的 SRT 字幕条目';
-    }
-    return SubtitleParserCommon.finalizeCues(cues, warning, simplified);
+    return SubtitleParserCommon.finalizeCues(cues, cues.length === 0 ? '未找到有效的 SRT 字幕条目' : '', simplified);
   }
 
   private static parseVtt(text: string): SubtitleParseOutcome {
-    const normalized: string = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+    const normalized: string = text.indexOf('\r') >= 0 ? text.replace(/\r\n/g, '\n').replace(/\r/g, '\n') : text;
     const blocks: string[] = normalized.split(/\n{2,}/);
     const cues: SubtitleCue[] = [];
     let simplified: number = 0;
     let rawIndex: number = 0;
-    for (let b = 0; b < blocks.length; b++) {
-      let block: string = blocks[b].trim();
+    for (let b = 0; b < blocks.length && cues.length < SubtitleLimits.MAX_CUES; b++) {
+      const block: string = blocks[b].trim();
       if (block.length === 0) {
         continue;
       }
-      const upper: string = block.toUpperCase();
+      const upper: string = block.substring(0, 8).toUpperCase();
       if (upper.startsWith('WEBVTT') || upper.startsWith('NOTE') ||
         upper.startsWith('STYLE') || upper.startsWith('REGION')) {
         continue;
@@ -131,69 +145,60 @@ export class SubtitleSrtVttParser {
       }
       const startMs: number = SubtitleTime.parse(match[1]);
       const endMs: number = SubtitleTime.parse(match[2]);
+      if (startMs < 0 || endMs <= startMs || timingIndex + 1 >= blockLines.length) {
+        continue;
+      }
       const settings: VttSettings = SubtitleSrtVttParser.parseVttSettings(match[3]);
-      const textLines: string[] = [];
-      for (let i = timingIndex + 1; i < blockLines.length; i++) {
-        textLines.push(blockLines[i]);
+      const joined: string = timingIndex + 2 === blockLines.length ?
+        blockLines[timingIndex + 1] : blockLines.slice(timingIndex + 1).join('\n');
+      const html: SubtitleHtmlResult = SubtitleHtmlParser.parse(joined, false);
+      if (html.lines.length === 0) {
+        continue;
       }
-      if (startMs >= 0 && endMs > startMs && textLines.length > 0) {
-        const html: SubtitleHtmlResult = SubtitleHtmlParser.parse(
-          textLines.join('\n'), false);
-        if (html.lines.length > 0) {
-          const cue: SubtitleCue = SubtitleParserCommon.makeCue(
-            startMs, endMs, html.lines, rawIndex, 0);
-          cue.align = settings.align;
-          if (settings.posXPct >= 0) {
-            cue.posXPct = settings.posXPct;
-          }
-          if (settings.posYPct >= 0) {
-            cue.posYPct = settings.posYPct;
-            cue.anchor = 2;
-          }
-          if (settings.simplified) {
-            cue.simplified = true;
-            simplified++;
-          }
-          if (html.simplified) {
-            cue.simplified = true;
-            simplified++;
-          }
-          cues.push(cue);
-          rawIndex++;
-        }
+      const cue: SubtitleCue = SubtitleParserCommon.makeCue(startMs, endMs, html.lines, rawIndex, 0);
+      cue.align = settings.align;
+      if (settings.posXPct >= 0) {
+        cue.posXPct = settings.posXPct;
       }
+      if (settings.posYPct >= 0) {
+        cue.posYPct = settings.posYPct;
+        cue.anchor = 2;
+      }
+      if (settings.simplified) {
+        cue.simplified = true;
+        simplified++;
+      }
+      if (html.simplified) {
+        cue.simplified = true;
+        simplified++;
+      }
+      cues.push(cue);
+      rawIndex++;
     }
-    let warning: string = '';
-    if (cues.length === 0) {
-      warning = '未找到有效的 WebVTT 字幕条目';
-    }
-    return SubtitleParserCommon.finalizeCues(cues, warning, simplified);
+    return SubtitleParserCommon.finalizeCues(cues, cues.length === 0 ? '未找到有效的 WebVTT 字幕条目' : '', simplified);
   }
 
   private static parseVttSettings(raw: string): VttSettings {
     const settings: VttSettings = new VttSettings();
-    const parts: string[] = raw.trim().split(/\s+/);
+    const trimmed: string = raw.trim();
+    if (trimmed.length === 0) {
+      return settings;
+    }
+    const parts: string[] = trimmed.split(/\s+/);
     for (let i = 0; i < parts.length; i++) {
-      const part: string = parts[i];
-      const colon: number = part.indexOf(':');
+      const colon: number = parts[i].indexOf(':');
       if (colon <= 0) {
         continue;
       }
-      const key: string = part.substring(0, colon).toLowerCase();
-      const value: string = part.substring(colon + 1);
+      const key: string = parts[i].substring(0, colon).toLowerCase();
+      const value: string = parts[i].substring(colon + 1);
       if (key === 'align') {
         settings.align = SubtitleHtmlParser.alignFromCueSetting(value);
       } else if (key === 'position' || key === 'line') {
-        const percent: number = SubtitleSrtVttParser.percentOf(value);
-        if (percent >= 0) {
-          if (key === 'position') {
-            settings.posXPct = percent;
-          } else {
-            settings.posYPct = percent;
-          }
+        const pct: number = SubtitleSrtVttParser.percentOf(value);
+        if (pct >= 0) {
+          if (key === 'position') { settings.posXPct = pct; } else { settings.posYPct = pct; }
         }
-      } else if (key === 'size') {
-        settings.sizePct = SubtitleSrtVttParser.percentOf(value);
       } else if (key === 'vertical') {
         settings.simplified = true;
       }
@@ -202,32 +207,23 @@ export class SubtitleSrtVttParser {
   }
 
   private static percentOf(value: string): number {
-    if (value.length === 0 || value.indexOf('%') < 0) {
+    if (value.indexOf('%') < 0) {
       return -1;
     }
-    const numberText: string = value.replace('%', '').trim();
-    const number: number = parseFloat(numberText);
-    if (!Number.isFinite(number)) {
-      return -1;
-    }
-    return Math.max(0, Math.min(100, number));
+    const num: number = parseFloat(value.replace('%', '').trim());
+    return Number.isFinite(num) ? Math.max(0, Math.min(100, num)) : -1;
   }
 
   private static applyAnchor(cue: SubtitleCue, anchor: number): void {
     if (anchor >= 1 && anchor <= 9) {
       cue.anchor = anchor;
-      if (anchor === 1 || anchor === 4 || anchor === 7) {
-        cue.align = SubtitleAlign.START;
-      } else if (anchor === 3 || anchor === 6 || anchor === 9) {
-        cue.align = SubtitleAlign.END;
-      } else {
-        cue.align = SubtitleAlign.CENTER;
-      }
+      cue.align = (anchor === 1 || anchor === 4 || anchor === 7) ? SubtitleAlign.START :
+        ((anchor === 3 || anchor === 6 || anchor === 9) ? SubtitleAlign.END : SubtitleAlign.CENTER);
     }
   }
 
   private static normalizeLines(text: string): string[] {
-    let normalized: string = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+    let normalized: string = text.indexOf('\r') >= 0 ? text.replace(/\r\n/g, '\n').replace(/\r/g, '\n') : text;
     if (normalized.length > 0 && normalized.charCodeAt(0) === 0xFEFF) {
       normalized = normalized.substring(1);
     }

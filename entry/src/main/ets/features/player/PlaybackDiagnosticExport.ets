@@ -22,52 +22,29 @@ const FILE_EXISTS: number = 13900015;
 const ZIP_CAPABILITY: string = 'SystemCapability.BundleManager.Zlib';
 const FOLDER_SELECTION: string = 'SystemCapability.FileManagement.UserFileService.FolderSelection';
 
-enum DiagnosticFormat {
-  ZIP = 'zip',
-  JSONL = 'jsonl'
-}
-
-export enum PlaybackDiagnosticResult {
-  SAVED,
-  SAVED_JSONL,
-  CANCELLED,
-  RATE_LIMITED,
-  FAILED
-}
+enum DiagnosticFormat { ZIP = 'zip', JSONL = 'jsonl' }
+export enum PlaybackDiagnosticResult { SAVED, SAVED_JSONL, CANCELLED, RATE_LIMITED, FAILED }
 
 export class PlaybackDiagnosticSaveGuard {
-  readonly canPrepare: () => boolean;
-  readonly onPickerOpening: () => void;
-  readonly awaitCommit: () => Promise<boolean>;
-  readonly canCommit: () => boolean;
-
+  readonly canPrepare: () => boolean; readonly onPickerOpening: () => void;
+  readonly awaitCommit: () => Promise<boolean>; readonly canCommit: () => boolean;
   constructor(canPrepare: () => boolean, onPickerOpening: () => void,
     awaitCommit: () => Promise<boolean>, canCommit: () => boolean) {
-    this.canPrepare = canPrepare;
-    this.onPickerOpening = onPickerOpening;
-    this.awaitCommit = awaitCommit;
-    this.canCommit = canCommit;
+    this.canPrepare = canPrepare; this.onPickerOpening = onPickerOpening;
+    this.awaitCommit = awaitCommit; this.canCommit = canCommit;
   }
 }
 
 class DiagnosticManifest {
-  readonly kind: string = 'manifest';
-  readonly schemaVersion: number = 1;
-  readonly redactionVersion: number = 1;
-  readonly scope: PlaybackDiagnosticScope;
-  readonly format: DiagnosticFormat;
-  readonly playbackEvents: number;
-  readonly droppedPlaybackEvents: number;
-  readonly files: string[];
-
+  readonly kind: string = 'manifest'; readonly schemaVersion: number = 1; readonly redactionVersion: number = 1;
+  readonly scope: PlaybackDiagnosticScope; readonly format: DiagnosticFormat;
+  readonly playbackEvents: number; readonly droppedPlaybackEvents: number; readonly files: string[];
   constructor(scope: PlaybackDiagnosticScope, format: DiagnosticFormat, capture: PlaybackDiagnosticCapture) {
-    this.scope = scope;
-    this.format = format;
+    this.scope = scope; this.format = format;
     const detailed: boolean = scope === PlaybackDiagnosticScope.DETAILED;
     this.playbackEvents = detailed ? capture.eventCount : 0;
     this.droppedPlaybackEvents = detailed ? capture.droppedEvents : 0;
-    this.files = format === DiagnosticFormat.ZIP ?
-      [DIAGNOSTIC_MANIFEST, DIAGNOSTIC_DEVICE, DIAGNOSTIC_PLAYBACK] : [];
+    this.files = format === DiagnosticFormat.ZIP ? [DIAGNOSTIC_MANIFEST, DIAGNOSTIC_DEVICE, DIAGNOSTIC_PLAYBACK] : [];
   }
 }
 
@@ -84,157 +61,84 @@ export class PlaybackDiagnosticExport {
   private backgroundSequence: number = 0;
   private lockedForegroundSequence: number = 0;
 
-  static instance(): PlaybackDiagnosticExport {
-    return PlaybackDiagnosticExport.shared;
-  }
-
-  onAppBackground(): void {
-    this.backgroundSequence++;
-  }
-
-  onAppForeground(needsLock: boolean): void {
-    if (needsLock) {
-      this.lockedForegroundSequence++;
-    }
-  }
-
-  backgroundTransitions(): number {
-    return this.backgroundSequence;
-  }
-
-  lockedForegroundTransitions(): number {
-    return this.lockedForegroundSequence;
-  }
+  static instance(): PlaybackDiagnosticExport { return PlaybackDiagnosticExport.shared; }
+  onAppBackground(): void { this.backgroundSequence++; }
+  onAppForeground(needsLock: boolean): void { if (needsLock) { this.lockedForegroundSequence++; } }
+  backgroundTransitions(): number { return this.backgroundSequence; }
+  lockedForegroundTransitions(): number { return this.lockedForegroundSequence; }
 
   async prune(cacheDir: string): Promise<void> {
-    if (cacheDir.length === 0) {
-      return;
-    }
-    const root: string = this.cacheRoot(cacheDir);
+    if (cacheDir.length === 0) { return; }
+    const root: string = cacheDir + '/' + CACHE_FOLDER;
     const cutoff: number = Date.now() - CACHE_TTL_MS;
     try {
-      const names: string[] = await fs.listFile(root);
-      for (let i = 0; i < names.length; i++) {
-        const match: RegExpExecArray | null = /^export-([0-9]{13})-[a-zA-Z0-9]{6}$/.exec(names[i]);
-        if (match !== null && Number(match[1]) <= cutoff) {
-          await this.remove(root + '/' + names[i]);
-        }
+      for (const name of await fs.listFile(root)) {
+        const m: RegExpExecArray | null = /^export-([0-9]{13})-[a-zA-Z0-9]{6}$/.exec(name);
+        if (m !== null && Number(m[1]) <= cutoff) { try { await fs.rmdir(root + '/' + name); } catch (_) {} }
       }
-    } catch (_) {
-      // The cache directory is created on the first export.
-    }
+    } catch (_) {}
   }
 
   async save(context: common.UIAbilityContext, capture: PlaybackDiagnosticCapture, scope: PlaybackDiagnosticScope,
     guard: PlaybackDiagnosticSaveGuard): Promise<PlaybackDiagnosticResult> {
-    if (!guard.canPrepare()) {
-      return PlaybackDiagnosticResult.CANCELLED;
-    }
-    if (scope !== PlaybackDiagnosticScope.BASIC && scope !== PlaybackDiagnosticScope.DETAILED) {
-      return PlaybackDiagnosticResult.FAILED;
-    }
-    if (this.saving) {
-      return PlaybackDiagnosticResult.RATE_LIMITED;
-    }
+    if (!guard.canPrepare()) { return PlaybackDiagnosticResult.CANCELLED; }
+    if (scope !== PlaybackDiagnosticScope.BASIC && scope !== PlaybackDiagnosticScope.DETAILED) { return PlaybackDiagnosticResult.FAILED; }
+    if (this.saving) { return PlaybackDiagnosticResult.RATE_LIMITED; }
     this.saving = true;
     let workDir: string | undefined;
     try {
-      if (context.cacheDir.length === 0) {
-        return PlaybackDiagnosticResult.FAILED;
-      }
-      if (!this.reserveAttempt()) {
-        return PlaybackDiagnosticResult.RATE_LIMITED;
-      }
-      const root: string = this.cacheRoot(context.cacheDir);
+      if (context.cacheDir.length === 0) { return PlaybackDiagnosticResult.FAILED; }
+      const now: number = systemDateTime.getUptime(systemDateTime.TimeType.STARTUP, false);
+      while (this.attempts.length > 0 && now - this.attempts[0] >= EXPORT_WINDOW_MS) { this.attempts.shift(); }
+      if (this.attempts.length >= MAX_EXPORT_ATTEMPTS) { return PlaybackDiagnosticResult.RATE_LIMITED; }
+      this.attempts.push(now);
+      const root: string = context.cacheDir + '/' + CACHE_FOLDER;
       await this.prune(context.cacheDir);
-      try {
-        await fs.mkdir(root, true);
-      } catch (err) {
-        if ((err as BusinessError).code !== FILE_EXISTS) {
-          hilog.warn(0, TAG, 'diagnostic cache unavailable code=%{public}d', (err as BusinessError).code ?? -1);
-          return PlaybackDiagnosticResult.FAILED;
-        }
+      try { await fs.mkdir(root, true); } catch (err) {
+        if ((err as BusinessError).code !== FILE_EXISTS) { return PlaybackDiagnosticResult.FAILED; }
       }
-      if (!guard.canPrepare()) {
-        return PlaybackDiagnosticResult.CANCELLED;
-      }
+      if (!guard.canPrepare()) { return PlaybackDiagnosticResult.CANCELLED; }
       workDir = await fs.mkdtemp(root + '/export-' + Date.now() + '-XXXXXX');
       const format: DiagnosticFormat = await this.prepare(workDir, capture, scope);
-      if (!guard.canPrepare()) {
-        return PlaybackDiagnosticResult.CANCELLED;
-      }
+      if (!guard.canPrepare()) { return PlaybackDiagnosticResult.CANCELLED; }
       const name: string = 'hyplayer-playback-diagnostics.' + format;
-      const dialog: picker.DocumentViewPicker = new picker.DocumentViewPicker(context);
       const options: picker.DocumentSaveOptions = new picker.DocumentSaveOptions();
       options.newFileNames = [name];
       const deferCreation: boolean = deviceInfo.sdkApiVersion >= 23 && canIUse(FOLDER_SELECTION);
-      if (deferCreation) {
-        options.autoCreateEmptyFile = false;
-      }
+      if (deferCreation) { options.autoCreateEmptyFile = false; }
       guard.onPickerOpening();
-      const uris: string[] = await dialog.save(options);
-      if (uris.length === 0 || !(await guard.awaitCommit())) {
-        return PlaybackDiagnosticResult.CANCELLED;
-      }
-      if (!(await this.copyToUserFile(workDir + '/' + name, uris[0], deferCreation, guard))) {
-        return PlaybackDiagnosticResult.CANCELLED;
-      }
+      const uris: string[] = await new picker.DocumentViewPicker(context).save(options);
+      if (uris.length === 0 || !(await guard.awaitCommit())) { return PlaybackDiagnosticResult.CANCELLED; }
+      if (!(await this.copyToUserFile(workDir + '/' + name, uris[0], deferCreation, guard))) { return PlaybackDiagnosticResult.CANCELLED; }
       return format === DiagnosticFormat.ZIP ? PlaybackDiagnosticResult.SAVED : PlaybackDiagnosticResult.SAVED_JSONL;
     } catch (err) {
       hilog.warn(0, TAG, 'diagnostic export failed code=%{public}d', (err as BusinessError).code ?? -1);
       return PlaybackDiagnosticResult.FAILED;
     } finally {
-      if (workDir !== undefined) {
-        await this.remove(workDir);
-      }
+      if (workDir !== undefined) { try { await fs.rmdir(workDir); } catch (_) {} }
       this.saving = false;
     }
   }
 
-  private reserveAttempt(): boolean {
-    const now: number = systemDateTime.getUptime(systemDateTime.TimeType.STARTUP, false);
-    while (this.attempts.length > 0 && now - this.attempts[0] >= EXPORT_WINDOW_MS) {
-      this.attempts.shift();
-    }
-    if (this.attempts.length >= MAX_EXPORT_ATTEMPTS) {
-      return false;
-    }
-    this.attempts.push(now);
-    return true;
-  }
-
-  private async prepare(dir: string, capture: PlaybackDiagnosticCapture,
-    scope: PlaybackDiagnosticScope): Promise<DiagnosticFormat> {
+  private async prepare(dir: string, capture: PlaybackDiagnosticCapture, scope: PlaybackDiagnosticScope): Promise<DiagnosticFormat> {
     const device: string = JSON.stringify(new DiagnosticDevice());
     const playback: string = capture.playback(scope);
     const manifest: string = JSON.stringify(new DiagnosticManifest(scope, DiagnosticFormat.ZIP, capture));
-    const encoder: util.TextEncoder = new util.TextEncoder();
-    const body: Uint8Array[] = [encoder.encodeInto(manifest), encoder.encodeInto(device), encoder.encodeInto(playback)];
-    if (body[0].byteLength + body[1].byteLength + body[2].byteLength > MAX_BYTES) {
-      throw new Error('Diagnostic export exceeds the size limit');
-    }
+    const enc: util.TextEncoder = new util.TextEncoder();
+    const body: Uint8Array[] = [enc.encodeInto(manifest), enc.encodeInto(device), enc.encodeInto(playback)];
+    if (body[0].byteLength + body[1].byteLength + body[2].byteLength > MAX_BYTES) { throw new Error('Diagnostic export exceeds the size limit'); }
     if (canIUse(ZIP_CAPABILITY)) {
-      const files: string[] = [dir + '/' + DIAGNOSTIC_MANIFEST, dir + '/' + DIAGNOSTIC_DEVICE,
-        dir + '/' + DIAGNOSTIC_PLAYBACK];
-      for (let i = 0; i < files.length; i++) {
-        await this.writeFile(files[i], body[i]);
-      }
+      const files: string[] = [dir + '/' + DIAGNOSTIC_MANIFEST, dir + '/' + DIAGNOSTIC_DEVICE, dir + '/' + DIAGNOSTIC_PLAYBACK];
+      for (let i = 0; i < files.length; i++) { await this.writeFile(files[i], body[i]); }
       try {
         const zip: string = dir + '/hyplayer-playback-diagnostics.zip';
         await zlib.compressFiles(files, zip, { level: zlib.CompressLevel.COMPRESS_LEVEL_BEST_SPEED });
-        const stat: fs.Stat = await fs.stat(zip);
-        if (stat.size > 0 && stat.size <= MAX_BYTES) {
-          return DiagnosticFormat.ZIP;
-        }
-      } catch (_) {
-        // The same records can be saved as JSON Lines if compression fails.
-      }
+        const st: fs.Stat = await fs.stat(zip);
+        if (st.size > 0 && st.size <= MAX_BYTES) { return DiagnosticFormat.ZIP; }
+      } catch (_) {}
     }
-    const header: string = JSON.stringify(new DiagnosticManifest(scope, DiagnosticFormat.JSONL, capture));
-    const jsonl: Uint8Array = encoder.encodeInto(header + '\n' + device + '\n' + playback);
-    if (jsonl.byteLength > MAX_BYTES) {
-      throw new Error('Diagnostic export exceeds the size limit');
-    }
+    const jsonl: Uint8Array = enc.encodeInto(JSON.stringify(new DiagnosticManifest(scope, DiagnosticFormat.JSONL, capture)) + '\n' + device + '\n' + playback);
+    if (jsonl.byteLength > MAX_BYTES) { throw new Error('Diagnostic export exceeds the size limit'); }
     await this.writeFile(dir + '/hyplayer-playback-diagnostics.jsonl', jsonl);
     return DiagnosticFormat.JSONL;
   }
@@ -243,85 +147,38 @@ export class PlaybackDiagnosticExport {
     const file: fs.File = await fs.open(path, fs.OpenMode.CREATE | fs.OpenMode.WRITE_ONLY | fs.OpenMode.TRUNC);
     try {
       const data: ArrayBuffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
-      if (await fs.write(file.fd, data) !== bytes.byteLength) {
-        throw new Error('Incomplete diagnostic file');
-      }
-    } finally {
-      await fs.close(file);
-    }
+      if (await fs.write(file.fd, data) !== bytes.byteLength) { throw new Error('Incomplete diagnostic file'); }
+    } finally { await fs.close(file); }
   }
 
-  private async copyToUserFile(source: string, uri: string, deferCreation: boolean,
-    guard: PlaybackDiagnosticSaveGuard): Promise<boolean> {
-    if (!guard.canCommit()) {
-      return false;
-    }
+  private async copyToUserFile(source: string, uri: string, deferCreation: boolean, guard: PlaybackDiagnosticSaveGuard): Promise<boolean> {
+    if (!guard.canCommit()) { return false; }
     let file: fs.File;
     let openedForCreation: boolean = false;
     try {
       file = await fs.open(uri, fs.OpenMode.READ_WRITE);
     } catch (err) {
-      if (!guard.canCommit()) {
-        return false;
-      }
+      if (!guard.canCommit()) { return false; }
       const code: number = (err as BusinessError).code ?? -1;
-      if (!deferCreation || code !== FILE_NOT_FOUND) {
-        hilog.warn(0, TAG, 'diagnostic destination open failed code=%{public}d', code);
-        throw new Error('Could not open diagnostic destination');
-      }
-      // Recheck existence in the same turn as creation in case the destination appeared during the async open.
-      try {
-        file = fs.openSync(uri, fs.OpenMode.READ_WRITE);
-      } catch (openError) {
-        if ((openError as BusinessError).code !== FILE_NOT_FOUND) {
-          throw new Error('Could not recheck diagnostic destination');
-        }
+      if (!deferCreation || code !== FILE_NOT_FOUND) { throw new Error('Could not open diagnostic destination'); }
+      try { file = fs.openSync(uri, fs.OpenMode.READ_WRITE); }
+      catch (openErr) {
+        if ((openErr as BusinessError).code !== FILE_NOT_FOUND) { throw new Error('Could not recheck diagnostic destination'); }
         file = fs.openSync(uri, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
         openedForCreation = true;
       }
     }
     let restoreEmpty: boolean = false;
     try {
-      restoreEmpty = openedForCreation && this.isEmptyRegularFile(file.fd);
-      if (!guard.canCommit()) {
-        return false;
-      }
+      try { const st: fs.Stat = fs.statSync(file.fd); restoreEmpty = openedForCreation && st.isFile() && st.size === 0; } catch (_) {}
+      if (!guard.canCommit()) { return false; }
       await fs.copyFile(source, file.fd);
       await fs.fsync(file.fd);
       return true;
     } catch (err) {
-      if (restoreEmpty && guard.canCommit()) {
-        try {
-          fs.truncateSync(file.fd, 0);
-        } catch (cleanupError) {
-          hilog.warn(0, TAG, 'diagnostic rollback failed code=%{public}d', (cleanupError as BusinessError).code ?? -1);
-        }
-      }
+      if (restoreEmpty && guard.canCommit()) { try { fs.truncateSync(file.fd, 0); } catch (_) {} }
       hilog.warn(0, TAG, 'diagnostic destination write failed code=%{public}d', (err as BusinessError).code ?? -1);
       throw new Error('Could not write diagnostic report');
-    } finally {
-      await fs.close(file);
-    }
-  }
-
-  private isEmptyRegularFile(fd: number): boolean {
-    try {
-      const state: fs.Stat = fs.statSync(fd);
-      return state.isFile() && state.size === 0;
-    } catch (_) {
-      return false;
-    }
-  }
-
-  private cacheRoot(cacheDir: string): string {
-    return cacheDir + '/' + CACHE_FOLDER;
-  }
-
-  private async remove(dir: string): Promise<void> {
-    try {
-      await fs.rmdir(dir);
-    } catch (_) {
-      // A later sweep can remove a cache directory that is still in use.
-    }
+    } finally { await fs.close(file); }
   }
 }

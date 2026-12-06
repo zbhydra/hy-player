@@ -7,7 +7,7 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 const DOMAIN: number = 0x0000;
 const TAG: string = 'FramePreview';
 
-const CACHE_LIMIT: number = 12;
+const CACHE_LIMIT: number = 24;
 const PREVIEW_WIDTH: number = 320;
 const PREVIEW_HEIGHT: number = 180;
 const CACHE_BUCKET_MS: number = 1000;
@@ -85,7 +85,9 @@ export class FramePreviewService {
       generator.fdSrc = { fd: file.fd, offset: 0, length: stat.size };
       this.file = file;
       this.generator = generator;
-      this.opening = false;
+      if (openToken === this.openSeq) {
+        this.opening = false;
+      }
       return true;
     } catch (err) {
       const e: BusinessError = err as BusinessError;
@@ -96,7 +98,9 @@ export class FramePreviewService {
       if (file !== undefined) {
         fs.close(file).catch((): void => {});
       }
-      this.opening = false;
+      if (openToken === this.openSeq) {
+        this.opening = false;
+      }
       return false;
     }
   }
@@ -106,11 +110,15 @@ export class FramePreviewService {
    * target/token (or with undefined on failure); older results are cached.
    */
   request(targetMs: number, token: number, sink: FramePreviewSink): void {
-    if (!this.isReady()) {
-      sink(undefined, Math.max(0, Math.round(targetMs)), token);
+    if (!Number.isFinite(targetMs)) {
+      sink(undefined, 0, token);
       return;
     }
     const ms: number = Math.max(0, Math.round(targetMs));
+    if (!this.isReady()) {
+      sink(undefined, ms, token);
+      return;
+    }
     this.latestRequestedMs = ms;
     this.latestToken = token;
     const key: number = this.keyOf(ms);

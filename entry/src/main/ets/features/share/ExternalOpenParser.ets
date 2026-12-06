@@ -2,36 +2,19 @@ import { Want } from '@kit.AbilityKit';
 import { url } from '@kit.ArkTS';
 import { fileUri } from '@kit.CoreFileKit';
 import {
-  ExternalOpenError,
-  ExternalOpenKind,
-  ExternalOpenParseResult,
-  ExternalOpenRequest
+  ExternalOpenError, ExternalOpenKind, ExternalOpenParseResult, ExternalOpenRequest
 } from './ExternalOpenTypes';
 
 const MAX_URI_LENGTH: number = 8192;
 const MAX_TITLE_LENGTH: number = 256;
 const MAX_START_MS: number = 7 * 24 * 60 * 60 * 1000;
-const APP_FILE_AUTHORITY: string = 'com.hy.player';
-const LOCAL_FILE_AUTHORITIES: string[] = ['', 'localhost', 'docs', 'media', APP_FILE_AUTHORITY];
+const LOCAL_FILE_AUTHORITIES: string[] = ['', 'localhost', 'docs', 'media', 'com.hy.player'];
 
-/**
- * Open With / deep-link parser.
- *
- * Security invariants (X-12/G-27):
- * - scheme/host/path allowlist, never a blacklist
- * - one percent-decode; reject encoded/double-encoded traversal, NUL, CRLF,
- *   backslashes and control characters
- * - no userinfo in any URI (never accept user:pass@host)
- * - file/content grants arrive through Want.uri; a deep-link target uses http/https
- * - no path is built by concatenation; the validated URI string is handed to
- *   fs.open and the platform enforces the read grant
- */
 export class ExternalOpenParser {
   static parseWant(want: Want): ExternalOpenParseResult {
-    let parameters: Record<string, Object> | undefined = want.parameters;
+    const parameters: Record<string, Object> | undefined = want.parameters;
     const titleOverride: string = ExternalOpenParser.parameterString(parameters, 'title');
     const startOverride: number = ExternalOpenParser.parameterStartMs(parameters);
-
     const wantUri: string = typeof want.uri === 'string' ? want.uri : '';
     if (wantUri.length > 0) {
       return ExternalOpenParser.parseUri(wantUri, 'want.uri', titleOverride, startOverride);
@@ -57,28 +40,30 @@ export class ExternalOpenParser {
     if (ExternalOpenParser.hasRawControl(raw) || raw.indexOf('\\') >= 0) {
       return ExternalOpenParser.failure(ExternalOpenError.INVALID);
     }
-    if (ExternalOpenParser.hasEncodedTraversal(raw) || ExternalOpenParser.hasDoubleEncoding(raw)) {
+    if (ExternalOpenParser.hasEncodedTraversal(raw) || ExternalOpenParser.hasDoubleEncoding(raw) ||
+      ExternalOpenParser.hasRawDotSegment(raw)) {
       return ExternalOpenParser.failure(ExternalOpenError.TRAVERSAL);
     }
 
     let parsed: url.URL;
     try {
       parsed = new url.URL(raw);
-    } catch (err) {
+    } catch (_err) {
       return ExternalOpenParser.failure(ExternalOpenError.INVALID);
     }
-
     const scheme: string = parsed.protocol.toLowerCase();
     if (parsed.username.length > 0 || parsed.password.length > 0) {
       return ExternalOpenParser.failure(ExternalOpenError.CREDENTIALS);
     }
-
     if (scheme === 'hyplayer:') {
       return ExternalOpenParser.parseDeepLink(parsed, titleOverride, startOverride);
     }
     if (scheme === 'file:' || scheme === 'content:') {
       if (source !== 'want.uri') {
         return ExternalOpenParser.failure(ExternalOpenError.PERMISSION);
+      }
+      if (ExternalOpenParser.hasEncodedPathSeparator(raw)) {
+        return ExternalOpenParser.failure(ExternalOpenError.TRAVERSAL);
       }
       return ExternalOpenParser.parseLocal(parsed, scheme, titleOverride, startOverride);
     }
@@ -87,8 +72,7 @@ export class ExternalOpenParser {
 
   private static parseDeepLink(parsed: url.URL, titleOverride: string,
     startOverride: number): ExternalOpenParseResult {
-    const host: string = parsed.host.toLowerCase();
-    if (host !== 'open') {
+    if (parsed.host.toLowerCase() !== 'open') {
       return ExternalOpenParser.failure(ExternalOpenError.HOST);
     }
     const path: string = parsed.pathname;
@@ -98,12 +82,11 @@ export class ExternalOpenParser {
     if (parsed.hash.length > 0) {
       return ExternalOpenParser.failure(ExternalOpenError.INVALID);
     }
-
     let targetRaw: string = '';
     try {
       const target: string | null = parsed.searchParams.get('url');
       targetRaw = typeof target === 'string' ? target : '';
-    } catch (err) {
+    } catch (_err) {
       return ExternalOpenParser.failure(ExternalOpenError.INVALID);
     }
     if (targetRaw.length === 0) {
@@ -113,52 +96,42 @@ export class ExternalOpenParser {
       return ExternalOpenParser.failure(ExternalOpenError.TOO_LARGE);
     }
     if (ExternalOpenParser.hasRawControl(targetRaw) || targetRaw.indexOf('\\') >= 0 ||
-      ExternalOpenParser.hasEncodedTraversal(targetRaw) || ExternalOpenParser.hasDoubleEncoding(targetRaw)) {
-      return ExternalOpenParser.failure(ExternalOpenError.TRAVERSAL);
-    }
-    const lowerTarget: string = targetRaw.toLowerCase();
-    if (lowerTarget.indexOf('/../') >= 0 || lowerTarget.endsWith('/..') ||
-      lowerTarget.indexOf('/./') >= 0) {
+      ExternalOpenParser.hasEncodedTraversal(targetRaw) || ExternalOpenParser.hasDoubleEncoding(targetRaw) ||
+      ExternalOpenParser.hasRawDotSegment(targetRaw)) {
       return ExternalOpenParser.failure(ExternalOpenError.TRAVERSAL);
     }
 
     let target: url.URL;
     try {
       target = new url.URL(targetRaw);
-    } catch (err) {
+    } catch (_err) {
       return ExternalOpenParser.failure(ExternalOpenError.INVALID);
     }
     const targetScheme: string = target.protocol.toLowerCase();
     if (targetScheme !== 'http:' && targetScheme !== 'https:') {
-      // Local files must arrive through a system Want/Open With grant, never
-      // through a deep-link parameter.
       return ExternalOpenParser.failure(ExternalOpenError.SCHEME);
     }
     if (target.username.length > 0 || target.password.length > 0) {
       return ExternalOpenParser.failure(ExternalOpenError.CREDENTIALS);
     }
-    if (target.host.length === 0) {
-      return ExternalOpenParser.failure(ExternalOpenError.INVALID);
-    }
-    if (target.hash.length > 0) {
+    if (target.host.length === 0 || target.hash.length > 0) {
       return ExternalOpenParser.failure(ExternalOpenError.INVALID);
     }
     let decodedTargetPath: string = '';
     try {
       decodedTargetPath = decodeURIComponent(target.pathname);
-    } catch (err) {
+    } catch (_err) {
       return ExternalOpenParser.failure(ExternalOpenError.INVALID);
     }
     if (ExternalOpenParser.hasDecodedUnsafe(decodedTargetPath)) {
       return ExternalOpenParser.failure(ExternalOpenError.TRAVERSAL);
     }
-
     let title: string = titleOverride;
     if (title.length === 0) {
       try {
         const fromQuery: string | null = parsed.searchParams.get('title');
         title = typeof fromQuery === 'string' ? fromQuery : '';
-      } catch (err) {
+      } catch (_err) {
         title = '';
       }
     }
@@ -174,8 +147,6 @@ export class ExternalOpenParser {
 
   private static parseLocal(parsed: url.URL, scheme: string, titleOverride: string,
     startOverride: number): ExternalOpenParseResult {
-    // A system file/content grant is a plain URI. Query/fragment parameters are
-    // not part of the grant and are rejected rather than interpreted.
     if (parsed.search.length > 0 || parsed.hash.length > 0) {
       return ExternalOpenParser.failure(ExternalOpenError.INVALID);
     }
@@ -183,19 +154,14 @@ export class ExternalOpenParser {
       return ExternalOpenParser.failure(ExternalOpenError.TRAVERSAL);
     }
     if (scheme === 'file:') {
-      const authority: string = parsed.host.toLowerCase();
-      if (LOCAL_FILE_AUTHORITIES.indexOf(authority) < 0) {
-        return ExternalOpenParser.failure(ExternalOpenError.FILE_NETWORK);
-      }
-      if (parsed.pathname.startsWith('//')) {
+      if (LOCAL_FILE_AUTHORITIES.indexOf(parsed.host.toLowerCase()) < 0 || parsed.pathname.startsWith('//')) {
         return ExternalOpenParser.failure(ExternalOpenError.FILE_NETWORK);
       }
     }
-
     let decodedPath: string = '';
     try {
       decodedPath = decodeURIComponent(parsed.pathname);
-    } catch (err) {
+    } catch (_err) {
       return ExternalOpenParser.failure(ExternalOpenError.INVALID);
     }
     if (ExternalOpenParser.hasDecodedUnsafe(decodedPath)) {
@@ -204,18 +170,16 @@ export class ExternalOpenParser {
     if (decodedPath.length === 0 || decodedPath === '/') {
       return ExternalOpenParser.failure(ExternalOpenError.INVALID);
     }
-
     let fileName: string = '';
     try {
       fileName = new fileUri.FileUri(parsed.toString()).name;
-    } catch (err) {
+    } catch (_err) {
       fileName = '';
     }
     if (fileName.length === 0) {
       const slash: number = decodedPath.lastIndexOf('/');
       fileName = slash >= 0 ? decodedPath.substring(slash + 1) : decodedPath;
     }
-
     const request: ExternalOpenRequest = new ExternalOpenRequest();
     request.kind = ExternalOpenKind.LOCAL;
     request.uri = parsed.toString();
@@ -234,11 +198,7 @@ export class ExternalOpenParser {
       if (slash >= 0) {
         clean = clean.substring(slash + 1);
       }
-      try {
-        clean = decodeURIComponent(clean);
-      } catch (err) {
-        // Keep the raw tail; the title is display-only.
-      }
+      try { clean = decodeURIComponent(clean); } catch (_err) {}
     }
     let filtered: string = '';
     for (let i = 0; i < clean.length && filtered.length < MAX_TITLE_LENGTH; i++) {
@@ -263,12 +223,35 @@ export class ExternalOpenParser {
   private static hasEncodedTraversal(value: string): boolean {
     const lower: string = value.toLowerCase();
     return lower.indexOf('%2e%2e') >= 0 ||
+      lower.indexOf('.%2e') >= 0 ||
+      lower.indexOf('%2e.') >= 0 ||
       lower.indexOf('%00') >= 0 ||
       lower.indexOf('%0d') >= 0 ||
       lower.indexOf('%0a') >= 0;
   }
 
-  /** Encoded path separators are only illegal in local file/content URIs. */
+  private static hasRawDotSegment(raw: string): boolean {
+    const schemeEnd: number = raw.indexOf('://');
+    const afterScheme: number = schemeEnd >= 0 ? schemeEnd + 3 : 0;
+    const pathStart: number = raw.indexOf('/', afterScheme);
+    if (pathStart < 0) {
+      return false;
+    }
+    let pathEnd: number = raw.length;
+    const q: number = raw.indexOf('?', pathStart);
+    const h: number = raw.indexOf('#', pathStart);
+    if (q >= 0 && q < pathEnd) { pathEnd = q; }
+    if (h >= 0 && h < pathEnd) { pathEnd = h; }
+    const segments: string[] = raw.substring(pathStart, pathEnd).split('/');
+    for (let i = 0; i < segments.length; i++) {
+      const seg: string = segments[i].toLowerCase();
+      if (seg === '..' || seg === '.' || seg === '%2e') {
+        return true;
+      }
+    }
+    return false;
+  }
+
   private static hasEncodedPathSeparator(value: string): boolean {
     const lower: string = value.toLowerCase();
     return lower.indexOf('%2f') >= 0 || lower.indexOf('%5c') >= 0;
@@ -290,29 +273,21 @@ export class ExternalOpenParser {
     }
     const segments: string[] = value.split('/');
     for (let i = 0; i < segments.length; i++) {
-      if (segments[i] === '..') {
+      if (segments[i] === '..' || segments[i] === '.') {
         return true;
       }
     }
     return false;
   }
 
-  private static parameterString(parameters: Record<string, Object> | undefined,
-    key: string): string {
-    if (parameters === undefined) {
-      return '';
-    }
+  private static parameterString(parameters: Record<string, Object> | undefined, key: string): string {
+    if (parameters === undefined) { return ''; }
     const value: Object | undefined = parameters[key];
-    if (typeof value === 'string') {
-      return (value as string).trim();
-    }
-    return '';
+    return typeof value === 'string' ? (value as string).trim() : '';
   }
 
   private static parameterStartMs(parameters: Record<string, Object> | undefined): number {
-    if (parameters === undefined) {
-      return 0;
-    }
+    if (parameters === undefined) { return 0; }
     const value: Object | undefined = parameters['startMs'];
     let parsed: number = 0;
     if (typeof value === 'number') {
@@ -320,10 +295,7 @@ export class ExternalOpenParser {
     } else if (typeof value === 'string') {
       parsed = Number.parseInt(value as string, 10);
     }
-    if (!Number.isFinite(parsed) || parsed < 0 || parsed > MAX_START_MS) {
-      return 0;
-    }
-    return Math.round(parsed);
+    return Number.isFinite(parsed) && parsed >= 0 && parsed <= MAX_START_MS ? Math.round(parsed) : 0;
   }
 
   private static success(request: ExternalOpenRequest): ExternalOpenParseResult {

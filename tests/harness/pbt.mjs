@@ -262,6 +262,8 @@ export async function checkProperty(name, arbitrary, predicate, options = {}) {
   const regressionSeeds = options.regressionInputs ?? [];
   const rng = new Rng(seed);
 
+  const bugIds = options.bugIds ?? [];
+
   const testOne = async (input) => {
     try {
       const ok = await predicate(input);
@@ -277,6 +279,7 @@ export async function checkProperty(name, arbitrary, predicate, options = {}) {
     if (!res.ok) {
       return {
         name,
+        bugIds,
         passed: false,
         runs: i + 1,
         seed,
@@ -310,6 +313,7 @@ export async function checkProperty(name, arbitrary, predicate, options = {}) {
       }
       return {
         name,
+        bugIds,
         passed: false,
         runs: run + 1,
         seed,
@@ -319,7 +323,7 @@ export async function checkProperty(name, arbitrary, predicate, options = {}) {
     }
   }
 
-  return { name, passed: true, runs: numRuns + regressionSeeds.length, seed };
+  return { name, bugIds, passed: true, runs: numRuns + regressionSeeds.length, seed };
 }
 
 export class PropertySuite {
@@ -332,17 +336,24 @@ export class PropertySuite {
     const res = await checkProperty(name, arbitrary, predicate, options);
     this.results.push(res);
     const tag = res.passed ? 'PASS' : 'FAIL';
+    const idsLabel = res.bugIds && res.bugIds.length > 0 ? ` [${res.bugIds.join(', ')}]` : '';
     const extra = res.passed
       ? `(${res.runs} cases)`
       : `\n    Error: ${res.error}\n    Minimal counterexample: ${JSON.stringify(res.counterexample)}`;
-    console.log(`  [${tag}] ${name} ${extra}`);
+    console.log(`  [${tag}]${idsLabel} ${name} ${extra}`);
     return res;
   }
 
   summary() {
     const passed = this.results.filter((r) => r.passed).length;
     const failed = this.results.length - passed;
-    console.log(`\n=== ${this.title}: ${passed}/${this.results.length} passed (${failed} failed) ===`);
-    return { total: this.results.length, passed, failed, results: this.results };
+    const coveredBugIds = new Set();
+    for (const r of this.results) {
+      if (r.passed && r.bugIds) {
+        for (const id of r.bugIds) coveredBugIds.add(id);
+      }
+    }
+    console.log(`\n=== ${this.title}: ${passed}/${this.results.length} passed (${failed} failed, ${coveredBugIds.size} bug IDs covered) ===`);
+    return { total: this.results.length, passed, failed, coveredBugIds: [...coveredBugIds], results: this.results };
   }
 }
