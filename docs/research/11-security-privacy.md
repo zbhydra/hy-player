@@ -265,15 +265,15 @@ XML/URL 限制（硬编码，不可由设备描述覆盖）：
 - **优先级 / 里程碑**: P1 · M2
 - **验收等级**: D（真机 NAS/吞吐/认证）；E 可验收配置/错误映射
 - **用户行为**: 添加 SMB 服务器时输入主机、共享名、用户名/域、密码；不提供“访客/匿名”开关；连接失败显示“认证失败/共享不存在/网络不可达/需要签名”等可操作原因，不回显密码。浏览目录、播放、seek；大文件 4GB+ 正常；服务器不支持 SMB2/3 或强制 SMB1 时明确拒绝。
-- **实现方案**: Engine C 的接入按 K-38 锁定的源码构建。N-09 在独立目标验证传输与会话策略，正式启用仍受 G-E2 约束。上下文：`smb2_init_context()`；URL 仅 `smb2://host/share/path`，不含凭据；按当前头文件启用 SMB2/3，要求 seal 时限 SMB3；`smb2_set_security_mode(ctx, SMB2_NEGOTIATE_SIGNING_REQUIRED)`；SMB3 时 `smb2_set_seal(ctx, 1)`；`smb2_set_authentication(ctx, SMB2_SEC_NTLMSSP)` 并确保 NTLMv2，不回退 NTLMv1/LM；`smb2_connect_share()`；读用 `smb2_pread/smb2_read`，目录 `smb2_opendir/smb2_readdir`。凭据从 Asset 取，内存中只在连接生命周期存在，断开后清零。路径：share 内相对路径规范化，拒绝 `..` 越过 share 根、NUL、反斜杠混用；不跟随 reparse point/符号链接（默认拒绝，待验证 libsmb2 行为）。错误映射 NTSTATUS：`STATUS_LOGON_FAILURE`→认证失败、`STATUS_ACCESS_DENIED`→无权限、`STATUS_BAD_NETWORK_NAME`→共享不存在、`STATUS_OBJECT_NAME_NOT_FOUND`→文件不存在、`STATUS_NETWORK_NAME_DELETED`→连接断开、`STATUS_CONNECTION_REFUSED`→网络/端口。AVPlayer 路径经 X-08 代理，代理上游用 libsmb2 读 fd/流，不把 SMB 凭据交给接收端。[N-09 独立目标](../evidence/N09-SMB-transport-20261122.md)
+- **实现方案**: Engine C 的接入按 K-38 锁定的源码构建。N-09 在独立目标验证传输与会话策略，正式启用仍受 G-E2 约束。上下文：`smb2_init_context()`；URL 仅 `smb2://host/share/path`，不含凭据；按当前头文件启用 SMB2/3，要求 seal 时限 SMB3；`smb2_set_security_mode(ctx, SMB2_NEGOTIATE_SIGNING_REQUIRED)`；SMB3 时 `smb2_set_seal(ctx, 1)`；`smb2_set_authentication(ctx, SMB2_SEC_NTLMSSP)` 并确保 NTLMv2，不回退 NTLMv1/LM；`smb2_connect_share()`；读用 `smb2_pread/smb2_read`，目录 `smb2_opendir/smb2_readdir`。凭据从 Asset 取，内存中只在连接生命周期存在，断开后清零。路径：share 内相对路径规范化，拒绝 `..` 越过 share 根、NUL、反斜杠混用；不跟随 reparse point/符号链接（默认拒绝，待验证 libsmb2 行为）。错误映射 NTSTATUS：`STATUS_LOGON_FAILURE`→认证失败、`STATUS_ACCESS_DENIED`→无权限、`STATUS_BAD_NETWORK_NAME`→共享不存在、`STATUS_OBJECT_NAME_NOT_FOUND`→文件不存在、`STATUS_NETWORK_NAME_DELETED`→连接断开、`STATUS_CONNECTION_REFUSED`→网络/端口。AVPlayer 路径经 X-08 代理，代理上游用 libsmb2 读 fd/流，不把 SMB 凭据交给接收端。[N-09 独立目标](https://github.com/zbhydra/hy-player/blob/8b6fe95c9829677763f8f24351eeaa55dd708512/docs/evidence/N09-SMB-transport-20261122.md)
 - **HarmonyOS API**: 无系统 SMB API；`@ohos.net.socket` 仅供代理；native libsmb2（`smb2_init_context`/`smb2_set_version`/`smb2_set_security_mode`/`smb2_set_seal`/`smb2_connect_share`/`smb2_pread`/`smb2_opendir`，具体签名以当前 pin 头文件为准）；`INTERNET`/`GET_NETWORK_INFO`；TLS 不适用于 SMB（SMB3 encryption 由 seal 提供）。错误码为 libsmb2 负 errno/NTSTATUS，需在 JNI/NAPI 边界映射，不把原始字符串直接给 UI。设备：phone/tablet/2in1；TV 不承诺；模拟器只做功能验证，吞吐/签名/seal 需真机 D。[K-38 构建配置](12-build-native.md#k-38-libsmb2--libcurl-构建与-pin)
 - **最佳实践**: 禁 SMB1（libsmb2 本身不支持，仍要在 UI/配置层明确）；禁 guest/anonymous（空用户名/密码直接拒绝）；禁 NTLMv1（编译/运行时确认）；签名必需，seal 默认开启或“兼容模式”需用户显式选择；不读取/不生成 `NTLM_USER_FILE`；密码不进 URL/命令行/环境变量；不把服务器地址/用户名写日志；连接池按服务器+共享隔离，避免凭据串用；对服务器返回的路径/文件名做长度与字符校验，防 UI 注入。
-- **最新特性**。早期 6.3 研究记录保留原发布说明与 CVE-2025-57632 的范围。K-38 核对了当前 pin 中的上游修复及后续调用端处理。G-E2 保持 OPEN，仍需回归与 ASan/UBSan PDU 验证。SMB3 seal 的性能开销须在真机验收。[K-38 来源记录](../evidence/K38-libsmb2-20261122.md#来源与修复记录) · [G-E2 门禁](../GATES.md)
+- **最新特性**。早期 6.3 研究记录保留原发布说明与 CVE-2025-57632 的范围。K-38 核对了当前 pin 中的上游修复及后续调用端处理。G-E2 保持 OPEN，仍需回归与 ASan/UBSan PDU 验证。SMB3 seal 的性能开销须在真机验收。[K-38 来源记录](https://github.com/zbhydra/hy-player/blob/8b6fe95c9829677763f8f24351eeaa55dd708512/docs/evidence/K38-libsmb2-20261122.md#来源与修复记录) · [G-E2 门禁](../GATES.md)
 - **动效 / 视觉 / 触觉**: 连接中进度 1s 渐显；认证失败用错误卡片 + “重试/编辑”；无震动。
 - **失败 / 降级**: 服务器仅 SMB1：拒绝并提示；签名不匹配：拒绝连接，不降级；seal 不支持：按用户设置回退签名明文（UI 明示“未加密”）；认证失败：不重试轰炸，3 次后提示检查凭据；网络断开：保留浏览缓存，播放回退错误态；凭据缺失：跳转登录。
 - **性能预算**: 连接 <2s（LAN）；签名开销 5-15%；seal 20-40%；读吞吐 ≥ 源码率 1.2 倍；seek <500ms（LAN）；内存 <16MB/连接；真机 D 未验收。
 - **测试与验收**: E：SMB2/3 连接、错误映射、路径穿越、凭据不落日志、4GB+ 文件、Unicode 文件名；**CVE-2025-57632 PoC/上游 diff + ASan/UBSan SMB PDU fuzz（F-07）**。D：真实 NAS（群晖/威联通/Windows/Samba）、禁 SMB1、强制签名、seal、错误密码、账户锁定、网络切换、吞吐/seek、2h soak。负向：不能通过 URL 注入凭据；不能匿名；不能降级 NTLMv1；CVE 证据未通过则 SMB 禁用。
-- **风险 / Spike**。CVE-2025-57632 的当前 pin 回归与带 sanitizer 的验证待验。签名与 seal 已通过 ABI 核对，真实服务端协商与代理吞吐待真机。NTLMv2 的安全性依赖库实现，DFS 与 reparse point 的服务端行为待验证。Kerberos 所需 KDC 配置超出 P1。[K-38 双 ABI 记录](../evidence/K38-libsmb2-20261122.md) · [G-E2 门禁](../GATES.md)
+- **风险 / Spike**。CVE-2025-57632 的当前 pin 回归与带 sanitizer 的验证待验。签名与 seal 已通过 ABI 核对，真实服务端协商与代理吞吐待真机。NTLMv2 的安全性依赖库实现，DFS 与 reparse point 的服务端行为待验证。Kerberos 所需 KDC 配置超出 P1。[K-38 双 ABI 记录](https://github.com/zbhydra/hy-player/blob/8b6fe95c9829677763f8f24351eeaa55dd708512/docs/evidence/K38-libsmb2-20261122.md) · [G-E2 门禁](../GATES.md)
 
 ## 9. 供应链、许可证与 CVE
 
@@ -308,7 +308,7 @@ XML/URL 限制（硬编码，不可由设备描述覆盖）：
 | libidn2 | LGPL-3.0 | 不引入 | 若引入需重新评审 | `--without-libidn2` |
 | libpsl | MIT | 可不引入 | 声明 | `--without-libpsl` |
 
-G-T2 的 libass 供应链门禁保持 **OPEN**。G-T3 已完成 PGS/VobSub 外挂样本解码和许可溯源。S-12 播放器接入与 G-E4 发行 LGPL 待验。[G-T3 位图字幕设备复验](../evidence/F3-subtitles.md#g-t3-位图字幕设备复验与关闭)
+G-T2 的 libass 供应链门禁保持 **OPEN**。G-T3 已完成 PGS/VobSub 外挂样本解码和许可溯源。S-12 播放器接入与 G-E4 发行 LGPL 待验。[G-T3 位图字幕设备复验](https://github.com/zbhydra/hy-player/blob/8b6fe95c9829677763f8f24351eeaa55dd708512/docs/evidence/F3-subtitles.md#g-t3-位图字幕设备复验与关闭)
 
 - **HarmonyOS API**: 无直接 API；构建/打包见 12 章 K-37/K-38/K-40。运行时可用 `deviceInfo` 显示版本，不显示构建主机/路径。设备：arm64-v8a 真机为目标；x86_64 模拟器只做 1080p30 H.264 软解功能验证，硬解/吞吐不作为证据。
 - **最佳实践**: 许可证合规从“源码 pin + 构建脚本 + NOTICE + 可重链接材料”四件套做起；不要用静态链接 LGPL 库；HAP 签名会阻止用户替换 `.so`，因此必须提供重链接对象/源码与链接脚本（LGPL §6），或与法务确认分发模式；每次升级 FFmpeg/libsmb2/libcurl 重跑 CVE 与许可证扫描；不把“个人使用”当作永久豁免，未来上架必须重新评审；二进制中保留版权字符串。
@@ -317,7 +317,7 @@ G-T2 的 libass 供应链门禁保持 **OPEN**。G-T3 已完成 PGS/VobSub 外�
 
 | 组件 | 条目 | 影响/修复 | 处置 |
 |---|---|---|---|
-| libsmb2 | CVE-2025-57632 | ≤6.2 堆越界写（chained PDU iovec），CVSS 7.5；6.3 宣称修复（commit `5e75eeb`） | **P0 未决**。当前源码锁定与上游修复已核对，回归与 ASan/UBSan PDU fuzz（F-07）待验。通过前 SMB 保持禁用。[K-38 来源记录](../evidence/K38-libsmb2-20261122.md#来源与修复记录) |
+| libsmb2 | CVE-2025-57632 | ≤6.2 堆越界写（chained PDU iovec），CVSS 7.5；6.3 宣称修复（commit `5e75eeb`） | **P0 未决**。当前源码锁定与上游修复已核对，回归与 ASan/UBSan PDU fuzz（F-07）待验。通过前 SMB 保持禁用。[K-38 来源记录](https://github.com/zbhydra/hy-player/blob/8b6fe95c9829677763f8f24351eeaa55dd708512/docs/evidence/K38-libsmb2-20261122.md#来源与修复记录) |
 | FFmpeg | CVE-2026-107660 | TLS 主机名校验缺陷（IP 字面量） | `--disable-network` 不编译；若启用 TLS 必须 8.1.3+/9.0.2+ |
 | FFmpeg | CVE-2026-107695 | HLS 自引用 Master Playlist 无限循环 | 不编译 HLS 网络代码；8.1.3+ |
 | FFmpeg | CVE-2026-107696 | RTSP 重定向/重连无界（9.0.2 仍受影响，待复核） | **M2 不构建 net 变体**；RTSP/RTMP 不进发布；若未来恢复，必须自研重定向上限/超时/URL 校验并留回归证据 |
@@ -373,7 +373,7 @@ G-T2 的 libass 供应链门禁保持 **OPEN**。G-T3 已完成 PGS/VobSub 外�
 2. AVPlayer 是否支持自定义 CA/证书固定；HLS/DASH 分片是否复用同一 TLS 会话（X-07）。
 3. ArkTS `TCPSocketServer` 的吞吐/背压/并发上限；4K 60Mbps 代理是否必须 native（X-08）。
 4. `XmlPullParser` 对 `DOCDECL`/外部实体的默认处理；需用 XXE 样本实测（X-09）。
-5. libsmb2 的签名与 seal 接口已通过 ABI 核对。真实协商和 CVE-2025-57632 回归待验（X-10）。[K-38 双 ABI 记录](../evidence/K38-libsmb2-20261122.md)
+5. libsmb2 的签名与 seal 接口已通过 ABI 核对。真实协商和 CVE-2025-57632 回归待验（X-10）。[K-38 双 ABI 记录](https://github.com/zbhydra/hy-player/blob/8b6fe95c9829677763f8f24351eeaa55dd708512/docs/evidence/K38-libsmb2-20261122.md)
 6. FFmpeg 9.0.2 的 RTSP CVE-2026-107696 在“自研网络栈 + FFmpeg demux”下是否仍可达（X-11）。
 7. HAP 签名下的 LGPL 重链接合规方案；是否必须提供对象文件/源码链接脚本（X-11）。
 8. `STORE_PERSISTENT_DATA` 的“卸载后保留”是否与产品预期冲突；默认关闭（X-01/X-05）。
@@ -387,7 +387,7 @@ G-T2 的 libass 供应链门禁保持 **OPEN**。G-T3 已完成 PGS/VobSub 外�
 - 本机 Native：`native\sysroot\usr\include\multimedia\player_framework\native_averrors.h`（`AV_ERR_IO_CLEARTEXT_NOT_PERMITTED=5411012` @since 23）、`multimedia\av_session\native_avsession_errors.h`（`6612007` @since 23）、`network\netstack\net_ssl\net_ssl_c.h`（cleartext/cert chain @since 18/20/26）。
 - FFmpeg 安全公告：https://ffmpeg.org/security.html （2026 年 CVE 列表与 8.1.3/9.0.2 修复基线；提交前复核）。
 - curl 安全公告：https://curl.se/docs/security.html （8.19.0 修复版本与 2025-2026 CVE）。
-- libsmb2 6.3 历史发布与现行源码锁定见 K-38。[K-38 来源记录](../evidence/K38-libsmb2-20261122.md#来源与修复记录) · [CVE-2025-57632](https://www.cve.org/CVERecord?id=CVE-2025-57632)
+- libsmb2 6.3 历史发布与现行源码锁定见 K-38。[K-38 来源记录](https://github.com/zbhydra/hy-player/blob/8b6fe95c9829677763f8f24351eeaa55dd708512/docs/evidence/K38-libsmb2-20261122.md#来源与修复记录) · [CVE-2025-57632](https://www.cve.org/CVERecord?id=CVE-2025-57632)
 - `app.json5` 配置（含 `debug` 字段）：https://device.harmonyos.com/cn/docs/apiref/harmonyos-guides/app-configuration-file ；Release 调试开关排查：https://developer.huawei.com/consumer/cn/doc/harmonyos-faqs/faqs-project-management-27 。
 - 说明：CVE 编号与修复版本会变化，本文记录的是 2026-11-09 的检索结果；发布前必须在 pin 版本上重新跑 NVD/OSV 与 SBOM 扫描。
 

@@ -18,7 +18,7 @@
 6. **`@ohos.net.http` 的 `serverAuthentication` 支持 basic/ntlm/digest（@since 18）**，但 AVPlayer 只接受静态 header，**不能做 Digest/NTLM 挑战应答**。因此 WebDAV Digest/NTLM 播放必须走 MediaSourceLoader/代理；Basic/Bearer 可直接用 header（Basic 仅 HTTPS 或显式警告）。
 7. **AVPlayer 流媒体有内置重试**：官方流媒体指南称对可重试错误在 30 秒内最多重试 10 次后才上报。应用层不要再做高频重试，否则会放大故障；只在错误上报后用指数退避重建，且保留位置。
 8. **网络错误码从 API14 起细化**：5411001–5411011；`5411012`（明文 HTTP 不允许）**仅 API23+**。API20–22 的明文失败会落到 5411003 等，错误映射表必须按 API 分列，不能只认 5411012。
-9. **SMB 没有系统 API**。N-09 的独立目标使用 K-38 锁定的 libsmb2 与会话策略补丁。正式 SMB 入口在 G-E2 关闭前保持禁用，CVE-2025-57632 覆盖待验。接入要求 SMB2/3、必需签名并支持 seal，使用内置 NTLMSSP，禁用 SMB1、guest、NTLMv1 和明文 `NTLM_USER_FILE`。Kerberos 需要 libkrb5，OHOS 构建默认关闭（C/待验证）。[K-38 构建配置](12-build-native.md#k-38-libsmb2--libcurl-构建与-pin) · [N-09 独立目标](../evidence/N09-SMB-transport-20261122.md)
+9. **SMB 没有系统 API**。N-09 的独立目标使用 K-38 锁定的 libsmb2 与会话策略补丁。正式 SMB 入口在 G-E2 关闭前保持禁用，CVE-2025-57632 覆盖待验。接入要求 SMB2/3、必需签名并支持 seal，使用内置 NTLMSSP，禁用 SMB1、guest、NTLMv1 和明文 `NTLM_USER_FILE`。Kerberos 需要 libkrb5，OHOS 构建默认关闭（C/待验证）。[K-38 构建配置](12-build-native.md#k-38-libsmb2--libcurl-构建与-pin) · [N-09 独立目标](https://github.com/zbhydra/hy-player/blob/8b6fe95c9829677763f8f24351eeaa55dd708512/docs/evidence/N09-SMB-transport-20261122.md)
 10. **DLNA/UPnP 没有官方控制点 API**。系统只提供 AVSession/AVCastPicker 的投播框架；自定义 DLNA 浏览必须用 `MulticastSocket` 手写 SSDP + `http` 手写 SOAP/DIDL，安全风险（SSRF/XXE/SSDP 放大/设备伪造）由本域和 X-09/X-13 共担。
 11. **FFmpeg `--disable-network` 与 RTSP/RTMP 冲突（已裁决）**：RTSP/RTMP 需要 FFmpeg 自身协议栈，libcurl 不能完整替代；而 CVE-2026-107696 在 9.0.2 仍影响 RTSP 重定向/重连。**M2 只构建/发布 base（`--disable-network`），不构建 net 变体；RTSP/RTMP 移出 M2 发布范围（默认 M3/能力探测），未重新裁决前不交付。** 未来若要恢复，必须先关闭 CVE 并实现重定向上限/超时/URL 校验/fuzz，再修改 ADR-006。
 12. **所有 D/C 项不得以模拟器结果通过**：SMB/WebDAV/DLNA/FTP/SFTP/RTSP 吞吐、HLS 直播延迟、HTTP-FLV 低延迟、组播发现，全部“未验收”。
@@ -288,7 +288,7 @@
 - **验收等级**: D（真机 Samba/Windows/macOS；吞吐/seek 未验收）
 - **用户行为**: 添加 `smb://host/share`，输入域/用户/密码（或匿名，默认禁用）；浏览共享/目录；播放视频；seek；断线重连；错误提示区分“主机不可达/认证失败/共享不存在/签名不匹配/权限不足”；不显示密码；可选“记住”存 Asset Store。
 - **实现方案**:
-  - **浏览与数据**。K-38 基础库使用库内签名与加密。N-09 以同一源码 pin 和会话策略补丁构建独立 CMake 目标。正式接入的 NAPI 路径覆盖连接、列目录、stat、打开、读取、定位和关闭。同步接口使用 worker，异步回调切回 ArkTS。上下文与凭据须覆盖异步操作的生命周期，SMB 启用受 G-E2 约束。[K-38 双 ABI 记录](../evidence/K38-libsmb2-20261122.md) · [N-09 独立目标](../evidence/N09-SMB-transport-20261122.md)
+  - **浏览与数据**。K-38 基础库使用库内签名与加密。N-09 以同一源码 pin 和会话策略补丁构建独立 CMake 目标。正式接入的 NAPI 路径覆盖连接、列目录、stat、打开、读取、定位和关闭。同步接口使用 worker，异步回调切回 ArkTS。上下文与凭据须覆盖异步操作的生命周期，SMB 启用受 G-E2 约束。[K-38 双 ABI 记录](https://github.com/zbhydra/hy-player/blob/8b6fe95c9829677763f8f24351eeaa55dd708512/docs/evidence/K38-libsmb2-20261122.md) · [N-09 独立目标](https://github.com/zbhydra/hy-player/blob/8b6fe95c9829677763f8f24351eeaa55dd708512/docs/evidence/N09-SMB-transport-20261122.md)
   - **播放（基线）**：Engine C：FFmpeg `AVFormatContext` + 自定义 `AVIOContext`（`read_packet`/`seek` 回调调 libsmb2 `smb2_pread`），硬解 OHCodec；文件大小 `smb2_fstat` 已知，支持 seek。
   - **播放（A 路径）**：优先 MediaSourceLoader（N-07）；若平台要求 HTTP URL，则使用**仅 bind `127.0.0.1`** 的独立回环 listener（独立 token/端口，与投屏 LAN listener 分离），用 libsmb2 读并提供 Range；不要假设 AVPlayer 接受 `smb://`（是否回调 loader 待验证）。投屏必须 LAN 代理（C-12/X-08），只 bind 具体 LAN IP。
   - **协议**：SMB2/3 only；`smb2_set_security_mode` 要求 signing；SMB3 `seal`（URL `?seal` 或 API，具体 API 名待验证）；内置 NTLMSSP（NTLMv2 风格，具体协商/回退以库实现为准）；禁 guest/SMB1/NTLMv1；Kerberos 需 libkrb5 + `sec=krb5`，OHOS 构建默认不做，标 C。

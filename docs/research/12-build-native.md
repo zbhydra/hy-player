@@ -44,8 +44,8 @@
 | JDK | JBR 25.0.2（或 ≥21 的 Temurin） | `hap-sign-tool` 运行环境 |
 | clang/LLVM | 15.0.4 | FFmpeg/curl/libsmb2 与 NAPI 必须同一版本；混用 NDK 禁止 |
 | CMake/Ninja | 3.28.2 / 1.13.2 | 使用 SDK 自带，禁止 PATH 中随机版本 |
-| FFmpeg | [源码版本与散列](../../scripts/native/common.sh) | M2 构建禁网的 LGPL base。[实际组件配置](../../scripts/native/build-ffmpeg.sh) · [双 ABI 未签名 Release 候选](../evidence/GE4-FFmpeg-forward-main-release-20261125.md) |
-| libsmb2 | [源码版本、提交和散列](../../scripts/native/common.sh) | K-38 的双 ABI 共享库已核对。N-09 会话策略在独立目标中验证。正式 SMB 接入仍受 G-E2 约束。[K-38 双 ABI 记录](../evidence/K38-libsmb2-20261122.md) · [N-09 独立目标](../evidence/N09-SMB-transport-20261122.md) |
+| FFmpeg | [源码版本与散列](../../scripts/native/common.sh) | M2 构建禁网的 LGPL base。[实际组件配置](../../scripts/native/build-ffmpeg.sh) · [双 ABI 未签名 Release 候选](https://github.com/zbhydra/hy-player/blob/8b6fe95c9829677763f8f24351eeaa55dd708512/docs/evidence/GE4-FFmpeg-forward-main-release-20261125.md) |
+| libsmb2 | [源码版本、提交和散列](../../scripts/native/common.sh) | K-38 的双 ABI 共享库已核对。N-09 会话策略在独立目标中验证。正式 SMB 接入仍受 G-E2 约束。[K-38 双 ABI 记录](https://github.com/zbhydra/hy-player/blob/8b6fe95c9829677763f8f24351eeaa55dd708512/docs/evidence/K38-libsmb2-20261122.md) · [N-09 独立目标](https://github.com/zbhydra/hy-player/blob/8b6fe95c9829677763f8f24351eeaa55dd708512/docs/evidence/N09-SMB-transport-20261122.md) |
 | libcurl | **8.23.0**（2026-10-14） | ≥ X-11 的 8.19.0 基线；24 个 CVE 修复；8.23 已移除 SMB（本项目 SMB 走 libsmb2，不依赖 curl SMB）；FTP/SFTP 不启用 |
 | libass | **0.17.x**（M2 前固定补丁号 + SHA256） | ISC；S-14；动态 `.so`；进 NOTICE/SBOM |
 | FreeType | **2.13.x**（M2 前固定补丁号 + SHA256） | 选 FTL（不选 GPLv2）；构建参数记录 `--without-harfbuzz`/`--without-bzip2` 等裁剪 |
@@ -157,14 +157,14 @@
 - **验收等级**: D（运行时解码/吞吐需真机）；许可证/构建配置可 E 级检查
 - **用户行为**: 用户使用 SMB/RTSP 等 Engine C 源时，FFmpeg 只负责解封装/协议/软解兜底；本地与 HTTP 常见容器仍由 Engine A 处理；失败时提示“设备不支持/格式不支持/网络错误”，不把 FFmpeg 原始日志直接暴露；设置“关于/开源许可”能看到 FFmpeg 版本、LGPL 许可证、源码获取方式。
 - **实现方案**:
-  - **版本与源码**由构建脚本锁定。更新时记录上游源码包、SHA-256 和采用的补丁。[源码版本与散列](../../scripts/native/common.sh) · [双 ABI 未签名 Release 候选](../evidence/GE4-FFmpeg-forward-main-release-20261125.md)
+  - **版本与源码**由构建脚本锁定。更新时记录上游源码包、SHA-256 和采用的补丁。[源码版本与散列](../../scripts/native/common.sh) · [双 ABI 未签名 Release 候选](https://github.com/zbhydra/hy-player/blob/8b6fe95c9829677763f8f24351eeaa55dd708512/docs/evidence/GE4-FFmpeg-forward-main-release-20261125.md)
   - **配置原则**：`--disable-gpl --disable-nonfree --disable-autodetect` 是硬门禁；不启用 `--enable-libx264/libx265/libvidstab/frei0r` 等 GPL/非 free 组件；默认 `--disable-network`。`--enable-shared --disable-static`，保留动态 `.so` 与 SONAME，满足 LGPL 动态链接/可替换性；禁止把 FFmpeg 静态链进我们的 NAPI `.so`。
   - **组件裁剪**从 `--disable-everything` 开始，按构建脚本启用解封装器、解析器、码流过滤器、解码器和协议。base 只启用 `file` 和 `pipe` 协议。SMB 使用自定义 AVIO。`sup`、`vobsub`、`pgssub` 和 `dvdsub` 均已列入配置，G‑T3 的外挂位图字幕样本验收记录见门禁台账。[实际组件配置](../../scripts/native/build-ffmpeg.sh) · [G‑T3 验收记录](../GATES.md)
   - **变体裁决**：
     - **base（唯一 M2 发布变体）**：`--disable-network`，供 SMB/本地/自定义 AVIO；这是安全基线，网络路径不编译。
     - **net（不构建、不发布）**：原方案 `--enable-network` + `rtsp,rtmp,rtp,udp,tcp` 与 CVE-2026-107696（9.0.2 仍受影响）冲突，且无重定向上限/超时证据；**M2 禁止构建**。RTSP/RTMP 默认推迟到 M3/能力探测；若未来恢复，必须先书面关闭 CVE（修复版或自研协议层）、实现重定向 ≤2 跳/超时/取消/URL 校验/ASan fuzz，并单独 SBOM/CVE 评估。不得把 base 的“无网络”结论套到 net 上，也不得悄悄打包 net 变体。
   - **OHCodec 直连**：FFmpeg 只做 demux/AVIO/软解；硬解路径是 `AVCodecParameters` → `OH_VideoDecoder_Configure/SetSurface/Start`（`native_avcodec_videodecoder.h`，@9），音频 → `OH_AudioCodec_*`（@11）→ OHAudio（@10）。不使用 FFmpeg 的 `hwaccel`/`hwdevice` 抽象，不把 OHCodec 注册进 FFmpeg。Annex-B 转换用 `h264_mp4toannexb`/`hevc_mp4toannexb` bsf；`CODEC_CONFIG`（SPS/PPS/VPS）从 `AVCodecParameters.extradata` 取。
-  - **交叉编译**由构建脚本选择两种 ABI 的 SDK 工具、目标与硬化参数。[实际组件配置](../../scripts/native/build-ffmpeg.sh) · [arm64-v8a 构建证据](../evidence/GE4-FFmpeg-forward-arm64-20261125.md) · [x86_64 构建证据](../evidence/GE4-FFmpeg-forward-x86-20261125.md)
+  - **交叉编译**由构建脚本选择两种 ABI 的 SDK 工具、目标与硬化参数。[实际组件配置](../../scripts/native/build-ffmpeg.sh) · [arm64-v8a 构建证据](https://github.com/zbhydra/hy-player/blob/8b6fe95c9829677763f8f24351eeaa55dd708512/docs/evidence/GE4-FFmpeg-forward-arm64-20261125.md) · [x86_64 构建证据](https://github.com/zbhydra/hy-player/blob/8b6fe95c9829677763f8f24351eeaa55dd708512/docs/evidence/GE4-FFmpeg-forward-x86-20261125.md)
   - **汇编与 LTO**。按封存配置复现时，arm64-v8a 保留 ARMv8 和 NEON，x86_64 保留 NASM。`HYP_FFMPEG_DISABLE_ASM=1` 仅用于诊断汇编兼容问题。当前配置使用 `-O2`，LTO 仍按需评估。
   - **安装布局**：`$OUT/lib/libavcodec.so.<major>`、`libavformat.so.<major>`、`libavutil.so.<major>`、`libswresample.so.<major>`、`libswscale.so.<major>`；保留 `lib*.so` 链接用于链接期。HAP 内只放带 SONAME 的实体文件，避免只放 linker symlink。
   - **LGPL 四件套**：源码 tarball、`configure` 行 + `config.log` + `ffbuild/config.mak`、补丁与构建脚本、`NOTICE`/COPYING.LGPLv2.1；另附“重链接说明”（如何替换 `.so`、如何用源码重新构建、如何获取对象文件）。HAP 签名阻止用户直接替换内部 `.so`，因此必须提供可复现构建与对象/静态库材料，具体法律结论由 X-11/产品确认。
@@ -196,7 +196,7 @@
 - **测试与验收**:
   - E：`avcodec_configuration()` 含 `--disable-gpl --disable-nonfree --disable-network`；`avio_enum_protocols()` 无网络协议；`ldd`/`llvm-readelf -d` 的 NEEDED 只有允许项；`llvm-nm -D` 无 `x264_*`/`x265_*` 等 GPL 符号；`strings` 保留 LGPL 版权声明。
   - E：10 个样本（MP4/MKV/AVI/FLV/TS/ASF + H.264/HEVC/AAC/AC3）走 FFmpeg demux + OHCodec 软解桩，模拟器 1080p30 H.264 通过；损坏文件/超大 `probesize` 不崩溃。
-  - E 样本回归覆盖外挂 `.sup` 及 `.idx/.sub`，另有 K-37 的 MKV 内嵌轨和坏文件用例。G-T3 已验证外挂位图和 PTS，MKV 与坏文件待验。[G-T3 外挂样本](../evidence/F3-subtitles.md#g-t3-位图字幕设备复验与关闭)
+  - E 样本回归覆盖外挂 `.sup` 及 `.idx/.sub`，另有 K-37 的 MKV 内嵌轨和坏文件用例。G-T3 已验证外挂位图和 PTS，MKV 与坏文件待验。[G-T3 外挂样本](https://github.com/zbhydra/hy-player/blob/8b6fe95c9829677763f8f24351eeaa55dd708512/docs/evidence/F3-subtitles.md#g-t3-位图字幕设备复验与关闭)
   - E（G-T2 OPEN，见 `docs/GATES.md`）：libass/FreeType/HarfBuzz/FriBidi 版本/SHA256/许可证/SBOM 与 12 §0.2 一致；无 GPL 组件。
   - D：SMB/RTSP（若启用）真机 demux/seek/长稳；4K/HEVC/多音轨；PGS/libass 性能；吞吐/内存/功耗。
   - 通过阈值：配置门禁 100%；base 无网络符号；样本回归无崩溃；D 项在真机前一律“未验收”。
@@ -214,7 +214,7 @@
 - **验收等级**: D（SMB/WebDAV 运行时与吞吐需真机）；许可证/SBOM/构建配置可 E 级检查
 - **用户行为**: 用户添加 SMB/WebDAV 源，浏览目录、播放、seek、断线重连；认证失败/共享不存在/签名不匹配有可操作提示；密码不出现在 URL/日志；设置页可查看 libsmb2/libcurl/OpenSSL 版本与许可证。
 - **实现方案**:
-  - **libsmb2 构建与接入**。CMake 按源码锁定生成双 ABI 共享库，使用库内签名与加密，关闭外部 OpenSSL、Kerberos 和 GSSAPI。K-38 已核对基础库的 SONAME、16 KiB 对齐和链接接口。N-09 另用同一源码 pin 和会话策略补丁构建独立传输目标。接入要求 SMB2/3、必需签名和独立凭据，默认开启 seal，兼容模式由用户显式选择。禁用 SMB1、guest、NTLMv1 和 `NTLM_USER_FILE`。SMB 接入仍受 G-E2 约束。[源码版本、提交和散列](../../scripts/native/common.sh) · [实际构建配置](../../scripts/native/build-libsmb2.sh) · [K-38 双 ABI 记录](../evidence/K38-libsmb2-20261122.md) · [N-09 独立目标](../evidence/N09-SMB-transport-20261122.md)
+  - **libsmb2 构建与接入**。CMake 按源码锁定生成双 ABI 共享库，使用库内签名与加密，关闭外部 OpenSSL、Kerberos 和 GSSAPI。K-38 已核对基础库的 SONAME、16 KiB 对齐和链接接口。N-09 另用同一源码 pin 和会话策略补丁构建独立传输目标。接入要求 SMB2/3、必需签名和独立凭据，默认开启 seal，兼容模式由用户显式选择。禁用 SMB1、guest、NTLMv1 和 `NTLM_USER_FILE`。SMB 接入仍受 G-E2 约束。[源码版本、提交和散列](../../scripts/native/common.sh) · [实际构建配置](../../scripts/native/build-libsmb2.sh) · [K-38 双 ABI 记录](https://github.com/zbhydra/hy-player/blob/8b6fe95c9829677763f8f24351eeaa55dd708512/docs/evidence/K38-libsmb2-20261122.md) · [N-09 独立目标](https://github.com/zbhydra/hy-player/blob/8b6fe95c9829677763f8f24351eeaa55dd708512/docs/evidence/N09-SMB-transport-20261122.md)
   - **libcurl 8.23.0**：CMake 交叉构建，`BUILD_SHARED_LIBS=ON`、`BUILD_CURL_EXE=OFF`、`BUILD_TESTING=OFF`；TLS 统一走 OpenSSL 3.5.x LTS（`CURL_USE_OPENSSL=ON`，静态链入或独立 `.so` 二选一）；关闭未使用协议：`CURL_DISABLE_FTP/SFTP/LDAP/TELNET/TFTP/MQTT/WEBSOCKETS` 等（按实际功能裁剪；RTSP 是否保留取决于 N-13 裁决）；`CURL_DISABLE_SMB` 在 8.23 已无实际对象，SMB 走 libsmb2。保留 HTTP/HTTPS/PROPFIND/Digest/NTLM/Bearer/Range；`CURLOPT_SSL_VERIFYPEER=1`、`CURLOPT_SSL_VERIFYHOST=2`，不加载 `.netrc`，不关闭 hostname 校验。自签名 CA 仅按主机导入（X-07）。
   - **OpenSSL**：pin 3.5.x LTS 补丁号；`no-shared` + `-fPIC` 静态进 libcurl，或 `shared` 独立 `.so`。两种都要进 SBOM；静态方式必须 `-Wl,--exclude-libs,ALL` 避免符号泄漏。不要依赖 OHOS 平台 `libnet_ssl.so` 的私有 ABI。
   - **zlib**：优先 SDK sysroot 的 `libz.so`（1.3.1）；若 libcurl/FFmpeg 需要特定符号或版本，再构建 1.3.1 pin 版本并进 SBOM。
@@ -233,7 +233,7 @@
   - 每个库构建后跑 `readelf -d`，确认没有宿主的 `libssl.so.3`/`libcurl.so.4` 绝对路径；`DT_NEEDED` 只允许 SONAME。
 - **最新特性**:
   - libcurl 8.23.0 移除 SMB、保留 RTSP；本项目 SMB 不受影响，RTSP 的 curl 支持不能替代 FFmpeg RTP/RTCP 解包（见 K-37）。
-  - 2026-10-21 上游 6.3 安全发布属于早期研究记录。K-38 已核对旧归档与官方标签的对应关系，并记录现行候选的来源、上游修复和双 ABI 构建。CVE-2025-57632 覆盖仍由 G-E2 验收。[K-38 来源记录](../evidence/K38-libsmb2-20261122.md#来源与修复记录)
+  - 2026-10-21 上游 6.3 安全发布属于早期研究记录。K-38 已核对旧归档与官方标签的对应关系，并记录现行候选的来源、上游修复和双 ABI 构建。CVE-2025-57632 覆盖仍由 G-E2 验收。[K-38 来源记录](https://github.com/zbhydra/hy-player/blob/8b6fe95c9829677763f8f24351eeaa55dd708512/docs/evidence/K38-libsmb2-20261122.md#来源与修复记录)
   - HarmonyOS 侧无新 API 可依赖；API 26 的 `networkSecurity` 校验能力与 SBOM 工具链只提升可验证性，不改变库构建。
 - **动效 / 视觉 / 触觉**: N/A（无 UI；错误态 UI 见 06/08）。
 - **失败 / 降级**:
@@ -433,7 +433,7 @@
 4. **P0 LGPL 重链接**：HAP 签名阻止替换 `.so`；需 X-11/法务书面结论 + 源码/对象/构建脚本/HAP 重打包说明；未闭环阻断发布。
 5. **P1 AGC/签名材料**：无华为账号/无真机 UDID；debug/release profile 获取流程、过期策略待验证。
 6. **P1 `$ORIGIN`**：OHOS loader 是否支持 RUNPATH `$ORIGIN` 未验证；需最小 `liba`/`libb` 冒烟，不支持则统一绝对路径 `dlopen`。
-7. **P1 libsmb2 构建与实网协商**。基础库双 ABI 已通过主机核对，构建关闭 Kerberos。真实服务端的签名与 seal 协商待验。[K-38 双 ABI 记录](../evidence/K38-libsmb2-20261122.md)
+7. **P1 libsmb2 构建与实网协商**。基础库双 ABI 已通过主机核对，构建关闭 Kerberos。真实服务端的签名与 seal 协商待验。[K-38 双 ABI 记录](https://github.com/zbhydra/hy-player/blob/8b6fe95c9829677763f8f24351eeaa55dd708512/docs/evidence/K38-libsmb2-20261122.md)
 8. **P1 OpenSSL 3.5.x 补丁号**：M0.5 固定并记录 SHA256；静态/动态链接二选一，SBOM 必须覆盖。
 9. **P1 x86_64 与 arm64 FFmpeg asm**。交叉编译项已收录两种 ABI 的 SDK 构建证据。实际设备的软解吞吐仍待验。
 10. **P1 HAP native lib 压缩/对齐**：`compressNativeLibs` 与安装后 `.so` 对齐关系未验证；需安装后 `hdc file recv` 复验。

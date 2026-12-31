@@ -82,7 +82,7 @@
 - **影响**: K-16/K-37/K-38/K-40/N-13/N-14/X-11；08/11/12/93/ROADMAP。
 - **证据/门禁**: CVE-2026-107696 复核（G-E3）；libsmb2 CVE-2025-57632 PoC/ASan fuzz（G-E2）；SMB 在 G-E2 关闭前禁用；LGPL 法务结论（G-E4）；net 变体 CI 阻断。
 
-现行构建与接入进展见 [K-38 供应链与双 ABI 验证](evidence/K38-libsmb2-20261122.md) · [N-09 独立目标](evidence/N09-SMB-transport-20261122.md) · [G-E2 门禁](GATES.md)
+现行构建与接入进展见 [K-38 供应链与双 ABI 验证](https://github.com/zbhydra/hy-player/blob/8b6fe95c9829677763f8f24351eeaa55dd708512/docs/evidence/K38-libsmb2-20261122.md) · [N-09 独立目标](https://github.com/zbhydra/hy-player/blob/8b6fe95c9829677763f8f24351eeaa55dd708512/docs/evidence/N09-SMB-transport-20261122.md) · [G-E2 门禁](GATES.md)
 
 ## ADR-007 字幕 ArkTS + libass 分层
 

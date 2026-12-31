@@ -394,7 +394,7 @@ Range 解析规则：只接受 `bytes=start-end`、`start-`、`-suffix`；`start
 - CI 门禁：`syft` + `grype`/`osv-scanner`/`cve-bin-tool`；高危可修复阻断；例外书面接受 + 截止日期；许可证扫描阻断 GPL/nonfree；`llvm-readelf` 检查依赖/对齐；`hap-sign-tool verify-app`。
 - 签名：私钥/证书/口令只经 CI secret；不入库、不进日志、不进 HAP；构建机最小权限。
 - 已知结构冲突：`--disable-network` 与 RTSP/RTMP；HAP 签名与 LGPL 重链接；二者必须在 M2 前书面裁决（见 10 节）。
-- G-T2 的 libass 供应链门禁保持 **OPEN**。G-T3 已完成 PGS/VobSub 外挂样本解码和许可溯源。S-12 播放器接入与 G-E4 发行 LGPL 待验。[G-T3 位图字幕设备复验](../evidence/F3-subtitles.md#g-t3-位图字幕设备复验与关闭)
+- G-T2 的 libass 供应链门禁保持 **OPEN**。G-T3 已完成 PGS/VobSub 外挂样本解码和许可溯源。S-12 播放器接入与 G-E4 发行 LGPL 待验。[G-T3 位图字幕设备复验](https://github.com/zbhydra/hy-player/blob/8b6fe95c9829677763f8f24351eeaa55dd708512/docs/evidence/F3-subtitles.md#g-t3-位图字幕设备复验与关闭)
 
 ### 4.8 测试与诊断设施自身
 

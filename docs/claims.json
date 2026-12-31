@@ -130,7 +130,7 @@
         ],
         "condition": "取决于设备、片源或系统版本",
         "probe": "entry/src/main/ets/core/capability/CodecCapability.ets#static query(",
-        "fallback": "entry/src/main/ets/pages/CapabilityPage.ets#private triResource(",
+        "fallback": "entry/src/main/ets/pages/CapabilityPage.ets#private triRes(",
         "definition": "查询本机视频解码能力，未返回的字段显示未知。"
       },
       "evidenceId": null,
@@ -215,7 +215,7 @@
         ],
         "condition": "取决于设备、片源或系统版本",
         "probe": "entry/src/main/ets/core/capability/CodecCapability.ets#static best4K60(",
-        "fallback": "entry/src/main/ets/pages/CapabilityPage.ets#private triResource(",
+        "fallback": "entry/src/main/ets/pages/CapabilityPage.ets#private triRes(",
         "definition": "本机解码能力页面区分 4K60 能力和未知字段。片源播放和性能仍待验证。"
       },
       "evidenceId": null,

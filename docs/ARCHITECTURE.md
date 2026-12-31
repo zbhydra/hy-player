@@ -1424,7 +1424,7 @@ interface SourceAdapter {
 | 凭据 | Asset Store；`smb2_set_user/password/domain`；密码不进 URL | M2 |
 
 - 只 SMB2/3；signing required；seal 可选；禁 SMB1/guest/NTLMv1；Kerberos 需 libkrb5，M2 不做（C/待验证）。
-- SMB 入口保持禁用。普通网络页显示不可用，独立传输目标已通过主机核对。正式接入、CVE-2025-57632 覆盖及真实服务端验收仍受 G-E2 约束。[N-09 独立目标](evidence/N09-SMB-transport-20261122.md) · [G-E2 门禁](GATES.md)
+- SMB 入口保持禁用。普通网络页显示不可用，独立传输目标已通过主机核对。正式接入、CVE-2025-57632 覆盖及真实服务端验收仍受 G-E2 约束。[N-09 独立目标](https://github.com/zbhydra/hy-player/blob/8b6fe95c9829677763f8f24351eeaa55dd708512/docs/evidence/N09-SMB-transport-20261122.md) · [G-E2 门禁](GATES.md)
 - 路径：share 内相对路径规范化，拒绝 `..` 越过 share 根、NUL、反斜杠混用；不跟随 reparse point/符号链接（默认拒绝，待验证）。
 - 错误映射 NTSTATUS：`LOGON_FAILURE`→认证、`ACCESS_DENIED`→权限、`BAD_NETWORK_NAME`→共享不存在、`OBJECT_NAME_NOT_FOUND`→文件不存在、`NETWORK_NAME_DELETED`→连接断开。
 - 失败：仅 SMB1 → 拒绝；签名不匹配 → 拒绝，不降级；seal 不支持 → 按用户设置回退“仅签名/未加密”，UI 明示；认证失败 3 次后停止；网络断开保留浏览缓存，播放回错误态。
@@ -2503,5 +2503,3 @@ hy-player/
 > |---|---|---|
 > | 2026-11-10 | v1.0 | 初稿：12 项必含内容 + ADR 候选 + 模块目录 + 三轮文档级复核（API/状态机/安全/红队）；所有 D/C 项标未验收；P0 未决项 R-01/R-05/R-06/R-07/R-08 已登记 |
 > | 2026-11-10 | v1.1 | 按 REVIEWS_REDTEAM_v1 修复：M1.5/M2/M3 范围统一（M2 只 Engine B + Engine C SMB；RTSP/RTMP/FTP/SFTP M3）；libsmb2 6.3 改为“宣称修复、覆盖未验证、SMB 禁用直到 G-E2”；ADR 统一引用 DECISIONS ADR-001..011、旧候选编号退役；R-01 标记已由 ADR-006 关闭；代理路径统一为 `/s/<token>/<assetId>/<sanitized-name>`、投屏/LAN/回环 listener 拆分；性能阈值统一引 92 §3.3/§5/§6；媒体库 schema 引 ADR-011 |
-
-

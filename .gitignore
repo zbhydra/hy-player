@@ -27,3 +27,6 @@
 # Built install packages and device-local preference dumps
 *.hap
 /docs/evidence/artifacts/m2download-network-prefs*.backup
+
+# macOS Finder metadata
+.DS_Store

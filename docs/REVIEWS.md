@@ -192,21 +192,21 @@
 |---|---|---|---|
 | G-T1 | HLS/DASH 逐分片/密钥 URI 校验（MediaSourceLoader/代理 + SEC-049；否则删除承诺） | M2 | **OPEN** |
 | G-T2 | libass/FreeType/HarfBuzz/FriBidi 供应链（SHA256/ABI/CVE/SBOM/NOTICE + 构建 Spike） | M0.5/M2 | **OPEN** |
-| G-T3 | PGS/VobSub allowlist 样本/许可（`sup/vobsub` + `pgssub/dvdsub` 回归）。[G-T3 位图字幕设备复验](evidence/F3-subtitles.md#g-t3-位图字幕设备复验与关闭) | M2 | **CLOSED** |
+| G-T3 | PGS/VobSub allowlist 样本/许可（`sup/vobsub` + `pgssub/dvdsub` 回归）。[G-T3 位图字幕设备复验](https://github.com/zbhydra/hy-player/blob/8b6fe95c9829677763f8f24351eeaa55dd708512/docs/evidence/F3-subtitles.md#g-t3-位图字幕设备复验与关闭) | M2 | **CLOSED** |
 | G-T4 | 28 组是否过宽/增强项下沉（G-09/G-12/P-05/P-07/P-08/P-16/P-17/S-10/V-09 等裁决签字） | M0 前 | **OPEN** |
 | G-T5 | 设备/片源/工具 owner/日期（DEV-02..07、5GHz AP/弱网、功率计、高速相机） | M1.5 入口 | **OPEN** |
 | G-T6 | 逐项性能数值回填 92（02/06/07/09/10 引用 92 唯一源；CI 冲突检查） | M1-C | **OPEN** |
 | G-T7 | 94 矩阵 expected/CI caseId（逐项 expected；caseId 唯一；预期冲突检查） | M1-C | **OPEN** |
 | G-T8 | motion.hero settle/黑帧真机（高速相机测量） | M1.5 | **OPEN** |
-| G-T9 | VIBRATE 权限对账（签名 HAP 与同包安装后的 `bm dump` 一致）。[G-T9 权限对账](evidence/G19-haptics-20261122.md#2026-11-23-g-t9-vibrate-权限对账) | M1-C | **CLOSED** |
+| G-T9 | VIBRATE 权限对账（签名 HAP 与同包安装后的 `bm dump` 一致）。[G-T9 权限对账](https://github.com/zbhydra/hy-player/blob/8b6fe95c9829677763f8f24351eeaa55dd708512/docs/evidence/G19-haptics-20261122.md#2026-11-23-g-t9-vibrate-权限对账) | M1-C | **CLOSED** |
 | G-T10 | 代理常量 CI 一致性（09/11/93 常量表与代码；ARCH 无 `/p/`、无 4h 残留） | M2 | **OPEN** |
 
 ### 4.3 接受/记录的残余风险
 
 - 代理 HTTP 无 TLS，可被同网段嗅探/重放；靠 token+TTL+只 LAN+用户提示降低，残余接受（93 R-02/R-04）。
 - 个人使用/内部测试不等于安全/合规豁免；上架需重做隐私/许可/渗透（ADR-009）。
-- G-T3 的外挂样本回归和许可溯源已完成。内嵌与坏文件、真机 D、播放器接入和发行 LGPL 仍按各自验收。[G-T3 位图字幕设备复验](evidence/F3-subtitles.md#g-t3-位图字幕设备复验与关闭)
-- G-T9 的关闭覆盖构建和模拟器装机权限。物理振动与静音、省电条件仍待 D 验收。[G-T9 权限对账](evidence/G19-haptics-20261122.md#2026-11-23-g-t9-vibrate-权限对账)
+- G-T3 的外挂样本回归和许可溯源已完成。内嵌与坏文件、真机 D、播放器接入和发行 LGPL 仍按各自验收。[G-T3 位图字幕设备复验](https://github.com/zbhydra/hy-player/blob/8b6fe95c9829677763f8f24351eeaa55dd708512/docs/evidence/F3-subtitles.md#g-t3-位图字幕设备复验与关闭)
+- G-T9 的关闭覆盖构建和模拟器装机权限。物理振动与静音、省电条件仍待 D 验收。[G-T9 权限对账](https://github.com/zbhydra/hy-player/blob/8b6fe95c9829677763f8f24351eeaa55dd708512/docs/evidence/G19-haptics-20261122.md#2026-11-23-g-t9-vibrate-权限对账)
 - 本审核为 AI workflow，非人类 reviewer 签字；人类复核应复用本文件编号并补充签字。
 
 ---
@@ -227,7 +227,7 @@
 | `08-network-sources.md` | 文档级已修复（红队 PASS_WITH_GATES；待人类签字） | 0（P0-N1 已修） | 文档级 P1 已修（N5；待复核）/ 证据 P1 OPEN（DASH/FTP/RTSP/XML） | ____ / ____ |
 | `09-cast-background-pip.md` | 文档级已修复（红队 PASS_WITH_GATES；待人类签字） | 0（P0-N1 已修） | 文档级 P1 已修 / 证据 P1 OPEN（代理常量） | ____ / ____ |
 | `10-app-shell-adaptive.md` | 文档级已修复（红队 PASS_WITH_GATES；待人类签字） | 0 | 文档级 P1 已修 / 证据 P1 OPEN（布局/ID） | ____ / ____ |
-| `11-security-privacy.md` | 文档级已修复（红队 PASS_WITH_GATES；待人类签字） | 0 | 文档级 P1 已修 / 证据 P1 OPEN（TLS/代理/XML），G-T9 CLOSED。[G-T9 权限对账](evidence/G19-haptics-20261122.md#2026-11-23-g-t9-vibrate-权限对账) | ____ / ____ |
+| `11-security-privacy.md` | 文档级已修复（红队 PASS_WITH_GATES；待人类签字） | 0 | 文档级 P1 已修 / 证据 P1 OPEN（TLS/代理/XML），G-T9 CLOSED。[G-T9 权限对账](https://github.com/zbhydra/hy-player/blob/8b6fe95c9829677763f8f24351eeaa55dd708512/docs/evidence/G19-haptics-20261122.md#2026-11-23-g-t9-vibrate-权限对账) | ____ / ____ |
 | `12-build-native.md` | 文档级已修复（红队 PASS_WITH_GATES；待人类签字） | 0 | 文档级 P1 已修 / 证据 P1 OPEN（pin/allowlist/net） | ____ / ____ |
 | `13-testing-accessibility-i18n.md` | 文档级已修复（红队 PASS_WITH_GATES；待人类签字） | 0 | 文档级 P1 已修 / 证据 P1 OPEN（性能引 92） | ____ / ____ |
 | `90-motion-design-system.md` | 文档级已修复（红队 PASS_WITH_GATES；待人类签字） | 0 | 文档级 P1 已修 / 证据 P1 OPEN（spring/V-07） | ____ / ____ |
@@ -252,5 +252,5 @@
 | 2026-11-10 | v1.1 | 红队 v1 回填：P0 改为“P0-E 9 项 + P0-N 文档 2 项”；§4.1 与 GATES G-E1..G-E9 同 ID；§4.2 改 G-T1..G-T10 全 OPEN；§5 改“文档级 P1 已修/证据 P1 OPEN”；红队单列为第六类（§1.6），不再逐份写 0；P0-01 交叉引用改 G-E8（修订者 D） |
 | 2026-11-10 | v1.2 | 终稿回填：P0-N1/P0-N2、N5/N6/N7/N8 文档级修复；证据门禁 G-E/G-T 全部保持 OPEN，证据 P1 OPEN；G-E9 口径改“M2 交付项（N-13 单列）”；§5 改“文档级已修复（红队 PASS_WITH_GATES；待人类签字）/证据 P1 OPEN”；DECISIONS 引 v1.1；人类 reviewer 仍未签字；M2/M3 计数改 69/22（N-12 移 M3） |
 | 2026-11-10 | v1.3 | 红队终审：documentP0=0、documentP1=0、evidenceGatesOpen=19，verdict=PASS_WITH_GATES；文档级通过，证据门禁全部 OPEN；待人类 reviewer 签字 |
-| 2026-11-23 | 门禁复验 | G-T9 的 M1-C 构建声明和装机权限对账关闭，真机 D 与 Phase R 人类签字待验。[G-T9 权限对账](evidence/G19-haptics-20261122.md#2026-11-23-g-t9-vibrate-权限对账) |
-| 2026-11-23 | 门禁复验 | G-T3 外挂 PGS/VobSub 回归与许可溯源关闭。[G-T3 位图字幕设备复验](evidence/F3-subtitles.md#g-t3-位图字幕设备复验与关闭) |
+| 2026-11-23 | 门禁复验 | G-T9 的 M1-C 构建声明和装机权限对账关闭，真机 D 与 Phase R 人类签字待验。[G-T9 权限对账](https://github.com/zbhydra/hy-player/blob/8b6fe95c9829677763f8f24351eeaa55dd708512/docs/evidence/G19-haptics-20261122.md#2026-11-23-g-t9-vibrate-权限对账) |
+| 2026-11-23 | 门禁复验 | G-T3 外挂 PGS/VobSub 回归与许可溯源关闭。[G-T3 位图字幕设备复验](https://github.com/zbhydra/hy-player/blob/8b6fe95c9829677763f8f24351eeaa55dd708512/docs/evidence/F3-subtitles.md#g-t3-位图字幕设备复验与关闭) |

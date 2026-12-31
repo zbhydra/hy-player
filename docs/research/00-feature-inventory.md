@@ -284,7 +284,7 @@
 | N-06 | Range/seek/缓存/超时/重连 | P0 | M1-C | E | 08-network-sources.md | Range 支持探测；seek 回退；缓存；指数退避；直播重连；错误码 |
 | N-07 | MediaSourceLoader/自定义数据源 | P1 | M2 | E | 08-network-sources.md | @since 18；SMB/代理/解密前置；背压；取消；真机 D |
 | N-08 | WebDAV 浏览/鉴权/播放 | P1 | M2 | D | 08-network-sources.md | PROPFIND/207/XML；Basic/Digest/Bearer；Range；libcurl；真机 D；与 X-09 协同 |
-| N-09 | SMB 浏览/播放 | P1 | M2 | D | 08-network-sources.md | 双 ABI 独立传输目标，SMB 在 G-E2 关闭前禁用。SMB2/3 signing/seal，NTLM/Kerberos 认证边界，Engine C 或 LAN 代理，真机吞吐 D 待验。[N-09 独立目标](../evidence/N09-SMB-transport-20261122.md) |
+| N-09 | SMB 浏览/播放 | P1 | M2 | D | 08-network-sources.md | 双 ABI 独立传输目标，SMB 在 G-E2 关闭前禁用。SMB2/3 signing/seal，NTLM/Kerberos 认证边界，Engine C 或 LAN 代理，真机吞吐 D 待验。[N-09 独立目标](https://github.com/zbhydra/hy-player/blob/8b6fe95c9829677763f8f24351eeaa55dd708512/docs/evidence/N09-SMB-transport-20261122.md) |
 | N-10 | DLNA/UPnP 发现/浏览/播放 | P1 | M2 | D | 08-network-sources.md | SSDP/SOAP/DIDL；无认证风险；HTTP URL 交 A；真机 D；与 X-09 协同 |
 | N-11 | FTP/SFTP | P2 | M3 | C | 08-network-sources.md | 构建基线 `--disable-ftp`/`--without-libssh2`，不可交付；M2 不承诺、入口隐藏；恢复需 libssh2 pin/SBOM/NOTICE/CVE 评审；与 X-05 协同 |
 | N-12 | NFS | P2 | M3（实验，不承诺） | C | 08-network-sources.md | 系统支持/第三方库待验证；挂载/权限；个人使用；不承诺 |
