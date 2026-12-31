@@ -13,14 +13,14 @@ export class PlayerColors {
    * Edge-docked top/bottom scrims: strongest at the screen edge, fading toward
    * the video so labels stay readable without boxing out the picture.
    */
-  static readonly SCRIM_TOP: string = '#8C000000';
-  static readonly SCRIM_BOTTOM: string = '#99000000';
-  static readonly SCRIM_MID: string = '#40000000';
+  static readonly SCRIM_TOP: string = '#73000000';
+  static readonly SCRIM_BOTTOM: string = '#80000000';
+  static readonly SCRIM_MID: string = '#2E000000';
   static readonly SCRIM_CLEAR: string = '#00000000';
   static readonly SURFACE_PANEL: string = '#F21C1C1C';
   static readonly SURFACE_CHIP: string = '#33FFFFFF';
   static readonly SURFACE_CHIP_ACTIVE: string = '#4D5AA7FF';
-  /** Dark capsule behind OSD controls so bright video frames cannot wash out labels. */
+  /** Unselected option chip inside modal sheets only; OSD controls over video stay bare. */
   static readonly CONTROL_CHIP: string = '#4D000000';
   static readonly BORDER: string = '#33FFFFFF';
   static readonly BORDER_STRONG: string = '#66FFFFFF';
@@ -32,8 +32,16 @@ export class PlayerColors {
   static readonly ACCENT_ON: string = '#0A1A2E';
   static readonly DANGER: string = '#FF6B6B';
   static readonly TRACK: string = '#4DFFFFFF';
-  static readonly SCRIM_LOCK: string = '#66000000';
   static readonly SCRIM_ERROR: string = '#000000';
+}
+
+/**
+ * OSD glyphs and labels render bare over the picture (no chips or cards); this soft drop shadow
+ * keeps them legible on bright frames without boxing out the video.
+ */
+export class PlayerShadows {
+  static readonly GLYPH: ShadowOptions = { radius: 6, color: '#99000000', offsetX: 0, offsetY: 1 };
+  static readonly TEXT: ShadowOptions = { radius: 4, color: '#CC000000', offsetX: 0, offsetY: 1 };
 }
 
 export class PlayerMotion {

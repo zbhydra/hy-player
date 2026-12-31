@@ -255,7 +255,16 @@ export class PlayerController {
   }
 
   seek(positionMs: number, isCancelled: () => boolean = (): boolean => false): Promise<boolean> {
+    this.engine.endScrub();
     return this.seekVerified(positionMs, 2500, isCancelled);
+  }
+
+  scrubSeek(positionMs: number): void {
+    if (!this.released && Number.isFinite(positionMs)) { this.engine.scrubSeek(positionMs); }
+  }
+
+  endScrub(): void {
+    if (!this.released) { this.engine.endScrub(); }
   }
 
   private settleWaiter(w: SeekWaiter, ok: boolean): void {

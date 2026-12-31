@@ -20,12 +20,15 @@ export interface SessionCommandSink {
   onSessionKeyEvent(event: KeyEvent): void;
 }
 
+export type OutputDeviceChangeListener = (state: avSession.ConnectionState, device: avSession.OutputDeviceInfo) => void;
+
 export class AVSessionBridge {
   private context: common.UIAbilityContext;
   private sink: SessionCommandSink;
   private sessionValue: avSession.AVSession | undefined = undefined;
   private activeValue: boolean = false;
   private commandsRegistered: boolean = false;
+  private outputDeviceListeners: Set<OutputDeviceChangeListener> = new Set<OutputDeviceChangeListener>();
   private lastMetadataSignature: string = '';
   private lastErrorText: string = '';
   private operationChain: Promise<void> = Promise.resolve();
@@ -40,6 +43,26 @@ export class AVSessionBridge {
   isActive(): boolean { return this.activeValue; }
   getSession(): avSession.AVSession | undefined { return this.sessionValue; }
   lastError(): string { return this.lastErrorText; }
+
+  addOutputDeviceListener(listener: OutputDeviceChangeListener): void { this.outputDeviceListeners.add(listener); }
+  removeOutputDeviceListener(listener: OutputDeviceChangeListener): void { this.outputDeviceListeners.delete(listener); }
+
+  async prepareForCast(): Promise<avSession.AVSession | undefined> {
+    try {
+      const session: avSession.AVSession = await this.ensureSession();
+      if (!this.activeValue) {
+        await session.activate();
+        this.activeValue = true;
+      }
+      return session;
+    } catch { return this.sessionValue; }
+  }
+
+  async stopCasting(): Promise<void> {
+    const s: avSession.AVSession | undefined = this.sessionValue;
+    if (s === undefined) { return; }
+    try { await s.stopCasting(); } catch {}
+  }
 
   private enqueue(operation: () => Promise<void>): Promise<void> {
     this.operationChain = this.operationChain.then(operation).catch((err: BusinessError): void => {
@@ -69,6 +92,13 @@ export class AVSessionBridge {
       this.registerCommands(session);
       this.commandsRegistered = true;
       await this.setLaunchAbility(session);
+      const castExtras: Record<string, Object> = { 'requireAbilityList': ['url-cast'] };
+      try { await session.setExtras(castExtras); } catch {}
+      try {
+        session.on('outputDeviceChange', (state: avSession.ConnectionState, device: avSession.OutputDeviceInfo): void => {
+          this.outputDeviceListeners.forEach((cb: OutputDeviceChangeListener): void => cb(state, device));
+        });
+      } catch {}
       if (deviceInfo.sdkApiVersion >= 24) {
         try {
           await session.setBackgroundPlayMode(avSession.BackgroundPlayMode.ENABLE_BACKGROUND_PLAY);
@@ -114,12 +144,19 @@ export class AVSessionBridge {
     const metadata: avSession.AVMetadata = {
       assetId: stableAssetId(snapshot.itemId),
       title: title,
-      artist: 'HyPlayer'
+      artist: 'HyPlayer',
+      filter: avSession.ProtocolType.TYPE_CAST_PLUS_STREAM | avSession.ProtocolType.TYPE_DLNA
     };
     if (snapshot.durationMs > 0) {
       metadata.duration = snapshot.durationMs;
     }
-    if (await this.writeMetadata(session, metadata)) {
+    let ok: boolean = await this.writeMetadata(session, metadata);
+    if (!ok) {
+      const fallback: avSession.AVMetadata = { assetId: metadata.assetId, title: title, artist: 'HyPlayer' };
+      if (snapshot.durationMs > 0) { fallback.duration = snapshot.durationMs; }
+      ok = await this.writeMetadata(session, fallback);
+    }
+    if (ok) {
       this.lastMetadataSignature = signature;
     }
   }

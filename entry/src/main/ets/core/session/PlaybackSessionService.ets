@@ -7,7 +7,7 @@ import { PlayerController } from '../../engine/PlayerController';
 import {
   PlaybackSnapshot, PlayerCommand, PlayerCommandKind, PlayerEvent, PlayerEventKind, PlayerEventListener, PlayerState
 } from '../player/PlayerTypes';
-import { AVSessionBridge, SessionCommandSink } from './AVSessionBridge';
+import { AVSessionBridge, OutputDeviceChangeListener, SessionCommandSink } from './AVSessionBridge';
 import { BackgroundTaskController } from './BackgroundTaskController';
 import {
   DUCK_GAIN, hasAudioTrack, hasPlaybackIntent, SKIP_INTERVAL_MS, snapshotSummary, STATE_PUSH_INTERVAL_MS
@@ -98,6 +98,12 @@ export class PlaybackSessionService implements SessionCommandSink {
   }
 
   getSession(): avSession.AVSession | undefined { return this.bridge?.getSession(); }
+  addOutputDeviceListener(listener: OutputDeviceChangeListener): void { this.bridge?.addOutputDeviceListener(listener); }
+  removeOutputDeviceListener(listener: OutputDeviceChangeListener): void { this.bridge?.removeOutputDeviceListener(listener); }
+  prepareForCast(): Promise<avSession.AVSession | undefined> {
+    return this.bridge !== undefined ? this.bridge.prepareForCast() : Promise.resolve(undefined);
+  }
+  stopCasting(): Promise<void> { return this.bridge !== undefined ? this.bridge.stopCasting() : Promise.resolve(); }
 
   notifyUserVolume(volume: number): void {
     if (!Number.isFinite(volume)) { return; }

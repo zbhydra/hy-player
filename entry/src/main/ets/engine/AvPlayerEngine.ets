@@ -178,6 +178,9 @@ export class AvPlayerEngine {
   private subtitleSubscription: ((info: media.SubtitleInfo) => void) | undefined = undefined;
   private buffering: boolean = false;
   private seeking: boolean = false;
+  private scrubbingActive: boolean = false;
+  private lastScrubTargetMs: number = -1;
+  private queuedScrubMs: number = -1;
   private userPaused: boolean = false;
   private pausedByFocus: boolean = false;
   private wasPlayingBeforeFocus: boolean = false;
@@ -509,6 +512,11 @@ export class AvPlayerEngine {
     this.metrics.onSeekDone(actualMs, this.sourceGeneration);
     this.callbacks.onSeekDone(requestId, requestedMs >= 0 ? requestedMs : actualMs, actualMs);
     this.emit(PlayerEventKind.TIME, 'seek-done');
+    if (this.scrubbingActive && this.queuedScrubMs >= 0 && !this.sourceTransitioning && this.isControllable(p.state)) {
+      const nextMs: number = this.queuedScrubMs;
+      this.queuedScrubMs = -1; this.lastScrubTargetMs = nextMs;
+      this.seekInternal(p, nextMs, 'scrub', true, false, media.SeekMode.SEEK_PREV_SYNC);
+    }
   }
 
   private onBufferingUpdate(p: media.AVPlayer, infoType: media.BufferingInfoType, value: number): void {
@@ -754,6 +762,7 @@ export class AvPlayerEngine {
     this.lastError = undefined; this.lastErrorAtMs = 0; this.errorStageHint = PlayerErrorStage.UNKNOWN;
     this.prepareCalled = false; this.surfaceApplied = false;
     this.pendingSeekMs = -1; this.pendingStartMs = 0; this.seeking = false; this.displayHoldMs = -1;
+    this.resetScrubState();
     this.buffering = false; this.firstFrameRendered = false; this.positionMs = 0; this.durationMs = -1;
     this.bufferedPercent = -1; this.videoW = 0; this.videoH = 0; this.speedValue = 1; this.tracks = [];
     this.userPaused = false; this.pausedByFocus = false; this.wasPlayingBeforeFocus = false;
@@ -767,6 +776,7 @@ export class AvPlayerEngine {
     this.surfaceApplied = false; this.prepareCalled = false; this.firstFrameRendered = false;
     this.buffering = false; this.tracks = []; this.recreateBeforeNextOpen = true; this.player = undefined;
     this.pendingSeekMs = -1; this.pendingSeekRequestId = -1; this.seeking = false; this.displayHoldMs = -1;
+    this.resetScrubState();
     try { await p.release(); } catch (err) {
       this.player = p; this.sourceAssigned = true; this.recreateBeforeNextOpen = true;
       this.seeking = true; this.seekFaulted = true;
@@ -1194,7 +1204,8 @@ export class AvPlayerEngine {
     this.clearLossWatchdog(); this.pauseInternal('user');
   }
 
-  private seekInternal(p: media.AVPlayer, targetMs: number, reason: string, clampToDuration: boolean, trackState: boolean): number {
+  private seekInternal(p: media.AVPlayer, targetMs: number, reason: string, clampToDuration: boolean, trackState: boolean,
+    mode: media.SeekMode = media.SeekMode.SEEK_CLOSEST): number {
     if (this.sourceTransitioning || !this.canUseCurrentSource() || this.currentSpec?.isLive() === true || !Number.isFinite(targetMs)) {
       return -1;
     }
@@ -1212,11 +1223,12 @@ export class AvPlayerEngine {
     if (trackState) { this.setState(PlayerState.SEEKING, 'seek target=' + target); }
     this.metrics.onSeekRequest(target, reason, this.sourceGeneration);
     try {
-      p.seek(target, media.SeekMode.SEEK_CLOSEST);
+      p.seek(target, mode);
     } catch (err) {
       const e: BusinessError = err as BusinessError;
       if (this.trySeekableFallback(p, e.code) || this.sourceTransitioning) { return -1; }
       this.pendingSeekMs = -1; this.pendingSeekRequestId = -1; this.seeking = false; this.displayHoldMs = -1;
+      this.queuedScrubMs = -1;
       this.embedded.cancelSeek(requestId, this.positionOf(p)); this.bindEmbeddedSubtitles(p);
       this.metrics.onSeekFailed(e.code, this.sourceGeneration);
       this.setState(this.mapAvState(p.state), 'seek-failed');
@@ -1248,6 +1260,7 @@ export class AvPlayerEngine {
     this.timedOutSeekPositionMs = this.positionBeforeSeekMs;
     this.seekFaulted = true; this.recreateBeforeNextOpen = true;
     this.pendingSeekMs = -1; this.pendingSeekRequestId = -1; this.seeking = false; this.displayHoldMs = -1;
+    this.resetScrubState();
     this.embedded.cancelSeek(requestId, this.positionOf(p)); this.bindEmbeddedSubtitles(p);
     this.setState(this.buffering ? PlayerState.BUFFERING : this.mapAvState(p.state), 'seek-timeout');
   }
@@ -1261,11 +1274,35 @@ export class AvPlayerEngine {
   }
 
   private resetPlaybackFieldsForNewSource(): void {
-    this.clearEmbeddedSubtitles();
+    this.clearEmbeddedSubtitles(); this.resetScrubState();
     this.positionMs = 0; this.displayHoldMs = -1; this.durationMs = -1; this.bufferedPercent = -1;
     this.videoW = 0; this.videoH = 0; this.firstFrameRendered = false; this.tracks = [];
     this.buffering = false; this.lastError = undefined; this.lastErrorAtMs = 0; this.speedValue = 1;
   }
+
+  private resetScrubState(): void { this.scrubbingActive = false; this.lastScrubTargetMs = -1; this.queuedScrubMs = -1; }
+
+  // Scrubbing keeps at most one SEEK_PREV_SYNC seek in flight: newer targets replace the queued one and go out from
+  // onSeekDone, so drags never wait on loading and the release seek lands on the last position. SEEK_CONTINUOUS is
+  // not used: a normal seek reaching media_service while seek(-1, SEEK_CONTINUOUS) is still queued cancels that exit,
+  // and the dragging player deadlocks (no seekDone; release() never returns). Seen on API 26.
+  scrubSeek(targetMs: number): void {
+    if (this.currentSpec?.isLive() === true || !Number.isFinite(targetMs)) { return; }
+    const p: media.AVPlayer | undefined = this.player;
+    if (this.released || this.closeRequested || this.sourceTransitioning || !this.canUseCurrentSource() ||
+      p === undefined || this.seekFaulted || !this.isControllable(p.state)) { return; }
+    const duration: number = this.durationMs > 0 ? this.durationMs : this.readDuration(p);
+    let target: number = Math.max(0, Math.round(targetMs));
+    if (duration > 0) { target = Math.min(target, Math.max(0, duration - 200)); }
+    this.scrubbingActive = true;
+    this.displayHoldMs = target; this.displayHoldSetAt = Date.now();
+    if (this.seeking) { this.queuedScrubMs = target === this.pendingSeekMs ? -1 : target; return; }
+    if (target === this.lastScrubTargetMs) { return; }
+    this.queuedScrubMs = -1; this.lastScrubTargetMs = target;
+    this.seekInternal(p, target, 'scrub', true, false, media.SeekMode.SEEK_PREV_SYNC);
+  }
+
+  endScrub(): void { this.resetScrubState(); }
 
   seekExact(targetMs: number): number {
     const p: media.AVPlayer | undefined = this.player;

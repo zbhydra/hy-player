@@ -1,4 +1,5 @@
 import { common } from '@kit.AbilityKit';
+import { AVCastPicker, AVCastPickerColorMode, AVCastPickerStyle } from '@kit.AVSessionKit';
 import { media } from '@kit.MediaKit';
 import { image } from '@kit.ImageKit';
 import { BusinessError, deviceInfo, pasteboard, systemDateTime } from '@kit.BasicServicesKit';
@@ -50,7 +51,7 @@ import { PlayerSurfaceController } from './PlayerSurfaceController';
 import { WindowPlaybackAdmission, WindowPlaybackOwner } from './WindowPlaybackAdmission';
 import { InlinePlayerFrame } from './InlinePlayerMotion';
 import { LayoutTokens, SpacingTokens } from '../../theme/Tokens';
-import { PlayerColors, PlayerMotion, PlayerSizes, PlayerSpeedPresets, PlayerTiming } from './PlayerUiTokens';
+import { PlayerColors, PlayerMotion, PlayerShadows, PlayerSizes, PlayerSpeedPresets, PlayerTiming } from './PlayerUiTokens';
 import { SUBTITLE_TARGET_PRIMARY, SUBTITLE_TARGET_SECONDARY, SubtitleController, SubtitleLoadResult } from '../subtitles/SubtitleController';
 import { SubtitleEncodings } from '../subtitles/SubtitleEncoding';
 import { SubtitleFileLoader, SubtitlePickedFile } from '../subtitles/SubtitleFileLoader';
@@ -61,6 +62,8 @@ import {
   SubtitleStyleConfig, SubtitleTrackDisplay, SubtitleTrackStatus
 } from '../subtitles/SubtitleTypes';
 import { SubtitleTime } from '../subtitles/SubtitleTextUtil';
+import { CastMediaInput, CastService, CastStatusSnapshot } from '../cast/CastService';
+import { DlnaDevice } from '../cast/DlnaCastClient';
 
 const DOMAIN: number = 0x0000;
 const TAG: string = 'PlayerPage';
@@ -77,12 +80,12 @@ interface StyleToggleProps { label: string; isOn: boolean; a11y: string; onChang
 enum PlayerSheetKind {
   NONE = 'none', SPEED = 'speed', AUDIO = 'audio', SUBTITLE = 'subtitle', RATIO = 'ratio',
   MORE = 'more', PLAYBACK = 'playback', MEDIA_INFO = 'mediaInfo', BOOKMARK = 'bookmark',
-  SKIP = 'skip', SHORTCUTS = 'shortcuts'
+  SKIP = 'skip', SHORTCUTS = 'shortcuts', CAST = 'cast'
 }
 
 enum VideoFitMode { CONTAIN = 'contain', COVER = 'cover', RATIO_16_9 = '16:9', RATIO_4_3 = '4:3', ORIGINAL = 'original' }
 enum EmbeddedSubtitleDisplay { FOLLOW_TRACK, HIDDEN, OFF }
-enum PlayerHudKind { NONE = 'none', SEEK = 'seek', BRIGHTNESS = 'brightness', VOLUME = 'volume', SPEED = 'speed', LOCK = 'lock' }
+enum PlayerHudKind { NONE = 'none', SEEK = 'seek', BRIGHTNESS = 'brightness', VOLUME = 'volume' }
 
 class VideoFitOption {
   value: string; label: string; hint: string;
@@ -242,6 +245,7 @@ export struct PlayerView {
   private abLoopRevision: number = 0;
   private abSeekInFlight: boolean = false;
   private seekRequestSeq: number = 0;
+  private dragEpoch: number = 0;
   private seekInFlight: boolean = false;
   private seekHoldMs: number = -1;
   private sliderSeekItem: MediaItem | undefined = undefined;
@@ -275,7 +279,7 @@ export struct PlayerView {
   private verticalOnLeftHalf: boolean = true;
   private lastBrightnessApplyAt: number = 0;
   private speedBeforeLongPress: number = 1;
-  private longPressActive: boolean = false;
+  @State private longPressActive: boolean = false;
   private pendingDefaultSpeed: number = 0;
   private brightnessFollowSystem: boolean = true;
   private lastVolumeApplyAt: number = 0;
@@ -394,10 +398,21 @@ export struct PlayerView {
   @State private previewVisible: boolean = false;
   @State private previewTimeMs: number = 0;
   @State private previewFailed: boolean = false;
-  @State private panSeekCue: string = '';
   private previewService: FramePreviewService | undefined = undefined;
   private previewTimer: number = -1;
   private previewToken: number = 0;
+  private castService: CastService | undefined = undefined;
+  @State private castActive: boolean = false;
+  @State private castConnecting: boolean = false;
+  @State private castDeviceName: string = '';
+  @State private castDeviceDetail: string = '';
+  @State private castRemotePlaying: boolean = false;
+  @State private castRemotePositionMs: number = 0;
+  @State private castRemoteDurationMs: number = 0;
+  @State private castScanningDlna: boolean = false;
+  @State private castDlnaDevices: DlnaDevice[] = [];
+  @State private castShareUrl: string = '';
+  @State private castErrorText: string = '';
   @State private screenshotBusy: boolean = false;
   @State private locked: boolean = false;
 
@@ -475,6 +490,12 @@ export struct PlayerView {
     };
     this.controller.addListener(this.listener);
     PlaybackSessionService.getInstance().bindController(this.controller);
+    this.castService = new CastService({
+      readMediaInput: (): CastMediaInput | undefined => this.buildCastMediaInput(),
+      pauseLocalForCast: (): void => { this.controller?.pause().catch((): void => {}); },
+      onCastStatusChanged: (st: CastStatusSnapshot): void => this.applyCastStatus(st),
+      onCastEnded: (resumeMs: number, message: string): void => this.handleCastEnded(resumeMs, message)
+    });
     this.keepScreenEnabled = AppStorage.get<boolean>('player.keepScreenOn.enabled') ?? true;
     this.refreshFrameInfo();
     this.showOsd(true);
@@ -505,6 +526,7 @@ export struct PlayerView {
       LibraryRepository.instance().removeListener(this.inlineLibraryListener); this.inlineLibraryListener = undefined;
     }
     this.closePgsSubtitle();
+    this.castService?.dispose(); this.castService = undefined;
     this.unsubscribeCompletionConsent?.(); this.unsubscribeCompletionConsent = undefined;
     this.settingsRepo.removeListener(this.confirmationSettingListener);
     this.updateConfirmationSound(); this.shortcutKeys.reset(); this.closePreviewSource();
@@ -1889,6 +1911,9 @@ export struct PlayerView {
       const item = this.controller?.currentItem;
       this.refreshFileCompletion(item); this.refreshFrameCounter();
       if (item !== undefined && !this.chapterParsed && !this.chapterLoading) { this.startChapterLoadForItem(item); }
+    } else if (kind === PlayerSheetKind.CAST) {
+      this.castService?.prepareSystemCast().catch((): void => {});
+      this.castService?.scanDlnaDevices().catch((): void => {});
     }
     this.endLongPressSpeed('sheet-open');
     this.sheetCloseTimerId = clearTimer(this.sheetCloseTimerId);
@@ -1928,7 +1953,8 @@ export struct PlayerView {
 
   private sheetDuration(kind: PlayerSheetKind): number {
     return kind === PlayerSheetKind.MORE || kind === PlayerSheetKind.PLAYBACK || kind === PlayerSheetKind.MEDIA_INFO ||
-      kind === PlayerSheetKind.BOOKMARK || kind === PlayerSheetKind.SKIP || kind === PlayerSheetKind.SHORTCUTS ?
+      kind === PlayerSheetKind.BOOKMARK || kind === PlayerSheetKind.SKIP || kind === PlayerSheetKind.SHORTCUTS ||
+      kind === PlayerSheetKind.CAST ?
       PlayerMotion.SHEET_LARGE_MS : PlayerMotion.SHEET_MS;
   }
 
@@ -2191,8 +2217,68 @@ export struct PlayerView {
       case PlayerSheetKind.BOOKMARK: return $r('app.string.bookmark_title');
       case PlayerSheetKind.SKIP: return $r('app.string.skip_title');
       case PlayerSheetKind.SHORTCUTS: return $r('app.string.shortcuts_title');
+      case PlayerSheetKind.CAST: return '投屏';
       default: return $r('app.string.player_sheet_more_title');
     }
+  }
+
+  private buildCastMediaInput(): CastMediaInput | undefined {
+    const item: MediaItem | undefined = this.controller?.currentItem;
+    if (item === undefined) { return undefined; }
+    const input: CastMediaInput = new CastMediaInput();
+    input.itemId = item.id;
+    input.title = item.title.length > 0 ? item.title : this.titleText;
+    input.fileName = item.spec.fileName.length > 0 ? item.spec.fileName : input.title;
+    input.durationMs = this.durationMs > 0 ? this.durationMs : 0;
+    input.positionMs = this.positionMs > 0 ? this.positionMs : 0;
+    input.isLive = this.livePlayback;
+    input.isAudio = this.videoWidthPx <= 0 && this.videoHeightPx <= 0 &&
+      /\.(mp3|flac|m4a|aac|wav|ogg|opus)$/i.test(input.fileName);
+    if (item.spec.kind === MediaKind.URL) {
+      input.url = item.spec.url;
+      input.hasAuthHeaders = item.spec.headers !== undefined && Object.keys(item.spec.headers).length > 0;
+    } else if (item.spec.kind === MediaKind.FD) {
+      const opened: OpenedPlaybackItem | undefined = this.libraryOpened;
+      input.path = opened !== undefined && opened.path.length > 0 ? opened.path : '';
+      input.fd = item.spec.fd >= 0 ? item.spec.fd : (opened !== undefined ? opened.file.fd : -1);
+      input.offset = item.spec.offset;
+      input.size = item.spec.length > 0 ? item.spec.length : (opened !== undefined ? opened.size : 0);
+    }
+    return input;
+  }
+
+  private applyCastStatus(st: CastStatusSnapshot): void {
+    this.castActive = st.active;
+    this.castConnecting = st.connecting;
+    this.castDeviceName = st.deviceName;
+    this.castDeviceDetail = st.deviceDetail;
+    this.castRemotePlaying = st.remotePlaying;
+    this.castRemotePositionMs = st.remotePositionMs;
+    this.castRemoteDurationMs = st.remoteDurationMs;
+    this.castScanningDlna = st.scanningDlna;
+    this.castDlnaDevices = st.dlnaDevices;
+    this.castShareUrl = st.shareUrl;
+    this.castErrorText = st.errorText;
+  }
+
+  private handleCastEnded(resumePositionMs: number, message: string): void {
+    if (resumePositionMs > 0 && !this.livePlayback && this.durationMs > 0) {
+      this.seekTo(clamp(resumePositionMs, 0, this.durationMs), 'cast-return');
+    }
+    if (message.length > 0) { this.showToast(message); }
+  }
+
+  private copyCastShareUrl(): void {
+    const svc: CastService | undefined = this.castService;
+    if (svc === undefined) { return; }
+    svc.generateShareUrl().then((uri: string): void => {
+      pasteboard.getSystemPasteboard().setData(pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, uri)).then((): void => {
+        this.showToast('已复制局域网播放链接');
+      }).catch((): void => { this.showToast('复制链接失败'); });
+    }).catch((err: Error): void => {
+      this.castErrorText = err.message;
+      this.showToast(err.message);
+    });
   }
 
   private togglePlayPause(): void {
@@ -2218,10 +2304,12 @@ export struct PlayerView {
     const c = this.controller;
     if (c === undefined || this.disposed || this.livePlayback) { return false; }
     const target: number = clamp(targetMs, 0, this.durationMs > 0 ? this.durationMs : targetMs);
-    const itemId = this.currentItemId; const req = ++this.seekRequestSeq;
+    const itemId = this.currentItemId; const req = ++this.seekRequestSeq; const drag = this.dragEpoch;
     this.seekInFlight = true; this.seekHoldMs = target;
     this.applyPosition(c.snapshot()); this.pgsPresenter.suspend();
-    const cancelled = (): boolean => this.disposed || this.controller !== c || this.currentItemId !== itemId || req !== this.seekRequestSeq;
+    // A newer seek or a new drag supersedes this one: it is skipped if not sent yet and never reports failure.
+    const cancelled = (): boolean => this.disposed || this.controller !== c || this.currentItemId !== itemId ||
+      req !== this.seekRequestSeq || drag !== this.dragEpoch;
     let ok: boolean = false;
     try { ok = await c.seek(target, cancelled); } catch {}
     if (req === this.seekRequestSeq) { this.seekInFlight = false; this.seekHoldMs = -1; }
@@ -2419,7 +2507,7 @@ export struct PlayerView {
       this.cancelOsdHide(); this.osdInteractive = false; this.osdOpacity = 0; this.osdOffset = 4; this.osdHideFinish = undefined;
       this.locked = true;
       setTimeout((): void => { if (this.locked) { this.focusPlayerNode(UNLOCK_FOCUS_ID); } }, 30);
-      this.showToast('播放器已锁定 · 点“解锁”退出');
+      this.showToast('播放器已锁定 · 点锁图标解锁');
     } else {
       this.locked = false; this.showOsd(true); this.restoreVideoFocus(); this.showToast('已解锁');
     }
@@ -2633,21 +2721,21 @@ export struct PlayerView {
     if (this.locked || this.hasError() || this.activeSheet !== PlayerSheetKind.NONE) { return; }
     if (!this.playing || this.longPressActive) { if (!this.playing) { this.showToast('播放中长按可临时加速'); } return; }
     this.longPressActive = true; this.speedBeforeLongPress = this.speedValue > 0 ? this.speedValue : 1;
-    this.changeSpeed(PlayerTiming.LONG_PRESS_SPEED);
-    this.showHud(PlayerHudKind.SPEED, '临时倍速', '2.0x', '松开恢复 ' + formatSpeed(this.speedBeforeLongPress), 0);
+    this.changeSpeed(PlayerTiming.LONG_PRESS_SPEED); this.hideOsd(true);
     this.longPressTimerId = setTimeout((): void => { this.longPressTimerId = -1; this.endLongPressSpeed('safety-timeout'); }, PlayerTiming.LONG_PRESS_SAFETY_MS);
   }
 
   private endLongPressSpeed(_reason: string): void {
     if (!this.longPressActive) { return; }
     this.longPressActive = false; this.longPressTimerId = clearTimer(this.longPressTimerId);
-    this.changeSpeed(this.speedBeforeLongPress); this.hideHud(180);
+    this.changeSpeed(this.speedBeforeLongPress);
   }
 
   private onPanStart(event: GestureEvent): void {
     this.panIgnored = false; this.gestureAxis = GestureAxis.NONE;
     this.panStartX = this.fingerX(event); this.panStartY = this.fingerY(event);
-    this.panStartTimeMs = this.panEventTimeMs(event); this.panStartPositionMs = this.positionMs;
+    this.panStartTimeMs = this.panEventTimeMs(event);
+    this.panStartPositionMs = this.seekHoldMs >= 0 ? this.seekHoldMs : this.positionMs;
     this.beginSeekHaptics(this.panStartPositionMs); this.boundaryHapticDone = false;
     this.panStartBrightness = this.brightnessValue; this.panStartVolume = this.appVolume;
     this.panStartTranslateX = this.videoTranslateX; this.panStartTranslateY = this.videoTranslateY;
@@ -2673,7 +2761,7 @@ export struct PlayerView {
       if (axis === GestureAxis.HORIZONTAL && (this.livePlayback || this.durationMs <= 0 || this.stateText === PlayerState.ERROR)) { return; }
       this.gestureAxis = axis;
       if (axis === GestureAxis.HORIZONTAL) {
-        this.dragging = true;
+        this.hideDragPreview(); this.dragging = true; this.dragEpoch++;
         this.velocitySeek = PlayerGestureMath.beginVelocitySeek(this.panStartPositionMs, this.durationMs, this.panStartTimeMs, 0);
         this.dragPreviewMs = this.velocitySeek.positionMs;
       }
@@ -2699,8 +2787,10 @@ export struct PlayerView {
     if (this.panIgnored) { this.scheduleOsdHide(); this.resetPanState(); return; }
     if (this.gestureAxis === GestureAxis.HORIZONTAL && this.dragging) {
       const target = this.dragPreviewMs;
-      this.dragging = false; this.hideDragPreview();
-      this.seekTo(target, 'gesture-horizontal'); this.showOsd(true); this.hideHud(900);
+      this.dragging = false; this.controller?.endScrub();
+      this.seekTo(target, 'gesture-horizontal');
+      if (this.osdInteractive) { this.scheduleOsdHide(); }
+      this.hideHud(600);
     } else if (this.gestureAxis === GestureAxis.VERTICAL) {
       this.hideHud(900); PlaybackSessionService.getInstance().notifyUserVolume(this.appVolume);
     }
@@ -2709,9 +2799,10 @@ export struct PlayerView {
 
   private onPanCancel(): void {
     if (this.dragging) {
-      if (this.gestureAxis === GestureAxis.HORIZONTAL) { this.hideDragPreview(); }
+      if (this.gestureAxis === GestureAxis.HORIZONTAL) { this.controller?.endScrub(); this.hideDragPreview(); }
       this.dragging = false;
-      this.sliderValue = this.durationMs > 0 ? clamp(this.shownPositionMs, 0, this.sliderMax) : 0;
+      if (this.controller !== undefined) { this.applyPosition(this.controller.snapshot()); }
+      else { this.sliderValue = this.durationMs > 0 ? clamp(this.shownPositionMs, 0, this.sliderMax) : 0; }
       this.hideHud(0);
     } else if (this.gestureAxis === GestureAxis.VERTICAL) {
       this.hideHud(0); PlaybackSessionService.getInstance().notifyUserVolume(this.appVolume);
@@ -2720,7 +2811,7 @@ export struct PlayerView {
   }
 
   private resetPanState(): void {
-    this.gestureAxis = GestureAxis.NONE; this.panIgnored = false; this.panSeekCue = '';
+    this.gestureAxis = GestureAxis.NONE; this.panIgnored = false;
     this.velocitySeek = PlayerGestureMath.beginVelocitySeek(0, 0, 0, 0);
   }
 
@@ -2734,23 +2825,22 @@ export struct PlayerView {
 
   private onHorizontalPanSeek(event: GestureEvent, dx: number): void {
     if (this.livePlayback || this.durationMs <= 0) {
-      this.dragging = false; this.hideDragPreview();
+      this.dragging = false; this.controller?.endScrub(); this.hideDragPreview();
       this.sliderValue = this.durationMs > 0 ? clamp(this.shownPositionMs, 0, this.sliderMax) : 0;
-      this.hideHud(0); this.gestureAxis = GestureAxis.NONE; this.panSeekCue = ''; this.panIgnored = true; return;
+      this.hideHud(0); this.gestureAxis = GestureAxis.NONE; this.panIgnored = true; return;
     }
     this.velocitySeek = PlayerGestureMath.stepVelocitySeek(this.velocitySeek, dx, this.panEventTimeMs(event),
       event.velocityX, this.viewWidthVp, this.durationMs);
     const target = this.velocitySeek.positionMs;
-    this.dragPreviewMs = target; this.sliderValue = target; this.previewSeekHaptic(target);
+    this.dragPreviewMs = target; this.shownPositionMs = target; this.sliderValue = target;
+    this.previewSeekHaptic(target);
+    this.controller?.scrubSeek(target);
+    this.refreshSubtitles(target, false);
     const delta = this.velocitySeek.deltaMs();
     const tierLabel = this.seekSpeedTierLabel(PlayerGestureMath.speedTierFor(this.velocitySeek.gain));
-    this.panSeekCue = formatSeekDelta(delta) + ' · ' + tierLabel;
-    if (this.libraryOpened !== undefined && this.libraryOpened.path.length > 0) { this.scheduleDragPreview(target); }
-    if (!this.previewVisible) {
-      this.showHud(PlayerHudKind.SEEK, delta >= 0 ? '快进' : '快退',
-        formatTimeWithDuration(target, this.durationMs),
-        formatSeekDelta(delta) + ' · ' + tierLabel + ' · 松开跳转', target / Math.max(1, this.durationMs));
-    }
+    this.showHud(PlayerHudKind.SEEK, delta >= 0 ? '快进' : '快退',
+      formatTimeWithDuration(target, this.durationMs),
+      formatSeekDelta(delta) + ' · ' + tierLabel, target / Math.max(1, this.durationMs));
   }
 
   private onPinchStart(): void {
@@ -3198,8 +3288,16 @@ export struct PlayerView {
   private sidePadding(): number { return this.isLandscape ? 16 : 12; }
   private controlGap(): number { return this.isLandscape ? 10 : 8; }
   private actionSpacing(): number {
-    const avail = this.windowWidthVp - this.safeLeft - this.safeRight - 2 * this.sidePadding() - 20;
-    return Math.max(2, Math.min(this.isLandscape ? 24 : 16, (avail - 5 * PlayerSizes.TOUCH_TARGET) / 4));
+    const avail = this.windowWidthVp - this.safeLeft - this.safeRight - 2 * this.sidePadding();
+    const sideAvail = (avail - 48) / 2;
+    return Math.max(0, Math.min(this.isLandscape ? 12 : 8, Math.floor((sideAvail - 3 * PlayerSizes.TOUCH_TARGET) / 2)));
+  }
+  private rightSeekInset(): number {
+    const avail = this.windowWidthVp - this.safeLeft - this.safeRight - 2 * this.sidePadding();
+    const sideAvail = (avail - 48) / 2;
+    const spare = sideAvail - 2 * PlayerSizes.TOUCH_TARGET - this.actionSpacing();
+    if (spare <= 0) { return 0; }
+    return this.isLandscape ? Math.min(190, Math.floor(spare * 0.72)) : Math.min(28, Math.floor(spare * 0.45));
   }
   private contentMaxWidth(): number { return this.windowWidthVp >= 900 ? PlayerSizes.CONTROLS_MAX_WIDTH : this.windowWidthVp; }
 
@@ -3258,10 +3356,9 @@ export struct PlayerView {
     if (this.bufferingUi && !this.hasError() && !this.surfaceLost && this.activeSheet === PlayerSheetKind.NONE) {
       Row({ space: 8 }) {
         LoadingProgress().width(18).height(18).color(PlayerColors.TEXT_PRIMARY)
-        Text('缓冲中').fontSize(12).fontColor(PlayerColors.TEXT_PRIMARY)
+        Text('缓冲中').fontSize(12).fontColor(PlayerColors.TEXT_PRIMARY).textShadow(PlayerShadows.TEXT)
       }
-      .padding({ left: 14, right: 14, top: 8, bottom: 8 }).backgroundColor('#CC000000').borderRadius(20)
-      .border({ width: 1, color: PlayerColors.BORDER }).position({ x: this.viewWidthVp / 2 - 44, y: this.topPadding() + 66 })
+      .position({ x: this.viewWidthVp / 2 - 30, y: this.topPadding() + 66 })
       .hitTestBehavior(HitTestMode.None).accessibilityLevel('no-hide-descendants')
     }
   }
@@ -3282,8 +3379,8 @@ export struct PlayerView {
           Row({ space: 8 }) {
             if (this.completionSeconds > 0) {
               Text($r('app.string.player_completion_countdown', this.completionSeconds)).fontSize(13).fontColor(PlayerColors.TEXT_SECONDARY)
-              Button($r('app.string.player_completion_cancel')).height(44).fontColor(PlayerColors.TEXT_PRIMARY)
-                .backgroundColor(PlayerColors.CONTROL_CHIP).onClick((): void => this.cancelCompletion(true))
+              Button($r('app.string.player_completion_cancel')).height(44).fontColor(PlayerColors.ACCENT)
+                .backgroundColor(Color.Transparent).onClick((): void => this.cancelCompletion(true))
             } else {
               Text($r('app.string.player_completion_cancelled')).fontSize(13).fontColor(PlayerColors.TEXT_SECONDARY)
             }
@@ -3334,42 +3431,62 @@ export struct PlayerView {
 
   @Builder private hudOverlay() {
     if (this.hudVisible) {
-      Column() {
-        Column({ space: 6 }) {
-          Text(this.hudTitle).fontSize(13).fontColor(PlayerColors.TEXT_SECONDARY)
-          Text(this.hudValue).fontSize(30).fontWeight(FontWeight.Medium).fontColor(PlayerColors.TEXT_PRIMARY).maxLines(1)
-          if (this.hudDetail.length > 0) {
-            Text(this.hudDetail).fontSize(11).fontColor(PlayerColors.TEXT_TERTIARY).maxLines(1)
-              .textOverflow({ overflow: TextOverflow.Ellipsis }).padding({ left: 16, right: 16 })
-          }
-          if (this.hudKind === PlayerHudKind.SEEK || this.hudKind === PlayerHudKind.BRIGHTNESS || this.hudKind === PlayerHudKind.VOLUME) {
-            Stack({ alignContent: Alignment.Start }) {
-              Row().width('100%').height(4).backgroundColor('#33FFFFFF').borderRadius(2)
-              Row().width((this.hudProgress * 100) + '%').height(4).backgroundColor(PlayerColors.ACCENT).borderRadius(2)
-            }.width(220).height(4).margin({ top: 4 })
-          }
+      Column({ space: 4 }) {
+        Text(this.hudTitle + '  ' + this.hudValue).fontSize(20).fontWeight(FontWeight.Medium).fontColor(PlayerColors.TEXT_PRIMARY)
+          .fontFeature('"tnum" on').maxLines(1).textShadow(PlayerShadows.TEXT)
+        if (this.hudDetail.length > 0) {
+          Text(this.hudDetail).fontSize(11).fontColor(PlayerColors.TEXT_SECONDARY).maxLines(1).textShadow(PlayerShadows.TEXT)
+            .textOverflow({ overflow: TextOverflow.Ellipsis }).padding({ left: 16, right: 16 })
         }
-        .padding({ left: 22, right: 22, top: 14, bottom: 14 }).backgroundColor('#D9000000').borderRadius(16)
-        .border({ width: 1, color: PlayerColors.BORDER }).opacity(this.hudOpacity).translate({ y: -56 })
+        Stack({ alignContent: Alignment.Start }) {
+          Row().width('100%').height(3).backgroundColor(PlayerColors.TRACK).borderRadius(2).shadow(PlayerShadows.GLYPH)
+          Row().width((this.hudProgress * 100) + '%').height(3).backgroundColor(PlayerColors.ACCENT).borderRadius(2)
+        }.width(160).height(3).margin({ top: 2 })
       }
-      .width('100%').height('100%').justifyContent(FlexAlign.Center)
+      .width('100%').opacity(this.hudOpacity)
+      .padding({ top: this.topPadding() + PlayerSizes.TOP_BAR_HEIGHT + (this.isLandscape ? 0 : PlayerSizes.TOUCH_TARGET + 6) })
       .hitTestBehavior(HitTestMode.None).accessibilityLevel('no-hide-descendants')
+    }
+  }
+
+  @Builder private longPressSpeedBadge() {
+    if (this.longPressActive) {
+      Row({ space: 4 }) {
+        SymbolGlyph($r('sys.symbol.fast_forward')).fontSize(18).fontColor([PlayerColors.TEXT_PRIMARY]).symbolShadow(PlayerShadows.GLYPH)
+        Text('×' + PlayerTiming.LONG_PRESS_SPEED).fontSize(16).fontWeight(FontWeight.Medium).fontColor(PlayerColors.TEXT_PRIMARY)
+          .textShadow(PlayerShadows.TEXT)
+      }
+      .width('100%').justifyContent(FlexAlign.Center).padding({ top: this.topPadding() + 8 }).opacity(0.92)
+      .transition(TransitionEffect.OPACITY.animation({ duration: PlayerMotion.HUD_IN_MS }))
+      .hitTestBehavior(HitTestMode.None).accessibilityText('临时 ' + PlayerTiming.LONG_PRESS_SPEED + ' 倍速')
+    }
+  }
+
+  @Builder private castStatusBanner() {
+    if ((this.castActive || this.castConnecting) && !this.sheetOpen) {
+      Row({ space: 10 }) {
+        SymbolGlyph($r('sys.symbol.wireless_projection_fill')).fontSize(16).fontColor([PlayerColors.ACCENT]).symbolShadow(PlayerShadows.GLYPH)
+        Text(this.castConnecting ? ('正在连接 ' + this.castDeviceName + '…') : ('投屏中 · ' + this.castDeviceName))
+          .fontSize(12).fontColor(PlayerColors.TEXT_PRIMARY).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
+          .textShadow(PlayerShadows.TEXT).layoutWeight(1)
+        Text('控制').fontSize(12).fontWeight(FontWeight.Medium).fontColor(PlayerColors.ACCENT).textShadow(PlayerShadows.TEXT)
+          .padding({ left: 8, right: 8, top: 6, bottom: 6 }).onClick((): void => { this.openSheet(PlayerSheetKind.CAST); })
+        Text('退出').fontSize(12).fontColor(PlayerColors.DANGER).textShadow(PlayerShadows.TEXT)
+          .padding({ left: 8, right: 8, top: 6, bottom: 6 }).onClick((): void => { this.castService?.stopCast().catch((): void => {}); })
+      }
+      .width('100%').padding({ left: this.safeLeft + this.sidePadding() + 8, right: this.safeRight + this.sidePadding() + 8, top: this.topPadding() + PlayerSizes.TOP_BAR_HEIGHT + 4 })
+      .hitTestBehavior(HitTestMode.Transparent)
     }
   }
 
   @Builder private lockOverlay() {
     if (this.locked) {
-      Stack({ alignContent: Alignment.Center }) {
-        Column().width('100%').height('100%').backgroundColor(PlayerColors.SCRIM_LOCK).hitTestBehavior(HitTestMode.Block)
-        Column({ space: 12 }) {
-          Text('播放器已锁定').fontSize(15).fontColor(PlayerColors.TEXT_PRIMARY)
-          Text('触摸锁已开启，播放不会中断').fontSize(11).fontColor(PlayerColors.TEXT_TERTIARY)
-          Button('解锁').id(UNLOCK_FOCUS_ID).height(48).width(128).fontSize(16).fontColor(PlayerColors.ACCENT_ON)
-            .backgroundColor(PlayerColors.ACCENT).borderRadius(24).onClick((): void => { this.setLocked(false); })
-            .accessibilityText('解锁播放器')
-        }
-        .padding({ left: 24, right: 24, top: 20, bottom: 20 }).backgroundColor('#FF1C1C1C').borderRadius(18)
-        .border({ width: 1, color: PlayerColors.BORDER_STRONG }).accessibilityGroup(true)
+      Stack({ alignContent: Alignment.End }) {
+        Column().width('100%').height('100%').hitTestBehavior(HitTestMode.Block)
+        Button() { SymbolGlyph($r('sys.symbol.lock')).fontSize(22).fontColor([PlayerColors.TEXT_PRIMARY]).symbolShadow(PlayerShadows.GLYPH) }
+          .id(UNLOCK_FOCUS_ID).type(ButtonType.Circle).width(PlayerSizes.TOUCH_TARGET).height(PlayerSizes.TOUCH_TARGET)
+          .backgroundColor(Color.Transparent).margin({ right: this.safeRight + this.sidePadding() })
+          .onClick((): void => { this.setLocked(false); }).accessibilityText('播放器已锁定，点按解锁')
       }.width('100%').height('100%').hitTestBehavior(HitTestMode.Default)
     }
   }
@@ -3406,9 +3523,8 @@ export struct PlayerView {
   @Builder private toastOverlay() {
     if (this.toastVisible && this.toastText.length > 0) {
       Column() {
-        Text(this.toastText).fontSize(12).fontColor(PlayerColors.TEXT_PRIMARY).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
-          .padding({ left: 16, right: 16, top: 10, bottom: 10 }).backgroundColor('#E6000000')
-          .borderRadius(12).border({ width: 1, color: PlayerColors.BORDER })
+        Text(this.toastText).fontSize(13).fontColor(PlayerColors.TEXT_PRIMARY).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
+          .textAlign(TextAlign.Center).textShadow(PlayerShadows.TEXT)
       }
       .width('100%').height('100%').justifyContent(FlexAlign.End).padding({ left: 32, right: 32, bottom: this.safeBottom + 150 })
       .hitTestBehavior(HitTestMode.None).accessibilityLevel('no-hide-descendants')
@@ -3439,6 +3555,7 @@ export struct PlayerView {
           else if (this.activeSheet === PlayerSheetKind.SKIP) { this.skipSheetBody() }
           else if (this.activeSheet === PlayerSheetKind.MORE) { this.moreSheetBody() }
           else if (this.activeSheet === PlayerSheetKind.SHORTCUTS) { this.shortcutsSheetBody() }
+          else if (this.activeSheet === PlayerSheetKind.CAST) { this.castSheetBody() }
         }.width('100%').padding({ top: 10, bottom: 8 })
       }
       .width('100%').constraintSize({ maxHeight: this.isLandscape ? 280 : 440 }).scrollBar(BarState.Auto).edgeEffect(EdgeEffect.Spring)
@@ -3977,55 +4094,160 @@ export struct PlayerView {
     .accessibilitySelected(selected)
   }
 
+  @Builder private castSheetBody() {
+    Column({ space: 12 }) {
+      if (this.castActive || this.castConnecting) {
+        Column({ space: 10 }) {
+          Row({ space: 8 }) {
+            SymbolGlyph($r('sys.symbol.wireless_projection_fill')).fontSize(20).fontColor([PlayerColors.ACCENT])
+            Column({ space: 2 }) {
+              Text(this.castDeviceName.length > 0 ? this.castDeviceName : '远端设备').fontSize(14).fontWeight(FontWeight.Medium).fontColor(PlayerColors.TEXT_PRIMARY)
+              Text(this.castConnecting ? '正在连接并推送媒体…' :
+                (this.castDeviceDetail + (this.castRemoteDurationMs > 0 ? (' · ' + formatTimeWithDuration(this.castRemotePositionMs, this.castRemoteDurationMs)) : '')))
+                .fontSize(11).fontColor(PlayerColors.TEXT_SECONDARY).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
+            }.layoutWeight(1).alignItems(HorizontalAlign.Start)
+            Button('退出投屏').height(34).fontSize(12).fontColor(PlayerColors.DANGER).backgroundColor('#26FF6B6B').borderRadius(10)
+              .onClick((): void => { this.castService?.stopCast().catch((): void => {}); })
+          }.width('100%')
+          if (this.castActive) {
+            Row({ space: 12 }) {
+              Button('快退 15s').layoutWeight(1).height(40).fontSize(13).fontColor(PlayerColors.TEXT_PRIMARY)
+                .backgroundColor(PlayerColors.CONTROL_CHIP).borderRadius(10)
+                .onClick((): void => { this.castService?.seekRemoteBy(-15000).catch((): void => {}); })
+              Button(this.castRemotePlaying ? '暂停' : '播放').layoutWeight(1).height(40).fontSize(13).fontWeight(FontWeight.Medium)
+                .fontColor(PlayerColors.ACCENT_ON).backgroundColor(PlayerColors.ACCENT).borderRadius(10)
+                .onClick((): void => { this.castService?.toggleRemotePlayPause().catch((): void => {}); })
+              Button('快进 15s').layoutWeight(1).height(40).fontSize(13).fontColor(PlayerColors.TEXT_PRIMARY)
+                .backgroundColor(PlayerColors.CONTROL_CHIP).borderRadius(10)
+                .onClick((): void => { this.castService?.seekRemoteBy(15000).catch((): void => {}); })
+            }.width('100%')
+          }
+        }.width('100%').padding(12).backgroundColor('#1F5AA7FF').borderRadius(12).border({ width: 1, color: PlayerColors.ACCENT })
+      }
+
+      Column({ space: 6 }) {
+        Text('华为 Cast+ / 鸿蒙系统投播').fontSize(12).fontColor(PlayerColors.TEXT_TERTIARY).width('100%')
+        Row({ space: 12 }) {
+          Column({ space: 2 }) {
+            Text('选择鸿蒙智慧屏、平板或音箱').fontSize(14).fontColor(PlayerColors.TEXT_PRIMARY)
+            Text('点击右侧系统投播按钮，支持 Cast+ 与系统已发现设备').fontSize(11).fontColor(PlayerColors.TEXT_TERTIARY).maxLines(2)
+          }.layoutWeight(1).alignItems(HorizontalAlign.Start)
+          AVCastPicker({
+            normalColor: PlayerColors.TEXT_PRIMARY,
+            activeColor: PlayerColors.ACCENT,
+            colorMode: AVCastPickerColorMode.DARK,
+            pickerStyle: AVCastPickerStyle.STYLE_PANEL,
+            sessionType: 'video'
+          }).width(36).height(36)
+        }
+        .width('100%').padding({ left: 12, right: 12, top: 10, bottom: 10 })
+        .backgroundColor(PlayerColors.SURFACE_CHIP).borderRadius(12)
+      }.width('100%')
+
+      Column({ space: 8 }) {
+        Row() {
+          Text('DLNA 局域网电视 / 投影仪').fontSize(12).fontColor(PlayerColors.TEXT_TERTIARY).layoutWeight(1)
+          if (this.castScanningDlna) {
+            Row({ space: 6 }) {
+              LoadingProgress().width(16).height(16).color(PlayerColors.ACCENT)
+              Text('搜索中…').fontSize(11).fontColor(PlayerColors.TEXT_SECONDARY)
+            }
+          } else {
+            Button('刷新').height(32).fontSize(12).fontColor(PlayerColors.ACCENT).backgroundColor(PlayerColors.CONTROL_CHIP)
+              .borderRadius(8).onClick((): void => { this.castService?.scanDlnaDevices().catch((): void => {}); })
+          }
+        }.width('100%')
+
+        if (this.castDlnaDevices.length > 0) {
+          ForEach(this.castDlnaDevices, (dev: DlnaDevice): void => {
+            Row({ space: 10 }) {
+              SymbolGlyph($r('sys.symbol.TV_tv')).fontSize(20).fontColor([PlayerColors.TEXT_PRIMARY])
+              Column({ space: 2 }) {
+                Text(dev.name).fontSize(14).fontColor(PlayerColors.TEXT_PRIMARY).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
+                Text((dev.model.length > 0 ? (dev.model + ' · ') : '') + dev.host).fontSize(11).fontColor(PlayerColors.TEXT_TERTIARY).maxLines(1)
+              }.layoutWeight(1).alignItems(HorizontalAlign.Start)
+              Text(this.castActive && this.castDeviceName === dev.name ? '已连接' : '投屏')
+                .fontSize(12).fontColor(PlayerColors.ACCENT)
+            }
+            .width('100%').constraintSize({ minHeight: 52 }).padding({ left: 12, right: 12, top: 8, bottom: 8 })
+            .backgroundColor(this.castActive && this.castDeviceName === dev.name ? '#1F5AA7FF' : PlayerColors.CONTROL_CHIP)
+            .borderRadius(12).onClick((): void => { this.castService?.castToDlna(dev).catch((): void => {}); })
+          }, (dev: DlnaDevice): string => dev.id)
+        } else if (!this.castScanningDlna) {
+          Text('暂未发现 DLNA 设备（支持小米 / 索尼 / 海信 / 投影仪 / 乐播 / Kodi）。请确保设备与手机处于同一 Wi-Fi。')
+            .fontSize(11).fontColor(PlayerColors.TEXT_TERTIARY).width('100%').padding({ left: 4, right: 4 })
+        }
+      }.width('100%')
+
+      Column({ space: 6 }) {
+        Text('通用局域网流媒体链接').fontSize(12).fontColor(PlayerColors.TEXT_TERTIARY).width('100%')
+        Button('生成并复制局域网播放链接').width('100%').height(44).fontSize(13).fontColor(PlayerColors.TEXT_PRIMARY)
+          .backgroundColor(PlayerColors.SURFACE_CHIP).borderRadius(12)
+          .onClick((): void => { this.copyCastShareUrl(); })
+        if (this.castShareUrl.length > 0) {
+          Text(this.castShareUrl).fontSize(10).fontColor(PlayerColors.TEXT_SECONDARY).maxLines(2)
+            .textOverflow({ overflow: TextOverflow.Ellipsis }).width('100%').padding({ left: 4, right: 4 })
+        }
+      }.width('100%')
+
+      if (this.castErrorText.length > 0) {
+        Text(this.castErrorText).fontSize(12).fontColor(PlayerColors.DANGER).width('100%')
+      }
+    }.width('100%')
+  }
+
   @Builder private topBar() {
     Row({ space: 8 }) {
-      Button() { SymbolGlyph($r('sys.symbol.chevron_left')).fontSize(22).fontColor([PlayerColors.TEXT_PRIMARY]) }
-        .type(ButtonType.Circle).width(PlayerSizes.TOUCH_TARGET).height(PlayerSizes.TOUCH_TARGET)
-        .backgroundColor(PlayerColors.CONTROL_CHIP).onClick((): void => { this.goBack(); }).accessibilityText($r('app.string.action_back'))
+      OsdIconButton({ icon: $r('sys.symbol.chevron_left'), label: this.resourceText($r('app.string.action_back')), active: false, usable: true, action: (): void => { this.goBack(); } })
       Column({ space: 2 }) {
         Text(oneLine(this.titleText)).fontSize(this.isLandscape ? 15 : 16).fontWeight(FontWeight.Medium)
-          .fontColor(PlayerColors.TEXT_PRIMARY).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }).width('100%')
+          .fontColor(PlayerColors.TEXT_PRIMARY).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }).width('100%').textShadow(PlayerShadows.TEXT)
         if (this.sourceSubtitle().length > 0) {
-          Text(this.sourceSubtitle()).fontSize(10).fontColor(PlayerColors.TEXT_TERTIARY)
+          Text(this.sourceSubtitle()).fontSize(10).fontColor(PlayerColors.TEXT_SECONDARY).textShadow(PlayerShadows.TEXT)
             .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }).width('100%')
         }
       }.layoutWeight(1).alignItems(HorizontalAlign.Start)
       if (this.stateChipVisible()) {
-        Text(stateLabel(this.stateText)).fontSize(10).fontColor(PlayerColors.TEXT_SECONDARY)
-          .padding({ left: 8, right: 8, top: 4, bottom: 4 }).backgroundColor(PlayerColors.CONTROL_CHIP)
-          .borderRadius(8).maxLines(1).maxFontScale(1.2)
+        Text(stateLabel(this.stateText)).fontSize(11).fontColor(PlayerColors.TEXT_SECONDARY)
+          .textShadow(PlayerShadows.TEXT).maxLines(1).maxFontScale(1.2)
       }
       if (this.sleepActiveFlag) {
         Text($r('app.string.player_sleep_chip', this.sleepRemainingLabel())).fontSize(10).fontColor(PlayerColors.ACCENT)
-          .fontFeature('"tnum" on').padding({ left: 8, right: 8, top: 4, bottom: 4 }).backgroundColor(PlayerColors.CONTROL_CHIP)
-          .borderRadius(8).maxLines(1).maxFontScale(1.0).accessibilityText($r('app.string.player_sleep_chip_a11y', this.sleepRemainingLabel()))
+          .fontFeature('"tnum" on').textShadow(PlayerShadows.TEXT).maxLines(1).maxFontScale(1.0).accessibilityText($r('app.string.player_sleep_chip_a11y', this.sleepRemainingLabel()))
       }
       if (this.isLandscape) { this.toolRow() }
-      Button() { Text('⋯').fontSize(24).fontColor(PlayerColors.TEXT_PRIMARY) }
-        .type(ButtonType.Circle).width(PlayerSizes.TOUCH_TARGET).height(PlayerSizes.TOUCH_TARGET)
-        .backgroundColor(PlayerColors.CONTROL_CHIP).onClick((): void => { this.openSheet(PlayerSheetKind.MORE); })
-        .accessibilityText($r('app.string.player_sheet_more_title'))
+      OsdIconButton({
+        icon: this.castActive ? $r('sys.symbol.wireless_projection_fill') : $r('sys.symbol.wireless_projection'),
+        label: this.castActive ? '投屏控制' : '投屏',
+        active: this.castActive,
+        usable: true,
+        action: (): void => { this.openSheet(PlayerSheetKind.CAST); }
+      })
+      OsdIconButton({ icon: $r('sys.symbol.more'), label: this.resourceText($r('app.string.player_sheet_more_title')), active: false, usable: true, action: (): void => { this.openSheet(PlayerSheetKind.MORE); } })
     }.width('100%').constraintSize({ maxWidth: this.contentMaxWidth() }).height(PlayerSizes.TOP_BAR_HEIGHT)
   }
 
-  @Builder private centerButton() {
-    if (!this.initialLoadingVisible() && !this.ended && !this.hudVisible) {
-      Button() {
-        if (this.bufferingUi) { LoadingProgress().width(34).height(34).color(PlayerColors.TEXT_PRIMARY) }
-        else if (this.playing) {
-          Row({ space: 6 }) {
-            Column().width(6).height(24).backgroundColor(PlayerColors.TEXT_PRIMARY).borderRadius(2)
-            Column().width(6).height(24).backgroundColor(PlayerColors.TEXT_PRIMARY).borderRadius(2)
-          }
-        } else {
-          Polygon({ width: 22, height: 26 }).points([[0, 0], [22, 13], [0, 26]]).fill(PlayerColors.TEXT_PRIMARY).margin({ left: 4 })
-        }
-      }
-      .type(ButtonType.Circle).width(PlayerSizes.CENTER_BUTTON).height(PlayerSizes.CENTER_BUTTON)
-      .backgroundColor('#B3000000').border({ width: 1, color: PlayerColors.BORDER_STRONG })
-      .onClick((): void => { this.togglePlayPause(); }).accessibilityText(this.playing ? '暂停' : '播放')
-      .accessibilityRole(AccessibilityRoleType.BUTTON)
+  @Builder private playPauseButton() {
+    Button() {
+      SymbolGlyph(this.playing ? $r('sys.symbol.pause_fill') : $r('sys.symbol.play_fill')).fontSize(28)
+        .fontColor([PlayerColors.TEXT_PRIMARY]).symbolShadow(PlayerShadows.GLYPH)
     }
+    .type(ButtonType.Circle).width(48).height(48).backgroundColor(Color.Transparent)
+    .onClick((): void => { this.togglePlayPause(); }).accessibilityText(this.playing ? '暂停' : '播放')
+    .accessibilityRole(AccessibilityRoleType.BUTTON)
+  }
+
+  @Builder private rightEdgeControls() {
+    Column({ space: 10 }) {
+      Button() {
+        Text(formatSpeed(this.speedValue)).fontSize(13).fontWeight(FontWeight.Medium).textShadow(PlayerShadows.TEXT)
+          .fontColor(Math.abs(this.speedValue - 1) > 0.001 ? PlayerColors.ACCENT : PlayerColors.TEXT_PRIMARY)
+      }
+      .width(PlayerSizes.TOUCH_TARGET).height(PlayerSizes.TOUCH_TARGET).backgroundColor(Color.Transparent).borderRadius(22)
+      .onClick((): void => { this.openSheet(PlayerSheetKind.SPEED); })
+      .accessibilityText('倍速 ' + formatSpeed(this.speedValue))
+      OsdIconButton({ icon: $r('sys.symbol.lock'), label: '锁定播放器触摸', active: this.locked, usable: true, action: (): void => { this.setLocked(true); } })
+    }.alignItems(HorizontalAlign.Center)
   }
 
   @Builder private dragPreviewCard() {
@@ -4040,10 +4262,7 @@ export struct PlayerView {
             }.width(160).height(90).justifyContent(FlexAlign.Center).backgroundColor('#66000000').borderRadius(6)
           }
           Text(formatTimeWithDuration(this.previewTimeMs, this.durationMs)).fontSize(11).fontColor(PlayerColors.TEXT_PRIMARY).fontFeature('"tnum" on')
-          if (this.panSeekCue.length > 0) {
-            Text(this.panSeekCue).fontSize(10).fontColor(PlayerColors.TEXT_SECONDARY).fontFeature('"tnum" on').maxLines(1)
-          }
-        }.padding(6).backgroundColor('#CC000000').border({ width: 1, color: PlayerColors.BORDER_STRONG }).borderRadius(8)
+        }.padding(6).backgroundColor('#B3000000').borderRadius(8)
       }
       .width('100%').justifyContent(FlexAlign.Center).translate({ y: -112 }).zIndex(20)
       .hitTestBehavior(HitTestMode.None).accessibilityText('拖动预览 ' + formatTimeWithDuration(this.previewTimeMs, this.durationMs))
@@ -4116,26 +4335,25 @@ export struct PlayerView {
 
   @Builder private toolRow() {
     Row({ space: this.controlGap() }) {
-      Button(formatSpeed(this.speedValue)).height(PlayerSizes.TOUCH_TARGET).width(50).fontSize(12)
-        .fontColor(Math.abs(this.speedValue - 1) > 0.001 ? PlayerColors.ACCENT : PlayerColors.TEXT_PRIMARY)
-        .backgroundColor(Math.abs(this.speedValue - 1) > 0.001 ? PlayerColors.SURFACE_CHIP_ACTIVE : PlayerColors.CONTROL_CHIP)
-        .borderRadius(22).padding({ left: 0, right: 0 }).onClick((): void => { this.openSheet(PlayerSheetKind.SPEED); })
-        .accessibilityText('倍速 ' + formatSpeed(this.speedValue))
       OsdIconButton({ icon: $r('sys.symbol.music_note_list'), label: '打开音轨面板', active: false, usable: true, action: (): void => { this.openSheet(PlayerSheetKind.AUDIO); } })
       OsdIconButton({ icon: $r('sys.symbol.ellipsis_message'), label: '打开字幕面板', active: this.subtitleActive(), usable: true, action: (): void => { this.openSheet(PlayerSheetKind.SUBTITLE); } })
       OsdIconButton({ icon: $r('sys.symbol.aspectratio'), label: '画面比例 ' + this.videoFitLabel(), active: this.videoFitMode !== VideoFitMode.CONTAIN, usable: true, action: (): void => { this.openSheet(PlayerSheetKind.RATIO); } })
-      OsdIconButton({ icon: $r('sys.symbol.lock'), label: '锁定播放器触摸', active: this.locked, usable: true, action: (): void => { this.setLocked(true); } })
     }.height(PlayerSizes.TOUCH_TARGET).justifyContent(FlexAlign.End)
   }
 
   @Builder private actionRow() {
-    Row({ space: this.actionSpacing() }) {
-      OsdIconButton({ icon: $r('sys.symbol.backward_end_fill'), label: '上一个视频', active: false, usable: this.canMovePlaylist(-1), action: (): void => { this.movePlaylist(-1); } })
-      OsdIconButton({ icon: $r('sys.symbol.gobackward_10'), label: '快退 10 秒', active: false, usable: this.durationMs > 0, action: (): void => { this.seekByShortcut(-10000); } })
-      OsdIconButton({ icon: $r('sys.symbol.goforward_10'), label: '快进 10 秒', active: false, usable: this.durationMs > 0, action: (): void => { this.seekByShortcut(10000); } })
-      OsdIconButton({ icon: $r('sys.symbol.forward_end_fill'), label: '下一个视频', active: false, usable: this.canMovePlaylist(1), action: (): void => { this.movePlaylist(1); } })
-      OsdIconButton({ icon: $r('sys.symbol.screen_rotation'), label: '旋转屏幕', active: false, usable: true, action: (): void => { this.toggleOrientation(); } })
-    }.width('100%').height(48).justifyContent(FlexAlign.Center)
+    Row() {
+      Row({ space: this.actionSpacing() }) {
+        OsdIconButton({ icon: $r('sys.symbol.backward_end_fill'), label: '上一个视频', active: false, usable: this.canMovePlaylist(-1), action: (): void => { this.movePlaylist(-1); } })
+        OsdIconButton({ icon: $r('sys.symbol.forward_end_fill'), label: '下一个视频', active: false, usable: this.canMovePlaylist(1), action: (): void => { this.movePlaylist(1); } })
+        OsdIconButton({ icon: $r('sys.symbol.screen_rotation'), label: '旋转屏幕', active: false, usable: true, action: (): void => { this.toggleOrientation(); } })
+      }.layoutWeight(1).justifyContent(FlexAlign.Start)
+      this.playPauseButton()
+      Row({ space: this.actionSpacing() }) {
+        OsdIconButton({ icon: $r('sys.symbol.gobackward_10'), label: '快退 10 秒', active: false, usable: this.durationMs > 0, action: (): void => { this.seekByShortcut(-10000); } })
+        OsdIconButton({ icon: $r('sys.symbol.goforward_10'), label: '快进 10 秒', active: false, usable: this.durationMs > 0, action: (): void => { this.seekByShortcut(10000); } })
+      }.layoutWeight(1).justifyContent(FlexAlign.End).padding({ right: this.rightSeekInset() })
+    }.width('100%').height(48).alignItems(VerticalAlign.Center)
   }
 
   @Builder private playlistButtons() {
@@ -4149,13 +4367,16 @@ export struct PlayerView {
     Column() {
       Column({ space: 6 }) {
         this.topBar()
-        if (!this.isLandscape) { this.toolRow() }
+        if (!this.isLandscape) { Row() { Blank(); this.toolRow() }.width('100%') }
       }
       .width('100%').padding({ left: this.safeLeft + this.sidePadding(), right: this.safeRight + this.sidePadding(), top: this.topPadding(), bottom: 10 })
       .linearGradient({ angle: 180, colors: [[PlayerColors.SCRIM_TOP, 0], [PlayerColors.SCRIM_MID, 0.6], [PlayerColors.SCRIM_CLEAR, 1]] })
       .translate({ y: this.oneHandOffset() })
       Blank().hitTestBehavior(HitTestMode.None)
-      Row() { this.centerButton() }.width('100%').height(PlayerSizes.CENTER_BUTTON).justifyContent(FlexAlign.Center)
+      Row() {
+        Blank().hitTestBehavior(HitTestMode.None)
+        this.rightEdgeControls()
+      }.width('100%').padding({ left: this.safeLeft + this.sidePadding(), right: this.safeRight + this.sidePadding() }).hitTestBehavior(HitTestMode.None)
       Blank().hitTestBehavior(HitTestMode.None)
       Column() {
         Column({ space: 4 }) {
@@ -4293,7 +4514,7 @@ export struct PlayerView {
 
   @Builder private miniControl(symbol: string, label: Resource, id: string, action: () => void, enabled: boolean) {
     Button() { Text(symbol).fontSize(19).fontColor(PlayerColors.TEXT_PRIMARY) }
-      .id(id).width(LayoutTokens.MIN_TOUCH).height(LayoutTokens.MIN_TOUCH).backgroundColor(PlayerColors.CONTROL_CHIP)
+      .id(id).width(LayoutTokens.MIN_TOUCH).height(LayoutTokens.MIN_TOUCH).backgroundColor(Color.Transparent)
       .accessibilityText(label).enabled(enabled).onClick(action)
   }
 
@@ -4320,7 +4541,7 @@ export struct PlayerView {
       }
       if (this.inlineMini) { this.miniControls() } else {
         this.gestureLayer(); this.subtitleOverlay(); this.loadingOverlay(); this.surfaceLostOverlay(); this.bufferingPill()
-        this.endedOverlay(); this.osdLayer(); this.skipPromptOverlay(); this.hudOverlay()
+        this.endedOverlay(); this.osdLayer(); this.skipPromptOverlay(); this.hudOverlay(); this.longPressSpeedBadge(); this.castStatusBanner()
         this.errorOverlay(); this.sheetOverlay(); this.lockOverlay(); this.toastOverlay()
       }
     }
