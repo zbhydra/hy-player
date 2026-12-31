@@ -1,9 +1,0 @@
-{
-  "removedTrees": [
-    "probe",
-    "hvigor-user-probe"
-  ],
-  "detachedJunctions": 5,
-  "removedRegularFileBytes": 111591771,
-  "verifiedSourceInputsBeforeCleanup": 188
-}

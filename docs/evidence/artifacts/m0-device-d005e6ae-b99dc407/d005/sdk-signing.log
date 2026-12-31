@@ -1,5 +1,0 @@
-verify-app success e13
-verify-profile success e13
-sign-app success candidate-debug
-verify-app success candidate-debug
-verify-profile success candidate-debug
